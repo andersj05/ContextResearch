@@ -104,10 +104,11 @@ this catalog; see [scope and maintenance](README.md).
 
 ## Prepared studies and unperformed evaluations
 
-[Read all 4 summaries](summaries/planned-studies.md).
+[Read all 5 summaries](summaries/planned-studies.md).
 
 | Study | Evidence date | Status |
 |---|---|---|
+| [Inspectable GPT-5.5 repair lab](summaries/planned-studies.md#inspectable-repair) | 2026-10-16 | prepared |
 | [Luna rollback experiment design and review](summaries/planned-studies.md#rollback-pilot) | 2026-10-08 | prepared |
 | [Prospective workflow method v1](summaries/planned-studies.md#prospective-method) | 2026-10-01 | prepared |
 | [Observed-workflow evaluation packet](summaries/planned-studies.md#workflow-evaluation-plan) | 2026-09-29 | prepared |

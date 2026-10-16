@@ -2195,3 +2195,20 @@ visible in the [result report](../experiments/dependency_memory/results/rollback
 Posthoc source/component inspections are diagnostics on the same saved data,
 not additional model trials or new confirmatory endpoints. No paper claim is
 upgraded from these exploratory observations.
+
+
+## October 16, 2026 — Inspectable GPT-5.5 pilot and local replay
+
+The user requests a new GPT-5.5 testing environment and a professional local
+web dashboard, with implementation, tests and incremental commits. Favor short
+problems whose entire specification and visible outputs can be inspected.
+Freeze 24 authored tasks, one initial answer and two conditional one-attempt
+corrections (keep/remove), with a maximum of 72 admitted calls. Do not increase
+task complexity or replace tasks to manufacture failures. A ceiling remains
+an informative calibration outcome. Model explanations are visible outputs,
+not private reasoning. Replay reads saved evidence without making model calls.
+Use the existing subscription with exact GPT-5.5 and fallback disabled; preserve
+unknowns and report an unavailable model without silently substituting another.
+Keep synthetic software fixtures visibly separate from model observations.
+The [new protocol](../experiments/dependency_memory/inspectable_repair/PROTOCOL.md)
+records the allocation and information-access contract. Older evidence stays sealed.
