@@ -40,6 +40,22 @@ Protocol: [experiments/dependency_memory/inspectable_repair/PROTOCOL_MATH.md](..
 
 Saved results: [experiments/dependency_memory/results/inspectable_math_v1_2026-10-16](../dependency_memory/results/inspectable_math_v1_2026-10-16); [experiments/dependency_memory/results/inspectable_math_v1_continuation_2026-10-16](../dependency_memory/results/inspectable_math_v1_continuation_2026-10-16).
 
+## inspectable-math-repeats
+
+**Repeated repairs of fixed math failures** — 2026-10-16 · prepared
+
+Six fresh keep/remove pairs are frozen for all 17 original modular-counting and rotational-coloring failures: 102 repeat pairs and at most 204 new GPT-5.6 Luna low responses. Historical initials are fixed context, excluded from new-call accounting. No repeat model results yet.
+
+**Limits:** Exploratory family selection after observed contrasts; 14 modular and only three rotational original tasks. Repeats are not independent new problems. Prior corrections are separate; no pooled independent-pair p-value or generalization claim.
+
+Read first: [experiments/dependency_memory/results/inspectable_math_repeats_2026-10-16/README.md](../dependency_memory/results/inspectable_math_repeats_2026-10-16/README.md); [experiments/dependency_memory/inspectable_math_repeats/README.md](../dependency_memory/inspectable_math_repeats/README.md).
+
+Implementation: [experiments/dependency_memory/inspectable_math_repeats](../dependency_memory/inspectable_math_repeats).
+
+Protocol: [experiments/dependency_memory/inspectable_math_repeats/PROTOCOL.md](../dependency_memory/inspectable_math_repeats/PROTOCOL.md).
+
+Saved results: [experiments/dependency_memory/results/inspectable_math_repeats_2026-10-16](../dependency_memory/results/inspectable_math_repeats_2026-10-16).
+
 ## inspectable-math-batch
 
 **Larger paired text-only mathematics batch** — 2026-10-16 · completed

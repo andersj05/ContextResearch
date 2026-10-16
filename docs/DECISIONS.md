@@ -2264,3 +2264,19 @@ prospectively allow independent work after narrowly identified account/read
 failure. Record paired wins/ties, missing-completion bounds and an exploratory
 exact discordance test. The [protocol](../experiments/dependency_memory/inspectable_math_batch/PROTOCOL.md)
 is frozen before live outcomes; all task answers have independent checks.
+
+## October 16, 2026 — Repeat repairs while holding the failed attempt fixed
+
+The user requests several repeats of modular counting and rotational colorings
+after inspecting their opposing descriptive contrasts. Freeze six additional
+keep/remove pairs for every original valid wrong initial in those families:
+14 modular tasks and three rotational tasks, including prior repair ties.
+The same original failed answer and explanation are reused; no new initials
+are generated. This isolates repeatability conditional on the observed failures
+and does not test new-task generalization. Three keep-first and three
+remove-first assignments per original task, six shuffled round blocks, 204 new
+admissions maximum and four isolated workers. Prior observations stay separate
+and historical context is excluded from new-call accounting. Report per-task
+and per-family results without treating repeats as independent new problems
+or applying the parent independent-pair test. See the
+[frozen repeat protocol](../experiments/dependency_memory/inspectable_math_repeats/PROTOCOL.md).

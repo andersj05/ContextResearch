@@ -16,7 +16,7 @@ PROTOCOL = Path(__file__).with_name("PROTOCOL_LUNA56.md")
 def task_suite(name="repair-v1"):
     if name == "repair-v1":
         return tasks
-    if name == math_tasks.SUITE:
+    if name in {math_tasks.SUITE, "math-repeats-v1"}:
         return math_tasks
     if name == "math-batch-v1":
         from ..inspectable_math_batch import tasks as batch_tasks
@@ -168,6 +168,11 @@ def analyze(manifest, calls, events):
 def view(folder):
     folder = Path(folder)
     manifest, calls, events = read(folder / "manifest.json"), receipts(folder), journal(folder)
+    repeated = manifest.get("suite") == "math-repeats-v1"
+    display_calls = calls
+    if repeated:
+        from ..inspectable_math_repeats import repeat
+        display_calls = repeat.expanded_calls(manifest, calls)
     engine = task_suite(manifest.get("suite", "repair-v1"))
     status = "prepared"
     for event in events:
@@ -181,12 +186,12 @@ def view(folder):
         steps = {}
         for stage in ("initial", "keep", "remove"):
             identity = task["id"] + "--" + stage
-            steps[stage] = calls.get(identity) or {"status": "pending" if identity in admitted_ids else "not_run"}
+            steps[stage] = display_calls.get(identity) or {"status": "pending" if identity in admitted_ids else "not_run"}
         expected, checks = engine.oracle(task)
         rows.append({**task, "expected": expected, "checks": checks, "steps": steps})
     # Only safe client metadata is exposed to the browser, never account details.
     preflight = manifest.get("preflight") or {}
-    summary = analyze(manifest,calls,events)
+    summary = repeat.summarize(manifest,calls,events) if repeated else analyze(manifest,calls,events)
     if manifest.get("suite") == "math-batch-v1":
         from ..inspectable_math_batch.analysis import comparison
         summary["comparison"] = comparison(manifest,calls)
