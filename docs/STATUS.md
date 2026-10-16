@@ -1,30 +1,31 @@
 # Current research status
 
-October 16: the [larger paired math batch](../experiments/dependency_memory/results/inspectable_math_batch_2026-10-16/README.md)
-completed **120 tasks and 230 received responses** on GPT-5.6 Luna low, with no
-unknowns or invalid answers. Initial accuracy is **65/120 (54.2%)**. On 55
-mistakes, keep corrects **17/55**, remove **20/55**: a descriptive **+5.45-point**
-edge for removal, with 12 remove-only versus nine keep-only wins and exact
-paired p=0.663624. There is no clear advantage or equivalence result.
+October 16: the [six-repeat math follow-up](../experiments/dependency_memory/results/inspectable_math_repeats_2026-10-16/README.md)
+completed **204 new GPT-5.6 Luna low responses** on 17 original failures.
+Modular counting ties at **40/84 per condition**, so the original aggregate
+removal advantage does not repeat. Rotational colorings favor keeping
+**17/18 versus 12/18**, but involve only three original tasks. The multiset-error
+example repeats consistently: keep 0/6 versus remove 6/6. All 204 new grades
+and model metadata pass independent checks, with no unknowns or invalids.
 
-The tasks and balanced arm order were frozen before collection. All 230 grades
-agree with independent prompt-derived solvers; source, request, usage, paired
-arithmetic and concurrency checks pass. The [local dashboard](../experiments/dependency_memory/inspectable_repair/README.md)
-shows the comparison, difficulty/family accuracy and every recorded output.
-Paths contribute 29/55 failures, so related authored families and conditional
-failure selection limit generalization. No native compaction benefit is measured.
-The [post hoc breakdown](../research/MATH_REPAIR_BREAKDOWN_2026-10-16.md) includes
-family-by-level repair counts and four independently checked output examples;
-it adds no model calls or change to the overall conclusion.
+The exact original failures were held fixed across six fresh paired repairs;
+no initial answers were regenerated. Both conditions keep all task facts.
+This exploratory follow-up was selected after the parent contrast, and repeated
+samples are not independent new tasks. No pooled independent-pair p-value,
+new-task generalization or native-compaction benefit is claimed. The
+[dashboard](../experiments/dependency_memory/inspectable_repair/README.md) shows
+family and original-task summaries, repeat rounds and all 102 paired replays.
+The broader offline regression checks are running; the 44 focused pre-live
+checks passed after documented sandbox-only rechecks.
 
-The offline suite accounts for 1,092 unique tests: 1,078 passes and 14 optional
-skips after a documented recheck of one existing Windows file-access error.
-Full scientific validation passes 259 categories; navigation, browser
-checks and the 48-source paper build pass. Earlier cohorts stay separate: the
-[24-task math pilot](../experiments/dependency_memory/results/inspectable_math_v1_continuation_2026-10-16/README.md)
-has 12/23 correct initials plus one unknown, with keep 4/11 and remove 3/11;
-the [simple pilot](../experiments/dependency_memory/results/inspectable_luna56_low_2026-10-16/README.md)
-has 21/24 initials correct and keep 3/3 versus remove 2/3.
+The [parent 120-task batch](../experiments/dependency_memory/results/inspectable_math_batch_2026-10-16/README.md)
+remains separate: 65/120 correct initials, keep 17/55 versus remove 20/55,
+with no clear overall advantage (exact paired p=0.663624). Its
+[post hoc case breakdown](../research/MATH_REPAIR_BREAKDOWN_2026-10-16.md)
+provided the repeat-study motivation. Earlier
+[math](../experiments/dependency_memory/results/inspectable_math_v1_continuation_2026-10-16/README.md)
+and [simple](../experiments/dependency_memory/results/inspectable_luna56_low_2026-10-16/README.md)
+pilots also remain separate.
 
 October 13 patch result: the [fixed v11 exploratory cohort](../experiments/dependency_memory/results/rollback_patch_v11_2026-10-13/README.md)
 completed 256 projects and 417 admissions: 408 known responses, nine unknowns.
