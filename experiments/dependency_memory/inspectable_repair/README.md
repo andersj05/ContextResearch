@@ -40,6 +40,14 @@ Recorded replay makes no model calls. Existing frozen study reports are listed
 in the study library; new inspectable runs support full step-by-step replay.
 The model's short explanation is self-reported and is not private reasoning.
 
+The October 16 math pilot has an [original phase](../results/inspectable_math_v1_2026-10-16/README.md)
+and a [continuation/report](../results/inspectable_math_v1_continuation_2026-10-16/README.md).
+An account-read interruption is preserved as unknown; only never-admitted
+tasks enter the separately frozen continuation. Both phases are selectable in
+the dashboard. The combined report accounts for all 24 planned tasks, including
+the missing answer. `math_report` verifies their disjoint identities and
+unchanged task content before combining results; it makes no model calls.
+
 `prepare --fixture` creates a clearly labeled deterministic software fixture.
 Add `--suite math-v1` for the new ladder; the default `repair-v1` remains the
 original three-family suite. Old manifests without a suite tag retain that

@@ -4,7 +4,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from . import runner, client, math_continuation
+from . import runner, client, math_continuation, math_report
 from ..rollback_pilot.records import wire
 
 
@@ -41,6 +41,14 @@ class ContinuationTests(unittest.TestCase):
         self.assertEqual(original,runner.receipts(self.parent))
         self.assertTrue(runner.verify(self.parent)["passed"])
         self.assertTrue(runner.verify(self.child)["passed"])
+        report = math_report.summarize(self.parent,self.child)
+        self.assertEqual(len(report["tasks"]),24)
+        self.assertEqual(report["analysis"]["admitted_calls"],70)
+        self.assertEqual(report["analysis"]["unknown_calls"],1)
+        self.assertEqual(report["analysis"]["initial_known"],23)
+        self.assertEqual(report["analysis"]["eligible"],23)
+        self.assertEqual(report["initial_accuracy_completion_bounds"],[0,1/24])
+        self.assertEqual(report["by_level"]["1"],{"planned":8,"known":7,"correct":0})
 
     def test_parent_tampering_prevents_dispatch(self):
         math_continuation.prepare(self.child,self.parent)

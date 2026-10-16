@@ -334,7 +334,7 @@ document.addEventListener("keydown", event => {
   if (event.code === "Space") {event.preventDefault();togglePlay();}
 });
 $("#refresh").addEventListener("click",()=>load(true));
-window.addEventListener("hashchange",()=>{stopPlayback();state.step=0;renderRoute();});
+window.addEventListener("hashchange",async()=>{stopPlayback();state.step=0;await renderRoute();window.scrollTo(0,0);});
 setInterval(()=>{
   const parts = route();
   if (state.run?.status === "running" && parts[0] === "runs" && !parts.includes("task") &&
