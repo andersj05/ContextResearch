@@ -13,11 +13,11 @@ source and receipt bytes are sealed. The [independent audit](independent_audit.j
 agrees with all 24 expected answers and three received grades.
 
 A [separate continuation](../inspectable_math_v1_continuation_2026-10-16/README.md)
-is being frozen for only the 22 never-admitted tasks after a successful fresh
-preflight. Its [amendment](../../inspectable_repair/PROTOCOL_MATH_CONTINUATION.md)
+completed only the 22 never-admitted tasks after a successful fresh
+preflight, with 42 further received replies and no additional unknowns. Its [amendment](../../inspectable_repair/PROTOCOL_MATH_CONTINUATION.md)
 discloses the inspected outcomes and a maximum of 66 new admissions, so at most
 70 across both phases. No request is repeated and no task is replaced.
 
-The complete result report will retain the one unknown initial answer, use
-23 at most as the known-initial denominator, and show completion bounds over
-all 24 planned tasks. This is development calibration, not a general effect.
+The combined result is 12/23 correct received initials, with one unknown
+among 24 planned tasks. Initial-accuracy completion bounds are 50.0–54.2%.
+Eleven eligible mistakes yield keep 4/11 and remove 3/11. This is development calibration, not a general effect.

@@ -28,9 +28,9 @@ Saved results: [experiments/dependency_memory/results/inspectable_gpt55_2026-10-
 
 **Math and abstract reasoning ladder** — 2026-10-16 · closed-with-gaps
 
-The fixed math pilot stopped after four admissions: three received wrong answers for one task and an account-read interruption. A separate frozen continuation covers only 22 never-admitted tasks after successful preflight; original evidence is sealed.
+The fixed 24-task math ladder records 12/23 correct received initials, one unknown, and 46 admissions across two disjoint phases. Core scores 5/7, Stretch 4/8 and Challenge 3/8. Eleven errors yield keep 4/11 and remove 3/11. Independent prompt-derived audits agree on all 45 received grades; local replay exposes every output.
 
-**Limits:** Development design follows the earlier 21/24 simple-task pilot. Authored levels do not guarantee monotonic difficulty. No held-out or general repair-effect claim.
+**Limits:** Development design follows the earlier simple pilot. One account-read interruption remains unknown; only never-admitted tasks were continued after a disclosed amendment. Family difficulty is uneven, cells contain two authored tasks, and 11 selected failures establish no general repair effect. Provider revision and actual subscription debit unavailable.
 
 Read first: [experiments/dependency_memory/results/inspectable_math_v1_continuation_2026-10-16/README.md](../dependency_memory/results/inspectable_math_v1_continuation_2026-10-16/README.md); [experiments/dependency_memory/results/inspectable_math_v1_2026-10-16/README.md](../dependency_memory/results/inspectable_math_v1_2026-10-16/README.md); [experiments/dependency_memory/inspectable_repair/README.md](../dependency_memory/inspectable_repair/README.md).
 

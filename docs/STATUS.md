@@ -1,28 +1,26 @@
 # Current research status
 
-October 16 math update: a [new fixed text-only ladder](../experiments/dependency_memory/inspectable_repair/PROTOCOL_MATH.md)
-implements 24 math and abstract reasoning tasks across four families and three
-levels, keeping GPT-5.6 Luna low. Thirty focused offline tests and six client
-preflight probes pass. Live collection is pending; earlier results stay sealed.
-The dashboard now compares accuracy by family and difficulty.
+October 16: the [text-only math ladder](../experiments/dependency_memory/results/inspectable_math_v1_continuation_2026-10-16/README.md)
+produced **12/23 correct received initial answers (52.2%)**, with one unknown
+among 24 planned tasks. Core scored 5/7, Stretch 4/8 and Challenge 3/8. Eleven
+initial mistakes yielded keep 4/11 and remove 3/11; two keep-only successes,
+one remove-only success, two both-correct and six both-wrong pairs are descriptive.
+The cohort is below ceiling, but families are uneven and no general advantage
+or stable difficulty scale is established.
 
-October 16: the [inspectable repair lab](../experiments/dependency_memory/inspectable_repair/README.md)
-and local dashboard are implemented. The user-selected [GPT-5.6 Luna low pilot](../experiments/dependency_memory/results/inspectable_luna56_low_2026-10-16/README.md)
-completed all 24 short tasks with 30 received calls and zero unknowns: initial
-accuracy 21/24; three eligible mistakes yield keep 3/3 and remove 2/3. One
-five-job schedule provides a compact keep-only repair; two ledger mistakes
-were fixed in both conditions. Three pairs do not establish a general effect.
-Receipt verification and the independent prompt-derived audit agree on all
-30 grades. The new 22-test package check and six client probes pass; the prior
-full suite covers 1,073 IDs (1,059 passes, fourteen optional skips), and all
-259 scientific validator categories pass. The added model-binding test brings
-the distinct checked test count to 1,074.
+An account-read interruption stopped the original phase. A separately frozen
+continuation ran only the 22 never-admitted tasks: 46 admissions and 45 replies
+across both phases, no retries, within the original 72 ceiling. All 45 grades
+agree with independent prompt-derived checks. The full scientific validator
+passes 259 categories; 1,085 distinct offline tests end with 1,071 passes and
+fourteen optional skips after an isolated recheck of one Windows access error.
+The [local dashboard](../experiments/dependency_memory/inspectable_repair/README.md)
+shows difficulty/family accuracy, recorded replies, comparisons and all 81 studies.
 
-The dashboard provides replay, exact inputs, side-by-side corrections and
-searchable reports for all 80 studies. The earlier [GPT-5.5 attempt](../experiments/dependency_memory/results/inspectable_gpt55_2026-10-16/README.md)
-remains one unknown and zero usable answers. The separate [synthetic walkthrough](../experiments/dependency_memory/results/inspectable_fixture_2026-10-16/README.md)
-is software test data with zero model calls. No API key or separate API billing
-was used; all earlier evidence remains preserved.
+The earlier [simple Luna low pilot](../experiments/dependency_memory/results/inspectable_luna56_low_2026-10-16/README.md)
+remains 21/24 initial successes, with three eligible mistakes and keep 3/3 versus
+remove 2/3. The stopped GPT-5.5 admission and synthetic walkthrough stay separate.
+All original evidence is preserved; no API credentials or separate billing were used.
 
 October 13 patch result: the [fixed v11 exploratory cohort](../experiments/dependency_memory/results/rollback_patch_v11_2026-10-13/README.md)
 completed 256 projects and 417 admissions: 408 known responses, nine unknowns.
