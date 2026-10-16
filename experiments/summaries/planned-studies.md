@@ -5,22 +5,6 @@
 Generated from [registry.csv](../registry.csv); original reports and frozen
 contracts remain authoritative. Summaries describe the dated study scope.
 
-## inspectable-luna56-low
-
-**Inspectable GPT-5.6 Luna low pilot** — 2026-10-16 · prepared
-
-User-selected subscription pilot freezes the same 24 short tasks at low reasoning, up to 72 admissions. Six actual-client mock probes and 22 focused offline tests pass before launch.
-
-**Limits:** Authored development tasks; both model and effort differ from earlier Luna 6 medium studies. Provider revision and actual subscription charges unavailable. No model outcome observed yet.
-
-Read first: [experiments/dependency_memory/results/inspectable_luna56_low_2026-10-16/README.md](../dependency_memory/results/inspectable_luna56_low_2026-10-16/README.md).
-
-Implementation: [experiments/dependency_memory/inspectable_repair](../dependency_memory/inspectable_repair).
-
-Protocol: [experiments/dependency_memory/inspectable_repair/PROTOCOL_LUNA56.md](../dependency_memory/inspectable_repair/PROTOCOL_LUNA56.md).
-
-Saved results: [experiments/dependency_memory/results/inspectable_luna56_low_2026-10-16](../dependency_memory/results/inspectable_luna56_low_2026-10-16).
-
 ## rollback-pilot
 
 **Luna rollback experiment design and review** — 2026-10-08 · prepared

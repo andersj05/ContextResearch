@@ -1,0 +1,63 @@
+{
+  "call_id": "schedule-05--initial",
+  "task_id": "schedule-05",
+  "stage": "initial",
+  "request": "{\"instruction\":\"Solve the supplied task. Return only JSON with answer and explanation. Give a brief explanation of the result in at most three sentences. Use only the supplied facts; do not call tools.\",\"task\":\"Choose non-overlapping jobs with maximum total value.\\nIntervals are [start, end): touching endpoints do not overlap.\\nBreak ties by the lexicographically smallest comma-separated sorted ID list.\\nA: [0, 2), value 4\\nB: [2, 5), value 8\\nC: [5, 8), value 9\\nD: [5, 7), value 6\\nE: [7, 10), value 8\\nReturn only sorted IDs in answer, for example \\\"A,C\\\".\"}",
+  "started_utc": "2026-10-16T17:10:50.458321+00:00",
+  "text": "{\"answer\":\"A,B,D,E\",\"explanation\":\"The selected jobs are non-overlapping and total 26, which is maximal. Their IDs are already in sorted order.\"}",
+  "usage": {
+    "input_tokens": 2667,
+    "cached_input": 0,
+    "output": 153,
+    "reasoning": 105
+  },
+  "metadata": {
+    "requested_model": "gpt-5.6-luna",
+    "session_model": "gpt-5.6-luna",
+    "effort": "low",
+    "immutable_model_revision": null,
+    "mcp_inventory": {
+      "server_count": 1,
+      "disabled_server_count": 1,
+      "tool_count": 0,
+      "resource_count": 0,
+      "resource_template_count": 0,
+      "complete_inventory": true
+    },
+    "protocol_observation": {
+      "method_counts": {
+        "other": 46,
+        "item/started": 3,
+        "item/completed": 3,
+        "thread/tokenUsage/updated": 1,
+        "error": 1,
+        "turn/completed": 1
+      },
+      "item_counts": {
+        "userMessage": 2,
+        "reasoning": 2,
+        "agentMessage": 2
+      },
+      "server_error_codes": [
+        "sessionBudgetExceeded"
+      ],
+      "turn_statuses": [
+        "failed"
+      ]
+    }
+  },
+  "status": "received",
+  "grade": {
+    "status": "correct",
+    "correct": true,
+    "answer": "A,B,D,E",
+    "expected": "A,B,D,E",
+    "checks": [
+      "Enumerated 20 feasible subsets.",
+      "Maximum value: 26",
+      "Lexicographically first optimal set: A,B,D,E"
+    ],
+    "explanation": "The selected jobs are non-overlapping and total 26, which is maximal. Their IDs are already in sorted order."
+  },
+  "elapsed_seconds": 4.6927
+}

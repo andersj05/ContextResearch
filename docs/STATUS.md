@@ -1,14 +1,22 @@
 # Current research status
 
-October 16 engineering checkpoint: the [inspectable repair lab](../experiments/dependency_memory/inspectable_repair/README.md)
-adds short exact-graded tasks and a local web dashboard with recorded replay,
-keep/remove comparisons and the full study library. The [GPT-5.5 allocation](../experiments/dependency_memory/results/inspectable_gpt55_2026-10-16/README.md)
-stopped on its first provider error: one unknown admission, zero usable answers,
-23 unsent initial tasks. No GPT-5.5 accuracy or repair result is available.
-Six actual-client loopback probes pass. The separate six-task/eighteen-response
-[synthetic walkthrough](../experiments/dependency_memory/results/inspectable_fixture_2026-10-16/README.md)
-replays and regrades with zero model calls. Live testing awaits a resolved model
-access route; the sealed admission is never retried or silently substituted.
+October 16: the [inspectable repair lab](../experiments/dependency_memory/inspectable_repair/README.md)
+and local dashboard are implemented. The user-selected [GPT-5.6 Luna low pilot](../experiments/dependency_memory/results/inspectable_luna56_low_2026-10-16/README.md)
+completed all 24 short tasks with 30 received calls and zero unknowns: initial
+accuracy 21/24; three eligible mistakes yield keep 3/3 and remove 2/3. One
+five-job schedule provides a compact keep-only repair; two ledger mistakes
+were fixed in both conditions. Three pairs do not establish a general effect.
+Receipt verification and the independent prompt-derived audit agree on all
+30 grades. The new 22-test package check and six client probes pass; the prior
+full suite covers 1,073 IDs (1,059 passes, fourteen optional skips), and all
+259 scientific validator categories pass. The added model-binding test brings
+the distinct checked test count to 1,074.
+
+The dashboard provides replay, exact inputs, side-by-side corrections and
+searchable reports for all 80 studies. The earlier [GPT-5.5 attempt](../experiments/dependency_memory/results/inspectable_gpt55_2026-10-16/README.md)
+remains one unknown and zero usable answers. The separate [synthetic walkthrough](../experiments/dependency_memory/results/inspectable_fixture_2026-10-16/README.md)
+is software test data with zero model calls. No API key or separate API billing
+was used; all earlier evidence remains preserved.
 
 October 13 patch result: the [fixed v11 exploratory cohort](../experiments/dependency_memory/results/rollback_patch_v11_2026-10-13/README.md)
 completed 256 projects and 417 admissions: 408 known responses, nine unknowns.

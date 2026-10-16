@@ -6,16 +6,19 @@ using the existing subscription. See its [protocol](PROTOCOL_LUNA56.md) for
 the information boundary and fixed budget. The original [GPT-5.5 protocol](PROTOCOL.md)
 and stopped allocation remain preserved.
 
-October 16: the [first live allocation](../results/inspectable_gpt55_2026-10-16/README.md)
-stopped after one unknown provider response. The [synthetic walkthrough](../results/inspectable_fixture_2026-10-16/README.md)
-provides replay examples with zero model calls. No GPT-5.5 accuracy result exists.
+October 16: the [GPT-5.6 Luna low pilot](../results/inspectable_luna56_low_2026-10-16/README.md)
+completed 24 tasks and 30 model calls: 21 initial successes, three eligible
+mistakes, keep 3/3 and remove 2/3. These real answers are replayable in the UI.
+The earlier [GPT-5.5 attempt](../results/inspectable_gpt55_2026-10-16/README.md)
+stopped with one unknown. The [synthetic walkthrough](../results/inspectable_fixture_2026-10-16/README.md)
+is separately labeled and makes no model calls.
 
 To open existing results, run `./scripts/start_context_lab.ps1` from PowerShell,
 then visit `http://127.0.0.1:8765`. Leave the terminal open while using the app.
 There are no npm packages, build step, credentials or network services to install.
 
 Commands for a **new**, separately allocated run from the repository root
-(use a new output directory; the October 16 allocation is sealed):
+(use a new output directory; completed or stopped allocations are sealed):
 
 ```powershell
 python -m experiments.dependency_memory.inspectable_repair preflight --output tmp/inspectable-new-preflight.json

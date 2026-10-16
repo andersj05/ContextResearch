@@ -1,0 +1,63 @@
+{
+  "call_id": "schedule-01--keep",
+  "task_id": "schedule-01",
+  "stage": "keep",
+  "request": "{\"instruction\":\"Solve the supplied task. Return only JSON with answer and explanation. Give a brief explanation of the result in at most three sentences. Use only the supplied facts; do not call tools.\",\"task\":\"Choose non-overlapping jobs with maximum total value.\\nIntervals are [start, end): touching endpoints do not overlap.\\nBreak ties by the lexicographically smallest comma-separated sorted ID list.\\nA: [2, 3), value 13\\nB: [3, 6), value 2\\nC: [2, 3), value 12\\nD: [0, 4), value 7\\nE: [6, 9), value 11\\nReturn only sorted IDs in answer, for example \\\"A,C\\\".\",\"feedback\":\"The exact checker rejected the answer. Recheck the rules and return one corrected answer.\",\"failed_attempt\":\"{\\\"answer\\\":\\\"A,E\\\",\\\"explanation\\\":\\\"A and E are non-overlapping and total 24, which is greater than every other compatible selection.\\\"}\"}",
+  "started_utc": "2026-10-16T17:09:45.614683+00:00",
+  "text": "{\"answer\":\"A,B,E\",\"explanation\":\"A, B, and E are pairwise non-overlapping because touching endpoints are allowed, and their total value is 26, which is maximal.\"}",
+  "usage": {
+    "input_tokens": 2720,
+    "cached_input": 2432,
+    "output": 157,
+    "reasoning": 104
+  },
+  "metadata": {
+    "requested_model": "gpt-5.6-luna",
+    "session_model": "gpt-5.6-luna",
+    "effort": "low",
+    "immutable_model_revision": null,
+    "mcp_inventory": {
+      "server_count": 1,
+      "disabled_server_count": 1,
+      "tool_count": 0,
+      "resource_count": 0,
+      "resource_template_count": 0,
+      "complete_inventory": true
+    },
+    "protocol_observation": {
+      "method_counts": {
+        "other": 51,
+        "item/started": 3,
+        "item/completed": 3,
+        "thread/tokenUsage/updated": 1,
+        "error": 1,
+        "turn/completed": 1
+      },
+      "item_counts": {
+        "userMessage": 2,
+        "reasoning": 2,
+        "agentMessage": 2
+      },
+      "server_error_codes": [
+        "sessionBudgetExceeded"
+      ],
+      "turn_statuses": [
+        "failed"
+      ]
+    }
+  },
+  "status": "received",
+  "grade": {
+    "status": "correct",
+    "correct": true,
+    "answer": "A,B,E",
+    "expected": "A,B,E",
+    "checks": [
+      "Enumerated 14 feasible subsets.",
+      "Maximum value: 26",
+      "Lexicographically first optimal set: A,B,E"
+    ],
+    "explanation": "A, B, and E are pairwise non-overlapping because touching endpoints are allowed, and their total value is 26, which is maximal."
+  },
+  "elapsed_seconds": 4.6383
+}

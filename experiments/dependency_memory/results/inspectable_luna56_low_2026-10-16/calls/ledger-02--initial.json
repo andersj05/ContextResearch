@@ -1,0 +1,65 @@
+{
+  "call_id": "ledger-02--initial",
+  "task_id": "ledger-02",
+  "stage": "initial",
+  "request": "{\"instruction\":\"Solve the supplied task. Return only JSON with answer and explanation. Give a brief explanation of the result in at most three sentences. Use only the supplied facts; do not call tools.\",\"task\":\"Opening balance: 153.\\nCredit adds; debit subtracts.\\nA void cancels the named transaction. Repeated voids do nothing.\\nT1: credit 42\\nT2: debit 76\\nT3: debit 79\\nT4: credit 29\\nV1: void T1\\nV2: void T1\\nReturn the final balance as an integer string (for example, \\\"42\\\").\"}",
+  "started_utc": "2026-10-16T17:09:55.620165+00:00",
+  "text": "{\"answer\":\"27\",\"explanation\":\"The final balance is 27 after applying all transactions and voiding T1 once.\"}",
+  "usage": {
+    "input_tokens": 2642,
+    "cached_input": 0,
+    "output": 94,
+    "reasoning": 56
+  },
+  "metadata": {
+    "requested_model": "gpt-5.6-luna",
+    "session_model": "gpt-5.6-luna",
+    "effort": "low",
+    "immutable_model_revision": null,
+    "mcp_inventory": {
+      "server_count": 1,
+      "disabled_server_count": 1,
+      "tool_count": 0,
+      "resource_count": 0,
+      "resource_template_count": 0,
+      "complete_inventory": true
+    },
+    "protocol_observation": {
+      "method_counts": {
+        "other": 36,
+        "item/started": 3,
+        "item/completed": 3,
+        "thread/tokenUsage/updated": 1,
+        "error": 1,
+        "turn/completed": 1
+      },
+      "item_counts": {
+        "userMessage": 2,
+        "reasoning": 2,
+        "agentMessage": 2
+      },
+      "server_error_codes": [
+        "sessionBudgetExceeded"
+      ],
+      "turn_statuses": [
+        "failed"
+      ]
+    }
+  },
+  "status": "received",
+  "grade": {
+    "status": "correct",
+    "correct": true,
+    "answer": "27",
+    "expected": "27",
+    "checks": [
+      "Opening balance: 153",
+      "Active T2: -76",
+      "Active T3: -79",
+      "Active T4: +29",
+      "Final balance: 27"
+    ],
+    "explanation": "The final balance is 27 after applying all transactions and voiding T1 once."
+  },
+  "elapsed_seconds": 4.4601
+}

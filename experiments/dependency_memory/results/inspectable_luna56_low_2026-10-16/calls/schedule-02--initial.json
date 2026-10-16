@@ -1,0 +1,63 @@
+{
+  "call_id": "schedule-02--initial",
+  "task_id": "schedule-02",
+  "stage": "initial",
+  "request": "{\"instruction\":\"Solve the supplied task. Return only JSON with answer and explanation. Give a brief explanation of the result in at most three sentences. Use only the supplied facts; do not call tools.\",\"task\":\"Choose non-overlapping jobs with maximum total value.\\nIntervals are [start, end): touching endpoints do not overlap.\\nBreak ties by the lexicographically smallest comma-separated sorted ID list.\\nA: [7, 11), value 3\\nB: [4, 6), value 3\\nC: [2, 5), value 12\\nD: [5, 6), value 9\\nE: [5, 6), value 3\\nReturn only sorted IDs in answer, for example \\\"A,C\\\".\"}",
+  "started_utc": "2026-10-16T17:10:00.159513+00:00",
+  "text": "{\"answer\":\"A,C,D\",\"explanation\":\"The maximum total value is 24 from C, D, and A; their intervals do not overlap because C ends at 5 and D starts at 5.\"}",
+  "usage": {
+    "input_tokens": 2667,
+    "cached_input": 0,
+    "output": 143,
+    "reasoning": 87
+  },
+  "metadata": {
+    "requested_model": "gpt-5.6-luna",
+    "session_model": "gpt-5.6-luna",
+    "effort": "low",
+    "immutable_model_revision": null,
+    "mcp_inventory": {
+      "server_count": 1,
+      "disabled_server_count": 1,
+      "tool_count": 0,
+      "resource_count": 0,
+      "resource_template_count": 0,
+      "complete_inventory": true
+    },
+    "protocol_observation": {
+      "method_counts": {
+        "other": 54,
+        "item/started": 3,
+        "item/completed": 3,
+        "thread/tokenUsage/updated": 1,
+        "error": 1,
+        "turn/completed": 1
+      },
+      "item_counts": {
+        "userMessage": 2,
+        "reasoning": 2,
+        "agentMessage": 2
+      },
+      "server_error_codes": [
+        "sessionBudgetExceeded"
+      ],
+      "turn_statuses": [
+        "failed"
+      ]
+    }
+  },
+  "status": "received",
+  "grade": {
+    "status": "correct",
+    "correct": true,
+    "answer": "A,C,D",
+    "expected": "A,C,D",
+    "checks": [
+      "Enumerated 14 feasible subsets.",
+      "Maximum value: 24",
+      "Lexicographically first optimal set: A,C,D"
+    ],
+    "explanation": "The maximum total value is 24 from C, D, and A; their intervals do not overlap because C ends at 5 and D starts at 5."
+  },
+  "elapsed_seconds": 4.2605
+}

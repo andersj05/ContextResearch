@@ -104,7 +104,7 @@ function renderRun() {
       ${metric("TASKS IN COHORT", num(a.tasks), "3 short problem families")}
       ${metric("INITIAL ANSWERS CORRECT", a.initial_known ? `${num(a.initial_correct)} <small>/ ${num(a.initial_known)}</small>` : "—", `${num(a.initial_known)} known · ${num(a.initial_invalid)} invalid`)}
       ${metric("REPAIR COMPARISONS", num(a.eligible), "Eligible wrong initial answers")}
-      ${metric("RECORDED CALLS", `${num(a.known_calls)} <small>/ ${num(a.admitted_calls)}</small>`, `${num(a.unknown_calls)} unknown · cap ${num(run.max_calls)}`)}
+      ${metric("RECORDED CALLS", `${num(a.known_calls)} <small>/ ${num(a.admitted_calls)}</small>`, `${num(a.unknown_calls)} ${run.status === "running" ? "awaiting reply" : "unknown"} · cap ${num(run.max_calls)}`)}
     </div>
     <div class="section-tabs" role="tablist" aria-label="Run views">${[["tasks", "Tasks"], ["protocol", "Protocol"], ["details", "Run details"]].map(([key, label]) => `<button role="tab" aria-selected="${state.tab === key}" class="${state.tab === key ? "active" : ""}" data-tab="${key}">${label}</button>`).join("")}</div>
     <div id="run-content"></div>`;
@@ -131,7 +131,7 @@ function renderRunContent() {
       ${detail("Run ID", run.id)}${detail("Requested model", `${run.model} · ${run.effort} reasoning`)}${detail("Evidence", run.evidence_kind === "fixture" ? "Synthetic software fixture · zero model calls" : "Model allocation · preserve missing outcomes")}
       ${detail("Task seed", run.seed)}${detail("Provider revision", "Unavailable; not pinned")}${detail("Client", run.client.client_version || "Not used for fixture")}
       ${detail("Recorded input tokens", `${num(a.usage.input_tokens)} total, including ${num(a.usage.cached_input)} cached`)}${detail("Recorded output tokens", `${num(a.usage.output)} total, including ${num(a.usage.reasoning)} reasoning`)}
-      ${detail("Usage coverage", run.evidence_kind === "fixture" ? "Synthetic counters only; no model usage" : `${num(a.known_calls)} received calls metered; ${num(a.unknown_calls)} unknown admissions have unmeasured usage`)}
+      ${detail("Usage coverage", run.evidence_kind === "fixture" ? "Synthetic counters only; no model usage" : `${num(a.known_calls)} received calls metered; ${num(a.unknown_calls)} admissions have unmeasured usage`)}
       ${detail("Summed call time", `${a.elapsed_call_seconds.toFixed(2)} seconds`)}${detail("Actual charges", "Unavailable; subscription usage is not API dollars")}
       ${detail("Complete-pair results", `${a.paired.keep_wins} keep wins · ${a.paired.remove_wins} remove wins · ${a.paired.both_correct} both correct · ${a.paired.both_wrong} both wrong · ${a.paired.incomplete} incomplete`)}
       ${detail("Repeated wrong answer", `Keep ${repeated("keep")} · remove ${repeated("remove")} valid received corrections repeat the initial answer`)}
@@ -320,5 +320,9 @@ document.addEventListener("keydown", event => {
 });
 $("#refresh").addEventListener("click",()=>load(true));
 window.addEventListener("hashchange",()=>{stopPlayback();state.step=0;renderRoute();});
-setInterval(()=>{if(state.run?.status === "running" && !state.timer && !document.hidden) load();},5000);
+setInterval(()=>{
+  const parts = route();
+  if (state.run?.status === "running" && parts[0] === "runs" && !parts.includes("task") &&
+      !["INPUT", "SELECT"].includes(document.activeElement?.tagName) && !document.hidden) load();
+},5000);
 load();

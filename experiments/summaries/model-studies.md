@@ -24,6 +24,22 @@ Protocol: [experiments/dependency_memory/inspectable_repair/PROTOCOL.md](../depe
 
 Saved results: [experiments/dependency_memory/results/inspectable_gpt55_2026-10-16](../dependency_memory/results/inspectable_gpt55_2026-10-16).
 
+## inspectable-luna56-low
+
+**Inspectable GPT-5.6 Luna low pilot** — 2026-10-16 · completed
+
+The fixed 24-task GPT-5.6 Luna low pilot completes 30 received calls with zero unknowns. Initial accuracy is 21/24; three eligible mistakes yield keep 3/3 and remove 2/3, with one keep-only success and two ties. All receipts and prompt-derived grades agree; replay is available locally.
+
+**Limits:** Three related authored failure pairs are descriptive, not a general effect. Both tasks and model/effort differ from older Luna 6 medium studies. Provider revision and actual subscription debit unavailable. The stopped GPT-5.5 attempt and synthetic fixture remain separate.
+
+Read first: [experiments/dependency_memory/results/inspectable_luna56_low_2026-10-16/README.md](../dependency_memory/results/inspectable_luna56_low_2026-10-16/README.md).
+
+Implementation: [experiments/dependency_memory/inspectable_repair](../dependency_memory/inspectable_repair).
+
+Protocol: [experiments/dependency_memory/inspectable_repair/PROTOCOL_LUNA56.md](../dependency_memory/inspectable_repair/PROTOCOL_LUNA56.md).
+
+Saved results: [experiments/dependency_memory/results/inspectable_luna56_low_2026-10-16](../dependency_memory/results/inspectable_luna56_low_2026-10-16).
+
 ## rollback-patch-v9
 
 **Fact-preserving patch rollback factorial** — 2026-10-13 · completed
