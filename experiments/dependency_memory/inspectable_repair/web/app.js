@@ -3,7 +3,7 @@
 const $ = (query, root = document) => root.querySelector(query);
 const main = $("#content");
 const state = {runs: [], studies: [], run: null, errors: [], step: 0, timer: null, speed: 2200,
-  tab: "tasks", search: "", family: "all", outcome: "all", librarySearch: "", category: "all", routeVersion: 0};
+  tab: "tasks", search: "", family: "all", level: "all", outcome: "all", librarySearch: "", category: "all", routeVersion: 0};
 const stepNames = ["Task", "Initial answer", "Feedback", "Keep attempt", "Remove attempt", "Compare"];
 const categoryNames = {model: "Model study", math: "Mathematical check", offline: "Offline diagnostic", planned: "Prepared study", support: "Infrastructure"};
 const escape = value => String(value ?? "").replace(/[&<>"']/g, char => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[char]));
@@ -101,7 +101,7 @@ function renderRun() {
     <div class="panel run-bar"><label for="run-select">Experiment</label><select id="run-select">${state.runs.map(r => `<option value="${escape(r.id)}" ${r.id === run.id ? "selected" : ""}>${escape(r.title)}${r.evidence_kind === "fixture" ? " [fixture]" : ""}</option>`).join("")}</select><div class="run-meta">${badge(run.status)}${badge(run.evidence_kind)}<span class="small muted">${date(run.created_utc)}</span></div></div>
     ${runNotice(run)}${state.errors.map(e => `<div class="notice">${escape(e.id)}: ${escape(e.error)}</div>`).join("")}
     <div class="metrics">
-      ${metric("TASKS IN COHORT", num(a.tasks), "3 short problem families")}
+      ${metric("TASKS IN COHORT", num(a.tasks), `${new Set(run.tasks.map(t => t.family)).size} problem families${run.suite === "math-v1" ? " · 3 difficulty levels" : ""}`)}
       ${metric("INITIAL ANSWERS CORRECT", a.initial_known ? `${num(a.initial_correct)} <small>/ ${num(a.initial_known)}</small>` : "—", `${num(a.initial_known)} known · ${num(a.initial_invalid)} invalid`)}
       ${metric("REPAIR COMPARISONS", num(a.eligible), "Eligible wrong initial answers")}
       ${metric("RECORDED CALLS", `${num(a.known_calls)} <small>/ ${num(a.admitted_calls)}</small>`, `${num(a.unknown_calls)} ${run.status === "running" ? "awaiting reply" : "unknown"} · cap ${num(run.max_calls)}`)}
@@ -139,15 +139,27 @@ function renderRunContent() {
       ${detail("Source fingerprint", run.source_sha256)}</dl></div><div class="panel prose spacer-top"><h2>Interpretation limits</h2>${run.limitations.map(s => `<p>${escape(s)}</p>`).join("")}</div>`;
     return;
   }
-  target.innerHTML = `<section class="panel"><div class="panel-header"><div><h2>Task results</h2><p>Select a task to replay its recorded steps.</p></div><div class="filters"><input id="task-search" type="search" aria-label="Search tasks" placeholder="Search tasks…" value="${escape(state.search)}"><select id="family-filter" aria-label="Filter by family"><option value="all">All families</option>${["ledger", "schedule", "dependencies"].map(f => `<option value="${f}" ${state.family === f ? "selected" : ""}>${familyName(f)}</option>`).join("")}</select><select id="outcome-filter" aria-label="Filter by outcome">${[["all", "All outcomes"], ["incorrect", "Needs repair"], ["correct", "Initially correct"], ["unknown", "Unknown reply"], ["not_run", "Not run"]].map(([v,l]) => `<option value="${v}" ${state.outcome === v ? "selected" : ""}>${l}</option>`).join("")}</select></div></div><div id="task-table"></div></section>`;
+  target.innerHTML = `${difficultyOverview(run)}<section class="panel"><div class="panel-header"><div><h2>Task results</h2><p>Select a task to replay its recorded steps.</p></div><div class="filters"><input id="task-search" type="search" aria-label="Search tasks" placeholder="Search tasks…" value="${escape(state.search)}"><select id="family-filter" aria-label="Filter by family"><option value="all">All families</option>${[...new Set(run.tasks.map(t => t.family))].map(f => `<option value="${f}" ${state.family === f ? "selected" : ""}>${familyName(f)}</option>`).join("")}</select>${run.suite === "math-v1" ? `<select id="level-filter" aria-label="Filter by difficulty"><option value="all">All levels</option>${["Core","Stretch","Challenge"].map(level => `<option value="${level}" ${state.level === level ? "selected" : ""}>${level}</option>`).join("")}</select>` : ""}<select id="outcome-filter" aria-label="Filter by outcome">${[["all", "All outcomes"], ["incorrect", "Needs repair"], ["correct", "Initially correct"], ["unknown", "Unknown reply"], ["not_run", "Not run"]].map(([v,l]) => `<option value="${v}" ${state.outcome === v ? "selected" : ""}>${l}</option>`).join("")}</select></div></div><div id="task-table"></div></section>`;
   renderTaskTable();
 }
 
-function familyName(family) {return {ledger: "Ledger", schedule: "Scheduling", dependencies: "Dependencies"}[family] || family;}
+function familyName(family) {return {ledger: "Ledger", schedule: "Scheduling", dependencies: "Dependencies", paths: "Lattice paths", subsets: "Modular counting", probability: "Conditional probability", necklaces: "Rotational colorings"}[family] || family;}
 function detail(label, value) {return `<dt>${escape(label)}</dt><dd>${escape(value)}</dd>`;}
+
+function difficultyOverview(run) {
+  if (run.suite !== "math-v1") return "";
+  const levels = ["Core", "Stretch", "Challenge"];
+  const score = tasks => {
+    const known = tasks.filter(t => t.steps.initial.status === "received");
+    const correct = known.filter(t => t.steps.initial.grade?.correct).length;
+    return known.length ? `<strong>${correct} / ${known.length}</strong>${known.length < tasks.length ? ` <span class="muted small">of ${tasks.length} tasks</span>` : ""}` : `<span class="muted">Awaiting results</span>`;
+  };
+  return `<section class="panel difficulty-overview"><div class="panel-header"><div><h2>Accuracy by difficulty</h2><p>Initial answers correct. Two tasks per cell; levels are authored, not a measured ability scale.</p></div></div><div class="table-wrap"><table><thead><tr><th>Problem family</th>${levels.map(l => `<th>${l}</th>`).join("")}<th>Total</th></tr></thead><tbody>${[...new Set(run.tasks.map(t => t.family))].map(f => `<tr><td>${familyName(f)}</td>${levels.map(l => `<td>${score(run.tasks.filter(t => t.family === f && t.difficulty === l))}</td>`).join("")}<td>${score(run.tasks.filter(t => t.family === f))}</td></tr>`).join("")}<tr><td><strong>All families</strong></td>${levels.map(l => `<td>${score(run.tasks.filter(t => t.difficulty === l))}</td>`).join("")}<td>${score(run.tasks)}</td></tr></tbody></table></div></section>`;
+}
 
 function renderTaskTable() {
   const rows = state.run.tasks.filter(t => (state.family === "all" || t.family === state.family) &&
+    (state.level === "all" || t.difficulty === state.level) &&
     (state.outcome === "all" || stepStatus(t.steps.initial) === state.outcome) &&
     `${t.title} ${t.id} ${t.prompt}`.toLowerCase().includes(state.search.toLowerCase()));
   $("#task-table").innerHTML = rows.length ? `<div class="table-wrap"><table><thead><tr><th>Task</th><th>Initial answer</th><th>Keep attempt</th><th>Remove attempt</th><th><span class="small">Replay</span></th></tr></thead><tbody>${rows.map(t => `<tr><td><a class="task-link" href="${taskURL(state.run.id,t.id)}"><strong>${escape(t.title)}</strong><div class="subline">${escape(t.id)} · ${familyName(t.family)}</div></a></td><td>${badge(stepStatus(t.steps.initial))}</td><td>${badge(stepStatus(t.steps.keep))}</td><td>${badge(stepStatus(t.steps.remove))}</td><td><a class="button small" href="${taskURL(state.run.id,t.id)}" aria-label="Replay ${escape(t.title)}">View →</a></td></tr>`).join("")}</tbody></table></div><div class="table-footer">${rows.length} of ${state.run.tasks.length} tasks · Repair is scheduled only after a valid wrong initial answer.</div>` : `<div class="empty"><h2>No matching tasks</h2><p>Try a different search or filter.</p><button class="button spacer-top" data-action="clear-filters">Clear filters</button></div>`;
@@ -292,7 +304,7 @@ document.addEventListener("click", event => {
   if (action === "prev-step") {stopPlayback();advance(-1);}
   if (action === "next-step") {stopPlayback();advance(1);}
   if (action === "play") togglePlay();
-  if (action === "clear-filters") {state.search="";state.family="all";state.outcome="all";renderRunContent();}
+  if (action === "clear-filters") {state.search="";state.family="all";state.level="all";state.outcome="all";renderRunContent();}
   if (action === "export") {
     const url=URL.createObjectURL(new Blob([JSON.stringify(state.run,null,2)],{type:"application/json"}));
     const anchor=document.createElement("a");anchor.href=url;anchor.download=state.run.id+".json";anchor.click();
@@ -305,7 +317,8 @@ document.addEventListener("input", event => {
 });
 document.addEventListener("change", event => {
   const {id,value}=event.target;
-  if (id === "run-select") {state.tab="tasks";state.search="";state.family="all";state.outcome="all";location.hash=runURL(value);}
+  if (id === "run-select") {state.tab="tasks";state.search="";state.family="all";state.level="all";state.outcome="all";location.hash=runURL(value);}
+  if (id === "level-filter") {state.level=value;renderTaskTable();}
   if (id === "family-filter") {state.family=value;renderTaskTable();}
   if (id === "outcome-filter") {state.outcome=value;renderTaskTable();}
   if (id === "category-filter") {state.category=value;renderStudyList();}

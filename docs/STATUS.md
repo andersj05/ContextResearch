@@ -1,5 +1,11 @@
 # Current research status
 
+October 16 math update: a [new fixed text-only ladder](../experiments/dependency_memory/inspectable_repair/PROTOCOL_MATH.md)
+implements 24 math and abstract reasoning tasks across four families and three
+levels, keeping GPT-5.6 Luna low. Thirty focused offline tests and six client
+preflight probes pass. Live collection is pending; earlier results stay sealed.
+The dashboard now compares accuracy by family and difficulty.
+
 October 16: the [inspectable repair lab](../experiments/dependency_memory/inspectable_repair/README.md)
 and local dashboard are implemented. The user-selected [GPT-5.6 Luna low pilot](../experiments/dependency_memory/results/inspectable_luna56_low_2026-10-16/README.md)
 completed all 24 short tasks with 30 received calls and zero unknowns: initial

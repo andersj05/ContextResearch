@@ -5,6 +5,20 @@
 Generated from [registry.csv](../registry.csv); original reports and frozen
 contracts remain authoritative. Summaries describe the dated study scope.
 
+## inspectable-math-v1
+
+**Math and abstract reasoning ladder** — 2026-10-16 · prepared
+
+A fixed 24-task text-only ladder uses four exact math families, three difficulty levels and GPT-5.6 Luna low. Independent prompt-derived checks and replay integration are implemented; live results are not yet collected.
+
+**Limits:** Development design follows the earlier 21/24 simple-task pilot. Authored levels do not guarantee monotonic difficulty. No held-out or general repair-effect claim.
+
+Read first: [experiments/dependency_memory/inspectable_repair/README.md](../dependency_memory/inspectable_repair/README.md).
+
+Implementation: [experiments/dependency_memory/inspectable_repair](../dependency_memory/inspectable_repair).
+
+Protocol: [experiments/dependency_memory/inspectable_repair/PROTOCOL_MATH.md](../dependency_memory/inspectable_repair/PROTOCOL_MATH.md).
+
 ## rollback-pilot
 
 **Luna rollback experiment design and review** — 2026-10-08 · prepared

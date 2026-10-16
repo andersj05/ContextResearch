@@ -1,6 +1,12 @@
 # Inspectable repair lab
 
 Small, readable tasks with exact graders and a local run-replay dashboard.
+The new [math-v1 protocol](PROTOCOL_MATH.md) defines a harder, text-only ladder:
+24 problems across lattice paths, modular counting, conditional probability
+and rotational colorings. Core, Stretch and Challenge each contain eight tasks.
+No model tools or code execution are part of these problems. The dashboard
+shows a family-by-level accuracy table and a difficulty filter.
+
 The current user-selected configuration is **GPT-5.6 Luna, low reasoning**,
 using the existing subscription. See its [protocol](PROTOCOL_LUNA56.md) for
 the information boundary and fixed budget. The original [GPT-5.5 protocol](PROTOCOL.md)
@@ -22,9 +28,10 @@ Commands for a **new**, separately allocated run from the repository root
 
 ```powershell
 python -m experiments.dependency_memory.inspectable_repair preflight --output tmp/inspectable-new-preflight.json
-python -m experiments.dependency_memory.inspectable_repair prepare --output experiments/dependency_memory/results/inspectable_new_allocation --preflight tmp/inspectable-new-preflight.json
+python -m experiments.dependency_memory.inspectable_repair prepare --suite math-v1 --output experiments/dependency_memory/results/inspectable_new_allocation --preflight tmp/inspectable-new-preflight.json
 python -m experiments.dependency_memory.inspectable_repair run --run experiments/dependency_memory/results/inspectable_new_allocation
 python -m experiments.dependency_memory.inspectable_repair verify --run experiments/dependency_memory/results/inspectable_new_allocation
+python -m experiments.dependency_memory.inspectable_repair.math_audit --run experiments/dependency_memory/results/inspectable_new_allocation --output tmp/math-independent-audit.json
 python -m experiments.dependency_memory.inspectable_repair serve
 ```
 
@@ -34,6 +41,10 @@ in the study library; new inspectable runs support full step-by-step replay.
 The model's short explanation is self-reported and is not private reasoning.
 
 `prepare --fixture` creates a clearly labeled deterministic software fixture.
+Add `--suite math-v1` for the new ladder; the default `repair-v1` remains the
+original three-family suite. Old manifests without a suite tag retain that
+original interpretation. The math allocation always has six tasks per family;
+it cannot silently shrink or expand a difficulty cell.
 Fixture runs do not need sign-in or make network requests. Live runs use the
 existing Codex subscription and refuse fallback or an already started run.
 No API keys are needed. Raw account/credential data are never saved.
@@ -48,7 +59,7 @@ portable JSON view of the selected run. Refresh reloads saved disk results.
 Focused offline checks:
 
 ```powershell
-python -m unittest experiments.dependency_memory.inspectable_repair.test_lab experiments.dependency_memory.inspectable_repair.test_server -v
+python -m unittest experiments.dependency_memory.inspectable_repair.test_math experiments.dependency_memory.inspectable_repair.test_lab experiments.dependency_memory.inspectable_repair.test_server -v
 ```
 
 For the complete repository suite, both import roots are needed by its older

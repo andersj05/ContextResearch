@@ -7,10 +7,18 @@ import sys
 import time
 
 from ..rollback_pilot.records import digest, strict_loads, wire
-from . import client, tasks
+from . import client, tasks, math_tasks
 
 ROOT = Path(__file__).resolve().parents[3]
 PROTOCOL = Path(__file__).with_name("PROTOCOL_LUNA56.md")
+
+
+def task_suite(name="repair-v1"):
+    if name == "repair-v1":
+        return tasks
+    if name == math_tasks.SUITE:
+        return math_tasks
+    raise ValueError("Unknown benchmark suite: " + str(name))
 
 
 def now():
@@ -47,8 +55,10 @@ def append(path, value):
         os.fsync(stream.fileno())
 
 
-def source_bindings():
-    files = {Path(__file__).resolve(), PROTOCOL.resolve()}
+def source_bindings(protocol=PROTOCOL):
+    files = {Path(__file__).resolve(), protocol.resolve()}
+    if protocol.name == "PROTOCOL_MATH.md":
+        files.add(Path(__file__).with_name("math_audit.py").resolve())
     for name, module in list(sys.modules.items()):
         if name.startswith("experiments.dependency_memory") and getattr(module, "__file__", None):
             path = Path(module.__file__).resolve()
@@ -57,7 +67,7 @@ def source_bindings():
     return {path.relative_to(ROOT).as_posix(): digest(path.read_bytes()) for path in sorted(files)}
 
 
-def prepare(folder, *, checked=None, fixture=False, seed=20261016, per_family=8):
+def prepare(folder, *, checked=None, fixture=False, seed=None, per_family=None, suite="repair-v1"):
     folder = Path(folder)
     if folder.exists():
         raise ValueError("A frozen allocation needs a new directory")
@@ -65,14 +75,19 @@ def prepare(folder, *, checked=None, fixture=False, seed=20261016, per_family=8)
         raise ValueError("Live allocation requires preflight")
     if not fixture and (checked.get("model") != client.MODEL or checked.get("effort") != client.EFFORT or checked.get("model_listed") is not True):
         raise ValueError("Preflight must match the selected model and reasoning effort")
-    cohort = tasks.generate(seed, per_family)
-    bindings = source_bindings()
-    manifest = {"schema_version": 1, "id": folder.name, "title": "Inspectable repair · GPT-5.6 Luna · low" if not fixture else "Replay walkthrough · synthetic fixture",
+    engine = task_suite(suite)
+    seed = seed if seed is not None else (math_tasks.SEED if suite == math_tasks.SUITE else 20261016)
+    per_family = per_family if per_family is not None else (6 if suite == math_tasks.SUITE else 8)
+    protocol = Path(__file__).with_name("PROTOCOL_MATH.md") if suite == math_tasks.SUITE else PROTOCOL
+    cohort = engine.generate(seed, per_family)
+    bindings = source_bindings(protocol)
+    title = "Math & abstract reasoning" if suite == math_tasks.SUITE else "Inspectable repair"
+    manifest = {"schema_version": 1, "suite": suite, "id": folder.name, "title": title + (" · GPT-5.6 Luna · low" if not fixture else " · synthetic fixture"),
                 "created_utc": now(), "evidence_kind": "fixture" if fixture else "model", "model": client.MODEL,
                 "effort": client.EFFORT, "immutable_model_revision": None, "seed": seed,
                 "task_count": len(cohort), "max_calls": 3*len(cohort), "workers": 1, "tasks": cohort,
                 "tasks_sha256": digest(wire(cohort)), "source_bindings": bindings, "preflight": checked,
-                "protocol": PROTOCOL.read_text(encoding="utf-8"),
+                "protocol": protocol.read_text(encoding="utf-8"),
                 "limitations": ["Small authored development cohort; no population-effect or equivalence claim.",
                                 "Brief explanations are model outputs, not private reasoning.",
                                 "Provider revision and sampling seed are unavailable; subscription dollars are unmeasured."]}
@@ -150,6 +165,7 @@ def analyze(manifest, calls, events):
 def view(folder):
     folder = Path(folder)
     manifest, calls, events = read(folder / "manifest.json"), receipts(folder), journal(folder)
+    engine = task_suite(manifest.get("suite", "repair-v1"))
     status = "prepared"
     for event in events:
         if event["type"] == "started":
@@ -163,11 +179,12 @@ def view(folder):
         for stage in ("initial", "keep", "remove"):
             identity = task["id"] + "--" + stage
             steps[stage] = calls.get(identity) or {"status": "pending" if identity in admitted_ids else "not_run"}
-        rows.append({**task, "expected": tasks.oracle(task)[0], "checks": tasks.oracle(task)[1], "steps": steps})
+        expected, checks = engine.oracle(task)
+        rows.append({**task, "expected": expected, "checks": checks, "steps": steps})
     # Only safe client metadata is exposed to the browser, never account details.
     preflight = manifest.get("preflight") or {}
     return {**{key: manifest[key] for key in ("id", "title", "created_utc", "evidence_kind", "model", "effort", "seed", "max_calls", "limitations", "protocol")},
-            "status": status, "tasks": rows, "analysis": analyze(manifest, calls, events),
+            "suite": manifest.get("suite", "repair-v1"), "status": status, "tasks": rows, "analysis": analyze(manifest, calls, events),
             "client": {k: preflight.get(k) for k in ("client_version", "executable_sha256", "model_listed", "audit_passed")},
             "source_sha256": digest(wire(manifest["source_bindings"])), "events": events}
 
@@ -180,9 +197,13 @@ class FixtureTransport:
     def generate(self, text):
         payload = strict_loads(text)
         task = self.cohort[payload["task"]]
-        expected, _ = tasks.oracle(task)
         repair = "feedback" in payload
         is_keep = payload.get("failed_attempt") is not None
+        if task.get("suite") == math_tasks.SUITE:
+            answer = math_tasks.fixture_answer(task, repair, is_keep)
+            return {"text": wire({"answer": answer, "explanation": "Scripted math software fixture; not a model response."}),
+                    "usage": {"input_tokens": 0, "cached_input": 0, "output": 0, "reasoning": 0}, "metadata": {"synthetic": True}}
+        expected, _ = tasks.oracle(task)
         # Synthetic contrast exercises wins in both directions, ties and errors.
         correct = repair and (task["family"] == "dependencies" or (task["family"] == "ledger") == is_keep)
         wrong = {"ledger": str(int(expected)+1) if task["family"] == "ledger" else "0",
@@ -195,6 +216,7 @@ class FixtureTransport:
 def run(folder, transport=None):
     folder = Path(folder)
     manifest = check_bundle(folder, current=True)
+    engine = task_suite(manifest.get("suite", "repair-v1"))
     if (folder / "run.lock").exists() or journal(folder):
         raise ValueError("Allocation already started; recorded replay only. Never retry an admitted identity.")
     with (folder / "run.lock").open("x", encoding="utf-8") as lock:
@@ -207,7 +229,7 @@ def run(folder, transport=None):
 
     def call(task, stage, failed_text=None):
         nonlocal admitted
-        identity, text = task["id"] + "--" + stage, tasks.render(task, stage, failed_text)
+        identity, text = task["id"] + "--" + stage, engine.render(task, stage, failed_text)
         if admitted >= manifest["max_calls"]:
             raise ValueError("Allocation cap reached")
         append(events_path, {"type": "admitted", "call_id": identity, "request_sha256": digest(text), "at": now()})
@@ -217,7 +239,7 @@ def run(folder, transport=None):
         result = {"call_id": identity, "task_id": task["id"], "stage": stage, "request": text, "started_utc": now()}
         try:
             response = transport.generate(text)
-            result.update(response, status="received", grade=tasks.grade(task, response["text"]))
+            result.update(response, status="received", grade=engine.grade(task, response["text"]))
         except Exception as error:
             # Error messages from transports are never copied into public logs.
             # The protocol wrapper emits allowlisted metadata only.
@@ -260,6 +282,7 @@ def run(folder, transport=None):
 def verify(folder):
     folder = Path(folder)
     manifest = check_bundle(folder)
+    engine = task_suite(manifest.get("suite", "repair-v1"))
     calls, events = receipts(folder), journal(folder)
     admissions, completions = {}, {}
     for event in events:
@@ -283,12 +306,12 @@ def verify(folder):
         prefix = calls.get(task["id"] + "--initial")
         if receipt["stage"] != "initial" and (not prefix or prefix.get("grade", {}).get("status") != "incorrect"):
             raise ValueError("Ineligible repair")
-        expected_request = tasks.render(task, receipt["stage"], prefix["text"] if receipt["stage"] != "initial" else None)
+        expected_request = engine.render(task, receipt["stage"], prefix["text"] if receipt["stage"] != "initial" else None)
         if receipt["request"] != expected_request or digest(expected_request) != admissions[identity]["request_sha256"]:
             raise ValueError("Actor request differs from frozen treatment")
         if receipt["status"] != completions[identity]["type"] or digest((folder / "calls" / (identity + ".json")).read_bytes()) != completions[identity]["receipt_sha256"]:
             raise ValueError("Receipt integrity failed")
-        if receipt["status"] == "received" and tasks.grade(task, receipt["text"]) != receipt["grade"]:
+        if receipt["status"] == "received" and engine.grade(task, receipt["text"]) != receipt["grade"]:
             raise ValueError("Independent regrading disagrees")
     if events and events[-1]["type"] == "completed":
         for task in cohort.values():

@@ -2225,3 +2225,17 @@ has separately pinned namespace/tool hashes and the same empty MCP inventory,
 fresh-thread boundary and no-retry rule. Relative to older Luna 6 medium
 results, both model and effort change. This is a readable calibration pilot,
 not a causal model-family comparison. See the [selected protocol](../experiments/dependency_memory/inspectable_repair/PROTOCOL_LUNA56.md).
+
+
+## October 16, 2026 — User-requested harder text-only mathematics
+
+The user requests a new math and abstract reasoning benchmark after observing
+the simple pilot. Keep GPT-5.6 Luna low and the existing subscription. Freeze
+a separate 24-task ladder with four families and three authored levels before
+any live answer, with a 72-admission ceiling. This explicitly supersedes the
+earlier no-complexity-expansion choice for a new version only; prior cohorts
+remain sealed. Compare every planned difficulty cell without replacing tasks
+after outcomes. Exact final answers and short explanations make runs readable;
+no model tool execution is required. Independent prompt-derived counts check
+the graders. The dashboard shows family/level accuracy and recorded outputs.
+See the [math-v1 protocol](../experiments/dependency_memory/inspectable_repair/PROTOCOL_MATH.md).

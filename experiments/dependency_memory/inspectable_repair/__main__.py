@@ -15,7 +15,8 @@ def main():
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--preflight", type=Path)
     p.add_argument("--fixture", action="store_true")
-    p.add_argument("--per-family", type=int, default=8)
+    p.add_argument("--per-family", type=int)
+    p.add_argument("--suite", choices=("repair-v1", "math-v1"), default="repair-v1")
     for name in ("run", "verify"):
         p = commands.add_parser(name)
         p.add_argument("--run", type=Path, required=True)
@@ -28,7 +29,7 @@ def main():
         print(json.dumps({"passed": True, "output": str(args.output), "model_listed": result["model_listed"]}))
     elif args.command == "prepare":
         result = runner.prepare(args.output, checked=runner.read(args.preflight) if args.preflight else None,
-                                fixture=args.fixture, per_family=args.per_family)
+                                fixture=args.fixture, per_family=args.per_family, suite=args.suite)
         print(json.dumps({"id": result["id"], "tasks": result["task_count"], "max_calls": result["max_calls"]}))
     elif args.command == "run":
         print(json.dumps(runner.run(args.run), indent=2))
