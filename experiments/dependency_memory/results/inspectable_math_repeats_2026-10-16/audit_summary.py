@@ -88,6 +88,6 @@ def audit(folder):
 if __name__=="__main__":
     folder=Path(__file__).resolve().parent
     result=audit(folder)
-    with (folder/"summary_audit.json").open("x",encoding="utf-8") as stream:
+    with (folder/"summary_audit.json").open("x",encoding="utf-8",newline="\n") as stream:
         json.dump(result,stream,indent=2);stream.write("\n")
     print(json.dumps({k:v for k,v in result.items() if k not in {"units","groups"}},indent=2))

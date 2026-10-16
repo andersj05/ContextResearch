@@ -15,8 +15,10 @@ samples are not independent new tasks. No pooled independent-pair p-value,
 new-task generalization or native-compaction benefit is claimed. The
 [dashboard](../experiments/dependency_memory/inspectable_repair/README.md) shows
 family and original-task summaries, repeat rounds and all 102 paired replays.
-The broader offline regression checks are running; the 44 focused pre-live
-checks passed after documented sandbox-only rechecks.
+The complete offline suite passes: **1,085 passes and 14 skips** across 1,099
+unique tests, with no failures or errors. Scientific validation passes 259
+categories; browser checks and the 48-source paper preview also pass. The
+44 focused pre-live checks passed after documented sandbox-only rechecks.
 
 The [parent 120-task batch](../experiments/dependency_memory/results/inspectable_math_batch_2026-10-16/README.md)
 remains separate: 65/120 correct initials, keep 17/55 versus remove 20/55,

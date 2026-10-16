@@ -158,8 +158,12 @@ subscription debit and dollar cost are unavailable; no API billing was used.
 - [Focused pre-live checks](pre_live_validation.json): 44 distinct tests passed
   after documented sandbox-only filesystem and localhost rechecks.
 
-The broader offline repository checks are still running. Their results will
-be added after completion.
+The [full offline suite](offline_validation.json) passes: **1,085 passed,
+14 skipped, zero failures or errors**, across 1,099 unique test IDs. The
+[scientific repository validator](scientific_validation.json) passes all 259
+check categories, and the paper preview builds with 48 cited sources.
+[Browser verification](browser_validation.json) confirms the completed
+comparison, task and round summaries, filters and historical-context replay.
 
 The local dashboard shows the new cohort, family comparison, original-task
 summaries, round summaries and all 102 recorded paired replays. Historical
