@@ -48,7 +48,7 @@ The fixed 120-task GPT-5.6 Luna low batch completed 230 received responses with 
 
 **Limits:** Exploratory authored expansion after pilot inspection; related templates and conditional failure selection limit generalization. Family difficulty is uneven, with paths contributing 29/55 failures. Prior cohorts are not pooled. Immutable provider revision and actual subscription debit unavailable; no equivalence or native-compaction claim.
 
-Read first: [experiments/dependency_memory/results/inspectable_math_batch_2026-10-16/README.md](../dependency_memory/results/inspectable_math_batch_2026-10-16/README.md); [experiments/dependency_memory/inspectable_math_batch/README.md](../dependency_memory/inspectable_math_batch/README.md).
+Read first: [experiments/dependency_memory/results/inspectable_math_batch_2026-10-16/README.md](../dependency_memory/results/inspectable_math_batch_2026-10-16/README.md); [research/MATH_REPAIR_BREAKDOWN_2026-10-16.md](../../research/MATH_REPAIR_BREAKDOWN_2026-10-16.md); [experiments/dependency_memory/inspectable_math_batch/README.md](../dependency_memory/inspectable_math_batch/README.md).
 
 Implementation: [experiments/dependency_memory/inspectable_math_batch](../dependency_memory/inspectable_math_batch).
 

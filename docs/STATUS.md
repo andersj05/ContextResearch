@@ -13,6 +13,9 @@ arithmetic and concurrency checks pass. The [local dashboard](../experiments/dep
 shows the comparison, difficulty/family accuracy and every recorded output.
 Paths contribute 29/55 failures, so related authored families and conditional
 failure selection limit generalization. No native compaction benefit is measured.
+The [post hoc breakdown](../research/MATH_REPAIR_BREAKDOWN_2026-10-16.md) includes
+family-by-level repair counts and four independently checked output examples;
+it adds no model calls or change to the overall conclusion.
 
 The offline suite accounts for 1,092 unique tests: 1,078 passes and 14 optional
 skips after a documented recheck of one existing Windows file-access error.
