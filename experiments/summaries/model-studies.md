@@ -42,11 +42,11 @@ Saved results: [experiments/dependency_memory/results/inspectable_math_v1_2026-1
 
 ## inspectable-math-batch
 
-**Larger paired text-only mathematics batch** — 2026-10-16 · prepared
+**Larger paired text-only mathematics batch** — 2026-10-16 · completed
 
-Frozen 120-task batch, ten per family and difficulty cell, balanced repair order, 360-admission ceiling and four workers. All 120 oracle answers independently checked before dispatch; no live outcomes yet.
+The fixed 120-task GPT-5.6 Luna low batch completed 230 received responses with no unknowns. Initial accuracy 65/120. Fifty-five failures yield keep 17/55 and remove 20/55; nine keep-only versus twelve remove-only wins, exact paired p=0.663624. No clear retention advantage. All 230 grades independently verified; local dashboard provides comparison and replay.
 
-**Limits:** Exploratory authored expansion after pilot inspection; related templates and conditional failure eligibility limit generalization. Prior cohorts are not pooled. Missing outcomes remain missing; immutable provider revision and subscription debit unavailable.
+**Limits:** Exploratory authored expansion after pilot inspection; related templates and conditional failure selection limit generalization. Family difficulty is uneven, with paths contributing 29/55 failures. Prior cohorts are not pooled. Immutable provider revision and actual subscription debit unavailable; no equivalence or native-compaction claim.
 
 Read first: [experiments/dependency_memory/results/inspectable_math_batch_2026-10-16/README.md](../dependency_memory/results/inspectable_math_batch_2026-10-16/README.md); [experiments/dependency_memory/inspectable_math_batch/README.md](../dependency_memory/inspectable_math_batch/README.md).
 

@@ -40,6 +40,12 @@ Recorded replay makes no model calls. Existing frozen study reports are listed
 in the study library; new inspectable runs support full step-by-step replay.
 The model's short explanation is self-reported and is not private reasoning.
 
+The [larger 120-task math batch](../inspectable_math_batch/README.md) has its own
+frozen generator and four-worker runner. Its dashboard overview compares keep
+and remove on the same eligible failures, with paired wins/ties, exact-test
+context and missing-outcome bounds. The earlier pilot stays separate. All
+responses remain available through the existing task replay and input inspector.
+
 The October 16 math pilot has an [original phase](../results/inspectable_math_v1_2026-10-16/README.md)
 and a [continuation/report](../results/inspectable_math_v1_continuation_2026-10-16/README.md).
 An account-read interruption is preserved as unknown; only never-admitted

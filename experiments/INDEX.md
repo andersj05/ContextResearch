@@ -18,7 +18,7 @@ this catalog; see [scope and maintenance](README.md).
 |---|---|---|
 | [Inspectable GPT-5.5 repair lab](summaries/model-studies.md#inspectable-repair) | 2026-10-16 | closed-with-gaps |
 | [Math and abstract reasoning ladder](summaries/model-studies.md#inspectable-math-v1) | 2026-10-16 | closed-with-gaps |
-| [Larger paired text-only mathematics batch](summaries/model-studies.md#inspectable-math-batch) | 2026-10-16 | prepared |
+| [Larger paired text-only mathematics batch](summaries/model-studies.md#inspectable-math-batch) | 2026-10-16 | completed |
 | [Inspectable GPT-5.6 Luna low pilot](summaries/model-studies.md#inspectable-luna56-low) | 2026-10-16 | completed |
 | [Fact-preserving patch rollback factorial](summaries/model-studies.md#rollback-patch-v9) | 2026-10-13 | completed |
 | [Exploratory patch deletion and lesson factorial](summaries/model-studies.md#rollback-patch-v11) | 2026-10-13 | completed |
