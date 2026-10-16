@@ -1,7 +1,10 @@
 # Inspectable repair lab
 
-A small GPT-5.5 pilot with exact graders and a local run-replay dashboard.
-See the [frozen protocol](PROTOCOL.md) for the information boundary and budget.
+Small, readable tasks with exact graders and a local run-replay dashboard.
+The current user-selected configuration is **GPT-5.6 Luna, low reasoning**,
+using the existing subscription. See its [protocol](PROTOCOL_LUNA56.md) for
+the information boundary and fixed budget. The original [GPT-5.5 protocol](PROTOCOL.md)
+and stopped allocation remain preserved.
 
 October 16: the [first live allocation](../results/inspectable_gpt55_2026-10-16/README.md)
 stopped after one unknown provider response. The [synthetic walkthrough](../results/inspectable_fixture_2026-10-16/README.md)

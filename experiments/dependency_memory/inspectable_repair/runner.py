@@ -10,6 +10,7 @@ from ..rollback_pilot.records import digest, strict_loads, wire
 from . import client, tasks
 
 ROOT = Path(__file__).resolve().parents[3]
+PROTOCOL = Path(__file__).with_name("PROTOCOL_LUNA56.md")
 
 
 def now():
@@ -47,7 +48,7 @@ def append(path, value):
 
 
 def source_bindings():
-    files = {Path(__file__).resolve(), Path(__file__).with_name("PROTOCOL.md").resolve()}
+    files = {Path(__file__).resolve(), PROTOCOL.resolve()}
     for name, module in list(sys.modules.items()):
         if name.startswith("experiments.dependency_memory") and getattr(module, "__file__", None):
             path = Path(module.__file__).resolve()
@@ -62,14 +63,16 @@ def prepare(folder, *, checked=None, fixture=False, seed=20261016, per_family=8)
         raise ValueError("A frozen allocation needs a new directory")
     if not fixture and (not checked or checked.get("audit_passed") is not True):
         raise ValueError("Live allocation requires preflight")
+    if not fixture and (checked.get("model") != client.MODEL or checked.get("effort") != client.EFFORT or checked.get("model_listed") is not True):
+        raise ValueError("Preflight must match the selected model and reasoning effort")
     cohort = tasks.generate(seed, per_family)
     bindings = source_bindings()
-    manifest = {"schema_version": 1, "id": folder.name, "title": "Inspectable repair · GPT-5.5" if not fixture else "Replay walkthrough · synthetic fixture",
+    manifest = {"schema_version": 1, "id": folder.name, "title": "Inspectable repair · GPT-5.6 Luna · low" if not fixture else "Replay walkthrough · synthetic fixture",
                 "created_utc": now(), "evidence_kind": "fixture" if fixture else "model", "model": client.MODEL,
                 "effort": client.EFFORT, "immutable_model_revision": None, "seed": seed,
                 "task_count": len(cohort), "max_calls": 3*len(cohort), "workers": 1, "tasks": cohort,
                 "tasks_sha256": digest(wire(cohort)), "source_bindings": bindings, "preflight": checked,
-                "protocol": Path(__file__).with_name("PROTOCOL.md").read_text(encoding="utf-8"),
+                "protocol": PROTOCOL.read_text(encoding="utf-8"),
                 "limitations": ["Small authored development cohort; no population-effect or equivalence claim.",
                                 "Brief explanations are model outputs, not private reasoning.",
                                 "Provider revision and sampling seed are unavailable; subscription dollars are unmeasured."]}

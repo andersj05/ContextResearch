@@ -148,6 +148,13 @@ class RunTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "new directory"):
             runner.prepare(self.folder, fixture=True)
 
+    def test_old_model_or_effort_preflight_cannot_authorize_new_allocation(self):
+        for model, effort, listed in (("gpt-5.5", "medium", True), ("gpt-5.6-luna", "medium", True), ("gpt-5.6-luna", "low", False)):
+            destination = Path(self.temp.name) / "new_live_allocation"
+            with self.assertRaisesRegex(ValueError, "Preflight must match"):
+                runner.prepare(destination, checked={"audit_passed": True, "model": model, "effort": effort, "model_listed": listed})
+            self.assertFalse(destination.exists())
+
 
 if __name__ == "__main__":
     unittest.main()

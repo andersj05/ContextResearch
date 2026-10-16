@@ -1,4 +1,4 @@
-"""GPT-5.5 subscription adapter; no API key, fallback, or implicit retry."""
+"""GPT-5.6 Luna subscription adapter; no API key, fallback, or implicit retry."""
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import gzip
@@ -17,8 +17,8 @@ from ..rollback_parallel_v8.transport import executable_sha256
 from ..rollback_math_followup_v4.observe import collect, safe_reason
 from .tasks import SCHEMA
 
-MODEL = "gpt-5.5"
-EFFORT = "medium"
+MODEL = "gpt-5.6-luna"
+EFFORT = "low"
 MAX_REQUEST_BYTES = 32768
 
 
@@ -51,13 +51,16 @@ def inspect_thread(server, started, global_path, provider):
 
 def audit_payload(body, text, global_text):
     allowed = {"client_metadata", "include", "input", "model", "parallel_tool_calls", "prompt_cache_key",
-               "reasoning", "store", "stream", "text", "tool_choice", "tools"}
+               "reasoning", "store", "stream", "text", "tool_choice"}
     if set(body) - allowed or body.get("model") != MODEL:
         raise ValueError("Unexpected model or state channel")
-    if body.get("reasoning") != {"effort": EFFORT} or body.get("store") is not False or body.get("stream") is not True:
+    if body.get("reasoning") != {"effort": EFFORT, "context": "all_turns"} or body.get("store") is not False or body.get("stream") is not True:
         raise ValueError("Unexpected reasoning/storage settings")
-    messages = []
+    messages, embedded = [], []
     for item in body.get("input", []):
+        if item.get("type") == "additional_tools":
+            embedded.append(item)
+            continue
         if item.get("type") != "message" or item.get("role") not in {"developer", "user"}:
             raise ValueError("Unexpected history or input channel")
         if any(c.get("type") != "input_text" for c in item.get("content", [])):
@@ -71,18 +74,22 @@ def audit_payload(body, text, global_text):
     metadata = strict_loads(body.get("client_metadata", {}).get("x-codex-turn-metadata", "null"))
     if type(metadata) is not dict or metadata.get("model") != MODEL or metadata.get("reasoning_effort") != EFFORT:
         raise ValueError("Unexpected model metadata")
-    tools = body.get("tools")
-    if type(tools) is not list or sorted(t.get("name", "") for t in tools) != ["exec", "request_user_input", "wait"]:
-        raise ValueError("Unexpected exposed tools")
-    registry_hash = digest(wire(tools))
-    if registry_hash != "7f125da0d48a9763394922a0b883c87d56907a4d908dd28d02db0d100bfb30f1":
-        raise ValueError("GPT-5.5 registry hash: " + registry_hash)
+    namespaces = metadata.get("tool_namespaces_info")
+    if digest(wire(namespaces)) != "4f732d668195449da0c12a31b44f961370abf1a7a850b648381c2d1dbd3ebb82":
+        raise ValueError("Unrecognized namespace metadata")
+    if len(embedded) != 1 or embedded[0].get("role") != "developer":
+        raise ValueError("Unexpected embedded tool declarations")
+    registry_hash = digest(wire(embedded[0].get("tools")))
+    if registry_hash != "2286c3f27f478c822a65fb9b3c668b6b11cd64ebc79b5be88e5c1cce3f13ad04":
+        raise ValueError("Unrecognized embedded tool registry")
     if body.get("text", {}).get("format", {}).get("schema") != SCHEMA:
         raise ValueError("Unexpected output schema")
     size = len(wire(body).encode("utf-8"))
     if size > MAX_REQUEST_BYTES + 18000:
         raise ValueError("Actual serialized request exceeds envelope")
-    return {"model": MODEL, "registry_sha256": registry_hash, "visible_messages": len(messages),
+    return {"model": MODEL, "effort": EFFORT, "registry_sha256": registry_hash, "visible_messages": len(messages),
+            "namespace_sha256": digest(wire(namespaces)),
+            "declared_helpers": ["list_mcp_resource_templates", "list_mcp_resources", "read_mcp_resource"],
             "prior_state_items": 0, "actual_serialized_bytes": size,
             "scope": "installed-client loopback serialization only; server internals unobserved"}
 
@@ -179,7 +186,10 @@ def preflight(root):
         catalog = server.rpc("model/list", {"includeHidden": True})
         if catalog.get("nextCursor") is not None:
             raise ValueError("Model catalog pagination must be resolved")
-        listed = any(r.get("model") == MODEL for r in catalog.get("data", []))
+        selected = next((r for r in catalog.get("data", []) if r.get("model") == MODEL), None)
+        listed = selected is not None
+        if not listed or EFFORT not in {r["reasoningEffort"] for r in selected.get("supportedReasoningEfforts", [])}:
+            raise ValueError("Requested model and effort are not in the subscription catalog")
     finally:
         server.close()
     cases = []
@@ -197,8 +207,8 @@ def preflight(root):
 
 class Transport:
     def __init__(self, checked, scratch):
-        if checked.get("audit_passed") is not True or checked.get("model") != MODEL:
-            raise ValueError("GPT-5.5 loopback preflight required")
+        if checked.get("audit_passed") is not True or checked.get("model") != MODEL or checked.get("effort") != EFFORT:
+            raise ValueError("Matching model and effort loopback preflight required")
         self.checked, self.scratch = checked, Path(scratch)
         self.scratch.mkdir(parents=True, exist_ok=True)
 

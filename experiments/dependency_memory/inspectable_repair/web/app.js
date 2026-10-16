@@ -86,7 +86,7 @@ async function renderRoute() {
 }
 
 function runNotice(run) {
-  if (run.evidence_kind === "fixture") return `<div class="notice fixture"><strong>Synthetic walkthrough.</strong> These answers were scripted to test the software. They are not GPT‑5.5 results and are never pooled with model observations.</div>`;
+  if (run.evidence_kind === "fixture") return `<div class="notice fixture"><strong>Synthetic walkthrough.</strong> These answers were scripted to test the software. They are not model results and are never pooled with model observations.</div>`;
   if (run.status === "stopped") {
     const fixture = state.runs.find(r => r.evidence_kind === "fixture");
     return `<div class="notice"><strong>This allocation stopped.</strong> ${num(run.analysis.unknown_calls)} admitted request${run.analysis.unknown_calls === 1 ? " has" : "s have"} no usable reply. Unknowns remain unknown; unsent tasks are marked “Not run.” ${fixture ? `<a href="${runURL(fixture.id)}">Explore the synthetic replay walkthrough →</a>` : ""}</div>`;

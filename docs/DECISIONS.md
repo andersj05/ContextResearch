@@ -2212,3 +2212,16 @@ unknowns and report an unavailable model without silently substituting another.
 Keep synthetic software fixtures visibly separate from model observations.
 The [new protocol](../experiments/dependency_memory/inspectable_repair/PROTOCOL.md)
 records the allocation and information-access contract. Older evidence stays sealed.
+
+
+## October 16, 2026 — User-selected GPT-5.6 Luna low subscription pilot
+
+After the first GPT-5.5 subscription request returned no usable answer, the user
+considered API access, then explicitly chose GPT-5.6 Luna with low reasoning
+through the existing subscription. No API credentials or billing were set up.
+Freeze a fresh 24-task/72-admission allocation with the identical task bytes;
+retain the stopped GPT-5.5 admission as unknown. The new client serialization
+has separately pinned namespace/tool hashes and the same empty MCP inventory,
+fresh-thread boundary and no-retry rule. Relative to older Luna 6 medium
+results, both model and effort change. This is a readable calibration pilot,
+not a causal model-family comparison. See the [selected protocol](../experiments/dependency_memory/inspectable_repair/PROTOCOL_LUNA56.md).
