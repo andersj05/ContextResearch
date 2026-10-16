@@ -12,11 +12,12 @@ this catalog; see [scope and maintenance](README.md).
 
 ## Model studies
 
-[Read all 34 summaries](summaries/model-studies.md).
+[Read all 35 summaries](summaries/model-studies.md).
 
 | Study | Evidence date | Status |
 |---|---|---|
 | [Inspectable GPT-5.5 repair lab](summaries/model-studies.md#inspectable-repair) | 2026-10-16 | closed-with-gaps |
+| [Math and abstract reasoning ladder](summaries/model-studies.md#inspectable-math-v1) | 2026-10-16 | closed-with-gaps |
 | [Inspectable GPT-5.6 Luna low pilot](summaries/model-studies.md#inspectable-luna56-low) | 2026-10-16 | completed |
 | [Fact-preserving patch rollback factorial](summaries/model-studies.md#rollback-patch-v9) | 2026-10-13 | completed |
 | [Exploratory patch deletion and lesson factorial](summaries/model-studies.md#rollback-patch-v11) | 2026-10-13 | completed |
@@ -107,11 +108,10 @@ this catalog; see [scope and maintenance](README.md).
 
 ## Prepared studies and unperformed evaluations
 
-[Read all 5 summaries](summaries/planned-studies.md).
+[Read all 4 summaries](summaries/planned-studies.md).
 
 | Study | Evidence date | Status |
 |---|---|---|
-| [Math and abstract reasoning ladder](summaries/planned-studies.md#inspectable-math-v1) | 2026-10-16 | prepared |
 | [Luna rollback experiment design and review](summaries/planned-studies.md#rollback-pilot) | 2026-10-08 | prepared |
 | [Prospective workflow method v1](summaries/planned-studies.md#prospective-method) | 2026-10-01 | prepared |
 | [Observed-workflow evaluation packet](summaries/planned-studies.md#workflow-evaluation-plan) | 2026-09-29 | prepared |

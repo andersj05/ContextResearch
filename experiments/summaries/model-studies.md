@@ -24,6 +24,22 @@ Protocol: [experiments/dependency_memory/inspectable_repair/PROTOCOL.md](../depe
 
 Saved results: [experiments/dependency_memory/results/inspectable_gpt55_2026-10-16](../dependency_memory/results/inspectable_gpt55_2026-10-16).
 
+## inspectable-math-v1
+
+**Math and abstract reasoning ladder** — 2026-10-16 · closed-with-gaps
+
+The fixed math pilot stopped after four admissions: three received wrong answers for one task and an account-read interruption. A separate frozen continuation covers only 22 never-admitted tasks after successful preflight; original evidence is sealed.
+
+**Limits:** Development design follows the earlier 21/24 simple-task pilot. Authored levels do not guarantee monotonic difficulty. No held-out or general repair-effect claim.
+
+Read first: [experiments/dependency_memory/results/inspectable_math_v1_continuation_2026-10-16/README.md](../dependency_memory/results/inspectable_math_v1_continuation_2026-10-16/README.md); [experiments/dependency_memory/results/inspectable_math_v1_2026-10-16/README.md](../dependency_memory/results/inspectable_math_v1_2026-10-16/README.md); [experiments/dependency_memory/inspectable_repair/README.md](../dependency_memory/inspectable_repair/README.md).
+
+Implementation: [experiments/dependency_memory/inspectable_repair](../dependency_memory/inspectable_repair).
+
+Protocol: [experiments/dependency_memory/inspectable_repair/PROTOCOL_MATH.md](../dependency_memory/inspectable_repair/PROTOCOL_MATH.md); [experiments/dependency_memory/inspectable_repair/PROTOCOL_MATH_CONTINUATION.md](../dependency_memory/inspectable_repair/PROTOCOL_MATH_CONTINUATION.md).
+
+Saved results: [experiments/dependency_memory/results/inspectable_math_v1_2026-10-16](../dependency_memory/results/inspectable_math_v1_2026-10-16); [experiments/dependency_memory/results/inspectable_math_v1_continuation_2026-10-16](../dependency_memory/results/inspectable_math_v1_continuation_2026-10-16).
+
 ## inspectable-luna56-low
 
 **Inspectable GPT-5.6 Luna low pilot** — 2026-10-16 · completed

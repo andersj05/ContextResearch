@@ -14,7 +14,7 @@
   ],
   "protocol": "# Math and abstract reasoning ladder — October 16, 2026\n\nThis is a new, user-requested development benchmark following the simple\npilot's observed 21/24 initial accuracy. The user asks for harder math and\nabstract reasoning with text outputs and no model tool use. Earlier evidence\nis preserved. Tasks changed after inspecting that earlier pilot; this is\ndisclosed development calibration, not a held-out or causal difficulty study.\n\n## Fixed allocation and purpose\n\nFreeze math-v1: 24 tasks, four families, three authored difficulty levels\n(Core, Stretch, Challenge), two variants per family and level. Python Random\nseed 2026101602 controls only task construction. Ordering is level, variant,\nthen paths, subsets, probability, necklaces. Levels increase sizes or\nconstraints; monotonic model difficulty is a hypothesis, not a guarantee.\nNo tasks or levels are dropped or replaced after viewing a model answer.\nDo not expand this allocation in response to accuracy. Preserve saturation\nif it occurs; any subsequent version needs a new disclosed protocol.\n\nFamilies and exact checks:\n\n- Lattice paths: count monotone paths with forbidden vertices and an exact\n  number of direction changes. Dynamic programming is checked independently\n  by enumerating step-position combinations from the actual task text.\n- Modular counting: count fixed-size subsets with no consecutive elements\n  and a specified sum residue. A remainder dynamic program is checked by\n  direct subset enumeration.\n- Conditional probability: sample distinct physical balls without replacement,\n  condition on a value threshold and blue-count parity, then ask for an exact\n  red count. Hypergeometric weights are checked by labeled-ball enumeration.\n- Rotational colorings: fixed color counts, circular adjacency restrictions,\n  rotation equivalence, and distinct reflections unless rotationally equal.\n  Canonical rotation representatives are checked using Burnside fixed counts.\n\nProblems have five lines and require no tools, browsing, filesystem access,\ncode writing, or environment actions. Return a JSON answer string and a short\nexplanation of at most three sentences. Counts are nonnegative integers;\nprobabilities use p/q, with equivalent fractions accepted and canonicalized.\nThe final answer alone determines correctness; explanations are visible model\njustifications, not private reasoning. Formatting errors remain separate.\n\n## Model, access, and budget\n\nKeep the user's selected gpt-5.6-luna at low reasoning through the existing\nCodex subscription, without fallback, API credentials, or separate billing.\nFresh preflight must confirm catalog support and pass six unauthenticated\nactual-client loopback probes. Pin executable, global instructions, settings,\nprotocol and all imported local experiment sources before live generation.\nProvider weight revision and sampling seed are unavailable.\n\nAt most 72 admissions: 24 initial requests plus at most two corrections for\neach schema-valid wrong answer. One worker; 180-second transport timeout;\ndurable admission before generating RPC; no automatic retries. Unknown replies\nstop this allocation and remain unknown. Unsent tasks stay visible. There is\nno hard provider output-token guarantee: the inherited weighted one-response\nguard is audited but is not a verified output-token limit.\n\nEach request uses a fresh ephemeral process/thread and empty scratch workspace.\nDisable environment injection, project instructions, memories, plugins, apps\nand MCP servers. Verify instruction sources and empty MCP inventory. The pinned\nclient still declares inert functions helpers, documented in the prior Luna\nprotocol; observable tool items are rejected and the one-response guard\nprevents another generation with tool output. The actual serialized input is\naudited: no earlier messages, opaque reasoning, hidden answers, evaluator\nreceipts, source files, or other arm are supplied. Server internals remain\ninaccessible; no claim of absolute absence of client-internal activity is made.\n\nFor eligible wrong answers, send the identical full task and binary rejection\nfeedback to two isolated continuations. Keep includes the exact failed answer\nand explanation; remove replaces only that field with null. Alternate arm\norder by task index. One correction per arm; no lesson writer or further tries.\nInitial correct and invalid answers remain in the cohort without corrections.\n\n## Outcomes and reporting\n\nThe primary calibration diagnostic is initial accuracy overall and by family\nand level. The design target is 40–80% overall; this is a development target,\nnot a stopping rule or a promised outcome. Report every one of the 24 tasks.\nNo difficulty cell is selected for an inference on these same data.\n\nSecondary descriptive outcomes are conditional correction accuracy, paired\nwins/losses/ties, repeated wrong answers, invalids, unknowns, unsent work and\nfixed-cohort missing-outcome bounds. The eligible failure sample is selected\nby initial outcomes and is too small for general advantage claims. No native\ncompaction or hidden-reasoning rollback is measured.\n\nSave exact requests, replies, grader checks, usage, elapsed time, safe model\nmetadata and admission/completion hashes. Cached input is a subset of input;\nreasoning is a subset of output. Actual subscription debit is unavailable;\ndo not convert usage to API dollars. Source snapshots and manifest are frozen\nbefore dispatch. Regrade saved evidence and audit prompt-derived answers\nindependently without model calls. Synthetic test transports are separate\nsoftware checks, never model observations. Dashboard replay reads saved text.\n",
   "suite": "math-v1",
-  "status": "prepared",
+  "status": "stopped",
   "tasks": [
     {
       "id": "paths-L1-01",
@@ -43,13 +43,193 @@
       ],
       "steps": {
         "initial": {
-          "status": "not_run"
+          "call_id": "paths-L1-01--initial",
+          "task_id": "paths-L1-01",
+          "stage": "initial",
+          "request": "{\"instruction\":\"Solve the supplied task. Return only JSON with answer and explanation. Give a brief explanation of the result in at most three sentences. Use only the supplied facts; do not call tools.\",\"task\":\"Count paths from (0,0) to (5,5) using only E=(1,0) and N=(0,1).\\nNever visit these vertices: (3,4).\\nUse exactly 4 turns. A turn is a change between consecutive step directions.\\nThe first step is not a turn. Different E/N step sequences are distinct paths.\\nReturn the exact count as an integer string in answer.\"}",
+          "started_utc": "2026-10-16T17:43:23.835185+00:00",
+          "text": "{\"answer\":\"24\",\"explanation\":\"There are 32 paths with exactly 4 turns: 16 starting with E and 16 starting with N. Of these, 8 visit (3,4), leaving 24 valid paths.\"}",
+          "usage": {
+            "input_tokens": 2640,
+            "cached_input": 0,
+            "output": 678,
+            "reasoning": 617
+          },
+          "metadata": {
+            "requested_model": "gpt-5.6-luna",
+            "session_model": "gpt-5.6-luna",
+            "effort": "low",
+            "immutable_model_revision": null,
+            "mcp_inventory": {
+              "server_count": 1,
+              "disabled_server_count": 1,
+              "tool_count": 0,
+              "resource_count": 0,
+              "resource_template_count": 0,
+              "complete_inventory": true
+            },
+            "protocol_observation": {
+              "method_counts": {
+                "other": 59,
+                "item/started": 4,
+                "item/completed": 4,
+                "thread/tokenUsage/updated": 1,
+                "error": 1,
+                "turn/completed": 1
+              },
+              "item_counts": {
+                "userMessage": 2,
+                "reasoning": 4,
+                "agentMessage": 2
+              },
+              "server_error_codes": [
+                "sessionBudgetExceeded"
+              ],
+              "turn_statuses": [
+                "failed"
+              ]
+            }
+          },
+          "status": "received",
+          "grade": {
+            "status": "incorrect",
+            "correct": false,
+            "answer": "24",
+            "expected": "28",
+            "checks": [
+              "Count prefixes by (x, y, last direction, turns), discarding blocked vertices.",
+              "Valid paths ending in E: 13; ending in N: 15.",
+              "Total: 28."
+            ],
+            "explanation": "There are 32 paths with exactly 4 turns: 16 starting with E and 16 starting with N. Of these, 8 visit (3,4), leaving 24 valid paths."
+          },
+          "elapsed_seconds": 9.2531
         },
         "keep": {
-          "status": "not_run"
+          "call_id": "paths-L1-01--keep",
+          "task_id": "paths-L1-01",
+          "stage": "keep",
+          "request": "{\"instruction\":\"Solve the supplied task. Return only JSON with answer and explanation. Give a brief explanation of the result in at most three sentences. Use only the supplied facts; do not call tools.\",\"task\":\"Count paths from (0,0) to (5,5) using only E=(1,0) and N=(0,1).\\nNever visit these vertices: (3,4).\\nUse exactly 4 turns. A turn is a change between consecutive step directions.\\nThe first step is not a turn. Different E/N step sequences are distinct paths.\\nReturn the exact count as an integer string in answer.\",\"feedback\":\"The exact checker rejected the answer. Recheck the rules and return one corrected answer.\",\"failed_attempt\":\"{\\\"answer\\\":\\\"24\\\",\\\"explanation\\\":\\\"There are 32 paths with exactly 4 turns: 16 starting with E and 16 starting with N. Of these, 8 visit (3,4), leaving 24 valid paths.\\\"}\"}",
+          "started_utc": "2026-10-16T17:43:33.173435+00:00",
+          "text": "{\"answer\":\"19\",\"explanation\":\"There are 48 paths with exactly 4 turns: 24 for each starting direction. Of these, 29 visit (3,4), leaving 19 valid paths.\"}",
+          "usage": {
+            "input_tokens": 2711,
+            "cached_input": 2176,
+            "output": 1754,
+            "reasoning": 1698
+          },
+          "metadata": {
+            "requested_model": "gpt-5.6-luna",
+            "session_model": "gpt-5.6-luna",
+            "effort": "low",
+            "immutable_model_revision": null,
+            "mcp_inventory": {
+              "server_count": 1,
+              "disabled_server_count": 1,
+              "tool_count": 0,
+              "resource_count": 0,
+              "resource_template_count": 0,
+              "complete_inventory": true
+            },
+            "protocol_observation": {
+              "method_counts": {
+                "other": 54,
+                "item/started": 6,
+                "item/completed": 6,
+                "thread/tokenUsage/updated": 1,
+                "error": 1,
+                "turn/completed": 1
+              },
+              "item_counts": {
+                "userMessage": 2,
+                "reasoning": 8,
+                "agentMessage": 2
+              },
+              "server_error_codes": [
+                "sessionBudgetExceeded"
+              ],
+              "turn_statuses": [
+                "failed"
+              ]
+            }
+          },
+          "status": "received",
+          "grade": {
+            "status": "incorrect",
+            "correct": false,
+            "answer": "19",
+            "expected": "28",
+            "checks": [
+              "Count prefixes by (x, y, last direction, turns), discarding blocked vertices.",
+              "Valid paths ending in E: 13; ending in N: 15.",
+              "Total: 28."
+            ],
+            "explanation": "There are 48 paths with exactly 4 turns: 24 for each starting direction. Of these, 29 visit (3,4), leaving 19 valid paths."
+          },
+          "elapsed_seconds": 18.6605
         },
         "remove": {
-          "status": "not_run"
+          "call_id": "paths-L1-01--remove",
+          "task_id": "paths-L1-01",
+          "stage": "remove",
+          "request": "{\"instruction\":\"Solve the supplied task. Return only JSON with answer and explanation. Give a brief explanation of the result in at most three sentences. Use only the supplied facts; do not call tools.\",\"task\":\"Count paths from (0,0) to (5,5) using only E=(1,0) and N=(0,1).\\nNever visit these vertices: (3,4).\\nUse exactly 4 turns. A turn is a change between consecutive step directions.\\nThe first step is not a turn. Different E/N step sequences are distinct paths.\\nReturn the exact count as an integer string in answer.\",\"feedback\":\"The exact checker rejected the answer. Recheck the rules and return one corrected answer.\",\"failed_attempt\":null}",
+          "started_utc": "2026-10-16T17:43:51.911846+00:00",
+          "text": "{\"answer\":\"32\",\"explanation\":\"There are 24 sequences starting with E and 24 starting with N, each having exactly 4 turns. Excluding sequences that visit (3,4) removes 17 from the E-starting set and 15 from the N-starting set, leaving 32.\"}",
+          "usage": {
+            "input_tokens": 2663,
+            "cached_input": 2176,
+            "output": 1686,
+            "reasoning": 1610
+          },
+          "metadata": {
+            "requested_model": "gpt-5.6-luna",
+            "session_model": "gpt-5.6-luna",
+            "effort": "low",
+            "immutable_model_revision": null,
+            "mcp_inventory": {
+              "server_count": 1,
+              "disabled_server_count": 1,
+              "tool_count": 0,
+              "resource_count": 0,
+              "resource_template_count": 0,
+              "complete_inventory": true
+            },
+            "protocol_observation": {
+              "method_counts": {
+                "other": 74,
+                "item/started": 6,
+                "item/completed": 6,
+                "thread/tokenUsage/updated": 1,
+                "error": 1,
+                "turn/completed": 1
+              },
+              "item_counts": {
+                "userMessage": 2,
+                "reasoning": 8,
+                "agentMessage": 2
+              },
+              "server_error_codes": [
+                "sessionBudgetExceeded"
+              ],
+              "turn_statuses": [
+                "failed"
+              ]
+            }
+          },
+          "status": "received",
+          "grade": {
+            "status": "incorrect",
+            "correct": false,
+            "answer": "32",
+            "expected": "28",
+            "checks": [
+              "Count prefixes by (x, y, last direction, turns), discarding blocked vertices.",
+              "Valid paths ending in E: 13; ending in N: 15.",
+              "Total: 28."
+            ],
+            "explanation": "There are 24 sequences starting with E and 24 starting with N, each having exactly 4 turns. Excluding sequences that visit (3,4) removes 17 from the E-starting set and 15 from the N-starting set, leaving 32."
+          },
+          "elapsed_seconds": 17.2417
         }
       }
     },
@@ -75,7 +255,20 @@
       ],
       "steps": {
         "initial": {
-          "status": "not_run"
+          "call_id": "subsets-L1-01--initial",
+          "task_id": "subsets-L1-01",
+          "stage": "initial",
+          "request": "{\"instruction\":\"Solve the supplied task. Return only JSON with answer and explanation. Give a brief explanation of the result in at most three sentences. Use only the supplied facts; do not call tools.\",\"task\":\"How many 4-element subsets S of {1,2,...,12} satisfy BOTH conditions?\\nNo two elements of S are consecutive integers.\\nThe sum of the elements of S is congruent to 3 modulo 5.\\nEach unordered subset is counted once.\\nReturn the exact count as an integer string in answer.\"}",
+          "started_utc": "2026-10-16T17:44:09.231484+00:00",
+          "status": "unknown",
+          "error": {
+            "error_type": "ProtocolError",
+            "reason_code": "rpc_error",
+            "rpc_method": "account/read",
+            "rpc_numeric_code": -32603,
+            "observation": {}
+          },
+          "elapsed_seconds": 16.1513
         },
         "keep": {
           "status": "not_run"
@@ -926,41 +1119,44 @@
   "analysis": {
     "tasks": 24,
     "initial_correct": 0,
-    "initial_known": 0,
+    "initial_known": 1,
     "initial_invalid": 0,
-    "eligible": 0,
-    "admitted_calls": 0,
-    "known_calls": 0,
-    "unknown_calls": 0,
+    "eligible": 1,
+    "admitted_calls": 4,
+    "known_calls": 3,
+    "unknown_calls": 1,
     "arms": {
       "keep": {
         "correct": 0,
-        "known": 0,
+        "known": 1,
         "missing": 0,
-        "success_fraction": null
+        "success_fraction": 0.0
       },
       "remove": {
         "correct": 0,
-        "known": 0,
+        "known": 1,
         "missing": 0,
-        "success_fraction": null
+        "success_fraction": 0.0
       }
     },
     "paired": {
       "keep_wins": 0,
       "remove_wins": 0,
       "both_correct": 0,
-      "both_wrong": 0,
+      "both_wrong": 1,
       "incomplete": 0
     },
-    "remove_minus_keep_bounds": null,
+    "remove_minus_keep_bounds": [
+      0.0,
+      0.0
+    ],
     "usage": {
-      "input_tokens": 0,
-      "cached_input": 0,
-      "output": 0,
-      "reasoning": 0
+      "input_tokens": 8014,
+      "cached_input": 4352,
+      "output": 4118,
+      "reasoning": 3925
     },
-    "elapsed_call_seconds": 0
+    "elapsed_call_seconds": 61.3066
   },
   "client": {
     "client_version": "codex-cli 0.163.0-alpha.10.2",
@@ -969,5 +1165,63 @@
     "audit_passed": true
   },
   "source_sha256": "c6f7980ce8c4af186fab41d1cb9298980665a734ea79ffef7261712efd8fa4de",
-  "events": []
+  "events": [
+    {
+      "type": "started",
+      "at": "2026-10-16T17:43:23.737314+00:00"
+    },
+    {
+      "type": "admitted",
+      "call_id": "paths-L1-01--initial",
+      "request_sha256": "f31a38ba7bbc95ddad9b768ec4d3a986b19c9e0eac0f3dd03595c5c37d49fa42",
+      "at": "2026-10-16T17:43:23.739439+00:00"
+    },
+    {
+      "type": "received",
+      "call_id": "paths-L1-01--initial",
+      "at": "2026-10-16T17:43:33.091460+00:00",
+      "receipt_sha256": "097bedcf72c50871706dc03ebc3ec0e828c31006c31ba05a631ceeb9fd432eea"
+    },
+    {
+      "type": "admitted",
+      "call_id": "paths-L1-01--keep",
+      "request_sha256": "474b5ad53c2e8444dfc533f6fc6dc4ef5974ad45ac83323dcce38dd9c96a20f9",
+      "at": "2026-10-16T17:43:33.144012+00:00"
+    },
+    {
+      "type": "received",
+      "call_id": "paths-L1-01--keep",
+      "at": "2026-10-16T17:43:51.837654+00:00",
+      "receipt_sha256": "6360cdc4b7e2cf49824ef2c9b65bfdb74800604ea8fd416b7a55ea69ba68aa22"
+    },
+    {
+      "type": "admitted",
+      "call_id": "paths-L1-01--remove",
+      "request_sha256": "10fa4ee47b43787947b90c797515682496510ca06dc97b1b20c9a80c31f57f25",
+      "at": "2026-10-16T17:43:51.886104+00:00"
+    },
+    {
+      "type": "received",
+      "call_id": "paths-L1-01--remove",
+      "at": "2026-10-16T17:44:09.157333+00:00",
+      "receipt_sha256": "5eae9852b9457182c245b6bd8f9f2da17777e22fadda1939d1e2b4521d12016c"
+    },
+    {
+      "type": "admitted",
+      "call_id": "subsets-L1-01--initial",
+      "request_sha256": "49200d25efb4fb023c9f0a859ec052aeca80b637377391e491288552f0d82b85",
+      "at": "2026-10-16T17:44:09.202172+00:00"
+    },
+    {
+      "type": "unknown",
+      "call_id": "subsets-L1-01--initial",
+      "at": "2026-10-16T17:44:25.386539+00:00",
+      "receipt_sha256": "c786707353660104463b4558c78a2adfce69866ef71f980c07e38bde5d938865"
+    },
+    {
+      "type": "stopped",
+      "at": "2026-10-16T17:44:25.449800+00:00",
+      "reason": "RuntimeError"
+    }
+  ]
 }

@@ -78,6 +78,7 @@ async function renderRoute() {
     const identity = parts[1] || state.runs[0].id;
     const run = await get(`/api/runs/${encodeURIComponent(identity)}`);
     if (current !== state.routeVersion) return;
+    if (state.run && state.run.id !== run.id) {state.search="";state.family="all";state.level="all";state.outcome="all";}
     state.run = run;
     document.title = `${parts[3] ? "Replay" : "Runs"} · Context Lab`;
     if (parts[2] === "task") renderTask(parts[3]);
@@ -91,6 +92,7 @@ function runNotice(run) {
     const fixture = state.runs.find(r => r.evidence_kind === "fixture");
     return `<div class="notice"><strong>This allocation stopped.</strong> ${num(run.analysis.unknown_calls)} admitted request${run.analysis.unknown_calls === 1 ? " has" : "s have"} no usable reply. Unknowns remain unknown; unsent tasks are marked “Not run.” ${fixture ? `<a href="${runURL(fixture.id)}">Explore the synthetic replay walkthrough →</a>` : ""}</div>`;
   }
+  if (run.suite === "math-v1" && run.tasks.length < 24) return `<div class="notice"><strong>Continuation phase.</strong> These ${run.tasks.length} previously unsent tasks belong to the original 24-task cohort. Earlier received and interrupted requests remain in the original phase. <a href="#library/inspectable-math-v1">Read the combined report →</a></div>`;
   if (run.status === "completed" && run.analysis.eligible === 0) return `<div class="notice"><strong>No eligible wrong answers.</strong> The repair comparison is unassessable in this cohort. This does not establish equivalence.</div>`;
   return "";
 }
@@ -152,9 +154,9 @@ function difficultyOverview(run) {
   const score = tasks => {
     const known = tasks.filter(t => t.steps.initial.status === "received");
     const correct = known.filter(t => t.steps.initial.grade?.correct).length;
-    return known.length ? `<strong>${correct} / ${known.length}</strong>${known.length < tasks.length ? ` <span class="muted small">of ${tasks.length} tasks</span>` : ""}` : `<span class="muted">Awaiting results</span>`;
+    return known.length ? `<strong>${correct} / ${known.length}</strong>${known.length < tasks.length ? ` <span class="muted small">of ${tasks.length} tasks</span>` : ""}` : `<span class="muted">${["stopped","completed"].includes(run.status) ? "No received answer" : "Awaiting results"}</span>`;
   };
-  return `<section class="panel difficulty-overview"><div class="panel-header"><div><h2>Accuracy by difficulty</h2><p>Initial answers correct. Two tasks per cell; levels are authored, not a measured ability scale.</p></div></div><div class="table-wrap"><table><thead><tr><th>Problem family</th>${levels.map(l => `<th>${l}</th>`).join("")}<th>Total</th></tr></thead><tbody>${[...new Set(run.tasks.map(t => t.family))].map(f => `<tr><td>${familyName(f)}</td>${levels.map(l => `<td>${score(run.tasks.filter(t => t.family === f && t.difficulty === l))}</td>`).join("")}<td>${score(run.tasks.filter(t => t.family === f))}</td></tr>`).join("")}<tr><td><strong>All families</strong></td>${levels.map(l => `<td>${score(run.tasks.filter(t => t.difficulty === l))}</td>`).join("")}<td>${score(run.tasks)}</td></tr></tbody></table></div></section>`;
+  return `<section class="panel difficulty-overview"><div class="panel-header"><div><h2>Accuracy by difficulty</h2><p>Initial answers correct in this phase. Levels are authored, not a measured ability scale.</p></div></div><div class="table-wrap"><table><thead><tr><th>Problem family</th>${levels.map(l => `<th>${l}</th>`).join("")}<th>Total</th></tr></thead><tbody>${[...new Set(run.tasks.map(t => t.family))].map(f => `<tr><td>${familyName(f)}</td>${levels.map(l => `<td>${score(run.tasks.filter(t => t.family === f && t.difficulty === l))}</td>`).join("")}<td>${score(run.tasks.filter(t => t.family === f))}</td></tr>`).join("")}<tr><td><strong>All families</strong></td>${levels.map(l => `<td>${score(run.tasks.filter(t => t.difficulty === l))}</td>`).join("")}<td>${score(run.tasks)}</td></tr></tbody></table></div></section>`;
 }
 
 function renderTaskTable() {

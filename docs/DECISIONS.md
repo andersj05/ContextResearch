@@ -2239,3 +2239,14 @@ after outcomes. Exact final answers and short explanations make runs readable;
 no model tool execution is required. Independent prompt-derived counts check
 the graders. The dashboard shows family/level accuracy and recorded outputs.
 See the [math-v1 protocol](../experiments/dependency_memory/inspectable_repair/PROTOCOL_MATH.md).
+
+
+## October 16, 2026 — One math continuation after account-read interruption
+
+The first math phase stopped on its fourth admission, an account/read RPC
+error before generation. Keep that admission unknown and the three received
+replies unchanged. Fresh preflight passes. Complete the existing user request
+with one separately frozen phase of only the 22 never-admitted tasks, capped
+at 66 admissions (at most 70 across both phases, within the original 72).
+No repeated identities, task changes or recursive continuation. This amendment
+follows inspected outcomes and is disclosed. See the [continuation protocol](../experiments/dependency_memory/inspectable_repair/PROTOCOL_MATH_CONTINUATION.md).

@@ -1,15 +1,23 @@
 # Math and abstract reasoning pilot — October 16, 2026
 
-Status: frozen before live collection. No model outcomes yet.
+The original phase stopped after four admissions: three received replies for
+`paths-L1-01` and one unknown initial admission for `subsets-L1-01`. The latter
+failed at `account/read` with RPC -32603 before generation. It is conservatively
+retained as unknown and is never retried. The first task's answer is 28; the
+initial and both correction answers were incorrect. One task cannot calibrate
+accuracy across the benchmark.
 
-The [manifest](manifest.json) allocates 24 tasks across four math families and
-three authored levels, with GPT-5.6 Luna low and a maximum of 72 admissions.
-The user requested harder, text-only tasks after the earlier simple-task pilot.
-The entire cohort is retained regardless of accuracy; no adaptive extension.
+The [manifest](manifest.json) and [frozen protocol](source/experiments/dependency_memory/inspectable_repair/PROTOCOL_MATH.md)
+retain all 24 tasks and the original 72-admission ceiling. All original task,
+source and receipt bytes are sealed. The [independent audit](independent_audit.json)
+agrees with all 24 expected answers and three received grades.
 
-The [frozen protocol](source/experiments/dependency_memory/inspectable_repair/PROTOCOL_MATH.md)
-declares the information boundary, accounting and development scope. The
-[pre-live independent audit](pre_live_audit.json) agrees with all 24 exact
-answers before any model call. Loopback client probes and 30 focused tests pass.
-Broader repository validation is in progress. This folder is registered before
-committing the frozen evidence. Replay will display recorded outputs locally.
+A [separate continuation](../inspectable_math_v1_continuation_2026-10-16/README.md)
+is being frozen for only the 22 never-admitted tasks after a successful fresh
+preflight. Its [amendment](../../inspectable_repair/PROTOCOL_MATH_CONTINUATION.md)
+discloses the inspected outcomes and a maximum of 66 new admissions, so at most
+70 across both phases. No request is repeated and no task is replaced.
+
+The complete result report will retain the one unknown initial answer, use
+23 at most as the known-initial denominator, and show completion bounds over
+all 24 planned tasks. This is development calibration, not a general effect.
