@@ -1,0 +1,338 @@
+{
+  "schema_version": 1,
+  "id": "inspectable_fixture_2026-10-16",
+  "title": "Replay walkthrough · synthetic fixture",
+  "created_utc": "2026-10-16T16:44:09.771027+00:00",
+  "evidence_kind": "fixture",
+  "model": "gpt-5.5",
+  "effort": "medium",
+  "immutable_model_revision": null,
+  "seed": 20261016,
+  "task_count": 6,
+  "max_calls": 18,
+  "workers": 1,
+  "tasks": [
+    {
+      "id": "ledger-01",
+      "family": "ledger",
+      "title": "Ledger with a repeated void · 01",
+      "prompt": "Opening balance: 163.\nCredit adds; debit subtracts.\nA void cancels the named transaction. Repeated voids do nothing.\nT1: credit 27\nT2: debit 81\nT3: debit 75\nT4: credit 62\nV1: void T3\nV2: void T3\nReturn the final balance as an integer string (for example, \"42\").",
+      "data": {
+        "opening": 163,
+        "events": [
+          {
+            "id": "T1",
+            "kind": "credit",
+            "amount": 27
+          },
+          {
+            "id": "T2",
+            "kind": "debit",
+            "amount": 81
+          },
+          {
+            "id": "T3",
+            "kind": "debit",
+            "amount": 75
+          },
+          {
+            "id": "T4",
+            "kind": "credit",
+            "amount": 62
+          },
+          {
+            "id": "V1",
+            "kind": "void",
+            "target": "T3"
+          },
+          {
+            "id": "V2",
+            "kind": "void",
+            "target": "T3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "schedule-01",
+      "family": "schedule",
+      "title": "Five-job schedule · 01",
+      "prompt": "Choose non-overlapping jobs with maximum total value.\nIntervals are [start, end): touching endpoints do not overlap.\nBreak ties by the lexicographically smallest comma-separated sorted ID list.\nA: [2, 3), value 13\nB: [3, 6), value 2\nC: [2, 3), value 12\nD: [0, 4), value 7\nE: [6, 9), value 11\nReturn only sorted IDs in answer, for example \"A,C\".",
+      "data": {
+        "jobs": [
+          {
+            "id": "A",
+            "start": 2,
+            "end": 3,
+            "value": 13
+          },
+          {
+            "id": "B",
+            "start": 3,
+            "end": 6,
+            "value": 2
+          },
+          {
+            "id": "C",
+            "start": 2,
+            "end": 3,
+            "value": 12
+          },
+          {
+            "id": "D",
+            "start": 0,
+            "end": 4,
+            "value": 7
+          },
+          {
+            "id": "E",
+            "start": 6,
+            "end": 9,
+            "value": 11
+          }
+        ]
+      }
+    },
+    {
+      "id": "dependencies-01",
+      "family": "dependencies",
+      "title": "Three-package selection · 01",
+      "prompt": "Choose one version (1, 2 or 3) for each of A, B and C.\nAll implications must hold. Maximize A's version first, then B's, then C's.\nIf A2, B must be in [1, 2].\nIf A3, B must be in [2, 3].\nIf B2, C must be in [1, 3].\nIf B3, C must be in [2].\nIf C2, A must be in [3].\nIf C3, A must be in [1, 3].\nReturn versions in A,B,C order, for example \"A1,B2,C3\".",
+      "data": {
+        "rules": [
+          {
+            "if_package": "A",
+            "if_version": 2,
+            "then_package": "B",
+            "allowed": [
+              1,
+              2
+            ]
+          },
+          {
+            "if_package": "A",
+            "if_version": 3,
+            "then_package": "B",
+            "allowed": [
+              2,
+              3
+            ]
+          },
+          {
+            "if_package": "B",
+            "if_version": 2,
+            "then_package": "C",
+            "allowed": [
+              1,
+              3
+            ]
+          },
+          {
+            "if_package": "B",
+            "if_version": 3,
+            "then_package": "C",
+            "allowed": [
+              2
+            ]
+          },
+          {
+            "if_package": "C",
+            "if_version": 2,
+            "then_package": "A",
+            "allowed": [
+              3
+            ]
+          },
+          {
+            "if_package": "C",
+            "if_version": 3,
+            "then_package": "A",
+            "allowed": [
+              1,
+              3
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ledger-02",
+      "family": "ledger",
+      "title": "Ledger with a repeated void · 02",
+      "prompt": "Opening balance: 153.\nCredit adds; debit subtracts.\nA void cancels the named transaction. Repeated voids do nothing.\nT1: credit 42\nT2: debit 76\nT3: debit 79\nT4: credit 29\nV1: void T1\nV2: void T1\nReturn the final balance as an integer string (for example, \"42\").",
+      "data": {
+        "opening": 153,
+        "events": [
+          {
+            "id": "T1",
+            "kind": "credit",
+            "amount": 42
+          },
+          {
+            "id": "T2",
+            "kind": "debit",
+            "amount": 76
+          },
+          {
+            "id": "T3",
+            "kind": "debit",
+            "amount": 79
+          },
+          {
+            "id": "T4",
+            "kind": "credit",
+            "amount": 29
+          },
+          {
+            "id": "V1",
+            "kind": "void",
+            "target": "T1"
+          },
+          {
+            "id": "V2",
+            "kind": "void",
+            "target": "T1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "schedule-02",
+      "family": "schedule",
+      "title": "Five-job schedule · 02",
+      "prompt": "Choose non-overlapping jobs with maximum total value.\nIntervals are [start, end): touching endpoints do not overlap.\nBreak ties by the lexicographically smallest comma-separated sorted ID list.\nA: [7, 11), value 3\nB: [4, 6), value 3\nC: [2, 5), value 12\nD: [5, 6), value 9\nE: [5, 6), value 3\nReturn only sorted IDs in answer, for example \"A,C\".",
+      "data": {
+        "jobs": [
+          {
+            "id": "A",
+            "start": 7,
+            "end": 11,
+            "value": 3
+          },
+          {
+            "id": "B",
+            "start": 4,
+            "end": 6,
+            "value": 3
+          },
+          {
+            "id": "C",
+            "start": 2,
+            "end": 5,
+            "value": 12
+          },
+          {
+            "id": "D",
+            "start": 5,
+            "end": 6,
+            "value": 9
+          },
+          {
+            "id": "E",
+            "start": 5,
+            "end": 6,
+            "value": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "dependencies-02",
+      "family": "dependencies",
+      "title": "Three-package selection · 02",
+      "prompt": "Choose one version (1, 2 or 3) for each of A, B and C.\nAll implications must hold. Maximize A's version first, then B's, then C's.\nIf A2, B must be in [1, 2].\nIf A3, B must be in [3].\nIf B2, C must be in [2].\nIf B3, C must be in [1].\nIf C2, A must be in [1, 3].\nIf C3, A must be in [2].\nReturn versions in A,B,C order, for example \"A1,B2,C3\".",
+      "data": {
+        "rules": [
+          {
+            "if_package": "A",
+            "if_version": 2,
+            "then_package": "B",
+            "allowed": [
+              1,
+              2
+            ]
+          },
+          {
+            "if_package": "A",
+            "if_version": 3,
+            "then_package": "B",
+            "allowed": [
+              3
+            ]
+          },
+          {
+            "if_package": "B",
+            "if_version": 2,
+            "then_package": "C",
+            "allowed": [
+              2
+            ]
+          },
+          {
+            "if_package": "B",
+            "if_version": 3,
+            "then_package": "C",
+            "allowed": [
+              1
+            ]
+          },
+          {
+            "if_package": "C",
+            "if_version": 2,
+            "then_package": "A",
+            "allowed": [
+              1,
+              3
+            ]
+          },
+          {
+            "if_package": "C",
+            "if_version": 3,
+            "then_package": "A",
+            "allowed": [
+              2
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "tasks_sha256": "40f6dc626043fd8da24a9d9c6ba2583c3c75816db2f34266a25e5b6f4a9aefb2",
+  "source_bindings": {
+    "experiments/dependency_memory/__init__.py": "e333cbd25bfa680e3a902a026d94a24aeea305f78b75019b071203165e6924e2",
+    "experiments/dependency_memory/inspectable_repair/__init__.py": "b7513963468491c0a358d7a46d70bb5fa555496e6a4d8e92cbbac63215addab8",
+    "experiments/dependency_memory/inspectable_repair/client.py": "15f0be8c6170eb3eb0154fa1c7faaa218944baeeeed6b2c7e5ea6a3497d9c1dc",
+    "experiments/dependency_memory/inspectable_repair/PROTOCOL.md": "77af8643b235e4e11b345071a553212c9bb2ad88ebc0f40051c5874e5c772046",
+    "experiments/dependency_memory/inspectable_repair/runner.py": "8f766176b4f978755f56a46d7ca9c3022cbb3bba4c5e0f286338df40392b3938",
+    "experiments/dependency_memory/inspectable_repair/tasks.py": "acbebeeaab51af517928a30946b6dae258716784e78105cc98bd19696ab760cf",
+    "experiments/dependency_memory/rollback_challenge_v6/__init__.py": "360ad803466ef9f82efe8de315ad37d07748cba15712b68cff5696cb6c5ef399",
+    "experiments/dependency_memory/rollback_challenge_v6/common.py": "33f3dfb71097d3241e38904c61c6be207d0462781cddb4036e7005013e304029",
+    "experiments/dependency_memory/rollback_checkpoint_v7/__init__.py": "5bfa7b885f1dcb1ba6ea43b958460b60d81b4c723323ef9f5deb4b60f4f0e89c",
+    "experiments/dependency_memory/rollback_checkpoint_v7/client.py": "873fae8f14be1948ab5a9d2a4d5972fb7e9e2129ac33ee4e00175b79c9c3b52d",
+    "experiments/dependency_memory/rollback_checkpoint_v7/common.py": "32d152ce17b8b8b378c59abb8267fc2e5d0616b230b4773e3973a988da3c3f6d",
+    "experiments/dependency_memory/rollback_development_v5/__init__.py": "fc446eaed526600b571206a8dd2eb42e3ac95659d57d1951bdf06d7839265f7d",
+    "experiments/dependency_memory/rollback_development_v5/common.py": "cd2249f7b8af36142fe28c7a987510b27b4d65a8b92694c8529b911099cd5e96",
+    "experiments/dependency_memory/rollback_math_followup_v4/__init__.py": "493b1998b263738e891bd2dbb2c96873f4a608358fcb10fdb6079fcd965eddf5",
+    "experiments/dependency_memory/rollback_math_followup_v4/observe.py": "a820ed2aee062dd0a128377e6928087925880c10758b88c24f1a6b4fb74ed1a0",
+    "experiments/dependency_memory/rollback_math_followup_v4/transport.py": "fa5c16ea16a6d6089453d28e77066b9c36871bc376f9219cd8fd73f9181aefad",
+    "experiments/dependency_memory/rollback_parallel_v8/__init__.py": "5bfa7b885f1dcb1ba6ea43b958460b60d81b4c723323ef9f5deb4b60f4f0e89c",
+    "experiments/dependency_memory/rollback_parallel_v8/transport.py": "1edc624f2ed84c954f50db713d8feae4c9461502c9f010d294a636db517394d7",
+    "experiments/dependency_memory/rollback_pilot/__init__.py": "c37807f2a4a7ff0c69581bc4bf28654bfa061f623945af516088dc31883fc89a",
+    "experiments/dependency_memory/rollback_pilot/accounting.py": "36ecf9a4ec9e2eaadd09075c682360865a5bb32fbd207a206b9ddb7ca13c0133",
+    "experiments/dependency_memory/rollback_pilot/contexts.py": "f99c85314790d4d871b3f6d7936a97c55622343ef843f584fbd1d05a36803239",
+    "experiments/dependency_memory/rollback_pilot/records.py": "19790ece52e196e2a80028dda9f92590f4c399142b95945baaa0e6bedb2bf473",
+    "experiments/dependency_memory/rollback_pilot/subscription/__init__.py": "618de262fb1816c70192b1c80876b1f209c6d143410eea8725c5734ff6950bf1",
+    "experiments/dependency_memory/rollback_pilot/subscription/accounting.py": "0028f616a2070028cf9c5473c861d774233e25bf0a3466407d74d66a682c3abc",
+    "experiments/dependency_memory/rollback_pilot/subscription/process.py": "c678da37f4c3b68f523ae0946b29f095a11d486ccb06b89819c9ba7333aa8565",
+    "experiments/dependency_memory/rollback_pilot/subscription/profile.py": "213b82c54b33b1d40e2a30dcd168e95a4572a08a4adf6ddfb2911dc2e066a023",
+    "experiments/dependency_memory/rollback_pilot/subscription/transport.py": "ddcf6acb23c2c02dd3a76634307f5699f415b9cb1a2a4760bc72a7a9668c6f46",
+    "experiments/dependency_memory/rollback_pilot/transport.py": "5d53d8dd1f249150ef08062903c83fae2c6e5640831fc7aba28862e562c3b618"
+  },
+  "preflight": null,
+  "protocol": "# Inspectable repair pilot — October 16, 2026\n\nDevelopment experiment requested by the user on October 16. Freeze a new bundle\nbefore its first model call. This does not reopen or change v5–v11 evidence.\n\n## Question and fixed cohort\n\nDoes retaining a wrong visible answer help or hurt a single correction on a\nsmall problem whose complete specification remains available? The aim is human\ninspection and calibration, not a confirmatory advantage claim.\n\nGenerate 24 authored tasks using Python Random seed 20261016: eight ledgers\nwith repeated voids, eight five-job schedules and eight three-package version\nselections. Every task fits in a short text panel. Expected answers come from\nexact arithmetic or exhaustive finite enumeration. Independent test formulations\ncheck the graders. No model-written code is executed. These are related authored\ntasks, not independent real workflows.\n\nAsk for one answer and a brief explanation. The explanation is a model-produced\njustification, not access to private reasoning. A schema-valid wrong initial\nanswer qualifies for two fresh, isolated continuations: keep that complete\nanswer, or remove it. Both receive the identical complete task and binary\nfailure feedback. No correct answer, oracle receipt, hidden grade or other arm\nis supplied. Allow exactly one correction per arm. Alternate arm order by task\nindex. No lesson writer, extra retries, task replacement or outcome-driven\nextension. Initial successes and invalid responses stay in the cohort.\n\n## Model and allocation\n\nRequest exactly `gpt-5.5`, medium reasoning, through the existing signed-in\nCodex subscription; disable fallback. Its absence from the October 16 model\ncatalog is recorded. An explicit session start accepts the requested name;\nonly a received live response can establish actual availability. If rejected,\nstop and preserve the attempt. Never substitute another model silently.\nProvider weight revision and sampling seed are unavailable, not pinned.\n\nAt most 72 admitted generation requests (24 initial plus 48 conditional\ncorrections), one worker, no automatic request or stream retry. Client timeout\nis 180 seconds per generation. Admission is durable before a generating RPC.\nUnknown responses remain unknown and are never retried. A transport failure\nstops this small development allocation, leaves unsent work marked not run,\nand requires a separately documented continuation before more work.\n\nRecord input, cached-input, output and reasoning token counters, elapsed time,\nrequested model, returned model metadata, client/version hashes and all call\ndispositions. Cached input and reasoning are subsets, not extra tokens.\nNo API key, purchase or API-dollar conversion. Actual subscription debit is\nunavailable. The inherited one-response client guard is audited on loopback;\nits weighted budget is not a verified per-response output-token limit.\n\n## Information access and provenance\n\nEvery request uses a fresh ephemeral app-server thread and process in an empty\nscratch directory. Disable tools, apps, memories, plugins, MCP providers,\nproject instructions and environment injection through the inherited explicit\nconfiguration. Check the runtime MCP inventory, instruction-source list and\nmodel/provider before generation. Pin the client, global instructions and\ntransitive local Python source dependencies. Audit actual serialization and\nno-retry behavior against unauthenticated loopback before any live request.\n\nThe GPT-5.5 client serializes a separately pinned legacy tool list (`exec`,\n`wait`, `request_user_input`), rather than Luna's embedded namespace registry.\nEmpty disabled MCP inventory and rejection of observable tool items constrain\ntool access. Inherited client helpers may not all be observable in the event\nstream; the one-response guard prevents a tool result from entering another generation.\nServer internals are inaccessible. No claim of private-reasoning rollback,\nnative compaction, or absolute absence of client-internal activity is made.\n\nFreeze exact task bytes, protocol, source hashes, model settings and cap in a\nmanifest. Save sanitized actor requests, model replies, grader receipts and\nan append-only admission/completion journal. These controlled records are the\nevidence, not uncontrolled session logs. Replaying means reading and independently\nregrading existing records; it never dispatches a model call.\n\n## Outcomes and missingness\n\nPrimary diagnostic: correct on the single correction among eligible initial\nfailures, separately for keep and remove. Report paired wins/losses/ties,\nunknowns, not-run arms and exact fixed-cohort missing-outcome bounds. Also\nreport initial correctness, invalid answers, repeated wrong answers, token\nusage and latency. Zero eligible failures means unassessable, not a tie or\nequivalence. This small pilot cannot establish population effects.\n\nFixtures that deliberately answer incorrectly are explicitly labeled synthetic\nand never pooled with model observations. Dashboard replay renders visible\noutputs and exact requests; the separate evaluator tab contains answers withheld\nfrom the model. Historic studies retain their own endpoints and limitations.\n",
+  "limitations": [
+    "Small authored development cohort; no population-effect or equivalence claim.",
+    "Brief explanations are model outputs, not private reasoning.",
+    "Provider revision and sampling seed are unavailable; subscription dollars are unmeasured."
+  ]
+}

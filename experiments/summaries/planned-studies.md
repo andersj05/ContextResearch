@@ -5,20 +5,6 @@
 Generated from [registry.csv](../registry.csv); original reports and frozen
 contracts remain authoritative. Summaries describe the dated study scope.
 
-## inspectable-repair
-
-**Inspectable GPT-5.5 repair lab** — 2026-10-16 · prepared
-
-Fixed 24-task development protocol and exact graders implemented; local replay interface in development. No live GPT-5.5 outcomes yet.
-
-**Limits:** Authored short problems; model revision unavailable; GPT-5.5 absent from catalog although explicit session creation accepts it.
-
-Read first: [experiments/dependency_memory/inspectable_repair/README.md](../dependency_memory/inspectable_repair/README.md).
-
-Implementation: [experiments/dependency_memory/inspectable_repair](../dependency_memory/inspectable_repair).
-
-Protocol: [experiments/dependency_memory/inspectable_repair/PROTOCOL.md](../dependency_memory/inspectable_repair/PROTOCOL.md).
-
 ## rollback-pilot
 
 **Luna rollback experiment design and review** — 2026-10-08 · prepared

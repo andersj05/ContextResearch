@@ -1,5 +1,15 @@
 # Current research status
 
+October 16 engineering checkpoint: the [inspectable repair lab](../experiments/dependency_memory/inspectable_repair/README.md)
+adds short exact-graded tasks and a local web dashboard with recorded replay,
+keep/remove comparisons and the full study library. The [GPT-5.5 allocation](../experiments/dependency_memory/results/inspectable_gpt55_2026-10-16/README.md)
+stopped on its first provider error: one unknown admission, zero usable answers,
+23 unsent initial tasks. No GPT-5.5 accuracy or repair result is available.
+Six actual-client loopback probes pass. The separate six-task/eighteen-response
+[synthetic walkthrough](../experiments/dependency_memory/results/inspectable_fixture_2026-10-16/README.md)
+replays and regrades with zero model calls. Live testing awaits a resolved model
+access route; the sealed admission is never retried or silently substituted.
+
 October 13 patch result: the [fixed v11 exploratory cohort](../experiments/dependency_memory/results/rollback_patch_v11_2026-10-13/README.md)
 completed 256 projects and 417 admissions: 408 known responses, nine unknowns.
 Twenty-eight substantive failed patches yield K0=27/27 known (+1 missing),

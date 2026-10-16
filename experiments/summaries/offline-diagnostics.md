@@ -5,6 +5,20 @@
 Generated from [registry.csv](../registry.csv); original reports and frozen
 contracts remain authoritative. Summaries describe the dated study scope.
 
+## inspectable-replay-fixture
+
+**Inspectable replay software fixture** — 2026-10-16 · offline-complete
+
+Six tasks and eighteen scripted responses exercise recorded replay and exact grading. All eighteen receipts reconcile and regrade; zero model calls.
+
+**Limits:** Synthetic wins and ties are constructed software fixtures, never model observations or rollback-effect evidence.
+
+Read first: [experiments/dependency_memory/results/inspectable_fixture_2026-10-16/README.md](../dependency_memory/results/inspectable_fixture_2026-10-16/README.md).
+
+Protocol: [experiments/dependency_memory/inspectable_repair/PROTOCOL.md](../dependency_memory/inspectable_repair/PROTOCOL.md).
+
+Saved results: [experiments/dependency_memory/results/inspectable_fixture_2026-10-16](../dependency_memory/results/inspectable_fixture_2026-10-16).
+
 ## rollback-e0
 
 **Rollback E0 controller and grader verification** — 2026-10-08 · offline-complete

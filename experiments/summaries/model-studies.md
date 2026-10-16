@@ -8,6 +8,22 @@ contracts remain authoritative. Summaries describe the dated study scope.
 Reported costs and counts are study-specific. These studies do not establish
 production or native-compaction gains. Missing answers remain missing.
 
+## inspectable-repair
+
+**Inspectable GPT-5.5 repair lab** — 2026-10-16 · closed-with-gaps
+
+Local GPT-5.5 experiment environment and replay dashboard implemented. The frozen 24-task pilot stopped on its first provider error: one admitted request remains unknown; no usable model answer and 23 unsent initial tasks. Six synthetic client probes and offline evidence replay pass.
+
+**Limits:** GPT-5.5 absent from signed-in catalog; explicit session acceptance did not establish serving. No accuracy or repair effect is measurable. Exact provider revision and charges unavailable. Older studies have report views; full replay supports the new format.
+
+Read first: [experiments/dependency_memory/results/inspectable_gpt55_2026-10-16/README.md](../dependency_memory/results/inspectable_gpt55_2026-10-16/README.md); [experiments/dependency_memory/inspectable_repair/README.md](../dependency_memory/inspectable_repair/README.md).
+
+Implementation: [experiments/dependency_memory/inspectable_repair](../dependency_memory/inspectable_repair).
+
+Protocol: [experiments/dependency_memory/inspectable_repair/PROTOCOL.md](../dependency_memory/inspectable_repair/PROTOCOL.md).
+
+Saved results: [experiments/dependency_memory/results/inspectable_gpt55_2026-10-16](../dependency_memory/results/inspectable_gpt55_2026-10-16).
+
 ## rollback-patch-v9
 
 **Fact-preserving patch rollback factorial** — 2026-10-13 · completed

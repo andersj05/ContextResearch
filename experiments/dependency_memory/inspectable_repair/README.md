@@ -3,13 +3,22 @@
 A small GPT-5.5 pilot with exact graders and a local run-replay dashboard.
 See the [frozen protocol](PROTOCOL.md) for the information boundary and budget.
 
-From the repository root:
+October 16: the [first live allocation](../results/inspectable_gpt55_2026-10-16/README.md)
+stopped after one unknown provider response. The [synthetic walkthrough](../results/inspectable_fixture_2026-10-16/README.md)
+provides replay examples with zero model calls. No GPT-5.5 accuracy result exists.
+
+To open existing results, run `./scripts/start_context_lab.ps1` from PowerShell,
+then visit `http://127.0.0.1:8765`. Leave the terminal open while using the app.
+There are no npm packages, build step, credentials or network services to install.
+
+Commands for a **new**, separately allocated run from the repository root
+(use a new output directory; the October 16 allocation is sealed):
 
 ```powershell
-python -m experiments.dependency_memory.inspectable_repair preflight --output tmp/inspectable-preflight.json
-python -m experiments.dependency_memory.inspectable_repair prepare --output experiments/dependency_memory/results/inspectable_gpt55_2026-10-16 --preflight tmp/inspectable-preflight.json
-python -m experiments.dependency_memory.inspectable_repair run --run experiments/dependency_memory/results/inspectable_gpt55_2026-10-16
-python -m experiments.dependency_memory.inspectable_repair verify --run experiments/dependency_memory/results/inspectable_gpt55_2026-10-16
+python -m experiments.dependency_memory.inspectable_repair preflight --output tmp/inspectable-new-preflight.json
+python -m experiments.dependency_memory.inspectable_repair prepare --output experiments/dependency_memory/results/inspectable_new_allocation --preflight tmp/inspectable-new-preflight.json
+python -m experiments.dependency_memory.inspectable_repair run --run experiments/dependency_memory/results/inspectable_new_allocation
+python -m experiments.dependency_memory.inspectable_repair verify --run experiments/dependency_memory/results/inspectable_new_allocation
 python -m experiments.dependency_memory.inspectable_repair serve
 ```
 
@@ -22,3 +31,24 @@ The model's short explanation is self-reported and is not private reasoning.
 Fixture runs do not need sign-in or make network requests. Live runs use the
 existing Codex subscription and refuse fallback or an already started run.
 No API keys are needed. Raw account/credential data are never saved.
+
+The dashboard lists `inspectable_*` run directories under the stable results
+folder. Its study library reads the whole experiment registry and the original
+registered reports/protocols. Historical studies are report views; full replay
+currently supports the new inspectable format only. The dashboard is read-only:
+it never launches, resumes, deletes or edits experiments. Export downloads a
+portable JSON view of the selected run. Refresh reloads saved disk results.
+
+Focused offline checks:
+
+```powershell
+python -m unittest experiments.dependency_memory.inspectable_repair.test_lab experiments.dependency_memory.inspectable_repair.test_server -v
+```
+
+For the complete repository suite, both import roots are needed by its older
+flat modules and newer packages. Use a fresh validation output directory:
+
+```powershell
+$env:PYTHONPATH = "$PWD;$PWD/experiments/dependency_memory"
+python scripts/run_offline_tests_parallel.py --top-level-directory . --output tmp/context-lab-validation --workers 8
+```

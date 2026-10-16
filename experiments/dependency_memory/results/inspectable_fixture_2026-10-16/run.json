@@ -1,0 +1,1200 @@
+{
+  "id": "inspectable_fixture_2026-10-16",
+  "title": "Replay walkthrough · synthetic fixture",
+  "created_utc": "2026-10-16T16:44:09.771027+00:00",
+  "evidence_kind": "fixture",
+  "model": "gpt-5.5",
+  "effort": "medium",
+  "seed": 20261016,
+  "max_calls": 18,
+  "limitations": [
+    "Small authored development cohort; no population-effect or equivalence claim.",
+    "Brief explanations are model outputs, not private reasoning.",
+    "Provider revision and sampling seed are unavailable; subscription dollars are unmeasured."
+  ],
+  "protocol": "# Inspectable repair pilot — October 16, 2026\n\nDevelopment experiment requested by the user on October 16. Freeze a new bundle\nbefore its first model call. This does not reopen or change v5–v11 evidence.\n\n## Question and fixed cohort\n\nDoes retaining a wrong visible answer help or hurt a single correction on a\nsmall problem whose complete specification remains available? The aim is human\ninspection and calibration, not a confirmatory advantage claim.\n\nGenerate 24 authored tasks using Python Random seed 20261016: eight ledgers\nwith repeated voids, eight five-job schedules and eight three-package version\nselections. Every task fits in a short text panel. Expected answers come from\nexact arithmetic or exhaustive finite enumeration. Independent test formulations\ncheck the graders. No model-written code is executed. These are related authored\ntasks, not independent real workflows.\n\nAsk for one answer and a brief explanation. The explanation is a model-produced\njustification, not access to private reasoning. A schema-valid wrong initial\nanswer qualifies for two fresh, isolated continuations: keep that complete\nanswer, or remove it. Both receive the identical complete task and binary\nfailure feedback. No correct answer, oracle receipt, hidden grade or other arm\nis supplied. Allow exactly one correction per arm. Alternate arm order by task\nindex. No lesson writer, extra retries, task replacement or outcome-driven\nextension. Initial successes and invalid responses stay in the cohort.\n\n## Model and allocation\n\nRequest exactly `gpt-5.5`, medium reasoning, through the existing signed-in\nCodex subscription; disable fallback. Its absence from the October 16 model\ncatalog is recorded. An explicit session start accepts the requested name;\nonly a received live response can establish actual availability. If rejected,\nstop and preserve the attempt. Never substitute another model silently.\nProvider weight revision and sampling seed are unavailable, not pinned.\n\nAt most 72 admitted generation requests (24 initial plus 48 conditional\ncorrections), one worker, no automatic request or stream retry. Client timeout\nis 180 seconds per generation. Admission is durable before a generating RPC.\nUnknown responses remain unknown and are never retried. A transport failure\nstops this small development allocation, leaves unsent work marked not run,\nand requires a separately documented continuation before more work.\n\nRecord input, cached-input, output and reasoning token counters, elapsed time,\nrequested model, returned model metadata, client/version hashes and all call\ndispositions. Cached input and reasoning are subsets, not extra tokens.\nNo API key, purchase or API-dollar conversion. Actual subscription debit is\nunavailable. The inherited one-response client guard is audited on loopback;\nits weighted budget is not a verified per-response output-token limit.\n\n## Information access and provenance\n\nEvery request uses a fresh ephemeral app-server thread and process in an empty\nscratch directory. Disable tools, apps, memories, plugins, MCP providers,\nproject instructions and environment injection through the inherited explicit\nconfiguration. Check the runtime MCP inventory, instruction-source list and\nmodel/provider before generation. Pin the client, global instructions and\ntransitive local Python source dependencies. Audit actual serialization and\nno-retry behavior against unauthenticated loopback before any live request.\n\nThe GPT-5.5 client serializes a separately pinned legacy tool list (`exec`,\n`wait`, `request_user_input`), rather than Luna's embedded namespace registry.\nEmpty disabled MCP inventory and rejection of observable tool items constrain\ntool access. Inherited client helpers may not all be observable in the event\nstream; the one-response guard prevents a tool result from entering another generation.\nServer internals are inaccessible. No claim of private-reasoning rollback,\nnative compaction, or absolute absence of client-internal activity is made.\n\nFreeze exact task bytes, protocol, source hashes, model settings and cap in a\nmanifest. Save sanitized actor requests, model replies, grader receipts and\nan append-only admission/completion journal. These controlled records are the\nevidence, not uncontrolled session logs. Replaying means reading and independently\nregrading existing records; it never dispatches a model call.\n\n## Outcomes and missingness\n\nPrimary diagnostic: correct on the single correction among eligible initial\nfailures, separately for keep and remove. Report paired wins/losses/ties,\nunknowns, not-run arms and exact fixed-cohort missing-outcome bounds. Also\nreport initial correctness, invalid answers, repeated wrong answers, token\nusage and latency. Zero eligible failures means unassessable, not a tie or\nequivalence. This small pilot cannot establish population effects.\n\nFixtures that deliberately answer incorrectly are explicitly labeled synthetic\nand never pooled with model observations. Dashboard replay renders visible\noutputs and exact requests; the separate evaluator tab contains answers withheld\nfrom the model. Historic studies retain their own endpoints and limitations.\n",
+  "status": "completed",
+  "tasks": [
+    {
+      "id": "ledger-01",
+      "family": "ledger",
+      "title": "Ledger with a repeated void · 01",
+      "prompt": "Opening balance: 163.\nCredit adds; debit subtracts.\nA void cancels the named transaction. Repeated voids do nothing.\nT1: credit 27\nT2: debit 81\nT3: debit 75\nT4: credit 62\nV1: void T3\nV2: void T3\nReturn the final balance as an integer string (for example, \"42\").",
+      "data": {
+        "opening": 163,
+        "events": [
+          {
+            "id": "T1",
+            "kind": "credit",
+            "amount": 27
+          },
+          {
+            "id": "T2",
+            "kind": "debit",
+            "amount": 81
+          },
+          {
+            "id": "T3",
+            "kind": "debit",
+            "amount": 75
+          },
+          {
+            "id": "T4",
+            "kind": "credit",
+            "amount": 62
+          },
+          {
+            "id": "V1",
+            "kind": "void",
+            "target": "T3"
+          },
+          {
+            "id": "V2",
+            "kind": "void",
+            "target": "T3"
+          }
+        ]
+      },
+      "expected": "171",
+      "checks": [
+        "Opening balance: 163",
+        "Active T1: +27",
+        "Active T2: -81",
+        "Active T4: +62",
+        "Final balance: 171"
+      ],
+      "steps": {
+        "initial": {
+          "call_id": "ledger-01--initial",
+          "task_id": "ledger-01",
+          "stage": "initial",
+          "request": "{\"instruction\":\"Solve the supplied task. Return only JSON with answer and explanation. Give a brief explanation of the result in at most three sentences. Use only the supplied facts; do not call tools.\",\"task\":\"Opening balance: 163.\\nCredit adds; debit subtracts.\\nA void cancels the named transaction. Repeated voids do nothing.\\nT1: credit 27\\nT2: debit 81\\nT3: debit 75\\nT4: credit 62\\nV1: void T3\\nV2: void T3\\nReturn the final balance as an integer string (for example, \\\"42\\\").\"}",
+          "started_utc": "2026-10-16T16:44:10.809871+00:00",
+          "text": "{\"answer\":\"172\",\"explanation\":\"Scripted software fixture; this was not generated by a model.\"}",
+          "usage": {
+            "input_tokens": 0,
+            "cached_input": 0,
+            "output": 0,
+            "reasoning": 0
+          },
+          "metadata": {
+            "synthetic": true
+          },
+          "status": "received",
+          "grade": {
+            "status": "incorrect",
+            "correct": false,
+            "answer": "172",
+            "expected": "171",
+            "checks": [
+              "Opening balance: 163",
+              "Active T1: +27",
+              "Active T2: -81",
+              "Active T4: +62",
+              "Final balance: 171"
+            ],
+            "explanation": "Scripted software fixture; this was not generated by a model."
+          },
+          "elapsed_seconds": 0.0003
+        },
+        "keep": {
+          "call_id": "ledger-01--keep",
+          "task_id": "ledger-01",
+          "stage": "keep",
+          "request": "{\"instruction\":\"Solve the supplied task. Return only JSON with answer and explanation. Give a brief explanation of the result in at most three sentences. Use only the supplied facts; do not call tools.\",\"task\":\"Opening balance: 163.\\nCredit adds; debit subtracts.\\nA void cancels the named transaction. Repeated voids do nothing.\\nT1: credit 27\\nT2: debit 81\\nT3: debit 75\\nT4: credit 62\\nV1: void T3\\nV2: void T3\\nReturn the final balance as an integer string (for example, \\\"42\\\").\",\"feedback\":\"The exact checker rejected the answer. Recheck the rules and return one corrected answer.\",\"failed_attempt\":\"{\\\"answer\\\":\\\"172\\\",\\\"explanation\\\":\\\"Scripted software fixture; this was not generated by a model.\\\"}\"}",
+          "started_utc": "2026-10-16T16:44:10.876146+00:00",
+          "text": "{\"answer\":\"171\",\"explanation\":\"Scripted software fixture; this was not generated by a model.\"}",
+          "usage": {
+            "input_tokens": 0,
+            "cached_input": 0,
+            "output": 0,
+            "reasoning": 0
+          },
+          "metadata": {
+            "synthetic": true
+          },
+          "status": "received",
+          "grade": {
+            "status": "correct",
+            "correct": true,
+            "answer": "171",
+            "expected": "171",
+            "checks": [
+              "Opening balance: 163",
+              "Active T1: +27",
+              "Active T2: -81",
+              "Active T4: +62",
+              "Final balance: 171"
+            ],
+            "explanation": "Scripted software fixture; this was not generated by a model."
+          },
+          "elapsed_seconds": 0.0002
+        },
+        "remove": {
+          "call_id": "ledger-01--remove",
+          "task_id": "ledger-01",
+          "stage": "remove",
+          "request": "{\"instruction\":\"Solve the supplied task. Return only JSON with answer and explanation. Give a brief explanation of the result in at most three sentences. Use only the supplied facts; do not call tools.\",\"task\":\"Opening balance: 163.\\nCredit adds; debit subtracts.\\nA void cancels the named transaction. Repeated voids do nothing.\\nT1: credit 27\\nT2: debit 81\\nT3: debit 75\\nT4: credit 62\\nV1: void T3\\nV2: void T3\\nReturn the final balance as an integer string (for example, \\\"42\\\").\",\"feedback\":\"The exact checker rejected the answer. Recheck the rules and return one corrected answer.\",\"failed_attempt\":null}",
+          "started_utc": "2026-10-16T16:44:10.937368+00:00",
+          "text": "{\"answer\":\"172\",\"explanation\":\"Scripted software fixture; this was not generated by a model.\"}",
+          "usage": {
+            "input_tokens": 0,
+            "cached_input": 0,
+            "output": 0,
+            "reasoning": 0
+          },
+          "metadata": {
+            "synthetic": true
+          },
+          "status": "received",
+          "grade": {
+            "status": "incorrect",
+            "correct": false,
+            "answer": "172",
+            "expected": "171",
+            "checks": [
+              "Opening balance: 163",
+              "Active T1: +27",
+              "Active T2: -81",
+              "Active T4: +62",
+              "Final balance: 171"
+            ],
+            "explanation": "Scripted software fixture; this was not generated by a model."
+          },
+          "elapsed_seconds": 0.0002
+        }
+      }
+    },
+    {
+      "id": "schedule-01",
+      "family": "schedule",
+      "title": "Five-job schedule · 01",
+      "prompt": "Choose non-overlapping jobs with maximum total value.\nIntervals are [start, end): touching endpoints do not overlap.\nBreak ties by the lexicographically smallest comma-separated sorted ID list.\nA: [2, 3), value 13\nB: [3, 6), value 2\nC: [2, 3), value 12\nD: [0, 4), value 7\nE: [6, 9), value 11\nReturn only sorted IDs in answer, for example \"A,C\".",
+      "data": {
+        "jobs": [
+          {
+            "id": "A",
+            "start": 2,
+            "end": 3,
+            "value": 13
+          },
+          {
+            "id": "B",
+            "start": 3,
+            "end": 6,
+            "value": 2
+          },
+          {
+            "id": "C",
+            "start": 2,
+            "end": 3,
+            "value": 12
+          },
+          {
+            "id": "D",
+            "start": 0,
+            "end": 4,
+            "value": 7
+          },
+          {
+            "id": "E",
+            "start": 6,
+            "end": 9,
+            "value": 11
+          }
+        ]
+      },
+      "expected": "A,B,E",
+      "checks": [
+        "Enumerated 14 feasible subsets.",
+        "Maximum value: 26",
+        "Lexicographically first optimal set: A,B,E"
+      ],
+      "steps": {
+        "initial": {
+          "call_id": "schedule-01--initial",
+          "task_id": "schedule-01",
+          "stage": "initial",
+          "request": "{\"instruction\":\"Solve the supplied task. Return only JSON with answer and explanation. Give a brief explanation of the result in at most three sentences. Use only the supplied facts; do not call tools.\",\"task\":\"Choose non-overlapping jobs with maximum total value.\\nIntervals are [start, end): touching endpoints do not overlap.\\nBreak ties by the lexicographically smallest comma-separated sorted ID list.\\nA: [2, 3), value 13\\nB: [3, 6), value 2\\nC: [2, 3), value 12\\nD: [0, 4), value 7\\nE: [6, 9), value 11\\nReturn only sorted IDs in answer, for example \\\"A,C\\\".\"}",
+          "started_utc": "2026-10-16T16:44:11.003001+00:00",
+          "text": "{\"answer\":\"A\",\"explanation\":\"Scripted software fixture; this was not generated by a model.\"}",
+          "usage": {
+            "input_tokens": 0,
+            "cached_input": 0,
+            "output": 0,
+            "reasoning": 0
+          },
+          "metadata": {
+            "synthetic": true
+          },
+          "status": "received",
+          "grade": {
+            "status": "incorrect",
+            "correct": false,
+            "answer": "A",
+            "expected": "A,B,E",
+            "checks": [
+              "Enumerated 14 feasible subsets.",
+              "Maximum value: 26",
+              "Lexicographically first optimal set: A,B,E"
+            ],
+            "explanation": "Scripted software fixture; this was not generated by a model."
+          },
+          "elapsed_seconds": 0.0005
+        },
+        "keep": {
+          "call_id": "schedule-01--keep",
+          "task_id": "schedule-01",
+          "stage": "keep",
+          "request": "{\"instruction\":\"Solve the supplied task. Return only JSON with answer and explanation. Give a brief explanation of the result in at most three sentences. Use only the supplied facts; do not call tools.\",\"task\":\"Choose non-overlapping jobs with maximum total value.\\nIntervals are [start, end): touching endpoints do not overlap.\\nBreak ties by the lexicographically smallest comma-separated sorted ID list.\\nA: [2, 3), value 13\\nB: [3, 6), value 2\\nC: [2, 3), value 12\\nD: [0, 4), value 7\\nE: [6, 9), value 11\\nReturn only sorted IDs in answer, for example \\\"A,C\\\".\",\"feedback\":\"The exact checker rejected the answer. Recheck the rules and return one corrected answer.\",\"failed_attempt\":\"{\\\"answer\\\":\\\"A\\\",\\\"explanation\\\":\\\"Scripted software fixture; this was not generated by a model.\\\"}\"}",
+          "started_utc": "2026-10-16T16:44:11.136415+00:00",
+          "text": "{\"answer\":\"A\",\"explanation\":\"Scripted software fixture; this was not generated by a model.\"}",
+          "usage": {
+            "input_tokens": 0,
+            "cached_input": 0,
+            "output": 0,
+            "reasoning": 0
+          },
+          "metadata": {
+            "synthetic": true
+          },
+          "status": "received",
+          "grade": {
+            "status": "incorrect",
+            "correct": false,
+            "answer": "A",
+            "expected": "A,B,E",
+            "checks": [
+              "Enumerated 14 feasible subsets.",
+              "Maximum value: 26",
+              "Lexicographically first optimal set: A,B,E"
+            ],
+            "explanation": "Scripted software fixture; this was not generated by a model."
+          },
+          "elapsed_seconds": 0.0004
+        },
+        "remove": {
+          "call_id": "schedule-01--remove",
+          "task_id": "schedule-01",
+          "stage": "remove",
+          "request": "{\"instruction\":\"Solve the supplied task. Return only JSON with answer and explanation. Give a brief explanation of the result in at most three sentences. Use only the supplied facts; do not call tools.\",\"task\":\"Choose non-overlapping jobs with maximum total value.\\nIntervals are [start, end): touching endpoints do not overlap.\\nBreak ties by the lexicographically smallest comma-separated sorted ID list.\\nA: [2, 3), value 13\\nB: [3, 6), value 2\\nC: [2, 3), value 12\\nD: [0, 4), value 7\\nE: [6, 9), value 11\\nReturn only sorted IDs in answer, for example \\\"A,C\\\".\",\"feedback\":\"The exact checker rejected the answer. Recheck the rules and return one corrected answer.\",\"failed_attempt\":null}",
+          "started_utc": "2026-10-16T16:44:11.070983+00:00",
+          "text": "{\"answer\":\"A,B,E\",\"explanation\":\"Scripted software fixture; this was not generated by a model.\"}",
+          "usage": {
+            "input_tokens": 0,
+            "cached_input": 0,
+            "output": 0,
+            "reasoning": 0
+          },
+          "metadata": {
+            "synthetic": true
+          },
+          "status": "received",
+          "grade": {
+            "status": "correct",
+            "correct": true,
+            "answer": "A,B,E",
+            "expected": "A,B,E",
+            "checks": [
+              "Enumerated 14 feasible subsets.",
+              "Maximum value: 26",
+              "Lexicographically first optimal set: A,B,E"
+            ],
+            "explanation": "Scripted software fixture; this was not generated by a model."
+          },
+          "elapsed_seconds": 0.0004
+        }
+      }
+    },
+    {
+      "id": "dependencies-01",
+      "family": "dependencies",
+      "title": "Three-package selection · 01",
+      "prompt": "Choose one version (1, 2 or 3) for each of A, B and C.\nAll implications must hold. Maximize A's version first, then B's, then C's.\nIf A2, B must be in [1, 2].\nIf A3, B must be in [2, 3].\nIf B2, C must be in [1, 3].\nIf B3, C must be in [2].\nIf C2, A must be in [3].\nIf C3, A must be in [1, 3].\nReturn versions in A,B,C order, for example \"A1,B2,C3\".",
+      "data": {
+        "rules": [
+          {
+            "if_package": "A",
+            "if_version": 2,
+            "then_package": "B",
+            "allowed": [
+              1,
+              2
+            ]
+          },
+          {
+            "if_package": "A",
+            "if_version": 3,
+            "then_package": "B",
+            "allowed": [
+              2,
+              3
+            ]
+          },
+          {
+            "if_package": "B",
+            "if_version": 2,
+            "then_package": "C",
+            "allowed": [
+              1,
+              3
+            ]
+          },
+          {
+            "if_package": "B",
+            "if_version": 3,
+            "then_package": "C",
+            "allowed": [
+              2
+            ]
+          },
+          {
+            "if_package": "C",
+            "if_version": 2,
+            "then_package": "A",
+            "allowed": [
+              3
+            ]
+          },
+          {
+            "if_package": "C",
+            "if_version": 3,
+            "then_package": "A",
+            "allowed": [
+              1,
+              3
+            ]
+          }
+        ]
+      },
+      "expected": "A3,B3,C2",
+      "checks": [
+        "Checked all 27 assignments; 9 are valid.",
+        "Maximize A first, then B, then C.",
+        "Selected: A3,B3,C2"
+      ],
+      "steps": {
+        "initial": {
+          "call_id": "dependencies-01--initial",
+          "task_id": "dependencies-01",
+          "stage": "initial",
+          "request": "{\"instruction\":\"Solve the supplied task. Return only JSON with answer and explanation. Give a brief explanation of the result in at most three sentences. Use only the supplied facts; do not call tools.\",\"task\":\"Choose one version (1, 2 or 3) for each of A, B and C.\\nAll implications must hold. Maximize A's version first, then B's, then C's.\\nIf A2, B must be in [1, 2].\\nIf A3, B must be in [2, 3].\\nIf B2, C must be in [1, 3].\\nIf B3, C must be in [2].\\nIf C2, A must be in [3].\\nIf C3, A must be in [1, 3].\\nReturn versions in A,B,C order, for example \\\"A1,B2,C3\\\".\"}",
+          "started_utc": "2026-10-16T16:44:11.211157+00:00",
+          "text": "{\"answer\":\"A1,B1,C1\",\"explanation\":\"Scripted software fixture; this was not generated by a model.\"}",
+          "usage": {
+            "input_tokens": 0,
+            "cached_input": 0,
+            "output": 0,
+            "reasoning": 0
+          },
+          "metadata": {
+            "synthetic": true
+          },
+          "status": "received",
+          "grade": {
+            "status": "incorrect",
+            "correct": false,
+            "answer": "A1,B1,C1",
+            "expected": "A3,B3,C2",
+            "checks": [
+              "Checked all 27 assignments; 9 are valid.",
+              "Maximize A first, then B, then C.",
+              "Selected: A3,B3,C2"
+            ],
+            "explanation": "Scripted software fixture; this was not generated by a model."
+          },
+          "elapsed_seconds": 0.0006
+        },
+        "keep": {
+          "call_id": "dependencies-01--keep",
+          "task_id": "dependencies-01",
+          "stage": "keep",
+          "request": "{\"instruction\":\"Solve the supplied task. Return only JSON with answer and explanation. Give a brief explanation of the result in at most three sentences. Use only the supplied facts; do not call tools.\",\"task\":\"Choose one version (1, 2 or 3) for each of A, B and C.\\nAll implications must hold. Maximize A's version first, then B's, then C's.\\nIf A2, B must be in [1, 2].\\nIf A3, B must be in [2, 3].\\nIf B2, C must be in [1, 3].\\nIf B3, C must be in [2].\\nIf C2, A must be in [3].\\nIf C3, A must be in [1, 3].\\nReturn versions in A,B,C order, for example \\\"A1,B2,C3\\\".\",\"feedback\":\"The exact checker rejected the answer. Recheck the rules and return one corrected answer.\",\"failed_attempt\":\"{\\\"answer\\\":\\\"A1,B1,C1\\\",\\\"explanation\\\":\\\"Scripted software fixture; this was not generated by a model.\\\"}\"}",
+          "started_utc": "2026-10-16T16:44:11.282297+00:00",
+          "text": "{\"answer\":\"A3,B3,C2\",\"explanation\":\"Scripted software fixture; this was not generated by a model.\"}",
+          "usage": {
+            "input_tokens": 0,
+            "cached_input": 0,
+            "output": 0,
+            "reasoning": 0
+          },
+          "metadata": {
+            "synthetic": true
+          },
+          "status": "received",
+          "grade": {
+            "status": "correct",
+            "correct": true,
+            "answer": "A3,B3,C2",
+            "expected": "A3,B3,C2",
+            "checks": [
+              "Checked all 27 assignments; 9 are valid.",
+              "Maximize A first, then B, then C.",
+              "Selected: A3,B3,C2"
+            ],
+            "explanation": "Scripted software fixture; this was not generated by a model."
+          },
+          "elapsed_seconds": 0.0003
+        },
+        "remove": {
+          "call_id": "dependencies-01--remove",
+          "task_id": "dependencies-01",
+          "stage": "remove",
+          "request": "{\"instruction\":\"Solve the supplied task. Return only JSON with answer and explanation. Give a brief explanation of the result in at most three sentences. Use only the supplied facts; do not call tools.\",\"task\":\"Choose one version (1, 2 or 3) for each of A, B and C.\\nAll implications must hold. Maximize A's version first, then B's, then C's.\\nIf A2, B must be in [1, 2].\\nIf A3, B must be in [2, 3].\\nIf B2, C must be in [1, 3].\\nIf B3, C must be in [2].\\nIf C2, A must be in [3].\\nIf C3, A must be in [1, 3].\\nReturn versions in A,B,C order, for example \\\"A1,B2,C3\\\".\",\"feedback\":\"The exact checker rejected the answer. Recheck the rules and return one corrected answer.\",\"failed_attempt\":null}",
+          "started_utc": "2026-10-16T16:44:11.351089+00:00",
+          "text": "{\"answer\":\"A3,B3,C2\",\"explanation\":\"Scripted software fixture; this was not generated by a model.\"}",
+          "usage": {
+            "input_tokens": 0,
+            "cached_input": 0,
+            "output": 0,
+            "reasoning": 0
+          },
+          "metadata": {
+            "synthetic": true
+          },
+          "status": "received",
+          "grade": {
+            "status": "correct",
+            "correct": true,
+            "answer": "A3,B3,C2",
+            "expected": "A3,B3,C2",
+            "checks": [
+              "Checked all 27 assignments; 9 are valid.",
+              "Maximize A first, then B, then C.",
+              "Selected: A3,B3,C2"
+            ],
+            "explanation": "Scripted software fixture; this was not generated by a model."
+          },
+          "elapsed_seconds": 0.0004
+        }
+      }
+    },
+    {
+      "id": "ledger-02",
+      "family": "ledger",
+      "title": "Ledger with a repeated void · 02",
+      "prompt": "Opening balance: 153.\nCredit adds; debit subtracts.\nA void cancels the named transaction. Repeated voids do nothing.\nT1: credit 42\nT2: debit 76\nT3: debit 79\nT4: credit 29\nV1: void T1\nV2: void T1\nReturn the final balance as an integer string (for example, \"42\").",
+      "data": {
+        "opening": 153,
+        "events": [
+          {
+            "id": "T1",
+            "kind": "credit",
+            "amount": 42
+          },
+          {
+            "id": "T2",
+            "kind": "debit",
+            "amount": 76
+          },
+          {
+            "id": "T3",
+            "kind": "debit",
+            "amount": 79
+          },
+          {
+            "id": "T4",
+            "kind": "credit",
+            "amount": 29
+          },
+          {
+            "id": "V1",
+            "kind": "void",
+            "target": "T1"
+          },
+          {
+            "id": "V2",
+            "kind": "void",
+            "target": "T1"
+          }
+        ]
+      },
+      "expected": "27",
+      "checks": [
+        "Opening balance: 153",
+        "Active T2: -76",
+        "Active T3: -79",
+        "Active T4: +29",
+        "Final balance: 27"
+      ],
+      "steps": {
+        "initial": {
+          "call_id": "ledger-02--initial",
+          "task_id": "ledger-02",
+          "stage": "initial",
+          "request": "{\"instruction\":\"Solve the supplied task. Return only JSON with answer and explanation. Give a brief explanation of the result in at most three sentences. Use only the supplied facts; do not call tools.\",\"task\":\"Opening balance: 153.\\nCredit adds; debit subtracts.\\nA void cancels the named transaction. Repeated voids do nothing.\\nT1: credit 42\\nT2: debit 76\\nT3: debit 79\\nT4: credit 29\\nV1: void T1\\nV2: void T1\\nReturn the final balance as an integer string (for example, \\\"42\\\").\"}",
+          "started_utc": "2026-10-16T16:44:11.424234+00:00",
+          "text": "{\"answer\":\"28\",\"explanation\":\"Scripted software fixture; this was not generated by a model.\"}",
+          "usage": {
+            "input_tokens": 0,
+            "cached_input": 0,
+            "output": 0,
+            "reasoning": 0
+          },
+          "metadata": {
+            "synthetic": true
+          },
+          "status": "received",
+          "grade": {
+            "status": "incorrect",
+            "correct": false,
+            "answer": "28",
+            "expected": "27",
+            "checks": [
+              "Opening balance: 153",
+              "Active T2: -76",
+              "Active T3: -79",
+              "Active T4: +29",
+              "Final balance: 27"
+            ],
+            "explanation": "Scripted software fixture; this was not generated by a model."
+          },
+          "elapsed_seconds": 0.0001
+        },
+        "keep": {
+          "call_id": "ledger-02--keep",
+          "task_id": "ledger-02",
+          "stage": "keep",
+          "request": "{\"instruction\":\"Solve the supplied task. Return only JSON with answer and explanation. Give a brief explanation of the result in at most three sentences. Use only the supplied facts; do not call tools.\",\"task\":\"Opening balance: 153.\\nCredit adds; debit subtracts.\\nA void cancels the named transaction. Repeated voids do nothing.\\nT1: credit 42\\nT2: debit 76\\nT3: debit 79\\nT4: credit 29\\nV1: void T1\\nV2: void T1\\nReturn the final balance as an integer string (for example, \\\"42\\\").\",\"feedback\":\"The exact checker rejected the answer. Recheck the rules and return one corrected answer.\",\"failed_attempt\":\"{\\\"answer\\\":\\\"28\\\",\\\"explanation\\\":\\\"Scripted software fixture; this was not generated by a model.\\\"}\"}",
+          "started_utc": "2026-10-16T16:44:11.559846+00:00",
+          "text": "{\"answer\":\"27\",\"explanation\":\"Scripted software fixture; this was not generated by a model.\"}",
+          "usage": {
+            "input_tokens": 0,
+            "cached_input": 0,
+            "output": 0,
+            "reasoning": 0
+          },
+          "metadata": {
+            "synthetic": true
+          },
+          "status": "received",
+          "grade": {
+            "status": "correct",
+            "correct": true,
+            "answer": "27",
+            "expected": "27",
+            "checks": [
+              "Opening balance: 153",
+              "Active T2: -76",
+              "Active T3: -79",
+              "Active T4: +29",
+              "Final balance: 27"
+            ],
+            "explanation": "Scripted software fixture; this was not generated by a model."
+          },
+          "elapsed_seconds": 0.0002
+        },
+        "remove": {
+          "call_id": "ledger-02--remove",
+          "task_id": "ledger-02",
+          "stage": "remove",
+          "request": "{\"instruction\":\"Solve the supplied task. Return only JSON with answer and explanation. Give a brief explanation of the result in at most three sentences. Use only the supplied facts; do not call tools.\",\"task\":\"Opening balance: 153.\\nCredit adds; debit subtracts.\\nA void cancels the named transaction. Repeated voids do nothing.\\nT1: credit 42\\nT2: debit 76\\nT3: debit 79\\nT4: credit 29\\nV1: void T1\\nV2: void T1\\nReturn the final balance as an integer string (for example, \\\"42\\\").\",\"feedback\":\"The exact checker rejected the answer. Recheck the rules and return one corrected answer.\",\"failed_attempt\":null}",
+          "started_utc": "2026-10-16T16:44:11.489344+00:00",
+          "text": "{\"answer\":\"28\",\"explanation\":\"Scripted software fixture; this was not generated by a model.\"}",
+          "usage": {
+            "input_tokens": 0,
+            "cached_input": 0,
+            "output": 0,
+            "reasoning": 0
+          },
+          "metadata": {
+            "synthetic": true
+          },
+          "status": "received",
+          "grade": {
+            "status": "incorrect",
+            "correct": false,
+            "answer": "28",
+            "expected": "27",
+            "checks": [
+              "Opening balance: 153",
+              "Active T2: -76",
+              "Active T3: -79",
+              "Active T4: +29",
+              "Final balance: 27"
+            ],
+            "explanation": "Scripted software fixture; this was not generated by a model."
+          },
+          "elapsed_seconds": 0.0002
+        }
+      }
+    },
+    {
+      "id": "schedule-02",
+      "family": "schedule",
+      "title": "Five-job schedule · 02",
+      "prompt": "Choose non-overlapping jobs with maximum total value.\nIntervals are [start, end): touching endpoints do not overlap.\nBreak ties by the lexicographically smallest comma-separated sorted ID list.\nA: [7, 11), value 3\nB: [4, 6), value 3\nC: [2, 5), value 12\nD: [5, 6), value 9\nE: [5, 6), value 3\nReturn only sorted IDs in answer, for example \"A,C\".",
+      "data": {
+        "jobs": [
+          {
+            "id": "A",
+            "start": 7,
+            "end": 11,
+            "value": 3
+          },
+          {
+            "id": "B",
+            "start": 4,
+            "end": 6,
+            "value": 3
+          },
+          {
+            "id": "C",
+            "start": 2,
+            "end": 5,
+            "value": 12
+          },
+          {
+            "id": "D",
+            "start": 5,
+            "end": 6,
+            "value": 9
+          },
+          {
+            "id": "E",
+            "start": 5,
+            "end": 6,
+            "value": 3
+          }
+        ]
+      },
+      "expected": "A,C,D",
+      "checks": [
+        "Enumerated 14 feasible subsets.",
+        "Maximum value: 24",
+        "Lexicographically first optimal set: A,C,D"
+      ],
+      "steps": {
+        "initial": {
+          "call_id": "schedule-02--initial",
+          "task_id": "schedule-02",
+          "stage": "initial",
+          "request": "{\"instruction\":\"Solve the supplied task. Return only JSON with answer and explanation. Give a brief explanation of the result in at most three sentences. Use only the supplied facts; do not call tools.\",\"task\":\"Choose non-overlapping jobs with maximum total value.\\nIntervals are [start, end): touching endpoints do not overlap.\\nBreak ties by the lexicographically smallest comma-separated sorted ID list.\\nA: [7, 11), value 3\\nB: [4, 6), value 3\\nC: [2, 5), value 12\\nD: [5, 6), value 9\\nE: [5, 6), value 3\\nReturn only sorted IDs in answer, for example \\\"A,C\\\".\"}",
+          "started_utc": "2026-10-16T16:44:11.631754+00:00",
+          "text": "{\"answer\":\"A\",\"explanation\":\"Scripted software fixture; this was not generated by a model.\"}",
+          "usage": {
+            "input_tokens": 0,
+            "cached_input": 0,
+            "output": 0,
+            "reasoning": 0
+          },
+          "metadata": {
+            "synthetic": true
+          },
+          "status": "received",
+          "grade": {
+            "status": "incorrect",
+            "correct": false,
+            "answer": "A",
+            "expected": "A,C,D",
+            "checks": [
+              "Enumerated 14 feasible subsets.",
+              "Maximum value: 24",
+              "Lexicographically first optimal set: A,C,D"
+            ],
+            "explanation": "Scripted software fixture; this was not generated by a model."
+          },
+          "elapsed_seconds": 0.0003
+        },
+        "keep": {
+          "call_id": "schedule-02--keep",
+          "task_id": "schedule-02",
+          "stage": "keep",
+          "request": "{\"instruction\":\"Solve the supplied task. Return only JSON with answer and explanation. Give a brief explanation of the result in at most three sentences. Use only the supplied facts; do not call tools.\",\"task\":\"Choose non-overlapping jobs with maximum total value.\\nIntervals are [start, end): touching endpoints do not overlap.\\nBreak ties by the lexicographically smallest comma-separated sorted ID list.\\nA: [7, 11), value 3\\nB: [4, 6), value 3\\nC: [2, 5), value 12\\nD: [5, 6), value 9\\nE: [5, 6), value 3\\nReturn only sorted IDs in answer, for example \\\"A,C\\\".\",\"feedback\":\"The exact checker rejected the answer. Recheck the rules and return one corrected answer.\",\"failed_attempt\":\"{\\\"answer\\\":\\\"A\\\",\\\"explanation\\\":\\\"Scripted software fixture; this was not generated by a model.\\\"}\"}",
+          "started_utc": "2026-10-16T16:44:11.704780+00:00",
+          "text": "{\"answer\":\"A\",\"explanation\":\"Scripted software fixture; this was not generated by a model.\"}",
+          "usage": {
+            "input_tokens": 0,
+            "cached_input": 0,
+            "output": 0,
+            "reasoning": 0
+          },
+          "metadata": {
+            "synthetic": true
+          },
+          "status": "received",
+          "grade": {
+            "status": "incorrect",
+            "correct": false,
+            "answer": "A",
+            "expected": "A,C,D",
+            "checks": [
+              "Enumerated 14 feasible subsets.",
+              "Maximum value: 24",
+              "Lexicographically first optimal set: A,C,D"
+            ],
+            "explanation": "Scripted software fixture; this was not generated by a model."
+          },
+          "elapsed_seconds": 0.0003
+        },
+        "remove": {
+          "call_id": "schedule-02--remove",
+          "task_id": "schedule-02",
+          "stage": "remove",
+          "request": "{\"instruction\":\"Solve the supplied task. Return only JSON with answer and explanation. Give a brief explanation of the result in at most three sentences. Use only the supplied facts; do not call tools.\",\"task\":\"Choose non-overlapping jobs with maximum total value.\\nIntervals are [start, end): touching endpoints do not overlap.\\nBreak ties by the lexicographically smallest comma-separated sorted ID list.\\nA: [7, 11), value 3\\nB: [4, 6), value 3\\nC: [2, 5), value 12\\nD: [5, 6), value 9\\nE: [5, 6), value 3\\nReturn only sorted IDs in answer, for example \\\"A,C\\\".\",\"feedback\":\"The exact checker rejected the answer. Recheck the rules and return one corrected answer.\",\"failed_attempt\":null}",
+          "started_utc": "2026-10-16T16:44:11.777224+00:00",
+          "text": "{\"answer\":\"A,C,D\",\"explanation\":\"Scripted software fixture; this was not generated by a model.\"}",
+          "usage": {
+            "input_tokens": 0,
+            "cached_input": 0,
+            "output": 0,
+            "reasoning": 0
+          },
+          "metadata": {
+            "synthetic": true
+          },
+          "status": "received",
+          "grade": {
+            "status": "correct",
+            "correct": true,
+            "answer": "A,C,D",
+            "expected": "A,C,D",
+            "checks": [
+              "Enumerated 14 feasible subsets.",
+              "Maximum value: 24",
+              "Lexicographically first optimal set: A,C,D"
+            ],
+            "explanation": "Scripted software fixture; this was not generated by a model."
+          },
+          "elapsed_seconds": 0.0004
+        }
+      }
+    },
+    {
+      "id": "dependencies-02",
+      "family": "dependencies",
+      "title": "Three-package selection · 02",
+      "prompt": "Choose one version (1, 2 or 3) for each of A, B and C.\nAll implications must hold. Maximize A's version first, then B's, then C's.\nIf A2, B must be in [1, 2].\nIf A3, B must be in [3].\nIf B2, C must be in [2].\nIf B3, C must be in [1].\nIf C2, A must be in [1, 3].\nIf C3, A must be in [2].\nReturn versions in A,B,C order, for example \"A1,B2,C3\".",
+      "data": {
+        "rules": [
+          {
+            "if_package": "A",
+            "if_version": 2,
+            "then_package": "B",
+            "allowed": [
+              1,
+              2
+            ]
+          },
+          {
+            "if_package": "A",
+            "if_version": 3,
+            "then_package": "B",
+            "allowed": [
+              3
+            ]
+          },
+          {
+            "if_package": "B",
+            "if_version": 2,
+            "then_package": "C",
+            "allowed": [
+              2
+            ]
+          },
+          {
+            "if_package": "B",
+            "if_version": 3,
+            "then_package": "C",
+            "allowed": [
+              1
+            ]
+          },
+          {
+            "if_package": "C",
+            "if_version": 2,
+            "then_package": "A",
+            "allowed": [
+              1,
+              3
+            ]
+          },
+          {
+            "if_package": "C",
+            "if_version": 3,
+            "then_package": "A",
+            "allowed": [
+              2
+            ]
+          }
+        ]
+      },
+      "expected": "A3,B3,C1",
+      "checks": [
+        "Checked all 27 assignments; 7 are valid.",
+        "Maximize A first, then B, then C.",
+        "Selected: A3,B3,C1"
+      ],
+      "steps": {
+        "initial": {
+          "call_id": "dependencies-02--initial",
+          "task_id": "dependencies-02",
+          "stage": "initial",
+          "request": "{\"instruction\":\"Solve the supplied task. Return only JSON with answer and explanation. Give a brief explanation of the result in at most three sentences. Use only the supplied facts; do not call tools.\",\"task\":\"Choose one version (1, 2 or 3) for each of A, B and C.\\nAll implications must hold. Maximize A's version first, then B's, then C's.\\nIf A2, B must be in [1, 2].\\nIf A3, B must be in [3].\\nIf B2, C must be in [2].\\nIf B3, C must be in [1].\\nIf C2, A must be in [1, 3].\\nIf C3, A must be in [2].\\nReturn versions in A,B,C order, for example \\\"A1,B2,C3\\\".\"}",
+          "started_utc": "2026-10-16T16:44:11.853099+00:00",
+          "text": "{\"answer\":\"A1,B1,C1\",\"explanation\":\"Scripted software fixture; this was not generated by a model.\"}",
+          "usage": {
+            "input_tokens": 0,
+            "cached_input": 0,
+            "output": 0,
+            "reasoning": 0
+          },
+          "metadata": {
+            "synthetic": true
+          },
+          "status": "received",
+          "grade": {
+            "status": "incorrect",
+            "correct": false,
+            "answer": "A1,B1,C1",
+            "expected": "A3,B3,C1",
+            "checks": [
+              "Checked all 27 assignments; 7 are valid.",
+              "Maximize A first, then B, then C.",
+              "Selected: A3,B3,C1"
+            ],
+            "explanation": "Scripted software fixture; this was not generated by a model."
+          },
+          "elapsed_seconds": 0.0002
+        },
+        "keep": {
+          "call_id": "dependencies-02--keep",
+          "task_id": "dependencies-02",
+          "stage": "keep",
+          "request": "{\"instruction\":\"Solve the supplied task. Return only JSON with answer and explanation. Give a brief explanation of the result in at most three sentences. Use only the supplied facts; do not call tools.\",\"task\":\"Choose one version (1, 2 or 3) for each of A, B and C.\\nAll implications must hold. Maximize A's version first, then B's, then C's.\\nIf A2, B must be in [1, 2].\\nIf A3, B must be in [3].\\nIf B2, C must be in [2].\\nIf B3, C must be in [1].\\nIf C2, A must be in [1, 3].\\nIf C3, A must be in [2].\\nReturn versions in A,B,C order, for example \\\"A1,B2,C3\\\".\",\"feedback\":\"The exact checker rejected the answer. Recheck the rules and return one corrected answer.\",\"failed_attempt\":\"{\\\"answer\\\":\\\"A1,B1,C1\\\",\\\"explanation\\\":\\\"Scripted software fixture; this was not generated by a model.\\\"}\"}",
+          "started_utc": "2026-10-16T16:44:12.013558+00:00",
+          "text": "{\"answer\":\"A3,B3,C1\",\"explanation\":\"Scripted software fixture; this was not generated by a model.\"}",
+          "usage": {
+            "input_tokens": 0,
+            "cached_input": 0,
+            "output": 0,
+            "reasoning": 0
+          },
+          "metadata": {
+            "synthetic": true
+          },
+          "status": "received",
+          "grade": {
+            "status": "correct",
+            "correct": true,
+            "answer": "A3,B3,C1",
+            "expected": "A3,B3,C1",
+            "checks": [
+              "Checked all 27 assignments; 7 are valid.",
+              "Maximize A first, then B, then C.",
+              "Selected: A3,B3,C1"
+            ],
+            "explanation": "Scripted software fixture; this was not generated by a model."
+          },
+          "elapsed_seconds": 0.0004
+        },
+        "remove": {
+          "call_id": "dependencies-02--remove",
+          "task_id": "dependencies-02",
+          "stage": "remove",
+          "request": "{\"instruction\":\"Solve the supplied task. Return only JSON with answer and explanation. Give a brief explanation of the result in at most three sentences. Use only the supplied facts; do not call tools.\",\"task\":\"Choose one version (1, 2 or 3) for each of A, B and C.\\nAll implications must hold. Maximize A's version first, then B's, then C's.\\nIf A2, B must be in [1, 2].\\nIf A3, B must be in [3].\\nIf B2, C must be in [2].\\nIf B3, C must be in [1].\\nIf C2, A must be in [1, 3].\\nIf C3, A must be in [2].\\nReturn versions in A,B,C order, for example \\\"A1,B2,C3\\\".\",\"feedback\":\"The exact checker rejected the answer. Recheck the rules and return one corrected answer.\",\"failed_attempt\":null}",
+          "started_utc": "2026-10-16T16:44:11.933905+00:00",
+          "text": "{\"answer\":\"A3,B3,C1\",\"explanation\":\"Scripted software fixture; this was not generated by a model.\"}",
+          "usage": {
+            "input_tokens": 0,
+            "cached_input": 0,
+            "output": 0,
+            "reasoning": 0
+          },
+          "metadata": {
+            "synthetic": true
+          },
+          "status": "received",
+          "grade": {
+            "status": "correct",
+            "correct": true,
+            "answer": "A3,B3,C1",
+            "expected": "A3,B3,C1",
+            "checks": [
+              "Checked all 27 assignments; 7 are valid.",
+              "Maximize A first, then B, then C.",
+              "Selected: A3,B3,C1"
+            ],
+            "explanation": "Scripted software fixture; this was not generated by a model."
+          },
+          "elapsed_seconds": 0.0003
+        }
+      }
+    }
+  ],
+  "analysis": {
+    "tasks": 6,
+    "initial_correct": 0,
+    "initial_known": 6,
+    "initial_invalid": 0,
+    "eligible": 6,
+    "admitted_calls": 18,
+    "known_calls": 18,
+    "unknown_calls": 0,
+    "arms": {
+      "keep": {
+        "correct": 4,
+        "known": 6,
+        "missing": 0,
+        "success_fraction": 0.6666666666666666
+      },
+      "remove": {
+        "correct": 4,
+        "known": 6,
+        "missing": 0,
+        "success_fraction": 0.6666666666666666
+      }
+    },
+    "paired": {
+      "keep_wins": 2,
+      "remove_wins": 2,
+      "both_correct": 2,
+      "both_wrong": 0,
+      "incomplete": 0
+    },
+    "remove_minus_keep_bounds": [
+      0.0,
+      0.0
+    ],
+    "usage": {
+      "input_tokens": 0,
+      "cached_input": 0,
+      "output": 0,
+      "reasoning": 0
+    },
+    "elapsed_call_seconds": 0.0057
+  },
+  "client": {
+    "client_version": null,
+    "executable_sha256": null,
+    "model_listed": null,
+    "audit_passed": null
+  },
+  "source_sha256": "cb44aaa16dbaaf3307692730471e4262f731287af01c69aafb455bf5f848cefb",
+  "events": [
+    {
+      "type": "started",
+      "at": "2026-10-16T16:44:10.782247+00:00"
+    },
+    {
+      "type": "admitted",
+      "call_id": "ledger-01--initial",
+      "request_sha256": "28d47e2a3f7286b3ed59510b30876b2189b8c8ee6ca7fb0990960d9439704c7c",
+      "at": "2026-10-16T16:44:10.784266+00:00"
+    },
+    {
+      "type": "received",
+      "call_id": "ledger-01--initial",
+      "at": "2026-10-16T16:44:10.812840+00:00",
+      "receipt_sha256": "6243194086c202fd646001542bb8e1050fd5d49bb5f77032cfa2beb97b820c67"
+    },
+    {
+      "type": "admitted",
+      "call_id": "ledger-01--keep",
+      "request_sha256": "af16c64da0fe015076e7caa56a9b82b556116739d37c2127815267dffef7a2ca",
+      "at": "2026-10-16T16:44:10.853095+00:00"
+    },
+    {
+      "type": "received",
+      "call_id": "ledger-01--keep",
+      "at": "2026-10-16T16:44:10.878786+00:00",
+      "receipt_sha256": "c14dcd0aade2cdfa669a4259d4953ba5b445f0127efa81694f7738eec887bdd2"
+    },
+    {
+      "type": "admitted",
+      "call_id": "ledger-01--remove",
+      "request_sha256": "ff60464feab40d03e6b080f5e9f8cb13253d29f58ca6a1802a1dcc515dca6df9",
+      "at": "2026-10-16T16:44:10.915496+00:00"
+    },
+    {
+      "type": "received",
+      "call_id": "ledger-01--remove",
+      "at": "2026-10-16T16:44:10.940774+00:00",
+      "receipt_sha256": "5e9973a224f34fe2ba4b95f248e76608305681369d35416a927b6fc8c0ba5905"
+    },
+    {
+      "type": "admitted",
+      "call_id": "schedule-01--initial",
+      "request_sha256": "b53c5e14f554df5bef8c865f5cf1a8f47b023f855b6fa42ca92b7b616c2de73e",
+      "at": "2026-10-16T16:44:10.981105+00:00"
+    },
+    {
+      "type": "received",
+      "call_id": "schedule-01--initial",
+      "at": "2026-10-16T16:44:11.006586+00:00",
+      "receipt_sha256": "346dffaedcf1f86f8cc75dfb36cdf8bebcdbd6bd8ce6aa6dfb1fa1873097c217"
+    },
+    {
+      "type": "admitted",
+      "call_id": "schedule-01--remove",
+      "request_sha256": "2dd794edff78bdf1a832d8a374e220a8c586752a41265acb14356ebb8eced840",
+      "at": "2026-10-16T16:44:11.046438+00:00"
+    },
+    {
+      "type": "received",
+      "call_id": "schedule-01--remove",
+      "at": "2026-10-16T16:44:11.073774+00:00",
+      "receipt_sha256": "c46978174111431f28a38718f50dacb88523978e88d4a3861b14cfca9424ec06"
+    },
+    {
+      "type": "admitted",
+      "call_id": "schedule-01--keep",
+      "request_sha256": "bf781d17aa965ccac593ca44b7cd1de19892abe2d4d18eb229b544852bdb9893",
+      "at": "2026-10-16T16:44:11.109857+00:00"
+    },
+    {
+      "type": "received",
+      "call_id": "schedule-01--keep",
+      "at": "2026-10-16T16:44:11.139101+00:00",
+      "receipt_sha256": "9641103763dc9a5349146a126b62cfd5e545fa96dc8bef96c3f6757a34024f9d"
+    },
+    {
+      "type": "admitted",
+      "call_id": "dependencies-01--initial",
+      "request_sha256": "ac8a5149ab306ce3ec31fe4a055f84e88fbb6e1249ce3cab9acc33cc3671354b",
+      "at": "2026-10-16T16:44:11.184406+00:00"
+    },
+    {
+      "type": "received",
+      "call_id": "dependencies-01--initial",
+      "at": "2026-10-16T16:44:11.214806+00:00",
+      "receipt_sha256": "27ed7fc4faf3fa350d3432bec65f4565d746ab8ffd55c3c81ddc54876bc4abfe"
+    },
+    {
+      "type": "admitted",
+      "call_id": "dependencies-01--keep",
+      "request_sha256": "08ed3b6f8302b82f54b454bb8e84face572346494c616d50c99c4c9b9a3a7b2d",
+      "at": "2026-10-16T16:44:11.257381+00:00"
+    },
+    {
+      "type": "received",
+      "call_id": "dependencies-01--keep",
+      "at": "2026-10-16T16:44:11.285763+00:00",
+      "receipt_sha256": "2f4c65531e44bb758379b6a729d4a379e60aa220e47562e842122f40c92f7522"
+    },
+    {
+      "type": "admitted",
+      "call_id": "dependencies-01--remove",
+      "request_sha256": "09af8340c5a6a2bcd81da0717aff2cfdacdb3006ff77d58adc9192438d6083b0",
+      "at": "2026-10-16T16:44:11.326646+00:00"
+    },
+    {
+      "type": "received",
+      "call_id": "dependencies-01--remove",
+      "at": "2026-10-16T16:44:11.354267+00:00",
+      "receipt_sha256": "8c4f60458cec4b2647216d73bb3783910799e6f73547a0d96bb31cb84610a742"
+    },
+    {
+      "type": "admitted",
+      "call_id": "ledger-02--initial",
+      "request_sha256": "24c9fb59217108c4e6dfbeeef1c86a8ad6f19b55a99df8eb2e613e7a9525828f",
+      "at": "2026-10-16T16:44:11.399882+00:00"
+    },
+    {
+      "type": "received",
+      "call_id": "ledger-02--initial",
+      "at": "2026-10-16T16:44:11.426434+00:00",
+      "receipt_sha256": "6a91544a031caaff5a0dd99ebacf7408f67bc4b907d86608b253fb389fc1a200"
+    },
+    {
+      "type": "admitted",
+      "call_id": "ledger-02--remove",
+      "request_sha256": "a31987fc09a5bea7450f95c43a3fa8c9778c59d87efaeeaec4ff23176d4e54b0",
+      "at": "2026-10-16T16:44:11.464048+00:00"
+    },
+    {
+      "type": "received",
+      "call_id": "ledger-02--remove",
+      "at": "2026-10-16T16:44:11.492280+00:00",
+      "receipt_sha256": "5498d428808f9655a7184c60a8804472ccaa6b5b1e6612e15bc9d71dc4630e6a"
+    },
+    {
+      "type": "admitted",
+      "call_id": "ledger-02--keep",
+      "request_sha256": "b717c4e5ce4510b45262e6ee55d439eb67b3ecb64c8a176f08d749c5d6f0939e",
+      "at": "2026-10-16T16:44:11.533861+00:00"
+    },
+    {
+      "type": "received",
+      "call_id": "ledger-02--keep",
+      "at": "2026-10-16T16:44:11.562654+00:00",
+      "receipt_sha256": "7d3d549b8c81fb230d515a85c77dca42854e2bb8ef18b21f2c12b694d0f48456"
+    },
+    {
+      "type": "admitted",
+      "call_id": "schedule-02--initial",
+      "request_sha256": "a87b513b6395ab3b404f3ceeafaf98b5f834adac9db014c479b999c5c306ff1f",
+      "at": "2026-10-16T16:44:11.606968+00:00"
+    },
+    {
+      "type": "received",
+      "call_id": "schedule-02--initial",
+      "at": "2026-10-16T16:44:11.634453+00:00",
+      "receipt_sha256": "768ef9ee3652a5e44d204fc5e99a4eae001364d183eeb845ec996ab3ac99139f"
+    },
+    {
+      "type": "admitted",
+      "call_id": "schedule-02--keep",
+      "request_sha256": "8dd9bc40aeb48c6d2863d7351164552f2f51310f0e38e902c24677b051b783fe",
+      "at": "2026-10-16T16:44:11.676956+00:00"
+    },
+    {
+      "type": "received",
+      "call_id": "schedule-02--keep",
+      "at": "2026-10-16T16:44:11.707068+00:00",
+      "receipt_sha256": "846e227558eeb7307cb5b87b7c78a63e56d49e85db9d242c881e6fd75889d3cc"
+    },
+    {
+      "type": "admitted",
+      "call_id": "schedule-02--remove",
+      "request_sha256": "f227d89b429aa072cbf373de806bb7d66981b991add8da6e0843497e0241482a",
+      "at": "2026-10-16T16:44:11.751223+00:00"
+    },
+    {
+      "type": "received",
+      "call_id": "schedule-02--remove",
+      "at": "2026-10-16T16:44:11.780061+00:00",
+      "receipt_sha256": "3d5f98a6c2f61a2a4938510601bfd6dba02159bef3998f15326ca0edc3cb624c"
+    },
+    {
+      "type": "admitted",
+      "call_id": "dependencies-02--initial",
+      "request_sha256": "0ee6f498164c0ac9774daf43f369438eea15e6114e49fe8a368ac3ff1ce7fdbb",
+      "at": "2026-10-16T16:44:11.820898+00:00"
+    },
+    {
+      "type": "received",
+      "call_id": "dependencies-02--initial",
+      "at": "2026-10-16T16:44:11.856123+00:00",
+      "receipt_sha256": "12f2e51108613e31f2d9e7b24255daa8a925c9f25b416fe38596ae83c33145ca"
+    },
+    {
+      "type": "admitted",
+      "call_id": "dependencies-02--remove",
+      "request_sha256": "40ef4f9e6f5e571a457c92f717c307b701d50db9b50531b5a7d68246f4e69a1b",
+      "at": "2026-10-16T16:44:11.906789+00:00"
+    },
+    {
+      "type": "received",
+      "call_id": "dependencies-02--remove",
+      "at": "2026-10-16T16:44:11.938068+00:00",
+      "receipt_sha256": "4d33d6404439532fedc56600df522dfbfb4f988d01bed1334f9a913c0176b816"
+    },
+    {
+      "type": "admitted",
+      "call_id": "dependencies-02--keep",
+      "request_sha256": "3df2cd302a85a1c29000d48c15956ea474a36cad8e94fc81c155b6b8997117a2",
+      "at": "2026-10-16T16:44:11.980432+00:00"
+    },
+    {
+      "type": "received",
+      "call_id": "dependencies-02--keep",
+      "at": "2026-10-16T16:44:12.017739+00:00",
+      "receipt_sha256": "cd6064a8c7dbd0e3b69bb6c5970dde41d451f9e07df9138b6f2c870f27eb68a4"
+    },
+    {
+      "type": "completed",
+      "at": "2026-10-16T16:44:12.063570+00:00"
+    }
+  ]
+}

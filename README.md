@@ -14,6 +14,9 @@ It is a self-contained HTML snapshot as of October 9, 2026.
 2. [Research map](docs/RESEARCH_MAP.md): choose the evidence relevant to your task.
 3. [Experiment catalog](experiments/INDEX.md): summaries of every registered local
    study and diagnostic family, including negative results, interrupted runs and plans.
+4. [Local experiment dashboard](experiments/dependency_memory/inspectable_repair/README.md):
+   searchable study reports and recorded replay for the new inspectable task suite.
+   Start with `./scripts/start_context_lab.ps1` from PowerShell.
 
 For research agents, read [AGENTS.md](AGENTS.md), then the three entry points above.
 Load the selected summary and its primary evidence before making a claim. The

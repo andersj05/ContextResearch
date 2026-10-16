@@ -12,10 +12,11 @@ this catalog; see [scope and maintenance](README.md).
 
 ## Model studies
 
-[Read all 32 summaries](summaries/model-studies.md).
+[Read all 33 summaries](summaries/model-studies.md).
 
 | Study | Evidence date | Status |
 |---|---|---|
+| [Inspectable GPT-5.5 repair lab](summaries/model-studies.md#inspectable-repair) | 2026-10-16 | closed-with-gaps |
 | [Fact-preserving patch rollback factorial](summaries/model-studies.md#rollback-patch-v9) | 2026-10-13 | completed |
 | [Exploratory patch deletion and lesson factorial](summaries/model-studies.md#rollback-patch-v11) | 2026-10-13 | completed |
 | [Composite fact-preserving patch rollback factorial](summaries/model-studies.md#rollback-patch-v10) | 2026-10-13 | completed |
@@ -80,10 +81,11 @@ this catalog; see [scope and maintenance](README.md).
 
 ## Offline diagnostics and evidence replays
 
-[Read all 17 summaries](summaries/offline-diagnostics.md).
+[Read all 18 summaries](summaries/offline-diagnostics.md).
 
 | Study | Evidence date | Status |
 |---|---|---|
+| [Inspectable replay software fixture](summaries/offline-diagnostics.md#inspectable-replay-fixture) | 2026-10-16 | offline-complete |
 | [Rollback E0 controller and grader verification](summaries/offline-diagnostics.md#rollback-e0) | 2026-10-08 | offline-complete |
 | [Static source-analysis control](summaries/offline-diagnostics.md#scope-static) | 2026-10-01 | offline-complete |
 | [Common-codec and cached-outcome controls](summaries/offline-diagnostics.md#scope-codebook) | 2026-10-01 | offline-complete |
@@ -104,11 +106,10 @@ this catalog; see [scope and maintenance](README.md).
 
 ## Prepared studies and unperformed evaluations
 
-[Read all 5 summaries](summaries/planned-studies.md).
+[Read all 4 summaries](summaries/planned-studies.md).
 
 | Study | Evidence date | Status |
 |---|---|---|
-| [Inspectable GPT-5.5 repair lab](summaries/planned-studies.md#inspectable-repair) | 2026-10-16 | prepared |
 | [Luna rollback experiment design and review](summaries/planned-studies.md#rollback-pilot) | 2026-10-08 | prepared |
 | [Prospective workflow method v1](summaries/planned-studies.md#prospective-method) | 2026-10-01 | prepared |
 | [Observed-workflow evaluation packet](summaries/planned-studies.md#workflow-evaluation-plan) | 2026-09-29 | prepared |

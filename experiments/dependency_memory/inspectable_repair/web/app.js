@@ -123,12 +123,18 @@ function renderRunContent() {
   }
   if (state.tab === "details") {
     const bounds = a.remove_minus_keep_bounds;
+    const repeated = arm => {
+      const valid = run.tasks.filter(t => t.steps.initial.grade?.status === "incorrect" && t.steps[arm].status === "received" && t.steps[arm].grade?.answer != null);
+      return `${valid.filter(t => t.steps[arm].grade.answer === t.steps.initial.grade.answer).length}/${valid.length}`;
+    };
     target.innerHTML = `<div class="panel"><div class="panel-header"><div><h2>Run provenance</h2><p>Settings and accounting saved with this allocation.</p></div></div><dl class="detail-list">
       ${detail("Run ID", run.id)}${detail("Requested model", `${run.model} · ${run.effort} reasoning`)}${detail("Evidence", run.evidence_kind === "fixture" ? "Synthetic software fixture · zero model calls" : "Model allocation · preserve missing outcomes")}
       ${detail("Task seed", run.seed)}${detail("Provider revision", "Unavailable; not pinned")}${detail("Client", run.client.client_version || "Not used for fixture")}
-      ${detail("Input tokens", `${num(a.usage.input_tokens)} total, including ${num(a.usage.cached_input)} cached`)}${detail("Output tokens", `${num(a.usage.output)} total, including ${num(a.usage.reasoning)} reasoning`)}
+      ${detail("Recorded input tokens", `${num(a.usage.input_tokens)} total, including ${num(a.usage.cached_input)} cached`)}${detail("Recorded output tokens", `${num(a.usage.output)} total, including ${num(a.usage.reasoning)} reasoning`)}
+      ${detail("Usage coverage", run.evidence_kind === "fixture" ? "Synthetic counters only; no model usage" : `${num(a.known_calls)} received calls metered; ${num(a.unknown_calls)} unknown admissions have unmeasured usage`)}
       ${detail("Summed call time", `${a.elapsed_call_seconds.toFixed(2)} seconds`)}${detail("Actual charges", "Unavailable; subscription usage is not API dollars")}
       ${detail("Complete-pair results", `${a.paired.keep_wins} keep wins · ${a.paired.remove_wins} remove wins · ${a.paired.both_correct} both correct · ${a.paired.both_wrong} both wrong · ${a.paired.incomplete} incomplete`)}
+      ${detail("Repeated wrong answer", `Keep ${repeated("keep")} · remove ${repeated("remove")} valid received corrections repeat the initial answer`)}
       ${detail("Missing-outcome bounds", bounds ? `${(bounds[0]*100).toFixed(1)} to ${(bounds[1]*100).toFixed(1)} percentage points (remove minus keep); fixed cohort, not confidence intervals` : "Unassessable: no eligible initial failures")}
       ${detail("Source fingerprint", run.source_sha256)}</dl></div><div class="panel prose spacer-top"><h2>Interpretation limits</h2>${run.limitations.map(s => `<p>${escape(s)}</p>`).join("")}</div>`;
     return;

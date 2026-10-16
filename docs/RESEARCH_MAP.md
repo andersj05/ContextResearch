@@ -8,6 +8,7 @@ summary and linked evidence; expand to source code or literature only as needed.
 | Task | First stop | Then inspect |
 |---|---|---|
 | Find what experiments ran and what happened | [Experiment catalog](../experiments/INDEX.md) | Its study summary, original report and frozen protocol |
+| Browse results visually or replay a short task | [Local experiment dashboard](../experiments/dependency_memory/inspectable_repair/README.md) | Recorded outputs and exact actor requests for the inspectable format; all registered studies have searchable report views |
 | Review model behavior or cost | [Model studies](../experiments/summaries/model-studies.md) | Per-launch ledgers, missing-answer dispositions and cost units |
 | Work on proofs or coding bounds | [Mathematical checks](../experiments/summaries/mathematical-checks.md) | Proof note, certificate, independent verifier and strong controls |
 | Inspect failure checks, source analysis or replay | [Offline diagnostics](../experiments/summaries/offline-diagnostics.md) | Actor access, public rules, inputs and saved outputs |
