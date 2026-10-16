@@ -18,6 +18,9 @@ def task_suite(name="repair-v1"):
         return tasks
     if name == math_tasks.SUITE:
         return math_tasks
+    if name == "math-batch-v1":
+        from ..inspectable_math_batch import tasks as batch_tasks
+        return batch_tasks
     raise ValueError("Unknown benchmark suite: " + str(name))
 
 
@@ -170,7 +173,7 @@ def view(folder):
     for event in events:
         if event["type"] == "started":
             status = "running"
-        if event["type"] in {"completed", "stopped"}:
+        if event["type"] in {"completed", "stopped", "completed_with_gaps"}:
             status = event["type"]
     admitted_ids = {e["call_id"] for e in events if e["type"] == "admitted"}
     rows = []
@@ -183,8 +186,12 @@ def view(folder):
         rows.append({**task, "expected": expected, "checks": checks, "steps": steps})
     # Only safe client metadata is exposed to the browser, never account details.
     preflight = manifest.get("preflight") or {}
+    summary = analyze(manifest,calls,events)
+    if manifest.get("suite") == "math-batch-v1":
+        from ..inspectable_math_batch.analysis import comparison
+        summary["comparison"] = comparison(manifest,calls)
     return {**{key: manifest[key] for key in ("id", "title", "created_utc", "evidence_kind", "model", "effort", "seed", "max_calls", "limitations", "protocol")},
-            "suite": manifest.get("suite", "repair-v1"), "status": status, "tasks": rows, "analysis": analyze(manifest, calls, events),
+            "suite": manifest.get("suite", "repair-v1"), "status": status, "tasks": rows, "analysis": summary,
             "client": {k: preflight.get(k) for k in ("client_version", "executable_sha256", "model_listed", "audit_passed")},
             "source_sha256": digest(wire(manifest["source_bindings"])), "events": events}
 
@@ -199,7 +206,7 @@ class FixtureTransport:
         task = self.cohort[payload["task"]]
         repair = "feedback" in payload
         is_keep = payload.get("failed_attempt") is not None
-        if task.get("suite") == math_tasks.SUITE:
+        if task.get("suite") in {math_tasks.SUITE,"math-batch-v1"}:
             answer = math_tasks.fixture_answer(task, repair, is_keep)
             return {"text": wire({"answer": answer, "explanation": "Scripted math software fixture; not a model response."}),
                     "usage": {"input_tokens": 0, "cached_input": 0, "output": 0, "reasoning": 0}, "metadata": {"synthetic": True}}

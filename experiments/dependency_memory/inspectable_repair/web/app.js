@@ -9,8 +9,9 @@ const categoryNames = {model: "Model study", math: "Mathematical check", offline
 const escape = value => String(value ?? "").replace(/[&<>"']/g, char => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[char]));
 const num = value => new Intl.NumberFormat().format(value ?? 0);
 const date = value => new Date(value).toLocaleDateString(undefined, {month: "short", day: "numeric", year: "numeric"});
-const statusLabel = value => ({correct: "Correct", incorrect: "Incorrect", invalid: "Invalid format", unknown: "Unknown", pending: "In progress", not_run: "Not run", prepared: "Prepared", running: "Running", completed: "Completed", stopped: "Stopped", fixture: "Synthetic fixture", model: "Model run"}[value] || value);
+const statusLabel = value => ({correct: "Correct", incorrect: "Incorrect", invalid: "Invalid format", unknown: "Unknown", pending: "In progress", not_run: "Not run", prepared: "Prepared", running: "Running", completed: "Completed", completed_with_gaps: "Completed with gaps", stopped: "Stopped", fixture: "Synthetic fixture", model: "Model run"}[value] || value);
 const badge = value => `<span class="badge ${escape(value)}">${escape(statusLabel(value))}</span>`;
+const isMath = run => ["math-v1", "math-batch-v1"].includes(run.suite);
 const stepStatus = call => call?.status === "received" ? call.grade.status : call?.status || "not_run";
 const runURL = id => `#runs/${encodeURIComponent(id)}`;
 const taskURL = (run, task) => `${runURL(run)}/task/${encodeURIComponent(task)}`;
@@ -88,6 +89,7 @@ async function renderRoute() {
 
 function runNotice(run) {
   if (run.evidence_kind === "fixture") return `<div class="notice fixture"><strong>Synthetic walkthrough.</strong> These answers were scripted to test the software. They are not model results and are never pooled with model observations.</div>`;
+  if (run.status === "completed_with_gaps") return `<div class="notice"><strong>Completed with missing replies.</strong> ${num(run.analysis.unknown_calls)} admitted outcomes remain unknown. They were never retried; incomplete pairs stay visible in the comparison.</div>`;
   if (run.status === "stopped") {
     const fixture = state.runs.find(r => r.evidence_kind === "fixture");
     return `<div class="notice"><strong>This allocation stopped.</strong> ${num(run.analysis.unknown_calls)} admitted request${run.analysis.unknown_calls === 1 ? " has" : "s have"} no usable reply. Unknowns remain unknown; unsent tasks are marked “Not run.” ${fixture ? `<a href="${runURL(fixture.id)}">Explore the synthetic replay walkthrough →</a>` : ""}</div>`;
@@ -103,7 +105,7 @@ function renderRun() {
     <div class="panel run-bar"><label for="run-select">Experiment</label><select id="run-select">${state.runs.map(r => `<option value="${escape(r.id)}" ${r.id === run.id ? "selected" : ""}>${escape(r.title)}${r.evidence_kind === "fixture" ? " [fixture]" : ""}</option>`).join("")}</select><div class="run-meta">${badge(run.status)}${badge(run.evidence_kind)}<span class="small muted">${date(run.created_utc)}</span></div></div>
     ${runNotice(run)}${state.errors.map(e => `<div class="notice">${escape(e.id)}: ${escape(e.error)}</div>`).join("")}
     <div class="metrics">
-      ${metric("TASKS IN COHORT", num(a.tasks), `${new Set(run.tasks.map(t => t.family)).size} problem families${run.suite === "math-v1" ? " · 3 difficulty levels" : ""}`)}
+      ${metric("TASKS IN COHORT", num(a.tasks), `${new Set(run.tasks.map(t => t.family)).size} problem families${isMath(run) ? " · 3 difficulty levels" : ""}`)}
       ${metric("INITIAL ANSWERS CORRECT", a.initial_known ? `${num(a.initial_correct)} <small>/ ${num(a.initial_known)}</small>` : "—", `${num(a.initial_known)} known · ${num(a.initial_invalid)} invalid`)}
       ${metric("REPAIR COMPARISONS", num(a.eligible), "Eligible wrong initial answers")}
       ${metric("RECORDED CALLS", `${num(a.known_calls)} <small>/ ${num(a.admitted_calls)}</small>`, `${num(a.unknown_calls)} ${run.status === "running" ? "awaiting reply" : "unknown"} · cap ${num(run.max_calls)}`)}
@@ -141,20 +143,36 @@ function renderRunContent() {
       ${detail("Source fingerprint", run.source_sha256)}</dl></div><div class="panel prose spacer-top"><h2>Interpretation limits</h2>${run.limitations.map(s => `<p>${escape(s)}</p>`).join("")}</div>`;
     return;
   }
-  target.innerHTML = `${difficultyOverview(run)}<section class="panel"><div class="panel-header"><div><h2>Task results</h2><p>Select a task to replay its recorded steps.</p></div><div class="filters"><input id="task-search" type="search" aria-label="Search tasks" placeholder="Search tasks…" value="${escape(state.search)}"><select id="family-filter" aria-label="Filter by family"><option value="all">All families</option>${[...new Set(run.tasks.map(t => t.family))].map(f => `<option value="${f}" ${state.family === f ? "selected" : ""}>${familyName(f)}</option>`).join("")}</select>${run.suite === "math-v1" ? `<select id="level-filter" aria-label="Filter by difficulty"><option value="all">All levels</option>${["Core","Stretch","Challenge"].map(level => `<option value="${level}" ${state.level === level ? "selected" : ""}>${level}</option>`).join("")}</select>` : ""}<select id="outcome-filter" aria-label="Filter by outcome">${[["all", "All outcomes"], ["incorrect", "Needs repair"], ["correct", "Initially correct"], ["unknown", "Unknown reply"], ["not_run", "Not run"]].map(([v,l]) => `<option value="${v}" ${state.outcome === v ? "selected" : ""}>${l}</option>`).join("")}</select></div></div><div id="task-table"></div></section>`;
+  target.innerHTML = `${comparisonOverview(run)}${difficultyOverview(run)}<section class="panel"><div class="panel-header"><div><h2>Task results</h2><p>Select a task to replay its recorded steps.</p></div><div class="filters"><input id="task-search" type="search" aria-label="Search tasks" placeholder="Search tasks…" value="${escape(state.search)}"><select id="family-filter" aria-label="Filter by family"><option value="all">All families</option>${[...new Set(run.tasks.map(t => t.family))].map(f => `<option value="${f}" ${state.family === f ? "selected" : ""}>${familyName(f)}</option>`).join("")}</select>${isMath(run) ? `<select id="level-filter" aria-label="Filter by difficulty"><option value="all">All levels</option>${["Core","Stretch","Challenge"].map(level => `<option value="${level}" ${state.level === level ? "selected" : ""}>${level}</option>`).join("")}</select>` : ""}<select id="outcome-filter" aria-label="Filter by outcome">${[["all", "All outcomes"], ["incorrect", "Needs repair"], ["correct", "Initially correct"], ["unknown", "Unknown reply"], ["not_run", "Not run"]].map(([v,l]) => `<option value="${v}" ${state.outcome === v ? "selected" : ""}>${l}</option>`).join("")}</select></div></div><div id="task-table"></div></section>`;
   renderTaskTable();
 }
 
 function familyName(family) {return {ledger: "Ledger", schedule: "Scheduling", dependencies: "Dependencies", paths: "Lattice paths", subsets: "Modular counting", probability: "Conditional probability", necklaces: "Rotational colorings"}[family] || family;}
 function detail(label, value) {return `<dt>${escape(label)}</dt><dd>${escape(value)}</dd>`;}
 
+function comparisonOverview(run) {
+  const c = run.analysis.comparison;
+  if (!c) return "";
+  const pending = ["prepared","running"].includes(run.status);
+  const effect = c.remove_minus_keep;
+  const lead = pending ? "Collection in progress" : !c.complete_pairs ? "No complete repair pairs" :
+    c.exact_discordance_p >= .05 ? "No clear advantage in this batch" : effect > 0 ? "Removing the attempt performed better in this batch" : "Keeping the attempt performed better in this batch";
+  const points = effect == null ? "—" : `${effect > 0 ? "+" : ""}${(effect*100).toFixed(1)} percentage points`;
+  const bounds = run.analysis.remove_minus_keep_bounds;
+  return `<section class="panel difficulty-overview"><div class="panel-header"><div><h2>Keep or remove the failed answer?</h2><p>${escape(lead)}${pending ? " · provisional counts" : " · exploratory comparison"}</p></div></div>
+    <div class="table-wrap"><table><thead><tr><th>Complete repair pairs</th><th>Keep correct</th><th>Remove correct</th><th>Remove − keep</th></tr></thead><tbody><tr><td><strong>${c.complete_pairs}</strong> of ${c.eligible} eligible</td><td>${c.keep_correct_complete} / ${c.complete_pairs}</td><td>${c.remove_correct_complete} / ${c.complete_pairs}</td><td><strong>${points}</strong></td></tr></tbody></table></div>
+    <div class="comparison-summary"><p><strong>${c.wins.keep} keep-only wins</strong> · <strong>${c.wins.remove} remove-only wins</strong> · ${c.wins.both_correct} both correct · ${c.wins.both_wrong} both wrong · ${c.wins.incomplete} incomplete</p>
+    <p class="small muted">Both corrections receive the same task and rejection feedback. Keep includes the failed answer and explanation; remove omits them. ${pending ? "Wait for collection to finish before interpreting the contrast." : "This batch does not establish a general advantage or equivalence."}</p>
+    <details><summary>How to interpret this comparison</summary><p class="small spacer-top">Exact discordance test p = ${c.exact_discordance_p == null ? "unavailable" : c.exact_discordance_p.toFixed(4)} from ${c.discordant_pairs} differing pairs. The test assumes independent pairs; these authored problems share templates. A large p-value does not prove equal performance.</p><p class="small spacer-top">${bounds ? `Missing-outcome completion bounds: ${(bounds[0]*100).toFixed(1)} to ${(bounds[1]*100).toFixed(1)} percentage points over all ${c.eligible} eligible failures. These are not confidence intervals.` : "No eligible failures yet."} Unknown initials are outside the conditional repair comparison.</p><p class="small spacer-top">Repeats of the initial wrong answer: keep ${c.repeated_wrong.keep}/${c.received_repairs.keep}; remove ${c.repeated_wrong.remove}/${c.received_repairs.remove} received corrections. Previous pilot results are separate.</p></details></div></section>`;
+}
+
 function difficultyOverview(run) {
-  if (run.suite !== "math-v1") return "";
+  if (!isMath(run)) return "";
   const levels = ["Core", "Stretch", "Challenge"];
   const score = tasks => {
     const known = tasks.filter(t => t.steps.initial.status === "received");
     const correct = known.filter(t => t.steps.initial.grade?.correct).length;
-    return known.length ? `<strong>${correct} / ${known.length}</strong>${known.length < tasks.length ? ` <span class="muted small">of ${tasks.length} tasks</span>` : ""}` : `<span class="muted">${["stopped","completed"].includes(run.status) ? "No received answer" : "Awaiting results"}</span>`;
+    return known.length ? `<strong>${correct} / ${known.length}</strong>${known.length < tasks.length ? ` <span class="muted small">of ${tasks.length} tasks</span>` : ""}` : `<span class="muted">${["stopped","completed","completed_with_gaps"].includes(run.status) ? "No received answer" : "Awaiting results"}</span>`;
   };
   return `<section class="panel difficulty-overview"><div class="panel-header"><div><h2>Accuracy by difficulty</h2><p>Initial answers correct in this phase. Levels are authored, not a measured ability scale.</p></div></div><div class="table-wrap"><table><thead><tr><th>Problem family</th>${levels.map(l => `<th>${l}</th>`).join("")}<th>Total</th></tr></thead><tbody>${[...new Set(run.tasks.map(t => t.family))].map(f => `<tr><td>${familyName(f)}</td>${levels.map(l => `<td>${score(run.tasks.filter(t => t.family === f && t.difficulty === l))}</td>`).join("")}<td>${score(run.tasks.filter(t => t.family === f))}</td></tr>`).join("")}<tr><td><strong>All families</strong></td>${levels.map(l => `<td>${score(run.tasks.filter(t => t.difficulty === l))}</td>`).join("")}<td>${score(run.tasks)}</td></tr></tbody></table></div></section>`;
 }

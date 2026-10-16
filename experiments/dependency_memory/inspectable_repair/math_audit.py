@@ -75,8 +75,8 @@ def audit(folder):
     from ..rollback_pilot.records import digest, strict_loads
     folder = Path(folder)
     manifest = runner.check_bundle(folder)
-    if manifest.get("suite") != "math-v1":
-        raise ValueError("Audit requires math-v1")
+    if manifest.get("suite") not in {"math-v1","math-batch-v1"}:
+        raise ValueError("Audit requires a supported math suite")
     calls = runner.receipts(folder)
     rows = []
     for task in manifest["tasks"]:

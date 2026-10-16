@@ -40,6 +40,22 @@ Protocol: [experiments/dependency_memory/inspectable_repair/PROTOCOL_MATH.md](..
 
 Saved results: [experiments/dependency_memory/results/inspectable_math_v1_2026-10-16](../dependency_memory/results/inspectable_math_v1_2026-10-16); [experiments/dependency_memory/results/inspectable_math_v1_continuation_2026-10-16](../dependency_memory/results/inspectable_math_v1_continuation_2026-10-16).
 
+## inspectable-math-batch
+
+**Larger paired text-only mathematics batch** — 2026-10-16 · prepared
+
+Frozen 120-task batch, ten per family and difficulty cell, balanced repair order, 360-admission ceiling and four workers. All 120 oracle answers independently checked before dispatch; no live outcomes yet.
+
+**Limits:** Exploratory authored expansion after pilot inspection; related templates and conditional failure eligibility limit generalization. Prior cohorts are not pooled. Missing outcomes remain missing; immutable provider revision and subscription debit unavailable.
+
+Read first: [experiments/dependency_memory/results/inspectable_math_batch_2026-10-16/README.md](../dependency_memory/results/inspectable_math_batch_2026-10-16/README.md); [experiments/dependency_memory/inspectable_math_batch/README.md](../dependency_memory/inspectable_math_batch/README.md).
+
+Implementation: [experiments/dependency_memory/inspectable_math_batch](../dependency_memory/inspectable_math_batch).
+
+Protocol: [experiments/dependency_memory/inspectable_math_batch/PROTOCOL.md](../dependency_memory/inspectable_math_batch/PROTOCOL.md).
+
+Saved results: [experiments/dependency_memory/results/inspectable_math_batch_2026-10-16](../dependency_memory/results/inspectable_math_batch_2026-10-16).
+
 ## inspectable-luna56-low
 
 **Inspectable GPT-5.6 Luna low pilot** — 2026-10-16 · completed

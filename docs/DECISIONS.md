@@ -2250,3 +2250,17 @@ with one separately frozen phase of only the 22 never-admitted tasks, capped
 at 66 admissions (at most 70 across both phases, within the original 72).
 No repeated identities, task changes or recursive continuation. This amendment
 follows inspected outcomes and is disclosed. See the [continuation protocol](../experiments/dependency_memory/inspectable_repair/PROTOCOL_MATH_CONTINUATION.md).
+
+
+## October 16, 2026 — Larger paired math batch
+
+At the user's request, freeze 120 new parameterized math problems with ten per
+family/level, five keep-first and five remove-first assignments in each cell,
+and shuffled task order. Keep GPT-5.6 Luna low through the subscription; cap
+at 360 admissions and four isolated workers. Do not pool the prior pilot or
+adapt allocation to observed repair differences. Preserve unknown requests;
+prospectively allow independent work after narrowly identified account/read
+-32603 errors, stopping at ten such errors or any other protocol/transport
+failure. Record paired wins/ties, missing-completion bounds and an exploratory
+exact discordance test. The [protocol](../experiments/dependency_memory/inspectable_math_batch/PROTOCOL.md)
+is frozen before live outcomes; all task answers have independent checks.

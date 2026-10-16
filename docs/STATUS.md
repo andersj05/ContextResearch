@@ -1,5 +1,10 @@
 # Current research status
 
+October 16: a [larger paired math batch](../experiments/dependency_memory/results/inspectable_math_batch_2026-10-16/README.md)
+is frozen before live collection: 120 new tasks, balanced correction order,
+GPT-5.6 Luna low, 360-admission cap and four isolated workers. All 120 exact
+answers passed independent prompt-derived checks. Outcomes are pending.
+
 October 16: the [text-only math ladder](../experiments/dependency_memory/results/inspectable_math_v1_continuation_2026-10-16/README.md)
 produced **12/23 correct received initial answers (52.2%)**, with one unknown
 among 24 planned tasks. Core scored 5/7, Stretch 4/8 and Challenge 3/8. Eleven
