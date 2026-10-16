@@ -13,11 +13,13 @@ A fixed 24-task text-only ladder uses four exact math families, three difficulty
 
 **Limits:** Development design follows the earlier 21/24 simple-task pilot. Authored levels do not guarantee monotonic difficulty. No held-out or general repair-effect claim.
 
-Read first: [experiments/dependency_memory/inspectable_repair/README.md](../dependency_memory/inspectable_repair/README.md).
+Read first: [experiments/dependency_memory/results/inspectable_math_v1_2026-10-16/README.md](../dependency_memory/results/inspectable_math_v1_2026-10-16/README.md); [experiments/dependency_memory/inspectable_repair/README.md](../dependency_memory/inspectable_repair/README.md).
 
 Implementation: [experiments/dependency_memory/inspectable_repair](../dependency_memory/inspectable_repair).
 
 Protocol: [experiments/dependency_memory/inspectable_repair/PROTOCOL_MATH.md](../dependency_memory/inspectable_repair/PROTOCOL_MATH.md).
+
+Saved results: [experiments/dependency_memory/results/inspectable_math_v1_2026-10-16](../dependency_memory/results/inspectable_math_v1_2026-10-16).
 
 ## rollback-pilot
 

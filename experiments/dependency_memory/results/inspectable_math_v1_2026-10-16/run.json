@@ -1,0 +1,973 @@
+{
+  "id": "inspectable_math_v1_2026-10-16",
+  "title": "Math & abstract reasoning · GPT-5.6 Luna · low",
+  "created_utc": "2026-10-16T17:42:37.476267+00:00",
+  "evidence_kind": "model",
+  "model": "gpt-5.6-luna",
+  "effort": "low",
+  "seed": 2026101602,
+  "max_calls": 72,
+  "limitations": [
+    "Small authored development cohort; no population-effect or equivalence claim.",
+    "Brief explanations are model outputs, not private reasoning.",
+    "Provider revision and sampling seed are unavailable; subscription dollars are unmeasured."
+  ],
+  "protocol": "# Math and abstract reasoning ladder — October 16, 2026\n\nThis is a new, user-requested development benchmark following the simple\npilot's observed 21/24 initial accuracy. The user asks for harder math and\nabstract reasoning with text outputs and no model tool use. Earlier evidence\nis preserved. Tasks changed after inspecting that earlier pilot; this is\ndisclosed development calibration, not a held-out or causal difficulty study.\n\n## Fixed allocation and purpose\n\nFreeze math-v1: 24 tasks, four families, three authored difficulty levels\n(Core, Stretch, Challenge), two variants per family and level. Python Random\nseed 2026101602 controls only task construction. Ordering is level, variant,\nthen paths, subsets, probability, necklaces. Levels increase sizes or\nconstraints; monotonic model difficulty is a hypothesis, not a guarantee.\nNo tasks or levels are dropped or replaced after viewing a model answer.\nDo not expand this allocation in response to accuracy. Preserve saturation\nif it occurs; any subsequent version needs a new disclosed protocol.\n\nFamilies and exact checks:\n\n- Lattice paths: count monotone paths with forbidden vertices and an exact\n  number of direction changes. Dynamic programming is checked independently\n  by enumerating step-position combinations from the actual task text.\n- Modular counting: count fixed-size subsets with no consecutive elements\n  and a specified sum residue. A remainder dynamic program is checked by\n  direct subset enumeration.\n- Conditional probability: sample distinct physical balls without replacement,\n  condition on a value threshold and blue-count parity, then ask for an exact\n  red count. Hypergeometric weights are checked by labeled-ball enumeration.\n- Rotational colorings: fixed color counts, circular adjacency restrictions,\n  rotation equivalence, and distinct reflections unless rotationally equal.\n  Canonical rotation representatives are checked using Burnside fixed counts.\n\nProblems have five lines and require no tools, browsing, filesystem access,\ncode writing, or environment actions. Return a JSON answer string and a short\nexplanation of at most three sentences. Counts are nonnegative integers;\nprobabilities use p/q, with equivalent fractions accepted and canonicalized.\nThe final answer alone determines correctness; explanations are visible model\njustifications, not private reasoning. Formatting errors remain separate.\n\n## Model, access, and budget\n\nKeep the user's selected gpt-5.6-luna at low reasoning through the existing\nCodex subscription, without fallback, API credentials, or separate billing.\nFresh preflight must confirm catalog support and pass six unauthenticated\nactual-client loopback probes. Pin executable, global instructions, settings,\nprotocol and all imported local experiment sources before live generation.\nProvider weight revision and sampling seed are unavailable.\n\nAt most 72 admissions: 24 initial requests plus at most two corrections for\neach schema-valid wrong answer. One worker; 180-second transport timeout;\ndurable admission before generating RPC; no automatic retries. Unknown replies\nstop this allocation and remain unknown. Unsent tasks stay visible. There is\nno hard provider output-token guarantee: the inherited weighted one-response\nguard is audited but is not a verified output-token limit.\n\nEach request uses a fresh ephemeral process/thread and empty scratch workspace.\nDisable environment injection, project instructions, memories, plugins, apps\nand MCP servers. Verify instruction sources and empty MCP inventory. The pinned\nclient still declares inert functions helpers, documented in the prior Luna\nprotocol; observable tool items are rejected and the one-response guard\nprevents another generation with tool output. The actual serialized input is\naudited: no earlier messages, opaque reasoning, hidden answers, evaluator\nreceipts, source files, or other arm are supplied. Server internals remain\ninaccessible; no claim of absolute absence of client-internal activity is made.\n\nFor eligible wrong answers, send the identical full task and binary rejection\nfeedback to two isolated continuations. Keep includes the exact failed answer\nand explanation; remove replaces only that field with null. Alternate arm\norder by task index. One correction per arm; no lesson writer or further tries.\nInitial correct and invalid answers remain in the cohort without corrections.\n\n## Outcomes and reporting\n\nThe primary calibration diagnostic is initial accuracy overall and by family\nand level. The design target is 40–80% overall; this is a development target,\nnot a stopping rule or a promised outcome. Report every one of the 24 tasks.\nNo difficulty cell is selected for an inference on these same data.\n\nSecondary descriptive outcomes are conditional correction accuracy, paired\nwins/losses/ties, repeated wrong answers, invalids, unknowns, unsent work and\nfixed-cohort missing-outcome bounds. The eligible failure sample is selected\nby initial outcomes and is too small for general advantage claims. No native\ncompaction or hidden-reasoning rollback is measured.\n\nSave exact requests, replies, grader checks, usage, elapsed time, safe model\nmetadata and admission/completion hashes. Cached input is a subset of input;\nreasoning is a subset of output. Actual subscription debit is unavailable;\ndo not convert usage to API dollars. Source snapshots and manifest are frozen\nbefore dispatch. Regrade saved evidence and audit prompt-derived answers\nindependently without model calls. Synthetic test transports are separate\nsoftware checks, never model observations. Dashboard replay reads saved text.\n",
+  "suite": "math-v1",
+  "status": "prepared",
+  "tasks": [
+    {
+      "id": "paths-L1-01",
+      "suite": "math-v1",
+      "family": "paths",
+      "level": 1,
+      "difficulty": "Core",
+      "title": "Lattice paths · Core 1",
+      "data": {
+        "east": 5,
+        "north": 5,
+        "turns": 4,
+        "blocked": [
+          [
+            3,
+            4
+          ]
+        ]
+      },
+      "prompt": "Count paths from (0,0) to (5,5) using only E=(1,0) and N=(0,1).\nNever visit these vertices: (3,4).\nUse exactly 4 turns. A turn is a change between consecutive step directions.\nThe first step is not a turn. Different E/N step sequences are distinct paths.\nReturn the exact count as an integer string in answer.",
+      "expected": "28",
+      "checks": [
+        "Count prefixes by (x, y, last direction, turns), discarding blocked vertices.",
+        "Valid paths ending in E: 13; ending in N: 15.",
+        "Total: 28."
+      ],
+      "steps": {
+        "initial": {
+          "status": "not_run"
+        },
+        "keep": {
+          "status": "not_run"
+        },
+        "remove": {
+          "status": "not_run"
+        }
+      }
+    },
+    {
+      "id": "subsets-L1-01",
+      "suite": "math-v1",
+      "family": "subsets",
+      "level": 1,
+      "difficulty": "Core",
+      "title": "Modular counting · Core 1",
+      "data": {
+        "n": 12,
+        "k": 4,
+        "modulus": 5,
+        "residue": 3
+      },
+      "prompt": "How many 4-element subsets S of {1,2,...,12} satisfy BOTH conditions?\nNo two elements of S are consecutive integers.\nThe sum of the elements of S is congruent to 3 modulo 5.\nEach unordered subset is counted once.\nReturn the exact count as an integer string in answer.",
+      "expected": "25",
+      "checks": [
+        "Process integers in order, tracking subset size, sum remainder and whether the previous integer was chosen.",
+        "Counts by remainder 0..4: [25, 26, 25, 25, 25].",
+        "All nonconsecutive subsets: 126 = C(9,4)."
+      ],
+      "steps": {
+        "initial": {
+          "status": "not_run"
+        },
+        "keep": {
+          "status": "not_run"
+        },
+        "remove": {
+          "status": "not_run"
+        }
+      }
+    },
+    {
+      "id": "probability-L1-01",
+      "suite": "math-v1",
+      "family": "probability",
+      "level": 1,
+      "difficulty": "Core",
+      "title": "Conditional probability · Core 1",
+      "data": {
+        "counts": [
+          4,
+          4,
+          3
+        ],
+        "values": [
+          1,
+          2,
+          4
+        ],
+        "draw": 4,
+        "threshold": 10,
+        "blue_parity": 0,
+        "red": 1
+      },
+      "prompt": "An urn contains 4 red balls (value 1 each), 4 blue balls (value 2 each), 3 green balls (value 4 each).\nChoose 4 balls uniformly without replacement; all physical balls are distinguishable.\nCondition on: their total value is at least 10 AND the number of blue balls is even.\nWhat is the conditional probability that exactly 1 of the chosen balls are red?\nReturn an exact fraction \"p/q\" in answer, not a decimal; equivalent fractions are accepted.",
+      "expected": "1/10",
+      "checks": [
+        "Weight each color-count vector by the product of binomial coefficients.",
+        "Conditioning event: 40 physical subsets.",
+        "Event with exactly 1 red balls: 4 subsets.",
+        "Conditional probability: 4/40 = 1/10."
+      ],
+      "steps": {
+        "initial": {
+          "status": "not_run"
+        },
+        "keep": {
+          "status": "not_run"
+        },
+        "remove": {
+          "status": "not_run"
+        }
+      }
+    },
+    {
+      "id": "necklaces-L1-01",
+      "suite": "math-v1",
+      "family": "necklaces",
+      "level": 1,
+      "difficulty": "Core",
+      "title": "Rotational colorings · Core 1",
+      "data": {
+        "counts": [
+          3,
+          5
+        ],
+        "restriction": "red"
+      },
+      "prompt": "Arrange 8 beads on a circle: 3 red, 5 blue.\nNo two red beads may be adjacent. This includes the last and first positions.\nBeads of the same color are indistinguishable. Two arrangements are equivalent exactly when one is a rotation of the other.\nReflections are NOT identified unless they are also rotations. Count equivalence classes.\nReturn the exact count as an integer string in answer.",
+      "expected": "2",
+      "checks": [
+        "Valid colorings of labeled circular positions: 16.",
+        "Map each coloring to its lexicographically smallest rotation; retain distinct representatives.",
+        "Rotation classes: 2. Reflections are not merged."
+      ],
+      "steps": {
+        "initial": {
+          "status": "not_run"
+        },
+        "keep": {
+          "status": "not_run"
+        },
+        "remove": {
+          "status": "not_run"
+        }
+      }
+    },
+    {
+      "id": "paths-L1-02",
+      "suite": "math-v1",
+      "family": "paths",
+      "level": 1,
+      "difficulty": "Core",
+      "title": "Lattice paths · Core 2",
+      "data": {
+        "east": 6,
+        "north": 5,
+        "turns": 4,
+        "blocked": [
+          [
+            5,
+            3
+          ]
+        ]
+      },
+      "prompt": "Count paths from (0,0) to (6,5) using only E=(1,0) and N=(0,1).\nNever visit these vertices: (5,3).\nUse exactly 4 turns. A turn is a change between consecutive step directions.\nThe first step is not a turn. Different E/N step sequences are distinct paths.\nReturn the exact count as an integer string in answer.",
+      "expected": "45",
+      "checks": [
+        "Count prefixes by (x, y, last direction, turns), discarding blocked vertices.",
+        "Valid paths ending in E: 28; ending in N: 17.",
+        "Total: 45."
+      ],
+      "steps": {
+        "initial": {
+          "status": "not_run"
+        },
+        "keep": {
+          "status": "not_run"
+        },
+        "remove": {
+          "status": "not_run"
+        }
+      }
+    },
+    {
+      "id": "subsets-L1-02",
+      "suite": "math-v1",
+      "family": "subsets",
+      "level": 1,
+      "difficulty": "Core",
+      "title": "Modular counting · Core 2",
+      "data": {
+        "n": 13,
+        "k": 4,
+        "modulus": 5,
+        "residue": 4
+      },
+      "prompt": "How many 4-element subsets S of {1,2,...,13} satisfy BOTH conditions?\nNo two elements of S are consecutive integers.\nThe sum of the elements of S is congruent to 4 modulo 5.\nEach unordered subset is counted once.\nReturn the exact count as an integer string in answer.",
+      "expected": "42",
+      "checks": [
+        "Process integers in order, tracking subset size, sum remainder and whether the previous integer was chosen.",
+        "Counts by remainder 0..4: [42, 42, 42, 42, 42].",
+        "All nonconsecutive subsets: 210 = C(10,4)."
+      ],
+      "steps": {
+        "initial": {
+          "status": "not_run"
+        },
+        "keep": {
+          "status": "not_run"
+        },
+        "remove": {
+          "status": "not_run"
+        }
+      }
+    },
+    {
+      "id": "probability-L1-02",
+      "suite": "math-v1",
+      "family": "probability",
+      "level": 1,
+      "difficulty": "Core",
+      "title": "Conditional probability · Core 2",
+      "data": {
+        "counts": [
+          4,
+          5,
+          3
+        ],
+        "values": [
+          1,
+          2,
+          4
+        ],
+        "draw": 4,
+        "threshold": 11,
+        "blue_parity": 1,
+        "red": 1
+      },
+      "prompt": "An urn contains 4 red balls (value 1 each), 5 blue balls (value 2 each), 3 green balls (value 4 each).\nChoose 4 balls uniformly without replacement; all physical balls are distinguishable.\nCondition on: their total value is at least 11 AND the number of blue balls is odd.\nWhat is the conditional probability that exactly 1 of the chosen balls are red?\nReturn an exact fraction \"p/q\" in answer, not a decimal; equivalent fractions are accepted.",
+      "expected": "12/13",
+      "checks": [
+        "Weight each color-count vector by the product of binomial coefficients.",
+        "Conditioning event: 65 physical subsets.",
+        "Event with exactly 1 red balls: 60 subsets.",
+        "Conditional probability: 60/65 = 12/13."
+      ],
+      "steps": {
+        "initial": {
+          "status": "not_run"
+        },
+        "keep": {
+          "status": "not_run"
+        },
+        "remove": {
+          "status": "not_run"
+        }
+      }
+    },
+    {
+      "id": "necklaces-L1-02",
+      "suite": "math-v1",
+      "family": "necklaces",
+      "level": 1,
+      "difficulty": "Core",
+      "title": "Rotational colorings · Core 2",
+      "data": {
+        "counts": [
+          3,
+          6
+        ],
+        "restriction": "red"
+      },
+      "prompt": "Arrange 9 beads on a circle: 3 red, 6 blue.\nNo two red beads may be adjacent. This includes the last and first positions.\nBeads of the same color are indistinguishable. Two arrangements are equivalent exactly when one is a rotation of the other.\nReflections are NOT identified unless they are also rotations. Count equivalence classes.\nReturn the exact count as an integer string in answer.",
+      "expected": "4",
+      "checks": [
+        "Valid colorings of labeled circular positions: 30.",
+        "Map each coloring to its lexicographically smallest rotation; retain distinct representatives.",
+        "Rotation classes: 4. Reflections are not merged."
+      ],
+      "steps": {
+        "initial": {
+          "status": "not_run"
+        },
+        "keep": {
+          "status": "not_run"
+        },
+        "remove": {
+          "status": "not_run"
+        }
+      }
+    },
+    {
+      "id": "paths-L2-01",
+      "suite": "math-v1",
+      "family": "paths",
+      "level": 2,
+      "difficulty": "Stretch",
+      "title": "Lattice paths · Stretch 1",
+      "data": {
+        "east": 7,
+        "north": 6,
+        "turns": 6,
+        "blocked": [
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "prompt": "Count paths from (0,0) to (7,6) using only E=(1,0) and N=(0,1).\nNever visit these vertices: (1,5); (2,2).\nUse exactly 6 turns. A turn is a change between consecutive step directions.\nThe first step is not a turn. Different E/N step sequences are distinct paths.\nReturn the exact count as an integer string in answer.",
+      "expected": "199",
+      "checks": [
+        "Count prefixes by (x, y, last direction, turns), discarding blocked vertices.",
+        "Valid paths ending in E: 118; ending in N: 81.",
+        "Total: 199."
+      ],
+      "steps": {
+        "initial": {
+          "status": "not_run"
+        },
+        "keep": {
+          "status": "not_run"
+        },
+        "remove": {
+          "status": "not_run"
+        }
+      }
+    },
+    {
+      "id": "subsets-L2-01",
+      "suite": "math-v1",
+      "family": "subsets",
+      "level": 2,
+      "difficulty": "Stretch",
+      "title": "Modular counting · Stretch 1",
+      "data": {
+        "n": 17,
+        "k": 5,
+        "modulus": 7,
+        "residue": 3
+      },
+      "prompt": "How many 5-element subsets S of {1,2,...,17} satisfy BOTH conditions?\nNo two elements of S are consecutive integers.\nThe sum of the elements of S is congruent to 3 modulo 7.\nEach unordered subset is counted once.\nReturn the exact count as an integer string in answer.",
+      "expected": "183",
+      "checks": [
+        "Process integers in order, tracking subset size, sum remainder and whether the previous integer was chosen.",
+        "Counts by remainder 0..6: [184, 184, 184, 183, 184, 184, 184].",
+        "All nonconsecutive subsets: 1287 = C(13,5)."
+      ],
+      "steps": {
+        "initial": {
+          "status": "not_run"
+        },
+        "keep": {
+          "status": "not_run"
+        },
+        "remove": {
+          "status": "not_run"
+        }
+      }
+    },
+    {
+      "id": "probability-L2-01",
+      "suite": "math-v1",
+      "family": "probability",
+      "level": 2,
+      "difficulty": "Stretch",
+      "title": "Conditional probability · Stretch 1",
+      "data": {
+        "counts": [
+          4,
+          4,
+          3,
+          3
+        ],
+        "values": [
+          1,
+          2,
+          4,
+          7
+        ],
+        "draw": 5,
+        "threshold": 17,
+        "blue_parity": 0,
+        "red": 2
+      },
+      "prompt": "An urn contains 4 red balls (value 1 each), 4 blue balls (value 2 each), 3 green balls (value 4 each), 3 gold balls (value 7 each).\nChoose 5 balls uniformly without replacement; all physical balls are distinguishable.\nCondition on: their total value is at least 17 AND the number of blue balls is even.\nWhat is the conditional probability that exactly 2 of the chosen balls are red?\nReturn an exact fraction \"p/q\" in answer, not a decimal; equivalent fractions are accepted.",
+      "expected": "19/63",
+      "checks": [
+        "Weight each color-count vector by the product of binomial coefficients.",
+        "Conditioning event: 378 physical subsets.",
+        "Event with exactly 2 red balls: 114 subsets.",
+        "Conditional probability: 114/378 = 19/63."
+      ],
+      "steps": {
+        "initial": {
+          "status": "not_run"
+        },
+        "keep": {
+          "status": "not_run"
+        },
+        "remove": {
+          "status": "not_run"
+        }
+      }
+    },
+    {
+      "id": "necklaces-L2-01",
+      "suite": "math-v1",
+      "family": "necklaces",
+      "level": 2,
+      "difficulty": "Stretch",
+      "title": "Rotational colorings · Stretch 1",
+      "data": {
+        "counts": [
+          3,
+          3,
+          3
+        ],
+        "restriction": "red"
+      },
+      "prompt": "Arrange 9 beads on a circle: 3 red, 3 blue, 3 green.\nNo two red beads may be adjacent. This includes the last and first positions.\nBeads of the same color are indistinguishable. Two arrangements are equivalent exactly when one is a rotation of the other.\nReflections are NOT identified unless they are also rotations. Count equivalence classes.\nReturn the exact count as an integer string in answer.",
+      "expected": "68",
+      "checks": [
+        "Valid colorings of labeled circular positions: 600.",
+        "Map each coloring to its lexicographically smallest rotation; retain distinct representatives.",
+        "Rotation classes: 68. Reflections are not merged."
+      ],
+      "steps": {
+        "initial": {
+          "status": "not_run"
+        },
+        "keep": {
+          "status": "not_run"
+        },
+        "remove": {
+          "status": "not_run"
+        }
+      }
+    },
+    {
+      "id": "paths-L2-02",
+      "suite": "math-v1",
+      "family": "paths",
+      "level": 2,
+      "difficulty": "Stretch",
+      "title": "Lattice paths · Stretch 2",
+      "data": {
+        "east": 8,
+        "north": 6,
+        "turns": 6,
+        "blocked": [
+          [
+            2,
+            2
+          ],
+          [
+            7,
+            3
+          ]
+        ]
+      },
+      "prompt": "Count paths from (0,0) to (8,6) using only E=(1,0) and N=(0,1).\nNever visit these vertices: (2,2); (7,3).\nUse exactly 6 turns. A turn is a change between consecutive step directions.\nThe first step is not a turn. Different E/N step sequences are distinct paths.\nReturn the exact count as an integer string in answer.",
+      "expected": "278",
+      "checks": [
+        "Count prefixes by (x, y, last direction, turns), discarding blocked vertices.",
+        "Valid paths ending in E: 191; ending in N: 87.",
+        "Total: 278."
+      ],
+      "steps": {
+        "initial": {
+          "status": "not_run"
+        },
+        "keep": {
+          "status": "not_run"
+        },
+        "remove": {
+          "status": "not_run"
+        }
+      }
+    },
+    {
+      "id": "subsets-L2-02",
+      "suite": "math-v1",
+      "family": "subsets",
+      "level": 2,
+      "difficulty": "Stretch",
+      "title": "Modular counting · Stretch 2",
+      "data": {
+        "n": 18,
+        "k": 5,
+        "modulus": 7,
+        "residue": 4
+      },
+      "prompt": "How many 5-element subsets S of {1,2,...,18} satisfy BOTH conditions?\nNo two elements of S are consecutive integers.\nThe sum of the elements of S is congruent to 4 modulo 7.\nEach unordered subset is counted once.\nReturn the exact count as an integer string in answer.",
+      "expected": "286",
+      "checks": [
+        "Process integers in order, tracking subset size, sum remainder and whether the previous integer was chosen.",
+        "Counts by remainder 0..6: [286, 286, 286, 286, 286, 286, 286].",
+        "All nonconsecutive subsets: 2002 = C(14,5)."
+      ],
+      "steps": {
+        "initial": {
+          "status": "not_run"
+        },
+        "keep": {
+          "status": "not_run"
+        },
+        "remove": {
+          "status": "not_run"
+        }
+      }
+    },
+    {
+      "id": "probability-L2-02",
+      "suite": "math-v1",
+      "family": "probability",
+      "level": 2,
+      "difficulty": "Stretch",
+      "title": "Conditional probability · Stretch 2",
+      "data": {
+        "counts": [
+          4,
+          5,
+          3,
+          3
+        ],
+        "values": [
+          1,
+          2,
+          4,
+          7
+        ],
+        "draw": 5,
+        "threshold": 18,
+        "blue_parity": 1,
+        "red": 2
+      },
+      "prompt": "An urn contains 4 red balls (value 1 each), 5 blue balls (value 2 each), 3 green balls (value 4 each), 3 gold balls (value 7 each).\nChoose 5 balls uniformly without replacement; all physical balls are distinguishable.\nCondition on: their total value is at least 18 AND the number of blue balls is odd.\nWhat is the conditional probability that exactly 2 of the chosen balls are red?\nReturn an exact fraction \"p/q\" in answer, not a decimal; equivalent fractions are accepted.",
+      "expected": "18/115",
+      "checks": [
+        "Weight each color-count vector by the product of binomial coefficients.",
+        "Conditioning event: 575 physical subsets.",
+        "Event with exactly 2 red balls: 90 subsets.",
+        "Conditional probability: 90/575 = 18/115."
+      ],
+      "steps": {
+        "initial": {
+          "status": "not_run"
+        },
+        "keep": {
+          "status": "not_run"
+        },
+        "remove": {
+          "status": "not_run"
+        }
+      }
+    },
+    {
+      "id": "necklaces-L2-02",
+      "suite": "math-v1",
+      "family": "necklaces",
+      "level": 2,
+      "difficulty": "Stretch",
+      "title": "Rotational colorings · Stretch 2",
+      "data": {
+        "counts": [
+          3,
+          3,
+          4
+        ],
+        "restriction": "red"
+      },
+      "prompt": "Arrange 10 beads on a circle: 3 red, 3 blue, 4 green.\nNo two red beads may be adjacent. This includes the last and first positions.\nBeads of the same color are indistinguishable. Two arrangements are equivalent exactly when one is a rotation of the other.\nReflections are NOT identified unless they are also rotations. Count equivalence classes.\nReturn the exact count as an integer string in answer.",
+      "expected": "175",
+      "checks": [
+        "Valid colorings of labeled circular positions: 1750.",
+        "Map each coloring to its lexicographically smallest rotation; retain distinct representatives.",
+        "Rotation classes: 175. Reflections are not merged."
+      ],
+      "steps": {
+        "initial": {
+          "status": "not_run"
+        },
+        "keep": {
+          "status": "not_run"
+        },
+        "remove": {
+          "status": "not_run"
+        }
+      }
+    },
+    {
+      "id": "paths-L3-01",
+      "suite": "math-v1",
+      "family": "paths",
+      "level": 3,
+      "difficulty": "Challenge",
+      "title": "Lattice paths · Challenge 1",
+      "data": {
+        "east": 8,
+        "north": 8,
+        "turns": 8,
+        "blocked": [
+          [
+            5,
+            6
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            6,
+            3
+          ]
+        ]
+      },
+      "prompt": "Count paths from (0,0) to (8,8) using only E=(1,0) and N=(0,1).\nNever visit these vertices: (5,6); (5,7); (6,3).\nUse exactly 8 turns. A turn is a change between consecutive step directions.\nThe first step is not a turn. Different E/N step sequences are distinct paths.\nReturn the exact count as an integer string in answer.",
+      "expected": "920",
+      "checks": [
+        "Count prefixes by (x, y, last direction, turns), discarding blocked vertices.",
+        "Valid paths ending in E: 385; ending in N: 535.",
+        "Total: 920."
+      ],
+      "steps": {
+        "initial": {
+          "status": "not_run"
+        },
+        "keep": {
+          "status": "not_run"
+        },
+        "remove": {
+          "status": "not_run"
+        }
+      }
+    },
+    {
+      "id": "subsets-L3-01",
+      "suite": "math-v1",
+      "family": "subsets",
+      "level": 3,
+      "difficulty": "Challenge",
+      "title": "Modular counting · Challenge 1",
+      "data": {
+        "n": 23,
+        "k": 6,
+        "modulus": 9,
+        "residue": 0
+      },
+      "prompt": "How many 6-element subsets S of {1,2,...,23} satisfy BOTH conditions?\nNo two elements of S are consecutive integers.\nThe sum of the elements of S is congruent to 0 modulo 9.\nEach unordered subset is counted once.\nReturn the exact count as an integer string in answer.",
+      "expected": "2066",
+      "checks": [
+        "Process integers in order, tracking subset size, sum remainder and whether the previous integer was chosen.",
+        "Counts by remainder 0..8: [2066, 2061, 2061, 2066, 2061, 2061, 2066, 2061, 2061].",
+        "All nonconsecutive subsets: 18564 = C(18,6)."
+      ],
+      "steps": {
+        "initial": {
+          "status": "not_run"
+        },
+        "keep": {
+          "status": "not_run"
+        },
+        "remove": {
+          "status": "not_run"
+        }
+      }
+    },
+    {
+      "id": "probability-L3-01",
+      "suite": "math-v1",
+      "family": "probability",
+      "level": 3,
+      "difficulty": "Challenge",
+      "title": "Conditional probability · Challenge 1",
+      "data": {
+        "counts": [
+          5,
+          4,
+          4,
+          3
+        ],
+        "values": [
+          1,
+          2,
+          4,
+          7
+        ],
+        "draw": 6,
+        "threshold": 23,
+        "blue_parity": 0,
+        "red": 2
+      },
+      "prompt": "An urn contains 5 red balls (value 1 each), 4 blue balls (value 2 each), 4 green balls (value 4 each), 3 gold balls (value 7 each).\nChoose 6 balls uniformly without replacement; all physical balls are distinguishable.\nCondition on: their total value is at least 23 AND the number of blue balls is even.\nWhat is the conditional probability that exactly 2 of the chosen balls are red?\nReturn an exact fraction \"p/q\" in answer, not a decimal; equivalent fractions are accepted.",
+      "expected": "55/234",
+      "checks": [
+        "Weight each color-count vector by the product of binomial coefficients.",
+        "Conditioning event: 936 physical subsets.",
+        "Event with exactly 2 red balls: 220 subsets.",
+        "Conditional probability: 220/936 = 55/234."
+      ],
+      "steps": {
+        "initial": {
+          "status": "not_run"
+        },
+        "keep": {
+          "status": "not_run"
+        },
+        "remove": {
+          "status": "not_run"
+        }
+      }
+    },
+    {
+      "id": "necklaces-L3-01",
+      "suite": "math-v1",
+      "family": "necklaces",
+      "level": 3,
+      "difficulty": "Challenge",
+      "title": "Rotational colorings · Challenge 1",
+      "data": {
+        "counts": [
+          4,
+          4,
+          4
+        ],
+        "restriction": "all"
+      },
+      "prompt": "Arrange 12 beads on a circle: 4 red, 4 blue, 4 green.\nNo adjacent beads may have the same color. This includes the last and first positions.\nBeads of the same color are indistinguishable. Two arrangements are equivalent exactly when one is a rotation of the other.\nReflections are NOT identified unless they are also rotations. Count equivalence classes.\nReturn the exact count as an integer string in answer.",
+      "expected": "70",
+      "checks": [
+        "Valid colorings of labeled circular positions: 804.",
+        "Map each coloring to its lexicographically smallest rotation; retain distinct representatives.",
+        "Rotation classes: 70. Reflections are not merged."
+      ],
+      "steps": {
+        "initial": {
+          "status": "not_run"
+        },
+        "keep": {
+          "status": "not_run"
+        },
+        "remove": {
+          "status": "not_run"
+        }
+      }
+    },
+    {
+      "id": "paths-L3-02",
+      "suite": "math-v1",
+      "family": "paths",
+      "level": 3,
+      "difficulty": "Challenge",
+      "title": "Lattice paths · Challenge 2",
+      "data": {
+        "east": 9,
+        "north": 8,
+        "turns": 8,
+        "blocked": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            5,
+            7
+          ]
+        ]
+      },
+      "prompt": "Count paths from (0,0) to (9,8) using only E=(1,0) and N=(0,1).\nNever visit these vertices: (1,2); (1,3); (5,7).\nUse exactly 8 turns. A turn is a change between consecutive step directions.\nThe first step is not a turn. Different E/N step sequences are distinct paths.\nReturn the exact count as an integer string in answer.",
+      "expected": "2106",
+      "checks": [
+        "Count prefixes by (x, y, last direction, turns), discarding blocked vertices.",
+        "Valid paths ending in E: 1400; ending in N: 706.",
+        "Total: 2106."
+      ],
+      "steps": {
+        "initial": {
+          "status": "not_run"
+        },
+        "keep": {
+          "status": "not_run"
+        },
+        "remove": {
+          "status": "not_run"
+        }
+      }
+    },
+    {
+      "id": "subsets-L3-02",
+      "suite": "math-v1",
+      "family": "subsets",
+      "level": 3,
+      "difficulty": "Challenge",
+      "title": "Modular counting · Challenge 2",
+      "data": {
+        "n": 24,
+        "k": 6,
+        "modulus": 9,
+        "residue": 7
+      },
+      "prompt": "How many 6-element subsets S of {1,2,...,24} satisfy BOTH conditions?\nNo two elements of S are consecutive integers.\nThe sum of the elements of S is congruent to 7 modulo 9.\nEach unordered subset is counted once.\nReturn the exact count as an integer string in answer.",
+      "expected": "3013",
+      "checks": [
+        "Process integers in order, tracking subset size, sum remainder and whether the previous integer was chosen.",
+        "Counts by remainder 0..8: [3018, 3013, 3013, 3018, 3013, 3013, 3018, 3013, 3013].",
+        "All nonconsecutive subsets: 27132 = C(19,6)."
+      ],
+      "steps": {
+        "initial": {
+          "status": "not_run"
+        },
+        "keep": {
+          "status": "not_run"
+        },
+        "remove": {
+          "status": "not_run"
+        }
+      }
+    },
+    {
+      "id": "probability-L3-02",
+      "suite": "math-v1",
+      "family": "probability",
+      "level": 3,
+      "difficulty": "Challenge",
+      "title": "Conditional probability · Challenge 2",
+      "data": {
+        "counts": [
+          5,
+          5,
+          4,
+          3
+        ],
+        "values": [
+          1,
+          2,
+          4,
+          7
+        ],
+        "draw": 6,
+        "threshold": 24,
+        "blue_parity": 1,
+        "red": 2
+      },
+      "prompt": "An urn contains 5 red balls (value 1 each), 5 blue balls (value 2 each), 4 green balls (value 4 each), 3 gold balls (value 7 each).\nChoose 6 balls uniformly without replacement; all physical balls are distinguishable.\nCondition on: their total value is at least 24 AND the number of blue balls is odd.\nWhat is the conditional probability that exactly 2 of the chosen balls are red?\nReturn an exact fraction \"p/q\" in answer, not a decimal; equivalent fractions are accepted.",
+      "expected": "10/167",
+      "checks": [
+        "Weight each color-count vector by the product of binomial coefficients.",
+        "Conditioning event: 835 physical subsets.",
+        "Event with exactly 2 red balls: 50 subsets.",
+        "Conditional probability: 50/835 = 10/167."
+      ],
+      "steps": {
+        "initial": {
+          "status": "not_run"
+        },
+        "keep": {
+          "status": "not_run"
+        },
+        "remove": {
+          "status": "not_run"
+        }
+      }
+    },
+    {
+      "id": "necklaces-L3-02",
+      "suite": "math-v1",
+      "family": "necklaces",
+      "level": 3,
+      "difficulty": "Challenge",
+      "title": "Rotational colorings · Challenge 2",
+      "data": {
+        "counts": [
+          4,
+          4,
+          5
+        ],
+        "restriction": "all"
+      },
+      "prompt": "Arrange 13 beads on a circle: 4 red, 4 blue, 5 green.\nNo adjacent beads may have the same color. This includes the last and first positions.\nBeads of the same color are indistinguishable. Two arrangements are equivalent exactly when one is a rotation of the other.\nReflections are NOT identified unless they are also rotations. Count equivalence classes.\nReturn the exact count as an integer string in answer.",
+      "expected": "92",
+      "checks": [
+        "Valid colorings of labeled circular positions: 1196.",
+        "Map each coloring to its lexicographically smallest rotation; retain distinct representatives.",
+        "Rotation classes: 92. Reflections are not merged."
+      ],
+      "steps": {
+        "initial": {
+          "status": "not_run"
+        },
+        "keep": {
+          "status": "not_run"
+        },
+        "remove": {
+          "status": "not_run"
+        }
+      }
+    }
+  ],
+  "analysis": {
+    "tasks": 24,
+    "initial_correct": 0,
+    "initial_known": 0,
+    "initial_invalid": 0,
+    "eligible": 0,
+    "admitted_calls": 0,
+    "known_calls": 0,
+    "unknown_calls": 0,
+    "arms": {
+      "keep": {
+        "correct": 0,
+        "known": 0,
+        "missing": 0,
+        "success_fraction": null
+      },
+      "remove": {
+        "correct": 0,
+        "known": 0,
+        "missing": 0,
+        "success_fraction": null
+      }
+    },
+    "paired": {
+      "keep_wins": 0,
+      "remove_wins": 0,
+      "both_correct": 0,
+      "both_wrong": 0,
+      "incomplete": 0
+    },
+    "remove_minus_keep_bounds": null,
+    "usage": {
+      "input_tokens": 0,
+      "cached_input": 0,
+      "output": 0,
+      "reasoning": 0
+    },
+    "elapsed_call_seconds": 0
+  },
+  "client": {
+    "client_version": "codex-cli 0.163.0-alpha.10.2",
+    "executable_sha256": "9ecb9df2ecafcc00542ef0966c6f1737a81397dc9531b0a4b178238e2bf4a46d",
+    "model_listed": true,
+    "audit_passed": true
+  },
+  "source_sha256": "c6f7980ce8c4af186fab41d1cb9298980665a734ea79ffef7261712efd8fa4de",
+  "events": []
+}
