@@ -1,4 +1,16 @@
-# Failed-explanation study — prepared October 19, 2026
+# Failed-explanation study — interrupted original phase
+
+The original phase stopped after **181 admissions, 174 saved replies and seven
+permanently unknown admitted outcomes**. Windows PermissionError WinError 5
+prevented replacement of the mutable progress display; seven in-flight outcomes
+were not saved by the coordinator. Two are initial answers, five are repairs.
+No unknown is counted as an incorrect response or retried. The [interruption
+record](interruption.json) and [verification](verification.json) preserve the
+original source and all admissions. The stale progress file is not authoritative.
+
+A [separate administrative continuation](../explanation_ablation_continuation_2026-10-19/README.md)
+finishes only never-admitted work under a disclosed amendment. Read that report
+for the cumulative result. This original phase remains sealed.
 
 The user selected **GPT-5.6 Luna low** through the existing subscription for
 continued testing. The [frozen manifest](manifest.json) reserves 240 fresh
@@ -24,6 +36,6 @@ This is a single authored template chosen after the earlier multiset-error
 case; it is not a general benchmark, native-compaction result or private
 reasoning intervention. Explanation-only can itself mention a numeric answer.
 
-Live outcomes are not yet reported in this prepared checkpoint. The final
-report will retain every task, error and response, and keep prior results
-separate. See the [implementation](../../inspectable_explanation/README.md).
+The original discovery phase completed 60 initial tasks and 100 conditional
+repairs. Confirmation was interrupted. No complete confirmation result follows
+from this phase alone. See the [implementation](../../inspectable_explanation/README.md).

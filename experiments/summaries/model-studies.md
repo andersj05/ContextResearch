@@ -10,19 +10,19 @@ production or native-compaction gains. Missing answers remain missing.
 
 ## inspectable-explanation
 
-**Failed-answer versus failed-explanation retention** — 2026-10-19 · prepared
+**Failed-answer versus failed-explanation retention** — 2026-10-19 · checkpoint
 
-Prepared 240 fresh modular-counting tasks with 60 discovery and 180 prospectively reserved confirmation tasks. Four one-shot repairs per natural failure separate full failed-attempt retention, answer-only, explanation-only and removal. All 240 independent oracle checks and six matching client probes pass; live outcomes are not yet reported.
+The fixed 240-task study has 181 original admissions: 174 saved replies and seven preserved unknowns after a Windows progress-file interruption. A separate administrative continuation freezes only never-admitted work, retaining the same 60 discovery/180 confirmation tasks, four arms, scientific endpoint and 1200 cumulative cap.
 
 **Limits:** One authored family selected after a historical failure. Visible field inclusion is not private reasoning or native compaction; explanation-only may contain an answer value. Fixed 1200-admission ceiling and eight workers; provider revision and subscription debit unavailable.
 
-Read first: [experiments/dependency_memory/results/explanation_ablation_2026-10-19/README.md](../dependency_memory/results/explanation_ablation_2026-10-19/README.md); [experiments/dependency_memory/inspectable_explanation/README.md](../dependency_memory/inspectable_explanation/README.md).
+Read first: [experiments/dependency_memory/results/explanation_ablation_continuation_2026-10-19/README.md](../dependency_memory/results/explanation_ablation_continuation_2026-10-19/README.md); [experiments/dependency_memory/results/explanation_ablation_2026-10-19/README.md](../dependency_memory/results/explanation_ablation_2026-10-19/README.md); [experiments/dependency_memory/inspectable_explanation/README.md](../dependency_memory/inspectable_explanation/README.md).
 
 Implementation: [experiments/dependency_memory/inspectable_explanation](../dependency_memory/inspectable_explanation).
 
-Protocol: [experiments/dependency_memory/inspectable_explanation/PROTOCOL.md](../dependency_memory/inspectable_explanation/PROTOCOL.md).
+Protocol: [experiments/dependency_memory/inspectable_explanation/PROTOCOL.md](../dependency_memory/inspectable_explanation/PROTOCOL.md); [experiments/dependency_memory/inspectable_explanation/PROTOCOL_CONTINUATION.md](../dependency_memory/inspectable_explanation/PROTOCOL_CONTINUATION.md).
 
-Saved results: [experiments/dependency_memory/results/explanation_ablation_2026-10-19](../dependency_memory/results/explanation_ablation_2026-10-19).
+Saved results: [experiments/dependency_memory/results/explanation_ablation_2026-10-19](../dependency_memory/results/explanation_ablation_2026-10-19); [experiments/dependency_memory/results/explanation_ablation_continuation_2026-10-19](../dependency_memory/results/explanation_ablation_continuation_2026-10-19).
 
 ## inspectable-repair
 

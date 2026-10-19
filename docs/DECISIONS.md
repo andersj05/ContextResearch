@@ -4,6 +4,18 @@ These entries record the working interpretation of the discussion. Dates identif
 
 ## October 19, 2026 — Fresh failed-explanation study
 
+Administrative amendment: a Windows progress-file replacement error stopped
+the original coordinator at 181 admissions, 174 saved replies and seven lost
+admitted outcomes (two initials, five repairs). Preserve all seven as unknown,
+seal the original journal and use a separately frozen [continuation](../experiments/dependency_memory/inspectable_explanation/PROTOCOL_CONTINUATION.md)
+only for never-admitted work. The standing user request covers completion of
+the existing fixed cohort; this is an assistant-documented post-interruption
+amendment, not a claim of fresh user approval or an unchanged original protocol.
+Keep the same tasks, phase split, arm order, endpoint and 1,200 cumulative cap;
+remove mutable progress replacement. Discovery was inspected before this
+amendment. Preserve conservative missing-outcome analysis and report the
+interruption rather than silently restarting.
+
 The user requests continued testing until there is a meaningful, interesting
 finding and asks for all results. After resolving the requested-model ambiguity,
 the user explicitly selects GPT-5.6 Luna low through the existing subscription.

@@ -16,7 +16,7 @@ this catalog; see [scope and maintenance](README.md).
 
 | Study | Evidence date | Status |
 |---|---|---|
-| [Failed-answer versus failed-explanation retention](summaries/model-studies.md#inspectable-explanation) | 2026-10-19 | prepared |
+| [Failed-answer versus failed-explanation retention](summaries/model-studies.md#inspectable-explanation) | 2026-10-19 | checkpoint |
 | [Inspectable GPT-5.5 repair lab](summaries/model-studies.md#inspectable-repair) | 2026-10-16 | closed-with-gaps |
 | [Math and abstract reasoning ladder](summaries/model-studies.md#inspectable-math-v1) | 2026-10-16 | closed-with-gaps |
 | [Repeated repairs of fixed math failures](summaries/model-studies.md#inspectable-math-repeats) | 2026-10-16 | completed |
