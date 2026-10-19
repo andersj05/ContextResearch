@@ -8,13 +8,29 @@ contracts remain authoritative. Summaries describe the dated study scope.
 Reported costs and counts are study-specific. These studies do not establish
 production or native-compaction gains. Missing answers remain missing.
 
+## inspectable-frame-probe
+
+**Strict versus weak derivation authored-context probe** — 2026-10-19 · prepared
+
+Prepared 48 fresh Core modular-counting tasks and 192 requests to compare valid versus invalid partial derivations while holding the same authored incorrect multiset number fixed, with answer-only and removal controls. No live outcome is reported yet.
+
+**Limits:** Targeted authored counterfactual failed records, not naturally generated initial mistakes or a representative benchmark. One primary contrast; secondary contrasts descriptive. No novelty, deployed benefit, private-reasoning or native-compaction claim.
+
+Read first: [experiments/dependency_memory/results/frame_probe_2026-10-19/README.md](../dependency_memory/results/frame_probe_2026-10-19/README.md).
+
+Implementation: [experiments/dependency_memory/inspectable_explanation/frame_probe.py](../dependency_memory/inspectable_explanation/frame_probe.py); [experiments/dependency_memory/inspectable_explanation/test_frame_probe.py](../dependency_memory/inspectable_explanation/test_frame_probe.py).
+
+Protocol: [experiments/dependency_memory/inspectable_explanation/PROTOCOL_FRAME_PROBE.md](../dependency_memory/inspectable_explanation/PROTOCOL_FRAME_PROBE.md).
+
+Saved results: [experiments/dependency_memory/results/frame_probe_2026-10-19](../dependency_memory/results/frame_probe_2026-10-19).
+
 ## inspectable-explanation
 
-**Failed-answer versus failed-explanation retention** — 2026-10-19 · checkpoint
+**Failed-answer versus failed-explanation retention** — 2026-10-19 · closed-with-gaps
 
-The fixed 240-task study has 181 original admissions: 174 saved replies and seven preserved unknowns after a Windows progress-file interruption. A separate administrative continuation freezes only never-admitted work, retaining the same 60 discovery/180 confirmation tasks, four arms, scientific endpoint and 1200 cumulative cap.
+The fixed 240-task natural-failure study completes under a disclosed administrative continuation: 636 admissions, 629 replies and seven preserved unknowns. All four contrasts fail the frozen confirmation criterion. Discovery answer-only versus removal is -28 points; confirmation is -5.56 points. All received grades and independent paired calculations pass.
 
-**Limits:** One authored family selected after a historical failure. Visible field inclusion is not private reasoning or native compaction; explanation-only may contain an answer value. Fixed 1200-admission ceiling and eight workers; provider revision and subscription debit unavailable.
+**Limits:** One authored family, selected after a historical case. Two missing initials have unknown eligibility; five missing repairs remain in conservative tests. Administrative amendment follows discovery inspection. No broad benefit, equivalence, internal mechanism or native-compaction result; provider revision and subscription debit unavailable.
 
 Read first: [experiments/dependency_memory/results/explanation_ablation_continuation_2026-10-19/README.md](../dependency_memory/results/explanation_ablation_continuation_2026-10-19/README.md); [experiments/dependency_memory/results/explanation_ablation_2026-10-19/README.md](../dependency_memory/results/explanation_ablation_2026-10-19/README.md); [experiments/dependency_memory/inspectable_explanation/README.md](../dependency_memory/inspectable_explanation/README.md).
 

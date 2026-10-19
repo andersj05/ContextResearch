@@ -4,6 +4,17 @@ These entries record the working interpretation of the discussion. Dates identif
 
 ## October 19, 2026 — Fresh failed-explanation study
 
+After the amended 240-task cohort finishes, none of its four contrasts meets
+the frozen confirmation criterion. Preserve that negative result and keep the
+allocation closed. The standing test goal next motivates a separately frozen
+[48-task authored-frame probe](../experiments/dependency_memory/inspectable_explanation/PROTOCOL_FRAME_PROBE.md):
+hold a known-wrong multiset count fixed while changing a valid versus invalid
+partial derivation, with answer-only and removal controls. All prompts exclude
+earlier cases. This is a targeted stress test of supplied record/hint content,
+not natural LLM initial failures, a general deletion policy, a deployed gain or
+a novelty claim. Its 192-call ceiling keeps new goal admissions at <=828 across
+both studies. Report every arm and the earlier null; no pooling or extra sampling.
+
 Administrative amendment: a Windows progress-file replacement error stopped
 the original coordinator at 181 admissions, 174 saved replies and seven lost
 admitted outcomes (two initials, five repairs). Preserve all seven as unknown,
