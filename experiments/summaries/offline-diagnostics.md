@@ -5,6 +5,20 @@
 Generated from [registry.csv](../registry.csv); original reports and frozen
 contracts remain authoritative. Summaries describe the dated study scope.
 
+## inspectable-complete-review
+
+**Complete inspectable results and model-access audit** — 2026-10-19 · offline-complete
+
+Reconciles 1339 physical admissions, 1330 received replies and nine unknowns across the six earlier phases and two new studies. New goal work is 828 admissions with 821 replies and seven preserved unknowns. Regrades records and exports all tasks, visible replies, exact requests and metadata without generation; natural failures and authored contexts stay separate.
+
+**Limits:** Accounting totals are not independent trials or pooled effects. Historical repeats share tasks; the new natural-failure study has an administrative amendment and seven unknowns. The positive authored-frame contrast is a scoped candidate, not a practical native-compaction result. Generated previews remain in ignored build/.
+
+Read first: [experiments/dependency_memory/results/inspectable_review_2026-10-19/README.md](../dependency_memory/results/inspectable_review_2026-10-19/README.md).
+
+Implementation: [scripts/review_inspectable_results.py](../../scripts/review_inspectable_results.py); [scripts/audit_explanation_summary.py](../../scripts/audit_explanation_summary.py); [scripts/export_frame_probe.py](../../scripts/export_frame_probe.py); [scripts/build_inspectable_readout.py](../../scripts/build_inspectable_readout.py).
+
+Saved results: [experiments/dependency_memory/results/inspectable_review_2026-10-19](../dependency_memory/results/inspectable_review_2026-10-19).
+
 ## inspectable-replay-fixture
 
 **Inspectable replay software fixture** — 2026-10-16 · offline-complete

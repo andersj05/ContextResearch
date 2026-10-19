@@ -16,7 +16,7 @@ this catalog; see [scope and maintenance](README.md).
 
 | Study | Evidence date | Status |
 |---|---|---|
-| [Strict versus weak derivation authored-context probe](summaries/model-studies.md#inspectable-frame-probe) | 2026-10-19 | prepared |
+| [Strict versus weak derivation authored-context probe](summaries/model-studies.md#inspectable-frame-probe) | 2026-10-19 | completed |
 | [Failed-answer versus failed-explanation retention](summaries/model-studies.md#inspectable-explanation) | 2026-10-19 | closed-with-gaps |
 | [Inspectable GPT-5.5 repair lab](summaries/model-studies.md#inspectable-repair) | 2026-10-16 | closed-with-gaps |
 | [Math and abstract reasoning ladder](summaries/model-studies.md#inspectable-math-v1) | 2026-10-16 | closed-with-gaps |
@@ -87,10 +87,11 @@ this catalog; see [scope and maintenance](README.md).
 
 ## Offline diagnostics and evidence replays
 
-[Read all 18 summaries](summaries/offline-diagnostics.md).
+[Read all 19 summaries](summaries/offline-diagnostics.md).
 
 | Study | Evidence date | Status |
 |---|---|---|
+| [Complete inspectable results and model-access audit](summaries/offline-diagnostics.md#inspectable-complete-review) | 2026-10-19 | offline-complete |
 | [Inspectable replay software fixture](summaries/offline-diagnostics.md#inspectable-replay-fixture) | 2026-10-16 | offline-complete |
 | [Rollback E0 controller and grader verification](summaries/offline-diagnostics.md#rollback-e0) | 2026-10-08 | offline-complete |
 | [Static source-analysis control](summaries/offline-diagnostics.md#scope-static) | 2026-10-01 | offline-complete |

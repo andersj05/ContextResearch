@@ -10,11 +10,11 @@ production or native-compaction gains. Missing answers remain missing.
 
 ## inspectable-frame-probe
 
-**Strict versus weak derivation authored-context probe** — 2026-10-19 · prepared
+**Strict versus weak derivation authored-context probe** — 2026-10-19 · completed
 
-Prepared 48 fresh Core modular-counting tasks and 192 requests to compare valid versus invalid partial derivations while holding the same authored incorrect multiset number fixed, with answer-only and removal controls. No live outcome is reported yet.
+All 192 Luna low replies are known on 48 fresh authored-context tasks. Valid versus flawed derivation scores 33/48 versus 20/48 while holding the same incorrect number fixed: +27.08 points, exact paired p=0.0191573, meeting the single frozen candidate criterion. Answer-only is 32/48 and removal 30/48; these controls are descriptive. Independent packet, counting and exact-test audits pass.
 
-**Limits:** Targeted authored counterfactual failed records, not naturally generated initial mistakes or a representative benchmark. One primary contrast; secondary contrasts descriptive. No novelty, deployed benefit, private-reasoning or native-compaction claim.
+**Limits:** Targeted authored failed records after prior observations, not naturally generated failures, a representative benchmark or campaign-wide error control. One related template and unpinned provider sampling. No novelty, practical natural-error improvement, private mechanism or native-compaction claim; independent replication open.
 
 Read first: [experiments/dependency_memory/results/frame_probe_2026-10-19/README.md](../dependency_memory/results/frame_probe_2026-10-19/README.md).
 

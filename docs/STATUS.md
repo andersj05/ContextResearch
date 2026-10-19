@@ -1,5 +1,17 @@
 # Current research status
 
+October 19: the [48-task authored-derivation probe](../experiments/dependency_memory/results/frame_probe_2026-10-19/README.md)
+finds valid-frame 33/48 versus flawed-frame 20/48 with the same wrong number:
++27.08 points, paired p=0.0191573, meeting its frozen candidate criterion.
+All 192 replies verify. This is a targeted authored-context result, not natural
+model failures or a practical compaction gain. The separate [240-task natural-failure study](../experiments/dependency_memory/results/explanation_ablation_continuation_2026-10-19/README.md)
+fails all four confirmation criteria: 636 admissions, 629 replies and seven
+preserved unknowns after a disclosed administrative continuation. Both
+allocations are closed. [All results and export](../experiments/dependency_memory/results/inspectable_review_2026-10-19/README.md)
+retain every prior phase and the new null result. Offline coverage is 1,094
+passes plus 14 skips across 1,108 IDs; 259 scientific checks pass. C75 and the
+paper's practical-benefit boundary remain unchanged.
+
 October 16: the [six-repeat math follow-up](../experiments/dependency_memory/results/inspectable_math_repeats_2026-10-16/README.md)
 completed **204 new GPT-5.6 Luna low responses** on 17 original failures.
 Modular counting ties at **40/84 per condition**, so the original aggregate
