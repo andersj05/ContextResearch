@@ -8,6 +8,22 @@ contracts remain authoritative. Summaries describe the dated study scope.
 Reported costs and counts are study-specific. These studies do not establish
 production or native-compaction gains. Missing answers remain missing.
 
+## natural-derivation
+
+**Fresh natural derivation-error follow-up** — 2026-10-19 · prepared
+
+Frozen 768 fresh unhinted initial tasks and subsequent natural-failure controls. All initial oracle answers have independent checks. A targeted fourth arm can locally edit only explicit naturally generated framing errors, with actual wrong numbers and numeric explanation tokens preserved. No new model outcome is yet reported.
+
+**Limits:** One authored task family; naturally generated mistakes are distinct from natural workflows. Conservative screen has incomplete coverage and repairs one assertion, not entire derivations. Primary requires 40 complete targeted pairs; scarce cases remain unresolved. No native-compaction, private-reasoning, novelty or broad generalization claim.
+
+Read first: [experiments/dependency_memory/results/natural_derivation_initials_2026-10-19/README.md](../dependency_memory/results/natural_derivation_initials_2026-10-19/README.md); [experiments/dependency_memory/natural_derivation/README.md](../dependency_memory/natural_derivation/README.md).
+
+Implementation: [experiments/dependency_memory/natural_derivation](../dependency_memory/natural_derivation).
+
+Protocol: [experiments/dependency_memory/natural_derivation/PROTOCOL.md](../dependency_memory/natural_derivation/PROTOCOL.md).
+
+Saved results: [experiments/dependency_memory/results/natural_derivation_initials_2026-10-19](../dependency_memory/results/natural_derivation_initials_2026-10-19).
+
 ## inspectable-frame-probe
 
 **Strict versus weak derivation authored-context probe** — 2026-10-19 · completed

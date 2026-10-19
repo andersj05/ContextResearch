@@ -2,6 +2,27 @@
 
 These entries record the working interpretation of the discussion. Dates identify when a direction was adopted or documented, not an experimental result.
 
+## October 19, 2026 — User-requested natural derivation follow-up
+
+The user asks whether the authored derivation effect holds on naturally
+generated mistakes with fresh tasks and requests every result. Keep the selected
+GPT-5.6 Luna low subscription route. Freeze 768 fresh unhinted initial problems,
+then all eligible natural errors' keep, answer-only and removal controls. A
+fourth arm locally fixes an explicit naturally occurring one-step gap/multiset
+error only under a conservative frozen screen; preserve the actual wrong number
+and all numeric explanation tokens. This is not an authored replacement record
+or a claim that the entire edited explanation is correct.
+
+The [protocol](../experiments/dependency_memory/natural_derivation/PROTOCOL.md)
+fixes the cohort, screen, conditional order, >=40-pair primary gate, >=20-point
+benefit, conservative paired p<=.05 and missing-score bounds before generation.
+Complete initial acquisition before freezing the repair manifest. Retain every
+success, invalid, unknown and unclassified failure. No manual salvage, planted
+errors, screen revision after observing eligibility, task expansion or outcome
+extension. Eight workers, at most 3,840 admissions across both phases, no retries
+or API billing. Sparse screened errors mean unresolved evidence, not a successful
+replication or proof of no natural derivation effect. Prior allocations stay closed.
+
 ## October 19, 2026 — Fresh failed-explanation study
 
 After the amended 240-task cohort finishes, none of its four contrasts meets
