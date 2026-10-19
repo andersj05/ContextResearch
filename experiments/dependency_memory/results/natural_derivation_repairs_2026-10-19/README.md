@@ -1,4 +1,16 @@
-# Natural derivation follow-up — frozen repair allocation
+# Natural derivation follow-up — stopped original repair allocation
+
+The original collector honored its frozen stop rule at **116 admissions: 115
+saved replies and one unknown 180-second collection timeout**,
+`natural-L3-075--remove`. All in-flight work was drained and [verification](verification.json)
+reconciles every admission. The unknown has no answer or usage and is never
+resent. The original journal, receipts and analysis stay sealed.
+
+A separately frozen [administrative continuation](../natural_derivation_continuation_2026-10-19/README.md)
+admits only the **816 never-admitted identities** from the original 932-call
+allocation. Its [amendment](../../natural_derivation/PROTOCOL_CONTINUATION.md)
+explicitly changes handling of future collection timeouts, while preserving
+them as unknown and retaining the exact cohort, inputs, endpoints and total cap.
 
 The [initial phase](../natural_derivation_initials_2026-10-19/README.md) completed
 768 replies: 461 correct, 306 valid wrong and one invalid, with no unknowns.
@@ -7,8 +19,9 @@ its journal, the exact decisions and all conditional arm orders. It fixes
 **932 admissions**: keep, answer-only and removal for every valid natural
 mistake (918 calls), plus 14 deterministic frame edits. Eight isolated workers,
 GPT-5.6 Luna low subscription, no retries, replacement tasks or API billing.
-The fresh preflight and all six loopback probes pass. No repair outcome is
-reported in this checkpoint.
+The fresh preflight and all six loopback probes passed before original
+generation. This section records that original allocation; its execution is
+now stopped as disclosed above.
 
 ## Pre-repair screen defect and interpretation
 

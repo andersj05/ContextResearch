@@ -12,6 +12,13 @@ binds every initial receipt, exact screen decision and conditional arm schedule
 before any repair. Eight isolated workers; GPT-5.6 Luna low subscription;
 no fallback, API billing, retries or replacement tasks.
 
+The original repair phase later stopped under its frozen rule at 116 admissions
+after one 180-second collection timeout. The separate [continuation amendment](PROTOCOL_CONTINUATION.md)
+freezes the 816 never-admitted identities, preserving the original 932-repair
+cap. It changes future declared timeout handling while retaining those outcomes
+as unknown. See the [continuation checkpoint](../results/natural_derivation_continuation_2026-10-19/README.md).
+Never run the stopped original allocation again.
+
 ```powershell
 python -m unittest experiments.dependency_memory.natural_derivation.test_study -v
 python -m experiments.dependency_memory.natural_derivation prepare-initials --run experiments/dependency_memory/results/natural_derivation_initials_2026-10-19 --preflight tmp/natural-derivation-preflight-2026-10-19.json

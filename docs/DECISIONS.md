@@ -34,6 +34,18 @@ before outcomes and show them only as a non-prespecified descriptive sensitivity
 analysis. Neither group can meet the >=40-pair criterion. Keep the 932-call
 conditional allocation and all control outcomes; no manual salvage or task expansion.
 
+The original repair collector then honors its stop rule at 116 admissions:
+115 replies and one 180-second unknown timeout. Preserve that terminal phase
+and the unknown identity. The standing user goal authorizes completing the
+fixed study, so a separately frozen [administrative amendment](../experiments/dependency_memory/natural_derivation/PROTOCOL_CONTINUATION.md)
+allocates only the 816 never-admitted identities. This is an assistant-documented
+post-interruption amendment, not fresh user approval or the unchanged original
+protocol. It permits future declared local collection gaps to remain unknown
+while unrelated work continues, with ten cumulative unknowns as the stop cap;
+other failure classes still halt. No inputs, endpoints, screen membership,
+model, time limit, total admissions or missing-score rule change. Repair grades
+and effects were not inspected when designing the amendment.
+
 ## October 19, 2026 — Fresh failed-explanation study
 
 After the amended 240-task cohort finishes, none of its four contrasts meets

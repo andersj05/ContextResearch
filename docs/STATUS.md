@@ -3,7 +3,11 @@
 October 19 active follow-up: the [fresh natural-derivation study](../experiments/dependency_memory/results/natural_derivation_initials_2026-10-19/README.md)
 has completed 768 unhinted replies: 461 correct, 306 valid wrong, one invalid,
 zero unknowns. Its [932-call repair allocation](../experiments/dependency_memory/results/natural_derivation_repairs_2026-10-19/README.md)
-is frozen before generation. The screen matches 14 records; pre-repair review
+stopped at 116 admissions after one collection timeout, preserving 115 replies
+and one unknown. A separately frozen [816-call continuation](../experiments/dependency_memory/results/natural_derivation_continuation_2026-10-19/README.md)
+contains only never-admitted identities, preserving the 932-repair total.
+Its amendment permits future declared collection gaps without retries, with
+a cumulative ten-unknown stop. The screen matches 14 records; pre-repair review
 finds 12 genuine local framing errors and two false positives, all retained
 under the original schedule. Both cohorts are below the 40-pair gate; no
 replication or new repair effect is claimed. No screen revision or extra tasks.

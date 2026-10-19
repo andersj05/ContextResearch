@@ -12,17 +12,17 @@ production or native-compaction gains. Missing answers remain missing.
 
 **Fresh natural derivation-error follow-up** — 2026-10-19 · checkpoint
 
-All 768 unhinted initials received: 461 correct, 306 valid wrong, one invalid. Frozen 932-call repair allocation gives all mistakes three controls and 14 screen matches a deterministic edit. Pre-repair mathematical review finds 12 genuine local errors and two false positives, retained under the original allocation. No repair outcome reported yet.
+All 768 unhinted initials received: 461 correct, 306 valid wrong, one invalid. Original repairs stop at 116 admissions: 115 replies and one unknown timeout. A frozen administrative continuation contains only the 816 never-admitted identities, preserving the 932-repair cap. All mistakes receive three controls and 14 screen matches a deterministic edit; pre-repair review finds 12 genuine local errors and two false positives.
 
-**Limits:** One authored task family; naturally generated mistakes are distinct from natural workflows. The lexical screen has incomplete coverage and two known false positives. Preserve the original primary and separately show 12 genuine errors descriptively; both are below the 40-pair gate. Local edits do not certify entire derivations. No native-compaction, private-reasoning, novelty or broad generalization claim.
+**Limits:** Post-interruption amendment changes future declared timeout handling without retries. One authored task family; natural mistakes are distinct from natural workflows. The lexical screen has incomplete coverage and two known false positives. Original primary and separate descriptive 12-error sensitivity are below the 40-pair gate. Local edits do not certify entire derivations. No native-compaction, private-reasoning, novelty or broad generalization claim.
 
-Read first: [experiments/dependency_memory/results/natural_derivation_initials_2026-10-19/README.md](../dependency_memory/results/natural_derivation_initials_2026-10-19/README.md); [experiments/dependency_memory/results/natural_derivation_repairs_2026-10-19/README.md](../dependency_memory/results/natural_derivation_repairs_2026-10-19/README.md); [experiments/dependency_memory/natural_derivation/README.md](../dependency_memory/natural_derivation/README.md).
+Read first: [experiments/dependency_memory/results/natural_derivation_initials_2026-10-19/README.md](../dependency_memory/results/natural_derivation_initials_2026-10-19/README.md); [experiments/dependency_memory/results/natural_derivation_repairs_2026-10-19/README.md](../dependency_memory/results/natural_derivation_repairs_2026-10-19/README.md); [experiments/dependency_memory/results/natural_derivation_continuation_2026-10-19/README.md](../dependency_memory/results/natural_derivation_continuation_2026-10-19/README.md); [experiments/dependency_memory/natural_derivation/README.md](../dependency_memory/natural_derivation/README.md).
 
 Implementation: [experiments/dependency_memory/natural_derivation](../dependency_memory/natural_derivation).
 
-Protocol: [experiments/dependency_memory/natural_derivation/PROTOCOL.md](../dependency_memory/natural_derivation/PROTOCOL.md).
+Protocol: [experiments/dependency_memory/natural_derivation/PROTOCOL.md](../dependency_memory/natural_derivation/PROTOCOL.md); [experiments/dependency_memory/natural_derivation/PROTOCOL_CONTINUATION.md](../dependency_memory/natural_derivation/PROTOCOL_CONTINUATION.md).
 
-Saved results: [experiments/dependency_memory/results/natural_derivation_initials_2026-10-19](../dependency_memory/results/natural_derivation_initials_2026-10-19); [experiments/dependency_memory/results/natural_derivation_repairs_2026-10-19](../dependency_memory/results/natural_derivation_repairs_2026-10-19).
+Saved results: [experiments/dependency_memory/results/natural_derivation_initials_2026-10-19](../dependency_memory/results/natural_derivation_initials_2026-10-19); [experiments/dependency_memory/results/natural_derivation_repairs_2026-10-19](../dependency_memory/results/natural_derivation_repairs_2026-10-19); [experiments/dependency_memory/results/natural_derivation_continuation_2026-10-19](../dependency_memory/results/natural_derivation_continuation_2026-10-19).
 
 ## inspectable-frame-probe
 

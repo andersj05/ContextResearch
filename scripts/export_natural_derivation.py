@@ -8,7 +8,7 @@ import json
 from pathlib import Path
 import re
 
-from experiments.dependency_memory.natural_derivation import study,tasks
+from experiments.dependency_memory.natural_derivation import study,tasks,continuation as continued
 from experiments.dependency_memory.inspectable_repair import runner
 from scripts.audit_explanation_summary import signed_tail
 
@@ -53,7 +53,7 @@ def check_pair(saved,actual):
     assert (saved['effect'],saved['exact_p'],saved['conservative_p'],saved['completion_bounds'])==(actual['effect'],actual['exact_p'],actual['conservative_p'],actual['bounds'])
 
 
-def export(initials,repairs,output):
+def export(initials,repairs,output,continuation=None):
     initials,repairs=Path(initials).resolve(),Path(repairs).resolve()
     first=runner.check_bundle(initials);m=runner.check_bundle(repairs)
     assert first['phase']=='initials' and m['phase']=='repairs'
@@ -61,9 +61,20 @@ def export(initials,repairs,output):
     assert (runner.ROOT/m['parent_directory']).resolve()==initials
     checks={'initials':study.verify(initials),'repairs':study.verify(repairs)}
     original=runner.receipts(initials);new=runner.receipts(repairs)
+    repair_sources={identity:repairs/'calls'/(identity+'.json') for identity in new}
+    cm=None
+    if continuation is not None:
+        continuation=Path(continuation).resolve();cm=runner.check_bundle(continuation)
+        assert (runner.ROOT/cm['interrupted_directory']).resolve()==repairs
+        assert cm['evidence_kind']=='model' and cm['administrative_continuation'] is True
+        checks['continuation']=continued.verify(continuation)
+        remaining=runner.receipts(continuation)
+        assert not set(new)&set(remaining)
+        new={**new,**remaining}
+        repair_sources.update({identity:continuation/'calls'/(identity+'.json') for identity in remaining})
     assert not set(original)&set(new)
     calls={**original,**new}
-    s=runner.read(repairs/'analysis.json');i=runner.read(initials/'analysis.json')
+    s=runner.read((continuation or repairs)/'analysis.json');i=runner.read(initials/'analysis.json')
     truth={t['task_id']:t['expected'] for t in runner.read(initials/'pre_live_oracles.json')['tasks']}
     bits={};valid={};parsed={}
     def reject_duplicates(pairs):
@@ -155,18 +166,25 @@ def export(initials,repairs,output):
         'screen_matches':len(targets),'independent_primary':primary,'replication_candidate':gate,
         'genuine_local_errors':len(genuine),'screen_false_positives':len(false_positives),
         'genuine_error_sensitivity':sensitivity,'false_positive_pairs':false_positive_pairs,
+        'administrative_amendment':cm is not None,
+        'interrupted_repair_admissions':cm['interrupted_admissions'] if cm else None,
+        'continuation_admissions':len(new)-cm['interrupted_admissions'] if cm else None,
         'pre_repair_review_sha256':hashlib.sha256(review_path.read_bytes()).hexdigest(),
         'source_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         'method':'Separate strict JSON parser, gold-certificate grades, original-number and numeric-token equality, direct paired cells, signed-coin convolution and exact feasible win/loss support for all missing-score completions, phase usage sums.',
         'scope':'Naturally generated initial mistakes on fresh authored tasks. The frozen screen has limited coverage and two pre-repair documented false positives; its primary is preserved. Genuine-error sensitivity is non-prespecified and descriptive. Entire explanations are not certified correct.'}
-    sources={identity:(initials if identity in original else repairs)/'calls'/(identity+'.json') for identity in calls}
+    sources={**{identity:initials/'calls'/(identity+'.json') for identity in original},**repair_sources}
     data={'audit':audit,'initial_analysis':i,'repair_analysis':s,'verification':checks,'tasks':m['tasks'],
         'decisions':m['decisions'],'schedule':m['schedule'],'calls':calls,
         'receipt_sources':{k:p.relative_to(runner.ROOT).as_posix() for k,p in sources.items()},
         'receipt_sha256':{k:hashlib.sha256(p.read_bytes()).hexdigest() for k,p in sources.items()},
         'parent_bindings':m['parent_bindings'],'screen_matched_arms':targeted,'all_error_arms':all_arms,
         'pre_repair_screen_review':review,'genuine_error_arms':genuine_arms,
-        'by_level':by_level,'by_parameter':by_parameter,'total_received_usage':usage}
+        'by_level':by_level,'by_parameter':by_parameter,'total_received_usage':usage,
+        'administrative_continuation':None if cm is None else {
+            'manifest_path':(continuation/'manifest.json').relative_to(runner.ROOT).as_posix(),
+            'manifest_sha256':hashlib.sha256((continuation/'manifest.json').read_bytes()).hexdigest(),
+            'interrupted_bindings':cm['interrupted_bindings'],'protocol':cm['protocol']}}
     runner.write_new(output/'all_results.json',data)
     state='CANDIDATE' if gate else 'UNRESOLVED: insufficient screened pairs' if primary['complete_pairs']<40 else 'CRITERION NOT MET'
     effect=f"{100*primary['effect']:+.2f} pp" if primary['effect'] is not None else 'Unavailable'
@@ -184,6 +202,7 @@ def export(initials,repairs,output):
     parts=["<!doctype html><html lang='en'><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>",
         '<title>Fresh natural derivation errors — all results</title><style>body{font:17px/1.55 system-ui;max-width:1100px;margin:36px auto;padding:0 24px;color:#172530;background:#fafbf9}table{width:100%;border-collapse:collapse}td,th{padding:9px;border-bottom:1px solid #ccd4d8;text-align:left}details{border:1px solid #ccd4d8;padding:10px;margin:9px 0}summary{cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#eef2ef;padding:12px}a{color:#165d8c}</style>',
         '<h1>Does the derivation effect extend to natural mistakes?</h1><p>GPT-5.6 Luna low · 768 fresh tasks · unhinted, model-generated initial answers · existing subscription</p>',
+        ('<p><b>Post-interruption administrative amendment:</b> the original repair phase stopped after 116 admissions, with 115 replies and one 180-second timeout. A separately frozen continuation admits only the 816 never-admitted identities. It preserves the original unknown, all inputs and the total 932-repair cap; subsequent declared collection gaps remain unknown while unrelated work continues, capped at ten cumulative unknowns. This was an amendment after interruption, not the unchanged original protocol.</p>' if cm else ''),
         f"<p><b>{state}</b>. Initial accuracy: {initial_correct}/{initial_known} received; invalid replies: {i['initial_invalid']}. Valid natural mistakes: {len(failures)}. The frozen lexical screen matches {len(targets)} records. Pre-repair mathematical review finds {len(genuine)} genuine local errors and {len(false_positives)} false positives. Unclassified explanations are retained and are not asserted to be correct.</p>",
         f"<h2>Frozen screen-matched comparison</h2><p>Exact original failed record versus the same wrong number and the deterministic edit. Effect: <b>{effect}</b> on {primary['complete_pairs']} complete pairs; conservative exact p={primary['conservative_p']:.6g}. This preserves all screen matches, including the two false positives. A candidate needs 40 complete pairs, 20 points improvement, p<=.05 and positive missing-score lower bound.</p>",table(targeted),
         '<p>The edits preserve the entire wrong answer and all numeric tokens. They do not make the entire explanation or arithmetic correct. No authored failed numbers or replacement derivations were planted.</p>',
@@ -223,6 +242,6 @@ def export(initials,repairs,output):
 
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--initials',type=Path,required=True);p.add_argument('--repairs',type=Path,required=True);p.add_argument('--output',type=Path,required=True);a=p.parse_args()
-    result=export(a.initials,a.repairs,a.output)
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--initials',type=Path,required=True);p.add_argument('--repairs',type=Path,required=True);p.add_argument('--continuation',type=Path);p.add_argument('--output',type=Path,required=True);a=p.parse_args()
+    result=export(a.initials,a.repairs,a.output,a.continuation)
     print(json.dumps(result,indent=2))
