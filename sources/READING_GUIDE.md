@@ -1,5 +1,14 @@
 # Focused reading guide
 
+October 19 access refresh: the official [ChatGPT and Codex changelog](https://learn.chatgpt.com/docs/changelog)
+was read for its GPT-5.5 retirement entry (October 14, 2026, 19:00 UTC for Codex
+with ChatGPT sign-in). The [GPT-5.5 API model page](https://developers.openai.com/api/docs/models/gpt-5.5)
+was read separately for documented API availability. This bounded provider
+access review does not establish account API access or explain a historical
+unspecified generation error. A fresh local subscription catalog omits GPT-5.5
+and lists the user's selected GPT-5.6 Luna low configuration. No inherited
+source review or scientific claim is upgraded.
+
 The [October 2 exact-priced note](../research/EXACT_PRICED_GROUP_CODE_2026-10-02.md)
 reuses the existing bounded Chou/Lookabaugh/Gray Section III reading for
 ECVQ. No additional source was read or review status upgraded in C75.

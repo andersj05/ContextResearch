@@ -8,6 +8,22 @@ contracts remain authoritative. Summaries describe the dated study scope.
 Reported costs and counts are study-specific. These studies do not establish
 production or native-compaction gains. Missing answers remain missing.
 
+## inspectable-explanation
+
+**Failed-answer versus failed-explanation retention** — 2026-10-19 · prepared
+
+Prepared 240 fresh modular-counting tasks with 60 discovery and 180 prospectively reserved confirmation tasks. Four one-shot repairs per natural failure separate full failed-attempt retention, answer-only, explanation-only and removal. All 240 independent oracle checks and six matching client probes pass; live outcomes are not yet reported.
+
+**Limits:** One authored family selected after a historical failure. Visible field inclusion is not private reasoning or native compaction; explanation-only may contain an answer value. Fixed 1200-admission ceiling and eight workers; provider revision and subscription debit unavailable.
+
+Read first: [experiments/dependency_memory/results/explanation_ablation_2026-10-19/README.md](../dependency_memory/results/explanation_ablation_2026-10-19/README.md); [experiments/dependency_memory/inspectable_explanation/README.md](../dependency_memory/inspectable_explanation/README.md).
+
+Implementation: [experiments/dependency_memory/inspectable_explanation](../dependency_memory/inspectable_explanation).
+
+Protocol: [experiments/dependency_memory/inspectable_explanation/PROTOCOL.md](../dependency_memory/inspectable_explanation/PROTOCOL.md).
+
+Saved results: [experiments/dependency_memory/results/explanation_ablation_2026-10-19](../dependency_memory/results/explanation_ablation_2026-10-19).
+
 ## inspectable-repair
 
 **Inspectable GPT-5.5 repair lab** — 2026-10-16 · closed-with-gaps

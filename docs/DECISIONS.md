@@ -2,6 +2,29 @@
 
 These entries record the working interpretation of the discussion. Dates identify when a direction was adopted or documented, not an experimental result.
 
+## October 19, 2026 — Fresh failed-explanation study
+
+The user requests continued testing until there is a meaningful, interesting
+finding and asks for all results. After resolving the requested-model ambiguity,
+the user explicitly selects GPT-5.6 Luna low through the existing subscription.
+The old GPT-5.5 attempt remains unknown; official documentation and a current
+outside-sandbox catalog check establish that its subscription route is retired.
+No API credential or billing route is introduced.
+
+Freeze 240 fresh modular-counting tasks, including 60 discovery and 180
+prospectively reserved confirmation tasks, and compare full failed-attempt
+retention with answer-only, explanation-only and removal. This follows the
+selected historical multiset mistake and tests visible field inclusion. All
+task facts survive. Cap at 1,200 admissions with eight isolated workers;
+preserve unknowns and complete the fixed schedule regardless of direction.
+The [protocol](../experiments/dependency_memory/inspectable_explanation/PROTOCOL.md)
+requires a >=15-point contrast, >=40 complete confirmation pairs, conservative
+Holm-adjusted p <= .05, completion bounds excluding zero and the same discovery
+direction before labeling a candidate confirmed effect. A failed criterion
+closes this allocation. Do not search until a favorable p-value or pool old
+responses into confirmation. No novelty, internal mechanism or native benefit
+is inferred from this one authored template.
+
 | Date | Decision | Reason and remaining question |
 |---|---|---|
 | 2026-09-16 | Separate output shaping, masking, summaries, opaque compaction, retrieval, and KV compression. | They change different information channels and have different cost models. |
