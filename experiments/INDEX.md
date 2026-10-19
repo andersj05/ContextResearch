@@ -16,7 +16,7 @@ this catalog; see [scope and maintenance](README.md).
 
 | Study | Evidence date | Status |
 |---|---|---|
-| [Fresh natural derivation-error follow-up](summaries/model-studies.md#natural-derivation) | 2026-10-19 | prepared |
+| [Fresh natural derivation-error follow-up](summaries/model-studies.md#natural-derivation) | 2026-10-19 | checkpoint |
 | [Strict versus weak derivation authored-context probe](summaries/model-studies.md#inspectable-frame-probe) | 2026-10-19 | completed |
 | [Failed-answer versus failed-explanation retention](summaries/model-studies.md#inspectable-explanation) | 2026-10-19 | closed-with-gaps |
 | [Inspectable GPT-5.5 repair lab](summaries/model-studies.md#inspectable-repair) | 2026-10-16 | closed-with-gaps |

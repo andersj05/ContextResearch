@@ -1,6 +1,14 @@
 # Current research status
 
-October 19: the [48-task authored-derivation probe](../experiments/dependency_memory/results/frame_probe_2026-10-19/README.md)
+October 19 active follow-up: the [fresh natural-derivation study](../experiments/dependency_memory/results/natural_derivation_initials_2026-10-19/README.md)
+has completed 768 unhinted replies: 461 correct, 306 valid wrong, one invalid,
+zero unknowns. Its [932-call repair allocation](../experiments/dependency_memory/results/natural_derivation_repairs_2026-10-19/README.md)
+is frozen before generation. The screen matches 14 records; pre-repair review
+finds 12 genuine local framing errors and two false positives, all retained
+under the original schedule. Both cohorts are below the 40-pair gate; no
+replication or new repair effect is claimed. No screen revision or extra tasks.
+
+The prior [48-task authored-derivation probe](../experiments/dependency_memory/results/frame_probe_2026-10-19/README.md)
 finds valid-frame 33/48 versus flawed-frame 20/48 with the same wrong number:
 +27.08 points, paired p=0.0191573, meeting its frozen candidate criterion.
 All 192 replies verify. This is a targeted authored-context result, not natural

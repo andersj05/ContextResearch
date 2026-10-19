@@ -23,6 +23,17 @@ extension. Eight workers, at most 3,840 admissions across both phases, no retrie
 or API billing. Sparse screened errors mean unresolved evidence, not a successful
 replication or proof of no natural derivation effect. Prior allocations stay closed.
 
+Before any repair generation, the completed initials yield 306 valid mistakes
+and 14 screen matches. Static review finds two false positives: `natural-L2-186`
+describes legitimately nondecreasing second offsets, while `natural-L1-127`
+describes a legitimate residue multiset. Preserve the frozen screen, all 14
+edits and the original primary tabulation; record the defect rather than
+silently calling every match a certified correction. Freeze the 12 genuine
+local-error identities in the [pre-repair review](../experiments/dependency_memory/results/natural_derivation_repairs_2026-10-19/pre_repair_screen_review.json)
+before outcomes and show them only as a non-prespecified descriptive sensitivity
+analysis. Neither group can meet the >=40-pair criterion. Keep the 932-call
+conditional allocation and all control outcomes; no manual salvage or task expansion.
+
 ## October 19, 2026 — Fresh failed-explanation study
 
 After the amended 240-task cohort finishes, none of its four contrasts meets

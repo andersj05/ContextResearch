@@ -10,19 +10,19 @@ production or native-compaction gains. Missing answers remain missing.
 
 ## natural-derivation
 
-**Fresh natural derivation-error follow-up** — 2026-10-19 · prepared
+**Fresh natural derivation-error follow-up** — 2026-10-19 · checkpoint
 
-Frozen 768 fresh unhinted initial tasks and subsequent natural-failure controls. All initial oracle answers have independent checks. A targeted fourth arm can locally edit only explicit naturally generated framing errors, with actual wrong numbers and numeric explanation tokens preserved. No new model outcome is yet reported.
+All 768 unhinted initials received: 461 correct, 306 valid wrong, one invalid. Frozen 932-call repair allocation gives all mistakes three controls and 14 screen matches a deterministic edit. Pre-repair mathematical review finds 12 genuine local errors and two false positives, retained under the original allocation. No repair outcome reported yet.
 
-**Limits:** One authored task family; naturally generated mistakes are distinct from natural workflows. Conservative screen has incomplete coverage and repairs one assertion, not entire derivations. Primary requires 40 complete targeted pairs; scarce cases remain unresolved. No native-compaction, private-reasoning, novelty or broad generalization claim.
+**Limits:** One authored task family; naturally generated mistakes are distinct from natural workflows. The lexical screen has incomplete coverage and two known false positives. Preserve the original primary and separately show 12 genuine errors descriptively; both are below the 40-pair gate. Local edits do not certify entire derivations. No native-compaction, private-reasoning, novelty or broad generalization claim.
 
-Read first: [experiments/dependency_memory/results/natural_derivation_initials_2026-10-19/README.md](../dependency_memory/results/natural_derivation_initials_2026-10-19/README.md); [experiments/dependency_memory/natural_derivation/README.md](../dependency_memory/natural_derivation/README.md).
+Read first: [experiments/dependency_memory/results/natural_derivation_initials_2026-10-19/README.md](../dependency_memory/results/natural_derivation_initials_2026-10-19/README.md); [experiments/dependency_memory/results/natural_derivation_repairs_2026-10-19/README.md](../dependency_memory/results/natural_derivation_repairs_2026-10-19/README.md); [experiments/dependency_memory/natural_derivation/README.md](../dependency_memory/natural_derivation/README.md).
 
 Implementation: [experiments/dependency_memory/natural_derivation](../dependency_memory/natural_derivation).
 
 Protocol: [experiments/dependency_memory/natural_derivation/PROTOCOL.md](../dependency_memory/natural_derivation/PROTOCOL.md).
 
-Saved results: [experiments/dependency_memory/results/natural_derivation_initials_2026-10-19](../dependency_memory/results/natural_derivation_initials_2026-10-19).
+Saved results: [experiments/dependency_memory/results/natural_derivation_initials_2026-10-19](../dependency_memory/results/natural_derivation_initials_2026-10-19); [experiments/dependency_memory/results/natural_derivation_repairs_2026-10-19](../dependency_memory/results/natural_derivation_repairs_2026-10-19).
 
 ## inspectable-frame-probe
 

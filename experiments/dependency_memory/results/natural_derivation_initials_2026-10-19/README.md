@@ -1,4 +1,23 @@
-# Natural derivation follow-up — frozen initial cohort
+# Natural derivation follow-up — completed initial cohort
+
+All **768 admissions received a reply**: **461 correct, 306 schema-valid wrong,
+one invalid, zero unknowns**. Original-coordinate and independent transformed-
+coordinate counts regrade every reply consistently. The append-only journal
+reconciles all requests and immutable receipts, with at most eight in flight.
+See [analysis](analysis.json) and [verification](verification.json).
+
+The separate [repair allocation](../natural_derivation_repairs_2026-10-19/README.md)
+freezes 932 calls: three controls for all 306 valid mistakes plus 14 deterministic
+screen-matched edits. Pre-repair mathematical review finds **12 genuine local
+errors and two false positives**, retained without changing the frozen schedule.
+Neither cohort can reach the prespecified 40-pair gate. This is a screen-coverage
+and precision limitation; the two erroneous edits are explicitly disclosed.
+
+Offline coverage reconciles to **1,101 passes and 14 skips across 1,115 unique
+tests**. Eight initial localhost sandbox errors pass an unchanged outside-
+sandbox recheck, with both outcomes preserved in [the record](offline_validation.json).
+All [259 scientific validation categories](scientific_validation.json) pass.
+These checks do not generate model answers.
 
 Prepared October 19, 2026. The user requests a fresh-task test of the derivation
 effect on naturally generated mistakes, with all results. The [manifest](manifest.json)
@@ -21,7 +40,7 @@ one-step-gap/weak-domain error. It preserves the actual wrong answer and every
 numeric explanation token. Ambiguous/unclassified errors remain visible; they
 are not replaced with authored failures or labeled correct.
 
-The second phase will bind every initial receipt, all screening decisions and
+The second phase binds every initial receipt, all screening decisions and
 the exact conditional schedule before dispatching any repair. Its primary
 question can remain unresolved if fewer than 40 certified pairs arise. No
 retention, native-compaction, private-reasoning, novelty or generalization
