@@ -46,6 +46,18 @@ other failure classes still halt. No inputs, endpoints, screen membership,
 model, time limit, total admissions or missing-score rule change. Repair grades
 and effects were not inspected when designing the amendment.
 
+The completed fixed allocation yields 1,699 replies and the same one unknown.
+Do not upgrade the 14-match nominal p=0.03125 into a natural-error replication:
+two matches were known false positives and 14 is below the 40-pair gate.
+The 12 genuine errors score edit 6/12 versus keep 2/12 (p=0.125), answer-only
+6/12 and removal 9/12. Both false-positive edits also happen to produce correct
+answers, contributing two primary discordant successes; this is a descriptive
+diagnostic, not a mechanism claim. Broad controls on all 306 valid mistakes
+have p>=0.322. Close the allocation without extra tasks or outcome extension;
+keep the small signal and the unresolved primary visibly distinct. Preserve a
+review-only Windows Unicode decoding defect with a reversible encoding audit;
+no actor text, membership, receipt or outcome changes.
+
 ## October 19, 2026 — Fresh failed-explanation study
 
 After the amended 240-task cohort finishes, none of its four contrasts meets

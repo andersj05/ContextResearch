@@ -77,13 +77,18 @@ def export(initials,repairs,output,continuation=None):
     planned_repairs={identity+'--'+arm for identity,arms in m['schedule'].items() for arm in arms}
     assert set(new)<=planned_repairs
     unperformed=sorted(planned_repairs-set(new))
-    prior_prompts=set()
+    prior_prompts=set();prior_parameters=set();parameter_keys=('n','k','modulus','residue')
     for relative,expected_hash in first['exclusion_manifests'].items():
         path=runner.ROOT/relative
         assert hashlib.sha256(path.read_bytes()).hexdigest()==expected_hash
-        prior_prompts.update(t['prompt'] for t in json.loads(path.read_text(encoding='utf-8'))['tasks'])
+        prior_tasks=json.loads(path.read_text(encoding='utf-8'))['tasks']
+        prior_prompts.update(t['prompt'] for t in prior_tasks)
+        prior_parameters.update(tuple(t['data'][k] for k in parameter_keys) for t in prior_tasks
+            if all(k in t.get('data',{}) for k in parameter_keys))
     assert len({t['prompt'] for t in m['tasks']})==768
     assert not prior_prompts & {t['prompt'] for t in m['tasks']}
+    current_parameters={tuple(t['data'][k] for k in parameter_keys) for t in m['tasks']}
+    assert len(current_parameters)==768 and not current_parameters & prior_parameters
     s=runner.read((continuation or repairs)/'analysis.json');i=runner.read(initials/'analysis.json')
     truth={t['task_id']:t['expected'] for t in runner.read(initials/'pre_live_oracles.json')['tasks']}
     bits={};valid={};parsed={}
@@ -122,9 +127,19 @@ def export(initials,repairs,output,continuation=None):
     false_positives=[t for t in targets if review['records'][t['id']]['classification']=='false_positive']
     assert len(genuine)==review['genuine_local_errors'] and len(false_positives)==review['false_positives']
     assert len(genuine)+len(false_positives)==len(targets)==review['screen_matches']
+    review_encoding=[]
     for t in targets:
-        assert review['records'][t['id']]['original']==m['decisions'][t['id']]['original']
-        assert review['records'][t['id']]['frozen_edit']==m['decisions'][t['id']]['edited']
+        for field,decision_field in (('original','original'),('frozen_edit','edited')):
+            stored=review['records'][t['id']][field];expected=m['decisions'][t['id']][decision_field]
+            if stored!=expected:
+                # The pre-repair review loader used the Windows cp1252 default
+                # on UTF-8 manifest text. Preserve that frozen file; accept only
+                # an exact, strict reversal that equals the actual frozen input.
+                restored=stored.encode('cp1252').decode('utf-8')
+                assert restored==expected
+                review_encoding.append({'task_id':t['id'],'field':field,'stored':stored,'restored':restored,
+                    'transformation':'stored.encode(cp1252).decode(utf-8), strict; exact equality to the frozen manifest'})
+    assert {r['task_id'] for r in review_encoding}<={'natural-L2-101','natural-L3-154','natural-L1-088'}
     for t in failures:
         origin=parsed[t['id']+'--initial'];decision=m['decisions'][t['id']]
         for arm in m['schedule'][t['id']]:
@@ -177,6 +192,7 @@ def export(initials,repairs,output,continuation=None):
     usage={k:sum(c.get('usage',{}).get(k,0) for c in known) for k in ('input_tokens','cached_input','output','reasoning')}
     audit={'passed':True,'verified_utc':runner.now(),'new_model_calls':0,**totals,
         'initial_known':initial_known,'initial_correct':initial_correct,'natural_valid_mistakes':len(failures),
+        'unique_parameter_tuples':len(current_parameters),'prior_prompt_overlap':0,'prior_parameter_overlap':0,
         'screen_matches':len(targets),'independent_primary':primary,'replication_candidate':gate,
         'genuine_local_errors':len(genuine),'screen_false_positives':len(false_positives),
         'genuine_error_sensitivity':sensitivity,'false_positive_pairs':false_positive_pairs,
@@ -184,6 +200,7 @@ def export(initials,repairs,output,continuation=None):
         'interrupted_repair_admissions':cm['interrupted_admissions'] if cm else None,
         'continuation_admissions':len(new)-cm['interrupted_admissions'] if cm else None,
         'pre_repair_review_sha256':hashlib.sha256(review_path.read_bytes()).hexdigest(),
+        'review_only_encoding_corrections':review_encoding,
         'source_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         'method':'Separate strict JSON parser, gold-certificate grades, original-number and numeric-token equality, direct paired cells, signed-coin convolution and exact feasible win/loss support for all missing-score completions, phase usage sums.',
         'scope':'Naturally generated initial mistakes on fresh authored tasks. The frozen screen has limited coverage and two pre-repair documented false positives; its primary is preserved. Genuine-error sensitivity is non-prespecified and descriptive. Entire explanations are not certified correct.'}
@@ -194,6 +211,7 @@ def export(initials,repairs,output,continuation=None):
         'receipt_sha256':{k:hashlib.sha256(p.read_bytes()).hexdigest() for k,p in sources.items()},
         'parent_bindings':m['parent_bindings'],'screen_matched_arms':targeted,'all_error_arms':all_arms,
         'pre_repair_screen_review':review,'genuine_error_arms':genuine_arms,
+        'review_text_encoding_audit':review_encoding,
         'by_level':by_level,'by_parameter':by_parameter,'total_received_usage':usage,
         'unperformed_requests':unperformed,
         'administrative_continuation':None if cm is None else {
@@ -234,7 +252,8 @@ def export(initials,repairs,output,continuation=None):
         '<details><summary>Levels, parameters, arm positions and all paired cells</summary><pre>'+escape(json.dumps({
             'by_level':by_level,'by_parameter':by_parameter,'by_arm_position':s['by_arm_position'],
             'frozen_primary':s['primary'],'controls':s['controls'],'genuine_error_sensitivity':sensitivity,
-            'false_positive_pairs':false_positive_pairs,'screen_reasons':s['screen_reasons']},indent=2))+'</pre></details>',
+            'false_positive_pairs':false_positive_pairs,'screen_reasons':s['screen_reasons'],
+            'review_only_encoding_corrections':review_encoding},indent=2))+'</pre></details>',
         '<p><a href="all_results.json">Download every controlled record and independent audit</a>. All tasks and responses follow. Evaluator answers below were withheld from actors.</p>']
     for t in m['tasks']:
         initial=original.get(t['id']+'--initial',{})

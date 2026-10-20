@@ -1,16 +1,15 @@
 # Current research status
 
-October 19 active follow-up: the [fresh natural-derivation study](../experiments/dependency_memory/results/natural_derivation_initials_2026-10-19/README.md)
-has completed 768 unhinted replies: 461 correct, 306 valid wrong, one invalid,
-zero unknowns. Its [932-call repair allocation](../experiments/dependency_memory/results/natural_derivation_repairs_2026-10-19/README.md)
-stopped at 116 admissions after one collection timeout, preserving 115 replies
-and one unknown. A separately frozen [816-call continuation](../experiments/dependency_memory/results/natural_derivation_continuation_2026-10-19/README.md)
-contains only never-admitted identities, preserving the 932-repair total.
-Its amendment permits future declared collection gaps without retries, with
-a cumulative ten-unknown stop. The screen matches 14 records; pre-repair review
-finds 12 genuine local framing errors and two false positives, all retained
-under the original schedule. Both cohorts are below the 40-pair gate; no
-replication or new repair effect is claimed. No screen revision or extra tasks.
+October 19: the [fresh natural-derivation test](../experiments/dependency_memory/results/natural_derivation_continuation_2026-10-19/README.md)
+closes at 1,700 admissions, 1,699 replies and one preserved timeout after a
+documented continuation of never-admitted work. Genuine local errors score
+edit 6/12 versus keep 2/12, paired p=0.125; answer-only is 6/12 and removal 9/12.
+The original 14-match primary includes two pre-repair documented false positives;
+both cohorts are below the 40-pair gate. **Replication is not confirmed.**
+Across 306 natural mistakes, keep is 140/306, answer-only 147/306 and removal
+153/305 with one unknown; all descriptive p>=0.322. Every receipt verifies.
+Offline coverage is 1,105 passes/14 skips across 1,119 IDs; 259 scientific
+categories pass. The paper's practical-benefit boundary remains unchanged.
 
 The prior [48-task authored-derivation probe](../experiments/dependency_memory/results/frame_probe_2026-10-19/README.md)
 finds valid-frame 33/48 versus flawed-frame 20/48 with the same wrong number:

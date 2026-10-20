@@ -10,15 +10,15 @@ production or native-compaction gains. Missing answers remain missing.
 
 ## natural-derivation
 
-**Fresh natural derivation-error follow-up** — 2026-10-19 · checkpoint
+**Fresh natural derivation-error follow-up** — 2026-10-19 · closed-with-gaps
 
-All 768 unhinted initials received: 461 correct, 306 valid wrong, one invalid. Original repairs stop at 116 admissions: 115 replies and one unknown timeout. A frozen administrative continuation contains only the 816 never-admitted identities, preserving the 932-repair cap. All mistakes receive three controls and 14 screen matches a deterministic edit; pre-repair review finds 12 genuine local errors and two false positives.
+Completed 1,700 admissions: 1,699 replies and one preserved timeout through a documented never-admitted continuation. Initials are 461 correct/768; 306 valid mistakes receive all controls. Genuine local errors score edit 6/12 versus keep 2/12 (p=0.125), answer-only 6/12 and removal 9/12. The original 14-match primary is 8/14 versus 2/14 but includes two pre-repair known false positives and fails the 40-pair gate. Replication not confirmed; broad control p>=0.322. All receipts and full readable export verify.
 
-**Limits:** Post-interruption amendment changes future declared timeout handling without retries. One authored task family; natural mistakes are distinct from natural workflows. The lexical screen has incomplete coverage and two known false positives. Original primary and separate descriptive 12-error sensitivity are below the 40-pair gate. Local edits do not certify entire derivations. No native-compaction, private-reasoning, novelty or broad generalization claim.
+**Limits:** Post-interruption timeout-handling amendment; no retries or extra tasks. One authored task family; natural model mistakes differ from natural workflows. Sparse screen coverage and two false positives; the 12-error sensitivity is non-prespecified and descriptive. Both false-positive edits also succeed, contributing two primary discordances. A review-only Unicode copy defect is preserved and reversibly audited; actor inputs and outcomes are unchanged. No native-compaction, private-reasoning, novelty or general deployed benefit.
 
-Read first: [experiments/dependency_memory/results/natural_derivation_initials_2026-10-19/README.md](../dependency_memory/results/natural_derivation_initials_2026-10-19/README.md); [experiments/dependency_memory/results/natural_derivation_repairs_2026-10-19/README.md](../dependency_memory/results/natural_derivation_repairs_2026-10-19/README.md); [experiments/dependency_memory/results/natural_derivation_continuation_2026-10-19/README.md](../dependency_memory/results/natural_derivation_continuation_2026-10-19/README.md); [experiments/dependency_memory/natural_derivation/README.md](../dependency_memory/natural_derivation/README.md).
+Read first: [experiments/dependency_memory/results/natural_derivation_continuation_2026-10-19/README.md](../dependency_memory/results/natural_derivation_continuation_2026-10-19/README.md); [experiments/dependency_memory/results/natural_derivation_initials_2026-10-19/README.md](../dependency_memory/results/natural_derivation_initials_2026-10-19/README.md); [experiments/dependency_memory/results/natural_derivation_repairs_2026-10-19/README.md](../dependency_memory/results/natural_derivation_repairs_2026-10-19/README.md); [experiments/dependency_memory/natural_derivation/README.md](../dependency_memory/natural_derivation/README.md).
 
-Implementation: [experiments/dependency_memory/natural_derivation](../dependency_memory/natural_derivation).
+Implementation: [experiments/dependency_memory/natural_derivation](../dependency_memory/natural_derivation); [scripts/export_natural_derivation.py](../../scripts/export_natural_derivation.py); [scripts/validate_natural_readout.py](../../scripts/validate_natural_readout.py).
 
 Protocol: [experiments/dependency_memory/natural_derivation/PROTOCOL.md](../dependency_memory/natural_derivation/PROTOCOL.md); [experiments/dependency_memory/natural_derivation/PROTOCOL_CONTINUATION.md](../dependency_memory/natural_derivation/PROTOCOL_CONTINUATION.md).
 

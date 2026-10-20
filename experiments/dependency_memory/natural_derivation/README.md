@@ -1,5 +1,12 @@
 # Natural derivation errors on fresh tasks
 
+The [completed results](../results/natural_derivation_continuation_2026-10-19/README.md)
+contain 1,700 admissions, 1,699 replies and one preserved timeout. On 12 genuine
+local errors, edits score 6/12 versus keep 2/12 (p=0.125), answer-only 6/12 and
+removal 9/12. The frozen screen matches 14 cases including two false positives
+documented before repair outcomes. Neither cohort meets the 40-pair gate;
+replication is not confirmed. All controls, successes and defects are retained.
+
 The [protocol](PROTOCOL.md) fixes 768 fresh unhinted initials, then controls on
 every genuine schema-valid wrong answer. A conservative screen adds a local
 frame correction only to explicit naturally occurring one-step-gap/multiset
