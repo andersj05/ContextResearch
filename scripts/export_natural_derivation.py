@@ -74,6 +74,13 @@ def export(initials,repairs,output,continuation=None):
         repair_sources.update({identity:continuation/'calls'/(identity+'.json') for identity in remaining})
     assert not set(original)&set(new)
     calls={**original,**new}
+    prior_prompts=set()
+    for relative,expected_hash in first['exclusion_manifests'].items():
+        path=runner.ROOT/relative
+        assert hashlib.sha256(path.read_bytes()).hexdigest()==expected_hash
+        prior_prompts.update(t['prompt'] for t in json.loads(path.read_text(encoding='utf-8'))['tasks'])
+    assert len({t['prompt'] for t in m['tasks']})==768
+    assert not prior_prompts & {t['prompt'] for t in m['tasks']}
     s=runner.read((continuation or repairs)/'analysis.json');i=runner.read(initials/'analysis.json')
     truth={t['task_id']:t['expected'] for t in runner.read(initials/'pre_live_oracles.json')['tasks']}
     bits={};valid={};parsed={}
@@ -84,7 +91,11 @@ def export(initials,repairs,output,continuation=None):
             out[k]=v
         return out
     for identity,c in calls.items():
+        assert identity==c['call_id']==c['task_id']+'--'+c['stage']
         if c['status']!='received':continue
+        u=c['usage']
+        assert all(type(u[k]) is int and u[k]>=0 for k in ('input_tokens','cached_input','output','reasoning'))
+        assert u['cached_input']<=u['input_tokens'] and u['reasoning']<=u['output']
         try:
             v=json.loads(c['text'],object_pairs_hook=reject_duplicates)
             good=(type(v) is dict and set(v)=={'answer','explanation'} and all(type(x) is str for x in v.values())
