@@ -74,6 +74,9 @@ def export(initials,repairs,output,continuation=None):
         repair_sources.update({identity:continuation/'calls'/(identity+'.json') for identity in remaining})
     assert not set(original)&set(new)
     calls={**original,**new}
+    planned_repairs={identity+'--'+arm for identity,arms in m['schedule'].items() for arm in arms}
+    assert set(new)<=planned_repairs
+    unperformed=sorted(planned_repairs-set(new))
     prior_prompts=set()
     for relative,expected_hash in first['exclusion_manifests'].items():
         path=runner.ROOT/relative
@@ -177,7 +180,7 @@ def export(initials,repairs,output,continuation=None):
         'screen_matches':len(targets),'independent_primary':primary,'replication_candidate':gate,
         'genuine_local_errors':len(genuine),'screen_false_positives':len(false_positives),
         'genuine_error_sensitivity':sensitivity,'false_positive_pairs':false_positive_pairs,
-        'administrative_amendment':cm is not None,
+        'administrative_amendment':cm is not None,'not_admitted_repairs':len(unperformed),
         'interrupted_repair_admissions':cm['interrupted_admissions'] if cm else None,
         'continuation_admissions':len(new)-cm['interrupted_admissions'] if cm else None,
         'pre_repair_review_sha256':hashlib.sha256(review_path.read_bytes()).hexdigest(),
@@ -192,6 +195,7 @@ def export(initials,repairs,output,continuation=None):
         'parent_bindings':m['parent_bindings'],'screen_matched_arms':targeted,'all_error_arms':all_arms,
         'pre_repair_screen_review':review,'genuine_error_arms':genuine_arms,
         'by_level':by_level,'by_parameter':by_parameter,'total_received_usage':usage,
+        'unperformed_requests':unperformed,
         'administrative_continuation':None if cm is None else {
             'manifest_path':(continuation/'manifest.json').relative_to(runner.ROOT).as_posix(),
             'manifest_sha256':hashlib.sha256((continuation/'manifest.json').read_bytes()).hexdigest(),
@@ -223,7 +227,7 @@ def export(initials,repairs,output,continuation=None):
         '<h2>Controls on every valid natural mistake</h2>',table(all_arms),
         paired_table(s['controls']),
         '<p>These broad control results are descriptive and cannot replace the targeted primary endpoint. Correct initial answers, invalids and unknowns remain in the cohort. No old study outcomes are pooled here.</p>',
-        f"<p>Physical accounting: {totals['admissions']} admissions, {totals['received']} received replies, {totals['unknown']} unknowns. Unknown replies are never scored wrong. Cached-input and reasoning counters are subsets; actual subscription debit, provider revision and sampling seed remain unavailable. This is visible-text editing, not private reasoning or native compaction.</p>",
+        f"<p>Physical accounting: {totals['admissions']} admissions, {totals['received']} received replies, {totals['unknown']} unknowns; {len(unperformed)} planned repairs never admitted. Unknown replies are never scored wrong. Cached-input and reasoning counters are subsets; actual subscription debit, provider revision and sampling seed remain unavailable. This is visible-text editing, not private reasoning or native compaction.</p>",
         '<h2>Usage and breakdowns</h2><pre>'+escape(json.dumps({'total_received_usage':usage,
             'initial_collection_wall_seconds':i['collection_wall_seconds'],'repair_collection_wall_seconds':s['collection_wall_seconds'],
             'summed_request_seconds':i['summed_call_seconds']+s['summed_call_seconds']},indent=2))+'</pre>',
