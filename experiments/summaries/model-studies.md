@@ -10,9 +10,9 @@ production or native-compaction gains. Missing answers remain missing.
 
 ## verified-context-recovery
 
-**Public-verifier source-context recovery** — 2026-10-23 · prepared
+**Public-verifier source-context recovery** — 2026-10-23 · completed
 
-Frozen posthoc follow-up binds all32 original source-context calibration replies and eight public failures. At most two full-current-source repairs per failure (16 new admissions), with all32 prefix costs included. Seven offline invariants pass. Zero new model calls at preparation.
+Nine new replies recover all eight public failures, zero unknown/invalid. Including all32 observed-prefix calls: both policies16/16; total tokens188914 full-first vs150434 slice-first (20.37% lower), uncached input+output175858 vs130850 (25.59% lower). All nine new patches independently replay. Parent calibration stays failed and256 reserved requests remain unperformed.
 
 **Limits:** Posthoc exploratory selection after both public/private outcomes were observed. Public tests alone control repair/stopping; reserved checks only score. Cannot reopen failed parent confirmation or establish equivalence or actual repository usefulness. Same selected GPT-5.6 Luna low subscription; debit and server revision unavailable.
 
@@ -23,6 +23,22 @@ Implementation: [experiments/dependency_memory/verified_context](../dependency_m
 Protocol: [experiments/dependency_memory/verified_context/PROTOCOL.md](../dependency_memory/verified_context/PROTOCOL.md).
 
 Saved results: [experiments/dependency_memory/results/verified_context_2026-10-23](../dependency_memory/results/verified_context_2026-10-23).
+
+## repository-context
+
+**Real repository functions with controlled bugs** — 2026-10-23 · prepared
+
+Prospective allocation of32 distinct existing functions across seven files, each with a small authored mutation and30 checks. Full-first versus sliced-first, public verification with up to two full-source repairs,192-call cap. Zero model calls before frozen reference/base validation. Nine focused offline invariants pass.
+
+**Limits:** Selected related functions with authored bugs, not naturally occurring production issues. Differential conformance to frozen repository implementation, not an independent mathematical oracle or general equivalence. Same GPT-5.6 Luna low subscription; debit/server revision unavailable. Prior one-attempt gate stays failed and256 calls unperformed.
+
+Read first: [experiments/dependency_memory/repository_context/README.md](../dependency_memory/repository_context/README.md); [experiments/dependency_memory/results/repository_context_2026-10-23/README.md](../dependency_memory/results/repository_context_2026-10-23/README.md).
+
+Implementation: [experiments/dependency_memory/repository_context](../dependency_memory/repository_context).
+
+Protocol: [experiments/dependency_memory/repository_context/PROTOCOL.md](../dependency_memory/repository_context/PROTOCOL.md).
+
+Saved results: [experiments/dependency_memory/results/repository_context_2026-10-23](../dependency_memory/results/repository_context_2026-10-23).
 
 ## dependency-source-context
 

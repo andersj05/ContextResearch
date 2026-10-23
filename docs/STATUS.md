@@ -6,13 +6,14 @@ received all **32 replies**: full and slice each repair **12/16** projects.
 Slice uses **20.1% fewer total tokens** and 24.7% fewer uncached-input-plus-output
 tokens, but three full-only successes exceed the frozen limit of two. The
 calibration gate **fails**; all 256 reserved requests remain unperformed.
-Independent isolated replay confirms every grade. Public tests detect all eight
-failed submissions, motivating a separately frozen exploratory recovery probe.
-This is an authored development result, without a causal regression, novelty,
-native-compaction or practical-usefulness claim. A usable tool and prospective
-real-repository repair evidence remain required. Offline checks cover 1,133
-unique IDs (1,119 passes, 14 skips after an exact socket-only recheck); the full
-scientific validator passes. Prior allocations stay closed.
+Independent replay confirms every grade. A separate
+[posthoc recovery probe](../experiments/dependency_memory/results/verified_context_2026-10-23/README.md)
+repairs all eight public failures in nine new calls; both policies finish 16/16
+with a 20.37% total-token reduction including all 32 prefix calls. A fresh
+[repository-function test](../experiments/dependency_memory/repository_context/PROTOCOL.md)
+is preparing 32 real functions with controlled bugs. This remains a scoped
+engineering candidate: no novelty, natural-production-bug, population-equivalence,
+native-compaction or monetary claim. The standing usefulness goal stays active.
 
 October 19: the [fresh natural-derivation test](../experiments/dependency_memory/results/natural_derivation_continuation_2026-10-19/README.md)
 closes at 1,700 admissions, 1,699 replies and one preserved timeout after a

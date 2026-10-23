@@ -17,3 +17,16 @@ unknowns or phase restart. The first pre-live invocation could not access Docker
 from the workspace sandbox; an outside-sandbox check confirms the existing
 engine is healthy. No model admission occurred during preparation or validation.
 The pinned grader remains the only execution path for generated code.
+
+
+## Completed exploratory recovery
+
+All eight public failures recover in **nine new calls** (nine replies, zero
+unknowns/invalids). Including the 32 observed prefix calls, both policies finish
+**16/16**. Full-first uses **188,914 total tokens**, slice-first **150,434**:
+**20.37% fewer** including every recovery. Uncached input plus output is 175,858
+versus 130,850 (**25.59% fewer**). Median paired total-token ratio is 0.73587.
+See [all trajectories and accounting](recovery/analysis.json) and
+[independent isolated replay of all nine patches](recovery/independent_replay.json).
+This remains posthoc development; the parent gate stays failed, its 256 calls
+stay unperformed, and practical usefulness requires a fresh repository test.

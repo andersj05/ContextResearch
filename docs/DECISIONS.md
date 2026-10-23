@@ -32,6 +32,17 @@ submissions. This audit motivates a separate recovery probe using only public
 failures/counterexamples and current source. Any recovery result is exploratory;
 it cannot reopen the failed confirmation or establish prospective usefulness.
 
+The separate recovery probe finishes nine new calls: all eight public failures
+recover and both policies finish 16/16, with 20.37% fewer total tokens including
+the original 32 calls. Treat this as posthoc development. The next prospective
+[repository-function allocation](../experiments/dependency_memory/repository_context/PROTOCOL.md)
+uses 32 distinct real functions across seven files, with explicit small authored
+mutations and 30 checks each. Both policies use public verification and at most
+three attempts, with 192 admissions maximum. Preserve all outcomes and the
+original 256 unperformed calls. The reference is differential repository
+conformance, supported by existing tests and independent literal smoke cases;
+do not present it as natural production bugs or an independent theorem oracle.
+
 ## October 19, 2026 — User-requested natural derivation follow-up
 
 The user asks whether the authored derivation effect holds on naturally
