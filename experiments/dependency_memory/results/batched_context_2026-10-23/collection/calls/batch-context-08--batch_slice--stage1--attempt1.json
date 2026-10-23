@@ -1,0 +1,107 @@
+{
+  "call_id": "batch-context-08--batch_slice--stage1--attempt1",
+  "request": "{\"instruction\":\"Repair the allowed named Python3.11 functions according to all supplied contracts. Preserve working code and argument/default signatures; annotations may be omitted. Return JSON with answer and explanation. In answer put complete replacement def statements for one or more editable_names, no fences or other top-level code. No tools. Make one final submission.\",\"repository_file\":\"experiments/dependency_memory/rate_curve/polynomials.py\",\"all_requested_contracts\":{\"evaluate\":\"Evaluate ascending-power coefficient sequence at t by exact Horner or equivalent arithmetic. Empty polynomial returns integer0; preserve exact integer inputs.\",\"trim\":\"Copy coefficients to a list, remove trailing zero coefficients while length>1, and return tuple. Preserve empty input as empty tuple and zero polynomial as a singleton0; ascending power order.\"},\"editable_names\":[\"evaluate\",\"trim\"],\"immutable_engine.py\":\"import json,pathlib\\nSUPPORT=None\\nif SUPPORT is not None:pathlib.Path('/scratch/tables.json').write_text(SUPPORT,encoding='utf-8')\\nimport rules\\ndef decode(x):\\n    if isinstance(x,list):return [decode(v) for v in x]\\n    if isinstance(x,dict):\\n        if set(x)=={'__bytes_hex__'}:return bytes.fromhex(x['__bytes_hex__'])\\n        if set(x)=={'__int_map__'}:return {int(k):decode(v) for k,v in x['__int_map__']}\\n        return {k:decode(v) for k,v in x.items()}\\n    return x\\ndef encode(x):\\n    if isinstance(x,bytes):return {'bytes':x.hex()}\\n    if isinstance(x,tuple):return {'tuple':[encode(v) for v in x]}\\n    if isinstance(x,set):return {'set':sorted([encode(v) for v in x],key=lambda y:json.dumps(y,sort_keys=True))}\\n    if isinstance(x,list):return [encode(v) for v in x]\\n    if isinstance(x,dict):return {str(k):encode(v) for k,v in x.items()}\\n    return x\\ndef solve(data):\\n    try:return {'return':encode(getattr(rules,data['function'])(*decode(data.get('args',[])),**decode(data.get('kwargs',{}))))}\\n    except Exception as error:return {'exception':type(error).__name__}\\n\",\"public_examples\":[{\"id\":\"public-01\",\"input\":{\"function\":\"evaluate\",\"args\":[[3],-2],\"kwargs\":{}},\"expected\":{\"return\":3}},{\"id\":\"public-01\",\"input\":{\"function\":\"trim\",\"args\":[[1,0,0]],\"kwargs\":{}},\"expected\":{\"return\":{\"tuple\":[1]}}}],\"source.py\":\"\\\"\\\"\\\"Integer polynomial arithmetic and an exact interval-positivity certificate.\\n\\nCoefficients use ascending powers. Kronecker substitution speeds convolution;\\nsigned coefficients are recovered in balanced base digits with a proven bound.\\nThe interval transform uses a separate Horner/Pascal recurrence, no optimizer,\\nfloating point, logarithm or external algebra package.\\n\\\"\\\"\\\"\\nfrom functools import reduce\\nfrom math import gcd\\ndef trim(p):\\n    p = list(p)\\n    while len(p) > 1 and not p[0]:\\n        p.pop()\\n    return tuple(p)\\ndef evaluate(p, t):\\n    result = 0\\n    for coefficient in iter(p):\\n        result = result*t+coefficient\\n    return result\\n\"}",
+  "started_utc": "2026-10-23T20:43:59.445803+00:00",
+  "text": "{\"answer\":\"def evaluate(p, t):\\n    coefficients = list(p)\\n    result = 0\\n    for coefficient in reversed(coefficients):\\n        result = result * t + coefficient\\n    return result\\n\\ndef trim(p):\\n    coefficients = list(p)\\n    while len(coefficients) > 1 and coefficients[-1] == 0:\\n        coefficients.pop()\\n    return tuple(coefficients)\",\"explanation\":\"evaluate uses exact Horner evaluation in descending coefficient order and returns integer 0 for empty input. trim copies the input, removes trailing ascending-power coefficients that are zero, and preserves empty and singleton zero polynomials.\"}",
+  "usage": {
+    "input_tokens": 3250,
+    "cached_input": 2176,
+    "output": 203,
+    "reasoning": 53
+  },
+  "metadata": {
+    "requested_model": "gpt-5.6-luna",
+    "session_model": "gpt-5.6-luna",
+    "effort": "low",
+    "immutable_model_revision": null,
+    "mcp_inventory": {
+      "server_count": 1,
+      "disabled_server_count": 1,
+      "tool_count": 0,
+      "resource_count": 0,
+      "resource_template_count": 0,
+      "complete_inventory": true
+    },
+    "protocol_observation": {
+      "method_counts": {
+        "other": 148,
+        "item/started": 3,
+        "item/completed": 3,
+        "thread/tokenUsage/updated": 1,
+        "error": 1,
+        "turn/completed": 1
+      },
+      "item_counts": {
+        "userMessage": 2,
+        "reasoning": 2,
+        "agentMessage": 2
+      },
+      "server_error_codes": [
+        "sessionBudgetExceeded"
+      ],
+      "turn_statuses": [
+        "failed"
+      ]
+    }
+  },
+  "status": "received",
+  "generation_seconds": 4.698811799986288,
+  "job_id": "batch-context-08",
+  "arm": "batch_slice",
+  "stage": 1,
+  "attempt": 1,
+  "allowed_names": [
+    "evaluate",
+    "trim"
+  ],
+  "artifact_accepted": true,
+  "candidate_sha256": "1b8aa8a034b2c92e8cd027c9fef86a8fb207bb252341fd18b777a6b73a5f462e",
+  "public": {
+    "status": "public_pass",
+    "score": 1,
+    "disposition": "correct",
+    "test_count": 12,
+    "passed_count": 12,
+    "check_id": null,
+    "input": null,
+    "expected": null,
+    "observed": null,
+    "detail": "All public cases pass.",
+    "tests": [
+      {
+        "id": "evaluate-public-01",
+        "status": "public_pass"
+      },
+      {
+        "id": "evaluate-public-02",
+        "status": "public_pass"
+      },
+      {
+        "id": "evaluate-public-03",
+        "status": "public_pass"
+      },
+      {
+        "id": "evaluate-public-04",
+        "status": "public_pass"
+      },
+      {
+        "id": "evaluate-public-05",
+        "status": "public_pass"
+      },
+      {
+        "id": "evaluate-public-06",
+        "status": "public_pass"
+      },
+      {
+        "id": "trim-public-01",
+        "status": "public_pass"
+      },
+      {
+        "id": "trim-public-02",
+        "status": "public_pass"
+      }
+    ],
+    "batches": 2
+  },
+  "grading_seconds": 2.5656286999874283
+}

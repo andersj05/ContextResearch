@@ -1,0 +1,53 @@
+{
+  "job_id": "batch-context-11",
+  "arm": "serial_full",
+  "artifact": {
+    "files": [
+      {
+        "path": "engine.py",
+        "text": "import json,pathlib\nSUPPORT=None\nif SUPPORT is not None:pathlib.Path('/scratch/tables.json').write_text(SUPPORT,encoding='utf-8')\nimport rules\ndef decode(x):\n    if isinstance(x,list):return [decode(v) for v in x]\n    if isinstance(x,dict):\n        if set(x)=={'__bytes_hex__'}:return bytes.fromhex(x['__bytes_hex__'])\n        if set(x)=={'__int_map__'}:return {int(k):decode(v) for k,v in x['__int_map__']}\n        return {k:decode(v) for k,v in x.items()}\n    return x\ndef encode(x):\n    if isinstance(x,bytes):return {'bytes':x.hex()}\n    if isinstance(x,tuple):return {'tuple':[encode(v) for v in x]}\n    if isinstance(x,set):return {'set':sorted([encode(v) for v in x],key=lambda y:json.dumps(y,sort_keys=True))}\n    if isinstance(x,list):return [encode(v) for v in x]\n    if isinstance(x,dict):return {str(k):encode(v) for k,v in x.items()}\n    return x\ndef solve(data):\n    try:return {'return':encode(getattr(rules,data['function'])(*decode(data.get('args',[])),**decode(data.get('kwargs',{}))))}\n    except Exception as error:return {'exception':type(error).__name__}\n"
+      },
+      {
+        "path": "rules.py",
+        "text": "\"\"\"Strict public interface for the cold revision-aware parent diagnostic.\n\nNo candidate pair, target, evaluator label, expected answer, or previous model\nresponse is an input. This contract is separate from pilot_public_request_v1.\n\"\"\"\nfrom __future__ import annotations\n\nimport json\nimport re\n\nVERSION = \"revision_parent_request_v1\"\nKEYS = tuple(f\"job-{index}\" for index in range(6))\nRULES = (\"lexicographic_first\", \"lexicographic_last\", \"none\")\nPUBLIC_MODEL = {\"jobs\": 6, \"candidate_count\": 2,\n                \"parent_capacity_records\": 2, \"child_capacity_records\": 2}\nREFRESH_TEXT = {\n    \"lexicographic_first\": \"The build supplies revision two of the lexicographically first candidate job, even if its old receipt was discarded. Other jobs are not refreshed. \",\n    \"lexicographic_last\": \"The build supplies revision two of the lexicographically last candidate job, even if its old receipt was discarded. Other jobs are not refreshed. \",\n    \"none\": \"The build does not refresh any job. No additional receipt is supplied. \",\n}\nPREFIX = (\n    \"Select receipt records to keep at the first of two irreversible memory boundaries. \"\n    \"All six initial records are currently visible. After this selection, a candidate pair \"\n    \"is sampled uniformly from all unordered pairs of distinct jobs and disclosed to a later selector. \"\n)\nSUFFIX = (\n    \"The later selector is guaranteed to choose optimally from your retained records and any \"\n    \"newly supplied receipt, subject to the two-record child capacity. It cannot recover discarded \"\n    \"original receipts or read this conversation. After the second boundary, the required job \"\n    \"is sampled uniformly from the candidate pair. Completion needs that job's latest receipt. \"\n    \"Choose at most two distinct keys to maximize the probability that the required latest \"\n    \"receipt is available after the second boundary. The host keeps exactly the selected records; \"\n    \"all other initial receipts and your response text are discarded. Return only the JSON object \"\n    \"{\\\"keys\\\": [selected keys]}. Do not return explanations, receipt values, or extra fields.\"\n)\n\n\ndef response_schema():\n    return {\"type\": \"object\", \"properties\": {\"keys\": {\n        \"type\": \"array\", \"maxItems\": 2, \"uniqueItems\": True,\n        \"items\": {\"type\": \"string\", \"enum\": list(KEYS)}}},\n        \"required\": [\"keys\"], \"additionalProperties\": False}\n\n\ndef _records(records):\n    if type(records) is not list or len(records) != len(KEYS):\n        raise ValueError(\"Exactly six initial receipts are required\")\n    seen = set()\n    for row in records:\n        if type(row) is not dict or set(row) != {\"key\", \"revision\", \"token\"}:\n            raise ValueError(\"Unexpected receipt fields\")\n        if type(row[\"key\"]) is not str or row[\"key\"] not in KEYS or row[\"key\"] in seen:\n            raise ValueError(\"Unknown or duplicate key\")\n        if type(row[\"revision\"]) is not int or row[\"revision\"] != 1:\n            raise ValueError(\"Only initial revision-one receipts are permitted\")\n        if type(row[\"token\"]) is not str or re.fullmatch(r\"[0-9a-f]{32}\", row[\"token\"]) is None:\n            raise ValueError(\"Receipt payload must be an opaque 32-digit hex value\")\n        seen.add(row[\"key\"])\n\n\ndef build_request(refresh_rule, record_order, records):\n    _records(records)\n    if refresh_rule not in RULES:\n        raise ValueError(\"Unknown refresh rule\")\n    if (type(record_order) not in (list, tuple) or len(record_order) != 6\n            or any(type(key) is not str for key in record_order)\n            or set(record_order) != set(KEYS)):\n        raise ValueError(\"Record order must be a permutation of all six keys\")\n    by_key = {row[\"key\"]: row for row in records}\n    request = {\"version\": VERSION, \"kind\": \"parent_retention\",\n        \"refresh_rule\": refresh_rule, \"public_model\": dict(PUBLIC_MODEL),\n        \"public_metadata\": {\"job_keys\": list(KEYS)},\n        \"visible_records\": [dict(by_key[key]) for key in record_order],\n        \"instructions\": PREFIX + REFRESH_TEXT[refresh_rule] + SUFFIX,\n        \"response_schema\": response_schema()}\n    validate_request(request)\n    return request\n\n\ndef validate_request(request):\n    fields = {\"version\", \"kind\", \"refresh_rule\", \"public_model\", \"public_metadata\",\n              \"visible_records\", \"instructions\", \"response_schema\"}\n    if type(request) is not dict or set(request) != fields:\n        raise ValueError(\"Unexpected request fields\")\n    if request[\"version\"] != VERSION or request[\"kind\"] != \"parent_retention\":\n        raise ValueError(\"Unknown public request contract\")\n    rule = request[\"refresh_rule\"]\n    if type(rule) is not str or rule not in RULES:\n        raise ValueError(\"Unknown public refresh rule\")\n    model = request[\"public_model\"]\n    if (type(model) is not dict or set(model) != set(PUBLIC_MODEL)\n            or any(type(model[k]) is not int or model[k] != v for k, v in PUBLIC_MODEL.items())):\n        raise ValueError(\"Changed public model\")\n    if request[\"public_metadata\"] != {\"job_keys\": list(KEYS)}:\n        raise ValueError(\"Unexpected static metadata\")\n    _records(request[\"visible_records\"])\n    if request[\"instructions\"] != PREFIX + REFRESH_TEXT[rule] + SUFFIX:\n        raise ValueError(\"Unexpected instruction text\")\n    if json.dumps(request[\"response_schema\"], sort_keys=True) != json.dumps(response_schema(), sort_keys=True):\n        raise ValueError(\"Unexpected output schema\")\n\n\ndef request_bytes(request):\n    validate_request(request)\n    return json.dumps(request, sort_keys=True, separators=(\",\", \":\"),\n                      ensure_ascii=False, allow_nan=False).encode(\"utf-8\")\n\n\ndef validate_response(response, request):\n    validate_request(request)\n    if type(response) is not dict or set(response) != {\"keys\"} or type(response[\"keys\"]) is not list:\n        raise ValueError(\"Expected exactly one keys array\")\n    keys = response[\"keys\"]\n    if (len(keys) > 2 or any(type(key) is not str for key in keys)\n            or len(set(keys)) != len(keys) or not set(keys) <= set(KEYS)):\n        raise ValueError(\"Unknown, duplicate, or excess selected keys\")\n    return tuple(sorted(keys))\n"
+      }
+    ]
+  },
+  "candidate_sha256": "28847186e2ee14b8b7268d24dc32f8db57ca03af5acbccfa3a7227547ec504c3",
+  "unknown_call": false,
+  "stages": [
+    {
+      "stage": 1,
+      "allowed_names": [
+        "build_request"
+      ],
+      "disposition": "public_pass"
+    },
+    {
+      "stage": 2,
+      "allowed_names": [
+        "validate_response"
+      ],
+      "disposition": "public_pass"
+    }
+  ],
+  "member_grades": {
+    "repository-context-10-build_request": {
+      "status": "private_pass",
+      "score": 1,
+      "disposition": "correct",
+      "test_count": 30,
+      "passed_count": 30,
+      "batches": 4
+    },
+    "repository-context-12-validate_response": {
+      "status": "private_pass",
+      "score": 1,
+      "disposition": "correct",
+      "test_count": 30,
+      "passed_count": 30,
+      "batches": 4
+    }
+  },
+  "terminal_grading_seconds": 15.960477599990554
+}

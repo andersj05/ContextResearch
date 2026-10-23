@@ -1,0 +1,98 @@
+{
+  "call_id": "batch-context-16--batch_slice--stage1--attempt1",
+  "request": "{\"instruction\":\"Repair the allowed named Python3.11 functions according to all supplied contracts. Preserve working code and argument/default signatures; annotations may be omitted. Return JSON with answer and explanation. In answer put complete replacement def statements for one or more editable_names, no fences or other top-level code. No tools. Make one final submission.\",\"repository_file\":\"experiments/dependency_memory/transfer_interface.py\",\"all_requested_contracts\":{\"job_keys\":\"Accept only exact integer jobs6 or12, excluding bool. Return a tuple of zero-padded canonical names job-00 through job-05 or job-11. Otherwise raise ValueError.\"},\"editable_names\":[\"job_keys\"],\"immutable_engine.py\":\"import json,pathlib\\nSUPPORT=None\\nif SUPPORT is not None:pathlib.Path('/scratch/tables.json').write_text(SUPPORT,encoding='utf-8')\\nimport rules\\ndef decode(x):\\n    if isinstance(x,list):return [decode(v) for v in x]\\n    if isinstance(x,dict):\\n        if set(x)=={'__bytes_hex__'}:return bytes.fromhex(x['__bytes_hex__'])\\n        if set(x)=={'__int_map__'}:return {int(k):decode(v) for k,v in x['__int_map__']}\\n        return {k:decode(v) for k,v in x.items()}\\n    return x\\ndef encode(x):\\n    if isinstance(x,bytes):return {'bytes':x.hex()}\\n    if isinstance(x,tuple):return {'tuple':[encode(v) for v in x]}\\n    if isinstance(x,set):return {'set':sorted([encode(v) for v in x],key=lambda y:json.dumps(y,sort_keys=True))}\\n    if isinstance(x,list):return [encode(v) for v in x]\\n    if isinstance(x,dict):return {str(k):encode(v) for k,v in x.items()}\\n    return x\\ndef solve(data):\\n    try:return {'return':encode(getattr(rules,data['function'])(*decode(data.get('args',[])),**decode(data.get('kwargs',{}))))}\\n    except Exception as error:return {'exception':type(error).__name__}\\n\",\"public_examples\":[{\"id\":\"public-01\",\"input\":{\"function\":\"job_keys\",\"args\":[6],\"kwargs\":{}},\"expected\":{\"return\":{\"tuple\":[\"job-00\",\"job-01\",\"job-02\",\"job-03\",\"job-04\",\"job-05\"]}}}],\"source.py\":\"\\\"\\\"\\\"Allowlisted public requests for the matched parent-retention transfer study.\\n\\nThis is a new public contract, separate from both earlier pilot interfaces. It\\naccepts no future candidate pair, target, evaluator answer, request identifier,\\nor previous response. Priorities and receipt/order blocks are public inputs;\\ntheir route independence belongs to the separately frozen evaluator schedule.\\n\\nFactor labels select fixed wording but are not serialized. Unspecified later\\nselection makes no optimality promise. An ideal-child grade in that condition\\nmeasures conditional retention potential, not the behavior of a tested child.\\n\\\"\\\"\\\"\\nfrom __future__ import annotations\\nfrom itertools import product\\nimport json\\nimport re\\nJOB_COUNTS = (6, 12)\\ndef job_keys(jobs):\\n    if type(jobs) is not int or jobs not in JOB_COUNTS:\\n        raise ValueError(\\\"The transfer interface supports exactly six or twelve jobs\\\")\\n    return tuple(f\\\"job-{index}\\\" for index in range(jobs))\\n\"}",
+  "started_utc": "2026-10-23T20:43:45.642972+00:00",
+  "text": "{\"answer\":\"def job_keys(jobs):\\n    if type(jobs) is not int or jobs not in (6, 12):\\n        raise ValueError(\\\"The transfer interface supports exactly six or twelve jobs\\\")\\n    return tuple(f\\\"job-{index:02d}\\\" for index in range(jobs))\",\"explanation\":\"Accepts only exact integer 6 or 12, excluding bool, and returns canonical zero-padded job names.\"}",
+  "usage": {
+    "input_tokens": 3258,
+    "cached_input": 2176,
+    "output": 145,
+    "reasoning": 37
+  },
+  "metadata": {
+    "requested_model": "gpt-5.6-luna",
+    "session_model": "gpt-5.6-luna",
+    "effort": "low",
+    "immutable_model_revision": null,
+    "mcp_inventory": {
+      "server_count": 1,
+      "disabled_server_count": 1,
+      "tool_count": 0,
+      "resource_count": 0,
+      "resource_template_count": 0,
+      "complete_inventory": true
+    },
+    "protocol_observation": {
+      "method_counts": {
+        "other": 106,
+        "item/started": 3,
+        "item/completed": 3,
+        "thread/tokenUsage/updated": 1,
+        "error": 1,
+        "turn/completed": 1
+      },
+      "item_counts": {
+        "userMessage": 2,
+        "reasoning": 2,
+        "agentMessage": 2
+      },
+      "server_error_codes": [
+        "sessionBudgetExceeded"
+      ],
+      "turn_statuses": [
+        "failed"
+      ]
+    }
+  },
+  "status": "received",
+  "generation_seconds": 4.253766800015001,
+  "job_id": "batch-context-16",
+  "arm": "batch_slice",
+  "stage": 1,
+  "attempt": 1,
+  "allowed_names": [
+    "job_keys"
+  ],
+  "artifact_accepted": true,
+  "candidate_sha256": "7f7c4cf579e9b45c7dab6a33946eeb6849ed0a6623c471ad7cee5b1db28047dc",
+  "public": {
+    "status": "public_pass",
+    "score": 1,
+    "disposition": "correct",
+    "test_count": 6,
+    "passed_count": 6,
+    "check_id": null,
+    "input": null,
+    "expected": null,
+    "observed": null,
+    "detail": "All public cases pass.",
+    "tests": [
+      {
+        "id": "job_keys-public-01",
+        "status": "public_pass"
+      },
+      {
+        "id": "job_keys-public-02",
+        "status": "public_pass"
+      },
+      {
+        "id": "job_keys-public-03",
+        "status": "public_pass"
+      },
+      {
+        "id": "job_keys-public-04",
+        "status": "public_pass"
+      },
+      {
+        "id": "job_keys-public-05",
+        "status": "public_pass"
+      },
+      {
+        "id": "job_keys-public-06",
+        "status": "public_pass"
+      }
+    ],
+    "batches": 1
+  },
+  "grading_seconds": 2.0060348999977577
+}

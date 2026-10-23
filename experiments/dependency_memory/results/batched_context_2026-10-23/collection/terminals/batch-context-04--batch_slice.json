@@ -1,0 +1,38 @@
+{
+  "job_id": "batch-context-04",
+  "arm": "batch_slice",
+  "artifact": {
+    "files": [
+      {
+        "path": "engine.py",
+        "text": "import json,pathlib\nSUPPORT=None\nif SUPPORT is not None:pathlib.Path('/scratch/tables.json').write_text(SUPPORT,encoding='utf-8')\nimport rules\ndef decode(x):\n    if isinstance(x,list):return [decode(v) for v in x]\n    if isinstance(x,dict):\n        if set(x)=={'__bytes_hex__'}:return bytes.fromhex(x['__bytes_hex__'])\n        if set(x)=={'__int_map__'}:return {int(k):decode(v) for k,v in x['__int_map__']}\n        return {k:decode(v) for k,v in x.items()}\n    return x\ndef encode(x):\n    if isinstance(x,bytes):return {'bytes':x.hex()}\n    if isinstance(x,tuple):return {'tuple':[encode(v) for v in x]}\n    if isinstance(x,set):return {'set':sorted([encode(v) for v in x],key=lambda y:json.dumps(y,sort_keys=True))}\n    if isinstance(x,list):return [encode(v) for v in x]\n    if isinstance(x,dict):return {str(k):encode(v) for k,v in x.items()}\n    return x\ndef solve(data):\n    try:return {'return':encode(getattr(rules,data['function'])(*decode(data.get('args',[])),**decode(data.get('kwargs',{}))))}\n    except Exception as error:return {'exception':type(error).__name__}\n"
+      },
+      {
+        "path": "rules.py",
+        "text": "\"\"\"Finite strategy alphabets and weak coloring of forbidden unsafe groups.\n\nThis is an elementary reformulation of the existing collision auditor. It is\nnot a new algorithm or a scalable solver. Tool observations persist throughout\nrecovery, the model is public, and all costs are positive integers.\n\"\"\"\nfrom functools import cache\nfrom itertools import product\n\n\ndef members(mask, n):\n    return tuple(i for i in range(n) if mask & (1 << i))\n\n\ndef strategy_outputs(n, answers, tools, budget):\n    \"\"\"All world-indexed outputs of globally budget-bounded policy trees.\n\n    Compose every combination of observation branches forward; do not consult\n    accepted-action sets or the collision solver. Equal output vectors can be\n    merged because all represented trees already satisfy the hard budget.\n    Intended only for tiny fixtures: the Cartesian products grow very quickly.\n    \"\"\"\n    if type(budget) is not int or budget < 0:\n        raise ValueError(\"Budget must be a nonnegative integer\")\n    if not answers or n < 1:\n        raise ValueError(\"Supply worlds and terminal answers\")\n    if any(type(t.cost) is not int or t.cost <= 0 or len(t.observations) != n\n           for t in tools):\n        raise ValueError(\"Supply positive-cost tools with one observation per world\")\n    leaves = {(answer,) * n for answer in answers}\n\n    @cache\n    def enumerate_at(remaining):\n        outcomes = set(leaves)\n        for tool in tools:\n            if tool.cost > remaining:\n                continue\n            observations = sorted(set(tool.observations))\n            indexes = tuple(observations.index(o) for o in tool.observations)\n            children = enumerate_at(remaining - tool.cost)\n            for branches in product(children, repeat=len(observations)):\n                outcomes.add(tuple(branches[indexes[i]][i] for i in range(n)))\n        return tuple(sorted(outcomes))\n\n    return enumerate_at(budget)\n\n\ndef safe_from_strategies(n, outputs, accepted):\n    \"\"\"A cell is safe iff one budget-bounded strategy is accepted by all worlds.\"\"\"\n    return {mask for mask in range(1 << n)\n            if any(all(out[i] in accepted[i] for i in members(mask, n))\n                   for out in outputs)}\n\n\ndef minimal_obstructions(n, safe_masks):\n    \"\"\"Minimal unsafe sets, with the hereditary-family assumptions checked.\"\"\"\n    safe = set(safe_masks)\n    if 0 not in safe or any(type(m) is not int or not 0 <= m < 1 << n for m in safe):\n        raise ValueError(\"Supply a valid safe family containing the empty set\")\n    for mask in safe:\n        if any(mask ^ (1 << i) not in safe for i in members(mask, n)):\n            raise ValueError(\"The safe family must be downward closed\")\n    return tuple(mask for mask in range(1, 1 << n) if mask not in safe\n                 and all(mask ^ (1 << i) in safe for i in members(mask, n)))\n\n\ndef weak_coloring(n, edges):\n    \"\"\"Enumerate restricted-growth colorings; no forbidden edge is monochromatic.\n\n    Search color assignments directly, independently of safe-subset partition\n    DP. Return None when even a singleton is forbidden. The first vertex has\n    color zero; new colors appear in order, removing color-name symmetries.\n    \"\"\"\n    if n < 1 or any(type(e) is not int or not 0 < e < 1 << n for e in edges):\n        raise ValueError(\"Supply nonempty edges on a nonempty vertex set\")\n    edges = tuple(set(edges))\n    if any(e.bit_count() == 1 for e in edges):\n        return None\n    best = tuple(range(n))\n\n    def visit(colors, used):\n        nonlocal best\n        if used >= len(set(best)):\n            return\n        if len(colors) == n:\n            best = colors\n            return\n        for color in range(used + 1):\n            candidate = colors + (color,)\n            assigned = (1 << len(candidate)) - 1\n            if any(e & assigned == e and len({candidate[i] for i in members(e, n)}) == 1\n                   for e in edges):\n                continue\n            visit(candidate, max(used, color + 1))\n\n    visit((0,), 1)\n    return best\n"
+      }
+    ]
+  },
+  "candidate_sha256": "a4349e9aedc9752eebe292942778c73beed3cca25e9bb9637d25ac5a7b0b0b97",
+  "unknown_call": false,
+  "stages": [
+    {
+      "stage": 1,
+      "allowed_names": [
+        "members"
+      ],
+      "disposition": "public_pass"
+    }
+  ],
+  "member_grades": {
+    "repository-context-24-members": {
+      "status": "private_pass",
+      "score": 1,
+      "disposition": "correct",
+      "test_count": 30,
+      "passed_count": 30,
+      "batches": 4
+    }
+  },
+  "terminal_grading_seconds": 7.005670699989423
+}

@@ -1,23 +1,21 @@
 # Current research status
 
-October 23 active goal: continue testing toward an actually useful improvement.
-The [source-context calibration](../experiments/dependency_memory/results/dependency_slice_v2_2026-10-23/README.md)
-received all **32 replies**: full and slice each repair **12/16** projects.
-Slice uses **20.1% fewer total tokens** and 24.7% fewer uncached-input-plus-output
-tokens, but three full-only successes exceed the frozen limit of two. The
-calibration gate **fails**; all 256 reserved requests remain unperformed.
-Independent replay confirms every grade. A separate
-[posthoc recovery probe](../experiments/dependency_memory/results/verified_context_2026-10-23/README.md)
-repairs all eight public failures in nine new calls; both policies finish 16/16
-with a 20.37% total-token reduction including all 32 prefix calls. The fresh
-[repository-function test](../experiments/dependency_memory/results/repository_context_2026-10-23/README.md)
-finishes 67/67 replies: both policies 32/32, 12.99% fewer total tokens and 20.11%
-fewer uncached-input-plus-output tokens. Its frozen 15% aggregate-token gate
-**fails**. All 67 patches independently replay. An offline literal-constant
-refinement removes 7,906 additional source bytes on the same benchmark, with
-zero new model calls. The next practical question is whether independent
-repairs can share one request, separating batching from source selection.
-The goal remains active; prior gates and unperformed allocations stay closed.
+October 23: the [grouped-repair prototype](../experiments/dependency_memory/results/batched_context_2026-10-23/README.md)
+passes its frozen engineering gate. All three policies pass 32/32 member suites
+and 20/20 jobs; grouped selected context uses 45.13% fewer reported tokens and
+38.64% fewer uncached-input-plus-output tokens than serial full source.
+Full-source grouping alone saves 35.97%; context selection adds 14.30% relative
+to that control. All 76 new calls and 60 terminal artifacts independently replay.
+This deliberately reuses a controlled 32-function benchmark; it is scoped
+development evidence, without new-task, novelty, native/deployed-harness or
+monetary claims. Earlier failed gates and unperformed allocations stay closed.
+
+The [complete results](../experiments/dependency_memory/results/batched_context_2026-10-23/README.md) retain all 184 physical
+calls from this goal and link all related earlier inspectable test series.
+Offline coverage is 1,150 passes/14 skips across 1,164 IDs; all 259 scientific
+categories pass. The reusable grouping/context CLI is implemented; no further
+model calls are required for the completed scoped goal. C75 and the manuscript's
+broader practical-benefit boundary remain unchanged.
 
 October 19: the [fresh natural-derivation test](../experiments/dependency_memory/results/natural_derivation_continuation_2026-10-19/README.md)
 closes at 1,700 admissions, 1,699 replies and one preserved timeout after a

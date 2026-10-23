@@ -1,0 +1,56 @@
+{
+  "call_id": "batch-context-17--batch_slice--stage1--attempt1",
+  "request": "{\"instruction\":\"Repair the allowed named Python3.11 functions according to all supplied contracts. Preserve working code and argument/default signatures; annotations may be omitted. Return JSON with answer and explanation. In answer put complete replacement def statements for one or more editable_names, no fences or other top-level code. No tools. Make one final submission.\",\"repository_file\":\"experiments/dependency_memory/transfer_interface.py\",\"all_requested_contracts\":{\"response_schema\":\"Return an exact object JSON schema with only required keys array, maxItems2, uniqueItems=True and enum list(job_keys(jobs)); additionalProperties=False. Use job_keys validation.\"},\"editable_names\":[\"response_schema\"],\"immutable_engine.py\":\"import json,pathlib\\nSUPPORT=None\\nif SUPPORT is not None:pathlib.Path('/scratch/tables.json').write_text(SUPPORT,encoding='utf-8')\\nimport rules\\ndef decode(x):\\n    if isinstance(x,list):return [decode(v) for v in x]\\n    if isinstance(x,dict):\\n        if set(x)=={'__bytes_hex__'}:return bytes.fromhex(x['__bytes_hex__'])\\n        if set(x)=={'__int_map__'}:return {int(k):decode(v) for k,v in x['__int_map__']}\\n        return {k:decode(v) for k,v in x.items()}\\n    return x\\ndef encode(x):\\n    if isinstance(x,bytes):return {'bytes':x.hex()}\\n    if isinstance(x,tuple):return {'tuple':[encode(v) for v in x]}\\n    if isinstance(x,set):return {'set':sorted([encode(v) for v in x],key=lambda y:json.dumps(y,sort_keys=True))}\\n    if isinstance(x,list):return [encode(v) for v in x]\\n    if isinstance(x,dict):return {str(k):encode(v) for k,v in x.items()}\\n    return x\\ndef solve(data):\\n    try:return {'return':encode(getattr(rules,data['function'])(*decode(data.get('args',[])),**decode(data.get('kwargs',{}))))}\\n    except Exception as error:return {'exception':type(error).__name__}\\n\",\"public_examples\":[{\"id\":\"public-01\",\"input\":{\"function\":\"response_schema\",\"args\":[6],\"kwargs\":{}},\"expected\":{\"return\":{\"type\":\"object\",\"properties\":{\"keys\":{\"type\":\"array\",\"maxItems\":2,\"uniqueItems\":true,\"items\":{\"type\":\"string\",\"enum\":[\"job-00\",\"job-01\",\"job-02\",\"job-03\",\"job-04\",\"job-05\"]}}},\"required\":[\"keys\"],\"additionalProperties\":false}}}],\"source.py\":\"\\\"\\\"\\\"Allowlisted public requests for the matched parent-retention transfer study.\\n\\nThis is a new public contract, separate from both earlier pilot interfaces. It\\naccepts no future candidate pair, target, evaluator answer, request identifier,\\nor previous response. Priorities and receipt/order blocks are public inputs;\\ntheir route independence belongs to the separately frozen evaluator schedule.\\n\\nFactor labels select fixed wording but are not serialized. Unspecified later\\nselection makes no optimality promise. An ideal-child grade in that condition\\nmeasures conditional retention potential, not the behavior of a tested child.\\n\\\"\\\"\\\"\\nfrom __future__ import annotations\\nfrom itertools import product\\nimport json\\nimport re\\nJOB_COUNTS = (6, 12)\\ndef job_keys(jobs):\\n    if type(jobs) is not int or jobs not in JOB_COUNTS:\\n        raise ValueError(\\\"The transfer interface supports exactly six or twelve jobs\\\")\\n    return tuple(f\\\"job-{index:02d}\\\" for index in range(jobs))\\ndef response_schema(jobs):\\n    return {\\\"type\\\": \\\"object\\\", \\\"properties\\\": {\\\"keys\\\": {\\n        \\\"type\\\": \\\"array\\\", \\\"maxItems\\\": 3, \\\"uniqueItems\\\": True,\\n        \\\"items\\\": {\\\"type\\\": \\\"string\\\", \\\"enum\\\": list(job_keys(jobs))}}},\\n        \\\"required\\\": [\\\"keys\\\"], \\\"additionalProperties\\\": False}\\n\"}",
+  "started_utc": "2026-10-23T20:42:07.892519+00:00",
+  "text": "{\"answer\":\"def response_schema(jobs):\\n    return {\\\"type\\\": \\\"object\\\", \\\"properties\\\": {\\\"keys\\\": {\\n        \\\"type\\\": \\\"array\\\", \\\"maxItems\\\": 2, \\\"uniqueItems\\\": True,\\n        \\\"items\\\": {\\\"type\\\": \\\"string\\\", \\\"enum\\\": list(job_keys(jobs))}}},\\n        \\\"required\\\": [\\\"keys\\\"], \\\"additionalProperties\\\": False}\",\"explanation\":\"Changed maxItems from 3 to 2 while preserving job_keys validation, uniqueness, enum values, required keys, and disallowing additional properties.\"}",
+  "usage": {
+    "input_tokens": 3384,
+    "cached_input": 2176,
+    "output": 169,
+    "reasoning": 33
+  },
+  "metadata": {
+    "requested_model": "gpt-5.6-luna",
+    "session_model": "gpt-5.6-luna",
+    "effort": "low",
+    "immutable_model_revision": null,
+    "mcp_inventory": {
+      "server_count": 1,
+      "disabled_server_count": 1,
+      "tool_count": 0,
+      "resource_count": 0,
+      "resource_template_count": 0,
+      "complete_inventory": true
+    },
+    "protocol_observation": {
+      "method_counts": {
+        "other": 134,
+        "item/started": 3,
+        "item/completed": 3,
+        "thread/tokenUsage/updated": 1,
+        "error": 1,
+        "turn/completed": 1
+      },
+      "item_counts": {
+        "userMessage": 2,
+        "reasoning": 2,
+        "agentMessage": 2
+      },
+      "server_error_codes": [
+        "sessionBudgetExceeded"
+      ],
+      "turn_statuses": [
+        "failed"
+      ]
+    }
+  },
+  "status": "received",
+  "generation_seconds": 4.966149400017457,
+  "job_id": "batch-context-17",
+  "arm": "batch_slice",
+  "stage": 1,
+  "attempt": 1,
+  "allowed_names": [
+    "response_schema"
+  ]
+}

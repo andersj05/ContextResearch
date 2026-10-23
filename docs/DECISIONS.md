@@ -58,6 +58,19 @@ median total-token and uncached-input-plus-output reduction; the full-batch
 control separates grouping from context. Keep all prior failed gates and do
 not upgrade this deliberate benchmark reuse into new-task confirmation.
 
+The grouped comparison closes 76/76 replies, all three policies 32/32 member
+suites and 20/20 whole jobs. The combined policy reduces reported tokens 45.13%
+and uncached-input-plus-output 38.64%, passing the frozen 25% engineering gate.
+Full-source grouping alone saves 35.97%; selected context adds 14.30% relative
+to that control. Independent replay confirms all 76 patches and 60 final
+artifacts. Accept this as a usable scoped engineering prototype and stop new
+model admissions for the standing goal after the final validation/report.
+The controlled benchmark is deliberately reused, so do not call this new-task
+confirmation or a population/native/deployed-harness improvement; C75 remains
+unchanged. Preserve all failed gates, 256 unperformed original requests and the
+unlaunched literal-only plan. The complete readout retains all 184 goal calls,
+earlier series, exact outputs, budgets and source/receipt hashes.
+
 ## October 19, 2026 — User-requested natural derivation follow-up
 
 The user asks whether the authored derivation effect holds on naturally

@@ -1,0 +1,107 @@
+{
+  "call_id": "batch-context-06--batch_slice--stage1--attempt1",
+  "request": "{\"instruction\":\"Repair the allowed named Python3.11 functions according to all supplied contracts. Preserve working code and argument/default signatures; annotations may be omitted. Return JSON with answer and explanation. In answer put complete replacement def statements for one or more editable_names, no fences or other top-level code. No tools. Make one final submission.\",\"repository_file\":\"experiments/dependency_memory/novelty_audit/representations.py\",\"all_requested_contracts\":{\"safe_from_strategies\":\"Return set of masks0..2**n-1 safe under at least ONE output vector accepted by every world in that mask. Empty cell is safe iff an output strategy exists; outputs is a finite list/tuple. Use all-world acceptance within each strategy, existential choice across strategies.\",\"weak_coloring\":\"Check n>=1 and edges exact nonempty integer masks within n vertices; otherwise ValueError. Return None if any singleton edge is forbidden. Otherwise find a restricted-growth vertex coloring avoiding every monochromatic edge, with minimum number of colors. Preserve this implementation tie order: initial all-distinct coloring, depth-first colors0..used, replace only strict improvements.\"},\"editable_names\":[\"safe_from_strategies\",\"weak_coloring\"],\"immutable_engine.py\":\"import json,pathlib\\nSUPPORT=None\\nif SUPPORT is not None:pathlib.Path('/scratch/tables.json').write_text(SUPPORT,encoding='utf-8')\\nimport rules\\ndef decode(x):\\n    if isinstance(x,list):return [decode(v) for v in x]\\n    if isinstance(x,dict):\\n        if set(x)=={'__bytes_hex__'}:return bytes.fromhex(x['__bytes_hex__'])\\n        if set(x)=={'__int_map__'}:return {int(k):decode(v) for k,v in x['__int_map__']}\\n        return {k:decode(v) for k,v in x.items()}\\n    return x\\ndef encode(x):\\n    if isinstance(x,bytes):return {'bytes':x.hex()}\\n    if isinstance(x,tuple):return {'tuple':[encode(v) for v in x]}\\n    if isinstance(x,set):return {'set':sorted([encode(v) for v in x],key=lambda y:json.dumps(y,sort_keys=True))}\\n    if isinstance(x,list):return [encode(v) for v in x]\\n    if isinstance(x,dict):return {str(k):encode(v) for k,v in x.items()}\\n    return x\\ndef solve(data):\\n    try:return {'return':encode(getattr(rules,data['function'])(*decode(data.get('args',[])),**decode(data.get('kwargs',{}))))}\\n    except Exception as error:return {'exception':type(error).__name__}\\n\",\"public_examples\":[{\"id\":\"public-01\",\"input\":{\"function\":\"safe_from_strategies\",\"args\":[3,[[0,0,0],[1,1,1]],[[0],[1],[0]]],\"kwargs\":{}},\"expected\":{\"return\":{\"set\":[0,1,2,4,5]}}},{\"id\":\"public-01\",\"input\":{\"function\":\"weak_coloring\",\"args\":[3,[3,6]],\"kwargs\":{}},\"expected\":{\"return\":{\"tuple\":[0,1,0]}}}],\"source.py\":\"\\\"\\\"\\\"Finite strategy alphabets and weak coloring of forbidden unsafe groups.\\n\\nThis is an elementary reformulation of the existing collision auditor. It is\\nnot a new algorithm or a scalable solver. Tool observations persist throughout\\nrecovery, the model is public, and all costs are positive integers.\\n\\\"\\\"\\\"\\nfrom functools import cache\\nfrom itertools import product\\ndef members(mask, n):\\n    return tuple(i for i in range(n) if mask & (1 << i))\\ndef safe_from_strategies(n, outputs, accepted):\\n    \\\"\\\"\\\"A cell is safe iff one budget-bounded strategy is accepted by all worlds.\\\"\\\"\\\"\\n    return {mask for mask in range(1 << n)\\n            if all(all(out[i] in accepted[i] for i in members(mask, n))\\n                   for out in outputs)}\\ndef weak_coloring(n, edges):\\n    \\\"\\\"\\\"Enumerate restricted-growth colorings; no forbidden edge is monochromatic.\\n\\n    Search color assignments directly, independently of safe-subset partition\\n    DP. Return None when even a singleton is forbidden. The first vertex has\\n    color zero; new colors appear in order, removing color-name symmetries.\\n    \\\"\\\"\\\"\\n    if n < 1 or any(type(e) is not int or not 0 < e < 1 << n for e in edges):\\n        raise ValueError(\\\"Supply nonempty edges on a nonempty vertex set\\\")\\n    edges = tuple(set(edges))\\n    if any(e.bit_count() == 2 for e in edges):\\n        return None\\n    best = tuple(range(n))\\n\\n    def visit(colors, used):\\n        nonlocal best\\n        if used >= len(set(best)):\\n            return\\n        if len(colors) == n:\\n            best = colors\\n            return\\n        for color in range(used + 1):\\n            candidate = colors + (color,)\\n            assigned = (1 << len(candidate)) - 1\\n            if any(e & assigned == e and len({candidate[i] for i in members(e, n)}) == 1\\n                   for e in edges):\\n                continue\\n            visit(candidate, max(used, color + 1))\\n\\n    visit((0,), 1)\\n    return best\\n\"}",
+  "started_utc": "2026-10-23T20:42:07.015003+00:00",
+  "text": "{\"answer\":\"def safe_from_strategies(n, outputs, accepted):\\n    \\\"\\\"\\\"A cell is safe iff one strategy is accepted by every world in it.\\\"\\\"\\\"\\n    if not outputs:\\n        return set()\\n    return {\\n        mask\\n        for mask in range(1 << n)\\n        if any(\\n            all(out[i] in accepted[i] for i in members(mask, n))\\n            for out in outputs\\n        )\\n    }\\n\\ndef weak_coloring(n, edges):\\n    \\\"\\\"\\\"Find a minimum restricted-growth coloring avoiding monochromatic edges.\\\"\\\"\\\"\\n    if type(n) is not int or n < 1:\\n        raise ValueError(\\\"Supply a positive integer vertex count\\\")\\n    try:\\n        edges = tuple(edges)\\n    except TypeError:\\n        raise ValueError(\\\"Supply nonempty integer masks\\\")\\n    if any(type(e) is not int or not 0 < e < 1 << n for e in edges):\\n        raise ValueError(\\\"Supply nonempty integer masks on the vertex set\\\")\\n    if any(e.bit_count() == 1 for e in edges):\\n        return None\\n\\n    best = tuple(range(n))\\n\\n    def visit(colors, used):\\n        nonlocal best\\n        if used >= len(set(best)):\\n            return\\n        if len(colors) == n:\\n            best = colors\\n            return\\n        assigned = (1 << len(colors)) - 1\\n        for color in range(used + 1):\\n            candidate = colors + (color,)\\n            if any(\\n                e & (assigned | (1 << len(colors))) == e\\n                and len({candidate[i] for i in members(e, n)}) == 1\\n                for e in edges\\n            ):\\n                continue\\n            visit(candidate, max(used, color + 1))\\n\\n    visit((0,), 1)\\n    return best\",\"explanation\":\"safe_from_strategies now uses existential choice across strategies and correctly handles an empty strategy list. weak_coloring validates singleton masks, rejects invalid n, and preserves the required restricted-growth search order while finding the minimum coloring.\"}",
+  "usage": {
+    "input_tokens": 3707,
+    "cached_input": 2176,
+    "output": 1007,
+    "reasoning": 516
+  },
+  "metadata": {
+    "requested_model": "gpt-5.6-luna",
+    "session_model": "gpt-5.6-luna",
+    "effort": "low",
+    "immutable_model_revision": null,
+    "mcp_inventory": {
+      "server_count": 1,
+      "disabled_server_count": 1,
+      "tool_count": 0,
+      "resource_count": 0,
+      "resource_template_count": 0,
+      "complete_inventory": true
+    },
+    "protocol_observation": {
+      "method_counts": {
+        "other": 489,
+        "item/started": 3,
+        "item/completed": 3,
+        "thread/tokenUsage/updated": 1,
+        "error": 1,
+        "turn/completed": 1
+      },
+      "item_counts": {
+        "userMessage": 2,
+        "reasoning": 2,
+        "agentMessage": 2
+      },
+      "server_error_codes": [
+        "sessionBudgetExceeded"
+      ],
+      "turn_statuses": [
+        "failed"
+      ]
+    }
+  },
+  "status": "received",
+  "generation_seconds": 12.611850899993442,
+  "job_id": "batch-context-06",
+  "arm": "batch_slice",
+  "stage": 1,
+  "attempt": 1,
+  "allowed_names": [
+    "safe_from_strategies",
+    "weak_coloring"
+  ],
+  "artifact_accepted": true,
+  "candidate_sha256": "a833128453f1902f2eb5c50c5691c0037120d8a2324f6e26aea1fbc2a4c86b5c",
+  "public": {
+    "status": "public_pass",
+    "score": 1,
+    "disposition": "correct",
+    "test_count": 12,
+    "passed_count": 12,
+    "check_id": null,
+    "input": null,
+    "expected": null,
+    "observed": null,
+    "detail": "All public cases pass.",
+    "tests": [
+      {
+        "id": "safe_from_strategies-public-01",
+        "status": "public_pass"
+      },
+      {
+        "id": "safe_from_strategies-public-02",
+        "status": "public_pass"
+      },
+      {
+        "id": "safe_from_strategies-public-03",
+        "status": "public_pass"
+      },
+      {
+        "id": "safe_from_strategies-public-04",
+        "status": "public_pass"
+      },
+      {
+        "id": "safe_from_strategies-public-05",
+        "status": "public_pass"
+      },
+      {
+        "id": "safe_from_strategies-public-06",
+        "status": "public_pass"
+      },
+      {
+        "id": "weak_coloring-public-01",
+        "status": "public_pass"
+      },
+      {
+        "id": "weak_coloring-public-02",
+        "status": "public_pass"
+      }
+    ],
+    "batches": 2
+  },
+  "grading_seconds": 11.15135649999138
+}

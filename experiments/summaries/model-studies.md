@@ -58,15 +58,15 @@ Saved results: [experiments/dependency_memory/results/dependency_slice_2026-10-2
 
 ## batched-context
 
-**Grouped real-function repair development comparison** — 2026-10-23 · prepared
+**Grouped real-function repair development comparison** — 2026-10-23 · completed
 
-Frozen20 jobs reuse all32 real-function benchmark units as12 pairs/eight singletons. Serial-full, batch-full and batch-selected context;216 exact admission cap, public-only stopping, all attempts charged. Every joint reference/base and one-component public repair passes the declared readiness gates; eight controller/planner plus seven selector invariants pass. Zero model generations at freeze.
+76/76 replies,0 unknown/invalid; all3 policies32/32 member suites and20/20 jobs. Serial-full34 calls/182220 tokens; batch-full21/116670; batch-selected21/99991. Combined45.13% total-token and38.64% uncached-input-plus-output reduction, median paired ratio0.51702; frozen25% engineering gate PASSES. Full-source batching35.97% saving; context adds14.30% relative to that control. Every76 patches/60 terminal artifacts independently replay.
 
-**Limits:** Development reuse of the same authored-defect benchmark, not fresh-task confirmation or natural production failures. Static grouping plus six-case cross checks are not a general independence proof. Combined cost change includes granularity/context; batch-full is a component control. Model-token volume is not debit, novelty or native/deployed-harness improvement.
+**Limits:** Deliberate development reuse of32 hand-selected real functions with authored bugs, not a fresh task cohort or natural production failures. Static grouping/public checks do not prove arbitrary Python independence. Differential reference grading; repeated inputs and groups are not independent model trials. No novelty, population equivalence, native/deployed-harness improvement or monetary/debit claim. Earlier failed gates remain;256 original requests and literal-only plan stay unperformed.
 
 Read first: [experiments/dependency_memory/batched_context/README.md](../dependency_memory/batched_context/README.md); [experiments/dependency_memory/results/batched_context_2026-10-23/README.md](../dependency_memory/results/batched_context_2026-10-23/README.md).
 
-Implementation: [experiments/dependency_memory/batched_context](../dependency_memory/batched_context); [scripts/batched_source_context.py](../../scripts/batched_source_context.py).
+Implementation: [experiments/dependency_memory/batched_context](../dependency_memory/batched_context); [scripts/batched_source_context.py](../../scripts/batched_source_context.py); [scripts/audit_batched_context.py](../../scripts/audit_batched_context.py).
 
 Protocol: [experiments/dependency_memory/batched_context/PROTOCOL.md](../dependency_memory/batched_context/PROTOCOL.md).
 
