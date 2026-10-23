@@ -26,15 +26,15 @@ Saved results: [experiments/dependency_memory/results/verified_context_2026-10-2
 
 ## repository-context
 
-**Real repository functions with controlled bugs** — 2026-10-23 · prepared
+**Real repository functions with controlled bugs** — 2026-10-23 · completed
 
-Prospective allocation of32 distinct existing functions across seven files, each with a small authored mutation and30 checks. Full-first versus sliced-first, public verification with up to two full-source repairs,192-call cap. Zero model calls before frozen reference/base validation. Nine focused offline invariants pass.
+67/67 replies,0 unknown,1 invalid; full-first32/32 and sliced-first32/32. Total tokens171786 vs149468 (12.99% lower), median ratio0.81846, uncached input+output132618 vs105948 (20.11% lower). Frozen15% aggregate-token target FAILS. Every patch independently reconstructed/replayed; no public-pass/reserved-fail cases.
 
 **Limits:** Selected related functions with authored bugs, not naturally occurring production issues. Differential conformance to frozen repository implementation, not an independent mathematical oracle or general equivalence. Same GPT-5.6 Luna low subscription; debit/server revision unavailable. Prior one-attempt gate stays failed and256 calls unperformed.
 
 Read first: [experiments/dependency_memory/repository_context/README.md](../dependency_memory/repository_context/README.md); [experiments/dependency_memory/results/repository_context_2026-10-23/README.md](../dependency_memory/results/repository_context_2026-10-23/README.md).
 
-Implementation: [experiments/dependency_memory/repository_context](../dependency_memory/repository_context).
+Implementation: [experiments/dependency_memory/repository_context](../dependency_memory/repository_context); [scripts/audit_repository_context.py](../../scripts/audit_repository_context.py); [scripts/export_context_results.py](../../scripts/export_context_results.py).
 
 Protocol: [experiments/dependency_memory/repository_context/PROTOCOL.md](../dependency_memory/repository_context/PROTOCOL.md).
 
@@ -55,6 +55,22 @@ Implementation: [experiments/dependency_memory/dependency_slice](../dependency_m
 Protocol: [experiments/dependency_memory/dependency_slice/PROTOCOL.md](../dependency_memory/dependency_slice/PROTOCOL.md).
 
 Saved results: [experiments/dependency_memory/results/dependency_slice_2026-10-23](../dependency_memory/results/dependency_slice_2026-10-23); [experiments/dependency_memory/results/dependency_slice_v2_2026-10-23](../dependency_memory/results/dependency_slice_v2_2026-10-23); [experiments/dependency_memory/results/dependency_slice_development_2026-10-23](../dependency_memory/results/dependency_slice_development_2026-10-23).
+
+## batched-context
+
+**Grouped real-function repair development comparison** — 2026-10-23 · prepared
+
+Frozen20 jobs reuse all32 real-function benchmark units as12 pairs/eight singletons. Serial-full, batch-full and batch-selected context;216 exact admission cap, public-only stopping, all attempts charged. Every joint reference/base and one-component public repair passes the declared readiness gates; eight controller/planner plus seven selector invariants pass. Zero model generations at freeze.
+
+**Limits:** Development reuse of the same authored-defect benchmark, not fresh-task confirmation or natural production failures. Static grouping plus six-case cross checks are not a general independence proof. Combined cost change includes granularity/context; batch-full is a component control. Model-token volume is not debit, novelty or native/deployed-harness improvement.
+
+Read first: [experiments/dependency_memory/batched_context/README.md](../dependency_memory/batched_context/README.md); [experiments/dependency_memory/results/batched_context_2026-10-23/README.md](../dependency_memory/results/batched_context_2026-10-23/README.md).
+
+Implementation: [experiments/dependency_memory/batched_context](../dependency_memory/batched_context); [scripts/batched_source_context.py](../../scripts/batched_source_context.py).
+
+Protocol: [experiments/dependency_memory/batched_context/PROTOCOL.md](../dependency_memory/batched_context/PROTOCOL.md).
+
+Saved results: [experiments/dependency_memory/results/batched_context_2026-10-23](../dependency_memory/results/batched_context_2026-10-23).
 
 ## natural-derivation
 

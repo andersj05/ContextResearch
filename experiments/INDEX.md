@@ -12,13 +12,14 @@ this catalog; see [scope and maintenance](README.md).
 
 ## Model studies
 
-[Read all 43 summaries](summaries/model-studies.md).
+[Read all 44 summaries](summaries/model-studies.md).
 
 | Study | Evidence date | Status |
 |---|---|---|
 | [Public-verifier source-context recovery](summaries/model-studies.md#verified-context-recovery) | 2026-10-23 | completed |
-| [Real repository functions with controlled bugs](summaries/model-studies.md#repository-context) | 2026-10-23 | prepared |
+| [Real repository functions with controlled bugs](summaries/model-studies.md#repository-context) | 2026-10-23 | completed |
 | [Dependency source-context retrieval development](summaries/model-studies.md#dependency-source-context) | 2026-10-23 | completed |
+| [Grouped real-function repair development comparison](summaries/model-studies.md#batched-context) | 2026-10-23 | prepared |
 | [Fresh natural derivation-error follow-up](summaries/model-studies.md#natural-derivation) | 2026-10-19 | closed-with-gaps |
 | [Strict versus weak derivation authored-context probe](summaries/model-studies.md#inspectable-frame-probe) | 2026-10-19 | completed |
 | [Failed-answer versus failed-explanation retention](summaries/model-studies.md#inspectable-explanation) | 2026-10-19 | closed-with-gaps |
@@ -91,10 +92,11 @@ this catalog; see [scope and maintenance](README.md).
 
 ## Offline diagnostics and evidence replays
 
-[Read all 19 summaries](summaries/offline-diagnostics.md).
+[Read all 20 summaries](summaries/offline-diagnostics.md).
 
 | Study | Evidence date | Status |
 |---|---|---|
+| [Unused literal constants: offline context refinement](summaries/offline-diagnostics.md#literal-context-refinement) | 2026-10-23 | completed |
 | [Complete inspectable results and model-access audit](summaries/offline-diagnostics.md#inspectable-complete-review) | 2026-10-19 | offline-complete |
 | [Inspectable replay software fixture](summaries/offline-diagnostics.md#inspectable-replay-fixture) | 2026-10-16 | offline-complete |
 | [Rollback E0 controller and grader verification](summaries/offline-diagnostics.md#rollback-e0) | 2026-10-08 | offline-complete |

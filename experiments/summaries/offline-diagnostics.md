@@ -5,6 +5,22 @@
 Generated from [registry.csv](../registry.csv); original reports and frozen
 contracts remain authoritative. Summaries describe the dated study scope.
 
+## literal-context-refinement
+
+**Unused literal constants: offline context refinement** — 2026-10-23 · completed
+
+Zero model calls. Same1790-root/386-file byte profile: contexts with >=30% source-byte reduction rise556 to568. Selected bytes on32-function benchmark fall83169 to75263 (full181271). Seven focused invariants pass. Derived standalone192-call development retest remains unperformed, without an allocation.
+
+**Limits:** Byte-only diagnostic, not model-token, quality, debit, novelty or arbitrary-Python soundness evidence. Retain imports/other initialization and dependencies; full-file fallback on declared uncertainty. Same reused benchmark is not a new task cohort.
+
+Read first: [experiments/dependency_memory/literal_context/README.md](../dependency_memory/literal_context/README.md); [experiments/dependency_memory/results/literal_context_development_2026-10-23/README.md](../dependency_memory/results/literal_context_development_2026-10-23/README.md).
+
+Implementation: [experiments/dependency_memory/literal_context](../dependency_memory/literal_context); [scripts/literal_source_context.py](../../scripts/literal_source_context.py).
+
+Protocol: [experiments/dependency_memory/literal_context/PROTOCOL.md](../dependency_memory/literal_context/PROTOCOL.md).
+
+Saved results: [experiments/dependency_memory/results/literal_context_development_2026-10-23](../dependency_memory/results/literal_context_development_2026-10-23).
+
 ## inspectable-complete-review
 
 **Complete inspectable results and model-access audit** — 2026-10-19 · offline-complete
