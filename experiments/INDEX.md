@@ -12,11 +12,12 @@ this catalog; see [scope and maintenance](README.md).
 
 ## Model studies
 
-[Read all 41 summaries](summaries/model-studies.md).
+[Read all 42 summaries](summaries/model-studies.md).
 
 | Study | Evidence date | Status |
 |---|---|---|
-| [Dependency source-context retrieval development](summaries/model-studies.md#dependency-source-context) | 2026-10-23 | prepared |
+| [Public-verifier source-context recovery](summaries/model-studies.md#verified-context-recovery) | 2026-10-23 | prepared |
+| [Dependency source-context retrieval development](summaries/model-studies.md#dependency-source-context) | 2026-10-23 | completed |
 | [Fresh natural derivation-error follow-up](summaries/model-studies.md#natural-derivation) | 2026-10-19 | closed-with-gaps |
 | [Strict versus weak derivation authored-context probe](summaries/model-studies.md#inspectable-frame-probe) | 2026-10-19 | completed |
 | [Failed-answer versus failed-explanation retention](summaries/model-studies.md#inspectable-explanation) | 2026-10-19 | closed-with-gaps |

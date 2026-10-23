@@ -1,0 +1,5723 @@
+{
+  "schema_version": 1,
+  "suite": "verified-context-posthoc-v1",
+  "id": "verified_context_2026-10-23",
+  "created_utc": "2026-10-23T19:24:19.099024+00:00",
+  "evidence_kind": "model",
+  "model": "gpt-5.6-luna",
+  "effort": "low",
+  "immutable_model_revision": null,
+  "seed": 2026102303,
+  "max_calls": 16,
+  "workers": 1,
+  "parent": "experiments/dependency_memory/results/dependency_slice_v2_2026-10-23",
+  "parent_manifest_sha256": "f07fd2c0bbc15b0979775f046e968dbdd1cc5704d7e348fe7469e62af34e518a",
+  "parent_audit_sha256": "370f55755643c60620bbe78cf11d5f859550e2f954ce3e0038d5cc919424e152",
+  "tasks": [
+    {
+      "id": "context-calibration-temporal_routes-04--full",
+      "task_id": "context-calibration-temporal_routes-04",
+      "arm": "full",
+      "prefix_sha256": "0965b96477c91d36b242c6a87719764a0658626c77394d6c22337107de782b76",
+      "public": {
+        "status": "public_pass",
+        "score": 1,
+        "disposition": "correct",
+        "test_count": 6,
+        "passed_count": 6,
+        "check_id": null,
+        "input": null,
+        "expected": null,
+        "observed": null,
+        "detail": "All public cases pass.",
+        "tests": [
+          {
+            "id": "public-01",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-02",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-03",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-04",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-05",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-06",
+            "status": "public_pass"
+          }
+        ]
+      }
+    },
+    {
+      "id": "context-calibration-temporal_routes-04--slice",
+      "task_id": "context-calibration-temporal_routes-04",
+      "arm": "slice",
+      "prefix_sha256": "934caf5995a623ab84b64ba00e30979c221bff0ff41f4639fcf2ac6fb57328e5",
+      "public": {
+        "status": "public_pass",
+        "score": 1,
+        "disposition": "correct",
+        "test_count": 6,
+        "passed_count": 6,
+        "check_id": null,
+        "input": null,
+        "expected": null,
+        "observed": null,
+        "detail": "All public cases pass.",
+        "tests": [
+          {
+            "id": "public-01",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-02",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-03",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-04",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-05",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-06",
+            "status": "public_pass"
+          }
+        ]
+      }
+    },
+    {
+      "id": "context-calibration-dependency_resolver-02--full",
+      "task_id": "context-calibration-dependency_resolver-02",
+      "arm": "full",
+      "prefix_sha256": "407a7d70636d12090b2e597d8570faf74217880467599c406efd372f0f7761d5",
+      "public": {
+        "status": "public_mismatch",
+        "score": 0,
+        "disposition": "test_failure",
+        "test_count": 6,
+        "passed_count": 4,
+        "check_id": "public-02",
+        "input": {
+          "feature_01": {
+            "rounding": "floor",
+            "events": [
+              {
+                "price": 715,
+                "quantity": 4,
+                "discount_bp": -200,
+                "tax_bp": 1000,
+                "account": "acct-0",
+                "currency": "EUR",
+                "revision": 1,
+                "sequence": 7,
+                "kind": "refund"
+              },
+              {
+                "price": 184,
+                "quantity": 4,
+                "discount_bp": 5000,
+                "tax_bp": 1000,
+                "account": "acct-1",
+                "currency": "EUR",
+                "revision": 3,
+                "sequence": 5,
+                "id": "tx-1"
+              },
+              {
+                "price": 356,
+                "quantity": 5,
+                "discount_bp": 10000,
+                "tax_bp": 1750,
+                "account": "acct-0",
+                "currency": "USD",
+                "revision": 2,
+                "sequence": 2,
+                "id": "tx-2"
+              },
+              {
+                "price": 349,
+                "quantity": 4,
+                "discount_bp": 12000,
+                "tax_bp": 1000,
+                "account": "acct-1",
+                "currency": "USD",
+                "revision": 1,
+                "sequence": 2,
+                "id": "tx-0",
+                "kind": "refund"
+              },
+              {
+                "price": 303,
+                "quantity": 3,
+                "discount_bp": -200,
+                "tax_bp": 1000,
+                "account": "acct-0",
+                "currency": "EUR",
+                "revision": 4,
+                "sequence": 3
+              },
+              {
+                "price": 552,
+                "quantity": 2,
+                "discount_bp": 1250,
+                "tax_bp": 1000,
+                "account": "acct-1",
+                "currency": "EUR",
+                "revision": 3,
+                "sequence": 8,
+                "id": "tx-2"
+              },
+              {
+                "id": "tx-special",
+                "price": 11,
+                "revision": 3,
+                "sequence": 1
+              },
+              {
+                "id": "tx-special",
+                "price": 13,
+                "revision": 1,
+                "sequence": 2
+              }
+            ],
+            "cutoff": 7,
+            "opening": {
+              "reserve|JPY": 17,
+              "acct-0|USD": 0
+            }
+          },
+          "feature_02": {
+            "packages": {
+              "pkg-u": [
+                {
+                  "version": 1,
+                  "deps": [
+                    {
+                      "name": "pkg-p",
+                      "min": 1,
+                      "max": 1
+                    }
+                  ]
+                },
+                {
+                  "version": 2,
+                  "deps": [
+                    {
+                      "name": "pkg-p",
+                      "min": 2,
+                      "max": 2
+                    }
+                  ]
+                },
+                {
+                  "version": 3,
+                  "deps": [
+                    {
+                      "name": "pkg-p",
+                      "min": 3,
+                      "max": 3
+                    }
+                  ]
+                }
+              ],
+              "pkg-p": [
+                {
+                  "version": 1,
+                  "deps": [
+                    {
+                      "name": "pkg-m",
+                      "min": 1,
+                      "max": 1
+                    }
+                  ]
+                },
+                {
+                  "version": 2,
+                  "deps": [
+                    {
+                      "name": "pkg-m",
+                      "min": 1,
+                      "max": 3
+                    }
+                  ]
+                },
+                {
+                  "version": 3,
+                  "deps": [
+                    {
+                      "name": "pkg-m",
+                      "min": 2,
+                      "max": 3,
+                      "feature": "extra"
+                    }
+                  ]
+                }
+              ],
+              "pkg-m": [
+                {
+                  "version": 1,
+                  "deps": [
+                    {
+                      "name": "pkg-k",
+                      "min": 1,
+                      "max": 2
+                    }
+                  ]
+                },
+                {
+                  "version": 2,
+                  "deps": [
+                    {
+                      "name": "pkg-k",
+                      "min": 2,
+                      "max": 2,
+                      "feature": "extra"
+                    }
+                  ]
+                },
+                {
+                  "version": 3,
+                  "deps": [
+                    {
+                      "name": "pkg-k",
+                      "min": 2,
+                      "max": 2
+                    }
+                  ]
+                }
+              ],
+              "pkg-k": [
+                {
+                  "version": 1,
+                  "deps": []
+                },
+                {
+                  "version": 2,
+                  "deps": []
+                },
+                {
+                  "version": 3,
+                  "deps": []
+                }
+              ]
+            },
+            "roots": {
+              "pkg-u": [
+                1,
+                3
+              ]
+            },
+            "features": [
+              "extra"
+            ],
+            "blocked": {
+              "pkg-p": [
+                3
+              ]
+            }
+          },
+          "feature_03": {
+            "jobs": [
+              {
+                "id": "job-00",
+                "start": 0,
+                "end": 1,
+                "value": -1,
+                "group": "g0"
+              },
+              {
+                "id": "job-02",
+                "start": 2,
+                "end": 3,
+                "value": -3,
+                "group": "g2"
+              },
+              {
+                "id": "job-01",
+                "start": 1,
+                "end": 2,
+                "value": -2,
+                "group": "g1"
+              },
+              {
+                "id": "job-06",
+                "start": 6,
+                "end": 7,
+                "value": -1,
+                "group": "g0"
+              },
+              {
+                "id": "job-03",
+                "start": 3,
+                "end": 4,
+                "value": -1,
+                "group": "g0"
+              },
+              {
+                "id": "job-04",
+                "start": 4,
+                "end": 5,
+                "value": -2,
+                "group": "g1"
+              },
+              {
+                "id": "job-05",
+                "start": 5,
+                "end": 6,
+                "value": -3,
+                "group": "g2"
+              }
+            ],
+            "k": 3,
+            "quotas": {
+              "g0": [
+                1,
+                3
+              ],
+              "g1": [
+                0,
+                2
+              ]
+            }
+          },
+          "feature_04": {
+            "n": 3,
+            "source": 2,
+            "target": 1,
+            "start": 1,
+            "deadline": 11,
+            "coupons": 1,
+            "required": [
+              2
+            ],
+            "edges": [
+              {
+                "u": 2,
+                "v": 0,
+                "duration": 4,
+                "open": 1,
+                "close": 2,
+                "discount": 3
+              },
+              {
+                "u": 0,
+                "v": 1,
+                "duration": 4,
+                "open": 1,
+                "close": 11,
+                "discount": 2
+              }
+            ]
+          },
+          "feature_05": {
+            "rounding": "floor",
+            "events": [
+              {
+                "price": 378,
+                "quantity": 2,
+                "discount_bp": 1250,
+                "tax_bp": 0,
+                "account": "acct-0",
+                "currency": "USD",
+                "revision": 1,
+                "sequence": 3,
+                "kind": "refund"
+              },
+              {
+                "price": 887,
+                "quantity": 1,
+                "discount_bp": 0,
+                "tax_bp": 1000,
+                "account": "acct-1",
+                "currency": "EUR",
+                "revision": 4,
+                "sequence": 8,
+                "id": "tx-1"
+              },
+              {
+                "price": 698,
+                "quantity": 1,
+                "discount_bp": 0,
+                "tax_bp": 825,
+                "account": "acct-0",
+                "currency": "USD",
+                "revision": 1,
+                "sequence": 2,
+                "id": "tx-2"
+              },
+              {
+                "price": 380,
+                "quantity": 1,
+                "discount_bp": 10000,
+                "tax_bp": 1750,
+                "account": "acct-1",
+                "currency": "EUR",
+                "revision": 1,
+                "sequence": 9,
+                "id": "tx-0",
+                "kind": "refund"
+              },
+              {
+                "price": 450,
+                "quantity": 3,
+                "discount_bp": 12000,
+                "tax_bp": 825,
+                "account": "acct-0",
+                "currency": "EUR",
+                "revision": 3,
+                "sequence": 9
+              },
+              {
+                "price": 400,
+                "quantity": 1,
+                "discount_bp": 10000,
+                "tax_bp": 825,
+                "account": "acct-1",
+                "currency": "EUR",
+                "revision": 4,
+                "sequence": 7,
+                "id": "tx-2"
+              },
+              {
+                "id": "tx-special",
+                "price": 11,
+                "revision": 3,
+                "sequence": 1
+              },
+              {
+                "id": "tx-special",
+                "price": 13,
+                "revision": 1,
+                "sequence": 2
+              }
+            ],
+            "cutoff": 4,
+            "opening": {
+              "reserve|JPY": 4,
+              "acct-0|USD": 0
+            }
+          },
+          "feature_06": {
+            "packages": {
+              "pkg-k": [
+                {
+                  "version": 1,
+                  "deps": [
+                    {
+                      "name": "pkg-r",
+                      "min": 1,
+                      "max": 1,
+                      "feature": "extra"
+                    }
+                  ]
+                },
+                {
+                  "version": 2,
+                  "deps": [
+                    {
+                      "name": "pkg-r",
+                      "min": 1,
+                      "max": 1
+                    }
+                  ]
+                },
+                {
+                  "version": 3,
+                  "deps": [
+                    {
+                      "name": "pkg-r",
+                      "min": 3,
+                      "max": 3
+                    }
+                  ]
+                }
+              ],
+              "pkg-r": [
+                {
+                  "version": 1,
+                  "deps": [
+                    {
+                      "name": "pkg-e",
+                      "min": 2,
+                      "max": 2
+                    }
+                  ]
+                },
+                {
+                  "version": 2,
+                  "deps": [
+                    {
+                      "name": "pkg-e",
+                      "min": 2,
+                      "max": 2
+                    }
+                  ]
+                },
+                {
+                  "version": 3,
+                  "deps": [
+                    {
+                      "name": "pkg-e",
+                      "min": 1,
+                      "max": 1
+                    }
+                  ]
+                }
+              ],
+              "pkg-e": [
+                {
+                  "version": 1,
+                  "deps": [
+                    {
+                      "name": "pkg-v",
+                      "min": 2,
+                      "max": 3,
+                      "feature": "extra"
+                    }
+                  ]
+                },
+                {
+                  "version": 2,
+                  "deps": [
+                    {
+                      "name": "pkg-v",
+                      "min": 2,
+                      "max": 3
+                    }
+                  ]
+                },
+                {
+                  "version": 3,
+                  "deps": [
+                    {
+                      "name": "pkg-v",
+                      "min": 2,
+                      "max": 2,
+                      "feature": "extra"
+                    }
+                  ]
+                }
+              ],
+              "pkg-v": [
+                {
+                  "version": 1,
+                  "deps": []
+                },
+                {
+                  "version": 2,
+                  "deps": []
+                },
+                {
+                  "version": 3,
+                  "deps": []
+                }
+              ]
+            },
+            "roots": {
+              "pkg-k": [
+                1,
+                3
+              ]
+            },
+            "features": [
+              "extra"
+            ],
+            "blocked": {
+              "pkg-r": [
+                3
+              ]
+            }
+          }
+        },
+        "expected": {
+          "feature_01": {
+            "balances": {
+              "reserve|JPY": 17,
+              "acct-0|USD": 311,
+              "acct-0|EUR": -2147,
+              "acct-1|EUR": 441,
+              "acct-1|USD": -139,
+              "default|USD": 11
+            }
+          },
+          "feature_02": {
+            "versions": {
+              "pkg-k": 2,
+              "pkg-m": 3,
+              "pkg-p": 2,
+              "pkg-u": 2
+            }
+          },
+          "feature_03": {
+            "selected": [
+              "job-00",
+              "job-03",
+              "job-06"
+            ],
+            "value": -3
+          },
+          "feature_04": {
+            "arrival": 7
+          },
+          "feature_05": {
+            "balances": {
+              "reserve|JPY": 4,
+              "acct-0|USD": 94,
+              "default|USD": 11
+            }
+          },
+          "feature_06": {
+            "versions": {
+              "pkg-v": 2,
+              "pkg-r": 1,
+              "pkg-k": 1,
+              "pkg-e": 2
+            }
+          }
+        },
+        "observed": {
+          "feature_01": {
+            "balances": {
+              "reserve|JPY": 17,
+              "acct-0|USD": 311,
+              "acct-0|EUR": -2147,
+              "acct-1|EUR": 441,
+              "acct-1|USD": -139,
+              "default|USD": 11
+            }
+          },
+          "feature_02": {
+            "error": "unsatisfiable"
+          },
+          "feature_03": {
+            "selected": [
+              "job-00",
+              "job-03",
+              "job-06"
+            ],
+            "value": -3
+          },
+          "feature_04": {
+            "arrival": 7
+          },
+          "feature_05": {
+            "balances": {
+              "reserve|JPY": 4,
+              "acct-0|USD": 94,
+              "default|USD": 11
+            }
+          },
+          "feature_06": {
+            "versions": {
+              "pkg-v": 2,
+              "pkg-r": 1,
+              "pkg-k": 1,
+              "pkg-e": 2
+            }
+          }
+        },
+        "detail": "Public JSON output mismatch.",
+        "tests": [
+          {
+            "id": "public-01",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-02",
+            "status": "public_mismatch"
+          },
+          {
+            "id": "public-03",
+            "status": "public_mismatch"
+          },
+          {
+            "id": "public-04",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-05",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-06",
+            "status": "public_pass"
+          }
+        ]
+      }
+    },
+    {
+      "id": "context-calibration-dependency_resolver-02--slice",
+      "task_id": "context-calibration-dependency_resolver-02",
+      "arm": "slice",
+      "prefix_sha256": "a7d0cf5faccc3936bfa082fa8c851e4e8ef0e6afe6ddd0a0d36aedfccdc1f663",
+      "public": {
+        "status": "public_mismatch",
+        "score": 0,
+        "disposition": "test_failure",
+        "test_count": 6,
+        "passed_count": 4,
+        "check_id": "public-02",
+        "input": {
+          "feature_01": {
+            "rounding": "floor",
+            "events": [
+              {
+                "price": 715,
+                "quantity": 4,
+                "discount_bp": -200,
+                "tax_bp": 1000,
+                "account": "acct-0",
+                "currency": "EUR",
+                "revision": 1,
+                "sequence": 7,
+                "kind": "refund"
+              },
+              {
+                "price": 184,
+                "quantity": 4,
+                "discount_bp": 5000,
+                "tax_bp": 1000,
+                "account": "acct-1",
+                "currency": "EUR",
+                "revision": 3,
+                "sequence": 5,
+                "id": "tx-1"
+              },
+              {
+                "price": 356,
+                "quantity": 5,
+                "discount_bp": 10000,
+                "tax_bp": 1750,
+                "account": "acct-0",
+                "currency": "USD",
+                "revision": 2,
+                "sequence": 2,
+                "id": "tx-2"
+              },
+              {
+                "price": 349,
+                "quantity": 4,
+                "discount_bp": 12000,
+                "tax_bp": 1000,
+                "account": "acct-1",
+                "currency": "USD",
+                "revision": 1,
+                "sequence": 2,
+                "id": "tx-0",
+                "kind": "refund"
+              },
+              {
+                "price": 303,
+                "quantity": 3,
+                "discount_bp": -200,
+                "tax_bp": 1000,
+                "account": "acct-0",
+                "currency": "EUR",
+                "revision": 4,
+                "sequence": 3
+              },
+              {
+                "price": 552,
+                "quantity": 2,
+                "discount_bp": 1250,
+                "tax_bp": 1000,
+                "account": "acct-1",
+                "currency": "EUR",
+                "revision": 3,
+                "sequence": 8,
+                "id": "tx-2"
+              },
+              {
+                "id": "tx-special",
+                "price": 11,
+                "revision": 3,
+                "sequence": 1
+              },
+              {
+                "id": "tx-special",
+                "price": 13,
+                "revision": 1,
+                "sequence": 2
+              }
+            ],
+            "cutoff": 7,
+            "opening": {
+              "reserve|JPY": 17,
+              "acct-0|USD": 0
+            }
+          },
+          "feature_02": {
+            "packages": {
+              "pkg-u": [
+                {
+                  "version": 1,
+                  "deps": [
+                    {
+                      "name": "pkg-p",
+                      "min": 1,
+                      "max": 1
+                    }
+                  ]
+                },
+                {
+                  "version": 2,
+                  "deps": [
+                    {
+                      "name": "pkg-p",
+                      "min": 2,
+                      "max": 2
+                    }
+                  ]
+                },
+                {
+                  "version": 3,
+                  "deps": [
+                    {
+                      "name": "pkg-p",
+                      "min": 3,
+                      "max": 3
+                    }
+                  ]
+                }
+              ],
+              "pkg-p": [
+                {
+                  "version": 1,
+                  "deps": [
+                    {
+                      "name": "pkg-m",
+                      "min": 1,
+                      "max": 1
+                    }
+                  ]
+                },
+                {
+                  "version": 2,
+                  "deps": [
+                    {
+                      "name": "pkg-m",
+                      "min": 1,
+                      "max": 3
+                    }
+                  ]
+                },
+                {
+                  "version": 3,
+                  "deps": [
+                    {
+                      "name": "pkg-m",
+                      "min": 2,
+                      "max": 3,
+                      "feature": "extra"
+                    }
+                  ]
+                }
+              ],
+              "pkg-m": [
+                {
+                  "version": 1,
+                  "deps": [
+                    {
+                      "name": "pkg-k",
+                      "min": 1,
+                      "max": 2
+                    }
+                  ]
+                },
+                {
+                  "version": 2,
+                  "deps": [
+                    {
+                      "name": "pkg-k",
+                      "min": 2,
+                      "max": 2,
+                      "feature": "extra"
+                    }
+                  ]
+                },
+                {
+                  "version": 3,
+                  "deps": [
+                    {
+                      "name": "pkg-k",
+                      "min": 2,
+                      "max": 2
+                    }
+                  ]
+                }
+              ],
+              "pkg-k": [
+                {
+                  "version": 1,
+                  "deps": []
+                },
+                {
+                  "version": 2,
+                  "deps": []
+                },
+                {
+                  "version": 3,
+                  "deps": []
+                }
+              ]
+            },
+            "roots": {
+              "pkg-u": [
+                1,
+                3
+              ]
+            },
+            "features": [
+              "extra"
+            ],
+            "blocked": {
+              "pkg-p": [
+                3
+              ]
+            }
+          },
+          "feature_03": {
+            "jobs": [
+              {
+                "id": "job-00",
+                "start": 0,
+                "end": 1,
+                "value": -1,
+                "group": "g0"
+              },
+              {
+                "id": "job-02",
+                "start": 2,
+                "end": 3,
+                "value": -3,
+                "group": "g2"
+              },
+              {
+                "id": "job-01",
+                "start": 1,
+                "end": 2,
+                "value": -2,
+                "group": "g1"
+              },
+              {
+                "id": "job-06",
+                "start": 6,
+                "end": 7,
+                "value": -1,
+                "group": "g0"
+              },
+              {
+                "id": "job-03",
+                "start": 3,
+                "end": 4,
+                "value": -1,
+                "group": "g0"
+              },
+              {
+                "id": "job-04",
+                "start": 4,
+                "end": 5,
+                "value": -2,
+                "group": "g1"
+              },
+              {
+                "id": "job-05",
+                "start": 5,
+                "end": 6,
+                "value": -3,
+                "group": "g2"
+              }
+            ],
+            "k": 3,
+            "quotas": {
+              "g0": [
+                1,
+                3
+              ],
+              "g1": [
+                0,
+                2
+              ]
+            }
+          },
+          "feature_04": {
+            "n": 3,
+            "source": 2,
+            "target": 1,
+            "start": 1,
+            "deadline": 11,
+            "coupons": 1,
+            "required": [
+              2
+            ],
+            "edges": [
+              {
+                "u": 2,
+                "v": 0,
+                "duration": 4,
+                "open": 1,
+                "close": 2,
+                "discount": 3
+              },
+              {
+                "u": 0,
+                "v": 1,
+                "duration": 4,
+                "open": 1,
+                "close": 11,
+                "discount": 2
+              }
+            ]
+          },
+          "feature_05": {
+            "rounding": "floor",
+            "events": [
+              {
+                "price": 378,
+                "quantity": 2,
+                "discount_bp": 1250,
+                "tax_bp": 0,
+                "account": "acct-0",
+                "currency": "USD",
+                "revision": 1,
+                "sequence": 3,
+                "kind": "refund"
+              },
+              {
+                "price": 887,
+                "quantity": 1,
+                "discount_bp": 0,
+                "tax_bp": 1000,
+                "account": "acct-1",
+                "currency": "EUR",
+                "revision": 4,
+                "sequence": 8,
+                "id": "tx-1"
+              },
+              {
+                "price": 698,
+                "quantity": 1,
+                "discount_bp": 0,
+                "tax_bp": 825,
+                "account": "acct-0",
+                "currency": "USD",
+                "revision": 1,
+                "sequence": 2,
+                "id": "tx-2"
+              },
+              {
+                "price": 380,
+                "quantity": 1,
+                "discount_bp": 10000,
+                "tax_bp": 1750,
+                "account": "acct-1",
+                "currency": "EUR",
+                "revision": 1,
+                "sequence": 9,
+                "id": "tx-0",
+                "kind": "refund"
+              },
+              {
+                "price": 450,
+                "quantity": 3,
+                "discount_bp": 12000,
+                "tax_bp": 825,
+                "account": "acct-0",
+                "currency": "EUR",
+                "revision": 3,
+                "sequence": 9
+              },
+              {
+                "price": 400,
+                "quantity": 1,
+                "discount_bp": 10000,
+                "tax_bp": 825,
+                "account": "acct-1",
+                "currency": "EUR",
+                "revision": 4,
+                "sequence": 7,
+                "id": "tx-2"
+              },
+              {
+                "id": "tx-special",
+                "price": 11,
+                "revision": 3,
+                "sequence": 1
+              },
+              {
+                "id": "tx-special",
+                "price": 13,
+                "revision": 1,
+                "sequence": 2
+              }
+            ],
+            "cutoff": 4,
+            "opening": {
+              "reserve|JPY": 4,
+              "acct-0|USD": 0
+            }
+          },
+          "feature_06": {
+            "packages": {
+              "pkg-k": [
+                {
+                  "version": 1,
+                  "deps": [
+                    {
+                      "name": "pkg-r",
+                      "min": 1,
+                      "max": 1,
+                      "feature": "extra"
+                    }
+                  ]
+                },
+                {
+                  "version": 2,
+                  "deps": [
+                    {
+                      "name": "pkg-r",
+                      "min": 1,
+                      "max": 1
+                    }
+                  ]
+                },
+                {
+                  "version": 3,
+                  "deps": [
+                    {
+                      "name": "pkg-r",
+                      "min": 3,
+                      "max": 3
+                    }
+                  ]
+                }
+              ],
+              "pkg-r": [
+                {
+                  "version": 1,
+                  "deps": [
+                    {
+                      "name": "pkg-e",
+                      "min": 2,
+                      "max": 2
+                    }
+                  ]
+                },
+                {
+                  "version": 2,
+                  "deps": [
+                    {
+                      "name": "pkg-e",
+                      "min": 2,
+                      "max": 2
+                    }
+                  ]
+                },
+                {
+                  "version": 3,
+                  "deps": [
+                    {
+                      "name": "pkg-e",
+                      "min": 1,
+                      "max": 1
+                    }
+                  ]
+                }
+              ],
+              "pkg-e": [
+                {
+                  "version": 1,
+                  "deps": [
+                    {
+                      "name": "pkg-v",
+                      "min": 2,
+                      "max": 3,
+                      "feature": "extra"
+                    }
+                  ]
+                },
+                {
+                  "version": 2,
+                  "deps": [
+                    {
+                      "name": "pkg-v",
+                      "min": 2,
+                      "max": 3
+                    }
+                  ]
+                },
+                {
+                  "version": 3,
+                  "deps": [
+                    {
+                      "name": "pkg-v",
+                      "min": 2,
+                      "max": 2,
+                      "feature": "extra"
+                    }
+                  ]
+                }
+              ],
+              "pkg-v": [
+                {
+                  "version": 1,
+                  "deps": []
+                },
+                {
+                  "version": 2,
+                  "deps": []
+                },
+                {
+                  "version": 3,
+                  "deps": []
+                }
+              ]
+            },
+            "roots": {
+              "pkg-k": [
+                1,
+                3
+              ]
+            },
+            "features": [
+              "extra"
+            ],
+            "blocked": {
+              "pkg-r": [
+                3
+              ]
+            }
+          }
+        },
+        "expected": {
+          "feature_01": {
+            "balances": {
+              "reserve|JPY": 17,
+              "acct-0|USD": 311,
+              "acct-0|EUR": -2147,
+              "acct-1|EUR": 441,
+              "acct-1|USD": -139,
+              "default|USD": 11
+            }
+          },
+          "feature_02": {
+            "versions": {
+              "pkg-k": 2,
+              "pkg-m": 3,
+              "pkg-p": 2,
+              "pkg-u": 2
+            }
+          },
+          "feature_03": {
+            "selected": [
+              "job-00",
+              "job-03",
+              "job-06"
+            ],
+            "value": -3
+          },
+          "feature_04": {
+            "arrival": 7
+          },
+          "feature_05": {
+            "balances": {
+              "reserve|JPY": 4,
+              "acct-0|USD": 94,
+              "default|USD": 11
+            }
+          },
+          "feature_06": {
+            "versions": {
+              "pkg-v": 2,
+              "pkg-r": 1,
+              "pkg-k": 1,
+              "pkg-e": 2
+            }
+          }
+        },
+        "observed": {
+          "feature_01": {
+            "balances": {
+              "reserve|JPY": 17,
+              "acct-0|USD": 311,
+              "acct-0|EUR": -2147,
+              "acct-1|EUR": 441,
+              "acct-1|USD": -139,
+              "default|USD": 11
+            }
+          },
+          "feature_02": {
+            "error": "unsatisfiable"
+          },
+          "feature_03": {
+            "selected": [
+              "job-00",
+              "job-03",
+              "job-06"
+            ],
+            "value": -3
+          },
+          "feature_04": {
+            "arrival": 7
+          },
+          "feature_05": {
+            "balances": {
+              "reserve|JPY": 4,
+              "acct-0|USD": 94,
+              "default|USD": 11
+            }
+          },
+          "feature_06": {
+            "versions": {
+              "pkg-v": 2,
+              "pkg-r": 1,
+              "pkg-k": 1,
+              "pkg-e": 2
+            }
+          }
+        },
+        "detail": "Public JSON output mismatch.",
+        "tests": [
+          {
+            "id": "public-01",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-02",
+            "status": "public_mismatch"
+          },
+          {
+            "id": "public-03",
+            "status": "public_mismatch"
+          },
+          {
+            "id": "public-04",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-05",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-06",
+            "status": "public_pass"
+          }
+        ]
+      }
+    },
+    {
+      "id": "context-calibration-revision_ledger-02--full",
+      "task_id": "context-calibration-revision_ledger-02",
+      "arm": "full",
+      "prefix_sha256": "72a0e2301180d9509700ba987c6129d477a6102a4c661377ef0e0a5a37cea8bc",
+      "public": {
+        "status": "public_pass",
+        "score": 1,
+        "disposition": "correct",
+        "test_count": 6,
+        "passed_count": 6,
+        "check_id": null,
+        "input": null,
+        "expected": null,
+        "observed": null,
+        "detail": "All public cases pass.",
+        "tests": [
+          {
+            "id": "public-01",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-02",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-03",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-04",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-05",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-06",
+            "status": "public_pass"
+          }
+        ]
+      }
+    },
+    {
+      "id": "context-calibration-revision_ledger-02--slice",
+      "task_id": "context-calibration-revision_ledger-02",
+      "arm": "slice",
+      "prefix_sha256": "92f6d4b8ec5142fee5a6d5c05ac8185fe7a0dbc85526d66767e2341f0084fb01",
+      "public": {
+        "status": "public_pass",
+        "score": 1,
+        "disposition": "correct",
+        "test_count": 6,
+        "passed_count": 6,
+        "check_id": null,
+        "input": null,
+        "expected": null,
+        "observed": null,
+        "detail": "All public cases pass.",
+        "tests": [
+          {
+            "id": "public-01",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-02",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-03",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-04",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-05",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-06",
+            "status": "public_pass"
+          }
+        ]
+      }
+    },
+    {
+      "id": "context-calibration-temporal_routes-02--full",
+      "task_id": "context-calibration-temporal_routes-02",
+      "arm": "full",
+      "prefix_sha256": "4ac806d9860566735bf6b3f3852eb2e84a4e04193cc139df84acb1cbc3ab81fc",
+      "public": {
+        "status": "public_pass",
+        "score": 1,
+        "disposition": "correct",
+        "test_count": 6,
+        "passed_count": 6,
+        "check_id": null,
+        "input": null,
+        "expected": null,
+        "observed": null,
+        "detail": "All public cases pass.",
+        "tests": [
+          {
+            "id": "public-01",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-02",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-03",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-04",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-05",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-06",
+            "status": "public_pass"
+          }
+        ]
+      }
+    },
+    {
+      "id": "context-calibration-temporal_routes-02--slice",
+      "task_id": "context-calibration-temporal_routes-02",
+      "arm": "slice",
+      "prefix_sha256": "8c2a53b444cbe2da22394a2f6b22811b27a38ef34addab682897cf660dbf391f",
+      "public": {
+        "status": "public_pass",
+        "score": 1,
+        "disposition": "correct",
+        "test_count": 6,
+        "passed_count": 6,
+        "check_id": null,
+        "input": null,
+        "expected": null,
+        "observed": null,
+        "detail": "All public cases pass.",
+        "tests": [
+          {
+            "id": "public-01",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-02",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-03",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-04",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-05",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-06",
+            "status": "public_pass"
+          }
+        ]
+      }
+    },
+    {
+      "id": "context-calibration-quota_intervals-04--full",
+      "task_id": "context-calibration-quota_intervals-04",
+      "arm": "full",
+      "prefix_sha256": "a4c45f8ecdb76b74ecbffe947f5b7d51d06b7960fc9079d5e92c3e02d62fda94",
+      "public": {
+        "status": "public_pass",
+        "score": 1,
+        "disposition": "correct",
+        "test_count": 6,
+        "passed_count": 6,
+        "check_id": null,
+        "input": null,
+        "expected": null,
+        "observed": null,
+        "detail": "All public cases pass.",
+        "tests": [
+          {
+            "id": "public-01",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-02",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-03",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-04",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-05",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-06",
+            "status": "public_pass"
+          }
+        ]
+      }
+    },
+    {
+      "id": "context-calibration-quota_intervals-04--slice",
+      "task_id": "context-calibration-quota_intervals-04",
+      "arm": "slice",
+      "prefix_sha256": "889cf655c3902260896ff1c36da4f4eb510c608937b6aec0cb555989032708ba",
+      "public": {
+        "status": "public_pass",
+        "score": 1,
+        "disposition": "correct",
+        "test_count": 6,
+        "passed_count": 6,
+        "check_id": null,
+        "input": null,
+        "expected": null,
+        "observed": null,
+        "detail": "All public cases pass.",
+        "tests": [
+          {
+            "id": "public-01",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-02",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-03",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-04",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-05",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-06",
+            "status": "public_pass"
+          }
+        ]
+      }
+    },
+    {
+      "id": "context-calibration-revision_ledger-01--full",
+      "task_id": "context-calibration-revision_ledger-01",
+      "arm": "full",
+      "prefix_sha256": "e40adc3fea82adb3695daa6bbd9e658d70c21474bbe78e64973ac7db3af814fd",
+      "public": {
+        "status": "public_pass",
+        "score": 1,
+        "disposition": "correct",
+        "test_count": 6,
+        "passed_count": 6,
+        "check_id": null,
+        "input": null,
+        "expected": null,
+        "observed": null,
+        "detail": "All public cases pass.",
+        "tests": [
+          {
+            "id": "public-01",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-02",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-03",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-04",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-05",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-06",
+            "status": "public_pass"
+          }
+        ]
+      }
+    },
+    {
+      "id": "context-calibration-revision_ledger-01--slice",
+      "task_id": "context-calibration-revision_ledger-01",
+      "arm": "slice",
+      "prefix_sha256": "6c3b1a7261cb02197ee8de14c46eb40a2203b5ba2975a577d53372925e537ecc",
+      "public": {
+        "status": "public_pass",
+        "score": 1,
+        "disposition": "correct",
+        "test_count": 6,
+        "passed_count": 6,
+        "check_id": null,
+        "input": null,
+        "expected": null,
+        "observed": null,
+        "detail": "All public cases pass.",
+        "tests": [
+          {
+            "id": "public-01",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-02",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-03",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-04",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-05",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-06",
+            "status": "public_pass"
+          }
+        ]
+      }
+    },
+    {
+      "id": "context-calibration-revision_ledger-03--full",
+      "task_id": "context-calibration-revision_ledger-03",
+      "arm": "full",
+      "prefix_sha256": "08235a29fe6f59448b02800b7460e8a40733a85a8610d06e6ab43807743cd490",
+      "public": {
+        "status": "public_pass",
+        "score": 1,
+        "disposition": "correct",
+        "test_count": 6,
+        "passed_count": 6,
+        "check_id": null,
+        "input": null,
+        "expected": null,
+        "observed": null,
+        "detail": "All public cases pass.",
+        "tests": [
+          {
+            "id": "public-01",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-02",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-03",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-04",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-05",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-06",
+            "status": "public_pass"
+          }
+        ]
+      }
+    },
+    {
+      "id": "context-calibration-revision_ledger-03--slice",
+      "task_id": "context-calibration-revision_ledger-03",
+      "arm": "slice",
+      "prefix_sha256": "260d40010081a0e619deab29280a4d3e197a2bdbbc071551bd801bbc9a4f6308",
+      "public": {
+        "status": "public_pass",
+        "score": 1,
+        "disposition": "correct",
+        "test_count": 6,
+        "passed_count": 6,
+        "check_id": null,
+        "input": null,
+        "expected": null,
+        "observed": null,
+        "detail": "All public cases pass.",
+        "tests": [
+          {
+            "id": "public-01",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-02",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-03",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-04",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-05",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-06",
+            "status": "public_pass"
+          }
+        ]
+      }
+    },
+    {
+      "id": "context-calibration-quota_intervals-01--full",
+      "task_id": "context-calibration-quota_intervals-01",
+      "arm": "full",
+      "prefix_sha256": "b52f2cd1a24836daca760dbf68b2c23f6729f7f4915b6f1a10092793a8052575",
+      "public": {
+        "status": "public_mismatch",
+        "score": 0,
+        "disposition": "test_failure",
+        "test_count": 6,
+        "passed_count": 0,
+        "check_id": "public-01",
+        "input": {
+          "feature_01": {
+            "jobs": [
+              {
+                "id": "job-03",
+                "start": 0,
+                "end": 4,
+                "value": 6,
+                "group": "g0"
+              },
+              {
+                "id": "job-00",
+                "start": 0,
+                "end": 2,
+                "value": 5,
+                "group": "g0"
+              },
+              {
+                "id": "job-05",
+                "start": 4,
+                "end": 6,
+                "value": 11,
+                "group": "g2"
+              },
+              {
+                "id": "job-04",
+                "start": 4,
+                "end": 8,
+                "value": 7,
+                "group": "g1"
+              },
+              {
+                "id": "job-02",
+                "start": 11,
+                "end": 12,
+                "value": 8,
+                "group": "g2"
+              },
+              {
+                "id": "job-06",
+                "start": 5,
+                "end": 6,
+                "value": 8,
+                "group": "g0"
+              },
+              {
+                "id": "job-01",
+                "start": 2,
+                "end": 4,
+                "value": 5,
+                "group": "g1"
+              }
+            ],
+            "k": 2,
+            "quotas": {
+              "g0": [
+                1,
+                3
+              ],
+              "g1": [
+                0,
+                2
+              ]
+            },
+            "mandatory": [
+              "job-00",
+              "job-01"
+            ]
+          },
+          "feature_02": {
+            "jobs": [
+              {
+                "id": "job-05",
+                "start": 6,
+                "end": 9,
+                "value": 3,
+                "group": "g2"
+              },
+              {
+                "id": "job-01",
+                "start": 2,
+                "end": 4,
+                "value": 5,
+                "group": "g1"
+              },
+              {
+                "id": "job-00",
+                "start": 0,
+                "end": 2,
+                "value": 5,
+                "group": "g0"
+              },
+              {
+                "id": "job-02",
+                "start": 10,
+                "end": 12,
+                "value": -1,
+                "group": "g2"
+              },
+              {
+                "id": "job-03",
+                "start": 10,
+                "end": 15,
+                "value": 13,
+                "group": "g0"
+              },
+              {
+                "id": "job-04",
+                "start": 11,
+                "end": 14,
+                "value": 9,
+                "group": "g1"
+              },
+              {
+                "id": "job-06",
+                "start": 8,
+                "end": 13,
+                "value": 2,
+                "group": "g0"
+              }
+            ],
+            "k": 3,
+            "quotas": {
+              "g0": [
+                1,
+                3
+              ],
+              "g1": [
+                0,
+                2
+              ]
+            },
+            "mandatory": [
+              "job-00",
+              "job-01"
+            ]
+          },
+          "feature_03": {
+            "rounding": "half_up",
+            "events": [
+              {
+                "price": 550,
+                "quantity": 1,
+                "discount_bp": 3333,
+                "tax_bp": 825,
+                "account": "acct-0",
+                "currency": "EUR",
+                "revision": 3,
+                "sequence": 4,
+                "kind": "refund"
+              },
+              {
+                "price": 350,
+                "quantity": 4,
+                "discount_bp": 0,
+                "tax_bp": 1750,
+                "account": "acct-1",
+                "currency": "USD",
+                "revision": 4,
+                "sequence": 3,
+                "id": "tx-1"
+              },
+              {
+                "price": 14,
+                "quantity": 2,
+                "discount_bp": 3333,
+                "tax_bp": 1750,
+                "account": "acct-0",
+                "currency": "EUR",
+                "revision": 4,
+                "sequence": 5,
+                "id": "tx-2"
+              },
+              {
+                "price": 893,
+                "quantity": 4,
+                "discount_bp": -200,
+                "tax_bp": 1750,
+                "account": "acct-1",
+                "currency": "EUR",
+                "revision": 1,
+                "sequence": 6,
+                "id": "tx-0",
+                "kind": "refund"
+              },
+              {
+                "price": 6,
+                "quantity": 2,
+                "discount_bp": 1250,
+                "tax_bp": 0,
+                "account": "acct-0",
+                "currency": "USD",
+                "revision": 2,
+                "sequence": 7
+              },
+              {
+                "price": 946,
+                "quantity": 3,
+                "discount_bp": 5000,
+                "tax_bp": 825,
+                "account": "acct-1",
+                "currency": "EUR",
+                "revision": 1,
+                "sequence": 1,
+                "id": "tx-2"
+              },
+              {
+                "id": "tx-special",
+                "price": 3,
+                "revision": 5,
+                "sequence": 1
+              },
+              {
+                "id": "tx-special",
+                "price": 99,
+                "revision": 99,
+                "sequence": 100
+              }
+            ],
+            "cutoff": 7,
+            "opening": {
+              "reserve|JPY": 13,
+              "acct-0|USD": 0
+            }
+          },
+          "feature_04": {
+            "rounding": "floor",
+            "events": [
+              {
+                "price": 120,
+                "quantity": 2,
+                "discount_bp": 10000,
+                "tax_bp": 0,
+                "account": "acct-0",
+                "currency": "EUR",
+                "revision": 3,
+                "sequence": 0,
+                "kind": "refund"
+              },
+              {
+                "price": 907,
+                "quantity": 2,
+                "discount_bp": 10000,
+                "tax_bp": 825,
+                "account": "acct-1",
+                "currency": "EUR",
+                "revision": 4,
+                "sequence": 2,
+                "id": "tx-1"
+              },
+              {
+                "price": 14,
+                "quantity": 2,
+                "discount_bp": 10000,
+                "tax_bp": 1750,
+                "account": "acct-0",
+                "currency": "USD",
+                "revision": 2,
+                "sequence": 7,
+                "id": "tx-2"
+              },
+              {
+                "price": 691,
+                "quantity": 5,
+                "discount_bp": 12000,
+                "tax_bp": 0,
+                "account": "acct-1",
+                "currency": "EUR",
+                "revision": 3,
+                "sequence": 1,
+                "id": "tx-0",
+                "kind": "refund"
+              },
+              {
+                "price": 983,
+                "quantity": 1,
+                "discount_bp": 1250,
+                "tax_bp": 825,
+                "account": "acct-0",
+                "currency": "EUR",
+                "revision": 2,
+                "sequence": 1
+              },
+              {
+                "price": 491,
+                "quantity": 3,
+                "discount_bp": 0,
+                "tax_bp": 825,
+                "account": "acct-1",
+                "currency": "EUR",
+                "revision": 3,
+                "sequence": 4,
+                "id": "tx-2"
+              },
+              {
+                "id": "tx-special",
+                "price": 3,
+                "revision": 5,
+                "sequence": 1
+              },
+              {
+                "id": "tx-special",
+                "price": 99,
+                "revision": 99,
+                "sequence": 100
+              }
+            ],
+            "cutoff": 4,
+            "opening": {
+              "reserve|JPY": 13,
+              "acct-0|USD": 0
+            }
+          },
+          "feature_05": {
+            "n": 4,
+            "source": 1,
+            "target": 3,
+            "start": 0,
+            "deadline": 12,
+            "coupons": 1,
+            "required": [
+              2
+            ],
+            "edges": [
+              {
+                "u": 1,
+                "v": 3,
+                "duration": 2,
+                "open": 0,
+                "close": 30,
+                "discount": 0
+              },
+              {
+                "u": 1,
+                "v": 0,
+                "duration": 2,
+                "open": 0,
+                "close": 30,
+                "discount": 0
+              },
+              {
+                "u": 0,
+                "v": 2,
+                "duration": 3,
+                "open": 5,
+                "close": 6,
+                "discount": 2
+              },
+              {
+                "u": 2,
+                "v": 3,
+                "duration": 3,
+                "open": 0,
+                "close": 30,
+                "discount": 0
+              }
+            ]
+          },
+          "feature_06": {
+            "packages": {
+              "pkg-p": [
+                {
+                  "version": 1,
+                  "deps": [
+                    {
+                      "name": "pkg-u",
+                      "min": 2,
+                      "max": 2
+                    }
+                  ]
+                },
+                {
+                  "version": 2,
+                  "deps": [
+                    {
+                      "name": "pkg-u",
+                      "min": 2,
+                      "max": 2
+                    }
+                  ]
+                },
+                {
+                  "version": 3,
+                  "deps": [
+                    {
+                      "name": "pkg-u",
+                      "min": 1,
+                      "max": 2,
+                      "feature": "extra"
+                    }
+                  ]
+                }
+              ],
+              "pkg-u": [
+                {
+                  "version": 1,
+                  "deps": [
+                    {
+                      "name": "pkg-g",
+                      "min": 2,
+                      "max": 3
+                    }
+                  ]
+                },
+                {
+                  "version": 2,
+                  "deps": [
+                    {
+                      "name": "pkg-g",
+                      "min": 2,
+                      "max": 2
+                    }
+                  ]
+                },
+                {
+                  "version": 3,
+                  "deps": [
+                    {
+                      "name": "pkg-g",
+                      "min": 2,
+                      "max": 2
+                    }
+                  ]
+                }
+              ],
+              "pkg-g": [
+                {
+                  "version": 1,
+                  "deps": [
+                    {
+                      "name": "pkg-j",
+                      "min": 2,
+                      "max": 3
+                    }
+                  ]
+                },
+                {
+                  "version": 2,
+                  "deps": [
+                    {
+                      "name": "pkg-j",
+                      "min": 1,
+                      "max": 1
+                    }
+                  ]
+                },
+                {
+                  "version": 3,
+                  "deps": [
+                    {
+                      "name": "pkg-j",
+                      "min": 2,
+                      "max": 3,
+                      "feature": "extra"
+                    }
+                  ]
+                }
+              ],
+              "pkg-j": [
+                {
+                  "version": 1,
+                  "deps": []
+                },
+                {
+                  "version": 2,
+                  "deps": []
+                },
+                {
+                  "version": 3,
+                  "deps": [
+                    {
+                      "name": "pkg-p",
+                      "min": 1,
+                      "max": 3
+                    }
+                  ]
+                }
+              ]
+            },
+            "roots": {
+              "pkg-p": [
+                1,
+                3
+              ],
+              "pkg-j": [
+                2,
+                3
+              ]
+            },
+            "features": []
+          }
+        },
+        "expected": {
+          "feature_01": {
+            "selected": [
+              "job-00",
+              "job-01"
+            ],
+            "value": 10
+          },
+          "feature_02": {
+            "selected": [
+              "job-00",
+              "job-01",
+              "job-03"
+            ],
+            "value": 23
+          },
+          "feature_03": {
+            "balances": {
+              "reserve|JPY": 13,
+              "acct-0|USD": 11,
+              "acct-0|EUR": -375,
+              "acct-1|USD": 1645,
+              "acct-1|EUR": -4197,
+              "default|USD": 3
+            }
+          },
+          "feature_04": {
+            "balances": {
+              "reserve|JPY": 13,
+              "acct-0|USD": 0,
+              "acct-0|EUR": 941,
+              "acct-1|EUR": 1743,
+              "default|USD": 3
+            }
+          },
+          "feature_05": {
+            "arrival": 10
+          },
+          "feature_06": {
+            "versions": {
+              "pkg-j": 3,
+              "pkg-p": 3
+            }
+          }
+        },
+        "observed": {
+          "feature_01": {
+            "selected": [
+              "job-00",
+              "job-01"
+            ],
+            "value": 10
+          },
+          "feature_02": {
+            "selected": [
+              "job-00",
+              "job-01",
+              "job-03"
+            ],
+            "value": 23
+          },
+          "feature_03": {
+            "balances": {
+              "acct-0|EUR": -396,
+              "acct-1|USD": 1645,
+              "acct-1|EUR": -2661,
+              "acct-0|USD": 10,
+              "default|USD": 3
+            }
+          },
+          "feature_04": {
+            "balances": {
+              "reserve|JPY": 13,
+              "acct-0|USD": 0,
+              "acct-0|EUR": 941,
+              "acct-1|EUR": 1743,
+              "default|USD": 3
+            }
+          },
+          "feature_05": {
+            "arrival": 10
+          },
+          "feature_06": {
+            "versions": {
+              "pkg-j": 3,
+              "pkg-p": 3
+            }
+          }
+        },
+        "detail": "Public JSON output mismatch.",
+        "tests": [
+          {
+            "id": "public-01",
+            "status": "public_mismatch"
+          },
+          {
+            "id": "public-02",
+            "status": "public_mismatch"
+          },
+          {
+            "id": "public-03",
+            "status": "public_mismatch"
+          },
+          {
+            "id": "public-04",
+            "status": "public_mismatch"
+          },
+          {
+            "id": "public-05",
+            "status": "public_mismatch"
+          },
+          {
+            "id": "public-06",
+            "status": "public_mismatch"
+          }
+        ]
+      }
+    },
+    {
+      "id": "context-calibration-quota_intervals-01--slice",
+      "task_id": "context-calibration-quota_intervals-01",
+      "arm": "slice",
+      "prefix_sha256": "018ef064a803ac5c20619cd891688cbb474f3d5a1855a884260a2e8bd1ab9900",
+      "public": {
+        "status": "public_pass",
+        "score": 1,
+        "disposition": "correct",
+        "test_count": 6,
+        "passed_count": 6,
+        "check_id": null,
+        "input": null,
+        "expected": null,
+        "observed": null,
+        "detail": "All public cases pass.",
+        "tests": [
+          {
+            "id": "public-01",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-02",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-03",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-04",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-05",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-06",
+            "status": "public_pass"
+          }
+        ]
+      }
+    },
+    {
+      "id": "context-calibration-temporal_routes-01--full",
+      "task_id": "context-calibration-temporal_routes-01",
+      "arm": "full",
+      "prefix_sha256": "2a91e110fc20d55de2ab2cd635398552e3892daaf2506d4ee48208913af75238",
+      "public": {
+        "status": "public_pass",
+        "score": 1,
+        "disposition": "correct",
+        "test_count": 6,
+        "passed_count": 6,
+        "check_id": null,
+        "input": null,
+        "expected": null,
+        "observed": null,
+        "detail": "All public cases pass.",
+        "tests": [
+          {
+            "id": "public-01",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-02",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-03",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-04",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-05",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-06",
+            "status": "public_pass"
+          }
+        ]
+      }
+    },
+    {
+      "id": "context-calibration-temporal_routes-01--slice",
+      "task_id": "context-calibration-temporal_routes-01",
+      "arm": "slice",
+      "prefix_sha256": "01019848a5f91556812c397771b75942dff72885372f80583de4af0dc8051396",
+      "public": {
+        "status": "public_pass",
+        "score": 1,
+        "disposition": "correct",
+        "test_count": 6,
+        "passed_count": 6,
+        "check_id": null,
+        "input": null,
+        "expected": null,
+        "observed": null,
+        "detail": "All public cases pass.",
+        "tests": [
+          {
+            "id": "public-01",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-02",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-03",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-04",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-05",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-06",
+            "status": "public_pass"
+          }
+        ]
+      }
+    },
+    {
+      "id": "context-calibration-dependency_resolver-04--full",
+      "task_id": "context-calibration-dependency_resolver-04",
+      "arm": "full",
+      "prefix_sha256": "b390e8d74ea22cb63ed0413ac90be657e4db19974ca84c0f952f1a24e52ed0c2",
+      "public": {
+        "status": "public_mismatch",
+        "score": 0,
+        "disposition": "test_failure",
+        "test_count": 6,
+        "passed_count": 5,
+        "check_id": "public-06",
+        "input": {
+          "feature_01": {
+            "n": 3,
+            "source": 1,
+            "target": 1,
+            "start": 0,
+            "deadline": 9,
+            "coupons": 1,
+            "required": [
+              0
+            ],
+            "edges": [
+              {
+                "u": 1,
+                "v": 0,
+                "duration": 3,
+                "open": 0,
+                "close": 30,
+                "discount": 1
+              },
+              {
+                "u": 0,
+                "v": 1,
+                "duration": 3,
+                "open": 0,
+                "close": 30,
+                "discount": 0
+              },
+              {
+                "u": 1,
+                "v": 2,
+                "duration": 2,
+                "open": 0,
+                "close": 30,
+                "discount": 0
+              },
+              {
+                "u": 2,
+                "v": 1,
+                "duration": 2,
+                "open": 0,
+                "close": 30,
+                "discount": 0
+              }
+            ]
+          },
+          "feature_02": {
+            "jobs": [
+              {
+                "id": "job-03",
+                "start": 10,
+                "end": 13,
+                "value": -3,
+                "group": "g0"
+              },
+              {
+                "id": "job-06",
+                "start": 4,
+                "end": 5,
+                "value": -7,
+                "group": "g0"
+              },
+              {
+                "id": "job-05",
+                "start": 0,
+                "end": 6,
+                "value": 8,
+                "group": "g2"
+              },
+              {
+                "id": "job-00",
+                "start": 0,
+                "end": 6,
+                "value": 12,
+                "group": "g0"
+              },
+              {
+                "id": "job-04",
+                "start": 11,
+                "end": 16,
+                "value": 3,
+                "group": "g1"
+              },
+              {
+                "id": "job-01",
+                "start": 0,
+                "end": 3,
+                "value": 7,
+                "group": "g1"
+              },
+              {
+                "id": "job-02",
+                "start": 3,
+                "end": 6,
+                "value": 7,
+                "group": "g2"
+              }
+            ],
+            "k": 4,
+            "quotas": {
+              "g0": [
+                1,
+                3
+              ],
+              "g1": [
+                0,
+                2
+              ]
+            },
+            "mandatory": [
+              "job-02"
+            ]
+          },
+          "feature_03": {
+            "n": 3,
+            "source": 2,
+            "target": 2,
+            "start": 0,
+            "deadline": 9,
+            "coupons": 1,
+            "required": [
+              1
+            ],
+            "edges": [
+              {
+                "u": 2,
+                "v": 1,
+                "duration": 3,
+                "open": 0,
+                "close": 30,
+                "discount": 1
+              },
+              {
+                "u": 1,
+                "v": 2,
+                "duration": 3,
+                "open": 0,
+                "close": 30,
+                "discount": 0
+              },
+              {
+                "u": 2,
+                "v": 0,
+                "duration": 2,
+                "open": 0,
+                "close": 30,
+                "discount": 0
+              },
+              {
+                "u": 0,
+                "v": 2,
+                "duration": 2,
+                "open": 0,
+                "close": 30,
+                "discount": 0
+              }
+            ]
+          },
+          "feature_04": {
+            "rounding": "floor",
+            "events": [
+              {
+                "price": 810,
+                "quantity": 4,
+                "discount_bp": 3333,
+                "tax_bp": 0,
+                "account": "acct-0",
+                "currency": "EUR",
+                "revision": 2,
+                "sequence": 6,
+                "kind": "refund"
+              },
+              {
+                "price": 282,
+                "quantity": 4,
+                "discount_bp": -200,
+                "tax_bp": 825,
+                "account": "acct-1",
+                "currency": "EUR",
+                "revision": 2,
+                "sequence": 8,
+                "id": "tx-1"
+              },
+              {
+                "price": 783,
+                "quantity": 4,
+                "discount_bp": 5000,
+                "tax_bp": 1750,
+                "account": "acct-0",
+                "currency": "USD",
+                "revision": 2,
+                "sequence": 4,
+                "id": "tx-2"
+              },
+              {
+                "price": 671,
+                "quantity": 5,
+                "discount_bp": 0,
+                "tax_bp": 1000,
+                "account": "acct-1",
+                "currency": "USD",
+                "revision": 3,
+                "sequence": 10,
+                "id": "tx-0",
+                "kind": "refund"
+              },
+              {
+                "price": 743,
+                "quantity": 2,
+                "discount_bp": 1250,
+                "tax_bp": 0,
+                "account": "acct-0",
+                "currency": "USD",
+                "revision": 3,
+                "sequence": 10
+              },
+              {
+                "price": 476,
+                "quantity": 2,
+                "discount_bp": 5000,
+                "tax_bp": 0,
+                "account": "acct-1",
+                "currency": "EUR",
+                "revision": 0,
+                "sequence": 2,
+                "id": "tx-2"
+              }
+            ],
+            "cutoff": 4,
+            "opening": {
+              "reserve|JPY": -22,
+              "acct-0|USD": 0
+            }
+          },
+          "feature_05": {
+            "packages": {
+              "pkg-j": [
+                {
+                  "version": 1,
+                  "deps": [
+                    {
+                      "name": "pkg-j",
+                      "min": 1,
+                      "max": 1
+                    }
+                  ]
+                },
+                {
+                  "version": 2,
+                  "deps": [
+                    {
+                      "name": "pkg-x",
+                      "min": 2,
+                      "max": 2,
+                      "feature": "extra"
+                    }
+                  ]
+                },
+                {
+                  "version": 3,
+                  "deps": [
+                    {
+                      "name": "pkg-x",
+                      "min": 2,
+                      "max": 2
+                    }
+                  ]
+                }
+              ],
+              "pkg-x": [
+                {
+                  "version": 1,
+                  "deps": [
+                    {
+                      "name": "pkg-v",
+                      "min": 2,
+                      "max": 3
+                    }
+                  ]
+                },
+                {
+                  "version": 2,
+                  "deps": [
+                    {
+                      "name": "pkg-v",
+                      "min": 2,
+                      "max": 2
+                    }
+                  ]
+                },
+                {
+                  "version": 3,
+                  "deps": [
+                    {
+                      "name": "pkg-v",
+                      "min": 2,
+                      "max": 2
+                    }
+                  ]
+                }
+              ],
+              "pkg-v": [
+                {
+                  "version": 1,
+                  "deps": [
+                    {
+                      "name": "pkg-c",
+                      "min": 2,
+                      "max": 2
+                    }
+                  ]
+                },
+                {
+                  "version": 2,
+                  "deps": [
+                    {
+                      "name": "pkg-c",
+                      "min": 1,
+                      "max": 1,
+                      "feature": "extra"
+                    }
+                  ]
+                },
+                {
+                  "version": 3,
+                  "deps": [
+                    {
+                      "name": "pkg-c",
+                      "min": 2,
+                      "max": 3
+                    }
+                  ]
+                }
+              ],
+              "pkg-c": [
+                {
+                  "version": 1,
+                  "deps": []
+                },
+                {
+                  "version": 2,
+                  "deps": []
+                },
+                {
+                  "version": 3,
+                  "deps": []
+                }
+              ]
+            },
+            "roots": {
+              "pkg-j": [
+                1,
+                3
+              ],
+              "pkg-c": [
+                1,
+                3
+              ]
+            },
+            "features": [
+              "extra"
+            ]
+          },
+          "feature_06": {
+            "packages": {
+              "pkg-m": [
+                {
+                  "version": 1,
+                  "deps": [
+                    {
+                      "name": "pkg-m",
+                      "min": 1,
+                      "max": 1
+                    }
+                  ]
+                },
+                {
+                  "version": 2,
+                  "deps": [
+                    {
+                      "name": "pkg-b",
+                      "min": 2,
+                      "max": 3,
+                      "feature": "extra"
+                    }
+                  ]
+                },
+                {
+                  "version": 3,
+                  "deps": [
+                    {
+                      "name": "pkg-b",
+                      "min": 2,
+                      "max": 3
+                    }
+                  ]
+                }
+              ],
+              "pkg-b": [
+                {
+                  "version": 1,
+                  "deps": [
+                    {
+                      "name": "pkg-n",
+                      "min": 1,
+                      "max": 2
+                    }
+                  ]
+                },
+                {
+                  "version": 2,
+                  "deps": [
+                    {
+                      "name": "pkg-n",
+                      "min": 1,
+                      "max": 2
+                    }
+                  ]
+                },
+                {
+                  "version": 3,
+                  "deps": [
+                    {
+                      "name": "pkg-n",
+                      "min": 2,
+                      "max": 3,
+                      "feature": "extra"
+                    }
+                  ]
+                }
+              ],
+              "pkg-n": [
+                {
+                  "version": 1,
+                  "deps": [
+                    {
+                      "name": "pkg-t",
+                      "min": 2,
+                      "max": 3,
+                      "feature": "extra"
+                    }
+                  ]
+                },
+                {
+                  "version": 2,
+                  "deps": [
+                    {
+                      "name": "pkg-t",
+                      "min": 2,
+                      "max": 3,
+                      "feature": "extra"
+                    }
+                  ]
+                },
+                {
+                  "version": 3,
+                  "deps": [
+                    {
+                      "name": "pkg-t",
+                      "min": 2,
+                      "max": 3
+                    }
+                  ]
+                }
+              ],
+              "pkg-t": [
+                {
+                  "version": 1,
+                  "deps": []
+                },
+                {
+                  "version": 2,
+                  "deps": []
+                },
+                {
+                  "version": 3,
+                  "deps": []
+                }
+              ]
+            },
+            "roots": {
+              "pkg-m": [
+                1,
+                3
+              ],
+              "pkg-t": [
+                1,
+                3
+              ]
+            },
+            "features": [
+              "extra"
+            ]
+          }
+        },
+        "expected": {
+          "feature_01": {
+            "arrival": 5
+          },
+          "feature_02": {
+            "error": "impossible"
+          },
+          "feature_03": {
+            "arrival": 5
+          },
+          "feature_04": {
+            "balances": {
+              "reserve|JPY": -22,
+              "acct-0|USD": 1840
+            }
+          },
+          "feature_05": {
+            "versions": {
+              "pkg-c": 1,
+              "pkg-j": 3,
+              "pkg-v": 2,
+              "pkg-x": 2
+            }
+          },
+          "feature_06": {
+            "versions": {
+              "pkg-t": 2,
+              "pkg-n": 1,
+              "pkg-m": 2,
+              "pkg-b": 2
+            }
+          }
+        },
+        "observed": {
+          "feature_01": {
+            "arrival": 5
+          },
+          "feature_02": {
+            "error": "impossible"
+          },
+          "feature_03": {
+            "arrival": 5
+          },
+          "feature_04": {
+            "balances": {
+              "reserve|JPY": -22,
+              "acct-0|USD": 1840
+            }
+          },
+          "feature_05": {
+            "versions": {
+              "pkg-j": 3,
+              "pkg-x": 2,
+              "pkg-v": 2,
+              "pkg-c": 3
+            }
+          },
+          "feature_06": {
+            "versions": {
+              "pkg-t": 2,
+              "pkg-n": 1,
+              "pkg-m": 2,
+              "pkg-b": 2
+            }
+          }
+        },
+        "detail": "Public JSON output mismatch.",
+        "tests": [
+          {
+            "id": "public-01",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-02",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-03",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-04",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-05",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-06",
+            "status": "public_mismatch"
+          }
+        ]
+      }
+    },
+    {
+      "id": "context-calibration-dependency_resolver-04--slice",
+      "task_id": "context-calibration-dependency_resolver-04",
+      "arm": "slice",
+      "prefix_sha256": "962997ba77053340ec2deac4d9a888f3f9c9fda5787acb7975e72c48ddff8eb2",
+      "public": {
+        "status": "public_pass",
+        "score": 1,
+        "disposition": "correct",
+        "test_count": 6,
+        "passed_count": 6,
+        "check_id": null,
+        "input": null,
+        "expected": null,
+        "observed": null,
+        "detail": "All public cases pass.",
+        "tests": [
+          {
+            "id": "public-01",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-02",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-03",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-04",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-05",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-06",
+            "status": "public_pass"
+          }
+        ]
+      }
+    },
+    {
+      "id": "context-calibration-quota_intervals-02--full",
+      "task_id": "context-calibration-quota_intervals-02",
+      "arm": "full",
+      "prefix_sha256": "dd83656287b9456777472af81c760b6d6c4ed03e558a85b9911f3e65b1959603",
+      "public": {
+        "status": "public_pass",
+        "score": 1,
+        "disposition": "correct",
+        "test_count": 6,
+        "passed_count": 6,
+        "check_id": null,
+        "input": null,
+        "expected": null,
+        "observed": null,
+        "detail": "All public cases pass.",
+        "tests": [
+          {
+            "id": "public-01",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-02",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-03",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-04",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-05",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-06",
+            "status": "public_pass"
+          }
+        ]
+      }
+    },
+    {
+      "id": "context-calibration-quota_intervals-02--slice",
+      "task_id": "context-calibration-quota_intervals-02",
+      "arm": "slice",
+      "prefix_sha256": "68e7a0ad293d0866f63acad247dfff293989b2a5c657aac2631406b639bdc345",
+      "public": {
+        "status": "public_pass",
+        "score": 1,
+        "disposition": "correct",
+        "test_count": 6,
+        "passed_count": 6,
+        "check_id": null,
+        "input": null,
+        "expected": null,
+        "observed": null,
+        "detail": "All public cases pass.",
+        "tests": [
+          {
+            "id": "public-01",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-02",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-03",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-04",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-05",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-06",
+            "status": "public_pass"
+          }
+        ]
+      }
+    },
+    {
+      "id": "context-calibration-revision_ledger-04--full",
+      "task_id": "context-calibration-revision_ledger-04",
+      "arm": "full",
+      "prefix_sha256": "050dd180a25178776381ce22080e8af3d41ff402eedc1931fb3d9fa1a4e3be50",
+      "public": {
+        "status": "public_pass",
+        "score": 1,
+        "disposition": "correct",
+        "test_count": 6,
+        "passed_count": 6,
+        "check_id": null,
+        "input": null,
+        "expected": null,
+        "observed": null,
+        "detail": "All public cases pass.",
+        "tests": [
+          {
+            "id": "public-01",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-02",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-03",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-04",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-05",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-06",
+            "status": "public_pass"
+          }
+        ]
+      }
+    },
+    {
+      "id": "context-calibration-revision_ledger-04--slice",
+      "task_id": "context-calibration-revision_ledger-04",
+      "arm": "slice",
+      "prefix_sha256": "9c1a2e76bde869f5df8a6841450da37de9eec5178e8e4fa74f48026c46280780",
+      "public": {
+        "status": "public_mismatch",
+        "score": 0,
+        "disposition": "test_failure",
+        "test_count": 6,
+        "passed_count": 5,
+        "check_id": "public-02",
+        "input": {
+          "feature_01": {
+            "rounding": "half_up",
+            "events": [
+              {
+                "price": 950,
+                "quantity": 4,
+                "discount_bp": 5000,
+                "tax_bp": 1750,
+                "account": "acct-0",
+                "currency": "USD",
+                "revision": 3,
+                "sequence": 7,
+                "kind": "refund"
+              },
+              {
+                "price": 223,
+                "quantity": 2,
+                "discount_bp": 0,
+                "tax_bp": 1000,
+                "account": "acct-1",
+                "currency": "USD",
+                "revision": 0,
+                "sequence": 2,
+                "id": "tx-1"
+              },
+              {
+                "price": 686,
+                "quantity": 1,
+                "discount_bp": -200,
+                "tax_bp": 825,
+                "account": "acct-0",
+                "currency": "USD",
+                "revision": 2,
+                "sequence": 3,
+                "id": "tx-2"
+              },
+              {
+                "price": 947,
+                "quantity": 2,
+                "discount_bp": 3333,
+                "tax_bp": 1750,
+                "account": "acct-1",
+                "currency": "EUR",
+                "revision": 0,
+                "sequence": 3,
+                "id": "tx-0",
+                "kind": "refund"
+              },
+              {
+                "price": 510,
+                "quantity": 3,
+                "discount_bp": 5000,
+                "tax_bp": 1000,
+                "account": "acct-0",
+                "currency": "USD",
+                "revision": 3,
+                "sequence": 5
+              },
+              {
+                "price": 166,
+                "quantity": 5,
+                "discount_bp": 5000,
+                "tax_bp": 825,
+                "account": "acct-1",
+                "currency": "USD",
+                "revision": 0,
+                "sequence": 6,
+                "id": "tx-2"
+              },
+              {
+                "id": "tx-special",
+                "price": 11,
+                "revision": 3,
+                "sequence": 1
+              },
+              {
+                "id": "tx-special",
+                "price": 13,
+                "revision": 1,
+                "sequence": 2
+              }
+            ],
+            "cutoff": 8,
+            "opening": {
+              "reserve|JPY": -2,
+              "acct-0|USD": 0
+            }
+          },
+          "feature_02": {
+            "jobs": [
+              {
+                "id": "job-00",
+                "start": 0,
+                "end": 1,
+                "value": -1,
+                "group": "g0"
+              },
+              {
+                "id": "job-03",
+                "start": 3,
+                "end": 4,
+                "value": -1,
+                "group": "g0"
+              },
+              {
+                "id": "job-02",
+                "start": 2,
+                "end": 3,
+                "value": -3,
+                "group": "g2"
+              },
+              {
+                "id": "job-01",
+                "start": 1,
+                "end": 2,
+                "value": -2,
+                "group": "g1"
+              },
+              {
+                "id": "job-06",
+                "start": 6,
+                "end": 7,
+                "value": -1,
+                "group": "g0"
+              },
+              {
+                "id": "job-04",
+                "start": 4,
+                "end": 5,
+                "value": -2,
+                "group": "g1"
+              },
+              {
+                "id": "job-05",
+                "start": 5,
+                "end": 6,
+                "value": -3,
+                "group": "g2"
+              }
+            ],
+            "k": 3,
+            "quotas": {
+              "g0": [
+                1,
+                3
+              ],
+              "g1": [
+                0,
+                2
+              ]
+            }
+          },
+          "feature_03": {
+            "jobs": [
+              {
+                "id": "job-06",
+                "start": 6,
+                "end": 7,
+                "value": -1,
+                "group": "g0"
+              },
+              {
+                "id": "job-01",
+                "start": 1,
+                "end": 2,
+                "value": -2,
+                "group": "g1"
+              },
+              {
+                "id": "job-03",
+                "start": 3,
+                "end": 4,
+                "value": -1,
+                "group": "g0"
+              },
+              {
+                "id": "job-00",
+                "start": 0,
+                "end": 1,
+                "value": -1,
+                "group": "g0"
+              },
+              {
+                "id": "job-02",
+                "start": 2,
+                "end": 3,
+                "value": -3,
+                "group": "g2"
+              },
+              {
+                "id": "job-04",
+                "start": 4,
+                "end": 5,
+                "value": -2,
+                "group": "g1"
+              },
+              {
+                "id": "job-05",
+                "start": 5,
+                "end": 6,
+                "value": -3,
+                "group": "g2"
+              }
+            ],
+            "k": 3,
+            "quotas": {
+              "g0": [
+                1,
+                3
+              ],
+              "g1": [
+                0,
+                2
+              ]
+            }
+          },
+          "feature_04": {
+            "packages": {
+              "pkg-n": [
+                {
+                  "version": 1,
+                  "deps": [
+                    {
+                      "name": "pkg-m",
+                      "min": 2,
+                      "max": 3
+                    }
+                  ]
+                },
+                {
+                  "version": 2,
+                  "deps": [
+                    {
+                      "name": "pkg-m",
+                      "min": 1,
+                      "max": 2,
+                      "feature": "extra"
+                    }
+                  ]
+                },
+                {
+                  "version": 3,
+                  "deps": [
+                    {
+                      "name": "pkg-m",
+                      "min": 3,
+                      "max": 3
+                    }
+                  ]
+                }
+              ],
+              "pkg-m": [
+                {
+                  "version": 1,
+                  "deps": [
+                    {
+                      "name": "pkg-k",
+                      "min": 1,
+                      "max": 3
+                    }
+                  ]
+                },
+                {
+                  "version": 2,
+                  "deps": [
+                    {
+                      "name": "pkg-k",
+                      "min": 1,
+                      "max": 3
+                    }
+                  ]
+                },
+                {
+                  "version": 3,
+                  "deps": [
+                    {
+                      "name": "pkg-k",
+                      "min": 2,
+                      "max": 3
+                    }
+                  ]
+                }
+              ],
+              "pkg-k": [
+                {
+                  "version": 1,
+                  "deps": [
+                    {
+                      "name": "pkg-b",
+                      "min": 1,
+                      "max": 3
+                    }
+                  ]
+                },
+                {
+                  "version": 2,
+                  "deps": [
+                    {
+                      "name": "pkg-b",
+                      "min": 1,
+                      "max": 1
+                    }
+                  ]
+                },
+                {
+                  "version": 3,
+                  "deps": [
+                    {
+                      "name": "pkg-b",
+                      "min": 2,
+                      "max": 3,
+                      "feature": "extra"
+                    }
+                  ]
+                }
+              ],
+              "pkg-b": [
+                {
+                  "version": 1,
+                  "deps": []
+                },
+                {
+                  "version": 2,
+                  "deps": []
+                },
+                {
+                  "version": 3,
+                  "deps": []
+                }
+              ]
+            },
+            "roots": {
+              "pkg-n": [
+                1,
+                3
+              ]
+            },
+            "features": [
+              "extra"
+            ],
+            "blocked": {
+              "pkg-m": [
+                3
+              ]
+            }
+          },
+          "feature_05": {
+            "rounding": "floor",
+            "events": [
+              {
+                "price": 108,
+                "quantity": 2,
+                "discount_bp": 1250,
+                "tax_bp": 1000,
+                "account": "acct-0",
+                "currency": "EUR",
+                "revision": 4,
+                "sequence": 5,
+                "kind": "refund"
+              },
+              {
+                "price": 796,
+                "quantity": 3,
+                "discount_bp": 3333,
+                "tax_bp": 1000,
+                "account": "acct-1",
+                "currency": "EUR",
+                "revision": 2,
+                "sequence": 0,
+                "id": "tx-1"
+              },
+              {
+                "price": 865,
+                "quantity": 5,
+                "discount_bp": 12000,
+                "tax_bp": 1000,
+                "account": "acct-0",
+                "currency": "USD",
+                "revision": 2,
+                "sequence": 6,
+                "id": "tx-2"
+              },
+              {
+                "price": 95,
+                "quantity": 5,
+                "discount_bp": 5000,
+                "tax_bp": 1000,
+                "account": "acct-1",
+                "currency": "EUR",
+                "revision": 1,
+                "sequence": 4,
+                "id": "tx-0",
+                "kind": "refund"
+              },
+              {
+                "price": 598,
+                "quantity": 4,
+                "discount_bp": 0,
+                "tax_bp": 0,
+                "account": "acct-0",
+                "currency": "EUR",
+                "revision": 1,
+                "sequence": 10
+              },
+              {
+                "price": 839,
+                "quantity": 2,
+                "discount_bp": -200,
+                "tax_bp": 1000,
+                "account": "acct-1",
+                "currency": "EUR",
+                "revision": 3,
+                "sequence": 5,
+                "id": "tx-2"
+              },
+              {
+                "id": "tx-special",
+                "price": 11,
+                "revision": 3,
+                "sequence": 1
+              },
+              {
+                "id": "tx-special",
+                "price": 13,
+                "revision": 1,
+                "sequence": 2
+              }
+            ],
+            "cutoff": 4,
+            "opening": {
+              "reserve|JPY": -15,
+              "acct-0|USD": 0
+            }
+          },
+          "feature_06": {
+            "n": 3,
+            "source": 1,
+            "target": 0,
+            "start": 2,
+            "deadline": 12,
+            "coupons": 1,
+            "required": [
+              1
+            ],
+            "edges": [
+              {
+                "u": 1,
+                "v": 2,
+                "duration": 4,
+                "open": 2,
+                "close": 3,
+                "discount": 3
+              },
+              {
+                "u": 2,
+                "v": 0,
+                "duration": 4,
+                "open": 2,
+                "close": 12,
+                "discount": 2
+              }
+            ]
+          }
+        },
+        "expected": {
+          "feature_01": {
+            "balances": {
+              "reserve|JPY": -2,
+              "acct-0|USD": -1647,
+              "acct-1|USD": 974,
+              "acct-1|EUR": -1594,
+              "default|USD": 13
+            }
+          },
+          "feature_02": {
+            "selected": [
+              "job-00",
+              "job-03",
+              "job-06"
+            ],
+            "value": -3
+          },
+          "feature_03": {
+            "selected": [
+              "job-00",
+              "job-03",
+              "job-06"
+            ],
+            "value": -3
+          },
+          "feature_04": {
+            "versions": {
+              "pkg-b": 3,
+              "pkg-k": 3,
+              "pkg-m": 2,
+              "pkg-n": 2
+            }
+          },
+          "feature_05": {
+            "balances": {
+              "reserve|JPY": -15,
+              "acct-0|USD": 0,
+              "acct-1|EUR": 1491,
+              "default|USD": 11
+            }
+          },
+          "feature_06": {
+            "arrival": 7
+          }
+        },
+        "observed": {
+          "feature_01": {
+            "balances": {
+              "reserve|JPY": -2,
+              "acct-0|USD": -1647,
+              "acct-1|USD": 974,
+              "acct-1|EUR": -1594,
+              "default|USD": 13
+            }
+          },
+          "feature_02": {
+            "selected": [
+              "job-00",
+              "job-03",
+              "job-06"
+            ],
+            "value": -3
+          },
+          "feature_03": {
+            "error": "impossible"
+          },
+          "feature_04": {
+            "versions": {
+              "pkg-b": 3,
+              "pkg-k": 3,
+              "pkg-m": 2,
+              "pkg-n": 2
+            }
+          },
+          "feature_05": {
+            "balances": {
+              "reserve|JPY": -15,
+              "acct-0|USD": 0,
+              "acct-1|EUR": 1491,
+              "default|USD": 11
+            }
+          },
+          "feature_06": {
+            "arrival": 7
+          }
+        },
+        "detail": "Public JSON output mismatch.",
+        "tests": [
+          {
+            "id": "public-01",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-02",
+            "status": "public_mismatch"
+          },
+          {
+            "id": "public-03",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-04",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-05",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-06",
+            "status": "public_pass"
+          }
+        ]
+      }
+    },
+    {
+      "id": "context-calibration-dependency_resolver-03--full",
+      "task_id": "context-calibration-dependency_resolver-03",
+      "arm": "full",
+      "prefix_sha256": "a90221707199cbf18ecf080bdf57d6ea7d1a742fc908b5042170380909bdf1e8",
+      "public": {
+        "status": "public_pass",
+        "score": 1,
+        "disposition": "correct",
+        "test_count": 6,
+        "passed_count": 6,
+        "check_id": null,
+        "input": null,
+        "expected": null,
+        "observed": null,
+        "detail": "All public cases pass.",
+        "tests": [
+          {
+            "id": "public-01",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-02",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-03",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-04",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-05",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-06",
+            "status": "public_pass"
+          }
+        ]
+      }
+    },
+    {
+      "id": "context-calibration-dependency_resolver-03--slice",
+      "task_id": "context-calibration-dependency_resolver-03",
+      "arm": "slice",
+      "prefix_sha256": "cc9952f04142d81335bf89a8119f1101a505a1872584faaa341a65f27b4036ba",
+      "public": {
+        "status": "timeout",
+        "score": 0,
+        "disposition": "timeout",
+        "test_count": 6,
+        "passed_count": 0,
+        "check_id": null,
+        "input": null,
+        "expected": null,
+        "observed": null,
+        "detail": "",
+        "tests": []
+      }
+    },
+    {
+      "id": "context-calibration-quota_intervals-03--full",
+      "task_id": "context-calibration-quota_intervals-03",
+      "arm": "full",
+      "prefix_sha256": "6d67abc1838121fbfdf609f6d90f7472113216314a7831a9daa747f4b4974898",
+      "public": {
+        "status": "public_pass",
+        "score": 1,
+        "disposition": "correct",
+        "test_count": 6,
+        "passed_count": 6,
+        "check_id": null,
+        "input": null,
+        "expected": null,
+        "observed": null,
+        "detail": "All public cases pass.",
+        "tests": [
+          {
+            "id": "public-01",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-02",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-03",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-04",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-05",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-06",
+            "status": "public_pass"
+          }
+        ]
+      }
+    },
+    {
+      "id": "context-calibration-quota_intervals-03--slice",
+      "task_id": "context-calibration-quota_intervals-03",
+      "arm": "slice",
+      "prefix_sha256": "3854d7756c9bb845c222d8ccea9cf85ecbe4f517cb9107416e0011e5d1755db0",
+      "public": {
+        "status": "public_mismatch",
+        "score": 0,
+        "disposition": "test_failure",
+        "test_count": 6,
+        "passed_count": 3,
+        "check_id": "public-03",
+        "input": {
+          "feature_01": {
+            "packages": {
+              "pkg-z": [
+                {
+                  "version": 1,
+                  "deps": [
+                    {
+                      "name": "pkg-h",
+                      "min": 1,
+                      "max": 2,
+                      "feature": "extra"
+                    }
+                  ]
+                },
+                {
+                  "version": 2,
+                  "deps": [
+                    {
+                      "name": "pkg-h",
+                      "min": 1,
+                      "max": 3
+                    }
+                  ]
+                },
+                {
+                  "version": 3,
+                  "deps": [
+                    {
+                      "name": "pkg-h",
+                      "min": 1,
+                      "max": 1
+                    }
+                  ]
+                }
+              ],
+              "pkg-h": [
+                {
+                  "version": 1,
+                  "deps": [
+                    {
+                      "name": "pkg-d",
+                      "min": 1,
+                      "max": 1
+                    }
+                  ]
+                },
+                {
+                  "version": 2,
+                  "deps": [
+                    {
+                      "name": "pkg-d",
+                      "min": 2,
+                      "max": 2
+                    }
+                  ]
+                },
+                {
+                  "version": 3,
+                  "deps": [
+                    {
+                      "name": "pkg-d",
+                      "min": 1,
+                      "max": 2,
+                      "feature": "extra"
+                    }
+                  ]
+                }
+              ],
+              "pkg-d": [
+                {
+                  "version": 1,
+                  "deps": [
+                    {
+                      "name": "pkg-w",
+                      "min": 2,
+                      "max": 2,
+                      "feature": "extra"
+                    }
+                  ]
+                },
+                {
+                  "version": 2,
+                  "deps": [
+                    {
+                      "name": "pkg-w",
+                      "min": 1,
+                      "max": 2
+                    }
+                  ]
+                },
+                {
+                  "version": 3,
+                  "deps": [
+                    {
+                      "name": "pkg-w",
+                      "min": 1,
+                      "max": 3
+                    }
+                  ]
+                }
+              ],
+              "pkg-w": [
+                {
+                  "version": 1,
+                  "deps": []
+                },
+                {
+                  "version": 2,
+                  "deps": []
+                },
+                {
+                  "version": 3,
+                  "deps": []
+                }
+              ]
+            },
+            "roots": {
+              "pkg-z": [
+                1,
+                3
+              ],
+              "pkg-w": [
+                1,
+                2
+              ]
+            },
+            "features": [],
+            "pins": {
+              "pkg-h": 2
+            }
+          },
+          "feature_02": {
+            "jobs": [
+              {
+                "id": "job-04",
+                "start": 2,
+                "end": 5,
+                "value": 10,
+                "group": "g1"
+              },
+              {
+                "id": "job-00",
+                "start": 0,
+                "end": 1,
+                "value": 20,
+                "group": "g0"
+              },
+              {
+                "id": "job-03",
+                "start": 0,
+                "end": 1,
+                "value": 20,
+                "group": "g0"
+              },
+              {
+                "id": "job-06",
+                "start": 4,
+                "end": 10,
+                "value": -4,
+                "group": "g0"
+              },
+              {
+                "id": "job-05",
+                "start": 11,
+                "end": 14,
+                "value": 5,
+                "group": "g2"
+              },
+              {
+                "id": "job-01",
+                "start": 0,
+                "end": 5,
+                "value": 9,
+                "group": "g1"
+              },
+              {
+                "id": "job-02",
+                "start": 8,
+                "end": 14,
+                "value": 7,
+                "group": "g2"
+              }
+            ],
+            "k": 1,
+            "quotas": {
+              "g0": [
+                1,
+                1
+              ]
+            }
+          },
+          "feature_03": {
+            "n": 3,
+            "source": 2,
+            "target": 1,
+            "start": 2,
+            "deadline": 10,
+            "coupons": 0,
+            "required": [],
+            "edges": [
+              {
+                "u": 2,
+                "v": 0,
+                "duration": 2,
+                "open": 2,
+                "close": 32,
+                "discount": 0
+              },
+              {
+                "u": 0,
+                "v": 1,
+                "duration": 2,
+                "open": 2,
+                "close": 4,
+                "discount": 0
+              }
+            ]
+          },
+          "feature_04": {
+            "rounding": "floor",
+            "events": [
+              {
+                "price": 429,
+                "quantity": 4,
+                "discount_bp": -200,
+                "tax_bp": 1000,
+                "account": "acct-0",
+                "currency": "EUR",
+                "revision": 0,
+                "sequence": 3,
+                "kind": "refund"
+              },
+              {
+                "price": 488,
+                "quantity": 2,
+                "discount_bp": 10000,
+                "tax_bp": 0,
+                "account": "acct-1",
+                "currency": "EUR",
+                "revision": 2,
+                "sequence": 3,
+                "id": "tx-1"
+              },
+              {
+                "price": 255,
+                "quantity": 3,
+                "discount_bp": 1250,
+                "tax_bp": 1000,
+                "account": "acct-0",
+                "currency": "USD",
+                "revision": 1,
+                "sequence": 5,
+                "id": "tx-2"
+              },
+              {
+                "price": 345,
+                "quantity": 1,
+                "discount_bp": 3333,
+                "tax_bp": 825,
+                "account": "acct-1",
+                "currency": "EUR",
+                "revision": 4,
+                "sequence": 2,
+                "id": "tx-0",
+                "kind": "refund"
+              },
+              {
+                "price": 900,
+                "quantity": 5,
+                "discount_bp": 0,
+                "tax_bp": 1750,
+                "account": "acct-0",
+                "currency": "EUR",
+                "revision": 3,
+                "sequence": 3
+              },
+              {
+                "price": 321,
+                "quantity": 5,
+                "discount_bp": 1250,
+                "tax_bp": 825,
+                "account": "acct-1",
+                "currency": "USD",
+                "revision": 3,
+                "sequence": 9,
+                "id": "tx-2"
+              },
+              {
+                "id": "tx-special",
+                "price": 17,
+                "revision": 2,
+                "sequence": 1
+              },
+              {
+                "id": "tx-special",
+                "price": 19,
+                "revision": 2,
+                "sequence": 1,
+                "void": true
+              }
+            ],
+            "cutoff": 7,
+            "opening": {
+              "reserve|JPY": 11,
+              "acct-0|USD": 0
+            }
+          },
+          "feature_05": {
+            "jobs": [
+              {
+                "id": "job-01",
+                "start": 6,
+                "end": 7,
+                "value": -5,
+                "group": "g1"
+              },
+              {
+                "id": "job-06",
+                "start": 9,
+                "end": 12,
+                "value": 9,
+                "group": "g0"
+              },
+              {
+                "id": "job-00",
+                "start": 0,
+                "end": 1,
+                "value": 20,
+                "group": "g0"
+              },
+              {
+                "id": "job-02",
+                "start": 2,
+                "end": 5,
+                "value": 9,
+                "group": "g2"
+              },
+              {
+                "id": "job-03",
+                "start": 0,
+                "end": 1,
+                "value": 20,
+                "group": "g0"
+              },
+              {
+                "id": "job-05",
+                "start": 5,
+                "end": 11,
+                "value": 0,
+                "group": "g2"
+              },
+              {
+                "id": "job-04",
+                "start": 11,
+                "end": 16,
+                "value": 4,
+                "group": "g1"
+              }
+            ],
+            "k": 1,
+            "quotas": {
+              "g0": [
+                1,
+                1
+              ]
+            }
+          },
+          "feature_06": {
+            "n": 3,
+            "source": 2,
+            "target": 1,
+            "start": 1,
+            "deadline": 9,
+            "coupons": 0,
+            "required": [],
+            "edges": [
+              {
+                "u": 2,
+                "v": 0,
+                "duration": 2,
+                "open": 1,
+                "close": 31,
+                "discount": 0
+              },
+              {
+                "u": 0,
+                "v": 1,
+                "duration": 2,
+                "open": 1,
+                "close": 3,
+                "discount": 0
+              }
+            ]
+          }
+        },
+        "expected": {
+          "feature_01": {
+            "versions": {
+              "pkg-w": 1,
+              "pkg-z": 1
+            }
+          },
+          "feature_02": {
+            "selected": [
+              "job-03"
+            ],
+            "value": 20
+          },
+          "feature_03": {
+            "arrival": null
+          },
+          "feature_04": {
+            "balances": {
+              "reserve|JPY": 11,
+              "acct-0|USD": 745,
+              "acct-0|EUR": 3400,
+              "acct-1|EUR": -258
+            }
+          },
+          "feature_05": {
+            "selected": [
+              "job-03"
+            ],
+            "value": 20
+          },
+          "feature_06": {
+            "arrival": null
+          }
+        },
+        "observed": {
+          "feature_01": {
+            "versions": {
+              "pkg-d": 2,
+              "pkg-h": 2,
+              "pkg-w": 1,
+              "pkg-z": 2
+            }
+          },
+          "feature_02": {
+            "selected": [
+              "job-03"
+            ],
+            "value": 20
+          },
+          "feature_03": {
+            "arrival": null
+          },
+          "feature_04": {
+            "balances": {
+              "reserve|JPY": 11,
+              "acct-0|USD": 745,
+              "acct-0|EUR": 3400,
+              "acct-1|EUR": -258
+            }
+          },
+          "feature_05": {
+            "selected": [
+              "job-03"
+            ],
+            "value": 20
+          },
+          "feature_06": {
+            "arrival": null
+          }
+        },
+        "detail": "Public JSON output mismatch.",
+        "tests": [
+          {
+            "id": "public-01",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-02",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-03",
+            "status": "public_mismatch"
+          },
+          {
+            "id": "public-04",
+            "status": "public_mismatch"
+          },
+          {
+            "id": "public-05",
+            "status": "public_mismatch"
+          },
+          {
+            "id": "public-06",
+            "status": "public_pass"
+          }
+        ]
+      }
+    },
+    {
+      "id": "context-calibration-temporal_routes-03--full",
+      "task_id": "context-calibration-temporal_routes-03",
+      "arm": "full",
+      "prefix_sha256": "14c4b57210fd4dbba479ee05b3b0a41c892ace8ef3cb88ff8b9deb065eb484a3",
+      "public": {
+        "status": "public_pass",
+        "score": 1,
+        "disposition": "correct",
+        "test_count": 6,
+        "passed_count": 6,
+        "check_id": null,
+        "input": null,
+        "expected": null,
+        "observed": null,
+        "detail": "All public cases pass.",
+        "tests": [
+          {
+            "id": "public-01",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-02",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-03",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-04",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-05",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-06",
+            "status": "public_pass"
+          }
+        ]
+      }
+    },
+    {
+      "id": "context-calibration-temporal_routes-03--slice",
+      "task_id": "context-calibration-temporal_routes-03",
+      "arm": "slice",
+      "prefix_sha256": "9d4e2b2e69d3d4b99a5ba3edabd8ab637b574c544c8ba16668648cea9e01e233",
+      "public": {
+        "status": "public_pass",
+        "score": 1,
+        "disposition": "correct",
+        "test_count": 6,
+        "passed_count": 6,
+        "check_id": null,
+        "input": null,
+        "expected": null,
+        "observed": null,
+        "detail": "All public cases pass.",
+        "tests": [
+          {
+            "id": "public-01",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-02",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-03",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-04",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-05",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-06",
+            "status": "public_pass"
+          }
+        ]
+      }
+    },
+    {
+      "id": "context-calibration-dependency_resolver-01--full",
+      "task_id": "context-calibration-dependency_resolver-01",
+      "arm": "full",
+      "prefix_sha256": "48f09c77097f7ecea0cbec86ddceb56334bd36aa5092c3c98e1bffb807af5a2f",
+      "public": {
+        "status": "public_mismatch",
+        "score": 0,
+        "disposition": "test_failure",
+        "test_count": 6,
+        "passed_count": 2,
+        "check_id": "public-01",
+        "input": {
+          "feature_01": {
+            "rounding": "floor",
+            "events": [
+              {
+                "price": 364,
+                "quantity": 3,
+                "discount_bp": 10000,
+                "tax_bp": 825,
+                "account": "acct-0",
+                "currency": "EUR",
+                "revision": 2,
+                "sequence": 9,
+                "kind": "refund"
+              },
+              {
+                "price": 188,
+                "quantity": 5,
+                "discount_bp": 1250,
+                "tax_bp": 1750,
+                "account": "acct-1",
+                "currency": "EUR",
+                "revision": 2,
+                "sequence": 0,
+                "id": "tx-1"
+              },
+              {
+                "price": 868,
+                "quantity": 3,
+                "discount_bp": 3333,
+                "tax_bp": 1000,
+                "account": "acct-0",
+                "currency": "USD",
+                "revision": 2,
+                "sequence": 3,
+                "id": "tx-2"
+              },
+              {
+                "price": 208,
+                "quantity": 1,
+                "discount_bp": 0,
+                "tax_bp": 1000,
+                "account": "acct-1",
+                "currency": "EUR",
+                "revision": 1,
+                "sequence": 8,
+                "id": "tx-0",
+                "kind": "refund"
+              },
+              {
+                "price": 807,
+                "quantity": 2,
+                "discount_bp": 12000,
+                "tax_bp": 0,
+                "account": "acct-0",
+                "currency": "EUR",
+                "revision": 0,
+                "sequence": 4
+              },
+              {
+                "price": 305,
+                "quantity": 5,
+                "discount_bp": 1250,
+                "tax_bp": 1750,
+                "account": "acct-1",
+                "currency": "EUR",
+                "revision": 2,
+                "sequence": 9,
+                "id": "tx-2"
+              },
+              {
+                "id": "tx-special",
+                "price": 3,
+                "revision": 5,
+                "sequence": 1
+              },
+              {
+                "id": "tx-special",
+                "price": 99,
+                "revision": 99,
+                "sequence": 100
+              }
+            ],
+            "cutoff": 7,
+            "opening": {
+              "reserve|JPY": -1,
+              "acct-0|USD": 0
+            }
+          },
+          "feature_02": {
+            "packages": {
+              "pkg-y": [
+                {
+                  "version": 1,
+                  "deps": [
+                    {
+                      "name": "pkg-m",
+                      "min": 1,
+                      "max": 2
+                    }
+                  ]
+                },
+                {
+                  "version": 2,
+                  "deps": [
+                    {
+                      "name": "pkg-m",
+                      "min": 1,
+                      "max": 2
+                    }
+                  ]
+                },
+                {
+                  "version": 3,
+                  "deps": [
+                    {
+                      "name": "pkg-m",
+                      "min": 1,
+                      "max": 3
+                    }
+                  ]
+                }
+              ],
+              "pkg-m": [
+                {
+                  "version": 1,
+                  "deps": [
+                    {
+                      "name": "pkg-k",
+                      "min": 2,
+                      "max": 2
+                    }
+                  ]
+                },
+                {
+                  "version": 2,
+                  "deps": [
+                    {
+                      "name": "pkg-k",
+                      "min": 1,
+                      "max": 3
+                    }
+                  ]
+                },
+                {
+                  "version": 3,
+                  "deps": [
+                    {
+                      "name": "pkg-k",
+                      "min": 1,
+                      "max": 2
+                    }
+                  ]
+                }
+              ],
+              "pkg-k": [
+                {
+                  "version": 1,
+                  "deps": [
+                    {
+                      "name": "pkg-j",
+                      "min": 2,
+                      "max": 3
+                    }
+                  ]
+                },
+                {
+                  "version": 2,
+                  "deps": [
+                    {
+                      "name": "pkg-j",
+                      "min": 2,
+                      "max": 2,
+                      "feature": "extra"
+                    }
+                  ]
+                },
+                {
+                  "version": 3,
+                  "deps": [
+                    {
+                      "name": "pkg-j",
+                      "min": 1,
+                      "max": 3
+                    }
+                  ]
+                }
+              ],
+              "pkg-j": [
+                {
+                  "version": 1,
+                  "deps": []
+                },
+                {
+                  "version": 2,
+                  "deps": []
+                },
+                {
+                  "version": 3,
+                  "deps": [
+                    {
+                      "name": "pkg-y",
+                      "min": 1,
+                      "max": 3
+                    }
+                  ]
+                }
+              ]
+            },
+            "roots": {
+              "pkg-y": [
+                1,
+                3
+              ],
+              "pkg-j": [
+                2,
+                3
+              ]
+            },
+            "features": []
+          },
+          "feature_03": {
+            "n": 4,
+            "source": 1,
+            "target": 0,
+            "start": 2,
+            "deadline": 14,
+            "coupons": 1,
+            "required": [
+              2
+            ],
+            "edges": [
+              {
+                "u": 1,
+                "v": 0,
+                "duration": 2,
+                "open": 2,
+                "close": 32,
+                "discount": 0
+              },
+              {
+                "u": 1,
+                "v": 3,
+                "duration": 2,
+                "open": 2,
+                "close": 32,
+                "discount": 0
+              },
+              {
+                "u": 3,
+                "v": 2,
+                "duration": 3,
+                "open": 7,
+                "close": 8,
+                "discount": 2
+              },
+              {
+                "u": 2,
+                "v": 0,
+                "duration": 3,
+                "open": 2,
+                "close": 32,
+                "discount": 0
+              }
+            ]
+          },
+          "feature_04": {
+            "packages": {
+              "pkg-r": [
+                {
+                  "version": 1,
+                  "deps": [
+                    {
+                      "name": "pkg-j",
+                      "min": 2,
+                      "max": 2,
+                      "feature": "extra"
+                    }
+                  ]
+                },
+                {
+                  "version": 2,
+                  "deps": [
+                    {
+                      "name": "pkg-j",
+                      "min": 2,
+                      "max": 3,
+                      "feature": "extra"
+                    }
+                  ]
+                },
+                {
+                  "version": 3,
+                  "deps": [
+                    {
+                      "name": "pkg-j",
+                      "min": 2,
+                      "max": 2,
+                      "feature": "extra"
+                    }
+                  ]
+                }
+              ],
+              "pkg-j": [
+                {
+                  "version": 1,
+                  "deps": [
+                    {
+                      "name": "pkg-f",
+                      "min": 2,
+                      "max": 2
+                    }
+                  ]
+                },
+                {
+                  "version": 2,
+                  "deps": [
+                    {
+                      "name": "pkg-f",
+                      "min": 1,
+                      "max": 2
+                    }
+                  ]
+                },
+                {
+                  "version": 3,
+                  "deps": [
+                    {
+                      "name": "pkg-f",
+                      "min": 1,
+                      "max": 2
+                    }
+                  ]
+                }
+              ],
+              "pkg-f": [
+                {
+                  "version": 1,
+                  "deps": [
+                    {
+                      "name": "pkg-g",
+                      "min": 1,
+                      "max": 1,
+                      "feature": "extra"
+                    }
+                  ]
+                },
+                {
+                  "version": 2,
+                  "deps": [
+                    {
+                      "name": "pkg-g",
+                      "min": 2,
+                      "max": 3
+                    }
+                  ]
+                },
+                {
+                  "version": 3,
+                  "deps": [
+                    {
+                      "name": "pkg-g",
+                      "min": 1,
+                      "max": 1
+                    }
+                  ]
+                }
+              ],
+              "pkg-g": [
+                {
+                  "version": 1,
+                  "deps": []
+                },
+                {
+                  "version": 2,
+                  "deps": []
+                },
+                {
+                  "version": 3,
+                  "deps": [
+                    {
+                      "name": "pkg-r",
+                      "min": 1,
+                      "max": 3
+                    }
+                  ]
+                }
+              ]
+            },
+            "roots": {
+              "pkg-r": [
+                1,
+                3
+              ],
+              "pkg-g": [
+                2,
+                3
+              ]
+            },
+            "features": []
+          },
+          "feature_05": {
+            "n": 4,
+            "source": 1,
+            "target": 2,
+            "start": 2,
+            "deadline": 14,
+            "coupons": 1,
+            "required": [
+              0
+            ],
+            "edges": [
+              {
+                "u": 1,
+                "v": 2,
+                "duration": 2,
+                "open": 2,
+                "close": 32,
+                "discount": 0
+              },
+              {
+                "u": 1,
+                "v": 3,
+                "duration": 2,
+                "open": 2,
+                "close": 32,
+                "discount": 0
+              },
+              {
+                "u": 3,
+                "v": 0,
+                "duration": 3,
+                "open": 7,
+                "close": 8,
+                "discount": 2
+              },
+              {
+                "u": 0,
+                "v": 2,
+                "duration": 3,
+                "open": 2,
+                "close": 32,
+                "discount": 0
+              }
+            ]
+          },
+          "feature_06": {
+            "jobs": [
+              {
+                "id": "job-05",
+                "start": 1,
+                "end": 6,
+                "value": 3,
+                "group": "g2"
+              },
+              {
+                "id": "job-00",
+                "start": 0,
+                "end": 2,
+                "value": 5,
+                "group": "g0"
+              },
+              {
+                "id": "job-01",
+                "start": 2,
+                "end": 4,
+                "value": 5,
+                "group": "g1"
+              },
+              {
+                "id": "job-04",
+                "start": 1,
+                "end": 3,
+                "value": 1,
+                "group": "g1"
+              },
+              {
+                "id": "job-06",
+                "start": 4,
+                "end": 5,
+                "value": 14,
+                "group": "g0"
+              },
+              {
+                "id": "job-03",
+                "start": 6,
+                "end": 11,
+                "value": 13,
+                "group": "g0"
+              },
+              {
+                "id": "job-02",
+                "start": 11,
+                "end": 17,
+                "value": 2,
+                "group": "g2"
+              }
+            ],
+            "k": 3,
+            "quotas": {
+              "g0": [
+                1,
+                3
+              ],
+              "g1": [
+                0,
+                2
+              ]
+            },
+            "mandatory": [
+              "job-00",
+              "job-01"
+            ]
+          }
+        },
+        "expected": {
+          "feature_01": {
+            "balances": {
+              "reserve|JPY": -1,
+              "acct-0|USD": 1909,
+              "acct-1|EUR": 965,
+              "acct-0|EUR": 0,
+              "default|USD": 3
+            }
+          },
+          "feature_02": {
+            "versions": {
+              "pkg-j": 2,
+              "pkg-k": 1,
+              "pkg-m": 2,
+              "pkg-y": 1
+            }
+          },
+          "feature_03": {
+            "arrival": 11
+          },
+          "feature_04": {
+            "versions": {
+              "pkg-r": 3,
+              "pkg-g": 3
+            }
+          },
+          "feature_05": {
+            "arrival": 12
+          },
+          "feature_06": {
+            "selected": [
+              "job-00",
+              "job-01",
+              "job-06"
+            ],
+            "value": 24
+          }
+        },
+        "observed": {
+          "feature_01": {
+            "balances": {
+              "reserve|JPY": -1,
+              "acct-0|USD": 1909,
+              "acct-1|EUR": 965,
+              "acct-0|EUR": 0,
+              "default|USD": 3
+            }
+          },
+          "feature_02": {
+            "versions": {
+              "pkg-j": 2,
+              "pkg-y": 1,
+              "pkg-m": 1,
+              "pkg-k": 2
+            }
+          },
+          "feature_03": {
+            "arrival": 11
+          },
+          "feature_04": {
+            "versions": {
+              "pkg-r": 3,
+              "pkg-g": 3
+            }
+          },
+          "feature_05": {
+            "arrival": 12
+          },
+          "feature_06": {
+            "selected": [
+              "job-00",
+              "job-01",
+              "job-06"
+            ],
+            "value": 24
+          }
+        },
+        "detail": "Public JSON output mismatch.",
+        "tests": [
+          {
+            "id": "public-01",
+            "status": "public_mismatch"
+          },
+          {
+            "id": "public-02",
+            "status": "public_mismatch"
+          },
+          {
+            "id": "public-03",
+            "status": "public_mismatch"
+          },
+          {
+            "id": "public-04",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-05",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-06",
+            "status": "public_mismatch"
+          }
+        ]
+      }
+    },
+    {
+      "id": "context-calibration-dependency_resolver-01--slice",
+      "task_id": "context-calibration-dependency_resolver-01",
+      "arm": "slice",
+      "prefix_sha256": "9ef58fd26d28ffd74cff5addb98239f8518a47bce33141b405654421626feeb0",
+      "public": {
+        "status": "public_pass",
+        "score": 1,
+        "disposition": "correct",
+        "test_count": 6,
+        "passed_count": 6,
+        "check_id": null,
+        "input": null,
+        "expected": null,
+        "observed": null,
+        "detail": "All public cases pass.",
+        "tests": [
+          {
+            "id": "public-01",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-02",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-03",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-04",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-05",
+            "status": "public_pass"
+          },
+          {
+            "id": "public-06",
+            "status": "public_pass"
+          }
+        ]
+      }
+    }
+  ],
+  "tasks_sha256": "bd75b7e97e541690421cd53b16f439ef5147c27da0beead34ca0ed27940324ca",
+  "eligible_order": [
+    "context-calibration-quota_intervals-03--slice",
+    "context-calibration-quota_intervals-01--full",
+    "context-calibration-dependency_resolver-01--full",
+    "context-calibration-dependency_resolver-02--full",
+    "context-calibration-dependency_resolver-03--slice",
+    "context-calibration-revision_ledger-04--slice",
+    "context-calibration-dependency_resolver-02--slice",
+    "context-calibration-dependency_resolver-04--full"
+  ],
+  "preflight": {
+    "model": "gpt-5.6-luna",
+    "effort": "low",
+    "executable": "C:\\Users\\jense\\AppData\\Local\\OpenAI\\Codex\\bin\\37f54d68e5533a51\\codex.exe",
+    "global_instructions": "C:\\Users\\jense\\.codex\\AGENTS.md",
+    "client_version": "codex-cli 0.163.0-alpha.11.2",
+    "executable_sha256": "c81ed464e5e7cafd09a5fa26af390c480bed8e9fab2a87a54b285fbd56e7122a",
+    "global_instructions_sha256": "263fbf5f86b6338244e956ebe986e34e3aecafb5c061fe95d140a677b8d60714",
+    "configuration_sha256": "40303fa7416a71ea7ebafa9f94f9bc2553a4eacc913734fd1cab38af9053b7a7",
+    "model_listed": true,
+    "account_type": "chatgpt",
+    "quota": {
+      "codex": {
+        "primary": {
+          "usedPercent": 1,
+          "windowDurationMins": 10080,
+          "resetsAt": 1793382244
+        },
+        "secondary": null,
+        "spendControlReached": false,
+        "individualLimit": null,
+        "rateLimitReachedType": null,
+        "ordinaryUsageAllowed": true
+      }
+    },
+    "cases": [
+      {
+        "case": "success",
+        "accepted": true,
+        "reason": null,
+        "http_requests": 1,
+        "audit": {
+          "model": "gpt-5.6-luna",
+          "effort": "low",
+          "registry_sha256": "2286c3f27f478c822a65fb9b3c668b6b11cd64ebc79b5be88e5c1cce3f13ad04",
+          "visible_messages": 5,
+          "namespace_sha256": "4f732d668195449da0c12a31b44f961370abf1a7a850b648381c2d1dbd3ebb82",
+          "declared_helpers": [
+            "list_mcp_resource_templates",
+            "list_mcp_resources",
+            "read_mcp_resource"
+          ],
+          "prior_state_items": 0,
+          "actual_serialized_bytes": 14624,
+          "scope": "installed-client loopback serialization only; server internals unobserved"
+        },
+        "real_model_calls": 0,
+        "observation": {
+          "method_counts": {
+            "other": 8,
+            "item/started": 2,
+            "item/completed": 2,
+            "thread/tokenUsage/updated": 1,
+            "error": 1,
+            "turn/completed": 1
+          },
+          "item_counts": {
+            "userMessage": 2,
+            "agentMessage": 2
+          },
+          "server_error_codes": [
+            "sessionBudgetExceeded"
+          ],
+          "turn_statuses": [
+            "failed"
+          ]
+        }
+      },
+      {
+        "case": "http_503",
+        "accepted": false,
+        "reason": {
+          "reason_code": "provider_or_generation_failure"
+        },
+        "http_requests": 1,
+        "audit": {
+          "model": "gpt-5.6-luna",
+          "effort": "low",
+          "registry_sha256": "2286c3f27f478c822a65fb9b3c668b6b11cd64ebc79b5be88e5c1cce3f13ad04",
+          "visible_messages": 5,
+          "namespace_sha256": "4f732d668195449da0c12a31b44f961370abf1a7a850b648381c2d1dbd3ebb82",
+          "declared_helpers": [
+            "list_mcp_resource_templates",
+            "list_mcp_resources",
+            "read_mcp_resource"
+          ],
+          "prior_state_items": 0,
+          "actual_serialized_bytes": 14624,
+          "scope": "installed-client loopback serialization only; server internals unobserved"
+        },
+        "real_model_calls": 0,
+        "observation": {
+          "method_counts": {
+            "other": 7,
+            "item/started": 1,
+            "item/completed": 1,
+            "error": 1
+          },
+          "item_counts": {
+            "userMessage": 2
+          },
+          "server_error_codes": [
+            "other"
+          ],
+          "turn_statuses": []
+        }
+      },
+      {
+        "case": "truncated",
+        "accepted": false,
+        "reason": {
+          "reason_code": "provider_or_generation_failure"
+        },
+        "http_requests": 1,
+        "audit": {
+          "model": "gpt-5.6-luna",
+          "effort": "low",
+          "registry_sha256": "2286c3f27f478c822a65fb9b3c668b6b11cd64ebc79b5be88e5c1cce3f13ad04",
+          "visible_messages": 5,
+          "namespace_sha256": "4f732d668195449da0c12a31b44f961370abf1a7a850b648381c2d1dbd3ebb82",
+          "declared_helpers": [
+            "list_mcp_resource_templates",
+            "list_mcp_resources",
+            "read_mcp_resource"
+          ],
+          "prior_state_items": 0,
+          "actual_serialized_bytes": 14624,
+          "scope": "installed-client loopback serialization only; server internals unobserved"
+        },
+        "real_model_calls": 0,
+        "observation": {
+          "method_counts": {
+            "other": 8,
+            "item/started": 1,
+            "item/completed": 1,
+            "error": 1
+          },
+          "item_counts": {
+            "userMessage": 2
+          },
+          "server_error_codes": [
+            "other"
+          ],
+          "turn_statuses": []
+        }
+      },
+      {
+        "case": "missing_usage",
+        "accepted": false,
+        "reason": {
+          "reason_code": "one_generation_guard_absent"
+        },
+        "http_requests": 1,
+        "audit": {
+          "model": "gpt-5.6-luna",
+          "effort": "low",
+          "registry_sha256": "2286c3f27f478c822a65fb9b3c668b6b11cd64ebc79b5be88e5c1cce3f13ad04",
+          "visible_messages": 5,
+          "namespace_sha256": "4f732d668195449da0c12a31b44f961370abf1a7a850b648381c2d1dbd3ebb82",
+          "declared_helpers": [
+            "list_mcp_resource_templates",
+            "list_mcp_resources",
+            "read_mcp_resource"
+          ],
+          "prior_state_items": 0,
+          "actual_serialized_bytes": 14624,
+          "scope": "installed-client loopback serialization only; server internals unobserved"
+        },
+        "real_model_calls": 0,
+        "observation": {
+          "method_counts": {
+            "other": 8,
+            "item/started": 2,
+            "item/completed": 2,
+            "turn/completed": 1
+          },
+          "item_counts": {
+            "userMessage": 2,
+            "agentMessage": 2
+          },
+          "server_error_codes": [],
+          "turn_statuses": [
+            "completed"
+          ]
+        }
+      },
+      {
+        "case": "duplicate",
+        "accepted": false,
+        "reason": {
+          "reason_code": "single_answer_and_usage_required"
+        },
+        "http_requests": 1,
+        "audit": {
+          "model": "gpt-5.6-luna",
+          "effort": "low",
+          "registry_sha256": "2286c3f27f478c822a65fb9b3c668b6b11cd64ebc79b5be88e5c1cce3f13ad04",
+          "visible_messages": 5,
+          "namespace_sha256": "4f732d668195449da0c12a31b44f961370abf1a7a850b648381c2d1dbd3ebb82",
+          "declared_helpers": [
+            "list_mcp_resource_templates",
+            "list_mcp_resources",
+            "read_mcp_resource"
+          ],
+          "prior_state_items": 0,
+          "actual_serialized_bytes": 14624,
+          "scope": "installed-client loopback serialization only; server internals unobserved"
+        },
+        "real_model_calls": 0,
+        "observation": {
+          "method_counts": {
+            "other": 8,
+            "item/started": 3,
+            "item/completed": 3,
+            "thread/tokenUsage/updated": 1,
+            "error": 1,
+            "turn/completed": 1
+          },
+          "item_counts": {
+            "userMessage": 2,
+            "agentMessage": 4
+          },
+          "server_error_codes": [
+            "sessionBudgetExceeded"
+          ],
+          "turn_statuses": [
+            "failed"
+          ]
+        }
+      },
+      {
+        "case": "tool",
+        "accepted": false,
+        "reason": {
+          "reason_code": "tool_or_external_information_attempt"
+        },
+        "http_requests": 1,
+        "audit": {
+          "model": "gpt-5.6-luna",
+          "effort": "low",
+          "registry_sha256": "2286c3f27f478c822a65fb9b3c668b6b11cd64ebc79b5be88e5c1cce3f13ad04",
+          "visible_messages": 5,
+          "namespace_sha256": "4f732d668195449da0c12a31b44f961370abf1a7a850b648381c2d1dbd3ebb82",
+          "declared_helpers": [
+            "list_mcp_resource_templates",
+            "list_mcp_resources",
+            "read_mcp_resource"
+          ],
+          "prior_state_items": 0,
+          "actual_serialized_bytes": 14624,
+          "scope": "installed-client loopback serialization only; server internals unobserved"
+        },
+        "real_model_calls": 0,
+        "observation": {
+          "method_counts": {
+            "other": 8,
+            "item/started": 2,
+            "item/completed": 2,
+            "thread/tokenUsage/updated": 1,
+            "error": 1,
+            "turn/completed": 1
+          },
+          "item_counts": {
+            "userMessage": 2,
+            "mcpToolCall": 2
+          },
+          "server_error_codes": [
+            "sessionBudgetExceeded"
+          ],
+          "turn_statuses": [
+            "failed"
+          ]
+        }
+      }
+    ],
+    "audit_passed": true,
+    "immutable_model_revision": null,
+    "real_model_calls": 0
+  },
+  "source_bindings": {
+    "experiments/dependency_memory/__init__.py": "e333cbd25bfa680e3a902a026d94a24aeea305f78b75019b071203165e6924e2",
+    "experiments/dependency_memory/dependency_slice/__init__.py": "500f31f5981d167787450ff95dad7080da22c645a2da8c5ddd742143109d33d6",
+    "experiments/dependency_memory/dependency_slice/analysis.py": "3933aee22d9758eb36876f0e658948bd0c3014e4195ce9174e74d013b593325d",
+    "experiments/dependency_memory/dependency_slice/runtime.py": "fa40c0edaaef98abf5aa037d72164024af815426d0971af0a4ff96223d9aad60",
+    "experiments/dependency_memory/dependency_slice/selector.py": "61271ce658f88a425e10ab74953ee4bdd87a75ff16d17333d001b7963e7fb7c3",
+    "experiments/dependency_memory/dependency_slice/study.py": "8e4da9758aa5ea3adf53abd064cf8863535189d65a881466e8a6b2b6a7470866",
+    "experiments/dependency_memory/dependency_slice/tasks.py": "3264006d04faad7fb9f6662d3f6224054d66883b11d2561c5da4bd24bc5f4ffe",
+    "experiments/dependency_memory/inspectable_explanation/__init__.py": "b58c3a7316e3367bc67eba626785419b854000b9a6fea65057c320476f51f3f9",
+    "experiments/dependency_memory/inspectable_explanation/analysis.py": "5ef24b8ceb298265ef327d60a38a0f885c4d52462e53cd512da111d1c551b0e0",
+    "experiments/dependency_memory/inspectable_explanation/tasks.py": "f1ef13671400bfb413a534ce001bb1a44e9e82974308e21799161d9fdb0d86bf",
+    "experiments/dependency_memory/inspectable_math_batch/__init__.py": "08e8ef24f556816b91cf4da3d478a430233a7a1bbef7b853e6c6c5e23fe2aec2",
+    "experiments/dependency_memory/inspectable_math_batch/analysis.py": "cc519d67fe0d339115250706f7b2c502cb6d0412f4ca837d1d0f47fe5dd95afa",
+    "experiments/dependency_memory/inspectable_math_batch/batch.py": "d15c8fbc7b45ea74dd76a3322779a6411bdae97b4672c2f578699c89b89180ba",
+    "experiments/dependency_memory/inspectable_math_batch/tasks.py": "1d58e6813e79094be861996a6eed81e4e9d33bc631d39bdb4dbd460acf3bb91d",
+    "experiments/dependency_memory/inspectable_repair/__init__.py": "b7513963468491c0a358d7a46d70bb5fa555496e6a4d8e92cbbac63215addab8",
+    "experiments/dependency_memory/inspectable_repair/client.py": "130c9687adc45f7608ac0bffa8c30044a0049770e1741ddb29f5908792beca07",
+    "experiments/dependency_memory/inspectable_repair/math_audit.py": "e4d09fdb7419cda583d31e6a16b9593761a3f3106a75732fd7b035087ae0c954",
+    "experiments/dependency_memory/inspectable_repair/math_tasks.py": "de364a7f950e4e2a6046cfd7e987d4592985b0b9fadb1ded51100b1c84e60ea7",
+    "experiments/dependency_memory/inspectable_repair/runner.py": "ccc3b5a61a8109bca5cb75a0886a26ccb19ec9b5b3a713784edf1ca80e3cb283",
+    "experiments/dependency_memory/inspectable_repair/tasks.py": "acbebeeaab51af517928a30946b6dae258716784e78105cc98bd19696ab760cf",
+    "experiments/dependency_memory/natural_derivation/__init__.py": "5d7679f4ad77b1b66a85b06e318fdae439f23e2b072853d7927f80e3da63a245",
+    "experiments/dependency_memory/natural_derivation/continuation.py": "9bd91815d59f293cc8233044247ddaf913d1a7317f85361dfa12d034f4fe7035",
+    "experiments/dependency_memory/natural_derivation/screen.py": "d45bc39bd3162170e9f89971eb5da97b2f003436f3077934636db8a96f05a0ed",
+    "experiments/dependency_memory/natural_derivation/study.py": "7595f7929a33f0cdfbd2afbaa9714bb450606ec7a55eda2dac18b3b0ff751684",
+    "experiments/dependency_memory/natural_derivation/tasks.py": "d8878965f9fc18133fed618c6ccb2247d5789ac677587cb2c54cd1a0dfe9a936",
+    "experiments/dependency_memory/rollback_challenge_v6/__init__.py": "360ad803466ef9f82efe8de315ad37d07748cba15712b68cff5696cb6c5ef399",
+    "experiments/dependency_memory/rollback_challenge_v6/common.py": "33f3dfb71097d3241e38904c61c6be207d0462781cddb4036e7005013e304029",
+    "experiments/dependency_memory/rollback_checkpoint_v7/__init__.py": "5bfa7b885f1dcb1ba6ea43b958460b60d81b4c723323ef9f5deb4b60f4f0e89c",
+    "experiments/dependency_memory/rollback_checkpoint_v7/client.py": "873fae8f14be1948ab5a9d2a4d5972fb7e9e2129ac33ee4e00175b79c9c3b52d",
+    "experiments/dependency_memory/rollback_checkpoint_v7/common.py": "32d152ce17b8b8b378c59abb8267fc2e5d0616b230b4773e3973a988da3c3f6d",
+    "experiments/dependency_memory/rollback_development_v5/__init__.py": "fc446eaed526600b571206a8dd2eb42e3ac95659d57d1951bdf06d7839265f7d",
+    "experiments/dependency_memory/rollback_development_v5/common.py": "cd2249f7b8af36142fe28c7a987510b27b4d65a8b92694c8529b911099cd5e96",
+    "experiments/dependency_memory/rollback_math_followup_v4/__init__.py": "493b1998b263738e891bd2dbb2c96873f4a608358fcb10fdb6079fcd965eddf5",
+    "experiments/dependency_memory/rollback_math_followup_v4/observe.py": "a820ed2aee062dd0a128377e6928087925880c10758b88c24f1a6b4fb74ed1a0",
+    "experiments/dependency_memory/rollback_math_followup_v4/transport.py": "fa5c16ea16a6d6089453d28e77066b9c36871bc376f9219cd8fd73f9181aefad",
+    "experiments/dependency_memory/rollback_parallel_v8/__init__.py": "5bfa7b885f1dcb1ba6ea43b958460b60d81b4c723323ef9f5deb4b60f4f0e89c",
+    "experiments/dependency_memory/rollback_parallel_v8/transport.py": "1edc624f2ed84c954f50db713d8feae4c9461502c9f010d294a636db517394d7",
+    "experiments/dependency_memory/rollback_patch_v10/__init__.py": "78756dcce63c0491b03caa922da3b4846ca9c9c2a051331dad15096a65fa3021",
+    "experiments/dependency_memory/rollback_patch_v10/tasks.py": "4656330bb01c9a987a7f44bb49612e943f4536b2edea817ea9a78f51c4618ae1",
+    "experiments/dependency_memory/rollback_patch_v9/__init__.py": "8faf001ec01072752547977f5e59878e7273df7a7c47cbaad2b76723738c70af",
+    "experiments/dependency_memory/rollback_patch_v9/runtime.py": "d737fbc5d52e96d55c2edbba0fce8cf8c1cd3ad5ffa754865baca4ad2a98288f",
+    "experiments/dependency_memory/rollback_patch_v9/tasks.py": "4fb9704709050e64eeb574c298ff06f2472f5d6bf5d8181fdaab8da17c1913a2",
+    "experiments/dependency_memory/rollback_pilot/__init__.py": "c37807f2a4a7ff0c69581bc4bf28654bfa061f623945af516088dc31883fc89a",
+    "experiments/dependency_memory/rollback_pilot/accounting.py": "36ecf9a4ec9e2eaadd09075c682360865a5bb32fbd207a206b9ddb7ca13c0133",
+    "experiments/dependency_memory/rollback_pilot/code_runner.py": "0bd421bd924ae335a35df9ab436afa82b3a96d2b34559f9a019ae8e59c930859",
+    "experiments/dependency_memory/rollback_pilot/contexts.py": "f99c85314790d4d871b3f6d7936a97c55622343ef843f584fbd1d05a36803239",
+    "experiments/dependency_memory/rollback_pilot/grading.py": "d757122c6c0d68374dbf3750a73b51da4e0c00a930f7439381f90f3864e1a75a",
+    "experiments/dependency_memory/rollback_pilot/records.py": "19790ece52e196e2a80028dda9f92590f4c399142b95945baaa0e6bedb2bf473",
+    "experiments/dependency_memory/rollback_pilot/subscription/__init__.py": "618de262fb1816c70192b1c80876b1f209c6d143410eea8725c5734ff6950bf1",
+    "experiments/dependency_memory/rollback_pilot/subscription/accounting.py": "0028f616a2070028cf9c5473c861d774233e25bf0a3466407d74d66a682c3abc",
+    "experiments/dependency_memory/rollback_pilot/subscription/process.py": "c678da37f4c3b68f523ae0946b29f095a11d486ccb06b89819c9ba7333aa8565",
+    "experiments/dependency_memory/rollback_pilot/subscription/profile.py": "213b82c54b33b1d40e2a30dcd168e95a4572a08a4adf6ddfb2911dc2e066a023",
+    "experiments/dependency_memory/rollback_pilot/subscription/transport.py": "ddcf6acb23c2c02dd3a76634307f5699f415b9cb1a2a4760bc72a7a9668c6f46",
+    "experiments/dependency_memory/rollback_pilot/transport.py": "5d53d8dd1f249150ef08062903c83fae2c6e5640831fc7aba28862e562c3b618",
+    "experiments/dependency_memory/verified_context/__init__.py": "507236bd58e3566a3a951d1c58ca75cf849e4f01c277b1e293c09360d895b3a6",
+    "experiments/dependency_memory/verified_context/probe.py": "1bd332e7104749c17dfb98cc9c067f81db2a79bba92e9393c17497265252acb5",
+    "experiments/dependency_memory/verified_context/PROTOCOL.md": "1d9b5fdc89a653b7c48629e0b3268a67c7f778ffa5155f3b79e9e0cad5c2cd81",
+    "experiments/dependency_memory/verified_context/test_probe.py": "d03fdb06b91925fe7b05d8af9115542426939e12d389ba85e5a267fe54548a75",
+    "experiments/dependency_memory/verified_context/__main__.py": "d6afd1f3673bcc1212a4aec6e554ad1433c1f7aa9cad76df83daaebcc2a3be61"
+  },
+  "protocol": "# Public-verifier source-context recovery — October 23, 2026\n\nThis is a **posthoc exploratory** follow-up to the failed source-context\ncalibration. Its 32 original requests are a shared observed prefix, not new\nprospective trials. All eight public failures are already known, as are their\nprivate scores. Selection and future stopping nevertheless use only public\nverification. No result here can reopen the 256 gated-off reserved requests,\nestablish noninferiority, or finish the standing practical-usefulness goal.\n\nFreeze this controller, the original manifest, all 32 original receipts, the\nindependent public audit, the exact eight eligible trajectories and order before\nnew generation. Seed 2026102303 orders eligible trajectories. Continue both\noriginal conditions symmetrically: full first then full repair, or sliced first\nthen full repair. Count **all 32 prefix requests plus every new request** in\nwhole-policy quality and token accounting, retaining all 16 paired tasks.\nThe original failed one-attempt result remains authoritative for that protocol.\n\nEach original public failure permits at most **two additional generations**\n(steps 2 and 3), so at most **16 new admissions**, and at most 48 including the\nobserved prefix. Stop a trajectory at public pass, unknown reply, the third\nattempt, or a request exceeding 32,768 UTF-8 bytes. Never shorten requirements,\ndrop checks, retry an admitted identity, or restart a started phase. This small\nprobe uses one model worker and the inherited maximum four grading containers.\n\nFor each repair, provide full **current** rules.py, immutable engine, complete\nrequested-feature contracts, original two public examples, the same two-factory\nedit allowlist and one public checker counterexample. For JSON mismatches,\nproject the first mismatched feature in the first failing public case, retaining\nits exact input, expected and observed values. Otherwise expose only public\nstatus and bounded checker detail. A syntactically accepted patch becomes the\nnext artifact, preserving partial progress; invalid or oversized patches leave\nthe previous artifact. Do not pass prior explanation text, private tests,\nreference source, oracle metadata, opaque reasoning state or session history.\n\nThe six public joint cases choose whether another repair runs. All 24 original\nchecks independently measure artifact quality in the pinned Docker runtime;\nprivate scores never select an action, change context, or stop a trajectory.\nA public pass with a private failure stays a terminal failure. Containers have\nno network, host mounts or host execution; batching and intra-batch state access\nare exactly those declared in the parent protocol. The host parses AST/text\nonly. Candidate file/answer limits remain 32,768/24,576 bytes.\n\nUse the same user-selected GPT-5.6 Luna low subscription adapter and checked\nclient/config/global-instruction hashes. No API key, model fallback or billing\nroute is introduced. Each call starts a fresh ephemeral app-server thread and\nempty scratch with the parent's audited disabled tools/MCP/apps/memory/env.\nProvider weights, sampling seed and actual subscription debit are unavailable.\nCatalog access alone is not inference entitlement; the 32 parent replies are\nobserved inference access for those requests. Calls recheck quota/account and\npinned client configuration. The 180-second collection limit is not a hard\noutput-token cap. No request or stream retry.\n\nDurably journal admission before dispatch, save a received raw reply before\ngrading, then save the immutable final receipt. A narrow empty account/read\n-32603 or declared appserver timeout stays unknown and ends that trajectory;\nunrelated trajectories may proceed until ten cumulative unknowns. All other\ntransport/auth/source/isolation errors and any grader infrastructure error\nstop new admissions. Preserve known reply usage if grading fails. A started\nphase cannot be restarted. Verify all receipt hashes and isolated replay.\n\nReport final public and private scores, every trajectory and attempt, invalids,\nunknowns, unsent dispositions, full input/cached/output/reasoning counters,\naggregate and median paired total-token ratios, uncached-input-plus-output,\ngeneration/grading/controller time and all 32 shared prefix costs. Cached input\nand reasoning are subsets and are not added twice. Unknown token costs remain\nunknown. No inferential passing gate or equivalence claim is assigned to this\nposthoc recovery probe. Any promising outcome requires a new prospective\nallocation and actual repository tasks before a practical-usefulness claim.\n"
+}

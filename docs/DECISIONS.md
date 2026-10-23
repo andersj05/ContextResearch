@@ -24,6 +24,14 @@ establishing quality or token savings. Before any model call, isolated checking
 also reveals 71 oversized suites. Preserve the first prepared bundle and reuse
 its exact 144 tasks in a separate bounded-batch version; drop no checks.
 
+The completed calibration returns 12/16 repairs per arm and a 20.1% total-token
+cut, but three full-only outcomes fail the frozen <=2 limit. Keep the original
+analysis, every request/reply and all 256 unperformed reserved dispositions.
+Independent replay and a posthoc public-check audit detect all eight failed
+submissions. This audit motivates a separate recovery probe using only public
+failures/counterexamples and current source. Any recovery result is exploratory;
+it cannot reopen the failed confirmation or establish prospective usefulness.
+
 ## October 19, 2026 — User-requested natural derivation follow-up
 
 The user asks whether the authored derivation effect holds on naturally

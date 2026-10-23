@@ -1,17 +1,18 @@
 # Current research status
 
 October 23 active goal: continue testing toward an actually useful improvement.
-The [source-context development candidate](../experiments/dependency_memory/results/dependency_slice_v2_2026-10-23/README.md)
-freezes 16 calibration plus 128 reserved code-repair tasks, two conditions,
-288 possible admissions and one attempt per condition. Fourteen offline
-invariants pass; all 144 references pass and all 144 defective bases fail in
-the isolated grader, with **zero new
-model generations so far**. A real-file byte profile improves from 71/1,790
-to 556/1,790 contexts achieving >=30% source reduction; this is not a model
-quality/token result. An oversized pre-live checker suite is preserved and
-corrected by bounded grouping with the exact same tasks. Passing this authored
-screen alone will not finish the standing goal: real-repository repair evidence
-and a usable tool remain required. Prior allocations are closed.
+The [source-context calibration](../experiments/dependency_memory/results/dependency_slice_v2_2026-10-23/README.md)
+received all **32 replies**: full and slice each repair **12/16** projects.
+Slice uses **20.1% fewer total tokens** and 24.7% fewer uncached-input-plus-output
+tokens, but three full-only successes exceed the frozen limit of two. The
+calibration gate **fails**; all 256 reserved requests remain unperformed.
+Independent isolated replay confirms every grade. Public tests detect all eight
+failed submissions, motivating a separately frozen exploratory recovery probe.
+This is an authored development result, without a causal regression, novelty,
+native-compaction or practical-usefulness claim. A usable tool and prospective
+real-repository repair evidence remain required. Offline checks cover 1,133
+unique IDs (1,119 passes, 14 skips after an exact socket-only recheck); the full
+scientific validator passes. Prior allocations stay closed.
 
 October 19: the [fresh natural-derivation test](../experiments/dependency_memory/results/natural_derivation_continuation_2026-10-19/README.md)
 closes at 1,700 admissions, 1,699 replies and one preserved timeout after a

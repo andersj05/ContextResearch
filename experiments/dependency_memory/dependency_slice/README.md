@@ -17,9 +17,9 @@ Actual subscription debit/dollars remain unavailable.
 These are authored six-feature libraries with inherited business-rule,
 dependency, scheduling and routing semantics. Passing them alone does not
 finish the standing goal: actual repository repair tasks and a usable tool
-remain a subsequent gate. Model outcomes are currently unperformed.
+remain a subsequent gate. The calibration is complete and fails its frozen reliability gate; the reserved confirmation remains unperformed.
 
-## Current preparation
+## Results and preparation
 
 - [Development evidence](../results/dependency_slice_development_2026-10-23/README.md)
   retains the initial selector's poor real-file applicability and its revised
@@ -29,9 +29,13 @@ remain a subsequent gate. Model outcomes are currently unperformed.
 - The [current bundle](../results/dependency_slice_v2_2026-10-23/README.md)
   reuses exactly the same 144 tasks and bounds large test suites into contiguous
   groups. Every one of the 24 checks remains; no host candidate execution occurs.
-- Fourteen offline invariants pass. The six current subscription loopback
-  probes pass; first completed live inference will establish selected access
-  for that request. No API key or API billing route is introduced.
+- Calibration has 32/32 replies, 12/16 successes per condition and a 20.1%
+  total-token reduction. Three full-only successes fail the frozen <=2 gate;
+  256 reserved calls stay unperformed. All outputs replay independently.
+- A posthoc public-check audit detects all eight failed submissions. Recovery
+  remains a separate hypothesis. Fourteen focused invariants and six transport
+  probes pass; the real replies establish selected access for those requests.
+  No API key or API billing route is introduced.
 
 ## Reusable prototype
 

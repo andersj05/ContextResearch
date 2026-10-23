@@ -8,17 +8,33 @@ contracts remain authoritative. Summaries describe the dated study scope.
 Reported costs and counts are study-specific. These studies do not establish
 production or native-compaction gains. Missing answers remain missing.
 
+## verified-context-recovery
+
+**Public-verifier source-context recovery** — 2026-10-23 · prepared
+
+Frozen posthoc follow-up binds all32 original source-context calibration replies and eight public failures. At most two full-current-source repairs per failure (16 new admissions), with all32 prefix costs included. Seven offline invariants pass. Zero new model calls at preparation.
+
+**Limits:** Posthoc exploratory selection after both public/private outcomes were observed. Public tests alone control repair/stopping; reserved checks only score. Cannot reopen failed parent confirmation or establish equivalence or actual repository usefulness. Same selected GPT-5.6 Luna low subscription; debit and server revision unavailable.
+
+Read first: [experiments/dependency_memory/verified_context/README.md](../dependency_memory/verified_context/README.md); [experiments/dependency_memory/results/verified_context_2026-10-23/README.md](../dependency_memory/results/verified_context_2026-10-23/README.md).
+
+Implementation: [experiments/dependency_memory/verified_context](../dependency_memory/verified_context).
+
+Protocol: [experiments/dependency_memory/verified_context/PROTOCOL.md](../dependency_memory/verified_context/PROTOCOL.md).
+
+Saved results: [experiments/dependency_memory/results/verified_context_2026-10-23](../dependency_memory/results/verified_context_2026-10-23).
+
 ## dependency-source-context
 
-**Dependency source-context retrieval development** — 2026-10-23 · prepared
+**Dependency source-context retrieval development** — 2026-10-23 · completed
 
-Frozen 16 calibration and 128 reserved repair tasks, two context conditions and 288 possible admissions. All 144 reference projects pass and all 144 defective bases fail isolated validation; 14 focused invariants and six transport probes pass. Zero model generations so far. A real-file byte profile improves from 71/1790 to 556/1790 contexts with at least 30% reduction; this is not a model/token result.
+Calibration32/32 replies: full12/16,slice12/16; total tokens141223 vs112895 (20.06% lower), uncached input+output132519 vs99839 (24.66% lower). Three full-only outcomes fail the frozen <=2 limit; all256 reserved requests remain unperformed. Independent reconstruction/replay confirms every grade; public tests detect all8 failed submissions (posthoc diagnostic).
 
-**Limits:** Standard file-local source selection, not novelty or a native-harness comparison. Four related authored library templates; dynamic fallback retained. A pre-live oversized-input failure is preserved and the exact 144 tasks reused with bounded groups. Passing this screen alone does not finish the goal: actual repository repair evidence and a usable tool remain required. Catalog listing is not inference access; actual subscription debit and server revision unavailable.
+**Limits:** Authored libraries from four related templates, not natural code failures or prospective real-repository evidence. Calibration gate FAILED despite a token saving; no equivalence, causal regression, novelty, native-harness or practical-usefulness claim. Full archive still exists. Actual subscription debit/server revision unavailable. Recovery is an unperformed hypothesis.
 
 Read first: [experiments/dependency_memory/dependency_slice/README.md](../dependency_memory/dependency_slice/README.md); [experiments/dependency_memory/results/dependency_slice_v2_2026-10-23/README.md](../dependency_memory/results/dependency_slice_v2_2026-10-23/README.md); [experiments/dependency_memory/results/dependency_slice_development_2026-10-23/README.md](../dependency_memory/results/dependency_slice_development_2026-10-23/README.md); [experiments/dependency_memory/results/dependency_slice_2026-10-23/README.md](../dependency_memory/results/dependency_slice_2026-10-23/README.md).
 
-Implementation: [experiments/dependency_memory/dependency_slice](../dependency_memory/dependency_slice); [scripts/source_context.py](../../scripts/source_context.py); [scripts/profile_source_context.py](../../scripts/profile_source_context.py).
+Implementation: [experiments/dependency_memory/dependency_slice](../dependency_memory/dependency_slice); [scripts/source_context.py](../../scripts/source_context.py); [scripts/profile_source_context.py](../../scripts/profile_source_context.py); [scripts/audit_source_context_calibration.py](../../scripts/audit_source_context_calibration.py).
 
 Protocol: [experiments/dependency_memory/dependency_slice/PROTOCOL.md](../dependency_memory/dependency_slice/PROTOCOL.md).
 
