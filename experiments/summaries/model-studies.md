@@ -8,6 +8,22 @@ contracts remain authoritative. Summaries describe the dated study scope.
 Reported costs and counts are study-specific. These studies do not establish
 production or native-compaction gains. Missing answers remain missing.
 
+## dependency-source-context
+
+**Dependency source-context retrieval development** — 2026-10-23 · prepared
+
+Frozen 16 calibration and 128 reserved repair tasks, two context conditions and 288 possible admissions. All 144 reference projects pass and all 144 defective bases fail isolated validation; 14 focused invariants and six transport probes pass. Zero model generations so far. A real-file byte profile improves from 71/1790 to 556/1790 contexts with at least 30% reduction; this is not a model/token result.
+
+**Limits:** Standard file-local source selection, not novelty or a native-harness comparison. Four related authored library templates; dynamic fallback retained. A pre-live oversized-input failure is preserved and the exact 144 tasks reused with bounded groups. Passing this screen alone does not finish the goal: actual repository repair evidence and a usable tool remain required. Catalog listing is not inference access; actual subscription debit and server revision unavailable.
+
+Read first: [experiments/dependency_memory/dependency_slice/README.md](../dependency_memory/dependency_slice/README.md); [experiments/dependency_memory/results/dependency_slice_v2_2026-10-23/README.md](../dependency_memory/results/dependency_slice_v2_2026-10-23/README.md); [experiments/dependency_memory/results/dependency_slice_development_2026-10-23/README.md](../dependency_memory/results/dependency_slice_development_2026-10-23/README.md); [experiments/dependency_memory/results/dependency_slice_2026-10-23/README.md](../dependency_memory/results/dependency_slice_2026-10-23/README.md).
+
+Implementation: [experiments/dependency_memory/dependency_slice](../dependency_memory/dependency_slice); [scripts/source_context.py](../../scripts/source_context.py); [scripts/profile_source_context.py](../../scripts/profile_source_context.py).
+
+Protocol: [experiments/dependency_memory/dependency_slice/PROTOCOL.md](../dependency_memory/dependency_slice/PROTOCOL.md).
+
+Saved results: [experiments/dependency_memory/results/dependency_slice_2026-10-23](../dependency_memory/results/dependency_slice_2026-10-23); [experiments/dependency_memory/results/dependency_slice_v2_2026-10-23](../dependency_memory/results/dependency_slice_v2_2026-10-23); [experiments/dependency_memory/results/dependency_slice_development_2026-10-23](../dependency_memory/results/dependency_slice_development_2026-10-23).
+
 ## natural-derivation
 
 **Fresh natural derivation-error follow-up** — 2026-10-19 · closed-with-gaps

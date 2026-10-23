@@ -1,5 +1,18 @@
 # Current research status
 
+October 23 active goal: continue testing toward an actually useful improvement.
+The [source-context development candidate](../experiments/dependency_memory/results/dependency_slice_v2_2026-10-23/README.md)
+freezes 16 calibration plus 128 reserved code-repair tasks, two conditions,
+288 possible admissions and one attempt per condition. Fourteen offline
+invariants pass; all 144 references pass and all 144 defective bases fail in
+the isolated grader, with **zero new
+model generations so far**. A real-file byte profile improves from 71/1,790
+to 556/1,790 contexts achieving >=30% source reduction; this is not a model
+quality/token result. An oversized pre-live checker suite is preserved and
+corrected by bounded grouping with the exact same tasks. Passing this authored
+screen alone will not finish the standing goal: real-repository repair evidence
+and a usable tool remain required. Prior allocations are closed.
+
 October 19: the [fresh natural-derivation test](../experiments/dependency_memory/results/natural_derivation_continuation_2026-10-19/README.md)
 closes at 1,700 admissions, 1,699 replies and one preserved timeout after a
 documented continuation of never-admitted work. Genuine local errors score

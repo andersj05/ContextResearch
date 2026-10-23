@@ -2,6 +2,28 @@
 
 These entries record the working interpretation of the discussion. Dates identify when a direction was adopted or documented, not an experimental result.
 
+## October 23, 2026 — Standing goal of practical usefulness
+
+The user asks to keep running new tests until something actually useful is
+found. Do not reopen completed counting/derivation allocations or treat a
+small favorable subgroup as success. Keep the selected GPT-5.6 Luna low
+subscription route and existing authorization; do not introduce an API billing
+route. The next [candidate](../experiments/dependency_memory/dependency_slice/PROTOCOL.md)
+compares full current source with standard file-local dependency context on
+one-attempt executable repairs. Freeze 16 calibration and 128 reserved tasks,
+all masks, order, code, success/cost gates and a 288-admission ceiling before
+model generation. Include dynamic full-source fallback, cached-token controls,
+all outcomes and independent replay. It is an authored development screen,
+not novelty, native compaction or deployed improvement. A subsequent actual
+repository-task gate and usable tool remain required for the standing goal.
+
+An offline applicability screen rejects the first selector as too narrow
+(71/1,790 contexts with >=30% byte reduction). Its code/profile are retained;
+the revised selector reaches 556/1,790 on the same file/root basis, without
+establishing quality or token savings. Before any model call, isolated checking
+also reveals 71 oversized suites. Preserve the first prepared bundle and reuse
+its exact 144 tasks in a separate bounded-batch version; drop no checks.
+
 ## October 19, 2026 — User-requested natural derivation follow-up
 
 The user asks whether the authored derivation effect holds on naturally

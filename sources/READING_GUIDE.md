@@ -1,5 +1,13 @@
 # Focused reading guide
 
+October 23 transport review: the official [plan app-server guide](https://developers.openai.com/siwc/token-sharing-open-source/codex-app-server)
+and [preview limitations](https://developers.openai.com/siwc/token-sharing-open-source/preview-limitations)
+were read for catalog-versus-inference access and local history under `store:false`
+(`openai-plan-appserver2026`, `openai-plan-limits2026`). This is a bounded
+configuration review for the new source-context study, not an account inference
+entitlement check, server-internals audit, API-key setup or scientific claim
+upgrade. The installed client's fresh loopback probes are separate local evidence.
+
 October 19 access refresh: the official [ChatGPT and Codex changelog](https://learn.chatgpt.com/docs/changelog)
 was read for its GPT-5.5 retirement entry (October 14, 2026, 19:00 UTC for Codex
 with ChatGPT sign-in). The [GPT-5.5 API model page](https://developers.openai.com/api/docs/models/gpt-5.5)
