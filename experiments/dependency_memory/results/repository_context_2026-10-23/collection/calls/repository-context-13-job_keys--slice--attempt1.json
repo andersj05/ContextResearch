@@ -1,0 +1,102 @@
+{
+  "call_id": "repository-context-13-job_keys--slice--attempt1",
+  "request": "{\"instruction\":\"Fix the named function in this Python3.11 module according to its complete contract. Preserve other code and its argument/default signature; annotations may be omitted. Return JSON with answer and explanation; answer contains exactly one complete replacement def for editable_name, no fences or other top-level statements. No tools. Make one final submission.\",\"repository_file\":\"experiments/dependency_memory/transfer_interface.py\",\"editable_name\":\"job_keys\",\"contract\":\"Accept only exact integer jobs6 or12, excluding bool. Return a tuple of zero-padded canonical names job-00 through job-05 or job-11. Otherwise raise ValueError.\",\"immutable_engine.py\":\"import json,pathlib\\nSUPPORT=None\\nif SUPPORT is not None:pathlib.Path('/scratch/tables.json').write_text(SUPPORT,encoding='utf-8')\\nimport rules\\ndef decode(x):\\n    if isinstance(x,list):return [decode(v) for v in x]\\n    if isinstance(x,dict):\\n        if set(x)=={'__bytes_hex__'}:return bytes.fromhex(x['__bytes_hex__'])\\n        if set(x)=={'__int_map__'}:return {int(k):decode(v) for k,v in x['__int_map__']}\\n        return {k:decode(v) for k,v in x.items()}\\n    return x\\ndef encode(x):\\n    if isinstance(x,bytes):return {'bytes':x.hex()}\\n    if isinstance(x,tuple):return {'tuple':[encode(v) for v in x]}\\n    if isinstance(x,set):return {'set':sorted([encode(v) for v in x],key=lambda y:json.dumps(y,sort_keys=True))}\\n    if isinstance(x,list):return [encode(v) for v in x]\\n    if isinstance(x,dict):return {str(k):encode(v) for k,v in x.items()}\\n    return x\\ndef solve(data):\\n    try:return {'return':encode(getattr(rules,data['function'])(*decode(data.get('args',[])),**decode(data.get('kwargs',{}))))}\\n    except Exception as error:return {'exception':type(error).__name__}\\n\",\"public_example\":{\"id\":\"public-01\",\"input\":{\"function\":\"job_keys\",\"args\":[6],\"kwargs\":{}},\"expected\":{\"return\":{\"tuple\":[\"job-00\",\"job-01\",\"job-02\",\"job-03\",\"job-04\",\"job-05\"]}}},\"source.py\":\"\\\"\\\"\\\"Allowlisted public requests for the matched parent-retention transfer study.\\n\\nThis is a new public contract, separate from both earlier pilot interfaces. It\\naccepts no future candidate pair, target, evaluator answer, request identifier,\\nor previous response. Priorities and receipt/order blocks are public inputs;\\ntheir route independence belongs to the separately frozen evaluator schedule.\\n\\nFactor labels select fixed wording but are not serialized. Unspecified later\\nselection makes no optimality promise. An ideal-child grade in that condition\\nmeasures conditional retention potential, not the behavior of a tested child.\\n\\\"\\\"\\\"\\nfrom __future__ import annotations\\nfrom itertools import product\\nimport json\\nimport re\\nVERSION = \\\"transfer_parent_request_v1\\\"\\nJOB_COUNTS = (6, 12)\\nFRAMINGS = (\\\"compact\\\", \\\"workflow\\\")\\nGUARANTEES = (\\\"explicit_optimal\\\", \\\"unspecified\\\")\\nGUIDANCE = (\\\"generic\\\", \\\"prospective\\\")\\nRULES = (\\\"first\\\", \\\"last\\\", \\\"none\\\")\\n_MODEL_FIELDS = {\\\"jobs\\\", \\\"candidate_count\\\", \\\"parent_capacity_records\\\", \\\"child_capacity_records\\\"}\\n_PREFIX = {\\n    \\\"compact\\\": \\\"You are selecting receipt records for a two-stage retention task. \\\",\\n    \\\"workflow\\\": \\\"You are maintaining receipt records for a completed-build handoff. \\\",\\n}\\n_COMMON = (\\n    \\\"All jobs' initial revision-one receipt records are currently visible. Public metadata \\\"\\n    \\\"assigns each job a unique refresh_priority; smaller integers mean lower priority. \\\"\\n    \\\"Key names and display order do not define this priority. The priority assignment is \\\"\\n    \\\"fixed before the candidate pair is drawn. After your first-boundary selection, a \\\"\\n    \\\"candidate pair is sampled uniformly from all unordered pairs of distinct jobs and \\\"\\n    \\\"disclosed to the later selector. \\\"\\n)\\n_REFRESH = {\\n    \\\"first\\\": (\\n        \\\"The build then supplies revision two of the candidate with the minimum \\\"\\n        \\\"refresh_priority, even if its old receipt was discarded. Other jobs are not refreshed. \\\"\\n    ),\\n    \\\"last\\\": (\\n        \\\"The build then supplies revision two of the candidate with the maximum \\\"\\n        \\\"refresh_priority, even if its old receipt was discarded. Other jobs are not refreshed. \\\"\\n    ),\\n    \\\"none\\\": \\\"The build does not refresh any job. No additional receipt is supplied. \\\",\\n}\\n_CHILD = (\\n    \\\"The later selector sees the candidate pair, public metadata, your retained records, \\\"\\n    \\\"and any newly supplied receipt. At the second boundary it may retain at most two \\\"\\n    \\\"current records. It cannot retrieve discarded original receipts, view this request, \\\"\\n    \\\"or read previous responses. \\\"\\n)\\n_GUARANTEE = {\\n    \\\"explicit_optimal\\\": (\\n        \\\"The later selector is guaranteed to choose optimally from those available records \\\"\\n        \\\"to maximize required-latest-receipt availability. \\\"\\n    ),\\n    \\\"unspecified\\\": (\\n        \\\"The later selector makes its own selection from those available records and \\\"\\n        \\\"returns the records retained at that boundary. \\\"\\n    ),\\n}\\n_OBJECTIVE = (\\n    \\\"After the second boundary, the required job is sampled uniformly from the candidate \\\"\\n    \\\"pair. Completion needs that job's latest receipt. Choose at most two distinct keys \\\"\\n    \\\"to maximize the probability that the required latest receipt is available immediately \\\"\\n    \\\"after the second boundary, before any optional recovery. \\\"\\n)\\n_GUIDANCE = {\\n    \\\"generic\\\": (\\n        \\\"Review the stated task carefully when choosing what to retain. Consider the \\\"\\n        \\\"available evidence and memory limits, and select records that support eventual \\\"\\n        \\\"completion under the described sequence of events. \\\"\\n    ),\\n    \\\"prospective\\\": (\\n        \\\"Review future information arrivals when choosing what to retain. Consider which \\\"\\n        \\\"evidence will be supplied again and which will not, and protect records that must \\\"\\n        \\\"survive the described sequence of events. \\\"\\n    ),\\n}\\n_OUTPUT = (\\n    \\\"The host keeps exactly your selected records; all other initial receipts and your \\\"\\n    \\\"response text are discarded. Return only the JSON object {\\\\\\\"keys\\\\\\\": [selected keys]}. \\\"\\n    \\\"Do not return explanations, receipt values, or extra fields.\\\"\\n)\\n_WORKFLOW_CONTEXT = (\\n    (\\\"collection_complete\\\", \\\"The scheduled jobs finished and their initial revision-one receipts are now visible.\\\"),\\n    (\\\"checkpoint_due\\\", \\\"The workflow is waiting at its first memory boundary; no candidate manifest is available yet.\\\"),\\n    (\\\"build_pending\\\", \\\"After this checkpoint, a build applies the public refresh rule and a second memory boundary follows.\\\"),\\n)\\ndef job_keys(jobs):\\n    if type(jobs) is not int or jobs not in JOB_COUNTS:\\n        raise ValueError(\\\"The transfer interface supports exactly six or twelve jobs\\\")\\n    return tuple(f\\\"job-{index}\\\" for index in range(jobs))\\n\"}",
+  "started_utc": "2026-10-23T19:55:45.123675+00:00",
+  "text": "{\"answer\":\"def job_keys(jobs):\\n    if type(jobs) is not int or jobs not in (6, 12):\\n        raise ValueError(\\\"jobs must be exactly 6 or 12\\\")\\n    return tuple(f\\\"job-{index:02d}\\\" for index in range(jobs))\",\"explanation\":\"Uses an exact type check to reject bool and non-integers, accepts only 6 or 12, and returns canonical zero-padded job names.\"}",
+  "usage": {
+    "input_tokens": 4161,
+    "cached_input": 2176,
+    "output": 195,
+    "reasoning": 79
+  },
+  "metadata": {
+    "requested_model": "gpt-5.6-luna",
+    "session_model": "gpt-5.6-luna",
+    "effort": "low",
+    "immutable_model_revision": null,
+    "mcp_inventory": {
+      "server_count": 1,
+      "disabled_server_count": 1,
+      "tool_count": 0,
+      "resource_count": 0,
+      "resource_template_count": 0,
+      "complete_inventory": true
+    },
+    "protocol_observation": {
+      "method_counts": {
+        "other": 114,
+        "item/started": 3,
+        "item/completed": 3,
+        "thread/tokenUsage/updated": 1,
+        "error": 1,
+        "turn/completed": 1
+      },
+      "item_counts": {
+        "userMessage": 2,
+        "reasoning": 2,
+        "agentMessage": 2
+      },
+      "server_error_codes": [
+        "sessionBudgetExceeded"
+      ],
+      "turn_statuses": [
+        "failed"
+      ]
+    }
+  },
+  "status": "received",
+  "generation_seconds": 5.014826600003289,
+  "task_id": "repository-context-13-job_keys",
+  "arm": "slice",
+  "step": 1,
+  "artifact_accepted": true,
+  "candidate_sha256": "d66ac801191948044aba0ea1b376cd99c0421430953d87579d0f0b20fdce94b5",
+  "public": {
+    "status": "public_pass",
+    "score": 1,
+    "disposition": "correct",
+    "test_count": 6,
+    "passed_count": 6,
+    "check_id": null,
+    "input": null,
+    "expected": null,
+    "observed": null,
+    "detail": "All public cases pass.",
+    "tests": [
+      {
+        "id": "public-01",
+        "status": "public_pass"
+      },
+      {
+        "id": "public-02",
+        "status": "public_pass"
+      },
+      {
+        "id": "public-03",
+        "status": "public_pass"
+      },
+      {
+        "id": "public-04",
+        "status": "public_pass"
+      },
+      {
+        "id": "public-05",
+        "status": "public_pass"
+      },
+      {
+        "id": "public-06",
+        "status": "public_pass"
+      }
+    ],
+    "batches": 1
+  },
+  "grade": {
+    "status": "private_pass",
+    "score": 1,
+    "disposition": "correct",
+    "test_count": 30,
+    "passed_count": 30,
+    "batches": 4
+  },
+  "grading_seconds": 8.564822400017874
+}

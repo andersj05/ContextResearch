@@ -44,9 +44,12 @@ def export(output):
         calls=runner.receipts(folder/phase);analysis=runner.read(folder/phase/'analysis.json')
         refs={identity:{'path':(folder/phase/'calls'/(identity+'.json')).relative_to(ROOT).as_posix(),
             'sha256':digest((folder/phase/'calls'/(identity+'.json')).read_bytes())} for identity in calls}
+        audit_name='independent_replay.json' if name=='recovery' else 'independent_audit.json'
+        independent=runner.read(folder/phase/audit_name)
+        if independent.get('passed') is not True:raise ValueError('Independent replay required')
         groups[name]={'manifest_path':(folder/'manifest.json').relative_to(ROOT).as_posix(),
             'manifest_sha256':digest((folder/'manifest.json').read_bytes()),'model':manifest['model'],'effort':manifest['effort'],
-            'analysis':analysis,'verification':verified,'calls':calls,'receipts':refs}
+            'analysis':analysis,'verification':verified,'independent_audit':independent,'calls':calls,'receipts':refs}
         for identity,c in calls.items():
             if identity in physical:raise ValueError('Physical call counted twice')
             physical[identity]=c;sources[identity]=refs[identity]
@@ -59,6 +62,9 @@ def export(output):
         'limitations':'Authored library defects and controlled mutations in actual repository code, not natural production incidents; token volume is not dollars or actual subscription debit.'}
     output.mkdir(parents=True)
     runner.write_new(output/'all_results.json',data)
+    for name,folder,_,_ in specifications:
+        shutil.copyfile(folder/'manifest.json',output/(name+'_frozen_manifest.json'))
+        if digest((output/(name+'_frozen_manifest.json')).read_bytes())!=groups[name]['manifest_sha256']:raise ValueError('Frozen manifest copy differs')
     prior_hashes={}
     for name in ('natural-derivation-2026-10-19','inspectable-results-2026-10-19','inspectable-prior-review-2026-10-19'):
         source=ROOT/'build'/name
@@ -83,6 +89,8 @@ def export(output):
         f'<p>Fresh repository uncached input plus output: {r["uncached_input_plus_output"]["full"]:,} full / {r["uncached_input_plus_output"]["slice"]:,} slice ({pct(r["aggregate_uncached_input_plus_output_ratio"])} lower). Median paired total-token ratio: {r["median_paired_total_token_ratio"]}. Cached input and reasoning are subsets and are never added twice.</p>',
         f'<p>Physical calls in this goal: <b>{data["physical_admissions_new_goal"]} admissions, {data["received"]} replies, {data["unknown"]} unknowns</b>. Shared prefix counted once. Studies are not pooled into a quality effect.</p>',
         '<p><a href="all_results.json">Complete new results JSON</a> · <a href="natural-derivation-2026-10-19/index.html">All 1,700 natural-derivation admissions</a> · <a href="inspectable-results-2026-10-19/index.html">Every earlier pilot, repeated math test, natural-failure result and authored-frame probe</a> · <a href="inspectable-prior-review-2026-10-19/all_results.html">Earlier exact-response review</a></p>',
+        '<p>Frozen protocols, all cases and reference source: <a href="calibration_frozen_manifest.json">calibration and all unperformed tasks</a> · <a href="recovery_frozen_manifest.json">recovery allocation</a> · <a href="repository_frozen_manifest.json">32-function repository allocation</a>. Large optional JSON downloads.</p>',
+        '<h2>Reusable context tool</h2><p>From the repository, extract a named function and its local dependencies with the tested prototype:</p><pre>python scripts/source_context.py experiments/dependency_memory/rate_curve/polynomials.py evaluate</pre><p>It emits context text, source hash, byte counts and explicit fallback metadata. It keeps imports and module initialization, reads the full file to check revision, and does not retrieve imported implementations. Public verification and full-context escalation remain essential to the tested policy.</p>',
         '<h2>Fresh repository task results</h2><table><tr><th>Function task</th><th>Full score / attempts</th><th>Slice score / attempts</th><th>Full / slice tokens</th></tr>']
     for row in r['rows']:
         f,s=[row['conditions'][a] for a in ('full','slice')]
@@ -113,7 +121,7 @@ def export(output):
     audit={'passed':True,'created_utc':runner.now(),'new_model_calls':0,'physical_admissions':len(physical),
         'exact_requests_verified':len(physical),'exact_responses_verified':sum(c['status']=='received' for c in physical.values()),
         'exact_safe_metadata_verified':len(physical),'unperformed_requests':256,
-        'source_sha256':digest(Path(__file__).read_bytes()),'files':{n:digest((output/n).read_bytes()) for n in ('index.html','all_results.json')},
+        'source_sha256':digest(Path(__file__).read_bytes()),'files':{n:digest((output/n).read_bytes()) for n in ('index.html','all_results.json','calibration_frozen_manifest.json','recovery_frozen_manifest.json','repository_frozen_manifest.json')},
         'receipts':sources,'unchanged_prior_export_files':prior_hashes}
     runner.write_new(output/'audit.json',audit)
     return {k:v for k,v in audit.items() if k not in ('receipts','unchanged_prior_export_files')}

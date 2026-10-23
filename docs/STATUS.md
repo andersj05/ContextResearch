@@ -9,11 +9,15 @@ calibration gate **fails**; all 256 reserved requests remain unperformed.
 Independent replay confirms every grade. A separate
 [posthoc recovery probe](../experiments/dependency_memory/results/verified_context_2026-10-23/README.md)
 repairs all eight public failures in nine new calls; both policies finish 16/16
-with a 20.37% total-token reduction including all 32 prefix calls. A fresh
-[repository-function test](../experiments/dependency_memory/repository_context/PROTOCOL.md)
-is preparing 32 real functions with controlled bugs. This remains a scoped
-engineering candidate: no novelty, natural-production-bug, population-equivalence,
-native-compaction or monetary claim. The standing usefulness goal stays active.
+with a 20.37% total-token reduction including all 32 prefix calls. The fresh
+[repository-function test](../experiments/dependency_memory/results/repository_context_2026-10-23/README.md)
+finishes 67/67 replies: both policies 32/32, 12.99% fewer total tokens and 20.11%
+fewer uncached-input-plus-output tokens. Its frozen 15% aggregate-token gate
+**fails**. All 67 patches independently replay. An offline literal-constant
+refinement removes 7,906 additional source bytes on the same benchmark, with
+zero new model calls. The next practical question is whether independent
+repairs can share one request, separating batching from source selection.
+The goal remains active; prior gates and unperformed allocations stay closed.
 
 October 19: the [fresh natural-derivation test](../experiments/dependency_memory/results/natural_derivation_continuation_2026-10-19/README.md)
 closes at 1,700 admissions, 1,699 replies and one preserved timeout after a

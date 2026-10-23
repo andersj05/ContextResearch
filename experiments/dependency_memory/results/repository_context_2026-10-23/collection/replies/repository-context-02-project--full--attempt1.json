@@ -1,0 +1,52 @@
+{
+  "call_id": "repository-context-02-project--full--attempt1",
+  "request": "{\"instruction\":\"Fix the named function in this Python3.11 module according to its complete contract. Preserve other code and its argument/default signature; annotations may be omitted. Return JSON with answer and explanation; answer contains exactly one complete replacement def for editable_name, no fences or other top-level statements. No tools. Make one final submission.\",\"repository_file\":\"experiments/dependency_memory/scope_inference/codec.py\",\"editable_name\":\"project\",\"contract\":\"Apply the validated projection DSL: $ value keeps the whole object. Value paths copy complete subtrees; presence-only leaves become True. Recurse only along declared paths; scalar nodes are copied. A declared nonempty object with source content but no retained children gets MARKER=True. Do not mutate either argument.\",\"immutable_engine.py\":\"import json,pathlib\\nSUPPORT=None\\nif SUPPORT is not None:pathlib.Path('/scratch/tables.json').write_text(SUPPORT,encoding='utf-8')\\nimport rules\\ndef decode(x):\\n    if isinstance(x,list):return [decode(v) for v in x]\\n    if isinstance(x,dict):\\n        if set(x)=={'__bytes_hex__'}:return bytes.fromhex(x['__bytes_hex__'])\\n        if set(x)=={'__int_map__'}:return {int(k):decode(v) for k,v in x['__int_map__']}\\n        return {k:decode(v) for k,v in x.items()}\\n    return x\\ndef encode(x):\\n    if isinstance(x,bytes):return {'bytes':x.hex()}\\n    if isinstance(x,tuple):return {'tuple':[encode(v) for v in x]}\\n    if isinstance(x,set):return {'set':sorted([encode(v) for v in x],key=lambda y:json.dumps(y,sort_keys=True))}\\n    if isinstance(x,list):return [encode(v) for v in x]\\n    if isinstance(x,dict):return {str(k):encode(v) for k,v in x.items()}\\n    return x\\ndef solve(data):\\n    try:return {'return':encode(getattr(rules,data['function'])(*decode(data.get('args',[])),**decode(data.get('kwargs',{}))))}\\n    except Exception as error:return {'exception':type(error).__name__}\\n\",\"public_example\":{\"id\":\"public-01\",\"input\":{\"function\":\"project\",\"args\":[{\"a\":{\"b\":0,\"keep\":1},\"z\":0,\"c\":{\"secret\":0},\"other\":0},{\"value_paths\":[\"$\"],\"presence_paths\":[],\"nonempty_paths\":[]}],\"kwargs\":{}},\"expected\":{\"return\":{\"a\":{\"b\":0,\"keep\":1},\"z\":0,\"c\":{\"secret\":0},\"other\":0}}},\"source.py\":\"\\\"\\\"\\\"Pure projection DSL: no filesystem, model, evaluator, or generated-code execution.\\\"\\\"\\\"\\nimport ast\\nfrom copy import deepcopy\\nimport json\\nimport re\\n\\nMARKER = \\\"_scope_nonempty\\\"\\nFIELDS = (\\\"value_paths\\\", \\\"presence_paths\\\", \\\"nonempty_paths\\\")\\nPARENT_CAP, CHILD_CAP = 4096, 1536\\n\\n\\ndef wire(value):\\n    return json.dumps(value, sort_keys=True, separators=(\\\",\\\", \\\":\\\"), ensure_ascii=False, allow_nan=False).encode(\\\"utf-8\\\")\\n\\n\\ndef validate(contract):\\n    if not isinstance(contract, dict) or set(contract) != set(FIELDS):\\n        raise ValueError(\\\"Unknown projection contract\\\")\\n    for field in FIELDS:\\n        paths = contract[field]\\n        if (not isinstance(paths, list) or len(paths) > 40\\n                or any(not isinstance(p, str) or len(p) > 160 or MARKER in p.split(\\\".\\\")\\n                       or not (p == \\\"$\\\" and field == \\\"value_paths\\\" or re.fullmatch(r\\\"[A-Za-z_][A-Za-z_0-9]*(\\\\.[A-Za-z_][A-Za-z_0-9]*)*\\\", p)) for p in paths)):\\n            raise ValueError(\\\"Malformed projection path\\\")\\n        if len(paths) != len(set(paths)):\\n            raise ValueError(\\\"Duplicate projection path\\\")\\n    return deepcopy(contract)\\n\\n\\ndef project(value, contract):\\n    contract = validate(contract)\\n    values, presence, nonempty = (set(contract[f]) for f in FIELDS)\\n    if \\\"$\\\" not in values:\\n        return deepcopy(value)\\n\\n    def visit(node, prefix):\\n        if prefix in values:\\n            return deepcopy(node)\\n        if prefix in presence and not any(p.startswith(prefix + \\\".\\\") for p in values | presence | nonempty):\\n            return True\\n        if not isinstance(node, dict):\\n            return deepcopy(node)\\n        result = {}\\n        for key, child in node.items():\\n            path = prefix + \\\".\\\" + key if prefix else key\\n            if any(p == path or p.startswith(path + \\\".\\\") for p in values | presence | nonempty):\\n                result[key] = visit(child, path)\\n        if prefix in nonempty and node and not result:\\n            result[MARKER] = True\\n        return result\\n    return visit(value, \\\"\\\")\\n\\n\\ndef literal_roots(public_program):\\n    \\\"\\\"\\\"Conservative source baseline: full root subtrees referenced by attempt.get.\\\"\\\"\\\"\\n    keys = set()\\n    for node in ast.walk(ast.parse(public_program)):\\n        if (isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute) and node.func.attr == \\\"get\\\"\\n                and isinstance(node.func.value, ast.Name) and node.func.value.id == \\\"attempt\\\"\\n                and node.args and isinstance(node.args[0], ast.Constant) and isinstance(node.args[0].value, str)):\\n            keys.add(node.args[0].value)\\n    return {\\\"value_paths\\\": sorted(keys), \\\"presence_paths\\\": [], \\\"nonempty_paths\\\": []}\\n\\n\\ndef admit(rows, cap):\\n    encoded = wire(rows).decode(\\\"utf-8\\\")\\n    size = len(encoded.encode(\\\"utf-8\\\"))\\n    return (encoded if size <= cap else \\\"\\\"), {\\\"proposal_bytes\\\": size, \\\"infeasible\\\": size > cap}\\n\"}",
+  "started_utc": "2026-10-23T19:55:45.139770+00:00",
+  "text": "{\"answer\":\"def project(value, contract):\\n    contract = validate(contract)\\n    values = set(contract[\\\"value_paths\\\"])\\n    presence = set(contract[\\\"presence_paths\\\"])\\n    nonempty = set(contract[\\\"nonempty_paths\\\"])\\n\\n    if \\\"$\\\" in values:\\n        return deepcopy(value)\\n\\n    declared = values | presence | nonempty\\n\\n    def visit(node, path):\\n        if path in values:\\n            return deepcopy(node)\\n        if path in presence:\\n            return True\\n        if path in nonempty and not isinstance(node, dict):\\n            return deepcopy(node)\\n        if not isinstance(node, dict):\\n            return deepcopy(node)\\n\\n        result = {}\\n        for key, child in node.items():\\n            child_path = f\\\"{path}.{key}\\\" if path else key\\n            if child_path in declared or any(\\n                item.startswith(child_path + \\\".\\\") for item in declared\\n            ):\\n                result[key] = visit(child, child_path)\\n        if path in nonempty and node and not result:\\n            result[MARKER] = True\\n        return result\\n\\n    return visit(value, \\\"\\\")\",\"explanation\":\"Handles the root \\\"$\\\" projection, copies complete value subtrees, emits True for presence leaves, recursively retains only declared paths, preserves scalar nodes, adds the nonempty marker when appropriate, and deep-copies results without mutating inputs.\"}",
+  "usage": {
+    "input_tokens": 3864,
+    "cached_input": 2176,
+    "output": 982,
+    "reasoning": 658
+  },
+  "metadata": {
+    "requested_model": "gpt-5.6-luna",
+    "session_model": "gpt-5.6-luna",
+    "effort": "low",
+    "immutable_model_revision": null,
+    "mcp_inventory": {
+      "server_count": 1,
+      "disabled_server_count": 1,
+      "tool_count": 0,
+      "resource_count": 0,
+      "resource_template_count": 0,
+      "complete_inventory": true
+    },
+    "protocol_observation": {
+      "method_counts": {
+        "other": 322,
+        "item/started": 4,
+        "item/completed": 4,
+        "thread/tokenUsage/updated": 1,
+        "error": 1,
+        "turn/completed": 1
+      },
+      "item_counts": {
+        "userMessage": 2,
+        "reasoning": 4,
+        "agentMessage": 2
+      },
+      "server_error_codes": [
+        "sessionBudgetExceeded"
+      ],
+      "turn_statuses": [
+        "failed"
+      ]
+    }
+  },
+  "status": "received",
+  "generation_seconds": 10.973023400001694,
+  "task_id": "repository-context-02-project",
+  "arm": "full",
+  "step": 1
+}

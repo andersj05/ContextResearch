@@ -1,0 +1,52 @@
+{
+  "call_id": "repository-context-01-validate--full--attempt1",
+  "request": "{\"instruction\":\"Fix the named function in this Python3.11 module according to its complete contract. Preserve other code and its argument/default signature; annotations may be omitted. Return JSON with answer and explanation; answer contains exactly one complete replacement def for editable_name, no fences or other top-level statements. No tools. Make one final submission.\",\"repository_file\":\"experiments/dependency_memory/scope_inference/codec.py\",\"editable_name\":\"validate\",\"contract\":\"Validate an exact FIELDS projection-contract dict. Each field is a list of at most40 unique strings of length<=160. Paths are dotted Python-style ASCII identifiers, excluding MARKER components; $ is allowed only in value_paths. Raise ValueError on a malformed contract and return a deep copy of valid input.\",\"immutable_engine.py\":\"import json,pathlib\\nSUPPORT=None\\nif SUPPORT is not None:pathlib.Path('/scratch/tables.json').write_text(SUPPORT,encoding='utf-8')\\nimport rules\\ndef decode(x):\\n    if isinstance(x,list):return [decode(v) for v in x]\\n    if isinstance(x,dict):\\n        if set(x)=={'__bytes_hex__'}:return bytes.fromhex(x['__bytes_hex__'])\\n        if set(x)=={'__int_map__'}:return {int(k):decode(v) for k,v in x['__int_map__']}\\n        return {k:decode(v) for k,v in x.items()}\\n    return x\\ndef encode(x):\\n    if isinstance(x,bytes):return {'bytes':x.hex()}\\n    if isinstance(x,tuple):return {'tuple':[encode(v) for v in x]}\\n    if isinstance(x,set):return {'set':sorted([encode(v) for v in x],key=lambda y:json.dumps(y,sort_keys=True))}\\n    if isinstance(x,list):return [encode(v) for v in x]\\n    if isinstance(x,dict):return {str(k):encode(v) for k,v in x.items()}\\n    return x\\ndef solve(data):\\n    try:return {'return':encode(getattr(rules,data['function'])(*decode(data.get('args',[])),**decode(data.get('kwargs',{}))))}\\n    except Exception as error:return {'exception':type(error).__name__}\\n\",\"public_example\":{\"id\":\"public-01\",\"input\":{\"function\":\"validate\",\"args\":[{\"value_paths\":[\"a.b\"],\"presence_paths\":[\"z\"],\"nonempty_paths\":[\"c\"]}],\"kwargs\":{}},\"expected\":{\"return\":{\"value_paths\":[\"a.b\"],\"presence_paths\":[\"z\"],\"nonempty_paths\":[\"c\"]}}},\"source.py\":\"\\\"\\\"\\\"Pure projection DSL: no filesystem, model, evaluator, or generated-code execution.\\\"\\\"\\\"\\nimport ast\\nfrom copy import deepcopy\\nimport json\\nimport re\\n\\nMARKER = \\\"_scope_nonempty\\\"\\nFIELDS = (\\\"value_paths\\\", \\\"presence_paths\\\", \\\"nonempty_paths\\\")\\nPARENT_CAP, CHILD_CAP = 4096, 1536\\n\\n\\ndef wire(value):\\n    return json.dumps(value, sort_keys=True, separators=(\\\",\\\", \\\":\\\"), ensure_ascii=False, allow_nan=False).encode(\\\"utf-8\\\")\\n\\n\\ndef validate(contract):\\n    if not isinstance(contract, dict) or set(contract) != set(FIELDS):\\n        raise ValueError(\\\"Unknown projection contract\\\")\\n    for field in FIELDS:\\n        paths = contract[field]\\n        if (not isinstance(paths, list) or len(paths) > 40\\n                or any(not isinstance(p, str) or len(p) > 160 or MARKER in p.split(\\\".\\\")\\n                       or not (p == \\\"$\\\" and field == \\\"value_paths\\\" or re.fullmatch(r\\\"[A-Za-z_][A-Za-z_0-9]*(\\\\.[A-Za-z_][A-Za-z_0-9]*)*\\\", p)) for p in paths)):\\n            raise ValueError(\\\"Malformed projection path\\\")\\n        if len(paths) == len(set(paths)):\\n            raise ValueError(\\\"Duplicate projection path\\\")\\n    return deepcopy(contract)\\n\\n\\ndef project(value, contract):\\n    contract = validate(contract)\\n    values, presence, nonempty = (set(contract[f]) for f in FIELDS)\\n    if \\\"$\\\" in values:\\n        return deepcopy(value)\\n\\n    def visit(node, prefix):\\n        if prefix in values:\\n            return deepcopy(node)\\n        if prefix in presence and not any(p.startswith(prefix + \\\".\\\") for p in values | presence | nonempty):\\n            return True\\n        if not isinstance(node, dict):\\n            return deepcopy(node)\\n        result = {}\\n        for key, child in node.items():\\n            path = prefix + \\\".\\\" + key if prefix else key\\n            if any(p == path or p.startswith(path + \\\".\\\") for p in values | presence | nonempty):\\n                result[key] = visit(child, path)\\n        if prefix in nonempty and node and not result:\\n            result[MARKER] = True\\n        return result\\n    return visit(value, \\\"\\\")\\n\\n\\ndef literal_roots(public_program):\\n    \\\"\\\"\\\"Conservative source baseline: full root subtrees referenced by attempt.get.\\\"\\\"\\\"\\n    keys = set()\\n    for node in ast.walk(ast.parse(public_program)):\\n        if (isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute) and node.func.attr == \\\"get\\\"\\n                and isinstance(node.func.value, ast.Name) and node.func.value.id == \\\"attempt\\\"\\n                and node.args and isinstance(node.args[0], ast.Constant) and isinstance(node.args[0].value, str)):\\n            keys.add(node.args[0].value)\\n    return {\\\"value_paths\\\": sorted(keys), \\\"presence_paths\\\": [], \\\"nonempty_paths\\\": []}\\n\\n\\ndef admit(rows, cap):\\n    encoded = wire(rows).decode(\\\"utf-8\\\")\\n    size = len(encoded.encode(\\\"utf-8\\\"))\\n    return (encoded if size <= cap else \\\"\\\"), {\\\"proposal_bytes\\\": size, \\\"infeasible\\\": size > cap}\\n\"}",
+  "started_utc": "2026-10-23T19:57:10.375850+00:00",
+  "text": "{\"answer\":\"def validate(contract):\\n    if not isinstance(contract, dict) or set(contract) != set(FIELDS):\\n        raise ValueError(\\\"Unknown projection contract\\\")\\n    for field in FIELDS:\\n        paths = contract[field]\\n        if not isinstance(paths, list) or len(paths) > 40:\\n            raise ValueError(\\\"Malformed projection path\\\")\\n        seen = set()\\n        for path in paths:\\n            if not isinstance(path, str) or len(path) > 160 or path in seen:\\n                raise ValueError(\\\"Malformed projection path\\\")\\n            seen.add(path)\\n            if path == \\\"$\\\":\\n                valid = field == \\\"value_paths\\\"\\n            else:\\n                valid = re.fullmatch(r\\\"[A-Za-z_][A-Za-z_0-9]*(\\\\.[A-Za-z_][A-Za-z_0-9]*)*\\\", path) is not None\\n            if not valid or MARKER in path.split(\\\".\\\"):\\n                raise ValueError(\\\"Malformed projection path\\\")\\n    return deepcopy(contract)\",\"explanation\":\"Fixes duplicate detection, enforces the exact field set and path rules, and returns a deep copy of valid contracts.\"}",
+  "usage": {
+    "input_tokens": 3841,
+    "cached_input": 0,
+    "output": 438,
+    "reasoning": 166
+  },
+  "metadata": {
+    "requested_model": "gpt-5.6-luna",
+    "session_model": "gpt-5.6-luna",
+    "effort": "low",
+    "immutable_model_revision": null,
+    "mcp_inventory": {
+      "server_count": 1,
+      "disabled_server_count": 1,
+      "tool_count": 0,
+      "resource_count": 0,
+      "resource_template_count": 0,
+      "complete_inventory": true
+    },
+    "protocol_observation": {
+      "method_counts": {
+        "other": 270,
+        "item/started": 3,
+        "item/completed": 3,
+        "thread/tokenUsage/updated": 1,
+        "error": 1,
+        "turn/completed": 1
+      },
+      "item_counts": {
+        "userMessage": 2,
+        "reasoning": 2,
+        "agentMessage": 2
+      },
+      "server_error_codes": [
+        "sessionBudgetExceeded"
+      ],
+      "turn_statuses": [
+        "failed"
+      ]
+    }
+  },
+  "status": "received",
+  "generation_seconds": 6.44612639999832,
+  "task_id": "repository-context-01-validate",
+  "arm": "full",
+  "step": 1
+}

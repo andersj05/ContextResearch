@@ -1,0 +1,102 @@
+{
+  "call_id": "repository-context-32-unpack_tables--full--attempt1",
+  "request": "{\"instruction\":\"Fix the named function in this Python3.11 module according to its complete contract. Preserve other code and its argument/default signature; annotations may be omitted. Return JSON with answer and explanation; answer contains exactly one complete replacement def for editable_name, no fences or other top-level statements. No tools. Make one final submission.\",\"repository_file\":\"experiments/dependency_memory/conditional_coding/codec.py\",\"editable_name\":\"unpack_tables\",\"contract\":\"Require exact bytes payload of96+3*count length, exact nonnegative int count excluding bool. Decode little-endian24-bit words into64 base values and count(parent,triple) pairs. Require ordered unique parent IDs, validate the decoded book, return (tuple(base),override_dict). Raise ValueError on malformed data.\",\"immutable_engine.py\":\"import json,pathlib\\nSUPPORT='{\\\\n  \\\"base\\\": [\\\\n    0,\\\\n    3,\\\\n    5,\\\\n    6,\\\\n    9,\\\\n    10,\\\\n    12,\\\\n    15,\\\\n    48,\\\\n    63,\\\\n    80,\\\\n    95,\\\\n    96,\\\\n    111,\\\\n    133,\\\\n    168,\\\\n    144,\\\\n    159,\\\\n    160,\\\\n    175,\\\\n    192,\\\\n    207,\\\\n    230,\\\\n    240,\\\\n    243,\\\\n    245,\\\\n    246,\\\\n    248,\\\\n    255,\\\\n    256,\\\\n    271,\\\\n    307,\\\\n    348,\\\\n    496,\\\\n    1023,\\\\n    1535,\\\\n    1791,\\\\n    2559,\\\\n    3738,\\\\n    2815,\\\\n    3689,\\\\n    3327,\\\\n    3584,\\\\n    3599,\\\\n    3888,\\\\n    3824,\\\\n    3840,\\\\n    3843,\\\\n    3845,\\\\n    3846,\\\\n    3848,\\\\n    3850,\\\\n    3855,\\\\n    3871,\\\\n    3920,\\\\n    3984,\\\\n    4064,\\\\n    4079,\\\\n    4080,\\\\n    4082,\\\\n    4085,\\\\n    4089,\\\\n    4092,\\\\n    4095\\\\n  ],\\\\n  \\\"overrides\\\": [\\\\n    [\\\\n      3330,\\\\n      963\\\\n    ],\\\\n    [\\\\n      3343,\\\\n      3747\\\\n    ],\\\\n    [\\\\n      3354,\\\\n      362\\\\n    ],\\\\n    [\\\\n      3359,\\\\n      3637\\\\n    ],\\\\n    [\\\\n      3360,\\\\n      409\\\\n    ],\\\\n    [\\\\n      3366,\\\\n      3788\\\\n    ],\\\\n    [\\\\n      3368,\\\\n      3155\\\\n    ],\\\\n    [\\\\n      3714,\\\\n      1475\\\\n    ]\\\\n  ]\\\\n}\\\\n'\\nif SUPPORT is not None:pathlib.Path('/scratch/tables.json').write_text(SUPPORT,encoding='utf-8')\\nimport rules\\ndef decode(x):\\n    if isinstance(x,list):return [decode(v) for v in x]\\n    if isinstance(x,dict):\\n        if set(x)=={'__bytes_hex__'}:return bytes.fromhex(x['__bytes_hex__'])\\n        if set(x)=={'__int_map__'}:return {int(k):decode(v) for k,v in x['__int_map__']}\\n        return {k:decode(v) for k,v in x.items()}\\n    return x\\ndef encode(x):\\n    if isinstance(x,bytes):return {'bytes':x.hex()}\\n    if isinstance(x,tuple):return {'tuple':[encode(v) for v in x]}\\n    if isinstance(x,set):return {'set':sorted([encode(v) for v in x],key=lambda y:json.dumps(y,sort_keys=True))}\\n    if isinstance(x,list):return [encode(v) for v in x]\\n    if isinstance(x,dict):return {str(k):encode(v) for k,v in x.items()}\\n    return x\\ndef solve(data):\\n    try:return {'return':encode(getattr(rules,data['function'])(*decode(data.get('args',[])),**decode(data.get('kwargs',{}))))}\\n    except Exception as error:return {'exception':type(error).__name__}\\n\",\"public_example\":{\"id\":\"public-01\",\"input\":{\"function\":\"unpack_tables\",\"args\":[{\"__bytes_hex__\":\"0010000230000450000670000890000ab0000cd0000ef0001010011230011450011670011890011ab0011cd0011ef0012010022230022450022670022890022ab0022cd0022ef0023010033230033450033670033890033ab0033cd0033ef003004006\"},1],\"kwargs\":{}},\"expected\":{\"return\":{\"tuple\":[{\"tuple\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63]},{\"0\":100}]}}},\"source.py\":\"\\\"\\\"\\\"Twelve parent bits, followed by one child bit, for six delayed-query blocks.\\n\\nThe response book is public before X. Parent M = a + 64*b uses a common\\nthree-block base book on the right and eight conditional changes on the left.\\nOnly the encoder can read X; updater and final actor have no source argument.\\n\\\"\\\"\\\"\\nimport json\\nfrom pathlib import Path\\n\\nHERE = Path(__file__).resolve().parent\\n\\n\\ndef validate(base, overrides):\\n    if (len(base) != 64 or len(set(base)) != 64\\n            or any(type(c) is not int or not 0 <= c < 4096 for c in base)):\\n        raise ValueError('Expected 64 distinct public twelve-bit triples')\\n    if any(type(m) is not int or not 0 <= m < 4096\\n           or type(c) is not int or not 0 <= c < 4096 for m, c in overrides.items()):\\n        raise ValueError('Invalid conditional public entry')\\n    for b in range(64):\\n        if len({overrides.get(a + 64*b, base[a]) for a in range(64)}) != 64:\\n            raise ValueError('Duplicate left response triple within a right group')\\n\\n\\ndef selected():\\n    data = json.loads((HERE / 'tables.json').read_text(encoding='utf-8'))\\n    base = tuple(data['base'])\\n    pairs = data['overrides']\\n    if pairs != sorted(pairs) or len({m for m, _ in pairs}) != len(pairs):\\n        raise ValueError('Public entries must have distinct ordered parent IDs')\\n    overrides = dict(pairs)\\n    validate(base, overrides)\\n    return base, overrides\\n\\n\\nBASE, OVERRIDES = selected()\\n\\n\\ndef loss(source, response):\\n    weight = source.bit_count()\\n    return sum(3 - weight + ((source >> o) & 1) if ((response >> o) & 1)\\n               else weight - ((source >> o) & 1) for o in range(4))\\n\\n\\nLOSSES = tuple(tuple(loss(x, c) for c in range(16)) for x in range(16))\\n\\n\\ndef triple_loss(source, response):\\n    return sum(LOSSES[(source >> (4*r)) & 15][(response >> (4*r)) & 15]\\n               for r in range(3))\\n\\n\\ndef encode(blocks, base=BASE, overrides=OVERRIDES, *, diagnostics=False):\\n    \\\"\\\"\\\"Exact nearest parent within the fixed book; smallest integer M on ties.\\n\\n    Conditional left minima depend on b, so M can encode joint information\\n    about both halves. Unmodified right groups share the base left minimum.\\n    This avoids materializing a 4096-word book without changing the minimum.\\n    \\\"\\\"\\\"\\n    blocks = tuple(blocks)\\n    if len(blocks) != 6 or any(type(x) is not int or not 0 <= x < 16 for x in blocks):\\n        raise ValueError('Expected six four-bit source blocks')\\n    validate(base, overrides)\\n    left = sum(x << (4*r) for r, x in enumerate(blocks[:3]))\\n    right = sum(x << (4*r) for r, x in enumerate(blocks[3:]))\\n    left_costs = [triple_loss(left, c) for c in base]\\n    left_value = min(left_costs)\\n    left_arg = left_costs.index(left_value)\\n    changed = {m >> 6 for m in overrides}\\n    best, message = 73, None\\n    for b, c in enumerate(base):\\n        if b in changed:\\n            costs = [triple_loss(left, overrides[a + 64*b])\\n                     if a + 64*b in overrides else left_costs[a] for a in range(64)]\\n            value = min(costs)\\n            a = costs.index(value)\\n        else:\\n            value, a = left_value, left_arg\\n        value += triple_loss(right, c)\\n        if value < best:\\n            best, message = value, a + 64*b\\n    return (message, best) if diagnostics else message\\n\\n\\ndef response_word(message, block, base=BASE, overrides=OVERRIDES):\\n    if type(message) is not int or not 0 <= message < 4096:\\n        raise ValueError('Parent exceeds twelve bits')\\n    if type(block) is not int or not 0 <= block < 6:\\n        raise ValueError('Invalid public block')\\n    triple = overrides.get(message, base[message & 63]) if block < 3 else base[message >> 6]\\n    return (triple >> (4 * (block % 3))) & 15\\n\\n\\ndef update(message, block, omitted, base=BASE, overrides=OVERRIDES):\\n    \\\"\\\"\\\"Inputs are M, R, O and the public book; J has not arrived.\\\"\\\"\\\"\\n    if type(omitted) is not int or not 0 <= omitted < 4:\\n        raise ValueError('Invalid public omission')\\n    return (response_word(message, block, base, overrides) >> omitted) & 1\\n\\n\\ndef predict(child, block, omitted, query):\\n    \\\"\\\"\\\"Inputs are the one-bit child and R/O/J; M and X are unavailable.\\\"\\\"\\\"\\n    if type(child) is not int or child not in (0, 1):\\n        raise ValueError('Child exceeds one bit')\\n    if type(block) is not int or block < 0:\\n        raise ValueError('Invalid public block')\\n    if (type(omitted) is not int or not 0 <= omitted < 4\\n            or type(query) is not int or not 0 <= query < 4 or query == omitted):\\n        raise ValueError('Invalid delayed query')\\n    return child\\n\\n\\ndef pack_tables(base=BASE, overrides=OVERRIDES):\\n    \\\"\\\"\\\"120 label-payload bytes for the selected book, with count eight public.\\n\\n    Each pair of base triples uses three bytes; each (M, triple) override also\\n    uses three. Program, JSON, count/framing and runtime tables are separate.\\n    \\\"\\\"\\\"\\n    validate(base, overrides)\\n    payload = bytearray()\\n    for a in range(0, 64, 2):\\n        payload.extend((base[a] | (base[a+1] << 12)).to_bytes(3, 'little'))\\n    for m, c in sorted(overrides.items()):\\n        payload.extend((m | (c << 12)).to_bytes(3, 'little'))\\n    return bytes(payload)\\n\\n\\ndef unpack_tables(payload, count):\\n    if type(count) is not int or count < 0 or type(payload) is not bytes or len(payload) != 96 + 2*count:\\n        raise ValueError('Invalid public payload or declared count')\\n    base = []\\n    for start in range(0, 96, 3):\\n        pair = int.from_bytes(payload[start:start+3], 'little')\\n        base.extend((pair & 4095, pair >> 12))\\n    pairs = []\\n    for start in range(96, len(payload), 3):\\n        pair = int.from_bytes(payload[start:start+3], 'little')\\n        pairs.append((pair & 4095, pair >> 12))\\n    if pairs != sorted(pairs) or len({m for m, _ in pairs}) != count:\\n        raise ValueError('Repeated or unordered parent ID')\\n    overrides = dict(pairs)\\n    validate(base, overrides)\\n    return tuple(base), overrides\\n\\n\\ndef encode_segments(blocks, base=BASE, overrides=OVERRIDES, *, diagnostics=False):\\n    blocks = tuple(blocks)\\n    if not blocks or len(blocks) % 6:\\n        raise ValueError('Expected complete public six-block segments')\\n    parent, cost = 0, 0\\n    for start in range(0, len(blocks), 6):\\n        m, value = encode(blocks[start:start+6], base, overrides, diagnostics=True)\\n        parent |= m << (2*start)\\n        cost += value\\n    return (parent, cost) if diagnostics else parent\\n\\n\\ndef update_segments(parent, block, omitted, block_count, base=BASE, overrides=OVERRIDES):\\n    if type(block_count) is not int or block_count < 6 or block_count % 6:\\n        raise ValueError('Expected a public positive multiple of six blocks')\\n    if type(parent) is not int or not 0 <= parent < (1 << (2*block_count)):\\n        raise ValueError('Parent exceeds two bits per block')\\n    if type(block) is not int or not 0 <= block < block_count:\\n        raise ValueError('Invalid public block')\\n    return update((parent >> (12*(block//6))) & 4095, block % 6, omitted, base, overrides)\\n\"}",
+  "started_utc": "2026-10-23T19:55:45.134808+00:00",
+  "text": "{\"answer\":\"def unpack_tables(payload, count):\\n    if type(count) is not int or count < 0 or type(payload) is not bytes:\\n        raise ValueError('Invalid public payload or declared count')\\n    if len(payload) != 96 + 3 * count:\\n        raise ValueError('Invalid public payload or declared count')\\n\\n    base = []\\n    for start in range(0, 96, 3):\\n        word = int.from_bytes(payload[start:start + 3], 'little')\\n        base.extend((word & 4095, word >> 12))\\n\\n    pairs = []\\n    for start in range(96, len(payload), 3):\\n        word = int.from_bytes(payload[start:start + 3], 'little')\\n        pairs.append((word & 4095, word >> 12))\\n\\n    if pairs != sorted(pairs) or len({parent for parent, _ in pairs}) != count:\\n        raise ValueError('Repeated or unordered parent ID')\\n\\n    overrides = dict(pairs)\\n    validate(base, overrides)\\n    return tuple(base), overrides\",\"explanation\":\"Uses strict type and length checks, decodes little-endian 12-bit pairs from each 24-bit word, enforces ordered unique parent IDs, validates the resulting book, and returns the required tuple and dictionary.\"}",
+  "usage": {
+    "input_tokens": 5920,
+    "cached_input": 2176,
+    "output": 488,
+    "reasoning": 176
+  },
+  "metadata": {
+    "requested_model": "gpt-5.6-luna",
+    "session_model": "gpt-5.6-luna",
+    "effort": "low",
+    "immutable_model_revision": null,
+    "mcp_inventory": {
+      "server_count": 1,
+      "disabled_server_count": 1,
+      "tool_count": 0,
+      "resource_count": 0,
+      "resource_template_count": 0,
+      "complete_inventory": true
+    },
+    "protocol_observation": {
+      "method_counts": {
+        "other": 310,
+        "item/started": 3,
+        "item/completed": 3,
+        "thread/tokenUsage/updated": 1,
+        "error": 1,
+        "turn/completed": 1
+      },
+      "item_counts": {
+        "userMessage": 2,
+        "reasoning": 2,
+        "agentMessage": 2
+      },
+      "server_error_codes": [
+        "sessionBudgetExceeded"
+      ],
+      "turn_statuses": [
+        "failed"
+      ]
+    }
+  },
+  "status": "received",
+  "generation_seconds": 6.865609599975869,
+  "task_id": "repository-context-32-unpack_tables",
+  "arm": "full",
+  "step": 1,
+  "artifact_accepted": true,
+  "candidate_sha256": "7bdd7b7c9cd70f32383b2170f1c1cda3c055629a11ffd6d0bf608aa0dc1652ba",
+  "public": {
+    "status": "public_pass",
+    "score": 1,
+    "disposition": "correct",
+    "test_count": 6,
+    "passed_count": 6,
+    "check_id": null,
+    "input": null,
+    "expected": null,
+    "observed": null,
+    "detail": "All public cases pass.",
+    "tests": [
+      {
+        "id": "public-01",
+        "status": "public_pass"
+      },
+      {
+        "id": "public-02",
+        "status": "public_pass"
+      },
+      {
+        "id": "public-03",
+        "status": "public_pass"
+      },
+      {
+        "id": "public-04",
+        "status": "public_pass"
+      },
+      {
+        "id": "public-05",
+        "status": "public_pass"
+      },
+      {
+        "id": "public-06",
+        "status": "public_pass"
+      }
+    ],
+    "batches": 1
+  },
+  "grade": {
+    "status": "private_pass",
+    "score": 1,
+    "disposition": "correct",
+    "test_count": 30,
+    "passed_count": 30,
+    "batches": 4
+  },
+  "grading_seconds": 9.722465300001204
+}

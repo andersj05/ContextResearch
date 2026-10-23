@@ -43,6 +43,21 @@ original 256 unperformed calls. The reference is differential repository
 conformance, supported by existing tests and independent literal smoke cases;
 do not present it as natural production bugs or an independent theorem oracle.
 
+The fresh real-function run closes 67/67 replies, both 32/32, with 12.99% fewer
+total tokens and 20.11% fewer uncached-input-plus-output tokens. Its 15% total
+target fails; preserve that result and every patch replay. Literal-only
+pruning removes 7,906 more source bytes in an offline audit; no refined model
+benefit is measured and its standalone retest stays unperformed.
+
+Freeze the [grouped-repair development comparison](../experiments/dependency_memory/batched_context/PROTOCOL.md)
+on the same 32 functions, not a fresh cohort: 12 pairs/eight singles, 20 jobs,
+serial-full/batch-full/batch-slice, 216 maximum admissions. All contracts are
+known up front. Group only static nondependent roots and validate one-component
+public feasibility before calls. The combined gate requires >=25% aggregate/
+median total-token and uncached-input-plus-output reduction; the full-batch
+control separates grouping from context. Keep all prior failed gates and do
+not upgrade this deliberate benchmark reuse into new-task confirmation.
+
 ## October 19, 2026 — User-requested natural derivation follow-up
 
 The user asks whether the authored derivation effect holds on naturally
@@ -119,7 +134,7 @@ seal the original journal and use a separately frozen [continuation](../experime
 only for never-admitted work. The standing user request covers completion of
 the existing fixed cohort; this is an assistant-documented post-interruption
 amendment, not a claim of fresh user approval or an unchanged original protocol.
-Keep the same tasks, phase split, arm order, endpoint and 1,200 cumulative cap;
+Keep the same tasks, phase split, arm order, endpoint and 1, 200 cumulative cap;
 remove mutable progress replacement. Discovery was inspected before this
 amendment. Preserve conservative missing-outcome analysis and report the
 interruption rather than silently restarting.
@@ -135,7 +150,7 @@ Freeze 240 fresh modular-counting tasks, including 60 discovery and 180
 prospectively reserved confirmation tasks, and compare full failed-attempt
 retention with answer-only, explanation-only and removal. This follows the
 selected historical multiset mistake and tests visible field inclusion. All
-task facts survive. Cap at 1,200 admissions with eight isolated workers;
+task facts survive. Cap at 1, 200 admissions with eight isolated workers;
 preserve unknowns and complete the fixed schedule regardless of direction.
 The [protocol](../experiments/dependency_memory/inspectable_explanation/PROTOCOL.md)
 requires a >=15-point contrast, >=40 complete confirmation pairs, conservative
@@ -222,7 +237,7 @@ The local review found two prospective reporting defects. Missing optional cache
 
 The user subsequently answered **"Yes—authorize the capped 24-request run"** to the explicit proposal for at most 24 Luna requests through the existing subscription, capped at 12 conservative credit equivalents, with no API billing, purchases, or resets. This is a new bounded allocation, separate from the completed 96-request tranche. Freeze launch code at `aa6c0e5`, preserve the 24 original public requests and their schedule, and record the allocation in the manifest before dispatch. Use the prepared first/last/no-refresh diagnostic only; no held-out launch, repair prompt, or answer-dependent change is authorized by this allocation. All outcomes and uncertain reservations remain in the saved evidence.
 
-The [completed run](../research/REVISION_LUNA_FINDINGS_2026-09-19.md) returned 24 valid, full, optimal selections with no failures. All eight first/last pairs switch between the two rule-specific optimal sets. No-refresh always chooses the lowest two keys, which is an optimal tie. Record 66,200 input and 5,651 output tokens, 0.58328 conservative credit equivalents, zero uncertain reservations, and unknown attributable subscription debit. Explicit zero cache-write counts were reported in all 24 requests. The two completed request allocations total 120 calls and 3.12278 conservative equivalents; unused headroom authorizes no further calls. Preserve the positive result without calling it a fix for the earlier three deficits: prompt framing and the guaranteed later selector differ. The next behavioral comparison should isolate those changes on matched inputs before spending more. Rank shifts and paired regret are algebraically redundant for these full two-record outputs.
+The [completed run](../research/REVISION_LUNA_FINDINGS_2026-09-19.md) returned 24 valid, full, optimal selections with no failures. All eight first/last pairs switch between the two rule-specific optimal sets. No-refresh always chooses the lowest two keys, which is an optimal tie. Record 66, 200 input and 5,651 output tokens, 0.58328 conservative credit equivalents, zero uncertain reservations, and unknown attributable subscription debit. Explicit zero cache-write counts were reported in all 24 requests. The two completed request allocations total 120 calls and 3.12278 conservative equivalents; unused headroom authorizes no further calls. Preserve the positive result without calling it a fix for the earlier three deficits: prompt framing and the guaranteed later selector differ. The next behavioral comparison should isolate those changes on matched inputs before spending more. Rank shifts and paired regret are algebraically redundant for these full two-record outputs.
 
 ## September 19: larger matched retention study authorized
 
@@ -344,7 +359,7 @@ unsafe groups. Preserve the distinction from strong coloring and from sources
 whose hyperedges denote safe groups. Import no asymptotic source-coding theorem.
 
 The new `novelty_audit` subpackage independently composes forward strategies and
-searches color assignments. It checks 7,203 subset/budget cases and 1,029 small
+searches color assignments. It checks 7, 203 subset/budget cases and 1,029 small
 colorings on the existing domain, plus the 12 original fixtures. This extends
 verification rather than creating new independent tasks. Keep historical modules,
 fingerprints, observations and model allocations unchanged. Claim C40 and living
@@ -1087,7 +1102,7 @@ problem. C62 now yields an alternative unrestricted three-block lower bound
 by this new deduction; preserve C62's original restricted artifact and C63's
 independent all-decoder certificate rather than rewriting their historical scope.
 
-Check all 36 pairs/256 Boolean branch updaters: 9,216 cases, 35,840 oriented
+Check all 36 pairs/256 Boolean branch updaters: 9, 216 cases, 35,840 oriented
 completion scores and zero averaging disagreements. Execute 3,686,400 whole-code
 routes across eight preserved books and identity on C59. Minimum completed/
 reencoded error is 40,738, above the unchanged best 40,529; no frontier gain.
@@ -1198,7 +1213,7 @@ to [40,072,40,514], width 442. Leave original source/certificate bytes unchanged
 The refined two-copy product still has an improving single joint word. Keep
 the same12-bit parent M=a+64*b and one-bit child before J. Changing one left
 triple while preserving its right triple improves331,890,688 to 331,886,587.
-Eight conditional changes reduce error to 331,857,648/1,207,959,552. This is a
+Eight conditional changes reduce error to 331,857,648/1, 207,959,552. This is a
 scoped failure of single-word product locality, not a general new quantization
 theorem or statement about globally optimal components. The small gain is
 0.002735 percentage points over the refined product. Search stops at cap 8
@@ -1215,8 +1230,8 @@ asymptotic curve is unchanged, and no approach-to-curve guarantee follows.
 Use independent bit losses and direct addition/removal sums for component
 locality. For six blocks partition left sources by relative group minima;
 right high digits are then identical within each group. Execute weighted
-source-inaccessible actor queries:11,783,592 physical calls cover 1,207,959,552
-outcomes over 16,777,216 sources. Do not claim every outcome ran individually.
+source-inaccessible actor queries:11,783,592 physical calls cover 1, 207,959,552
+outcomes over 16,777, 216 sources. Do not claim every outcome ran individually.
 Independently rescore all accepted losses/gains; native rejected conditional
 candidate maxima remain observations, not an independent complete replay.
 Preserve controlled raw mathematical JSONL, actual native source/header bytes,
@@ -1253,7 +1268,7 @@ deductions, not new general allocation or side-information theorems.
 
 Preserve the negative finite sensitivity result: C69's frozen encoder loses
 its product advantage below p=59911/152862. Fixed-book known-prior nearest
-assignment has 52 exact affine segments covering all 16,777,216 source pairs
+assignment has 52 exact affine segments covering all 16,777, 216 source pairs
 by 1728 weighted terms. An opposite-orientation pair preserves
 2304567/8388608 for every fixed source-independent p at k=12h, 2k parent bits
 and one child bit without orientation instance state. Its 120-byte label
