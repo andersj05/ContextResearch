@@ -1,0 +1,58 @@
+--- a/tests/test_toml_document.py
++++ b/tests/test_toml_document.py
+@@ -259,6 +259,20 @@
+ 
+     doc = parse(content)
+     assert doc["foo"]["bar"]["tests"][0]["name"] == "Test 1"
++
++
++def test_aot_between_subtables_preserves_source_order() -> None:
++    content = """[tool.poetry]
++name = "x"
++
++[[plugins]]
++name = "p"
++
++[tool.other]
++value = 1
++"""
++
++    assert parse(content).as_string() == content
+ 
+ 
+ def test_subtable_of_aot_element_after_other_table() -> None:
+--- a/tomlkit/container.py
++++ b/tomlkit/container.py
+@@ -377,6 +377,24 @@
+                 elif current.is_super_table():
+                     if item.is_super_table():
+                         # We need to merge both super tables
++                        # A root/sibling array of tables is a real boundary in
++                        # the source, even when the table fragments on either
++                        # side share the same implicit parent.  Looking only
++                        # at the last table key is insufficient here: an AoT
++                        # does not participate in the parent table's merge,
++                        # and the later fragment would otherwise be folded
++                        # into the first fragment and rendered before it.
++                        current_pos = (
++                            current_body_element[0] is not None
++                            and self._map.get(current_body_element[0])
++                        )
++                        has_intervening_aot = (
++                            isinstance(current_pos, int)
++                            and any(
++                                isinstance(v, AoT)
++                                for _, v in self._body[current_pos + 1 :]
++                            )
++                        )
+                         if (
+                             key.is_dotted()
+                             or (
+@@ -384,6 +402,7 @@
+                                 and current_body_element[0].is_dotted()
+                             )
+                             or self._table_keys[-1] != current_body_element[0]
++                            or has_intervening_aot
+                         ):
+                             if key.is_dotted() and not self._parsed:
+                                 idx = self._get_last_index_before_table()

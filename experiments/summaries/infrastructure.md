@@ -7,17 +7,17 @@ contracts remain authoritative. Summaries describe the dated study scope.
 
 ## repair-witness-development
 
-**Paired regression-witness tool development** — 2026-11-07 · prepared
+**Paired regression-witness tool development** — 2026-11-07 · checkpoint
 
-Prototype compares identical current tests/support against original and current production source, recording imports, snapshots, cases and cost. Five outcome/archive, four real-Git snapshot and three replay-adapter checks pass. Eight real Python/pytest execution checks remain pending and are individually reported as skipped without the optional runtime. All 32 saved identities are reserved for a separately frozen retrospective diagnostic after collection.
+Original 17 tool checks and three adapter checks pass. The first retrospective attempt stops before tests when Git archive changes source line endings. A separate raw-blob version passes 21 checks, including eight execution fixtures and four raw-Git invariants. All 32 saved identities are included in a separately frozen raw-source diagnostic now running; no model calls.
 
 **Limits:** Offline development, no native model allocation or practical gain. A witnessed failure-to-pass transition does not establish test relevance, full contract coverage or general repair correctness.
 
 Read first: [experiments/dependency_memory/repair_witness/README.md](../dependency_memory/repair_witness/README.md); [experiments/dependency_memory/results/repair_witness_development_2026-11-07/README.md](../dependency_memory/results/repair_witness_development_2026-11-07/README.md).
 
-Implementation: [experiments/dependency_memory/repair_witness](../dependency_memory/repair_witness); [scripts/check_regression_witness.py](../../scripts/check_regression_witness.py).
+Implementation: [experiments/dependency_memory/repair_witness](../dependency_memory/repair_witness); [scripts/check_regression_witness.py](../../scripts/check_regression_witness.py); [scripts/check_regression_witness_raw.py](../../scripts/check_regression_witness_raw.py).
 
-Protocol: [experiments/dependency_memory/repair_witness/PROTOCOL.md](../dependency_memory/repair_witness/PROTOCOL.md); [experiments/dependency_memory/repair_witness/REPLAY_PLAN.md](../dependency_memory/repair_witness/REPLAY_PLAN.md).
+Protocol: [experiments/dependency_memory/repair_witness/PROTOCOL.md](../dependency_memory/repair_witness/PROTOCOL.md); [experiments/dependency_memory/repair_witness/REPLAY_PLAN.md](../dependency_memory/repair_witness/REPLAY_PLAN.md); [experiments/dependency_memory/repair_witness/RAW_REPLAY_PLAN.md](../dependency_memory/repair_witness/RAW_REPLAY_PLAN.md).
 
 Saved results: [experiments/dependency_memory/results/repair_witness_development_2026-11-07](../dependency_memory/results/repair_witness_development_2026-11-07).
 

@@ -2659,3 +2659,25 @@ do not assume lack of a pristine-baseline check caused the observed failures.
 Nine outcome/archive/snapshot checks pass; actual paired pytest execution and
 retrospective saved-patch diagnostics remain pending until timed collection
 ends. Any native comparison needs a new prospective allocation.
+
+## November 7: accept a scoped source-bundle quality gain
+
+The complete-root comparison finishes all 32 native identities with usage and
+intact helpers. Bundle passes 15/16 repairs versus reader 13/16, with 2.08% more
+reported tokens and 4.46% less agent time. Every saved patch independently
+reproduces its individual outcomes, totaling 37,408. The unchanged selected-
+cohort quality gate passes; the total-token efficiency gate does not. C79 and
+[the findings](../research/DECISION_TOOLS_FINDINGS_2026-11-07.md) record the scope.
+Both extra successes are second-repetition TOMLKit tasks. Accept this as a
+candidate practical quality gain, without claiming broad reliability, an
+isolated objective-term effect, compaction improvement or deployment evidence.
+Do not expand this closed allocation to seek additional wins. A transfer test
+needs a separate prospective cohort with the controller unchanged.
+
+The first offline replay was accidentally sandboxed, yielding one retained
+timeout and an interrupted next attempt. The original grading environment then
+reproduces all 32 outcomes. Keep that correction separate from native accounting.
+The new witness tool also retains its first source-copy failure before any paired
+tests: Git archive changed line endings. A separate raw-blob version and frozen
+all-identity continuation preserve the original attempt and require exact bytes.
+A failure-to-pass test witness remains weaker than complete contract coverage.

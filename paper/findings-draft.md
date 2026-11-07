@@ -1,6 +1,28 @@
 # Before an agent forgets: inspect, retain, or recover?
 
-Living findings draft v0.45 — November 6, 2026. This is a short research summary, not a submission-ready paper. The [manuscript](manuscript.md) is the main paper entry point; the [claim register](claims.csv) links substantive statements to their evidence.
+Living findings draft v0.46 — November 7, 2026. This is a short research summary, not a submission-ready paper. The [manuscript](manuscript.md) is the main paper entry point; the [claim register](claims.csv) links substantive statements to their evidence.
+
+## A source bundle passes the selected-cohort quality gate
+
+The [complete-root follow-up](../research/DECISION_TOOLS_FINDINGS_2026-11-07.md)
+finishes all 32 native identities. The bundle passes 15/16 trusted repair suites
+versus 13/16 for the current reader, with 2.08% more reported tokens and 4.46%
+less agent time. All 32 saved patches independently reproduce 37,408 case
+outcomes. Complete accounting and the unchanged quality-gain gate pass; the
+total-token efficiency gate does not. [C79]
+
+This time all 16 bundle reads exercise selection. Requested source stays complete,
+10 packets include public-test source, and all captured reads pass literal-source
+and budget checks. Selected views are mostly full bodies: 66 full and three
+outlines. There is one helper read per episode, so neither the finest views nor
+repeated adaptive reading has a separately demonstrated benefit. [C79]
+
+The two additional successes are second-repetition TOMLKit repairs. Eight selected
+task clusters, a combined tool treatment and unavailable server revision leave
+broader transfer and mechanism uncertain. The first sandboxed offline replay
+times out and its next attempt is interrupted; both remain retained. All grades
+then reproduce under the unchanged original grading environment. This is a
+candidate practical quality gain, with fresh transfer testing still needed. [C79]
 
 ## Finer source selection was implemented but bypassed in the coding workflow
 

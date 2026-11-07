@@ -1,0 +1,51 @@
+--- a/src/marshmallow/schema.py
++++ b/src/marshmallow/schema.py
+@@ -654,7 +654,9 @@
+                 d_kwargs = {}
+                 # Allow partial loading of nested schemas.
+                 if partial_is_collection:
+-                    prefix = field_name + "."
++                    # Partial paths use declared field names, while ``field_name``
++                    # is the external key used by the input and error output.
++                    prefix = attr_name + "."
+                     len_prefix = len(prefix)
+                     sub_partial = [
+                         f[len_prefix:] for f in partial if f.startswith(prefix)
+--- a/tests/test_deserialization.py
++++ b/tests/test_deserialization.py
+@@ -2292,6 +2292,35 @@
+         with pytest.raises(ValidationError):
+             SchemaB().load(b_dict, partial=("z.y",))
+ 
++    def test_nested_partial_tuple_uses_declared_name_with_data_key(self):
++        class AddressSchema(Schema):
++            zip_code = fields.String(required=True, data_key="zipCode")
++            city = fields.String(required=True)
++
++        class UserSchema(Schema):
++            address = fields.Nested(AddressSchema, data_key="homeAddress")
++
++        result = UserSchema().load(
++            {"homeAddress": {"city": "Boston"}},
++            partial=("address.zip_code",),
++        )
++        assert result == {"address": {"city": "Boston"}}
++
++        with pytest.raises(ValidationError) as excinfo:
++            UserSchema().load(
++                {"homeAddress": {"zipCode": "02108"}},
++                partial=("address.zip_code",),
++            )
++        assert excinfo.value.messages == {
++            "homeAddress": {"city": ["Missing data for required field."]}
++        }
++
++        with pytest.raises(ValidationError) as excinfo:
++            UserSchema().load({"homeAddress": {"city": "Boston"}})
++        assert excinfo.value.messages == {
++            "homeAddress": {"zipCode": ["Missing data for required field."]}
++        }
++
+     def test_nested_partial_default(self):
+         class SchemaA(Schema):
+             x = fields.Integer(required=True)

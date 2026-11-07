@@ -10,15 +10,17 @@ production or native-compaction gains. Missing answers remain missing.
 
 ## decision-tools-fresh
 
-**Fresh comparison of complete roots with selected support** — 2026-11-07 · checkpoint
+**Fresh comparison of complete roots with selected support** — 2026-11-07 · completed
 
-Frozen 32-identity reader/bundle comparison on eight unused historical tasks. 24 completions with observed usage: reader passes 11/12 and bundle passes 11/12 trusted suites. At this balanced checkpoint, bundle reported tokens change by +6.92% and wall time by -1.18% relative to reader. Remaining 8 identities and independent replay are pending. No practical gain is established; mechanism diagnostics are descriptive.
+All 32 native identities complete: bundle passes 15/16 trusted suites versus reader 13/16, with 2.08% more reported tokens and 4.46% less agent time. All 32 saved patches independently reproduce 37408 case outcomes. All bundle reads execute selection and all captured source reads verify. The unchanged selected-cohort quality gate passes; the efficiency gate does not.
 
-**Limits:** Selected development tasks; public historical fixes may be in training. Two repetitions per arm, not independent tasks. One declared Windows exclusion and two audited clock-generated case aliases. No practical gain is established; complete allocation, accounting and independent patch replay are required.
+**Limits:** Eight selected task clusters with two trajectories per arm; both extra successes are TOMLKit tasks. Combined tool treatment and uncalibrated quality proxy. One read per episode; selected views are mostly full bodies. Retained sandboxed replay timeout and interrupted second grade precede verification under the original grading environment. No deployment, isolated objective-term, dollar, compaction or broad reliability claim.
 
-Read first: [experiments/dependency_memory/results/decision_tools_fresh_2026-11-06/README.md](../dependency_memory/results/decision_tools_fresh_2026-11-06/README.md).
+Claims: [C79](../../paper/claims.csv).
 
-Implementation: [experiments/dependency_memory/decision_tools](../dependency_memory/decision_tools).
+Read first: [research/DECISION_TOOLS_FINDINGS_2026-11-07.md](../../research/DECISION_TOOLS_FINDINGS_2026-11-07.md); [experiments/dependency_memory/results/decision_tools_fresh_2026-11-06/README.md](../dependency_memory/results/decision_tools_fresh_2026-11-06/README.md).
+
+Implementation: [experiments/dependency_memory/decision_tools](../dependency_memory/decision_tools); [scripts/verify_fresh_decision_tools.py](../../scripts/verify_fresh_decision_tools.py).
 
 Protocol: [experiments/dependency_memory/decision_tools/FRESH_PROTOCOL.md](../dependency_memory/decision_tools/FRESH_PROTOCOL.md); [experiments/dependency_memory/results/decision_tools_fresh_2026-11-06/CONTRACTS.md](../dependency_memory/results/decision_tools_fresh_2026-11-06/CONTRACTS.md); [experiments/dependency_memory/results/decision_tools_fresh_2026-11-06/ENVIRONMENT.md](../dependency_memory/results/decision_tools_fresh_2026-11-06/ENVIRONMENT.md).
 

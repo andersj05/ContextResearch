@@ -1563,6 +1563,48 @@ experiment, not an irreversible-compaction result. See the
 [frozen protocol](../experiments/dependency_memory/context_controller_v2/PROTOCOL.md).
 [C78]
 
+### 8.29 Complete requested source with selected support
+
+A separately frozen follow-up changes full-detail requests so that requested
+definitions remain complete when they fit, while the controller still selects
+supporting callers, callees and public tests. Its four source views and static
+repair-evidence proxy remain uncalibrated; the treatment includes interface and
+serialization changes, rather than isolating the objective's quality term.
+Eight further historical tasks from four Python libraries receive two native
+trajectories per arm. All 32 complete with usage and intact helpers. [C79]
+
+The bundle passes 15/16 trusted repair suites versus 13/16 for the current reader.
+It uses 7082122 versus 6938153 reported input-plus-output tokens (+2.08%) and
+2679.22 versus 2804.32 agent seconds (-4.46%). The secondary uncached-input-plus-
+output total is 4.99% lower. Every saved production patch independently reproduces
+its individual outcomes: 37408 cases across 32 grades. The original selected-
+cohort quality gate passes; the 15% total-token efficiency gate does not. [C79]
+
+All 16 bundle reads execute selection and preserve their requested definitions;
+10 include public-test source. Selected views are 66 full bodies and three
+outlines, with no signature-only or focused view. Each episode has only one
+helper read, so repeated adaptive reading and range-state reuse remain untested.
+All 32 captured source reads pass independent literal-source and budget checks.
+These are the actors' differing requests, not a controlled source-only ablation.
+
+Both additional successes occur on TOMLKit tasks in the second repetition.
+Six task clusters tie at two passes per arm; the two remaining clusters favor
+bundle by one. The small selected population, concentration in one repository,
+uncalibrated proxy, pre-read search variation and unavailable server revision
+limit transfer and mechanism claims. A candidate quality gain under the frozen
+development criterion is established, not population-level reliability, an
+isolated fine-view or objective-term benefit, dollar savings or compaction
+efficacy. Source remains recoverable.
+
+One initial offline replay times out inside the parent workspace sandbox, and
+its next grade is interrupted. Both are retained; the unchanged grader then
+reproduces all 32 outcomes outside that sandbox, matching original grading.
+Native outcomes and costs are unchanged. See the
+[findings](../research/DECISION_TOOLS_FINDINGS_2026-11-07.md),
+[prospective protocol](../experiments/dependency_memory/decision_tools/FRESH_PROTOCOL.md)
+and [final gate record](../experiments/dependency_memory/results/decision_tools_fresh_2026-11-06/final_gate.json).
+[C79]
+
 ## 9. Limitations and open results
 
 The bit-model source values are independent; real tasks have semantic structure, correlated observations, and adaptive actions. The record diagnostics are constructed examples, not independent task samples. The recovery reference assumes reliable access, opaque record selection, a known routing distribution, and a public revision schedule. It excludes archive storage costs and does not optimize natural-language summaries. Source-only model inference has been evaluated only on one inspected classifier; the static control covers three inspected programs and one constructed family without universal certification; a broad, replicated native-compaction benchmark remains unperformed. The one-block exact optimum is a local exhaustive computational result; external review and novelty assessment of the mathematical results, exact finite optima and codes with useful finite convergence near the characterized curves, rate-distortion characterizations beyond the uniform four-bit source and stated two-class source-independent query priors, and the prevalence of the mechanism in real agents remain open. A novelty claim also requires deeper reductions to functional compression and causal coding [@kaspi2013; @functionalcoloring2010; @causalrefinement2019]. The [external review packet](../research/EXTERNAL_REVIEW_PACKET_2026-09-19.md) distinguishes asymptotic graph-coloring results and source-aware refinement encoders from this source-inaccessible updater; no theorem-transfer or priority conclusion is established.

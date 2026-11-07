@@ -1,26 +1,23 @@
 # Current research status
 
-Active development: the user requests continued tool invention, practical-gain
-testing and commits. The new [decision tools](../experiments/dependency_memory/decision_tools/README.md)
-implement full root source with selected support, plus explicit loss-sensitive
-probe planning. Twenty-five focused tests pass. The new selector runs on 30/32 old full-source
-requests, with literal-source and budget checks passing; this is development
-evidence only. The core suite plus ten new runner checks cover all 1,293 current
-test IDs (1,279 pass, 14 skip); all 259 scientific validation categories pass.
-The [two-episode authored exposure allocation](../experiments/dependency_memory/decision_tools/NATIVE_EXPOSURE_PROTOCOL.md)
-passes both native identities and both independent repair replays. A narrow Git
-path correction occurred before any admission. A
-[fresh comparison](../experiments/dependency_memory/decision_tools/FRESH_PROTOCOL.md)
-has eight qualified tasks, passing native local preflights and a frozen
-32-identity allocation. 24 native identities finish with complete reported
-usage: reader passes 11/12 and bundle passes 11/12 trusted suites. At this balanced checkpoint, bundle reported tokens change by +6.92% and wall time by -1.18% relative to reader.
-The remaining 8 identities, independent replay and final assessment are
-pending. Six audit and four mechanism checks pass
-without changing frozen trial inputs. Eleven fresh-runner checks extend reconciled offline
-coverage to 1,304 IDs (1,290 passes, 14 skips). Its prompt contracts, one unrelated
-Windows test exclusion and dynamic-case aliases are explicit. No practical agent
-gain is claimed. Completed
-studies below remain frozen.
+November 7: the [complete-root source-bundle comparison](../research/DECISION_TOOLS_FINDINGS_2026-11-07.md)
+finishes all 32 native identities. Bundle passes **15/16** trusted repair suites
+versus reader **13/16**, with **2.08% more reported tokens** and **4.46% less agent
+time**. All 32 patches independently reproduce **37,408 case outcomes**; all 32
+captured source reads pass literal-source and budget checks. The unchanged
+selected-cohort quality-gain gate passes. Both additional successes are TOMLKit
+tasks, so transfer and the separate effect of the quality proxy remain uncertain.
+C79 and living draft v0.46 record this candidate gain; native-compaction,
+deployment, dollar and broad reliability claims remain unestablished.
+
+The [offline replay correction](../experiments/dependency_memory/results/decision_tools_fresh_2026-11-06/verification/REPLAY_ENVIRONMENT.md)
+retains one sandbox timeout and an interrupted second grade, then reproduces every
+outcome in the original unconfined grading environment. Native scores and costs
+are unchanged. The separate [regression-witness tool](../experiments/dependency_memory/repair_witness/README.md)
+has 21 passing raw-source checks, including eight real execution fixtures. Its
+all-identity retrospective diagnostic and repository-wide validation are in
+progress. Earlier allocations remain closed; a future efficacy comparison needs
+a separate frozen transfer cohort.
 
 November 6: the [fine-view controller comparison](../research/CONTEXT_CONTROLLER_V2_FINDINGS_2026-11-06.md)
 closes at 32 terminal records: 31 native completions and one retained timeout.

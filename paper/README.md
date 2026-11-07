@@ -22,6 +22,15 @@ Generated files are under ignored `build/paper/`. No external typesetting softwa
 
 ## Current draft and update discipline
 
+Living draft v0.46 adds the [complete-root source-bundle comparison](../research/DECISION_TOOLS_FINDINGS_2026-11-07.md),
+claim C79. All 32 native identities complete; bundle passes 15/16 trusted suites
+versus reader 13/16, with 2.08% more reported tokens and 4.46% less agent time.
+All 32 patches reproduce 37,408 case outcomes. The frozen selected-cohort quality
+gate passes, while the efficiency gate does not. Both additional successes are
+TOMLKit tasks. This is a candidate quality gain, not deployment confirmation,
+an isolated objective-term effect or native-compaction benefit. The original
+sandboxed replay failure and unconfined verification continuation are retained.
+
 Living draft v0.45 adds the [fine-view follow-up](../research/CONTEXT_CONTROLLER_V2_FINDINGS_2026-11-06.md),
 claim C78. Both arms have 13/16 passing saved patches, and all 32 patches reproduce
 794,304 case outcomes. All quality-arm reads bypass the new optimizer. One timeout

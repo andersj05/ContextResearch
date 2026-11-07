@@ -2,7 +2,12 @@
 
 The ongoing goal is practical improvement in coding workflows, measured by
 repair quality and complete resource accounting. The earlier native studies
-remain frozen. These are new implementations, not a demonstrated agent gain.
+remain frozen. The [fresh source-bundle comparison](../../../research/DECISION_TOOLS_FINDINGS_2026-11-07.md)
+passes a selected-cohort quality gate: 15/16 trusted repairs versus reader 13/16,
+with 2.08% more reported tokens and 4.46% less agent time. Both extra successes
+are TOMLKit tasks. This is a candidate gain, with broader transfer and the quality
+term's separate contribution still unestablished. The probe planner remains a
+separately checked finite-model tool without measured native efficacy.
 
 ## Full root source with selected support
 

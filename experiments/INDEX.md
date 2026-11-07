@@ -16,7 +16,7 @@ this catalog; see [scope and maintenance](README.md).
 
 | Study | Evidence date | Status |
 |---|---|---|
-| [Fresh comparison of complete roots with selected support](summaries/model-studies.md#decision-tools-fresh) | 2026-11-07 | checkpoint |
+| [Fresh comparison of complete roots with selected support](summaries/model-studies.md#decision-tools-fresh) | 2026-11-07 | completed |
 | [Fine source views and repair-evidence controller on fresh tasks](summaries/model-studies.md#context-controller-v2-fresh) | 2026-11-06 | closed-with-gaps |
 | [Practical context controller on fresh Codex coding tasks](summaries/model-studies.md#context-controller-fresh) | 2026-11-06 | completed |
 | [Authored native exposure of decision-sensitive tools](summaries/model-studies.md#decision-tools-exposure) | 2026-11-06 | completed |
@@ -140,7 +140,7 @@ this catalog; see [scope and maintenance](README.md).
 
 | Study | Evidence date | Status |
 |---|---|---|
-| [Paired regression-witness tool development](summaries/infrastructure.md#repair-witness-development) | 2026-11-07 | prepared |
+| [Paired regression-witness tool development](summaries/infrastructure.md#repair-witness-development) | 2026-11-07 | checkpoint |
 | [Decision-sensitive source bundles and diagnostic planning](summaries/infrastructure.md#decision-tools-development) | 2026-11-06 | checkpoint |
 | [Five Python code navigation prototypes](summaries/infrastructure.md#code-navigation-prototypes) | 2026-11-05 | offline-complete |
 | [October 2 scientific checkpoint](summaries/infrastructure.md#october-closeout) | 2026-10-02 | checkpoint |

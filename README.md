@@ -31,21 +31,19 @@ Load the selected summary and its primary evidence before making a claim. The
 
 ## Current evidence
 
-The scientific checkpoint is November 6, 2026: C78, living draft v0.45. The local
+The scientific checkpoint is November 7, 2026: C79, living draft v0.46. The local
 theory includes the exact four-bit chain optimum **9/32**, the full asymptotic
-rate curve, finite coding constructions, and an exact restricted
+rate curve, finite coding constructions and an exact restricted
 [codebase inspection experiment](research/CODEBASE_POLICY_FINDINGS_2026-11-06.md).
-A fresh [24-episode native coding comparison](research/CONTEXT_CONTROLLER_FINDINGS_2026-11-06.md)
-finds no adaptive-controller gain: 5/8 passing tasks versus 6/8 for the current
-reader, with more total reported tokens and time. The later
-[32-episode fine-view comparison](research/CONTEXT_CONTROLLER_V2_FINDINGS_2026-11-06.md)
-has 13/16 passing saved patches in each arm. Every quality-arm read bypasses the
-new optimizer; one timeout leaves incomplete usage accounting. All 32 patches
-independently replay, but no practical gain is established. Model studies contain useful failure
-observations and strong direct-retention/recovery controls. **Practical improvement
-over deployed or native compaction remains unestablished.** External proof and
-priority review remain open. See [status](docs/STATUS.md) for the current scope;
-the [historical handoff](docs/history/STATUS_2026-10-02.md) retains earlier milestones.
+The latest [32-episode native source-bundle comparison](research/DECISION_TOOLS_FINDINGS_2026-11-07.md)
+passes its selected-cohort quality gate: **15/16** trusted repairs versus **13/16**,
+with 2.08% more reported tokens and 4.46% less agent time. All patches independently
+replay. The two additional successes are TOMLKit tasks; broader replication and
+the quality objective's separate contribution remain open. Earlier negative
+controller comparisons stay frozen. **Improvement over deployed or native
+compaction remains unestablished.** External proof and priority review also remain
+open. See [status](docs/STATUS.md) for the current scope and the
+[historical handoff](docs/history/STATUS_2026-10-02.md) for earlier milestones.
 
 ## Repository map
 

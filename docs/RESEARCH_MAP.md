@@ -10,7 +10,7 @@ summary and linked evidence; expand to source code or literature only as needed.
 | Find what experiments ran and what happened | [Experiment catalog](../experiments/INDEX.md) | Its study summary, original report and frozen protocol |
 | Browse results visually or replay a short task | [Local experiment dashboard](../experiments/dependency_memory/inspectable_repair/README.md) | Recorded outputs and exact actor requests for the inspectable format; all registered studies have searchable report views |
 | Review model behavior or cost | [Model studies](../experiments/summaries/model-studies.md) | Per-launch ledgers, missing-answer dispositions and cost units |
-| Evaluate source tools in a coding workflow | [Fine-view controller findings](../research/CONTEXT_CONTROLLER_V2_FINDINGS_2026-11-06.md) | Actual tool exposure, trusted patch outcomes, accounting gaps and separately labeled automatic-view diagnostics |
+| Evaluate source tools in a coding workflow | [Complete-root source-bundle findings](../research/DECISION_TOOLS_FINDINGS_2026-11-07.md) | The selected-cohort quality gain, exact source exposure, all patch replays and transfer limits; earlier negative comparisons remain frozen |
 | Work on proofs or coding bounds | [Mathematical checks](../experiments/summaries/mathematical-checks.md) | Proof note, certificate, independent verifier and strong controls |
 | Inspect failure checks, source analysis or replay | [Offline diagnostics](../experiments/summaries/offline-diagnostics.md) | Actor access, public rules, inputs and saved outputs |
 | Plan a future empirical study | [Prepared studies](../experiments/summaries/planned-studies.md) | [Protocol](EXPERIMENT_PROTOCOL.md), launch gates and new bounded contract |

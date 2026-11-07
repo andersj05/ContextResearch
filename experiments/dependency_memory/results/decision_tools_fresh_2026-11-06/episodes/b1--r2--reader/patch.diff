@@ -1,0 +1,42 @@
+--- a/src/jinja2/environment.py
++++ b/src/jinja2/environment.py
+@@ -406,7 +406,7 @@
+         cache_size: int = missing,
+         auto_reload: bool = missing,
+         bytecode_cache: t.Optional["BytecodeCache"] = missing,
+-        enable_async: bool = False,
++        enable_async: bool = missing,
+     ) -> "Environment":
+         """Create a new overlay environment that shares all the data with the
+         current environment except for cache and the overridden attributes.
+--- a/tests/test_async.py
++++ b/tests/test_async.py
+@@ -672,6 +672,28 @@
+     assert out == "[3, 4]"
+ 
+ 
++def test_overlay_inherits_async_setting():
++    env = Environment(enable_async=True)
++
++    overlay = env.overlay()
++    repeated_overlay = overlay.overlay()
++
++    assert env.is_async is True
++    assert overlay.is_async is True
++    assert repeated_overlay.is_async is True
++
++
++def test_overlay_async_setting_can_be_overridden():
++    env = Environment(enable_async=True)
++
++    sync_overlay = env.overlay(enable_async=False)
++    async_overlay = sync_overlay.overlay(enable_async=True)
++
++    assert env.is_async is True
++    assert sync_overlay.is_async is False
++    assert async_overlay.is_async is True
++
++
+ def test_basic_generate_async(run_async_fn):
+     t = Template(
+         "{% for item in [1, 2, 3] %}[{{ item }}]{% endfor %}", enable_async=True

@@ -1,0 +1,81 @@
+"""Execute only previously unexecuted test IDs with both repository import roots."""
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from pathlib import Path
+import hashlib
+import json
+import os
+import subprocess
+import sys
+import time
+
+ROOT = Path(__file__).resolve().parents[5]
+sys.path.insert(0, str(ROOT))
+from scripts.run_offline_tests_parallel import read_json, write_json
+
+INITIAL = ROOT / 'build/decision-tools/offline-suite-20261107-c'
+OUTPUT = ROOT / 'build/decision-tools/offline-suite-20261107-d'
+RUNNER = ROOT / 'scripts/run_offline_tests_parallel.py'
+prior, manifest = read_json(INITIAL / 'summary.json'), read_json(INITIAL / 'manifest.json')
+assert hashlib.sha256(RUNNER.read_bytes()).hexdigest() == manifest['runner_sha256']
+completed = {key: value for row in prior['modules'] for key, value in row.get('covered_test_outcomes', {}).items()}
+failed = {row['module'] for row in prior['modules'] if not row['coverage_passed']}
+assert len(completed) == 1071 and len(manifest['test_ids']) == 1355
+OUTPUT.mkdir(parents=True, exist_ok=False)
+jobs = []
+for original in manifest['jobs']:
+    if original['module'] not in failed:
+        continue
+    record = read_json(original['result_path'])
+    assert not record.get('started_test_ids') and not record.get('completed_test_ids') and not record.get('tests_run')
+    assert record.get('collection_errors') and not any(identifier in completed for identifier in original['test_ids'])
+    folder = OUTPUT / 'modules' / Path(original['job_path']).parent.name
+    (folder / 'tmp').mkdir(parents=True)
+    job = {**original, 'temporary_directory': str(folder / 'tmp'),
+           **{key: str(folder / name) for key, name in [('job_path', 'job.json'), ('result_path', 'result.json'),
+                                                      ('stdout_path', 'stdout.log'), ('stderr_path', 'stderr.log')]}}
+    write_json(job['job_path'], job)
+    jobs.append(job)
+pending = [identifier for job in jobs for identifier in job['test_ids']]
+assert len(pending) == 284 and set(pending) | set(completed) == set(manifest['test_ids'])
+assert not set(pending) & set(completed)
+write_json(OUTPUT / 'manifest.json', {'initial_manifest': str(INITIAL / 'manifest.json'),
+    'initial_summary': str(INITIAL / 'summary.json'), 'jobs': jobs, 'test_ids': pending,
+    'initial_artifact_sha256': {name: hashlib.sha256((INITIAL / name).read_bytes()).hexdigest()
+                               for name in ['manifest.json', 'summary.json']},
+    'runner_sha256': manifest['runner_sha256'], 'continuation_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+    'environment_correction': 'PYTHONPATH contains repository root and experiments/dependency_memory.',
+    'previously_executed_test_retries': 0, 'workers': 4})
+
+
+def execute(job):
+    env = os.environ.copy()
+    env['PYTHONPATH'] = os.pathsep.join(map(str, (ROOT, ROOT / 'experiments/dependency_memory')))
+    env.update({name: job['temporary_directory'] for name in ('TMP', 'TEMP', 'TMPDIR')})
+    with Path(job['stdout_path']).open('x', encoding='utf-8') as out, Path(job['stderr_path']).open('x', encoding='utf-8') as err:
+        process = subprocess.run([sys.executable, str(RUNNER), '--child', job['job_path']], cwd=ROOT,
+                                 env=env, stdout=out, stderr=err, creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
+    result = read_json(job['result_path'])
+    good = (process.returncode == 0 and result.get('successful') and result.get('coverage_passed')
+            and result.get('loaded_test_ids') == job['test_ids'] and result.get('planned_test_ids') == job['test_ids'])
+    return {'module': job['module'], 'passed': bool(good), 'result_path': job['result_path'],
+            'covered_test_outcomes': result.get('covered_test_outcomes', {}), 'returncode': process.returncode}
+
+
+started, results = time.monotonic(), []
+with ThreadPoolExecutor(max_workers=4) as pool:
+    for future in as_completed([pool.submit(execute, job) for job in jobs]):
+        row = future.result()
+        results.append(row)
+        print(json.dumps({'module': row['module'], 'passed': row['passed'], 'completed_modules': len(results)}), flush=True)
+new = {key: value for row in results for key, value in row['covered_test_outcomes'].items()}
+assert not set(new) & set(completed)
+all_outcomes = {**completed, **new}
+covered = len(new) == len(pending) and set(all_outcomes) == set(manifest['test_ids'])
+passed = covered and all(row['passed'] for row in results) and all(value in ('passed', 'skipped') for value in all_outcomes.values())
+report = {'coverage_passed': covered, 'all_passed': passed, 'discovered_test_count': len(manifest['test_ids']),
+          'initial_completed': len(completed), 'continuation_completed': len(new), 'previously_executed_test_retries': 0,
+          'outcomes': {status: list(all_outcomes.values()).count(status) for status in sorted(set(all_outcomes.values()))},
+          'wall_seconds': time.monotonic() - started, 'modules': results}
+write_json(OUTPUT / 'summary.json', report)
+print(json.dumps({key: value for key, value in report.items() if key != 'modules'}), flush=True)
+raise SystemExit(0 if passed else 1)

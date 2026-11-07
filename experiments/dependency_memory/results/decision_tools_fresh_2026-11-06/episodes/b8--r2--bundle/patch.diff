@@ -1,0 +1,63 @@
+--- a/tests/test_toml_document.py
++++ b/tests/test_toml_document.py
+@@ -13,6 +13,8 @@
+ 
+ from tests.util import assert_is_ppo
+ from tomlkit import parse
++from tomlkit import aot
++from tomlkit import table
+ from tomlkit import ws
+ from tomlkit._utils import _utc
+ from tomlkit.api import document
+@@ -884,6 +886,27 @@
+   value = 4
+ """
+     )
++
++
++@pytest.mark.parametrize("replacement", [table().add("new", 1), aot(), 5])
++def test_replace_out_of_order_value_preserves_fragment_siblings(replacement) -> None:
++    doc = parse("""\
++[a.b]
++old = 1
++keep = 2
++[other]
++value = 3
++[a.c]
++value = 4
++""")
++    table_proxy = doc["a"]
++    del table_proxy["b"]
++    table_proxy["b"] = replacement
++
++    expected = {"a": {"c": {"value": 4}, "b": replacement}, "other": {"value": 3}}
++    assert doc.unwrap() == expected
++    assert table_proxy.unwrap() == expected["a"]
++    assert parse(doc.as_string()).unwrap() == expected
+ 
+ 
+ def test_updating_nested_value_keeps_correct_indent() -> None:
+--- a/tomlkit/container.py
++++ b/tomlkit/container.py
+@@ -1257,8 +1257,19 @@
+             # Overwrite the first table and remove others
+             map_indices = self._tables_map[_key]
+             while len(map_indices) > 1:
+-                table = self._tables[map_indices.pop()]
+-                self._remove_table(table)
++                table_idx = map_indices.pop()
++                table = self._tables[table_idx]
++                # A table fragment can contain unrelated siblings.  Removing
++                # the whole fragment when replacing a value loses those
++                # siblings (and can leave the remaining maps pointing at the
++                # wrong table).  Remove only the duplicate value instead.
++                del table[key]
++                if not table:
++                    self._remove_table(table)
++                    for indices in self._tables_map.values():
++                        for i, index in enumerate(indices):
++                            if index > table_idx:
++                                indices[i] = index - 1
+             old_value = self._tables[map_indices[0]][key]
+             if _is_table_or_aot(old_value) and not _is_table_or_aot(value):
+                 # Remove the entry from the map and set value again.

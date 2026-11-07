@@ -1,0 +1,73 @@
+--- a/tests/test_toml_document.py
++++ b/tests/test_toml_document.py
+@@ -884,6 +884,48 @@
+   value = 4
+ """
+     )
++
++
++@pytest.mark.parametrize(
++    "replacement_kind", ["table", "aot", "scalar"]
++)
++@pytest.mark.parametrize("remove_first", [False, True])
++def test_out_of_order_replacement_preserves_siblings(
++    replacement_kind: str, remove_first: bool
++) -> None:
++    doc = parse("""\
++[root.removed]
++value = 1
++[root.kept]
++value = 2
++[root]
++other = 4
++""")
++    root = doc["root"]
++    if replacement_kind == "table":
++        replacement: Any = tomlkit.table().add("value", 3)
++    elif replacement_kind == "aot":
++        replacement = tomlkit.aot()
++        replacement.append(tomlkit.table().add("value", 3))
++    else:
++        replacement = 3
++
++    def replace() -> None:
++        root["kept"] = replacement
++
++    if remove_first:
++        del root["removed"]
++        replace()
++    else:
++        replace()
++        del root["removed"]
++
++    expected_kept = replacement.value if hasattr(replacement, "value") else replacement
++    assert root["other"] == 4
++    assert root["kept"] == expected_kept
++    assert "removed" not in root
++    assert doc["root"]["kept"] == expected_kept
++    assert parse(doc.as_string()).value == doc.value
+ 
+ 
+ def test_updating_nested_value_keeps_correct_indent() -> None:
+--- a/tomlkit/container.py
++++ b/tomlkit/container.py
+@@ -1298,7 +1298,18 @@
+ 
+     def _remove_table(self, table: Table) -> None:
+         """Remove table from the parent container"""
+-        self._tables.remove(table)
++        table_idx = self._tables.index(table)
++        self._tables.pop(table_idx)
++        # The table indices in ``_tables_map`` refer to positions in
++        # ``_tables``.  Removing a part shifts all following positions; leave
++        # the map in sync so a subsequent replacement cannot select a sibling
++        # or index past the end of the list.
++        for key, indices in self._tables_map.items():
++            self._tables_map[key] = [
++                idx - 1 if idx > table_idx else idx
++                for idx in indices
++                if idx != table_idx
++            ]
+         for idx, body_item in enumerate(self._container._body):
+             if body_item[1] is table:
+                 self._container._remove_at(idx)

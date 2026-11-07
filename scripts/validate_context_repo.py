@@ -452,6 +452,14 @@ def main() -> int:
         except (ValueError, OSError, KeyError, TypeError) as exc:
             errors.append(f"Rollback E0 evidence validation failed: {exc}")
 
+    if (ROOT / "experiments/dependency_memory/results/decision_tools_fresh_2026-11-06/final_gate.json").is_file():
+        from verify_fresh_decision_tools import verify as verify_fresh_decision_tools
+        try:
+            checked_fresh = verify_fresh_decision_tools()
+            counts.update({"decision_tools_fresh_" + key: value for key, value in checked_fresh.items()})
+        except (ValueError, OSError, KeyError, TypeError) as exc:
+            errors.append(f"Fresh decision-tools evidence validation failed: {exc}")
+
     inventory = rows("catalog/pdf-inventory.csv")
     for row in inventory:
         path = ROOT / row["pdf_path"]
