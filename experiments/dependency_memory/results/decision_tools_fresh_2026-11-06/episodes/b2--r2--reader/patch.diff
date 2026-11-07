@@ -1,0 +1,46 @@
+--- a/src/jinja2/utils.py
++++ b/src/jinja2/utils.py
+@@ -19,7 +19,24 @@
+ F = t.TypeVar("F", bound=t.Callable[..., t.Any])
+ 
+ # special singleton representing missing values for the runtime
+-missing: t.Any = type("MissingType", (), {"__repr__": lambda x: "missing"})()
++class _MissingType:
++    def __new__(cls) -> "_MissingType":
++        if not hasattr(cls, "_instance"):
++            cls._instance = super().__new__(cls)
++
++        return cls._instance
++
++    def __repr__(self) -> str:
++        return "missing"
++
++    def __copy__(self) -> "_MissingType":
++        return self
++
++    def __reduce__(self) -> t.Tuple[t.Type["_MissingType"], t.Tuple[()]]:
++        return type(self), ()
++
++
++missing: t.Any = _MissingType()
+ 
+ internal_code: t.MutableSet[CodeType] = set()
+ 
+--- a/tests/test_utils.py
++++ b/tests/test_utils.py
+@@ -177,6 +177,15 @@
+     assert repr(missing) == "missing"
+ 
+ 
++def test_missing_copy():
++    assert shallow_copy(missing) is missing
++
++
++@pytest.mark.parametrize("protocol", range(pickle.HIGHEST_PROTOCOL + 1))
++def test_missing_pickle(protocol):
++    assert pickle.loads(pickle.dumps(missing, protocol=protocol)) is missing
++
++
+ def test_consume():
+     """Test that consume consumes an iterator."""
+     x = iter([1, 2, 3, 4, 5])

@@ -44,3 +44,8 @@ after collection and runtime verification. It will measure whether the
 actor-written tests distinguish original and repaired source, and retain
 disagreements with trusted grading. It cannot measure an unobserved agent
 response to that information.
+
+The replay adapter passes three checks for exact before-images, wrapper
+protection and complete modified-test selection. A separate no-pytest check
+reports all eight execution cases as skipped individually. That confirms
+bookkeeping only; the paired runtime and cohort replay remain unperformed.

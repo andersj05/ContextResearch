@@ -1,0 +1,51 @@
+--- a/src/marshmallow/fields.py
++++ b/src/marshmallow/fields.py
+@@ -710,7 +710,11 @@
+     @property
+     def _field_data_key(self) -> str:
+         only_field = self.schema.fields[self.field_name]
+-        return only_field.data_key or self.field_name
++        return (
++            only_field.data_key
++            if only_field.data_key is not None
++            else self.field_name
++        )
+ 
+     def _serialize(self, nested_obj, attr, obj, **kwargs):
+         ret = super()._serialize(nested_obj, attr, obj, **kwargs)
+--- a/tests/test_schema.py
++++ b/tests/test_schema.py
+@@ -2060,6 +2060,33 @@
+             "collaborators": [{"name": "Mick"}, {"name": "Keith"}],
+         }
+ 
++    def test_pluck_with_empty_data_key(self):
++        class UserSchema(Schema):
++            name = fields.String(data_key="")
++
++        class DefaultUserSchema(Schema):
++            name = fields.String()
++
++        class FlatSchema(Schema):
++            user = fields.Pluck(UserSchema, "name")
++            users = fields.Pluck(UserSchema, "name", many=True)
++            default_user = fields.Pluck(DefaultUserSchema, "name")
++
++        schema = FlatSchema()
++        data = {"user": "Monty", "users": ["Mick", "Keith"], "default_user": "Brian"}
++        assert schema.dump(
++            {
++                "user": {"name": "Monty"},
++                "users": [{"name": "Mick"}, {"name": "Keith"}],
++                "default_user": {"name": "Brian"},
++            }
++        ) == data
++        assert schema.load(data) == {
++            "user": {"name": "Monty"},
++            "users": [{"name": "Mick"}, {"name": "Keith"}],
++            "default_user": {"name": "Brian"},
++        }
++
+ 
+ class TestSelfReference:
+     @pytest.fixture

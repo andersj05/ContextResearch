@@ -9,7 +9,7 @@ contracts remain authoritative. Summaries describe the dated study scope.
 
 **Paired regression-witness tool development** — 2026-11-07 · prepared
 
-Prototype compares identical current tests and support files against original and current production source, recording imports, snapshots, cases and cost. Five outcome/archive and four real-Git snapshot checks pass; eight real Python/pytest execution checks remain pending.
+Prototype compares identical current tests/support against original and current production source, recording imports, snapshots, cases and cost. Five outcome/archive, four real-Git snapshot and three replay-adapter checks pass. Eight real Python/pytest execution checks remain pending and are individually reported as skipped without the optional runtime. All 32 saved identities are reserved for a separately frozen retrospective diagnostic after collection.
 
 **Limits:** Offline development, no native model allocation or practical gain. A witnessed failure-to-pass transition does not establish test relevance, full contract coverage or general repair correctness.
 

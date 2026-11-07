@@ -135,8 +135,12 @@ class ExecutionTests(RepoFixture):
     def setUpClass(cls):
         probe = subprocess.run([PYTHON, '-c', 'import importlib.util; print(importlib.util.find_spec("pytest") is not None)'],
                                capture_output=True, text=True, timeout=20)
-        if probe.returncode or probe.stdout.strip() != 'True':
-            raise unittest.SkipTest('Real execution requires pytest; set CONTEXTRESEARCH_WITNESS_PYTHON to a pinned runtime')
+        cls.pytest_available = probe.returncode == 0 and probe.stdout.strip() == 'True'
+
+    def setUp(self):
+        if not self.pytest_available:
+            self.skipTest('Real execution requires pytest; set CONTEXTRESEARCH_WITNESS_PYTHON to a pinned runtime')
+        super().setUp()
 
     def evaluate(self, test, current='value = 2\n', **kwargs):
         (self.root / 'test_probe.py').write_text(test, encoding='utf-8')
