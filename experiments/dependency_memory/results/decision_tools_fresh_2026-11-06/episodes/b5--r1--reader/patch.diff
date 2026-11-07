@@ -1,0 +1,44 @@
+--- a/src/marshmallow/fields.py
++++ b/src/marshmallow/fields.py
+@@ -710,7 +710,11 @@
+     @property
+     def _field_data_key(self) -> str:
+         only_field = self.schema.fields[self.field_name]
+-        return only_field.data_key or self.field_name
++        return (
++            only_field.data_key
++            if only_field.data_key is not None
++            else self.field_name
++        )
+ 
+     def _serialize(self, nested_obj, attr, obj, **kwargs):
+         ret = super()._serialize(nested_obj, attr, obj, **kwargs)
+--- a/tests/test_schema.py
++++ b/tests/test_schema.py
+@@ -2060,6 +2060,26 @@
+             "collaborators": [{"name": "Mick"}, {"name": "Keith"}],
+         }
+ 
++    @pytest.mark.parametrize("many", [False, True])
++    def test_pluck_with_empty_data_key_round_trip(self, blog, many):
++        class UserSchema(Schema):
++            name = fields.String(data_key="")
++
++        class FlatBlogSchema(Schema):
++            users = fields.Pluck(UserSchema, "name", many=many)
++
++        schema = FlatBlogSchema()
++        value = blog.collaborators if many else blog.user
++        expected = [user.name for user in value] if many else value.name
++
++        dumped = schema.dump({"users": value})
++        assert dumped == {"users": expected}
++        assert schema.load(dumped) == {
++            "users": [{"name": name} for name in expected]
++            if many
++            else {"name": expected}
++        }
++
+ 
+ class TestSelfReference:
+     @pytest.fixture

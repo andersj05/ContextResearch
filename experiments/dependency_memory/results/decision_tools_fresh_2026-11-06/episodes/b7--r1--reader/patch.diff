@@ -1,0 +1,45 @@
+--- a/tests/test_toml_document.py
++++ b/tests/test_toml_document.py
+@@ -833,6 +833,16 @@
+ """
+ 
+     assert expected == doc.as_string()
++
++
++def test_array_of_tables_between_subtables_keeps_source_order() -> None:
++    content = (
++        '[tool.poetry]\nname = "x"\n\n'
++        '[[plugins]]\nname = "p"\n\n'
++        '[tool.other]\nvalue = 1\n'
++    )
++
++    assert tomlkit.dumps(parse(content)) == content
+ 
+ 
+ def test_remove_from_out_of_order_table() -> None:
+--- a/tomlkit/container.py
++++ b/tomlkit/container.py
+@@ -377,6 +377,15 @@
+                 elif current.is_super_table():
+                     if item.is_super_table():
+                         # We need to merge both super tables
++                        current_index = (
++                            current_idx[-1]
++                            if isinstance(current_idx, tuple)
++                            else current_idx
++                        )
++                        has_later_table = any(
++                            isinstance(value, (Table, AoT))
++                            for _, value in self._body[current_index + 1 :]
++                        )
+                         if (
+                             key.is_dotted()
+                             or (
+@@ -384,6 +393,7 @@
+                                 and current_body_element[0].is_dotted()
+                             )
+                             or self._table_keys[-1] != current_body_element[0]
++                            or has_later_table
+                         ):
+                             if key.is_dotted() and not self._parsed:
+                                 idx = self._get_last_index_before_table()

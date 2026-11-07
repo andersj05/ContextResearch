@@ -1,0 +1,64 @@
+--- a/tests/test_toml_document.py
++++ b/tests/test_toml_document.py
+@@ -833,6 +833,20 @@
+ """
+ 
+     assert expected == doc.as_string()
++
++
++def test_string_output_order_is_preserved_around_array_of_tables() -> None:
++    content = """[tool.poetry]
++name = "foo"
++
++[[plugins]]
++name = "plugin"
++
++[tool.other]
++value = 1
++"""
++
++    assert parse(content).as_string() == content
+ 
+ 
+ def test_remove_from_out_of_order_table() -> None:
+--- a/tomlkit/container.py
++++ b/tomlkit/container.py
+@@ -386,7 +386,28 @@
+                             or self._table_keys[-1] != current_body_element[0]
+                         ):
+                             if key.is_dotted() and not self._parsed:
+-                                idx = self._get_last_index_before_table()
++                                # A dotted subtable may be reopened after an
++                                # unrelated array of tables.  Inserting it
++                                # before the first root table (the usual
++                                # dotted-key placement) would move that
++                                # subtable ahead of the AoT on rendering.
++                                # Keep the fragment at its source position in
++                                # that case; its parent table is already
++                                # represented by the earlier fragment.
++                                current_index = (
++                                    current_idx[-1]
++                                    if isinstance(current_idx, tuple)
++                                    else current_idx
++                                )
++                                has_later_aot = any(
++                                    isinstance(v, AoT)
++                                    for _, v in self._body[current_index + 1 :]
++                                )
++                                idx = (
++                                    len(self._body)
++                                    if has_later_aot
++                                    else self._get_last_index_before_table()
++                                )
+                             else:
+                                 idx = len(self._body)
+ 
+@@ -543,7 +564,7 @@
+             self._map[key] = len(self._body)
+ 
+         self._body.append((key, item))
+-        if item.is_table() and key is not None:
++        if isinstance(item, (Table, AoT)) and key is not None:
+             self._table_keys.append(key)
+ 
+         if key is not None:

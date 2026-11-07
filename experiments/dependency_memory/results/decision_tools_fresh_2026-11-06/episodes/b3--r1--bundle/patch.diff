@@ -1,0 +1,42 @@
+--- a/src/attr/_make.py
++++ b/src/attr/_make.py
+@@ -297,6 +297,11 @@
+     annotations which would put attrs-based classes at a performance
+     disadvantage compared to plain old classes.
+     """
++    # On Python 3.14+ (and when annotations are obtained through some
++    # annotation APIs on older versions), a deferred annotation can be a
++    # ForwardRef instead of a string.  Use its underlying expression so it
++    # follows the same path as an explicitly stringified annotation.
++    annot = getattr(annot, "__forward_arg__", annot)
+     annot = str(annot)
+ 
+     # Annotation can be quoted.
+--- a/tests/test_annotations.py
++++ b/tests/test_annotations.py
+@@ -688,6 +688,8 @@
+     "annot",
+     [
+         typing.ClassVar,
++        typing.ForwardRef("ClassVar[str]"),
++        typing.ForwardRef("typing.ClassVar[str]"),
+         "typing.ClassVar",
+         "'typing.ClassVar[dict]'",
+         "t.ClassVar[int]",
+@@ -698,3 +700,16 @@
+     ClassVars are detected, even if they're a string or quoted.
+     """
+     assert _is_class_var(annot)
++
++
++def test_forward_ref_class_var_is_ignored_during_class_construction():
++    """ForwardRef ClassVars do not become attrs attributes."""
++
++    @attr.s(auto_attribs=True)
++    class C:
++        class_var: typing.ForwardRef("ClassVar[str]") = "class"
++        instance_var: typing.ForwardRef("str") = "instance"
++
++    assert [a.name for a in attr.fields(C)] == ["instance_var"]
++    assert C.class_var == "class"
++    assert C().instance_var == "instance"
