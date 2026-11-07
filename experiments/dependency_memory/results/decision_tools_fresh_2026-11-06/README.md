@@ -12,7 +12,10 @@ current reader. This separate comparison retains the prior practical-gain
 thresholds, complete accounting, immutable helper checks and independent patch
 replay. All eight tasks qualify and all eight local native sandbox preflights
 pass. The [allocation manifest](manifest.json) freezes all 32 identities before
-admission. No fresh coding outcome has been observed at this checkpoint.
+admission. At the [first-four checkpoint](checkpoints/first-four.json), both arms
+pass b1 and fail b8. All four native completions have reported usage; the
+remaining 28 identities are pending. Independent patch replay and the final
+gain assessment remain unperformed. No practical gain is established.
 
 The [contracts](CONTRACTS.md) align symptom prompts with graded behavior. The
 [environment](ENVIRONMENT.md) declares the one unrelated Windows test exclusion,

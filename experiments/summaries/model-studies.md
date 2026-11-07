@@ -8,6 +8,22 @@ contracts remain authoritative. Summaries describe the dated study scope.
 Reported costs and counts are study-specific. These studies do not establish
 production or native-compaction gains. Missing answers remain missing.
 
+## decision-tools-fresh
+
+**Fresh comparison of complete roots with selected support** — 2026-11-07 · checkpoint
+
+Frozen 32-identity comparison of current reader versus full roots with selected support on eight unused historical tasks. First four native completions: both arms pass b1 and fail b8; all four usage records observed. Remaining allocation and independent replay are pending.
+
+**Limits:** Selected development tasks; public historical fixes may be in training. Two repetitions per arm, not independent tasks. One declared Windows exclusion and two audited clock-generated case aliases. No practical gain is established; complete allocation, accounting and independent patch replay are required.
+
+Read first: [experiments/dependency_memory/results/decision_tools_fresh_2026-11-06/README.md](../dependency_memory/results/decision_tools_fresh_2026-11-06/README.md).
+
+Implementation: [experiments/dependency_memory/decision_tools](../dependency_memory/decision_tools).
+
+Protocol: [experiments/dependency_memory/decision_tools/FRESH_PROTOCOL.md](../dependency_memory/decision_tools/FRESH_PROTOCOL.md); [experiments/dependency_memory/results/decision_tools_fresh_2026-11-06/CONTRACTS.md](../dependency_memory/results/decision_tools_fresh_2026-11-06/CONTRACTS.md); [experiments/dependency_memory/results/decision_tools_fresh_2026-11-06/ENVIRONMENT.md](../dependency_memory/results/decision_tools_fresh_2026-11-06/ENVIRONMENT.md).
+
+Saved results: [experiments/dependency_memory/results/decision_tools_fresh_2026-11-06](../dependency_memory/results/decision_tools_fresh_2026-11-06).
+
 ## context-controller-v2-fresh
 
 **Fine source views and repair-evidence controller on fresh tasks** — 2026-11-06 · closed-with-gaps
@@ -43,22 +59,6 @@ Implementation: [experiments/dependency_memory/context_controller](../dependency
 Protocol: [experiments/dependency_memory/context_controller/PROTOCOL.md](../dependency_memory/context_controller/PROTOCOL.md).
 
 Saved results: [experiments/dependency_memory/results/context_controller_2026-11-06](../dependency_memory/results/context_controller_2026-11-06).
-
-## decision-tools-fresh
-
-**Fresh comparison of complete roots with selected support** — 2026-11-06 · prepared
-
-Controller frozen before intake; all eight tasks pass public/reference qualification and fail their target regressions. All eight native local preflights and eleven focused runner checks pass. The 32-identity allocation is frozen; fresh native outcomes remain pending.
-
-**Limits:** Prescribed initial use, selected eight-task development cohort and uncalibrated static quality proxies. One declared unrelated Windows exclusion and two verified clock-label aliases. Initial local errors remain preserved. No practical gain has been observed.
-
-Read first: [experiments/dependency_memory/results/decision_tools_fresh_2026-11-06/README.md](../dependency_memory/results/decision_tools_fresh_2026-11-06/README.md).
-
-Implementation: [experiments/dependency_memory/decision_tools](../dependency_memory/decision_tools).
-
-Protocol: [experiments/dependency_memory/decision_tools/FRESH_PROTOCOL.md](../dependency_memory/decision_tools/FRESH_PROTOCOL.md); [experiments/dependency_memory/results/decision_tools_fresh_2026-11-06/CONTRACTS.md](../dependency_memory/results/decision_tools_fresh_2026-11-06/CONTRACTS.md); [experiments/dependency_memory/results/decision_tools_fresh_2026-11-06/ENVIRONMENT.md](../dependency_memory/results/decision_tools_fresh_2026-11-06/ENVIRONMENT.md).
-
-Saved results: [experiments/dependency_memory/results/decision_tools_fresh_2026-11-06](../dependency_memory/results/decision_tools_fresh_2026-11-06).
 
 ## decision-tools-exposure
 

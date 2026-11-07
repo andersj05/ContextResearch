@@ -1,0 +1,75 @@
+--- a/tests/test_toml_document.py
++++ b/tests/test_toml_document.py
+@@ -1534,6 +1534,35 @@
+ 
+ """
+     )
++
++
++@pytest.mark.parametrize("remove_first", [False, True])
++@pytest.mark.parametrize("replacement", ["table", "aot", "scalar"])
++def test_replacing_out_of_order_value_preserves_sibling_fragments(
++    remove_first: bool, replacement: str
++) -> None:
++    parts = (
++        "[root.left]\nold = 1\n\n[root]\nbase = 2\n\n[root.right]\nkeep = 3\n"
++        if not remove_first
++        else "[root.right]\nkeep = 3\n\n[root]\nbase = 2\n\n[root.left]\nold = 1\n"
++    )
++    doc = parse(parts)
++    root = doc["root"]
++    if remove_first:
++        del root["left"]
++
++    if replacement == "table":
++        value = {"new": 4}
++    elif replacement == "aot":
++        value = tomlkit.aot()
++        value.append({"new": 4})
++    else:
++        value = 4
++    root["left"] = value
++
++    assert root["right"]["keep"] == 3
++    assert root["base"] == 2
++    assert parse(doc.as_string())["root"]["right"]["keep"] == 3
+ 
+ 
+ def test_set_default_int() -> None:
+--- a/tomlkit/container.py
++++ b/tomlkit/container.py
+@@ -1298,7 +1298,23 @@
+ 
+     def _remove_table(self, table: Table) -> None:
+         """Remove table from the parent container"""
++        table_idx = self._tables.index(table)
+         self._tables.remove(table)
++        # The indices in ``_tables_map`` refer to ``_tables``, rather than to
++        # the parent container's body.  Removing a fragment therefore shifts
++        # every later fragment.  Keep the maps in sync while collapsing an
++        # out-of-order value; otherwise a sibling can resolve to the wrong
++        # table (or to an index that no longer exists).
++        for key, indices in list(self._tables_map.items()):
++            updated = [
++                index - 1 if index > table_idx else index
++                for index in indices
++                if index != table_idx
++            ]
++            if updated:
++                self._tables_map[key] = updated
++            else:
++                del self._tables_map[key]
+         for idx, body_item in enumerate(self._container._body):
+             if body_item[1] is table:
+                 self._container._remove_at(idx)
+@@ -1315,7 +1331,9 @@
+             if not table and len(self._tables) > 1:
+                 self._remove_table(table)
+ 
+-        del self._tables_map[_key]
++        # Removing an empty fragment may already have removed the last map
++        # entry while keeping the sibling indices consistent.
++        self._tables_map.pop(_key, None)
+         del self._internal_container[key]
+         if key is not None:
+             dict.__delitem__(self, key)

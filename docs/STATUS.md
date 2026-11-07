@@ -12,7 +12,10 @@ passes both native identities and both independent repair replays. A narrow Git
 path correction occurred before any admission. A
 [fresh comparison](../experiments/dependency_memory/decision_tools/FRESH_PROTOCOL.md)
 has eight qualified tasks, passing native local preflights and a frozen
-32-identity allocation. Eleven fresh-runner checks extend reconciled offline
+32-identity allocation. The first four native identities finish: each arm
+passes b1 and fails b8, with all four usage records observed. The remaining
+allocation, independent replay and final assessment are pending. Six additional
+audit checks pass without changing frozen trial inputs. Eleven fresh-runner checks extend reconciled offline
 coverage to 1,304 IDs (1,290 passes, 14 skips). Its prompt contracts, one unrelated
 Windows test exclusion and dynamic-case aliases are explicit. No practical agent
 gain is claimed. Completed
@@ -345,6 +348,6 @@ result bytes, imported sources and scientific claims retain their existing paths
 
 ## Working locations
 
-[Research map](RESEARCH_MAP.md) · [Experiment catalog](../experiments/INDEX.md) ·
-[Claim register](../paper/claims.csv) · [Manuscript](../paper/manuscript.md) ·
-[Research notes](../research/README.md) · [Workflow](RESEARCH_WORKFLOW.md)
+[Research map](RESEARCH_MAP.md) Â· [Experiment catalog](../experiments/INDEX.md) Â·
+[Claim register](../paper/claims.csv) Â· [Manuscript](../paper/manuscript.md) Â·
+[Research notes](../research/README.md) Â· [Workflow](RESEARCH_WORKFLOW.md)

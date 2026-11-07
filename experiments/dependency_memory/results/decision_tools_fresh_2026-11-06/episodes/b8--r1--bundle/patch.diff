@@ -1,0 +1,64 @@
+--- a/tests/test_toml_document.py
++++ b/tests/test_toml_document.py
+@@ -1601,6 +1601,29 @@
+ d = 4
+ """
+     )
++
++
++@pytest.mark.parametrize("content", [
++    "[a.c]\nx = 2\n[d]\ny = 3\n[a]\nb = 1\n",
++    "[a]\nb = 1\n[d]\ny = 3\n[a.c]\nx = 2\n",
++])
++@pytest.mark.parametrize("replacement", [{"q": 4}, [{"q": 4}], 5])
++@pytest.mark.parametrize("remove_child", [False, True])
++def test_retained_out_of_order_proxy_preserves_siblings_after_nested_update(
++    content: str, replacement: Any, remove_child: bool
++) -> None:
++    doc = parse(content)
++    a = doc["a"]
++    if remove_child:
++        del a["c"]
++
++    a["b"] = replacement
++
++    reparsed = parse(doc.as_string())
++    assert doc.unwrap() == reparsed.unwrap()
++    assert a.unwrap() == doc["a"].unwrap()
++    assert doc["d"]["y"] == 3
++    assert doc["a"]["b"] == replacement
+ 
+ 
+ def test_parse_aot_without_ending_newline() -> None:
+--- a/tomlkit/container.py
++++ b/tomlkit/container.py
+@@ -1299,6 +1299,19 @@
+     def _remove_table(self, table: Table) -> None:
+         """Remove table from the parent container"""
+         self._tables.remove(table)
++        # The map stores indices into ``_tables``.  Removing a table shifts
++        # every later index, so keeping the old indices makes a subsequent
++        # update through this retained proxy address the wrong table (or
++        # raise IndexError).  Rebuild the small map from the remaining live
++        # tables instead of trying to adjust only the removed index: keys can
++        # occur in more than one out-of-order table part.
++        self._tables_map.clear()
++        for table_idx, remaining in enumerate(self._tables):
++            for key, _ in remaining.value.body:
++                if key is not None:
++                    indices = self._tables_map.setdefault(key, [])
++                    if table_idx not in indices:
++                        indices.append(table_idx)
+         for idx, body_item in enumerate(self._container._body):
+             if body_item[1] is table:
+                 self._container._remove_at(idx)
+@@ -1315,7 +1328,8 @@
+             if not table and len(self._tables) > 1:
+                 self._remove_table(table)
+ 
+-        del self._tables_map[_key]
++        # Removing an empty table may have rebuilt this map already.
++        self._tables_map.pop(_key, None)
+         del self._internal_container[key]
+         if key is not None:
+             dict.__delitem__(self, key)

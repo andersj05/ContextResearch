@@ -16,9 +16,9 @@ this catalog; see [scope and maintenance](README.md).
 
 | Study | Evidence date | Status |
 |---|---|---|
+| [Fresh comparison of complete roots with selected support](summaries/model-studies.md#decision-tools-fresh) | 2026-11-07 | checkpoint |
 | [Fine source views and repair-evidence controller on fresh tasks](summaries/model-studies.md#context-controller-v2-fresh) | 2026-11-06 | closed-with-gaps |
 | [Practical context controller on fresh Codex coding tasks](summaries/model-studies.md#context-controller-fresh) | 2026-11-06 | completed |
-| [Fresh comparison of complete roots with selected support](summaries/model-studies.md#decision-tools-fresh) | 2026-11-06 | prepared |
 | [Authored native exposure of decision-sensitive tools](summaries/model-studies.md#decision-tools-exposure) | 2026-11-06 | completed |
 | [Native Codex context-helper development pilot](summaries/model-studies.md#codex-workflow-development) | 2026-11-05 | closed-with-gaps |
 | [Public-verifier source-context recovery](summaries/model-studies.md#verified-context-recovery) | 2026-10-23 | completed |
