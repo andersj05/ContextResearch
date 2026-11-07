@@ -1,0 +1,49 @@
+--- a/src/attr/_make.py
++++ b/src/attr/_make.py
+@@ -14,7 +14,7 @@
+ 
+ from collections.abc import Callable, Mapping
+ from functools import cached_property
+-from typing import Any, NamedTuple, TypeVar
++from typing import Any, ForwardRef, NamedTuple, TypeVar
+ 
+ # We need to import _compat itself in addition to the _compat members to avoid
+ # having the thread-local in the globals here.
+@@ -297,7 +297,10 @@
+     annotations which would put attrs-based classes at a performance
+     disadvantage compared to plain old classes.
+     """
+-    annot = str(annot)
++    if isinstance(annot, ForwardRef):
++        annot = annot.__forward_arg__
++    else:
++        annot = str(annot)
+ 
+     # Annotation can be quoted.
+     if annot.startswith(("'", '"')) and annot.endswith(("'", '"')):
+--- a/tests/test_annotations.py
++++ b/tests/test_annotations.py
+@@ -688,6 +688,7 @@
+     "annot",
+     [
+         typing.ClassVar,
++        typing.ForwardRef("ClassVar[str]"),
+         "typing.ClassVar",
+         "'typing.ClassVar[dict]'",
+         "t.ClassVar[int]",
+@@ -698,3 +699,15 @@
+     ClassVars are detected, even if they're a string or quoted.
+     """
+     assert _is_class_var(annot)
++
++
++def test_forward_ref_class_var_is_ignored():
++    """
++    A ForwardRef containing a ClassVar annotation is treated as a class var.
++    """
++    @attr.s(auto_attribs=True)
++    class C:
++        cls_var: typing.ForwardRef("ClassVar[str]") = "class"
++        value: int = 1
++
++    assert [a.name for a in attr.fields(C)] == ["value"]

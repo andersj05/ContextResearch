@@ -44,3 +44,11 @@ behavior. A negative witness does not show that the repair is incorrect. Do
 not claim that an agent would have reacted to the result, repaired differently,
 saved tokens, or improved its success rate. Any such claim requires a separate
 frozen native comparison on unused tasks with the complete tool cost included.
+
+Before diagnostic execution, note a known limitation: the selected Marshmallow
+deserialization test file contains clock-generated case labels. The native
+grader has a narrow audited alias mapping, but this generic witness tool does
+not apply it. Exact-case disagreement may therefore yield an inconclusive
+observation on a correct repair. Retain that result. Do not silently import the
+grading aliases, narrow the selected file after seeing a witness outcome, or
+treat an inconclusive observation as a failed repair.

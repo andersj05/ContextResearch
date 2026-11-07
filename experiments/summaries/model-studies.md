@@ -12,7 +12,7 @@ production or native-compaction gains. Missing answers remain missing.
 
 **Fresh comparison of complete roots with selected support** — 2026-11-07 · checkpoint
 
-Frozen 32-identity reader/bundle comparison on eight unused historical tasks. 21 completions with observed usage: reader passes 10/11 and bundle passes 9/10 trusted suites. 11 identities and independent replay remain pending. The complete first repetition has 7/8 passes per arm; bundle uses 20.18% more reported tokens and 4.07% more wall time. Mechanism diagnostics are descriptive.
+Frozen 32-identity reader/bundle comparison on eight unused historical tasks. 24 completions with observed usage: reader passes 11/12 and bundle passes 11/12 trusted suites. At this balanced checkpoint, bundle reported tokens change by +6.92% and wall time by -1.18% relative to reader. Remaining 8 identities and independent replay are pending. No practical gain is established; mechanism diagnostics are descriptive.
 
 **Limits:** Selected development tasks; public historical fixes may be in training. Two repetitions per arm, not independent tasks. One declared Windows exclusion and two audited clock-generated case aliases. No practical gain is established; complete allocation, accounting and independent patch replay are required.
 

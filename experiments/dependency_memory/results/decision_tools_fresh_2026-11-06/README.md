@@ -12,12 +12,10 @@ current reader. This separate comparison retains the prior practical-gain
 thresholds, complete accounting, immutable helper checks and independent patch
 replay. All eight tasks qualify and all eight local native sandbox preflights
 pass. The [allocation manifest](manifest.json) freezes all 32 identities before
-admission. At the [21-completion checkpoint](checkpoints/completed-21.json),
-reader passes 10/11 and bundle passes 9/10 trusted suites. Every completed native identity has reported usage. The
-remaining 11 identities, independent patch replay and final assessment are
-pending. The first [complete repetition](checkpoints/completed-16.json) has
-7/8 passing repairs in each arm, with bundle using 20.18% more reported tokens
-and 4.07% more wall time. No practical gain is established. The
+admission. At the [24-completion checkpoint](checkpoints/completed-24.json),
+reader passes 11/12 and bundle passes 11/12 trusted suites. Every completed native identity has reported usage. At this balanced checkpoint, bundle reported tokens change by +6.92% and wall time by -1.18% relative to reader.
+The remaining 8 identities, independent patch replay and final assessment
+are pending. No practical gain is established. The
 [mechanism diagnostics](mechanism/README.md) distinguish actual requested-source
 coverage from captured-output bytes and tool telemetry.
 
