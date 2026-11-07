@@ -17,7 +17,7 @@ Read first: [experiments/dependency_memory/repair_witness/README.md](../dependen
 
 Implementation: [experiments/dependency_memory/repair_witness](../dependency_memory/repair_witness); [scripts/check_regression_witness.py](../../scripts/check_regression_witness.py).
 
-Protocol: [experiments/dependency_memory/repair_witness/PROTOCOL.md](../dependency_memory/repair_witness/PROTOCOL.md).
+Protocol: [experiments/dependency_memory/repair_witness/PROTOCOL.md](../dependency_memory/repair_witness/PROTOCOL.md); [experiments/dependency_memory/repair_witness/REPLAY_PLAN.md](../dependency_memory/repair_witness/REPLAY_PLAN.md).
 
 Saved results: [experiments/dependency_memory/results/repair_witness_development_2026-11-07](../dependency_memory/results/repair_witness_development_2026-11-07).
 

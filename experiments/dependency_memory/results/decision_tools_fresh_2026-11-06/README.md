@@ -12,13 +12,14 @@ current reader. This separate comparison retains the prior practical-gain
 thresholds, complete accounting, immutable helper checks and independent patch
 replay. All eight tasks qualify and all eight local native sandbox preflights
 pass. The [allocation manifest](manifest.json) freezes all 32 identities before
-admission. At the [12-completion checkpoint](checkpoints/completed-12.json),
-reader and bundle each pass 5/6 trusted repair suites. All twelve native
-completions have reported usage. Bundle uses 25.49% more reported tokens and
-3.48% more wall time in this partial cohort. Twenty identities, independent
-patch replay and the final gain assessment remain pending. No practical gain
-is established. The [mechanism diagnostics](mechanism/README.md) distinguish
-actual requested-source coverage from captured-output bytes and tool telemetry.
+admission. At the [16-completion checkpoint](checkpoints/completed-16.json),
+reader and bundle each pass 7/8 trusted repair suites in the first repetition.
+All sixteen native completions have reported usage. Bundle uses 20.18% more
+reported tokens and 4.07% more wall time in this partial cohort. The second
+repetition, independent patch replay and final gain assessment remain pending.
+No practical gain is established. The [mechanism diagnostics](mechanism/README.md)
+distinguish actual requested-source coverage from captured-output bytes and
+tool telemetry.
 
 The [contracts](CONTRACTS.md) align symptom prompts with graded behavior. The
 [environment](ENVIRONMENT.md) declares the one unrelated Windows test exclusion,

@@ -1,0 +1,54 @@
+--- a/src/attr/validators.py
++++ b/src/attr/validators.py
+@@ -80,11 +80,12 @@
+ 
+     .. versionadded:: 21.3.0
+     """
++    run_validators = get_run_validators()
+     set_run_validators(False)
+     try:
+         yield
+     finally:
+-        set_run_validators(True)
++        set_run_validators(run_validators)
+ 
+ 
+ @attrs(repr=False, slots=True, unsafe_hash=True)
+--- a/tests/test_validators.py
++++ b/tests/test_validators.py
+@@ -97,6 +97,35 @@
+ 
+         assert _config._run_validators is True
+ 
++    def test_disabled_ctx_nested(self):
++        """Nested contexts keep validators disabled until the outer exits."""
++        with validator_module.disabled():
++            with validator_module.disabled():
++                assert _config._run_validators is False
++
++            assert _config._run_validators is False
++
++        assert _config._run_validators is True
++
++    def test_disabled_ctx_restores_preexisting_state(self):
++        """A context restores a state that was already disabled."""
++        _config._run_validators = False
++
++        with validator_module.disabled():
++            assert _config._run_validators is False
++
++        assert _config._run_validators is False
++
++    def test_disabled_ctx_nested_with_errors(self):
++        """An inner failing context does not re-enable the outer context."""
++        with validator_module.disabled():
++            with pytest.raises(ValueError), validator_module.disabled():
++                raise ValueError("haha!")
++
++            assert _config._run_validators is False
++
++        assert _config._run_validators is True
++
+ 
+ class TestInstanceOf:
+     """

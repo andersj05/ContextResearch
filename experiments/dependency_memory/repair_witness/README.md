@@ -38,3 +38,9 @@ consume the observation through the separate
 The ongoing [source-reader comparison](../decision_tools/FRESH_PROTOCOL.md)
 remains frozen and receives no part of this new tool. Native usefulness and
 practical gains remain unmeasured.
+
+The [retrospective replay plan](REPLAY_PLAN.md) covers all 32 saved identities
+after collection and runtime verification. It will measure whether the
+actor-written tests distinguish original and repaired source, and retain
+disagreements with trusted grading. It cannot measure an unobserved agent
+response to that information.
