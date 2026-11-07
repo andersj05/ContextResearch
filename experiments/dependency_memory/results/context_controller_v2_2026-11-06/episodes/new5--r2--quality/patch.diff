@@ -1,0 +1,40 @@
+--- a/src/dateutil/relativedelta.py
++++ b/src/dateutil/relativedelta.py
+@@ -223,6 +223,13 @@
+                         break
+                 else:
+                     raise ValueError("invalid year day (%d)" % yday)
++
++                # 366 is only a valid ordinal in leap years.  Unlike the
++                # other yeardays, it must not use ``leapdays=-1``: applying
++                # that adjustment would turn December 31 into December 30
++                # in leap years.
++                if yearday == 366:
++                    self.leapdays = 0
+ 
+         self._fix()
+ 
+--- a/tests/test_relativedelta.py
++++ b/tests/test_relativedelta.py
+@@ -179,6 +179,21 @@
+         # Tests a problem reported by Adam Ryan.
+         self.assertEqual(date(2010, 1, 1)+relativedelta(yearday=15),
+                          date(2010, 1, 15))
++
++    def testYearDayOrdinalBoundaries(self):
++        for year, expected in ((2000, (2, 29, 3, 1)),
++                               (1900, (3, 1, 3, 2)),
++                               (2001, (3, 1, 3, 2))):
++            start = date(year, 1, 1)
++            self.assertEqual(start + relativedelta(yearday=60),
++                             date(year, expected[0], expected[1]))
++            self.assertEqual(start + relativedelta(yearday=61),
++                             date(year, expected[2], expected[3]))
++            self.assertEqual(start + relativedelta(yearday=365),
++                             date(year, 12, 30 if year % 4 == 0 and
++                                  (year % 100 != 0 or year % 400 == 0) else 31))
++        self.assertEqual(date(2000, 1, 1) + relativedelta(yearday=366),
++                         date(2000, 12, 31))
+ 
+     def testNonLeapYearDay(self):
+         self.assertEqual(date(2003, 1, 1)+relativedelta(nlyearday=260),

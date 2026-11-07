@@ -1,0 +1,22 @@
+{
+  "source": "Connected GitHub fetch_pr and list_pr_changed_filenames",
+  "repository": "pypa/packaging",
+  "url": "https://github.com/pypa/packaging/pull/1430",
+  "number": 1430,
+  "title": "fix: reject empty arbitrary versions in requirements",
+  "body": "`Requirement(\"foo===\")` now raises `InvalidRequirement`, and `Specifier(\"===\")` / `SpecifierSet(\"===\")` raise `InvalidSpecifier`. The shared specifier regex requires a nonempty version after `===`, with regression tests covering all three entry points.\n\nThe test matrix and property tests pass for `45473a1`.\n",
+  "base_sha": "7b898d9f0b343ca06993157fc328d7caad51d5c2",
+  "head_sha": "45473a150d4181513543f16bcb23ba870fc98241",
+  "merge_commit_sha": "2aada00b158feb36109d77dc91d62baa91f7d400",
+  "created_at": "2026-09-30T09:01:46Z",
+  "merged_at": "2026-10-06T14:23:26Z",
+  "diff": "@@ -247,7 +247,7 @@ class Specifier(BaseSpecifier):\n                 # but included entirely as an escape hatch.\n                 ===  # Only match for the identity operator\n                 \\s*\n-                [^\\s;)]*  # The arbitrary version can be just about anything,\n+                [^\\s;)]+  # The arbitrary version can be just about anything,\n                           # we match everything except for whitespace, a\n                           # semi-colon for marker support, and a closing paren\n                           # since versions can be enclosed in them.\n@@ -269,6 +269,13 @@ def test_empty_specifier(self) -> None:\n         assert req.name == \"name\"\n         assert req.specifier == \"\"\n \n+    @pytest.mark.parametrize(\n+        \"specifier\", [\"===bar===\", \"===arbitrarystring,>=1\", \">=1,===arbitrarystring\"]\n+    )\n+    def test_nonempty_arbitrary_version(self, specifier: str) -> None:\n+        req = Requirement(f\"foo{specifier}\")\n+        assert req.specifier == specifier\n+\n     # ----------------------------------------------------------------------------------\n     # Everything below this (in this class) should be parsing failure modes\n     # ----------------------------------------------------------------------------------\n@@ -681,6 +688,24 @@ def test_error_on_missing_version_after_op(self) -> None:\n             \"        ^\"\n         )\n \n+    @pytest.mark.parametrize(\n+        \"requirement_string\",\n+        [\n+            \"foo===\",\n+            \"foo === \",\n+            \"foo (=== )\",\n+            'foo=== ; python_version >= \"3\"',\n+            \"foo===,>=1\",\n+            \"foo>=1,===\",\n+            \"foo>=1,===,<=2\",\n+            \"foo===x,===\",\n+            \"foo===x,===,>=1\",\n+        ],\n+    )\n+    def test_error_on_missing_arbitrary_version(self, requirement_string: str) -> None:\n+        with pytest.raises(InvalidRequirement, match=\"===\"):\n+            Requirement(requirement_string)\n+\n     def test_error_on_missing_op_after_name(self) -> None:\n         # GIVEN\n         to_parse = \"name 1.0\"\n@@ -61,6 +61,8 @@ def test_match_args(self) -> None:\n             \"=>2.0\",\n             # Version-less specifier\n             \"==\",\n+            \"===\",\n+            \"=== \",\n             # Local segment on operators which don't support them\n             \"~=1.0+5\",\n             \">=1.0+deadbeef\",\n@@ -1251,6 +1253,11 @@ def test_spec_version_cache_compatible_operator(\n \n \n class TestSpecifierSet:\n+    @pytest.mark.parametrize(\"specifier\", [\"===\", \">=1,===\", \"===,===x\"])\n+    def test_empty_arbitrary_version_invalid(self, specifier: str) -> None:\n+        with pytest.raises(InvalidSpecifier):\n+            SpecifierSet(specifier)\n+\n     @pytest.mark.parametrize(\"version\", VERSIONS)\n     def test_empty_specifier(self, version: str) -> None:\n         spec = SpecifierSet(prereleases=True)",
+  "changed_filenames": [
+    "src/packaging/specifiers.py",
+    "tests/test_requirements.py",
+    "tests/test_specifiers.py"
+  ],
+  "selected": true,
+  "intake_status": "awaiting local regression validation"
+}
+

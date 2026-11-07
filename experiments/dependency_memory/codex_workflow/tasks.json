@@ -1,0 +1,97 @@
+[
+  {
+    "repo": "more-itertools/more-itertools",
+    "pr": 1260,
+    "title": "Validate running window sizes through the index protocol",
+    "url": "https://github.com/more-itertools/more-itertools/pull/1260",
+    "created": "2026-09-08T02:30:10Z",
+    "merged": "2026-09-18T19:49:05Z",
+    "merge": "1da45ae4b61a832ed080f08a8833784aad0a9534",
+    "base": "d634820be7a23b6a85441ee67051530fb0a8a960",
+    "head": "7421d802fa4d5b67a6e215d4691db97d669e4392",
+    "body": "With `maxlen=2.5`, `running_min` and `running_max` never expire the oldest candidate and silently compute an unbounded result; `running_mean` silently uses a different window size. Integer-like objects implementing `__index__` also fail despite working with `running_median`.\n\nNormalize `maxlen` through the index protocol in these functions and in `running_statistics`, which also needs integer `Stats.size` values. Add regressions for invalid floats, index-protocol objects, and nonpositive sizes, plus a changelog entry.\n\nValidation: regressions fail before the change; all 913 unittest tests pass on CPython 3.12.14; Ruff lint and formatting pass.\n\nImplemented and locally validated with OpenAI Codex.\n\nIssue tracking: Found during source inspection; no matching open issue was identified for this fix.\n",
+    "id": "dev1",
+    "prompt": "Rolling-window operations mishandle some window sizes. With maxlen=2.5, running_min and running_max silently act like an unbounded window, and running_mean gives the wrong window behavior. Objects implementing __index__ should work consistently with running_median, including for running_statistics. Make these operations accept integer-like window sizes, reject non-integer sizes with TypeError, and reject zero or negative sizes with ValueError. Preserve unbounded behavior when maxlen is None and existing valid-window results. Add regression tests.",
+    "test_root": "tests",
+    "test_files": [
+      "tests/test_recipes.py"
+    ],
+    "selection_reason": "Multiple related functions"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "pr": 1270,
+    "title": "fix nonpositive item limits in constrained_batches",
+    "url": "https://github.com/more-itertools/more-itertools/pull/1270",
+    "created": "2026-09-09T17:15:33Z",
+    "merged": "2026-09-10T15:09:36Z",
+    "merge": "cd47ab22e88241688ddc45f0c9e925ea3f50329d",
+    "base": "19ddb972845ab0e5b9b7449d3fd5930781407441",
+    "head": "e581766aecd209744efdc4cebf741fd6b23c865d",
+    "body": "### issue reference\r\n\r\nno existing issue. this is a small input-validation fix found during source inspection. the repository's contribution guide allows trivial bug fixes without opening an issue first.\r\n\r\n### changes\r\n\r\n`constrained_batches(['a', 'b', 'c'], 10, max_count=0)` currently yields all three items together. negative counts are also silently ignored. reject a supplied `max_count` of zero or less with a clear `ValueError`, alongside the existing `max_size` validation.\r\n\r\n`None` still means no item-count limit. the check runs before consuming input, including when input is empty. the docstring and changelog describe the new validation.\r\n\r\n### checks and tests\r\n\r\n- the regression test failed in all four zero/negative and empty/nonempty cases before the fix and passes afterward. it also checks that rejected input remains unconsumed.\r\n- a boundary test verifies one-item batches, including empty strings.\r\n- `make all-checks` passed on macos with python 3.13.7: 915 tests run, 5 skipped, 100% line coverage, formatting, lint, stub checks, documentation build, and package checks.\r\n- `git diff --check` passed.\r\n\r\n",
+    "id": "dev2",
+    "prompt": "constrained_batches currently silently accepts max_count=0 or a negative count and can consume its input. A supplied nonpositive max_count should raise ValueError before any source item is consumed, including for empty input. None should continue to mean no item-count limit, and a limit of one should work even when items have zero length. Preserve the existing max_size and strict behavior. Add regression tests.",
+    "test_root": "tests",
+    "test_files": [
+      "tests/test_more.py"
+    ],
+    "selection_reason": "Small real bug with executable regression"
+  },
+  {
+    "repo": "pytoolz/toolz",
+    "pr": 635,
+    "title": "Fix interpose([]) raising StopIteration",
+    "url": "https://github.com/pytoolz/toolz/pull/635",
+    "created": "2026-09-18T02:46:04Z",
+    "merged": "2026-09-18T16:40:29Z",
+    "merge": "d2eba0374a452c2b18fe188b04527e22bda3548c",
+    "base": "a1e25cbd2c398b534f0736f5838e416202b0cb28",
+    "head": "22b34ec472ef02041a688b4131ab246353e21932",
+    "body": "## Summary\n- `interpose(el, [])` called `next()` on an empty concat/zip pipeline and raised `StopIteration`.\n- Catch that case and return an empty iterator; nonempty behavior unchanged.\n- Adds a regression test.\n\n## Test plan\n- [x] `pytest toolz/tests/test_itertoolz.py -k interpose`\n- [x] Manual: `list(interpose('a', [])) == []` and `list(interpose('a', [1,2,3])) == [1,'a',2,'a',3]`",
+    "id": "dev3",
+    "prompt": "Calling interpose with an empty iterable raises StopIteration instead of returning an empty iterable. Make empty inputs work while preserving the existing separator placement for one or more items and support for iterators. Add regression tests.",
+    "test_root": "toolz/tests",
+    "test_files": [
+      "toolz/tests/test_itertoolz.py"
+    ],
+    "selection_reason": "Small real bug with executable regression"
+  },
+  {
+    "repo": "pytoolz/toolz",
+    "pr": 603,
+    "title": "Raise `LookupError` in partition_all when length is invalid",
+    "url": "https://github.com/pytoolz/toolz/pull/603",
+    "created": "2025-02-07T21:26:27Z",
+    "merged": "2025-10-16T22:54:43Z",
+    "merge": "5a7e078c941c990dcaca53ac6920e5d5c0b1475f",
+    "base": "08f2604f599847272d801c7f0467451de59fa33a",
+    "head": "defe68c33ddaa2c2a9b3d4e53818a1fbe63c3f85",
+    "body": "Sometimes an iterable's `__len__` is incorrect, which can lead to bad output from `partition_all`. This change ensures `partition_all` checks for this case and raise an exception (when it previously output bad data) so the user can more easily find the invalid iterable and fix it.\r\n\r\nFixes #602. /cc @eriknw ",
+    "id": "dev4",
+    "prompt": "partition_all can emit incorrect data when a sequence reports an inaccurate __len__. Detect inconsistent reported lengths in the final partial partition and raise LookupError instead of emitting missing values or internal padding. Preserve results for normal sequences and iterators, including objects whose __eq__ raises. Add regression tests.",
+    "test_root": "toolz/tests",
+    "test_files": [
+      "toolz/tests/test_itertoolz.py"
+    ],
+    "selection_reason": "Small real bug with executable regression"
+  },
+  {
+    "repo": "mahmoud/boltons",
+    "pr": 513,
+    "title": "Fix spooled stream write compatibility and backwards text seeks",
+    "url": "https://github.com/mahmoud/boltons/pull/513",
+    "created": "2026-09-21T17:04:16Z",
+    "merged": "2026-09-23T23:55:31Z",
+    "merge": "4e5faa3d7e4008d89e0d8bf1ea87b6d9a061a16d",
+    "base": "961dcff3f42e73b245aef65e377fe82763b257bb",
+    "head": "d68651ff9e862a4ebf9dd8c3c6c286ab544d59d2",
+    "body": "## The change\n\nMake spooled streams return their write count, and let SpooledBytesIO accept buffer-protocol inputs. Wrapping the binary stream in `io.BufferedWriter` currently fails on flush because it supplies a memoryview; successful writes also return None instead of their byte or character count. The rollover calculation now uses the buffer size in bytes, including multi-byte memoryviews.\n\nA second fix corrects backwards character-relative seeks in SpooledStringIO and rejects negative absolute destinations without moving the stream. Previously a backwards seek consumed the rest of the buffer while reporting the requested earlier position. UTF-8 navigation now restarts from the beginning for backwards movement.\n\nSix write regression cases and six seek regression cases fail before their respective fixes. All 685 combined tests and module doctests pass afterward on Python 3.11.15. Coverage includes rolled and in-memory streams, Unicode character counts, BufferedWriter flushes, and rollover with a multi-byte memoryview. Documentation examples are updated for the returned values.\n\n## The backstory\n\nThis follows the utility-library investigation in #502. The bug was found through source inspection and a real BufferedWriter integration regression, rather than a production incident. The change keeps spooled streams compatible with standard I/O callers.\n\n## AI assistance\n\n- Harness/tooling: OpenAI Codex acting on behalf of rupayon123.\n- Model: GPT-6-based Codex; exact backend variant not exposed.\n- Original task excerpt: “Execute my daily GitHub contribution and maintenance workflow on my behalf. Do real, verified work, not only research, a plan, configuration changes, or a status summary.” Required reproducible, tested fixes and no duplicate patches.\n",
+    "id": "dev5",
+    "prompt": "The spooled stream classes do not fully interoperate with Python's standard I/O wrappers. Successful writes should return the byte or character count; binary streams should accept buffer-protocol inputs such as memoryview, including when BufferedWriter flushes. Rollover must use the actual number of bytes. Text streams also mishandle backward character-relative seeks and negative absolute positions: backward seeks should land on the requested character, including Unicode, and invalid negative absolute seeks should leave the current position unchanged. Preserve both in-memory and rolled-over behavior. Add regression tests.",
+    "test_root": "tests",
+    "test_files": [
+      "tests/test_ioutils.py"
+    ],
+    "selection_reason": "Class-based integration and several obligations"
+  }
+]

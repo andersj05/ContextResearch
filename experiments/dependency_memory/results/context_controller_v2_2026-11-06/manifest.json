@@ -1,0 +1,713 @@
+{
+  "frozen_utc": "2026-11-06T20:44:42.022939+00:00",
+  "kind": "fresh-task prescribed-reader native Codex development comparison",
+  "model": "gpt-5.6-luna",
+  "effort": "low",
+  "server_revision": null,
+  "sampling_seed": null,
+  "seed": 2026110602,
+  "workers": 1,
+  "max_episodes": 32,
+  "repeats": 2,
+  "max_seconds_per_episode": 600,
+  "arms": [
+    "reader",
+    "quality"
+  ],
+  "tasks": [
+    {
+      "id": "new1",
+      "repo": "pypa/packaging",
+      "pr": 1436,
+      "url": "https://github.com/pypa/packaging/pull/1436",
+      "title": "fix: pylock filenames with mixed Windows path separators",
+      "base": "4a920d632a0e81ef2b06dc94d9048eee9e569c8d",
+      "head": "69ddc3fe0afe8f69a97f3a5c148c0f01fb4c6403",
+      "merge": "fa52d7237a74effdadd4ad2627d4ca413234cac2",
+      "merged": "2026-10-07T14:40:21Z",
+      "created": "2026-10-03T10:59:11Z",
+      "prompt": "Pylock parsing rejects wheel and source-distribution artifacts when their path mixes forward slashes and backslashes and no explicit artifact name is provided. A path such as dist/files\\example-1.0-py3-none-any.whl should identify the same filename as its single-separator equivalent. Handle relative and drive-qualified paths with either separator order, for wheels and sdists. Preserve the original path during serialization and preserve explicit-name and URL behavior. Add regression tests.",
+      "production_root": "src/packaging",
+      "test_root": "tests",
+      "test_files": [
+        "tests/test_pylock.py"
+      ],
+      "files": [
+        "src/packaging/pylock.py",
+        "tests/test_pylock.py"
+      ]
+    },
+    {
+      "id": "new2",
+      "repo": "pypa/packaging",
+      "pr": 1360,
+      "url": "https://github.com/pypa/packaging/pull/1360",
+      "title": "fix(tags): preserve explicitly empty platform iterables",
+      "base": "2d873eb6002021a8c007c933fbdab58b37a5079b",
+      "head": "dc7a44cb856f96cc4a540172febd9d46da987ba8",
+      "merge": "4e79787a31c99348649bb0dafee2a5078d3595be",
+      "merged": "2026-08-08T01:39:53Z",
+      "created": "2026-08-02T01:06:45Z",
+      "prompt": "Passing an explicitly empty platforms iterable to the public tag generators unexpectedly substitutes the current machine's platform tags. An empty list should behave like an empty iterator in cpython_tags, generic_tags and compatible_tags. Omitted platforms should retain host defaults, and compatible_tags should still emit its applicable universal 'any' tags. Preserve ordering and normal nonempty-input behavior. Add regression tests.",
+      "production_root": "src/packaging",
+      "test_root": "tests",
+      "test_files": [
+        "tests/test_tags.py"
+      ],
+      "files": [
+        "src/packaging/tags.py",
+        "tests/test_tags.py"
+      ]
+    },
+    {
+      "id": "new3",
+      "repo": "pypa/packaging",
+      "pr": 1430,
+      "url": "https://github.com/pypa/packaging/pull/1430",
+      "title": "fix: reject empty arbitrary versions in requirements",
+      "base": "7b898d9f0b343ca06993157fc328d7caad51d5c2",
+      "head": "45473a150d4181513543f16bcb23ba870fc98241",
+      "merge": "2aada00b158feb36109d77dc91d62baa91f7d400",
+      "merged": "2026-10-06T14:23:26Z",
+      "created": "2026-09-30T09:01:46Z",
+      "prompt": "Arbitrary-equality version constraints accept a missing version: Requirement('foo===') and Specifier('===') should reject these malformed inputs with their normal invalid-input exceptions. Cover SpecifierSet and compound requirements too, including whitespace, parentheses, markers and an empty arbitrary operand beside other constraints. Preserve valid nonempty arbitrary versions and ordinary specifiers. Add regression tests.",
+      "production_root": "src/packaging",
+      "test_root": "tests",
+      "test_files": [
+        "tests/test_requirements.py",
+        "tests/test_specifiers.py"
+      ],
+      "files": [
+        "src/packaging/specifiers.py",
+        "tests/test_requirements.py",
+        "tests/test_specifiers.py"
+      ]
+    },
+    {
+      "id": "new4",
+      "repo": "dateutil/dateutil",
+      "pr": 1600,
+      "url": "https://github.com/dateutil/dateutil/pull/1600",
+      "title": "Allow pickling and deepcopy of cached recurrence rules",
+      "base": "2642afacc33fb839c404b75b230fff58b79793f2",
+      "head": "5ca6864f9bf1a479d49d6d3e55ca4fc16b5f2874",
+      "merge": "21b6862a1e5674ac98695cb35afa5dd8ab6711c1",
+      "merged": "2026-10-21T16:18:13Z",
+      "created": "2026-10-07T06:52:51Z",
+      "prompt": "Pickle round trips and copy.deepcopy fail for recurrence rules and recurrence sets with caching enabled because their runtime state contains objects that cannot be copied. Support both operations with caches disabled, empty, partly consumed and complete. Preserve recurrence results and ordering, query behavior, timezone information, subclass attributes including slots, and independence of restored objects. Existing iterators on the original object must keep working; changing a restored set must not invalidate the original. Preserve normal behavior of uncached rules and add regression tests.",
+      "production_root": "src/dateutil",
+      "test_root": "tests",
+      "test_files": [
+        "tests/property/test_rrule_prop.py",
+        "tests/test_rrule.py"
+      ],
+      "files": [
+        "src/dateutil/rrule.py",
+        "tests/property/test_rrule_prop.py",
+        "tests/test_rrule.py"
+      ]
+    },
+    {
+      "id": "new5",
+      "repo": "dateutil/dateutil",
+      "pr": 1583,
+      "url": "https://github.com/dateutil/dateutil/pull/1583",
+      "title": "Fix yearday=366 resolving to Dec 30 instead of Dec 31 in leap years",
+      "base": "5391455e7c7839e300b63649041806fb5219432e",
+      "head": "b4c3ef2056958a2ecd6c4c2906e83896bb7aed91",
+      "merge": "d23ff760f8448b51579016d96f39590018445724",
+      "merged": "2026-11-01T04:11:36Z",
+      "created": "2026-09-27T02:02:43Z",
+      "prompt": "relativedelta(yearday=366) resolves to December 30 instead of December 31 in leap years, colliding with day 365. Applying a valid ordinal yearday to January 1 should give January 1 plus yearday minus one days. Correct this across leap and common years, including century years and the February boundary. Preserve nlyearday and other relative/absolute date arithmetic behavior. Add regression tests.",
+      "production_root": "src/dateutil",
+      "test_root": "tests",
+      "test_files": [
+        "tests/test_relativedelta.py"
+      ],
+      "files": [
+        "src/dateutil/relativedelta.py",
+        "tests/test_relativedelta.py"
+      ]
+    },
+    {
+      "id": "new6",
+      "repo": "Delgan/loguru",
+      "pr": 1510,
+      "url": "https://github.com/Delgan/loguru/pull/1510",
+      "title": "Fix \"@logger.catch()\" ignoring errors raised by \"athrow()\"",
+      "base": "d3c590573edb41884feb206823a47c3a9e14aa68",
+      "head": "032a99677620c00b4e7c6e154bc965dbd2e16400",
+      "merge": "48acf77ac2b3296acc67069511b99cc3ca3d0c41",
+      "merged": "2026-08-30T16:20:05Z",
+      "created": "2026-08-30T16:17:04Z",
+      "prompt": "An asynchronous generator decorated with logger.catch lets exceptions injected through athrow bypass the catch behavior, even though the exception arises inside that generator. Make injected exceptions follow the configured catch, logging and reraise behavior. Preserve normal generator exhaustion, exceptions handled inside the generator, and send/iteration behavior; avoid logging ordinary StopAsyncIteration as an error. Preserve synchronous-generator and coroutine handling. Add regression tests.",
+      "production_root": "loguru",
+      "test_root": "tests",
+      "test_files": [
+        "tests/exceptions/output/modern/exception_formatting_async_generator_throw.txt",
+        "tests/exceptions/source/modern/decorate_async_generator.py",
+        "tests/exceptions/source/modern/exception_formatting_async_generator_throw.py",
+        "tests/test_exceptions_formatting.py"
+      ],
+      "files": [
+        "loguru/_logger.py",
+        "tests/exceptions/output/modern/exception_formatting_async_generator_throw.txt",
+        "tests/exceptions/source/modern/decorate_async_generator.py",
+        "tests/exceptions/source/modern/exception_formatting_async_generator_throw.py",
+        "tests/test_exceptions_formatting.py"
+      ]
+    },
+    {
+      "id": "new7",
+      "repo": "Delgan/loguru",
+      "pr": 1484,
+      "url": "https://github.com/Delgan/loguru/pull/1484",
+      "title": "Fix first rotation of \"<weekday> at <time>\" ignoring the weekday",
+      "base": "2a17be730e111cf874d0bf967c4c5da15b7e4670",
+      "head": "2546d51dc8011c2d8a8b9a916bb68c67e630c13b",
+      "merge": "d47a43cc96dfdb4f899a1c6fea5af234acd5ff30",
+      "merged": "2026-08-23T13:58:04Z",
+      "created": "2026-06-30T22:24:16Z",
+      "prompt": "A weekday-and-time file rotation rule can rotate for the first time on the file's creation day instead of the requested weekday. For example, a sink created Sunday at noon with rotation='tuesday at 13:00' must not rotate Sunday at 13:00; its first scheduled rotation is Tuesday at 13:00. Correct the initial scheduling for weekday names and numeric weekday syntax, including earlier/later target times and week wraparound. Preserve daily, interval and timezone-aware rotation behavior. Add regression tests.",
+      "production_root": "loguru",
+      "test_root": "tests",
+      "test_files": [
+        "tests/test_filesink_rotation.py"
+      ],
+      "files": [
+        "loguru/_file_sink.py",
+        "tests/test_filesink_rotation.py"
+      ]
+    },
+    {
+      "id": "new8",
+      "repo": "pallets/itsdangerous",
+      "pr": 296,
+      "url": "https://github.com/pallets/itsdangerous/pull/296",
+      "title": "Catch unhandled ValueError from future timestamp",
+      "base": "3b762645dab2250933311f8612989a4075100659",
+      "head": "177196d3a5c7ad37b8ccbd0f88445aced07f1ca0",
+      "merge": "25494a8b4d0968b8fe92877435a62abd1aa54c47",
+      "merged": "2022-03-09T15:29:53Z",
+      "created": "2022-03-08T04:06:27Z",
+      "prompt": "Unsigning malformed data with a timestamp far outside the datetime range leaks a ValueError or platform OSError rather than the library's BadTimeSignature exception. This can happen while handling an invalid signature. Report malformed timestamps through the expected exception, preserve the payload, and leave date_signed unset when conversion is impossible. Retain useful date_signed information for ordinary invalid signatures and preserve expiration and valid-signature behavior. Add regression tests.",
+      "production_root": "src/itsdangerous",
+      "test_root": "tests",
+      "test_files": [
+        "tests/test_itsdangerous/test_timed.py"
+      ],
+      "files": [
+        "src/itsdangerous/timed.py",
+        "tests/test_itsdangerous/test_timed.py"
+      ]
+    }
+  ],
+  "schedule": [
+    {
+      "id": "new8--r1--reader",
+      "task_id": "new8",
+      "repeat": 1,
+      "arm": "reader",
+      "workspace": "C:\\Users\\jense\\AppData\\Local\\Temp\\contextresearch-controller-v2-20261106\\episodes\\new8--r1--reader",
+      "prompt_sha256": "8a2e14b414d2747a5842e6dcf1f64949a8e6a1c32c3983a3266698f310948927"
+    },
+    {
+      "id": "new8--r1--quality",
+      "task_id": "new8",
+      "repeat": 1,
+      "arm": "quality",
+      "workspace": "C:\\Users\\jense\\AppData\\Local\\Temp\\contextresearch-controller-v2-20261106\\episodes\\new8--r1--quality",
+      "prompt_sha256": "8a2e14b414d2747a5842e6dcf1f64949a8e6a1c32c3983a3266698f310948927"
+    },
+    {
+      "id": "new6--r1--quality",
+      "task_id": "new6",
+      "repeat": 1,
+      "arm": "quality",
+      "workspace": "C:\\Users\\jense\\AppData\\Local\\Temp\\contextresearch-controller-v2-20261106\\episodes\\new6--r1--quality",
+      "prompt_sha256": "fa47a8744edbcc90008802287215d3736b7616b7f10970ca8257235b31f70647"
+    },
+    {
+      "id": "new6--r1--reader",
+      "task_id": "new6",
+      "repeat": 1,
+      "arm": "reader",
+      "workspace": "C:\\Users\\jense\\AppData\\Local\\Temp\\contextresearch-controller-v2-20261106\\episodes\\new6--r1--reader",
+      "prompt_sha256": "fa47a8744edbcc90008802287215d3736b7616b7f10970ca8257235b31f70647"
+    },
+    {
+      "id": "new4--r1--reader",
+      "task_id": "new4",
+      "repeat": 1,
+      "arm": "reader",
+      "workspace": "C:\\Users\\jense\\AppData\\Local\\Temp\\contextresearch-controller-v2-20261106\\episodes\\new4--r1--reader",
+      "prompt_sha256": "b754a5bd095b63cdfe2888ad8798c542c0ad7440435c755ba4cab0f375cac4c0"
+    },
+    {
+      "id": "new4--r1--quality",
+      "task_id": "new4",
+      "repeat": 1,
+      "arm": "quality",
+      "workspace": "C:\\Users\\jense\\AppData\\Local\\Temp\\contextresearch-controller-v2-20261106\\episodes\\new4--r1--quality",
+      "prompt_sha256": "b754a5bd095b63cdfe2888ad8798c542c0ad7440435c755ba4cab0f375cac4c0"
+    },
+    {
+      "id": "new5--r1--quality",
+      "task_id": "new5",
+      "repeat": 1,
+      "arm": "quality",
+      "workspace": "C:\\Users\\jense\\AppData\\Local\\Temp\\contextresearch-controller-v2-20261106\\episodes\\new5--r1--quality",
+      "prompt_sha256": "1a9e18fea381b5ad5ed9126a26694baee9aee2d0568e19da2cfbb22893ab5764"
+    },
+    {
+      "id": "new5--r1--reader",
+      "task_id": "new5",
+      "repeat": 1,
+      "arm": "reader",
+      "workspace": "C:\\Users\\jense\\AppData\\Local\\Temp\\contextresearch-controller-v2-20261106\\episodes\\new5--r1--reader",
+      "prompt_sha256": "1a9e18fea381b5ad5ed9126a26694baee9aee2d0568e19da2cfbb22893ab5764"
+    },
+    {
+      "id": "new7--r1--reader",
+      "task_id": "new7",
+      "repeat": 1,
+      "arm": "reader",
+      "workspace": "C:\\Users\\jense\\AppData\\Local\\Temp\\contextresearch-controller-v2-20261106\\episodes\\new7--r1--reader",
+      "prompt_sha256": "5ccfb552508a6830a13d7dea83248e90447147269eeda53f3f121f95c69ccf9b"
+    },
+    {
+      "id": "new7--r1--quality",
+      "task_id": "new7",
+      "repeat": 1,
+      "arm": "quality",
+      "workspace": "C:\\Users\\jense\\AppData\\Local\\Temp\\contextresearch-controller-v2-20261106\\episodes\\new7--r1--quality",
+      "prompt_sha256": "5ccfb552508a6830a13d7dea83248e90447147269eeda53f3f121f95c69ccf9b"
+    },
+    {
+      "id": "new1--r1--quality",
+      "task_id": "new1",
+      "repeat": 1,
+      "arm": "quality",
+      "workspace": "C:\\Users\\jense\\AppData\\Local\\Temp\\contextresearch-controller-v2-20261106\\episodes\\new1--r1--quality",
+      "prompt_sha256": "e3238fb461c8882cc1d98c23df364c8798b951793583869872a44364f5c82f84"
+    },
+    {
+      "id": "new1--r1--reader",
+      "task_id": "new1",
+      "repeat": 1,
+      "arm": "reader",
+      "workspace": "C:\\Users\\jense\\AppData\\Local\\Temp\\contextresearch-controller-v2-20261106\\episodes\\new1--r1--reader",
+      "prompt_sha256": "e3238fb461c8882cc1d98c23df364c8798b951793583869872a44364f5c82f84"
+    },
+    {
+      "id": "new3--r1--reader",
+      "task_id": "new3",
+      "repeat": 1,
+      "arm": "reader",
+      "workspace": "C:\\Users\\jense\\AppData\\Local\\Temp\\contextresearch-controller-v2-20261106\\episodes\\new3--r1--reader",
+      "prompt_sha256": "1506336d87b0525ff123c7096c6ecfc87fa7f6d192f106a2cd86c7e6acc270e8"
+    },
+    {
+      "id": "new3--r1--quality",
+      "task_id": "new3",
+      "repeat": 1,
+      "arm": "quality",
+      "workspace": "C:\\Users\\jense\\AppData\\Local\\Temp\\contextresearch-controller-v2-20261106\\episodes\\new3--r1--quality",
+      "prompt_sha256": "1506336d87b0525ff123c7096c6ecfc87fa7f6d192f106a2cd86c7e6acc270e8"
+    },
+    {
+      "id": "new2--r1--quality",
+      "task_id": "new2",
+      "repeat": 1,
+      "arm": "quality",
+      "workspace": "C:\\Users\\jense\\AppData\\Local\\Temp\\contextresearch-controller-v2-20261106\\episodes\\new2--r1--quality",
+      "prompt_sha256": "8a02d9c549dec308044a51170e0f3bea4849b19f5fe68710e5387ef22d4f38cd"
+    },
+    {
+      "id": "new2--r1--reader",
+      "task_id": "new2",
+      "repeat": 1,
+      "arm": "reader",
+      "workspace": "C:\\Users\\jense\\AppData\\Local\\Temp\\contextresearch-controller-v2-20261106\\episodes\\new2--r1--reader",
+      "prompt_sha256": "8a02d9c549dec308044a51170e0f3bea4849b19f5fe68710e5387ef22d4f38cd"
+    },
+    {
+      "id": "new2--r2--reader",
+      "task_id": "new2",
+      "repeat": 2,
+      "arm": "reader",
+      "workspace": "C:\\Users\\jense\\AppData\\Local\\Temp\\contextresearch-controller-v2-20261106\\episodes\\new2--r2--reader",
+      "prompt_sha256": "8a02d9c549dec308044a51170e0f3bea4849b19f5fe68710e5387ef22d4f38cd"
+    },
+    {
+      "id": "new2--r2--quality",
+      "task_id": "new2",
+      "repeat": 2,
+      "arm": "quality",
+      "workspace": "C:\\Users\\jense\\AppData\\Local\\Temp\\contextresearch-controller-v2-20261106\\episodes\\new2--r2--quality",
+      "prompt_sha256": "8a02d9c549dec308044a51170e0f3bea4849b19f5fe68710e5387ef22d4f38cd"
+    },
+    {
+      "id": "new3--r2--quality",
+      "task_id": "new3",
+      "repeat": 2,
+      "arm": "quality",
+      "workspace": "C:\\Users\\jense\\AppData\\Local\\Temp\\contextresearch-controller-v2-20261106\\episodes\\new3--r2--quality",
+      "prompt_sha256": "1506336d87b0525ff123c7096c6ecfc87fa7f6d192f106a2cd86c7e6acc270e8"
+    },
+    {
+      "id": "new3--r2--reader",
+      "task_id": "new3",
+      "repeat": 2,
+      "arm": "reader",
+      "workspace": "C:\\Users\\jense\\AppData\\Local\\Temp\\contextresearch-controller-v2-20261106\\episodes\\new3--r2--reader",
+      "prompt_sha256": "1506336d87b0525ff123c7096c6ecfc87fa7f6d192f106a2cd86c7e6acc270e8"
+    },
+    {
+      "id": "new1--r2--reader",
+      "task_id": "new1",
+      "repeat": 2,
+      "arm": "reader",
+      "workspace": "C:\\Users\\jense\\AppData\\Local\\Temp\\contextresearch-controller-v2-20261106\\episodes\\new1--r2--reader",
+      "prompt_sha256": "e3238fb461c8882cc1d98c23df364c8798b951793583869872a44364f5c82f84"
+    },
+    {
+      "id": "new1--r2--quality",
+      "task_id": "new1",
+      "repeat": 2,
+      "arm": "quality",
+      "workspace": "C:\\Users\\jense\\AppData\\Local\\Temp\\contextresearch-controller-v2-20261106\\episodes\\new1--r2--quality",
+      "prompt_sha256": "e3238fb461c8882cc1d98c23df364c8798b951793583869872a44364f5c82f84"
+    },
+    {
+      "id": "new7--r2--quality",
+      "task_id": "new7",
+      "repeat": 2,
+      "arm": "quality",
+      "workspace": "C:\\Users\\jense\\AppData\\Local\\Temp\\contextresearch-controller-v2-20261106\\episodes\\new7--r2--quality",
+      "prompt_sha256": "5ccfb552508a6830a13d7dea83248e90447147269eeda53f3f121f95c69ccf9b"
+    },
+    {
+      "id": "new7--r2--reader",
+      "task_id": "new7",
+      "repeat": 2,
+      "arm": "reader",
+      "workspace": "C:\\Users\\jense\\AppData\\Local\\Temp\\contextresearch-controller-v2-20261106\\episodes\\new7--r2--reader",
+      "prompt_sha256": "5ccfb552508a6830a13d7dea83248e90447147269eeda53f3f121f95c69ccf9b"
+    },
+    {
+      "id": "new5--r2--reader",
+      "task_id": "new5",
+      "repeat": 2,
+      "arm": "reader",
+      "workspace": "C:\\Users\\jense\\AppData\\Local\\Temp\\contextresearch-controller-v2-20261106\\episodes\\new5--r2--reader",
+      "prompt_sha256": "1a9e18fea381b5ad5ed9126a26694baee9aee2d0568e19da2cfbb22893ab5764"
+    },
+    {
+      "id": "new5--r2--quality",
+      "task_id": "new5",
+      "repeat": 2,
+      "arm": "quality",
+      "workspace": "C:\\Users\\jense\\AppData\\Local\\Temp\\contextresearch-controller-v2-20261106\\episodes\\new5--r2--quality",
+      "prompt_sha256": "1a9e18fea381b5ad5ed9126a26694baee9aee2d0568e19da2cfbb22893ab5764"
+    },
+    {
+      "id": "new4--r2--quality",
+      "task_id": "new4",
+      "repeat": 2,
+      "arm": "quality",
+      "workspace": "C:\\Users\\jense\\AppData\\Local\\Temp\\contextresearch-controller-v2-20261106\\episodes\\new4--r2--quality",
+      "prompt_sha256": "b754a5bd095b63cdfe2888ad8798c542c0ad7440435c755ba4cab0f375cac4c0"
+    },
+    {
+      "id": "new4--r2--reader",
+      "task_id": "new4",
+      "repeat": 2,
+      "arm": "reader",
+      "workspace": "C:\\Users\\jense\\AppData\\Local\\Temp\\contextresearch-controller-v2-20261106\\episodes\\new4--r2--reader",
+      "prompt_sha256": "b754a5bd095b63cdfe2888ad8798c542c0ad7440435c755ba4cab0f375cac4c0"
+    },
+    {
+      "id": "new6--r2--reader",
+      "task_id": "new6",
+      "repeat": 2,
+      "arm": "reader",
+      "workspace": "C:\\Users\\jense\\AppData\\Local\\Temp\\contextresearch-controller-v2-20261106\\episodes\\new6--r2--reader",
+      "prompt_sha256": "fa47a8744edbcc90008802287215d3736b7616b7f10970ca8257235b31f70647"
+    },
+    {
+      "id": "new6--r2--quality",
+      "task_id": "new6",
+      "repeat": 2,
+      "arm": "quality",
+      "workspace": "C:\\Users\\jense\\AppData\\Local\\Temp\\contextresearch-controller-v2-20261106\\episodes\\new6--r2--quality",
+      "prompt_sha256": "fa47a8744edbcc90008802287215d3736b7616b7f10970ca8257235b31f70647"
+    },
+    {
+      "id": "new8--r2--quality",
+      "task_id": "new8",
+      "repeat": 2,
+      "arm": "quality",
+      "workspace": "C:\\Users\\jense\\AppData\\Local\\Temp\\contextresearch-controller-v2-20261106\\episodes\\new8--r2--quality",
+      "prompt_sha256": "8a2e14b414d2747a5842e6dcf1f64949a8e6a1c32c3983a3266698f310948927"
+    },
+    {
+      "id": "new8--r2--reader",
+      "task_id": "new8",
+      "repeat": 2,
+      "arm": "reader",
+      "workspace": "C:\\Users\\jense\\AppData\\Local\\Temp\\contextresearch-controller-v2-20261106\\episodes\\new8--r2--reader",
+      "prompt_sha256": "8a2e14b414d2747a5842e6dcf1f64949a8e6a1c32c3983a3266698f310948927"
+    }
+  ],
+  "bindings": {
+    "experiments/dependency_memory/context_controller_v2/acquire.py": "6eec2ae0cef641ce2fb9d57f7629c796479e00eb12d20adccb052a9059d5aad2",
+    "experiments/dependency_memory/context_controller_v2/analyze.py": "848e72bff6b3dbc3b7d33158aabad89b5a22395f2ee62241e2c4cd85cd8a4f8e",
+    "experiments/dependency_memory/context_controller_v2/config.py": "2853de5406d6129ecf74e599f8b8964aad7e4e629bcc07fe78842630fbbf8ec7",
+    "experiments/dependency_memory/context_controller_v2/controller.py": "fedd1457e196ed0f4ace737b11b0aa90ba5dc39c751f18e2db7de6fa4a0543bf",
+    "experiments/dependency_memory/context_controller_v2/environment.py": "28dd6014e4eb6e3cf5fe9167dbadbb3c737921aa43e9012144f6e83fca77505b",
+    "experiments/dependency_memory/context_controller_v2/grading.py": "89a3033d9bbede909a1065583e0122dfec7e95195e86cc8d4b865792e2e09ed5",
+    "experiments/dependency_memory/context_controller_v2/harness.py": "fe8898c4975849156330fcbd98ea6e16603da858c35289836eaea08b0d0450ed",
+    "experiments/dependency_memory/context_controller_v2/preflight.py": "160beb60ac1603b755831b619ab88e1d94d884d4ac02b87a85a6082775fc881b",
+    "experiments/dependency_memory/context_controller_v2/review_smoke.py": "cb6bb83b9d2c98caf84cfa0c51094d011389231b5f7c6fc3e30343fbe7a43fe6",
+    "experiments/dependency_memory/context_controller_v2/test_controller.py": "844963c23da3ffe2d5e0bf97605b563e063bd1dd6cb58bd2fac92816aa07b59d",
+    "experiments/dependency_memory/context_controller_v2/test_harness.py": "7c4d16419bce41fac017e01743951947115395abaa0b820b6f72f37c775f0cff",
+    "experiments/dependency_memory/context_controller_v2/__init__.py": "470663713992977bac35621e11ca9ddd9eac25a6aac8ad5be7d75346ef01a29a",
+    "experiments/dependency_memory/context_controller_v2/PROTOCOL.md": "860bc72d69b2c63f92b6b8eedd6c65cbc51c3ef7ab300166dd7670db54e3e722",
+    "experiments/dependency_memory/context_controller_v2/MODEL.md": "b4a6c5996906547ffb773cddba9392894c2fcfc71799e52b2c93c7df96009106",
+    "experiments/dependency_memory/context_controller_v2/ENVIRONMENT.md": "1868487ae4c57112c5c53f5c3198e2149072cd6c4195edecee9996db15b444cd",
+    "experiments/dependency_memory/context_controller_v2/tasks.json": "98f931363f77be8d6fe1380c884b0660162c612eb340b3cc4bdd49f4f84bd68e",
+    "experiments/dependency_memory/context_controller_v2/controller_freeze.json": "1e30fd35d60358ad43ae7f9d6f54469f703d09f74360c39c688c00ea59d2fc22",
+    "experiments/dependency_memory/context_controller_v2/upstream_changes.json": "66bfc03e99046d4983291935bcad0b1a771608427cfda92b32ac44175bf48ba9",
+    "experiments/dependency_memory/code_navigation/nav.py": "7db715df9a52abdc5d85e507b2ec646df449a41a1bb6bda9be469b8f6b5bedfd",
+    "experiments/dependency_memory/codex_workflow/runner.py": "a7337d8f08bab9134990baf74f4c5b198b9bc5d01660000c696f6839aab57cd7",
+    "experiments/dependency_memory/codex_workflow/acquire.py": "5148466fdbed41f2f21678a46c0c855cc0cf72f67f8de7362fc4e59bb755831f",
+    "experiments/dependency_memory/codex_workflow/config.py": "31e4e4a2d3d6efc217e40d2290e32025d8bc67b60f3dcccc21d7796e0167a91d",
+    "experiments/dependency_memory/codex_workflow/grading.py": "7a819b7af3e2cb577347481d49486d9ccc8bb1b666746f18d3a4f8369f432dbc",
+    "experiments/dependency_memory/rollback_pilot/subscription/process.py": "c678da37f4c3b68f523ae0946b29f095a11d486ccb06b89819c9ba7333aa8565",
+    "experiments/dependency_memory/results/context_controller_v2_2026-11-06/reference/provenance.json": "51f0cf46bb4ef4de848c4162784409bd77f698e3075cededf722a86d65641d43",
+    "experiments/dependency_memory/results/context_controller_v2_2026-11-06/reference/new8/tests/test_itsdangerous/test_timed.py": "b75531b8901d48a6d7a5c4bbbb2342f02f6ef022185840121f7705c1e907979a",
+    "experiments/dependency_memory/results/context_controller_v2_2026-11-06/reference/new8/src/itsdangerous/timed.py": "17f620d6c7dd8e771802a220a2349cd0c99e5ff85503e71eaed1b2090b2fae97",
+    "experiments/dependency_memory/results/context_controller_v2_2026-11-06/reference/new7/loguru/_file_sink.py": "d9f27b56f581db5a178ae6df357107b6b022c6ad94b639b52809c5c7fc9dd0cb",
+    "experiments/dependency_memory/results/context_controller_v2_2026-11-06/reference/new7/tests/test_filesink_rotation.py": "cd9cfd3e16f70629ff7cc039797dc08a2bb0208e3bc068ad6f11ba6ec3aa1431",
+    "experiments/dependency_memory/results/context_controller_v2_2026-11-06/reference/new6/loguru/_logger.py": "e4ef09f91d6622ec84450410802d64cb61be9361e8482343780d1475454f07c0",
+    "experiments/dependency_memory/results/context_controller_v2_2026-11-06/reference/new6/tests/test_exceptions_formatting.py": "90c1a32c596bf2abf51e3b7a7bb57acd08a87ece2dba29fd8e6b4e8da538c5b3",
+    "experiments/dependency_memory/results/context_controller_v2_2026-11-06/reference/new6/tests/exceptions/source/modern/decorate_async_generator.py": "8bae1e67c8502519cf4310c39e85e7ad28bcc3410d40032d215534915d57c0f3",
+    "experiments/dependency_memory/results/context_controller_v2_2026-11-06/reference/new6/tests/exceptions/source/modern/exception_formatting_async_generator_throw.py": "0e0938529b55641bde43a61f9ca7599be133e014c608ffa4e96ac69bacfd29ac",
+    "experiments/dependency_memory/results/context_controller_v2_2026-11-06/reference/new6/tests/exceptions/output/modern/exception_formatting_async_generator_throw.txt": "07818986cd8e2c1bcf589a89e1d335d5f136706caa5cd6c6fb99d030e45f290a",
+    "experiments/dependency_memory/results/context_controller_v2_2026-11-06/reference/new5/tests/test_relativedelta.py": "7fd68b77a82ca875346cff9b165533dffd6044d8b25e759a99dab0561a81e3c9",
+    "experiments/dependency_memory/results/context_controller_v2_2026-11-06/reference/new5/src/dateutil/relativedelta.py": "73dc3c523083fb4a1b8300fb428a6196b4948caaaa0800789230c7fa360bf992",
+    "experiments/dependency_memory/results/context_controller_v2_2026-11-06/reference/new4/tests/test_rrule.py": "ec4ca1a930e0593e32ac670ea2114c71768779e6bbbc9ce6da567c6741471c6d",
+    "experiments/dependency_memory/results/context_controller_v2_2026-11-06/reference/new4/tests/property/test_rrule_prop.py": "c6a2597cd2a08493c490bfe107adf3e43545816176e5de00e192a21bc2ac0fca",
+    "experiments/dependency_memory/results/context_controller_v2_2026-11-06/reference/new4/src/dateutil/rrule.py": "971be3cd61488bb84c29cd9868d2f0393d11f2323130c5726fe891142c7e21ac",
+    "experiments/dependency_memory/results/context_controller_v2_2026-11-06/reference/new3/tests/test_requirements.py": "56b86968586e3a347ef715ff9501a668fecf6a099710f14f04ceb947dfd5ea41",
+    "experiments/dependency_memory/results/context_controller_v2_2026-11-06/reference/new3/tests/test_specifiers.py": "5cb8ec61a5c085c43d5db5a0a71f2110ff814d4784e5ff173cee157b106b67ee",
+    "experiments/dependency_memory/results/context_controller_v2_2026-11-06/reference/new3/src/packaging/specifiers.py": "148611eab1005d9e39cbc2158bb4f93c9c0683130a0079447526df7b5d5c9f05",
+    "experiments/dependency_memory/results/context_controller_v2_2026-11-06/reference/new2/tests/test_tags.py": "dfb12f6fee48c89527cb8a2300452c4094fe035013ff896b541462b0401c1708",
+    "experiments/dependency_memory/results/context_controller_v2_2026-11-06/reference/new2/src/packaging/tags.py": "e3d56c4f8dbe2a7a547ae3467520c1544390835d9f27b7079e8e9308fb710666",
+    "experiments/dependency_memory/results/context_controller_v2_2026-11-06/reference/new1/tests/test_pylock.py": "8857f648fb9a738cdd122e41973160a6bb58cd1d7a7b32ff5c14a92b501d76f5",
+    "experiments/dependency_memory/results/context_controller_v2_2026-11-06/reference/new1/src/packaging/pylock.py": "eb402157b64e24a154c9ff7bf57261a47837aacc612dd5bbff80588fab448406",
+    "experiments/dependency_memory/results/context_controller_v2_2026-11-06/source_archives/new1.tar.gz": "c94beaae941ed182d2066bac8138b0174306949f9ac10bbac36cdcde1290b956",
+    "experiments/dependency_memory/results/context_controller_v2_2026-11-06/source_archives/new2.tar.gz": "cbbc818bf6111266f15d9f5eb59074a034a3d38b0cc8e9b6f3901dfd6569e57a",
+    "experiments/dependency_memory/results/context_controller_v2_2026-11-06/source_archives/new3.tar.gz": "cfe0028cbbddff23cba0e7f44ae798b04d5a436f1a66dbe50c4d5f3cf99a6e62",
+    "experiments/dependency_memory/results/context_controller_v2_2026-11-06/source_archives/new4.tar.gz": "ead9c975c9fc6b393250a749894cb8f5160582640e7d2b442f9090ce5f3cc594",
+    "experiments/dependency_memory/results/context_controller_v2_2026-11-06/source_archives/new5.tar.gz": "57bbbb5a835cd5446fd3a9b62fb4b37fe834a83b6a65464077bc9cc70aa5569a",
+    "experiments/dependency_memory/results/context_controller_v2_2026-11-06/source_archives/new6.tar.gz": "029da1a6b5d259272836f7dcdfa59f7b84077e332fc76d0e51942ff4188d30b7",
+    "experiments/dependency_memory/results/context_controller_v2_2026-11-06/source_archives/new7.tar.gz": "3d27f03c502e9b5c2155e3d6e5d4d9f4d4dda1d71c2d9ca77df7ededd6c844e7",
+    "experiments/dependency_memory/results/context_controller_v2_2026-11-06/source_archives/new8.tar.gz": "0f9711836dc754225b3ca329a90cd480d7a3794e8d7684b8d7cedbeaea983075",
+    "experiments/dependency_memory/results/context_controller_v2_2026-11-06/source_archives/provenance.json": "811355bb45eb3143938d688aa6b19a99469a27cabb15940828ef774340d4c092",
+    "experiments/dependency_memory/results/context_controller_v2_2026-11-06/task_validation/new1-heldout_base-attempt2.json": "7cffbbf80b1143e5ddcf429e4ba79e44e9c5c8002d9596022d8623e9124e6094",
+    "experiments/dependency_memory/results/context_controller_v2_2026-11-06/task_validation/new1-heldout_base.json": "9e496570d37b06c18212cb72f3b244da52a219f39184c8b805dcd1c226de07eb",
+    "experiments/dependency_memory/results/context_controller_v2_2026-11-06/task_validation/new1-heldout_reference-attempt2.json": "1f02b0c0be1d7ec70a4b23d995d14c30573cd1509ad54ce4d215721ec201856e",
+    "experiments/dependency_memory/results/context_controller_v2_2026-11-06/task_validation/new1-heldout_reference.json": "2058e79ef5e561d793cb3825435ad8ae14cceefbc788cb31dd8b433ca6532a32",
+    "experiments/dependency_memory/results/context_controller_v2_2026-11-06/task_validation/new1-public_base-attempt2.json": "c219c1666d60c3f4a8f4c80b8a45b1c467a09d89318ab8749882159aa449d4ef",
+    "experiments/dependency_memory/results/context_controller_v2_2026-11-06/task_validation/new1-public_base.json": "7f852574e137bb01762d85470c5049606c8d6ed7c4e0a0d8ac187a03dcfb189a",
+    "experiments/dependency_memory/results/context_controller_v2_2026-11-06/task_validation/new2-heldout_base-attempt2.json": "8a7cb29823d57b870a8a2e5d9b535c6e83ca655676e721a54fe7f96f3a56ed79",
+    "experiments/dependency_memory/results/context_controller_v2_2026-11-06/task_validation/new2-heldout_base.json": "1d29129ac9a02e0800d6e31a5326aeae57abd03fa62c85d34455e189b2f1dd97",
+    "experiments/dependency_memory/results/context_controller_v2_2026-11-06/task_validation/new2-heldout_reference-attempt2.json": "248a11a11c154dc9c178bc3c7caab26132c9c8fc7ed8d0c98671422694ed7283",
+    "experiments/dependency_memory/results/context_controller_v2_2026-11-06/task_validation/new2-heldout_reference.json": "ab3c3ed15b220b634d0883f37cf6150b20019e2129ecc9b5a7094af60ad390e1",
+    "experiments/dependency_memory/results/context_controller_v2_2026-11-06/task_validation/new2-public_base-attempt2.json": "a00874c941afea072adafd1a20a95c9961da0b0a06042f5a3df75ec4b8876169",
+    "experiments/dependency_memory/results/context_controller_v2_2026-11-06/task_validation/new2-public_base.json": "dede77550d973f0d8406cd52723b939e955fc9440758326961cbd149c54173cc",
+    "experiments/dependency_memory/results/context_controller_v2_2026-11-06/task_validation/new3-heldout_base-attempt2.json": "87d5ad17348041f34875ff56241386fe4a9abcf0fc5c84219e4e79ebb890676c",
+    "experiments/dependency_memory/results/context_controller_v2_2026-11-06/task_validation/new3-heldout_base.json": "6def6a0e98d64c8bb4a7e649c85a022b3011e1c04f57a5151989fe1156c483c7",
+    "experiments/dependency_memory/results/context_controller_v2_2026-11-06/task_validation/new3-heldout_reference-attempt2.json": "47b72a2cc93d0ab84e1906d34a300ea18de53b5f20e5538bbac8ff60bc2d3035",
+    "experiments/dependency_memory/results/context_controller_v2_2026-11-06/task_validation/new3-heldout_reference.json": "a1524fbf322c6ad5dc17eb865085bcdc56ff90d6030120f0f766a5cd1f46525a",
+    "experiments/dependency_memory/results/context_controller_v2_2026-11-06/task_validation/new3-public_base-attempt2.json": "e75421872479fbb8f480ae5cfe9fb0290eaafe5ecdbfd89bd5b8ff4f48ea76b7",
+    "experiments/dependency_memory/results/context_controller_v2_2026-11-06/task_validation/new3-public_base.json": "dc667e811fa51f477bc79d264d25f9c651732dbe81493177e51f7c4453c3d678",
+    "experiments/dependency_memory/results/context_controller_v2_2026-11-06/task_validation/new4-heldout_base-attempt2.json": "076928dcd248703149517e6a76798eecb35bcbd825b5010348118aa1842b39ed",
+    "experiments/dependency_memory/results/context_controller_v2_2026-11-06/task_validation/new4-heldout_base.json": "7c0e85a3faad813f6e3874066ea157c4df8a56cd7dcab5b74e92d8855fe234d0",
+    "experiments/dependency_memory/results/context_controller_v2_2026-11-06/task_validation/new4-heldout_reference-attempt2.json": "ecd21bd4c89c2282a0471cbcffc6b350f9a0632671fcca73274937a52518fce4",
+    "experiments/dependency_memory/results/context_controller_v2_2026-11-06/task_validation/new4-heldout_reference.json": "3bbadee833168f6b574f6b224a044bace29a334f4c2aa9e10469d2152841b045",
+    "experiments/dependency_memory/results/context_controller_v2_2026-11-06/task_validation/new4-public_base-attempt2.json": "ff575f956688acd46e4c75bc443c0ec1381fe60a17d2d509cce9ca875ae61d3f",
+    "experiments/dependency_memory/results/context_controller_v2_2026-11-06/task_validation/new4-public_base.json": "91101b696ee4232b8d6e7e82daec8a3e24d785197cd06be280d77b62a53b243a",
+    "experiments/dependency_memory/results/context_controller_v2_2026-11-06/task_validation/new5-heldout_base-attempt2.json": "c3be1e936015bc3de79eb0fefbab43cd9111862a24d279d3653a617bdfcc7562",
+    "experiments/dependency_memory/results/context_controller_v2_2026-11-06/task_validation/new5-heldout_base-attempt3.json": "c80b270ed5ab383cb68526fb378a6e40569a26ade799c36d57c9010cec73a6a6",
+    "experiments/dependency_memory/results/context_controller_v2_2026-11-06/task_validation/new5-heldout_base.json": "0780b4b6deffafe7fe6b13c240d39fa3c2251f26699e3c6d6bda1ff9161ab93e",
+    "experiments/dependency_memory/results/context_controller_v2_2026-11-06/task_validation/new5-heldout_reference-attempt2.json": "b9e44dcdcdb784c615429734cb711edc3370eb620c294158bd0f869a4712b4b5",
+    "experiments/dependency_memory/results/context_controller_v2_2026-11-06/task_validation/new5-heldout_reference-attempt3.json": "cfecf38d2bb8a302c17c08e8bfc55db30cd796e4aae1f64fdc40bd976d1f6b1c",
+    "experiments/dependency_memory/results/context_controller_v2_2026-11-06/task_validation/new5-heldout_reference.json": "5cdd9a8a5e69ff0ce88cb98158d99430a76aa09e1d0ac70fa1c63529160919ab",
+    "experiments/dependency_memory/results/context_controller_v2_2026-11-06/task_validation/new5-public_base-attempt2.json": "4ba0a907d0bc51ccb242086e2a15583891b7f5af125ba75d265d5d5a2daa9667",
+    "experiments/dependency_memory/results/context_controller_v2_2026-11-06/task_validation/new5-public_base-attempt3.json": "62d04181fd97f7bf7b2bd5811185ad528e9fe4c95b76bddbf0ce205c3dc4d57d",
+    "experiments/dependency_memory/results/context_controller_v2_2026-11-06/task_validation/new5-public_base.json": "486dca0ef6d4faa479938dd8579ae8a3eb031ade15724e8fa4c18944d65f80d0",
+    "experiments/dependency_memory/results/context_controller_v2_2026-11-06/task_validation/new6-heldout_base.json": "6f366bcddb08bdc77d45353311a55a731f34cde48ff6d4731bb144d58289401f",
+    "experiments/dependency_memory/results/context_controller_v2_2026-11-06/task_validation/new6-heldout_reference.json": "a63d3aa5044ba1062b7fdc9ca2c4d0e20ce082c287be80cd70a7519ad1cf7ec2",
+    "experiments/dependency_memory/results/context_controller_v2_2026-11-06/task_validation/new6-public_base.json": "3b3e768c2332d1495c15ebe3cde2e777b7f9aac02a2319793a4cccbd5317ca80",
+    "experiments/dependency_memory/results/context_controller_v2_2026-11-06/task_validation/new7-heldout_base.json": "734e21fd010dff60a6f5e3ccfccef5923447ac61b334560e2ea5c06d2f4043e9",
+    "experiments/dependency_memory/results/context_controller_v2_2026-11-06/task_validation/new7-heldout_reference.json": "29dd992da7817721c1763bd6f9d54637eb18958a014491e572b888e63033a0eb",
+    "experiments/dependency_memory/results/context_controller_v2_2026-11-06/task_validation/new7-public_base.json": "d3ee9de8a96b8252f628f308eb34d32dcb747bf95c93eb31b9cae0e59ad04888",
+    "experiments/dependency_memory/results/context_controller_v2_2026-11-06/task_validation/new8-heldout_base.json": "c4e25b0a92de607269877bf611145723d2383ac69ec20ecb8044dd5918e64954",
+    "experiments/dependency_memory/results/context_controller_v2_2026-11-06/task_validation/new8-heldout_reference.json": "a6aca36fa95ccd5cb14c3187372ba9c4cf46edae899ba6e3dec9ed40a49c6414",
+    "experiments/dependency_memory/results/context_controller_v2_2026-11-06/task_validation/new8-public_base.json": "fd3120d8d7430c53924fad187be61d57800b5e2c951a6b84e67a47e330f0e7a8",
+    "experiments/dependency_memory/results/context_controller_v2_2026-11-06/runtime_assets/dateutil-zoneinfo.tar.gz": "d3ea52e7b6e968de0d884df1288193596fa95b803db4f92a18279a7398004475",
+    "experiments/dependency_memory/results/context_controller_v2_2026-11-06/runtime_assets/provenance.json": "61b6ad29770c35d7407b1aca42fb55bfff9cb0d8c8f4c345714102333ce838e4",
+    "experiments/dependency_memory/results/context_controller_v2_2026-11-06/smoke_review.json": "848ba4beaf9f152dbe862aa916055a8cb3ebb1136f2826d48ba8bfff175ff908",
+    "experiments/dependency_memory/results/context_controller_v2_2026-11-06/runtime.json": "2c4fb152c0cf925bd6e0056bab5024d0a3696b75924f1d70729d129fc7a363d8",
+    "experiments/dependency_memory/results/context_controller_v2_2026-11-06/client_preflight.json": "cd63dda3522df80e5ed169153d6c6f1631c7e507a4e042ccf45ce16ca305b321",
+    "experiments/dependency_memory/results/context_controller_v2_2026-11-06/task_validation.json": "156ba70f23779d5f5a15b8f74185804124f12d2025f8798ef4bf2a13cb8ea1bc",
+    "experiments/dependency_memory/results/context_controller_v2_2026-11-06/controller_checks.txt": "c8f704b9e266cf94df0b0366988b31692f5de9b56acedbd0e3809caa47f51c5e",
+    "experiments/dependency_memory/results/context_controller_v2_2026-11-06/actor_python_checks.txt": "3bb4d95495fe34c84addd622ed4f5cd825792bd473c2d32889ea0fae13efc557"
+  },
+  "client": {
+    "client_version": "codex-cli 0.167.0-alpha.3.2",
+    "executable": "C:\\Users\\jense\\AppData\\Local\\OpenAI\\Codex\\bin\\14b838c1d074ff01\\codex.EXE",
+    "executable_sha256": "40ecc3d8b6899afd8f935a8cccb7d53ba41ffd7c199f679e186d30ddd0d0bf39",
+    "model": "gpt-5.6-luna",
+    "model_catalog_entry": [
+      {
+        "id": "gpt-5.6-luna",
+        "model": "gpt-5.6-luna",
+        "upgrade": null,
+        "upgradeInfo": null,
+        "availabilityNux": null,
+        "displayName": "GPT-5.6-Luna",
+        "description": "Older fast and efficient model.",
+        "modelSpecialty": null,
+        "hidden": false,
+        "supportedReasoningEfforts": [
+          {
+            "reasoningEffort": "low",
+            "description": "Fast responses with lighter reasoning"
+          },
+          {
+            "reasoningEffort": "medium",
+            "description": "Balances speed and reasoning depth for everyday tasks"
+          },
+          {
+            "reasoningEffort": "high",
+            "description": "Greater reasoning depth for complex problems"
+          },
+          {
+            "reasoningEffort": "xhigh",
+            "description": "Extra high reasoning depth for complex problems"
+          },
+          {
+            "reasoningEffort": "max",
+            "description": "Maximum reasoning depth for the hardest problems"
+          }
+        ],
+        "defaultReasoningEffort": "medium",
+        "inputModalities": [
+          "text",
+          "image"
+        ],
+        "supportsPersonality": false,
+        "multiAgentVersion": "v1",
+        "additionalSpeedTiers": [
+          "fast"
+        ],
+        "serviceTiers": [
+          {
+            "id": "priority",
+            "name": "Fast",
+            "description": "1.5x speed, increased usage"
+          }
+        ],
+        "defaultServiceTier": null,
+        "availableAccessPrograms": {
+          "cyber": [
+            "standard"
+          ]
+        },
+        "isDefault": false
+      }
+    ],
+    "account_type": "chatgpt",
+    "requires_auth": true,
+    "server_model_revision": null,
+    "subscription_debit": null
+  },
+  "runtime": {
+    "python": "3.12.4 (tags/v3.12.4:8e8a4ba, Jun  6 2024, 19:30:16) [MSC v.1940 64 bit (AMD64)]\n9.1.1\n",
+    "packages": [
+      {
+        "name": "attrs",
+        "version": "26.1.0"
+      },
+      {
+        "name": "colorama",
+        "version": "0.4.6"
+      },
+      {
+        "name": "freezegun",
+        "version": "1.5.0"
+      },
+      {
+        "name": "hypothesis",
+        "version": "6.170.15"
+      },
+      {
+        "name": "iniconfig",
+        "version": "2.3.1"
+      },
+      {
+        "name": "packaging",
+        "version": "26.3"
+      },
+      {
+        "name": "pip",
+        "version": "24.0"
+      },
+      {
+        "name": "pluggy",
+        "version": "1.7.0"
+      },
+      {
+        "name": "pretend",
+        "version": "1.0.9"
+      },
+      {
+        "name": "Pygments",
+        "version": "2.21.0"
+      },
+      {
+        "name": "pytest",
+        "version": "9.1.1"
+      },
+      {
+        "name": "python-dateutil",
+        "version": "4.0.0"
+      },
+      {
+        "name": "six",
+        "version": "1.17.0"
+      },
+      {
+        "name": "sortedcontainers",
+        "version": "2.4.0"
+      },
+      {
+        "name": "tomli_w",
+        "version": "1.2.0"
+      },
+      {
+        "name": "tzdata",
+        "version": "2026.6"
+      },
+      {
+        "name": "win32_setctime",
+        "version": "1.2.1"
+      }
+    ],
+    "source_runtime": "C:\\Users\\jense\\AppData\\Local\\Temp\\contextresearch-controller-20261106\\runtime"
+  }
+}

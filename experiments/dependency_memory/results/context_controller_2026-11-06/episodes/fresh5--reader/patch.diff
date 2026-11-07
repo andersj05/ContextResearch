@@ -1,0 +1,50 @@
+--- a/pathspec/pathspec.py
++++ b/pathspec/pathspec.py
+@@ -377,6 +377,12 @@
+ 
+ 		for entry in entries:
+ 			norm_file = normalize_file(entry.path, separators)
++			# Directory-only patterns are distinguished by a trailing separator.
++			# TreeEntry paths intentionally do not include one, so add the marker
++			# only for directories after normalization.  This keeps the original
++			# entry (and its path) intact while retaining file matching behavior.
++			if entry.is_dir() and not norm_file.endswith('/'):
++				norm_file += '/'
+ 			include, _index = self._backend.match_file(norm_file)
+ 
+ 			if negate:
+--- a/tests/test_05_pathspec.py
++++ b/tests/test_05_pathspec.py
+@@ -773,6 +773,32 @@
+ 					'Y/Z/c.txt',
+ 				])))
+ 
++	def test_06_match_entries_directory_patterns(self):
++		"""Directory entries receive a marker without changing their identity."""
++		for sub_test in self.parameterize_from_lines('gitignore', [
++			'build/',
++			'!build/keep.txt',
++		]):
++			with sub_test() as spec:
++				self.make_dirs(['build', 'other'])
++				self.make_files(['build/keep.txt', 'other/build'])
++				entries = list(iter_tree_entries(self.temp_dir))
++				matched = list(spec.match_entries(entries, separators=['\\']))
++
++				self.assertIn(next(entry for entry in entries if entry.path == ospath('build')), matched)
++				self.assertEqual(
++					{entry.path for entry in matched},
++					{ospath('build')},
++				)
++				self.assertIs(
++					next(entry for entry in entries if entry.path == ospath('build')),
++					next(entry for entry in matched if entry.path == ospath('build')),
++				)
++				self.assertNotIn(
++					next(entry for entry in entries if entry.path == ospath('other/build')),
++					matched,
++				)
++
+ 	def test_05_match_file(self):
+ 		"""
+ 		Test matching files individually.

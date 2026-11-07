@@ -1,0 +1,58 @@
+--- a/src/packaging/specifiers.py
++++ b/src/packaging/specifiers.py
+@@ -247,7 +247,7 @@
+                 # but included entirely as an escape hatch.
+                 ===  # Only match for the identity operator
+                 \s*
+-                [^\s;)]*  # The arbitrary version can be just about anything,
++                [^\s;)]+  # The arbitrary version can be just about anything,
+                           # we match everything except for whitespace, a
+                           # semi-colon for marker support, and a closing paren
+                           # since versions can be enclosed in them.
+--- a/tests/test_requirements.py
++++ b/tests/test_requirements.py
+@@ -27,6 +27,21 @@
+         "appdirs>=1.4.4,<2; os_name == 'posix' and extra == 'testing'",
+     ),
+ ]
++
++
++@pytest.mark.parametrize(
++    "requirement",
++    [
++        "foo===",
++        "foo=== ; python_version >= '3.8'",
++        "foo (===)",
++        "foo (===); python_version >= '3.8'",
++        "foo>=1,===",
++    ],
++)
++def test_empty_arbitrary_equality_is_invalid(requirement: str) -> None:
++    with pytest.raises(InvalidRequirement):
++        Requirement(requirement)
+ 
+ EQUIVALENT_DEPENDENCIES = [
+     ("scikit-learn==1.0.1", "scikit_learn==1.0.1"),
+--- a/tests/test_specifiers.py
++++ b/tests/test_specifiers.py
+@@ -61,6 +61,8 @@
+             "=>2.0",
+             # Version-less specifier
+             "==",
++            # Arbitrary equality also requires an operand
++            "===",
+             # Local segment on operators which don't support them
+             "~=1.0+5",
+             ">=1.0+deadbeef",
+@@ -106,6 +108,11 @@
+     def test_specifiers_invalid(self, specifier: str) -> None:
+         with pytest.raises(InvalidSpecifier):
+             Specifier(specifier)
++
++    @pytest.mark.parametrize("specifiers", ["===", ">=1,===", "===,>=1"])
++    def test_specifier_set_rejects_empty_arbitrary_equality(self, specifiers: str) -> None:
++        with pytest.raises(InvalidSpecifier):
++            SpecifierSet(specifiers)
+ 
+     @pytest.mark.parametrize(
+         "version",

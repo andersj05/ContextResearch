@@ -1,0 +1,145 @@
+{
+  "pull_request": {
+    "pull_request": {
+      "url": "https://github.com/andialbrecht/sqlparse/pull/768",
+      "number": 768,
+      "state": "closed",
+      "merged": true,
+      "mergeable": false,
+      "draft": false,
+      "body": "Resolves #701 \r\n\r\n- [x] ran the tests (`pytest`)\r\n- [x] all style issues addressed (`flake8`)\r\n- [x] your changes are covered by tests\r\n(N/A) your changes are documented, if needed\r\n\r\n\r\nGroup tokens such as `OVER exist_win` or `OVER (PARTITION BY...)` as the `OVER clause` before grouping `Identifier` and `Function`. Extend tokens of `Function` to include the `OVER clause` if it is next to the `Parenthesis` of function parameters.\r\n",
+      "title": "Fixes #701: Add the OVER clause and include it in the Function tokens.",
+      "base": "master",
+      "base_sha": "d8f81471cfc2c39ac43128e2a0c8cc67c313cc40",
+      "head": "master",
+      "head_sha": "2af1f0e29822610aae89b763a5935fa797e48f8c",
+      "head_repo_id": 777767005,
+      "head_repo_full_name": "r33s3n6/sqlparse",
+      "merge_commit_sha": "e03b74e608b71dd06824c2cb42421c0d790248e3",
+      "user": {
+        "login": "r33s3n6",
+        "name": "r33s3n6",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/14369640?v=4",
+        "id": 14369640
+      },
+      "requested_reviewers": null,
+      "requested_team_reviewers": null,
+      "diff": "@@ -235,6 +235,16 @@ def group_identifier(tlist):\n         tidx, token = tlist.token_next_by(t=ttypes, idx=tidx)\n \n \n+@recurse(sql.Over)\n+def group_over(tlist):\n+    tidx, token = tlist.token_next_by(m=sql.Over.M_OPEN)\n+    while token:\n+        nidx, next_ = tlist.token_next(tidx)\n+        if imt(next_, i=sql.Parenthesis, t=T.Name):\n+            tlist.group_tokens(sql.Over, tidx, nidx)\n+        tidx, token = tlist.token_next_by(m=sql.Over.M_OPEN, idx=tidx)\n+\n+\n def group_arrays(tlist):\n     sqlcls = sql.SquareBrackets, sql.Identifier, sql.Function\n     ttypes = T.Name, T.String.Symbol\n@@ -361,7 +371,12 @@ def group_functions(tlist):\n     while token:\n         nidx, next_ = tlist.token_next(tidx)\n         if isinstance(next_, sql.Parenthesis):\n-            tlist.group_tokens(sql.Function, tidx, nidx)\n+            over_idx, over = tlist.token_next(nidx)\n+            if over and isinstance(over, sql.Over):\n+                eidx = over_idx\n+            else:\n+                eidx = nidx\n+            tlist.group_tokens(sql.Function, tidx, eidx)\n         tidx, token = tlist.token_next_by(t=T.Name, idx=tidx)\n \n \n@@ -412,6 +427,7 @@ def group(stmt):\n         group_for,\n         group_begin,\n \n+        group_over,\n         group_functions,\n         group_where,\n         group_period,\n@@ -554,6 +554,11 @@ class Where(TokenList):\n         'HAVING', 'RETURNING', 'INTO')\n \n \n+class Over(TokenList):\n+    \"\"\"An OVER clause.\"\"\"\n+    M_OPEN = T.Keyword, 'OVER'\n+\n+\n class Having(TokenList):\n     \"\"\"A HAVING clause.\"\"\"\n     M_OPEN = T.Keyword, 'HAVING'\n@@ -618,7 +623,7 @@ class Function(NameAliasMixin, TokenList):\n \n     def get_parameters(self):\n         \"\"\"Return a list of parameters.\"\"\"\n-        parenthesis = self.tokens[-1]\n+        parenthesis = self.token_next_by(i=Parenthesis)[1]\n         result = []\n         for token in parenthesis.tokens:\n             if isinstance(token, IdentifierList):\n@@ -628,6 +633,13 @@ def get_parameters(self):\n                 result.append(token)\n         return result\n \n+    def get_window(self):\n+        \"\"\"Return the window if it exists.\"\"\"\n+        over_clause = self.token_next_by(i=Over)\n+        if not over_clause:\n+            return None\n+        return over_clause[1].tokens[-1]\n+\n \n class Begin(TokenList):\n     \"\"\"A BEGIN/END block.\"\"\"\n@@ -185,6 +185,20 @@ def test_grouping_identifier_function():\n     assert isinstance(p.tokens[0], sql.Identifier)\n     assert isinstance(p.tokens[0].tokens[0], sql.Operation)\n     assert isinstance(p.tokens[0].tokens[0].tokens[0], sql.Function)\n+    p = sqlparse.parse('foo(c1) over win1 as bar')[0]\n+    assert isinstance(p.tokens[0], sql.Identifier)\n+    assert isinstance(p.tokens[0].tokens[0], sql.Function)\n+    assert len(p.tokens[0].tokens[0].tokens) == 4\n+    assert isinstance(p.tokens[0].tokens[0].tokens[3], sql.Over)\n+    assert isinstance(p.tokens[0].tokens[0].tokens[3].tokens[2],\n+                      sql.Identifier)\n+    p = sqlparse.parse('foo(c1) over (partition by c2 order by c3) as bar')[0]\n+    assert isinstance(p.tokens[0], sql.Identifier)\n+    assert isinstance(p.tokens[0].tokens[0], sql.Function)\n+    assert len(p.tokens[0].tokens[0].tokens) == 4\n+    assert isinstance(p.tokens[0].tokens[0].tokens[3], sql.Over)\n+    assert isinstance(p.tokens[0].tokens[0].tokens[3].tokens[2],\n+                      sql.Parenthesis)\n \n \n @pytest.mark.parametrize('s', ['foo+100', 'foo + 100', 'foo*100'])\n@@ -378,6 +392,14 @@ def test_grouping_function():\n     p = sqlparse.parse('foo(null, bar)')[0]\n     assert isinstance(p.tokens[0], sql.Function)\n     assert len(list(p.tokens[0].get_parameters())) == 2\n+    p = sqlparse.parse('foo(5) over win1')[0]\n+    assert isinstance(p.tokens[0], sql.Function)\n+    assert len(list(p.tokens[0].get_parameters())) == 1\n+    assert isinstance(p.tokens[0].get_window(), sql.Identifier)\n+    p = sqlparse.parse('foo(5) over (PARTITION BY c1)')[0]\n+    assert isinstance(p.tokens[0], sql.Function)\n+    assert len(list(p.tokens[0].get_parameters())) == 1\n+    assert isinstance(p.tokens[0].get_window(), sql.Parenthesis)\n \n \n def test_grouping_function_not_in():",
+      "comments": [
+        {
+          "url": "https://github.com/andialbrecht/sqlparse/pull/768#issuecomment-2053621891",
+          "body": "Thanks a lot!",
+          "user": {
+            "login": "andialbrecht",
+            "name": "andialbrecht",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/25632?v=4",
+            "id": 25632
+          },
+          "id": 2053621891,
+          "pull_request_review_id": null,
+          "in_reply_to_id": null,
+          "created_at": "2024-04-13T11:41:13Z",
+          "updated_at": "2024-04-13T11:41:13Z",
+          "review": null,
+          "side": null,
+          "line": null,
+          "start_line": null,
+          "path": null,
+          "body_html": "<p dir=\"auto\">Thanks a lot!</p>"
+        }
+      ],
+      "created_at": "2024-03-26T14:04:45Z",
+      "updated_at": "2024-04-13T11:41:15Z",
+      "closed_at": "2024-04-13T11:41:02Z",
+      "merged_at": "2024-04-13T11:41:02Z",
+      "commits": 2,
+      "changed_files": 3,
+      "additions": 52,
+      "deletions": 2,
+      "display_url": "https://github.com/andialbrecht/sqlparse/pull/768",
+      "display_title": "Fixes #701: Add the OVER clause and include it in the Function tokens."
+    },
+    "url": "https://github.com/andialbrecht/sqlparse/pull/768",
+    "title": "Fixes #701: Add the OVER clause and include it in the Function tokens.",
+    "diff": "@@ -235,6 +235,16 @@ def group_identifier(tlist):\n         tidx, token = tlist.token_next_by(t=ttypes, idx=tidx)\n \n \n+@recurse(sql.Over)\n+def group_over(tlist):\n+    tidx, token = tlist.token_next_by(m=sql.Over.M_OPEN)\n+    while token:\n+        nidx, next_ = tlist.token_next(tidx)\n+        if imt(next_, i=sql.Parenthesis, t=T.Name):\n+            tlist.group_tokens(sql.Over, tidx, nidx)\n+        tidx, token = tlist.token_next_by(m=sql.Over.M_OPEN, idx=tidx)\n+\n+\n def group_arrays(tlist):\n     sqlcls = sql.SquareBrackets, sql.Identifier, sql.Function\n     ttypes = T.Name, T.String.Symbol\n@@ -361,7 +371,12 @@ def group_functions(tlist):\n     while token:\n         nidx, next_ = tlist.token_next(tidx)\n         if isinstance(next_, sql.Parenthesis):\n-            tlist.group_tokens(sql.Function, tidx, nidx)\n+            over_idx, over = tlist.token_next(nidx)\n+            if over and isinstance(over, sql.Over):\n+                eidx = over_idx\n+            else:\n+                eidx = nidx\n+            tlist.group_tokens(sql.Function, tidx, eidx)\n         tidx, token = tlist.token_next_by(t=T.Name, idx=tidx)\n \n \n@@ -412,6 +427,7 @@ def group(stmt):\n         group_for,\n         group_begin,\n \n+        group_over,\n         group_functions,\n         group_where,\n         group_period,\n@@ -554,6 +554,11 @@ class Where(TokenList):\n         'HAVING', 'RETURNING', 'INTO')\n \n \n+class Over(TokenList):\n+    \"\"\"An OVER clause.\"\"\"\n+    M_OPEN = T.Keyword, 'OVER'\n+\n+\n class Having(TokenList):\n     \"\"\"A HAVING clause.\"\"\"\n     M_OPEN = T.Keyword, 'HAVING'\n@@ -618,7 +623,7 @@ class Function(NameAliasMixin, TokenList):\n \n     def get_parameters(self):\n         \"\"\"Return a list of parameters.\"\"\"\n-        parenthesis = self.tokens[-1]\n+        parenthesis = self.token_next_by(i=Parenthesis)[1]\n         result = []\n         for token in parenthesis.tokens:\n             if isinstance(token, IdentifierList):\n@@ -628,6 +633,13 @@ def get_parameters(self):\n                 result.append(token)\n         return result\n \n+    def get_window(self):\n+        \"\"\"Return the window if it exists.\"\"\"\n+        over_clause = self.token_next_by(i=Over)\n+        if not over_clause:\n+            return None\n+        return over_clause[1].tokens[-1]\n+\n \n class Begin(TokenList):\n     \"\"\"A BEGIN/END block.\"\"\"\n@@ -185,6 +185,20 @@ def test_grouping_identifier_function():\n     assert isinstance(p.tokens[0], sql.Identifier)\n     assert isinstance(p.tokens[0].tokens[0], sql.Operation)\n     assert isinstance(p.tokens[0].tokens[0].tokens[0], sql.Function)\n+    p = sqlparse.parse('foo(c1) over win1 as bar')[0]\n+    assert isinstance(p.tokens[0], sql.Identifier)\n+    assert isinstance(p.tokens[0].tokens[0], sql.Function)\n+    assert len(p.tokens[0].tokens[0].tokens) == 4\n+    assert isinstance(p.tokens[0].tokens[0].tokens[3], sql.Over)\n+    assert isinstance(p.tokens[0].tokens[0].tokens[3].tokens[2],\n+                      sql.Identifier)\n+    p = sqlparse.parse('foo(c1) over (partition by c2 order by c3) as bar')[0]\n+    assert isinstance(p.tokens[0], sql.Identifier)\n+    assert isinstance(p.tokens[0].tokens[0], sql.Function)\n+    assert len(p.tokens[0].tokens[0].tokens) == 4\n+    assert isinstance(p.tokens[0].tokens[0].tokens[3], sql.Over)\n+    assert isinstance(p.tokens[0].tokens[0].tokens[3].tokens[2],\n+                      sql.Parenthesis)\n \n \n @pytest.mark.parametrize('s', ['foo+100', 'foo + 100', 'foo*100'])\n@@ -378,6 +392,14 @@ def test_grouping_function():\n     p = sqlparse.parse('foo(null, bar)')[0]\n     assert isinstance(p.tokens[0], sql.Function)\n     assert len(list(p.tokens[0].get_parameters())) == 2\n+    p = sqlparse.parse('foo(5) over win1')[0]\n+    assert isinstance(p.tokens[0], sql.Function)\n+    assert len(list(p.tokens[0].get_parameters())) == 1\n+    assert isinstance(p.tokens[0].get_window(), sql.Identifier)\n+    p = sqlparse.parse('foo(5) over (PARTITION BY c1)')[0]\n+    assert isinstance(p.tokens[0], sql.Function)\n+    assert len(list(p.tokens[0].get_parameters())) == 1\n+    assert isinstance(p.tokens[0].get_window(), sql.Parenthesis)\n \n \n def test_grouping_function_not_in():",
+    "comments": [
+      {
+        "url": "https://github.com/andialbrecht/sqlparse/pull/768#issuecomment-2053621891",
+        "body": "Thanks a lot!",
+        "user": {
+          "login": "andialbrecht",
+          "name": "andialbrecht",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/25632?v=4",
+          "id": 25632
+        },
+        "id": 2053621891,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2024-04-13T11:41:13Z",
+        "updated_at": "2024-04-13T11:41:13Z",
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<p dir=\"auto\">Thanks a lot!</p>"
+      }
+    ],
+    "display_url": "https://github.com/andialbrecht/sqlparse/pull/768",
+    "display_title": "Fixes #701: Add the OVER clause and include it in the Function tokens."
+  },
+  "commit": {
+    "commit": {
+      "sha": "e03b74e608b71dd06824c2cb42421c0d790248e3",
+      "message": "Fix Function.get_parameters(), add Funtion.get_window()",
+      "url": "https://api.github.com/repos/andialbrecht/sqlparse/commits/e03b74e608b71dd06824c2cb42421c0d790248e3",
+      "html_url": "https://github.com/andialbrecht/sqlparse/commit/e03b74e608b71dd06824c2cb42421c0d790248e3",
+      "diff": "@@ -623,7 +623,7 @@ class Function(NameAliasMixin, TokenList):\n \n     def get_parameters(self):\n         \"\"\"Return a list of parameters.\"\"\"\n-        parenthesis = self.tokens[-1]\n+        parenthesis = self.token_next_by(i=Parenthesis)[1]\n         result = []\n         for token in parenthesis.tokens:\n             if isinstance(token, IdentifierList):\n@@ -633,6 +633,13 @@ def get_parameters(self):\n                 result.append(token)\n         return result\n \n+    def get_window(self):\n+        \"\"\"Return the window if it exists.\"\"\"\n+        over_clause = self.token_next_by(i=Over)\n+        if not over_clause:\n+            return None\n+        return over_clause[1].tokens[-1]\n+\n \n class Begin(TokenList):\n     \"\"\"A BEGIN/END block.\"\"\"\n@@ -392,6 +392,14 @@ def test_grouping_function():\n     p = sqlparse.parse('foo(null, bar)')[0]\n     assert isinstance(p.tokens[0], sql.Function)\n     assert len(list(p.tokens[0].get_parameters())) == 2\n+    p = sqlparse.parse('foo(5) over win1')[0]\n+    assert isinstance(p.tokens[0], sql.Function)\n+    assert len(list(p.tokens[0].get_parameters())) == 1\n+    assert isinstance(p.tokens[0].get_window(), sql.Identifier)\n+    p = sqlparse.parse('foo(5) over (PARTITION BY c1)')[0]\n+    assert isinstance(p.tokens[0], sql.Function)\n+    assert len(list(p.tokens[0].get_parameters())) == 1\n+    assert isinstance(p.tokens[0].get_window(), sql.Parenthesis)\n \n \n def test_grouping_function_not_in():",
+      "files": [
+        {
+          "filename": "sqlparse/sql.py",
+          "patch": "@@ -623,7 +623,7 @@ class Function(NameAliasMixin, TokenList):\n \n     def get_parameters(self):\n         \"\"\"Return a list of parameters.\"\"\"\n-        parenthesis = self.tokens[-1]\n+        parenthesis = self.token_next_by(i=Parenthesis)[1]\n         result = []\n         for token in parenthesis.tokens:\n             if isinstance(token, IdentifierList):\n@@ -633,6 +633,13 @@ def get_parameters(self):\n                 result.append(token)\n         return result\n \n+    def get_window(self):\n+        \"\"\"Return the window if it exists.\"\"\"\n+        over_clause = self.token_next_by(i=Over)\n+        if not over_clause:\n+            return None\n+        return over_clause[1].tokens[-1]\n+\n \n class Begin(TokenList):\n     \"\"\"A BEGIN/END block.\"\"\""
+        },
+        {
+          "filename": "tests/test_grouping.py",
+          "patch": "@@ -392,6 +392,14 @@ def test_grouping_function():\n     p = sqlparse.parse('foo(null, bar)')[0]\n     assert isinstance(p.tokens[0], sql.Function)\n     assert len(list(p.tokens[0].get_parameters())) == 2\n+    p = sqlparse.parse('foo(5) over win1')[0]\n+    assert isinstance(p.tokens[0], sql.Function)\n+    assert len(list(p.tokens[0].get_parameters())) == 1\n+    assert isinstance(p.tokens[0].get_window(), sql.Identifier)\n+    p = sqlparse.parse('foo(5) over (PARTITION BY c1)')[0]\n+    assert isinstance(p.tokens[0], sql.Function)\n+    assert len(list(p.tokens[0].get_parameters())) == 1\n+    assert isinstance(p.tokens[0].get_window(), sql.Parenthesis)\n \n \n def test_grouping_function_not_in():"
+        }
+      ],
+      "repository_full_name": "andialbrecht/sqlparse",
+      "comments": null,
+      "author": {
+        "login": "r33s3n6",
+        "name": null,
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/14369640?v=4",
+        "id": 14369640
+      },
+      "committer": {
+        "login": "andialbrecht",
+        "name": null,
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/25632?v=4",
+        "id": 25632
+      },
+      "created_at": "2024-04-13T11:41:02Z",
+      "git_author_email": null,
+      "display_url": "https://github.com/andialbrecht/sqlparse/commit/e03b74e608b71dd06824c2cb42421c0d790248e3",
+      "display_title": "Fix Function.get_parameters(), add Funtion.get_window()"
+    },
+    "url": "https://github.com/andialbrecht/sqlparse/commit/e03b74e608b71dd06824c2cb42421c0d790248e3",
+    "title": "Fix Function.get_parameters(), add Funtion.get_window()",
+    "diff": "@@ -623,7 +623,7 @@ class Function(NameAliasMixin, TokenList):\n \n     def get_parameters(self):\n         \"\"\"Return a list of parameters.\"\"\"\n-        parenthesis = self.tokens[-1]\n+        parenthesis = self.token_next_by(i=Parenthesis)[1]\n         result = []\n         for token in parenthesis.tokens:\n             if isinstance(token, IdentifierList):\n@@ -633,6 +633,13 @@ def get_parameters(self):\n                 result.append(token)\n         return result\n \n+    def get_window(self):\n+        \"\"\"Return the window if it exists.\"\"\"\n+        over_clause = self.token_next_by(i=Over)\n+        if not over_clause:\n+            return None\n+        return over_clause[1].tokens[-1]\n+\n \n class Begin(TokenList):\n     \"\"\"A BEGIN/END block.\"\"\"\n@@ -392,6 +392,14 @@ def test_grouping_function():\n     p = sqlparse.parse('foo(null, bar)')[0]\n     assert isinstance(p.tokens[0], sql.Function)\n     assert len(list(p.tokens[0].get_parameters())) == 2\n+    p = sqlparse.parse('foo(5) over win1')[0]\n+    assert isinstance(p.tokens[0], sql.Function)\n+    assert len(list(p.tokens[0].get_parameters())) == 1\n+    assert isinstance(p.tokens[0].get_window(), sql.Identifier)\n+    p = sqlparse.parse('foo(5) over (PARTITION BY c1)')[0]\n+    assert isinstance(p.tokens[0], sql.Function)\n+    assert len(list(p.tokens[0].get_parameters())) == 1\n+    assert isinstance(p.tokens[0].get_window(), sql.Parenthesis)\n \n \n def test_grouping_function_not_in():",
+    "display_url": "https://github.com/andialbrecht/sqlparse/commit/e03b74e608b71dd06824c2cb42421c0d790248e3",
+    "display_title": "Fix Function.get_parameters(), add Funtion.get_window()"
+  },
+  "changed_files": {
+    "filenames": [
+      "sqlparse/engine/grouping.py",
+      "sqlparse/sql.py",
+      "tests/test_grouping.py"
+    ]
+  }
+}

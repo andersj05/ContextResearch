@@ -1,0 +1,73 @@
+--- a/toolz/itertoolz.py
++++ b/toolz/itertoolz.py
+@@ -725,27 +725,29 @@
+         prev = next(it)
+     except StopIteration:
+         return
++    full_partitions = 0
+     for item in it:
+         yield prev
++        full_partitions += 1
+         prev = item
+     if prev[-1] is no_pad:
++        # Find the actual end of the final partition by identity.  In
++        # particular, do not use ``index``: sequence values may have an
++        # __eq__ implementation which raises (see issue #387).
++        lo, hi = 0, n
++        while lo < hi:
++            mid = (lo + hi) // 2
++            if prev[mid] is no_pad:
++                hi = mid
++            else:
++                lo = mid + 1
+         try:
+-            # If seq defines __len__, then
+-            # we can quickly calculate where no_pad starts
+-            yield prev[:len(seq) % n]
++            reported_length = len(seq)
+         except TypeError:
+-            # Get first index of no_pad without using .index()
+-            # https://github.com/pytoolz/toolz/issues/387
+-            # Binary search from CPython's bisect module,
+-            # modified for identity testing.
+-            lo, hi = 0, n
+-            while lo < hi:
+-                mid = (lo + hi) // 2
+-                if prev[mid] is no_pad:
+-                    hi = mid
+-                else:
+-                    lo = mid + 1
+-            yield prev[:lo]
++            reported_length = None
++        if reported_length is not None and reported_length != full_partitions * n + lo:
++            raise LookupError("sequence length is inconsistent with its contents")
++        yield prev[:lo]
+     else:
+         yield prev
+ 
+--- a/toolz/tests/test_itertoolz.py
++++ b/toolz/tests/test_itertoolz.py
+@@ -355,6 +355,23 @@
+     assert list(partition_all(4, [obj]*7)) == result
+     assert list(partition_all(4, iter([obj]*7))) == result
+ 
++    class InaccurateLength(object):
++        def __init__(self, values, length):
++            self.values = values
++            self.length = length
++
++        def __iter__(self):
++            return iter(self.values)
++
++        def __len__(self):
++            return self.length
++
++    import pytest
++    with pytest.raises(LookupError):
++        list(partition_all(3, InaccurateLength([1, 2, 3, 4], 5)))
++    with pytest.raises(LookupError):
++        list(partition_all(3, InaccurateLength([1, 2, 3, 4], 3)))
++
+ 
+ def test_count():
+     assert count((1, 2, 3)) == 3

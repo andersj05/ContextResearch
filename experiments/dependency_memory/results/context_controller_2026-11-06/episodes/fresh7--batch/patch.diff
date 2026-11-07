@@ -1,0 +1,82 @@
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -3270,8 +3270,15 @@
+ 
+     def get_error_hint(self, ctx: Context | None) -> str:
+         result = super().get_error_hint(ctx)
+-        if self.show_envvar and self.envvar is not None:
+-            result += f" (env var: '{self.envvar}')"
++        if self.show_envvar and self.envvar:
++            if isinstance(self.envvar, str):
++                envvars = (self.envvar,)
++            else:
++                envvars = tuple(self.envvar)
++
++            if envvars:
++                envvar_hint = ", ".join("'{}'".format(envvar) for envvar in envvars)
++                result += f" (env var: {envvar_hint})"
+         return result
+ 
+     def _parse_decls(
+@@ -3447,11 +3454,13 @@
+                 ):
+                     envvar = f"{ctx.auto_envvar_prefix}_{self.name.upper()}"
+ 
+-            if envvar is not None:
++            if envvar:
+                 if isinstance(envvar, str):
+                     extra["envvars"] = (envvar,)
+                 else:
+-                    extra["envvars"] = tuple(str(d) for d in envvar)
++                    envvars = tuple(str(d) for d in envvar)
++                    if envvars:
++                        extra["envvars"] = envvars
+ 
+         # Temporarily enable resilient parsing to avoid type casting
+         # failing for the default. Might be possible to extend this to
+--- a/tests/test_options.py
++++ b/tests/test_options.py
+@@ -873,6 +873,43 @@
+     result = runner.invoke(cli, ["foo-bar", "--help"], auto_envvar_prefix="TEST")
+     assert not result.exception
+     assert "TEST_FOO_BAR_BAZ" in result.output
++
++
++@pytest.mark.parametrize("envvar", ["", []])
++def test_show_envvar_empty(runner, envvar):
++    cli = click.Command(
++        "cli",
++        params=[
++            click.Option(["--foo"], type=int, envvar=envvar, show_envvar=True)
++        ],
++    )
++
++    result = runner.invoke(cli, ["--help"])
++    assert result.exit_code == 0
++    assert "env var:" not in result.output
++
++    result = runner.invoke(cli, ["--foo", "not-an-int"])
++    assert result.exit_code == 2
++    assert "(env var:" not in result.output
++
++
++def test_show_envvar_sequence_error_hint(runner):
++    cli = click.Command(
++        "cli",
++        params=[
++            click.Option(
++                ["--units"],
++                type=click.Choice(["metric"]),
++                envvar=["WEATHER_UNITS", "UNITS"],
++                show_envvar=True,
++            )
++        ],
++    )
++
++    result = runner.invoke(cli, ["--units", "imperial"])
++    assert result.exit_code == 2
++    assert "(env var: 'WEATHER_UNITS', 'UNITS')" in result.output
++    assert "['WEATHER_UNITS', 'UNITS']" not in result.output
+ 
+ 
+ def test_custom_validation(runner):

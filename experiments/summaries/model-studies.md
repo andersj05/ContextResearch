@@ -8,6 +8,58 @@ contracts remain authoritative. Summaries describe the dated study scope.
 Reported costs and counts are study-specific. These studies do not establish
 production or native-compaction gains. Missing answers remain missing.
 
+## context-controller-v2-fresh
+
+**Fine source views and repair-evidence controller on fresh tasks** — 2026-11-06 · closed-with-gaps
+
+All 32 identities close: 31 native completions and one retained timeout. Both arms have 13/16 passing saved patches; all 32 patches reproduce 794304 trusted case outcomes. All 16 quality-arm reads bypass the optimizer through full detail. Actual-request replay gives identical source across modes; a separate forced-auto diagnostic changes all 32 source selections. No practical gain is established.
+
+**Limits:** One permanent usage gap and nine-original/23-corrected runtime phases prevent a complete-accounting gain claim. Eight selected tasks, two repetitions, uncalibrated static quality proxy and no live optimizer exposure. Post hoc automatic-view byte changes and message-contract sensitivity do not establish coding benefits or replace strict scores. Source remains recoverable; server revision and billing unavailable. Earlier allocations remain closed.
+
+Claims: [C78](../../paper/claims.csv).
+
+Read first: [research/CONTEXT_CONTROLLER_V2_FINDINGS_2026-11-06.md](../../research/CONTEXT_CONTROLLER_V2_FINDINGS_2026-11-06.md); [experiments/dependency_memory/context_controller_v2/README.md](../dependency_memory/context_controller_v2/README.md); [experiments/dependency_memory/results/context_controller_v2_2026-11-06/README.md](../dependency_memory/results/context_controller_v2_2026-11-06/README.md).
+
+Implementation: [experiments/dependency_memory/context_controller_v2](../dependency_memory/context_controller_v2); [scripts/quality_context_reader.py](../../scripts/quality_context_reader.py); [scripts/audit_context_controller_v2.py](../../scripts/audit_context_controller_v2.py); [scripts/replay_controller_v2_choices.py](../../scripts/replay_controller_v2_choices.py); [scripts/summarize_controller_v2_mechanisms.py](../../scripts/summarize_controller_v2_mechanisms.py); [scripts/export_context_controller_v2_report.py](../../scripts/export_context_controller_v2_report.py); [scripts/check_controller_v2_message_sensitivity.py](../../scripts/check_controller_v2_message_sensitivity.py); [scripts/diagnose_controller_v2_auto_views.py](../../scripts/diagnose_controller_v2_auto_views.py); [scripts/resume_context_controller_v2.py](../../scripts/resume_context_controller_v2.py); [scripts/replay_context_controller_v2_patches.py](../../scripts/replay_context_controller_v2_patches.py).
+
+Protocol: [experiments/dependency_memory/context_controller_v2/PROTOCOL.md](../dependency_memory/context_controller_v2/PROTOCOL.md); [experiments/dependency_memory/context_controller_v2/MODEL.md](../dependency_memory/context_controller_v2/MODEL.md); [experiments/dependency_memory/context_controller_v2/ENVIRONMENT.md](../dependency_memory/context_controller_v2/ENVIRONMENT.md); [experiments/dependency_memory/results/context_controller_v2_2026-11-06/SENSITIVITY_PLAN.md](../dependency_memory/results/context_controller_v2_2026-11-06/SENSITIVITY_PLAN.md); [experiments/dependency_memory/results/context_controller_v2_2026-11-06/AUTO_VIEW_DIAGNOSTIC_PLAN.md](../dependency_memory/results/context_controller_v2_2026-11-06/AUTO_VIEW_DIAGNOSTIC_PLAN.md); [experiments/dependency_memory/results/context_controller_v2_2026-11-06/runtime_correction/AMENDMENT.md](../dependency_memory/results/context_controller_v2_2026-11-06/runtime_correction/AMENDMENT.md).
+
+Saved results: [experiments/dependency_memory/results/context_controller_v2_2026-11-06](../dependency_memory/results/context_controller_v2_2026-11-06).
+
+## context-controller-fresh
+
+**Practical context controller on fresh Codex coding tasks** — 2026-11-06 · completed
+
+All 24 native episodes complete. Current reader passes 6/8 trusted suites; fixed batch and adaptive each pass 5/8. Adaptive uses 18.73% more reported tokens and 13.17% more time; uncached-input-plus-output is 14.31% lower. All 24 patches and 18678 case outcomes independently replay. All narrow views are forced; fixed/adaptive source agrees on 19/24 replayed requests.
+
+**Limits:** Selected eight-task development cohort, one episode per arm/task, prescribed initial use and Windows study environment. Uncalibrated heuristic; server revision and billing unavailable. Post hoc menu replay is not counterfactual model performance. No practical improvement or confirmatory generalization.
+
+Claims: [C77](../../paper/claims.csv).
+
+Read first: [research/CONTEXT_CONTROLLER_FINDINGS_2026-11-06.md](../../research/CONTEXT_CONTROLLER_FINDINGS_2026-11-06.md); [experiments/dependency_memory/context_controller/README.md](../dependency_memory/context_controller/README.md); [experiments/dependency_memory/results/context_controller_2026-11-06/README.md](../dependency_memory/results/context_controller_2026-11-06/README.md).
+
+Implementation: [experiments/dependency_memory/context_controller](../dependency_memory/context_controller); [scripts/context_reader.py](../../scripts/context_reader.py); [scripts/audit_context_controller.py](../../scripts/audit_context_controller.py); [scripts/replay_controller_choices.py](../../scripts/replay_controller_choices.py); [scripts/summarize_controller_mechanisms.py](../../scripts/summarize_controller_mechanisms.py); [scripts/export_context_controller_report.py](../../scripts/export_context_controller_report.py).
+
+Protocol: [experiments/dependency_memory/context_controller/PROTOCOL.md](../dependency_memory/context_controller/PROTOCOL.md).
+
+Saved results: [experiments/dependency_memory/results/context_controller_2026-11-06](../dependency_memory/results/context_controller_2026-11-06).
+
+## codex-workflow-development
+
+**Native Codex context-helper development pilot** — 2026-11-05 · closed-with-gaps
+
+Fifteen native Codex development attempts: thirteen patches pass the frozen tests; two boltons treatment attempts were blocked by checkout permissions and retained. Four usable paired tasks all pass in every configuration. Optional context reports 19.22% fewer tokens and 24.47% less agent time; grouping advice reports 20.18% more tokens and 5.41% less time. No reduced view was used in the context-only arm, and no grouping command was invoked.
+
+**Limits:** Five selected public historical tasks, one realization per configuration, GPT-5.6 Luna low. Administrative continuation only for twelve never-admitted episodes; one blocked run lacks exact client time/exit status. Temporary preview-access gap and declared test-root limits are disclosed. Helper adoption/fallbacks prevent attributing observed savings to source selection. No general, native-compaction, significance, or monetary benefit claim; larger study unperformed.
+
+Read first: [experiments/dependency_memory/results/codex_workflow_dev_2026-11-05/README.md](../dependency_memory/results/codex_workflow_dev_2026-11-05/README.md); [experiments/dependency_memory/results/codex_workflow_dev_2026-11-05/PATCH_REVIEW.md](../dependency_memory/results/codex_workflow_dev_2026-11-05/PATCH_REVIEW.md).
+
+Implementation: [experiments/dependency_memory/codex_workflow](../dependency_memory/codex_workflow); [scripts/export_codex_workflow_report.py](../../scripts/export_codex_workflow_report.py); [scripts/audit_codex_workflow.py](../../scripts/audit_codex_workflow.py); [scripts/continue_codex_workflow.py](../../scripts/continue_codex_workflow.py).
+
+Protocol: [experiments/dependency_memory/codex_workflow/PROTOCOL.md](../dependency_memory/codex_workflow/PROTOCOL.md); [experiments/dependency_memory/results/codex_workflow_dev_2026-11-05/CONTINUATION.md](../dependency_memory/results/codex_workflow_dev_2026-11-05/CONTINUATION.md).
+
+Saved results: [experiments/dependency_memory/results/codex_workflow_dev_2026-11-05](../dependency_memory/results/codex_workflow_dev_2026-11-05).
+
 ## verified-context-recovery
 
 **Public-verifier source-context recovery** — 2026-10-23 · completed

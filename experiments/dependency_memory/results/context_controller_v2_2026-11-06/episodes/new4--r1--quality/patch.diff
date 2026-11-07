@@ -1,0 +1,100 @@
+--- a/src/dateutil/rrule.py
++++ b/src/dateutil/rrule.py
+@@ -93,6 +93,40 @@
+ 
+ class rrulebase(object):
+     def __init__(self, cache=False):
++        if cache:
++            self._cache = []
++            self._cache_lock = _thread.allocate_lock()
++            self._invalidate_cache()
++        else:
++            self._cache = None
++            self._cache_complete = False
++            self._len = None
++
++    def __getstate__(self):
++        """Return state without the live objects used by the result cache."""
++        state = {}
++        for cls in type(self).__mro__:
++            slots = cls.__dict__.get('__slots__', ())
++            if isinstance(slots, str):
++                slots = (slots,)
++            for slot in slots:
++                if slot in ('__dict__', '__weakref__'):
++                    continue
++                try:
++                    state[slot] = getattr(self, slot)
++                except AttributeError:
++                    pass
++        state.update(getattr(self, '__dict__', {}))
++        state['_cache_enabled'] = self._cache is not None
++        for key in ('_cache', '_cache_gen', '_cache_lock',
++                    '_cache_complete', '_len'):
++            state.pop(key, None)
++        return state
++
++    def __setstate__(self, state):
++        cache = state.pop('_cache_enabled', False)
++        for key, value in state.items():
++            setattr(self, key, value)
+         if cache:
+             self._cache = []
+             self._cache_lock = _thread.allocate_lock()
+--- a/tests/test_rrule.py
++++ b/tests/test_rrule.py
+@@ -2,6 +2,8 @@
+ from __future__ import unicode_literals
+ 
+ from datetime import datetime, date
++import copy
++import pickle
+ import unittest
+ from six import PY2
+ 
+@@ -16,6 +18,45 @@
+ from freezegun import freeze_time
+ 
+ import pytest
++
++
++class _SlotRRule(rrule):
++    __slots__ = ('marker',)
++
++    def __init__(self, *args, **kwargs):
++        self.marker = kwargs.pop('marker')
++        super(_SlotRRule, self).__init__(*args, **kwargs)
++
++
++@pytest.mark.parametrize('operation', [pickle.loads, copy.deepcopy])
++@pytest.mark.parametrize('cache_state', ['empty', 'partial', 'complete'])
++def test_cached_rrule_copy_and_pickle(operation, cache_state):
++    rule = _SlotRRule(DAILY, count=5, dtstart=datetime(2020, 1, 1),
++                      cache=True, marker='kept')
++    if cache_state == 'partial':
++        next(iter(rule))
++    elif cache_state == 'complete':
++        list(rule)
++
++    restored = operation(pickle.dumps(rule)) if operation is pickle.loads \
++        else operation(rule)
++    assert list(restored) == list(rule)
++    assert restored.marker == 'kept'
++    assert restored._cache is not rule._cache
++
++
++@pytest.mark.parametrize('operation', [pickle.loads, copy.deepcopy])
++def test_cached_rruleset_copy_is_independent(operation):
++    rule = rrule(DAILY, count=3, dtstart=datetime(2020, 1, 1), cache=True)
++    original = rruleset(cache=True)
++    original.rrule(rule)
++    list(original)
++    restored = operation(pickle.dumps(original)) if operation is pickle.loads \
++        else operation(original)
++    restored.rdate(datetime(2020, 1, 10))
++    assert list(original) == [datetime(2020, 1, 1), datetime(2020, 1, 2),
++                              datetime(2020, 1, 3)]
++    assert list(restored)[-1] == datetime(2020, 1, 10)
+ 
+ 
+ @pytest.mark.rrule

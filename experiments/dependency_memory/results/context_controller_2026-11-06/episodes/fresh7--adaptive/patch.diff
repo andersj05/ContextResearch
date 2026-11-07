@@ -1,0 +1,68 @@
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -3270,8 +3270,14 @@
+ 
+     def get_error_hint(self, ctx: Context | None) -> str:
+         result = super().get_error_hint(ctx)
+-        if self.show_envvar and self.envvar is not None:
+-            result += f" (env var: '{self.envvar}')"
++        if self.show_envvar and self.envvar:
++            if isinstance(self.envvar, str):
++                envvars = (self.envvar,)
++            else:
++                envvars = tuple(str(d) for d in self.envvar if d)
++
++            if envvars:
++                result += f" (env var: {', '.join(repr(d) for d in envvars)})"
+         return result
+ 
+     def _parse_decls(
+@@ -3447,11 +3453,14 @@
+                 ):
+                     envvar = f"{ctx.auto_envvar_prefix}_{self.name.upper()}"
+ 
+-            if envvar is not None:
++            if envvar:
+                 if isinstance(envvar, str):
+                     extra["envvars"] = (envvar,)
+                 else:
+-                    extra["envvars"] = tuple(str(d) for d in envvar)
++                    extra["envvars"] = tuple(str(d) for d in envvar if d)
++
++                if not extra["envvars"]:
++                    del extra["envvars"]
+ 
+         # Temporarily enable resilient parsing to avoid type casting
+         # failing for the default. Might be possible to extend this to
+--- a/tests/test_options.py
++++ b/tests/test_options.py
+@@ -847,6 +847,29 @@
+     result = runner.invoke(cmd, ["--help"])
+     assert not result.exception
+     assert "ARG1" in result.output
++
++
++@pytest.mark.parametrize("envvar", [["WEATHER_UNITS", "UNITS"], "", []])
++def test_show_envvar_format(runner, envvar):
++    @click.command()
++    @click.option(
++        "--units", type=click.Choice(["metric"]), envvar=envvar, show_envvar=True
++    )
++    def cmd(units):
++        pass
++
++    help_result = runner.invoke(cmd, ["--help"])
++    assert not help_result.exception
++
++    if envvar:
++        assert "env var: WEATHER_UNITS, UNITS" in help_result.output
++        result = runner.invoke(cmd, ["--units", "invalid"])
++        assert "(env var: 'WEATHER_UNITS', 'UNITS')" in result.output
++        assert "['WEATHER_UNITS', 'UNITS']" not in result.output
++    else:
++        assert "env var:" not in help_result.output
++        result = runner.invoke(cmd, ["--units", "invalid"])
++        assert "(env var:" not in result.output
+ 
+ 
+ def test_show_envvar_auto_prefix(runner):

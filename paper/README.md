@@ -22,6 +22,28 @@ Generated files are under ignored `build/paper/`. No external typesetting softwa
 
 ## Current draft and update discipline
 
+Living draft v0.45 adds the [fine-view follow-up](../research/CONTEXT_CONTROLLER_V2_FINDINGS_2026-11-06.md),
+claim C78. Both arms have 13/16 passing saved patches, and all 32 patches reproduce
+794,304 case outcomes. All quality-arm reads bypass the new optimizer. One timeout
+leaves missing usage, and a runtime correction creates two infrastructure phases.
+Automatic-view byte differences and contract sensitivity are separate offline
+diagnostics. No practical gain or live efficacy of the selector is established.
+
+Living draft v0.44 adds the [fresh native coding comparison](../research/CONTEXT_CONTROLLER_FINDINGS_2026-11-06.md),
+claim C77. All 24 episodes complete and independently replay. The current reader
+passes 6/8 trusted suites; fixed batch and adaptive each pass 5/8. Adaptive uses
+18.73% more total reported tokens and 13.17% more agent time, despite 14.31% less
+uncached-input-plus-output. All narrow adaptive views were forced. This selected,
+single-episode-per-arm development cohort supplies no practical improvement or
+confirmatory population claim; model revision and actual billing are unavailable.
+
+Living draft v0.43 adds the [finite codebase inspection experiment](../research/CODEBASE_POLICY_FINDINGS_2026-11-06.md),
+claim C76. Exact rational policies over a declared reader menu are checked on 72
+executable versions. Compact bundles win the primary synthetic-cost comparison
+in two families and tie in the third; adaptive reads win for routed configuration
+at zero call overhead. This known-model calibration has no new model outcomes or
+practical-agent, token, dollar or unrestricted-optimality claim.
+
 Living draft v0.42 adds the [exact-priced group code](../research/EXACT_PRICED_GROUP_CODE_2026-10-02.md),
 claim C75. At k=12288 error is <=27.047565%; two larger codes have upper
 bounds below the named C74 base lower bounds. All six inspected bounds

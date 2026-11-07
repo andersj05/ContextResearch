@@ -1,0 +1,144 @@
+{
+  "pull_request": {
+    "pull_request": {
+      "url": "https://github.com/cpburnz/python-pathspec/pull/147",
+      "number": 147,
+      "state": "closed",
+      "merged": true,
+      "mergeable": false,
+      "draft": false,
+      "body": "`match_entries()` passes `TreeEntry.path` to the matcher without a trailing separator, even when the entry is a directory. A `build/` pattern therefore misses the `build` entry itself. An empty `build` directory is omitted entirely by `match_tree_entries()`.\n\nReproduced on `master` at `811bde1c624e85accee683b9cbf07c01538afacb`:\n\n```python\nfrom pathlib import Path\nfrom tempfile import TemporaryDirectory\nfrom pathspec import PathSpec\n\nwith TemporaryDirectory() as root:\n    Path(root, \"build\").mkdir()\n    spec = PathSpec.from_lines(\"gitignore\", [\"build/\"], backend=\"simple\")\n    print(spec.match_file(\"build/\"))  # True\n    print([entry.path for entry in spec.match_tree_entries(root)])\n    # Before: []; after: ['build']\n```\n\nThis uses the entry's cached `is_dir()` result to append a separator to the normalized matching path, following the convention already used by `append_dir_sep()`. It leaves the returned entries and their paths unchanged, avoids adding a second separator, and does not change the string-based matching APIs or traversal logic. The inherited `GitIgnoreSpec` methods receive the same fix.\n\nThe regression tests reuse the existing backend matrix and filesystem helpers. They cover directory-only rules, empty directories, an ordinary file with the same name, exclusions, `negate=True`, tree entry matching, unchanged file-only matching, returned object identity, and custom/already-present separators.\n\n## Validation\n\nRun locally on Windows with CPython 3.14.0 in a virtual environment. Both optional native backends were installed: google-re2 1.1.20251105 and hyperscan 0.8.2.\n\n- Added tests against the unchanged source: **17 failing subtests**, as expected.\n- `python -m unittest discover -t . -s tests/ -v`: **223 tests, OK (14 skipped)**. All simple/re2/hyperscan configurations ran. The 14 skips are the existing Windows symlink tests; the unchanged baseline also skips them.\n- `python -m mypy pathspec tests/check_usage.py`: passed (32 files).\n- `python -m sphinx -aWEnqb html doc/source doc/build`: passed.\n- `python -m compileall -q pathspec tests`, `python -m tabnanny pathspec/pathspec.py tests/test_05_pathspec.py`, `python -m pip check`, and `git diff --check`: passed.\n- `python -m pyright pathspec tests/check_usage.py`: **not passing**; six native-backend attribute-resolution errors. A clean worktree at the baseline produces the same six errors.\n- Additional `ruff check --select F pathspec/pathspec.py tests/test_05_pathspec.py`: **not passing**; seven existing test-file findings (one unused import and six placeholder-free f-strings), identical on the baseline. No unrelated cleanup is included.\n\nOther Python/OS combinations and the skipped symlink cases were not tested locally. No matching issue or PR was found, so the reproduction is included here without a separate issue.\n\n## AI assistance\n\nAn OpenAI Codex agent prepared this patch, reviewed the diff, and ran the commands above at the account owner's request. No human review or manual validation is claimed.",
+      "title": "Match directory entries with directory-only patterns",
+      "base": "master",
+      "base_sha": "811bde1c624e85accee683b9cbf07c01538afacb",
+      "head": "fix/directory-entry-matching",
+      "head_sha": "93e8b4b31e20a98bc1f4d83299ff8919ad95c806",
+      "head_repo_id": 1381169207,
+      "head_repo_full_name": "9Kun/python-pathspec",
+      "merge_commit_sha": "45bd0ab182c02dd1af79ce188cc35185edbb87b2",
+      "user": {
+        "login": "9Kun",
+        "name": "9Kun",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/91123978?v=4",
+        "id": 91123978
+      },
+      "requested_reviewers": null,
+      "requested_team_reviewers": null,
+      "diff": "@@ -359,6 +359,8 @@ def match_entries(\n \n \t\t*entries* (:class:`~collections.abc.Iterable` of :class:`.TreeEntry`)\n \t\tcontains the entries to be matched against :attr:`self.patterns <.PathSpec.patterns>`.\n+\t\tDirectory entries are matched with a trailing path separator, without\n+\t\tchanging their :attr:`~.TreeEntry.path` attributes.\n \n \t\t*separators* (:class:`~collections.abc.Collection` of :class:`str`; or\n \t\t:data:`None`) optionally contains the path separators to normalize. See\n@@ -377,6 +379,8 @@ def match_entries(\n \n \t\tfor entry in entries:\n \t\t\tnorm_file = normalize_file(entry.path, separators)\n+\t\t\tif entry.is_dir() and not norm_file.endswith('/'):\n+\t\t\t\tnorm_file += '/'\n \t\t\tinclude, _index = self._backend.match_file(norm_file)\n \n \t\t\tif negate:\n@@ -3,6 +3,7 @@\n \"\"\"\n \n import os\n+import re\n import shutil\n import tempfile\n import unittest\n@@ -26,7 +27,9 @@\n \tSkipTest)\n \n from pathspec import (\n-\tPathSpec)\n+\tGitIgnoreSpec,\n+\tPathSpec,\n+\tRegexPattern)\n from pathspec.backend import (\n \tBackendNamesHint,\n \t_Backend)\n@@ -773,6 +776,71 @@ def test_05_match_entries(self):\n \t\t\t\t\t'Y/Z/c.txt',\n \t\t\t\t])))\n \n+\tdef test_05_match_entries_directories(self):\n+\t\t\"\"\"\n+\t\tDirectory-only patterns match directory entries without changing paths.\n+\t\t\"\"\"\n+\t\tlines = ['build/', '!keep/build/']\n+\t\tfor sub_test in self.parameterize_from_lines('gitignore', lines):\n+\t\t\twith sub_test() as spec:\n+\t\t\t\tself.make_dirs([\n+\t\t\t\t\t'build',\n+\t\t\t\t\t'build/nested',\n+\t\t\t\t\t'empty',\n+\t\t\t\t\t'empty/build',\n+\t\t\t\t\t'keep',\n+\t\t\t\t\t'keep/build',\n+\t\t\t\t\t'other',\n+\t\t\t\t])\n+\t\t\t\tself.make_files([\n+\t\t\t\t\t'build/file.txt',\n+\t\t\t\t\t'keep/build/file.txt',\n+\t\t\t\t\t'other/build',\n+\t\t\t\t])\n+\t\t\t\tentries = list(iter_tree_entries(self.temp_dir))\n+\t\t\t\toriginal_paths = [entry.path for entry in entries]\n+\t\t\t\texpected = set(map(ospath, [\n+\t\t\t\t\t'build',\n+\t\t\t\t\t'build/nested',\n+\t\t\t\t\t'build/file.txt',\n+\t\t\t\t\t'empty/build',\n+\t\t\t\t]))\n+\t\t\t\tfor check_spec in (\n+\t\t\t\t\tspec,\n+\t\t\t\t\tGitIgnoreSpec.from_lines(lines, backend=spec._backend_name),\n+\t\t\t\t):\n+\t\t\t\t\twith self.subTest(spec=type(check_spec).__name__):\n+\t\t\t\t\t\tmatched = list(check_spec.match_entries(entries))\n+\t\t\t\t\t\tself.assertEqual(get_paths_from_entries(matched), expected)\n+\t\t\t\t\t\tself.assertEqual(\n+\t\t\t\t\t\t\tget_paths_from_entries(check_spec.match_entries(entries, negate=True)),\n+\t\t\t\t\t\t\tset(original_paths) - expected)\n+\t\t\t\t\t\tself.assertEqual(\n+\t\t\t\t\t\t\tget_paths_from_entries(check_spec.match_tree_entries(self.temp_dir)),\n+\t\t\t\t\t\t\texpected)\n+\t\t\t\t\t\tself.assertEqual(\n+\t\t\t\t\t\t\tset(check_spec.match_tree_files(self.temp_dir)),\n+\t\t\t\t\t\t\t{ospath('build/file.txt')})\n+\t\t\t\t\t\tself.assertEqual([entry.path for entry in entries], original_paths)\n+\t\t\t\t\t\tself.assertEqual(matched, [entry for entry in entries if entry.path in expected])\n+\n+\tdef test_05_match_entries_directory_separators(self):\n+\t\t\"\"\"\n+\t\tAppend exactly one normalized separator to directory matching paths.\n+\t\t\"\"\"\n+\t\tself.make_dirs(['build'])\n+\t\tentry, = iter_tree_entries(self.temp_dir)\n+\t\tspec = PathSpec([RegexPattern(re.compile(r'^build/$'), include=True)], backend='simple')\n+\t\tfor path, separators in (\n+\t\t\t('build', None),\n+\t\t\t('build/', None),\n+\t\t\t('build:', (':',)),\n+\t\t):\n+\t\t\twith self.subTest(path=path):\n+\t\t\t\tentry.path = path\n+\t\t\t\tself.assertEqual(list(spec.match_entries([entry], separators)), [entry])\n+\t\t\t\tself.assertEqual(entry.path, path)\n+\n \tdef test_05_match_file(self):\n \t\t\"\"\"\n \t\tTest matching files individually.",
+      "comments": [
+        {
+          "url": "https://github.com/cpburnz/python-pathspec/pull/147#issuecomment-5862459718",
+          "body": "Thanks for finding and fixing this!",
+          "user": {
+            "login": "cpburnz",
+            "name": "cpburnz",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/2126043?v=4",
+            "id": 2126043
+          },
+          "id": 5862459718,
+          "pull_request_review_id": null,
+          "in_reply_to_id": null,
+          "created_at": "2026-09-28T02:57:10Z",
+          "updated_at": "2026-09-28T02:57:10Z",
+          "review": null,
+          "side": null,
+          "line": null,
+          "start_line": null,
+          "path": null,
+          "body_html": "<p dir=\"auto\">Thanks for finding and fixing this!</p>"
+        }
+      ],
+      "created_at": "2026-09-22T09:06:14Z",
+      "updated_at": "2026-09-28T02:57:14Z",
+      "closed_at": "2026-09-28T02:57:14Z",
+      "merged_at": "2026-09-28T02:57:14Z",
+      "commits": 1,
+      "changed_files": 2,
+      "additions": 73,
+      "deletions": 1,
+      "display_url": "https://github.com/cpburnz/python-pathspec/pull/147",
+      "display_title": "Match directory entries with directory-only patterns"
+    },
+    "url": "https://github.com/cpburnz/python-pathspec/pull/147",
+    "title": "Match directory entries with directory-only patterns",
+    "diff": "@@ -359,6 +359,8 @@ def match_entries(\n \n \t\t*entries* (:class:`~collections.abc.Iterable` of :class:`.TreeEntry`)\n \t\tcontains the entries to be matched against :attr:`self.patterns <.PathSpec.patterns>`.\n+\t\tDirectory entries are matched with a trailing path separator, without\n+\t\tchanging their :attr:`~.TreeEntry.path` attributes.\n \n \t\t*separators* (:class:`~collections.abc.Collection` of :class:`str`; or\n \t\t:data:`None`) optionally contains the path separators to normalize. See\n@@ -377,6 +379,8 @@ def match_entries(\n \n \t\tfor entry in entries:\n \t\t\tnorm_file = normalize_file(entry.path, separators)\n+\t\t\tif entry.is_dir() and not norm_file.endswith('/'):\n+\t\t\t\tnorm_file += '/'\n \t\t\tinclude, _index = self._backend.match_file(norm_file)\n \n \t\t\tif negate:\n@@ -3,6 +3,7 @@\n \"\"\"\n \n import os\n+import re\n import shutil\n import tempfile\n import unittest\n@@ -26,7 +27,9 @@\n \tSkipTest)\n \n from pathspec import (\n-\tPathSpec)\n+\tGitIgnoreSpec,\n+\tPathSpec,\n+\tRegexPattern)\n from pathspec.backend import (\n \tBackendNamesHint,\n \t_Backend)\n@@ -773,6 +776,71 @@ def test_05_match_entries(self):\n \t\t\t\t\t'Y/Z/c.txt',\n \t\t\t\t])))\n \n+\tdef test_05_match_entries_directories(self):\n+\t\t\"\"\"\n+\t\tDirectory-only patterns match directory entries without changing paths.\n+\t\t\"\"\"\n+\t\tlines = ['build/', '!keep/build/']\n+\t\tfor sub_test in self.parameterize_from_lines('gitignore', lines):\n+\t\t\twith sub_test() as spec:\n+\t\t\t\tself.make_dirs([\n+\t\t\t\t\t'build',\n+\t\t\t\t\t'build/nested',\n+\t\t\t\t\t'empty',\n+\t\t\t\t\t'empty/build',\n+\t\t\t\t\t'keep',\n+\t\t\t\t\t'keep/build',\n+\t\t\t\t\t'other',\n+\t\t\t\t])\n+\t\t\t\tself.make_files([\n+\t\t\t\t\t'build/file.txt',\n+\t\t\t\t\t'keep/build/file.txt',\n+\t\t\t\t\t'other/build',\n+\t\t\t\t])\n+\t\t\t\tentries = list(iter_tree_entries(self.temp_dir))\n+\t\t\t\toriginal_paths = [entry.path for entry in entries]\n+\t\t\t\texpected = set(map(ospath, [\n+\t\t\t\t\t'build',\n+\t\t\t\t\t'build/nested',\n+\t\t\t\t\t'build/file.txt',\n+\t\t\t\t\t'empty/build',\n+\t\t\t\t]))\n+\t\t\t\tfor check_spec in (\n+\t\t\t\t\tspec,\n+\t\t\t\t\tGitIgnoreSpec.from_lines(lines, backend=spec._backend_name),\n+\t\t\t\t):\n+\t\t\t\t\twith self.subTest(spec=type(check_spec).__name__):\n+\t\t\t\t\t\tmatched = list(check_spec.match_entries(entries))\n+\t\t\t\t\t\tself.assertEqual(get_paths_from_entries(matched), expected)\n+\t\t\t\t\t\tself.assertEqual(\n+\t\t\t\t\t\t\tget_paths_from_entries(check_spec.match_entries(entries, negate=True)),\n+\t\t\t\t\t\t\tset(original_paths) - expected)\n+\t\t\t\t\t\tself.assertEqual(\n+\t\t\t\t\t\t\tget_paths_from_entries(check_spec.match_tree_entries(self.temp_dir)),\n+\t\t\t\t\t\t\texpected)\n+\t\t\t\t\t\tself.assertEqual(\n+\t\t\t\t\t\t\tset(check_spec.match_tree_files(self.temp_dir)),\n+\t\t\t\t\t\t\t{ospath('build/file.txt')})\n+\t\t\t\t\t\tself.assertEqual([entry.path for entry in entries], original_paths)\n+\t\t\t\t\t\tself.assertEqual(matched, [entry for entry in entries if entry.path in expected])\n+\n+\tdef test_05_match_entries_directory_separators(self):\n+\t\t\"\"\"\n+\t\tAppend exactly one normalized separator to directory matching paths.\n+\t\t\"\"\"\n+\t\tself.make_dirs(['build'])\n+\t\tentry, = iter_tree_entries(self.temp_dir)\n+\t\tspec = PathSpec([RegexPattern(re.compile(r'^build/$'), include=True)], backend='simple')\n+\t\tfor path, separators in (\n+\t\t\t('build', None),\n+\t\t\t('build/', None),\n+\t\t\t('build:', (':',)),\n+\t\t):\n+\t\t\twith self.subTest(path=path):\n+\t\t\t\tentry.path = path\n+\t\t\t\tself.assertEqual(list(spec.match_entries([entry], separators)), [entry])\n+\t\t\t\tself.assertEqual(entry.path, path)\n+\n \tdef test_05_match_file(self):\n \t\t\"\"\"\n \t\tTest matching files individually.",
+    "comments": [
+      {
+        "url": "https://github.com/cpburnz/python-pathspec/pull/147#issuecomment-5862459718",
+        "body": "Thanks for finding and fixing this!",
+        "user": {
+          "login": "cpburnz",
+          "name": "cpburnz",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/2126043?v=4",
+          "id": 2126043
+        },
+        "id": 5862459718,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2026-09-28T02:57:10Z",
+        "updated_at": "2026-09-28T02:57:10Z",
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<p dir=\"auto\">Thanks for finding and fixing this!</p>"
+      }
+    ],
+    "display_url": "https://github.com/cpburnz/python-pathspec/pull/147",
+    "display_title": "Match directory entries with directory-only patterns"
+  },
+  "commit": {
+    "commit": {
+      "sha": "45bd0ab182c02dd1af79ce188cc35185edbb87b2",
+      "message": "Merge pull request #147 from 9Kun/fix/directory-entry-matching\n\nMatch directory entries with directory-only patterns",
+      "url": "https://api.github.com/repos/cpburnz/python-pathspec/commits/45bd0ab182c02dd1af79ce188cc35185edbb87b2",
+      "html_url": "https://github.com/cpburnz/python-pathspec/commit/45bd0ab182c02dd1af79ce188cc35185edbb87b2",
+      "diff": "@@ -359,6 +359,8 @@ def match_entries(\n \n \t\t*entries* (:class:`~collections.abc.Iterable` of :class:`.TreeEntry`)\n \t\tcontains the entries to be matched against :attr:`self.patterns <.PathSpec.patterns>`.\n+\t\tDirectory entries are matched with a trailing path separator, without\n+\t\tchanging their :attr:`~.TreeEntry.path` attributes.\n \n \t\t*separators* (:class:`~collections.abc.Collection` of :class:`str`; or\n \t\t:data:`None`) optionally contains the path separators to normalize. See\n@@ -377,6 +379,8 @@ def match_entries(\n \n \t\tfor entry in entries:\n \t\t\tnorm_file = normalize_file(entry.path, separators)\n+\t\t\tif entry.is_dir() and not norm_file.endswith('/'):\n+\t\t\t\tnorm_file += '/'\n \t\t\tinclude, _index = self._backend.match_file(norm_file)\n \n \t\t\tif negate:\n@@ -3,6 +3,7 @@\n \"\"\"\n \n import os\n+import re\n import shutil\n import tempfile\n import unittest\n@@ -26,7 +27,9 @@\n \tSkipTest)\n \n from pathspec import (\n-\tPathSpec)\n+\tGitIgnoreSpec,\n+\tPathSpec,\n+\tRegexPattern)\n from pathspec.backend import (\n \tBackendNamesHint,\n \t_Backend)\n@@ -773,6 +776,71 @@ def test_05_match_entries(self):\n \t\t\t\t\t'Y/Z/c.txt',\n \t\t\t\t])))\n \n+\tdef test_05_match_entries_directories(self):\n+\t\t\"\"\"\n+\t\tDirectory-only patterns match directory entries without changing paths.\n+\t\t\"\"\"\n+\t\tlines = ['build/', '!keep/build/']\n+\t\tfor sub_test in self.parameterize_from_lines('gitignore', lines):\n+\t\t\twith sub_test() as spec:\n+\t\t\t\tself.make_dirs([\n+\t\t\t\t\t'build',\n+\t\t\t\t\t'build/nested',\n+\t\t\t\t\t'empty',\n+\t\t\t\t\t'empty/build',\n+\t\t\t\t\t'keep',\n+\t\t\t\t\t'keep/build',\n+\t\t\t\t\t'other',\n+\t\t\t\t])\n+\t\t\t\tself.make_files([\n+\t\t\t\t\t'build/file.txt',\n+\t\t\t\t\t'keep/build/file.txt',\n+\t\t\t\t\t'other/build',\n+\t\t\t\t])\n+\t\t\t\tentries = list(iter_tree_entries(self.temp_dir))\n+\t\t\t\toriginal_paths = [entry.path for entry in entries]\n+\t\t\t\texpected = set(map(ospath, [\n+\t\t\t\t\t'build',\n+\t\t\t\t\t'build/nested',\n+\t\t\t\t\t'build/file.txt',\n+\t\t\t\t\t'empty/build',\n+\t\t\t\t]))\n+\t\t\t\tfor check_spec in (\n+\t\t\t\t\tspec,\n+\t\t\t\t\tGitIgnoreSpec.from_lines(lines, backend=spec._backend_name),\n+\t\t\t\t):\n+\t\t\t\t\twith self.subTest(spec=type(check_spec).__name__):\n+\t\t\t\t\t\tmatched = list(check_spec.match_entries(entries))\n+\t\t\t\t\t\tself.assertEqual(get_paths_from_entries(matched), expected)\n+\t\t\t\t\t\tself.assertEqual(\n+\t\t\t\t\t\t\tget_paths_from_entries(check_spec.match_entries(entries, negate=True)),\n+\t\t\t\t\t\t\tset(original_paths) - expected)\n+\t\t\t\t\t\tself.assertEqual(\n+\t\t\t\t\t\t\tget_paths_from_entries(check_spec.match_tree_entries(self.temp_dir)),\n+\t\t\t\t\t\t\texpected)\n+\t\t\t\t\t\tself.assertEqual(\n+\t\t\t\t\t\t\tset(check_spec.match_tree_files(self.temp_dir)),\n+\t\t\t\t\t\t\t{ospath('build/file.txt')})\n+\t\t\t\t\t\tself.assertEqual([entry.path for entry in entries], original_paths)\n+\t\t\t\t\t\tself.assertEqual(matched, [entry for entry in entries if entry.path in expected])\n+\n+\tdef test_05_match_entries_directory_separators(self):\n+\t\t\"\"\"\n+\t\tAppend exactly one normalized separator to directory matching paths.\n+\t\t\"\"\"\n+\t\tself.make_dirs(['build'])\n+\t\tentry, = iter_tree_entries(self.temp_dir)\n+\t\tspec = PathSpec([RegexPattern(re.compile(r'^build/$'), include=True)], backend='simple')\n+\t\tfor path, separators in (\n+\t\t\t('build', None),\n+\t\t\t('build/', None),\n+\t\t\t('build:', (':',)),\n+\t\t):\n+\t\t\twith self.subTest(path=path):\n+\t\t\t\tentry.path = path\n+\t\t\t\tself.assertEqual(list(spec.match_entries([entry], separators)), [entry])\n+\t\t\t\tself.assertEqual(entry.path, path)\n+\n \tdef test_05_match_file(self):\n \t\t\"\"\"\n \t\tTest matching files individually.",
+      "files": [
+        {
+          "filename": "pathspec/pathspec.py",
+          "patch": "@@ -359,6 +359,8 @@ def match_entries(\n \n \t\t*entries* (:class:`~collections.abc.Iterable` of :class:`.TreeEntry`)\n \t\tcontains the entries to be matched against :attr:`self.patterns <.PathSpec.patterns>`.\n+\t\tDirectory entries are matched with a trailing path separator, without\n+\t\tchanging their :attr:`~.TreeEntry.path` attributes.\n \n \t\t*separators* (:class:`~collections.abc.Collection` of :class:`str`; or\n \t\t:data:`None`) optionally contains the path separators to normalize. See\n@@ -377,6 +379,8 @@ def match_entries(\n \n \t\tfor entry in entries:\n \t\t\tnorm_file = normalize_file(entry.path, separators)\n+\t\t\tif entry.is_dir() and not norm_file.endswith('/'):\n+\t\t\t\tnorm_file += '/'\n \t\t\tinclude, _index = self._backend.match_file(norm_file)\n \n \t\t\tif negate:"
+        },
+        {
+          "filename": "tests/test_05_pathspec.py",
+          "patch": "@@ -3,6 +3,7 @@\n \"\"\"\n \n import os\n+import re\n import shutil\n import tempfile\n import unittest\n@@ -26,7 +27,9 @@\n \tSkipTest)\n \n from pathspec import (\n-\tPathSpec)\n+\tGitIgnoreSpec,\n+\tPathSpec,\n+\tRegexPattern)\n from pathspec.backend import (\n \tBackendNamesHint,\n \t_Backend)\n@@ -773,6 +776,71 @@ def test_05_match_entries(self):\n \t\t\t\t\t'Y/Z/c.txt',\n \t\t\t\t])))\n \n+\tdef test_05_match_entries_directories(self):\n+\t\t\"\"\"\n+\t\tDirectory-only patterns match directory entries without changing paths.\n+\t\t\"\"\"\n+\t\tlines = ['build/', '!keep/build/']\n+\t\tfor sub_test in self.parameterize_from_lines('gitignore', lines):\n+\t\t\twith sub_test() as spec:\n+\t\t\t\tself.make_dirs([\n+\t\t\t\t\t'build',\n+\t\t\t\t\t'build/nested',\n+\t\t\t\t\t'empty',\n+\t\t\t\t\t'empty/build',\n+\t\t\t\t\t'keep',\n+\t\t\t\t\t'keep/build',\n+\t\t\t\t\t'other',\n+\t\t\t\t])\n+\t\t\t\tself.make_files([\n+\t\t\t\t\t'build/file.txt',\n+\t\t\t\t\t'keep/build/file.txt',\n+\t\t\t\t\t'other/build',\n+\t\t\t\t])\n+\t\t\t\tentries = list(iter_tree_entries(self.temp_dir))\n+\t\t\t\toriginal_paths = [entry.path for entry in entries]\n+\t\t\t\texpected = set(map(ospath, [\n+\t\t\t\t\t'build',\n+\t\t\t\t\t'build/nested',\n+\t\t\t\t\t'build/file.txt',\n+\t\t\t\t\t'empty/build',\n+\t\t\t\t]))\n+\t\t\t\tfor check_spec in (\n+\t\t\t\t\tspec,\n+\t\t\t\t\tGitIgnoreSpec.from_lines(lines, backend=spec._backend_name),\n+\t\t\t\t):\n+\t\t\t\t\twith self.subTest(spec=type(check_spec).__name__):\n+\t\t\t\t\t\tmatched = list(check_spec.match_entries(entries))\n+\t\t\t\t\t\tself.assertEqual(get_paths_from_entries(matched), expected)\n+\t\t\t\t\t\tself.assertEqual(\n+\t\t\t\t\t\t\tget_paths_from_entries(check_spec.match_entries(entries, negate=True)),\n+\t\t\t\t\t\t\tset(original_paths) - expected)\n+\t\t\t\t\t\tself.assertEqual(\n+\t\t\t\t\t\t\tget_paths_from_entries(check_spec.match_tree_entries(self.temp_dir)),\n+\t\t\t\t\t\t\texpected)\n+\t\t\t\t\t\tself.assertEqual(\n+\t\t\t\t\t\t\tset(check_spec.match_tree_files(self.temp_dir)),\n+\t\t\t\t\t\t\t{ospath('build/file.txt')})\n+\t\t\t\t\t\tself.assertEqual([entry.path for entry in entries], original_paths)\n+\t\t\t\t\t\tself.assertEqual(matched, [entry for entry in entries if entry.path in expected])\n+\n+\tdef test_05_match_entries_directory_separators(self):\n+\t\t\"\"\"\n+\t\tAppend exactly one normalized separator to directory matching paths.\n+\t\t\"\"\"\n+\t\tself.make_dirs(['build'])\n+\t\tentry, = iter_tree_entries(self.temp_dir)\n+\t\tspec = PathSpec([RegexPattern(re.compile(r'^build/$'), include=True)], backend='simple')\n+\t\tfor path, separators in (\n+\t\t\t('build', None),\n+\t\t\t('build/', None),\n+\t\t\t('build:', (':',)),\n+\t\t):\n+\t\t\twith self.subTest(path=path):\n+\t\t\t\tentry.path = path\n+\t\t\t\tself.assertEqual(list(spec.match_entries([entry], separators)), [entry])\n+\t\t\t\tself.assertEqual(entry.path, path)\n+\n \tdef test_05_match_file(self):\n \t\t\"\"\"\n \t\tTest matching files individually."
+        }
+      ],
+      "repository_full_name": "cpburnz/python-pathspec",
+      "comments": null,
+      "author": {
+        "login": "cpburnz",
+        "name": null,
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/2126043?v=4",
+        "id": 2126043
+      },
+      "committer": {
+        "login": "web-flow",
+        "name": null,
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=4",
+        "id": 19864447
+      },
+      "created_at": "2026-09-28T02:57:13Z",
+      "git_author_email": null,
+      "display_url": "https://github.com/cpburnz/python-pathspec/commit/45bd0ab182c02dd1af79ce188cc35185edbb87b2",
+      "display_title": "Merge pull request #147 from 9Kun/fix/directory-entry-matching"
+    },
+    "url": "https://github.com/cpburnz/python-pathspec/commit/45bd0ab182c02dd1af79ce188cc35185edbb87b2",
+    "title": "Merge pull request #147 from 9Kun/fix/directory-entry-matching\n\nMatch directory entries with directory-only patterns",
+    "diff": "@@ -359,6 +359,8 @@ def match_entries(\n \n \t\t*entries* (:class:`~collections.abc.Iterable` of :class:`.TreeEntry`)\n \t\tcontains the entries to be matched against :attr:`self.patterns <.PathSpec.patterns>`.\n+\t\tDirectory entries are matched with a trailing path separator, without\n+\t\tchanging their :attr:`~.TreeEntry.path` attributes.\n \n \t\t*separators* (:class:`~collections.abc.Collection` of :class:`str`; or\n \t\t:data:`None`) optionally contains the path separators to normalize. See\n@@ -377,6 +379,8 @@ def match_entries(\n \n \t\tfor entry in entries:\n \t\t\tnorm_file = normalize_file(entry.path, separators)\n+\t\t\tif entry.is_dir() and not norm_file.endswith('/'):\n+\t\t\t\tnorm_file += '/'\n \t\t\tinclude, _index = self._backend.match_file(norm_file)\n \n \t\t\tif negate:\n@@ -3,6 +3,7 @@\n \"\"\"\n \n import os\n+import re\n import shutil\n import tempfile\n import unittest\n@@ -26,7 +27,9 @@\n \tSkipTest)\n \n from pathspec import (\n-\tPathSpec)\n+\tGitIgnoreSpec,\n+\tPathSpec,\n+\tRegexPattern)\n from pathspec.backend import (\n \tBackendNamesHint,\n \t_Backend)\n@@ -773,6 +776,71 @@ def test_05_match_entries(self):\n \t\t\t\t\t'Y/Z/c.txt',\n \t\t\t\t])))\n \n+\tdef test_05_match_entries_directories(self):\n+\t\t\"\"\"\n+\t\tDirectory-only patterns match directory entries without changing paths.\n+\t\t\"\"\"\n+\t\tlines = ['build/', '!keep/build/']\n+\t\tfor sub_test in self.parameterize_from_lines('gitignore', lines):\n+\t\t\twith sub_test() as spec:\n+\t\t\t\tself.make_dirs([\n+\t\t\t\t\t'build',\n+\t\t\t\t\t'build/nested',\n+\t\t\t\t\t'empty',\n+\t\t\t\t\t'empty/build',\n+\t\t\t\t\t'keep',\n+\t\t\t\t\t'keep/build',\n+\t\t\t\t\t'other',\n+\t\t\t\t])\n+\t\t\t\tself.make_files([\n+\t\t\t\t\t'build/file.txt',\n+\t\t\t\t\t'keep/build/file.txt',\n+\t\t\t\t\t'other/build',\n+\t\t\t\t])\n+\t\t\t\tentries = list(iter_tree_entries(self.temp_dir))\n+\t\t\t\toriginal_paths = [entry.path for entry in entries]\n+\t\t\t\texpected = set(map(ospath, [\n+\t\t\t\t\t'build',\n+\t\t\t\t\t'build/nested',\n+\t\t\t\t\t'build/file.txt',\n+\t\t\t\t\t'empty/build',\n+\t\t\t\t]))\n+\t\t\t\tfor check_spec in (\n+\t\t\t\t\tspec,\n+\t\t\t\t\tGitIgnoreSpec.from_lines(lines, backend=spec._backend_name),\n+\t\t\t\t):\n+\t\t\t\t\twith self.subTest(spec=type(check_spec).__name__):\n+\t\t\t\t\t\tmatched = list(check_spec.match_entries(entries))\n+\t\t\t\t\t\tself.assertEqual(get_paths_from_entries(matched), expected)\n+\t\t\t\t\t\tself.assertEqual(\n+\t\t\t\t\t\t\tget_paths_from_entries(check_spec.match_entries(entries, negate=True)),\n+\t\t\t\t\t\t\tset(original_paths) - expected)\n+\t\t\t\t\t\tself.assertEqual(\n+\t\t\t\t\t\t\tget_paths_from_entries(check_spec.match_tree_entries(self.temp_dir)),\n+\t\t\t\t\t\t\texpected)\n+\t\t\t\t\t\tself.assertEqual(\n+\t\t\t\t\t\t\tset(check_spec.match_tree_files(self.temp_dir)),\n+\t\t\t\t\t\t\t{ospath('build/file.txt')})\n+\t\t\t\t\t\tself.assertEqual([entry.path for entry in entries], original_paths)\n+\t\t\t\t\t\tself.assertEqual(matched, [entry for entry in entries if entry.path in expected])\n+\n+\tdef test_05_match_entries_directory_separators(self):\n+\t\t\"\"\"\n+\t\tAppend exactly one normalized separator to directory matching paths.\n+\t\t\"\"\"\n+\t\tself.make_dirs(['build'])\n+\t\tentry, = iter_tree_entries(self.temp_dir)\n+\t\tspec = PathSpec([RegexPattern(re.compile(r'^build/$'), include=True)], backend='simple')\n+\t\tfor path, separators in (\n+\t\t\t('build', None),\n+\t\t\t('build/', None),\n+\t\t\t('build:', (':',)),\n+\t\t):\n+\t\t\twith self.subTest(path=path):\n+\t\t\t\tentry.path = path\n+\t\t\t\tself.assertEqual(list(spec.match_entries([entry], separators)), [entry])\n+\t\t\t\tself.assertEqual(entry.path, path)\n+\n \tdef test_05_match_file(self):\n \t\t\"\"\"\n \t\tTest matching files individually.",
+    "display_url": "https://github.com/cpburnz/python-pathspec/commit/45bd0ab182c02dd1af79ce188cc35185edbb87b2",
+    "display_title": "Merge pull request #147 from 9Kun/fix/directory-entry-matching\n\nMatch directory entries with directory-only patterns"
+  },
+  "changed_files": {
+    "filenames": [
+      "pathspec/pathspec.py",
+      "tests/test_05_pathspec.py"
+    ]
+  }
+}

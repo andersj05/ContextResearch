@@ -1,0 +1,147 @@
+"""Complete unloaded offline tests and recheck one recorded file-access error.
+
+This preserves the original runner, test sources and failed collection records.
+Only the exact WinError 5 test is repeated. No passed test or model is rerun.
+"""
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from datetime import datetime, timezone
+import hashlib
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import time
+
+ROOT = Path(__file__).resolve().parents[1]
+INITIAL = ROOT / 'build/context-controller-v2/offline-suite-20261107'
+OUTPUT = ROOT / 'build/context-controller-v2/offline-import-recheck-20261107'
+RUNNER = ROOT / 'scripts/run_offline_tests_parallel.py'
+read = lambda p: json.loads(p.read_text(encoding='utf-8'))
+sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
+
+
+def write(path, value):
+    with path.open('x', encoding='utf-8', newline='\n') as out:
+        json.dump(value, out, indent=2)
+        out.write('\n')
+
+
+def run():
+    initial = read(INITIAL / 'summary.json')
+    manifest = read(INITIAL / 'manifest.json')
+    assert sha(RUNNER) == manifest['runner_sha256']
+    original_jobs = {j['module']: j for j in manifest['jobs']}
+    failed = [r for r in initial['modules'] if not r['successful']]
+    assert failed
+    selected = []
+    runtime_rechecks = []
+    unloaded_ids = []
+    unloaded_modules = 0
+    for row in failed:
+        job = original_jobs[row['module']]
+        result = read(Path(job['result_path']))
+        if row['module'] == 'experiments.dependency_memory.inspectable_repair.test_math_continuation':
+            identifier = row['module'] + '.ContinuationTests.test_only_never_admitted_tasks_within_cumulative_budget'
+            outcomes = result['covered_test_outcomes']
+            assert outcomes[identifier] == 'error'
+            assert all(v == 'passed' for k, v in outcomes.items() if k != identifier)
+            assert result['coverage_passed'] and result['failures'] == 0 and result['errors'] == 1
+            trace = Path(job['stderr_path']).read_text(encoding='utf-8')
+            assert 'PermissionError: [WinError 5] Access is denied:' in trace
+            assert 'os.replace(temporary, path)' in trace
+            assert 'run.part' in trace and 'run.json' in trace
+            runtime_rechecks.append(identifier)
+            selected.append({**job, 'test_ids': [identifier]})
+            continue
+        assert result.get('reason') == 'child test allocation differs'
+        assert result.get('collection_errors') and all(
+            'ModuleNotFoundError: No module named' in error for error in result['collection_errors'])
+        assert all(name.startswith('unittest.loader._FailedTest.')
+                   for name in result['loaded_test_ids'])
+        assert not result.get('started_test_ids') and not result.get('covered_test_outcomes')
+        selected.append(job)
+        unloaded_ids.extend(job['test_ids'])
+        unloaded_modules += 1
+    assert len(runtime_rechecks) == 1 and len(unloaded_ids) == 284 and unloaded_modules == 26
+    source_paths = {j['module']: ROOT.joinpath(*j['module'].split('.')).with_suffix('.py')
+                    for j in selected}
+    source_hashes = {m: sha(p) for m, p in source_paths.items()}
+    OUTPUT.mkdir(exist_ok=False)
+    jobs = []
+    for original in selected:
+        slug = hashlib.sha256(original['module'].encode()).hexdigest()[:16]
+        folder = OUTPUT / 'modules' / slug
+        temporary = folder / 'tmp'
+        temporary.mkdir(parents=True)
+        job = {**original, 'temporary_directory': str(temporary),
+               'result_path': str(folder / 'result.json'),
+               'stdout_path': str(folder / 'stdout.log'),
+               'stderr_path': str(folder / 'stderr.log'),
+               'job_path': str(folder / 'job.json')}
+        write(Path(job['job_path']), job)
+        jobs.append(job)
+    plan = dict(created_utc=datetime.now(timezone.utc).isoformat(), workers=4,
+        kind='Import-path continuation for 284 unloaded IDs and one exact WinError 5 recheck; no test or runner changes',
+        initial_manifest_sha256=sha(INITIAL / 'manifest.json'),
+        initial_summary_sha256=sha(INITIAL / 'summary.json'),
+        runner_sha256=sha(RUNNER), script_sha256=sha(Path(__file__)),
+        python=sys.version, pythonpath=[str(ROOT), str(ROOT / 'experiments/dependency_memory')],
+        test_source_sha256=source_hashes, test_ids=[i for j in jobs for i in j['test_ids']],
+        jobs=jobs, initial_failures_retained=True, executed_tests_repeated=len(runtime_rechecks),
+        runtime_error_recheck_ids=runtime_rechecks, unloaded_ids=unloaded_ids,
+        runtime_error_reason='Windows denied atomic run.part to run.json replacement in an offline fixture; cause not established')
+    write(OUTPUT / 'manifest.json', plan)
+
+    def one(job):
+        environment = os.environ.copy()
+        environment['PYTHONPATH'] = os.pathsep.join(plan['pythonpath'])
+        environment.update({k: job['temporary_directory'] for k in ('TMP', 'TEMP', 'TMPDIR')})
+        with Path(job['stdout_path']).open('x', encoding='utf-8') as stdout, \
+             Path(job['stderr_path']).open('x', encoding='utf-8') as stderr:
+            process = subprocess.run([sys.executable, str(RUNNER), '--child', job['job_path']],
+                cwd=ROOT, env=environment, stdout=stdout, stderr=stderr,
+                creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
+        result = read(Path(job['result_path']))
+        outcomes = result.get('covered_test_outcomes', {})
+        coverage = (result.get('planned_test_ids') == job['test_ids'] and
+                    result.get('loaded_test_ids') == job['test_ids'] and
+                    set(outcomes) == set(job['test_ids']) and result.get('coverage_passed') is True)
+        return dict(module=job['module'], returncode=process.returncode, coverage_passed=coverage,
+                    successful=coverage and process.returncode == 0 and result.get('successful') is True,
+                    covered_test_outcomes=outcomes, result_sha256=sha(Path(job['result_path'])))
+
+    started = time.perf_counter()
+    results = []
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        futures = [pool.submit(one, job) for job in jobs]
+        for future in as_completed(futures):
+            result = future.result()
+            results.append(result)
+            print(json.dumps({k: result[k] for k in ('module', 'successful', 'coverage_passed')}), flush=True)
+    retained = {i: v for r in initial['modules']
+                for i, v in r['covered_test_outcomes'].items() if i not in runtime_rechecks}
+    assert all(v in ('passed', 'skipped') for v in retained.values())
+    replacement = {i: v for r in results for i, v in r['covered_test_outcomes'].items()}
+    assert not (retained.keys() & replacement.keys())
+    combined = {**retained, **replacement}
+    source_unchanged = source_hashes == {m: sha(p) for m, p in source_paths.items()}
+    coverage = set(combined) == set(manifest['test_ids'])
+    passed = coverage and source_unchanged and sha(RUNNER) == plan['runner_sha256'] and all(
+        r['successful'] for r in results)
+    result = dict(completed_utc=datetime.now(timezone.utc).isoformat(), passed=passed,
+        combined_coverage_passed=coverage, combined_test_count=len(combined),
+        combined_outcomes=dict(Counter(combined.values())), initial_all_passed=initial['all_passed'],
+        unloaded_modules=unloaded_modules, unloaded_test_ids=len(unloaded_ids),
+        runtime_error_recheck_ids=runtime_rechecks,
+        executed_tests_repeated=len(runtime_rechecks), source_unchanged=source_unchanged,
+        seconds=time.perf_counter()-started, records=sorted(results, key=lambda r: r['module']),
+        manifest_sha256=sha(OUTPUT / 'manifest.json'))
+    write(OUTPUT / 'summary.json', result)
+    print(json.dumps({k: v for k, v in result.items() if k != 'records'}, indent=2))
+    return passed
+
+
+if __name__ == '__main__':
+    raise SystemExit(0 if run() else 1)

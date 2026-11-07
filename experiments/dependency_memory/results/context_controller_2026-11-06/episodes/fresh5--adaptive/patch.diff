@@ -1,0 +1,59 @@
+--- a/pathspec/pathspec.py
++++ b/pathspec/pathspec.py
+@@ -377,6 +377,13 @@
+ 
+ 		for entry in entries:
+ 			norm_file = normalize_file(entry.path, separators)
++			# Directory-only gitignore patterns are compiled to require a
++			# trailing separator.  TreeEntry paths intentionally do not have one,
++			# so add the marker for directories only.  In particular, do not add it
++			# to ordinary file paths (a file named ``build`` must not match
++			# ``build/``), and preserve the entry itself and its original path.
++			if entry.is_dir() and not norm_file.endswith('/'):
++				norm_file += '/'
+ 			include, _index = self._backend.match_file(norm_file)
+ 
+ 			if negate:
+--- a/tests/test_05_pathspec.py
++++ b/tests/test_05_pathspec.py
+@@ -26,6 +26,7 @@
+ 	SkipTest)
+ 
+ from pathspec import (
++	GitIgnoreSpec,
+ 	PathSpec)
+ from pathspec.backend import (
+ 	BackendNamesHint,
+@@ -773,6 +774,32 @@
+ 					'Y/Z/c.txt',
+ 				])))
+ 
++	def test_06_match_entries_directory_only_patterns(self):
++		"""Directory-only patterns match directory TreeEntries, including empty ones."""
++		self.make_dirs(['build', 'nested'])
++		self.make_dirs(['nested/build'])
++		self.make_files(['build-file'])
++		entries = list(iter_tree_entries(self.temp_dir))
++		for spec in (
++			PathSpec.from_lines('gitignore', ['build/']),
++			GitIgnoreSpec.from_lines(['build/']),
++		):
++			with self.subTest(spec=type(spec).__name__):
++				matched = list(spec.match_entries(entries))
++				self.assertEqual({entry.path for entry in matched}, {
++					os.path.join('build'), os.path.join('nested', 'build'),
++				})
++				self.assertIs(matched[0], next(entry for entry in entries if entry.path == matched[0].path))
++
++	def test_07_match_entries_directory_only_custom_separator_and_negate(self):
++		self.make_dirs(['build'])
++		entries = list(iter_tree_entries(self.temp_dir))
++		entry = next(entry for entry in entries if entry.path == 'build')
++		entry.path = entry.path.replace('/', '\\')
++		spec = PathSpec.from_lines('gitignore', ['build/'])
++		self.assertEqual(list(spec.match_entries([entry], separators=['\\'])), [entry])
++		self.assertEqual(list(spec.match_entries([entry], separators=['\\'], negate=True)), [])
++
+ 	def test_05_match_file(self):
+ 		"""
+ 		Test matching files individually.

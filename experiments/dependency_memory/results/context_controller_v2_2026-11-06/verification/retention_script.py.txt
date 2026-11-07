@@ -1,0 +1,102 @@
+"""Retain controlled offline verification records after all checks finish."""
+from datetime import datetime, timezone
+import hashlib
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+WORK = ROOT / 'build/context-controller-v2'
+DEST = ROOT / 'experiments/dependency_memory/results/context_controller_v2_2026-11-06/verification'
+read = lambda p: json.loads(p.read_text(encoding='utf-8'))
+sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
+
+
+def write(path, value):
+    with path.open('x', encoding='utf-8', newline='\n') as out:
+        json.dump(value, out, indent=2)
+        out.write('\n')
+
+
+def main():
+    initial_dir = WORK / 'offline-suite-20261107'
+    continuation_dir = WORK / 'offline-import-recheck-20261107'
+    initial = read(initial_dir / 'summary.json')
+    continuation = read(continuation_dir / 'summary.json')
+    plan = read(continuation_dir / 'manifest.json')
+    scientific = read(WORK / 'scientific-validation-20261107.json')
+    assert continuation['passed'] and continuation['combined_coverage_passed']
+    assert continuation['combined_test_count'] == initial['discovered_test_count'] == 1258
+    assert continuation['combined_outcomes'] == {'passed': 1244, 'skipped': 14}
+    assert continuation['source_unchanged'] and continuation['executed_tests_repeated'] == 1
+    assert scientific['status'] == 'PASS' and not scientific['errors']
+    assert sha(ROOT / 'tmp/recheck_controller_v2_imports.py') == plan['script_sha256']
+    assert sha(ROOT / 'scripts/run_offline_tests_parallel.py') == plan['runner_sha256']
+    DEST.mkdir(exist_ok=False)
+    retained = []
+
+    def copy(source, name):
+        target = DEST / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        content = source.read_bytes()
+        with target.open('xb') as out:
+            out.write(content)
+        assert sha(source) == sha(target)
+        retained.append(dict(source=str(source.relative_to(ROOT)), path=target.relative_to(DEST).as_posix(),
+                             sha256=sha(target), bytes=len(content)))
+
+    for source_dir, name in ((initial_dir, 'unit_initial'), (continuation_dir, 'unit_continuation')):
+        manifest = read(source_dir / 'manifest.json')
+        for leaf in ('manifest.json', 'summary.json', 'discovery.log'):
+            if (source_dir / leaf).is_file():
+                copy(source_dir / leaf, f'{name}/{leaf}')
+        for job in manifest['jobs']:
+            for key in ('job_path', 'result_path', 'stdout_path', 'stderr_path'):
+                source = Path(job[key])
+                copy(source, f'{name}/{source.relative_to(source_dir).as_posix()}')
+        copy(WORK / (source_dir.name + '.log'), f'{name}/driver.log')
+    copy(WORK / 'scientific-validation-20261107.json', 'scientific_validation.json')
+    copy(WORK / 'scientific-validation-20261107.stderr.txt', 'scientific_validation_stderr.txt')
+    copy(WORK / 'paper-build-20261107.log', 'paper_build.log')
+    copy(WORK / 'saved-analysis-check-20261107.json', 'saved_analysis_check.json')
+    copy(WORK / 'saved-mechanisms-check-20261107.json', 'saved_mechanisms_check.json')
+    copy(ROOT / 'tmp/recheck_controller_v2_imports.py', 'continuation_script.py.txt')
+    copy(ROOT / 'scripts/run_offline_tests_parallel.py', 'parallel_runner.py.txt')
+    copy(Path(__file__), 'retention_script.py.txt')
+    pdf = WORK / 'Fine Source Views Findings.pdf'
+    review = dict(reviewed_utc=datetime.now(timezone.utc).isoformat(),
+        pdf_path=pdf.relative_to(ROOT).as_posix(), pdf_sha256=sha(pdf), pdf_bytes=pdf.stat().st_size,
+        exporter_sha256=sha(ROOT / 'scripts/export_context_controller_v2_report.py'),
+        page_count=7, page_size_points=[612, 792],
+        final_render_pages_visually_reviewed=[1, 2, 3, 4, 5, 6, 7], render_dpi=110,
+        result='Every final page is readable, without clipped text or overlapping labels; all 32 episode rows checked',
+        preview_sha256={f'page-{n}.png': sha(WORK / f'pdf-preview/page-{n}.png') for n in range(1, 8)},
+        preview_policy='PDF and generated page previews remain in ignored build output')
+    write(DEST / 'pdf_review.json', review)
+    ledger = dict(created_utc=datetime.now(timezone.utc).isoformat(),
+        kind='Offline repository verification; no native model allocation reopened',
+        initial=dict(discovered=1258, modules=initial['module_count'], outcomes=initial['outcomes'],
+                     all_passed=initial['all_passed'], terminal_test_count=initial['terminal_test_count'],
+                     seconds=initial['wall_seconds']),
+        continuation={k: v for k, v in continuation.items() if k != 'records'},
+        initial_error_reason='WinError 5 during atomic fixture-file replacement; underlying cause unestablished',
+        environment='Windows; Python 3.14; four local module workers outside workspace network sandbox',
+        import_fix='Process PYTHONPATH contains checkout root and experiments/dependency_memory; runner and assertions unchanged',
+        successful_tests_repeated=0, executed_error_tests_repeated=1,
+        initial_failures_retained=True, fixture_temporary_directories_retained=False,
+        scientific_status=scientific['status'], scientific_check_categories=len(scientific['checks']),
+        scientific_scope='Counts reflect repository files present during the full run; final documentation receives a navigation check',
+        commands=[
+            'python scripts/run_offline_tests_parallel.py --workers 4 --top-level-directory . --output build/context-controller-v2/offline-suite-20261107',
+            'python tmp/recheck_controller_v2_imports.py',
+            'python scripts/validate_context_repo.py',
+            'python scripts/build_paper.py',
+            'python -m experiments.dependency_memory.context_controller_v2.analyze --check',
+            'python scripts/summarize_controller_v2_mechanisms.py --check'],
+        frozen_allocation_manifest_sha256=sha(DEST.parent / 'manifest.json'),
+        files=retained, pdf_review_sha256=sha(DEST / 'pdf_review.json'))
+    write(DEST / 'coverage_ledger.json', ledger)
+    print(json.dumps({k: ledger[k] for k in ('initial', 'continuation', 'scientific_status', 'scientific_check_categories')}, indent=2))
+
+
+if __name__ == '__main__':
+    main()

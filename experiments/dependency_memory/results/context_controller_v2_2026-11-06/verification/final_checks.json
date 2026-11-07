@@ -1,0 +1,36 @@
+{
+  "completed_utc": "2026-11-07T01:09:00.783592+00:00",
+  "status": "PASS",
+  "scope": "Final navigation, catalog and whitespace checks after controlled evidence retention; full scientific validation is separate",
+  "checks": [
+    {
+      "command": "python scripts/build_experiment_index.py --check",
+      "exit_code": 0,
+      "output": "final_index_check.txt",
+      "sha256": "5448235d0634176795886a814db963d1d64864a68eb57a0a471d6e942909ed41"
+    },
+    {
+      "command": "python scripts/validate_context_repo.py --navigation-only",
+      "exit_code": 0,
+      "output": "final_navigation_check.json",
+      "sha256": "90985b7b4dc9806796939c4c5dd05503f57d2c2059d5db95aec5d906f236d82b"
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0,
+      "output": "final_whitespace_check.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "navigation_counts": {
+    "bibliography_entries": 76,
+    "markdown_documents": 639,
+    "local_links": 4031,
+    "paper_claims": 78,
+    "catalog_entries": 97,
+    "implementation_packages": 61,
+    "tracked_result_files": 39208
+  },
+  "allocation_manifest_unchanged": true,
+  "controller_source_unchanged": true
+}

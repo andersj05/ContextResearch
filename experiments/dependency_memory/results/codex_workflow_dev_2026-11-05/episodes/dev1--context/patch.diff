@@ -1,0 +1,74 @@
+--- a/more_itertools/recipes.py
++++ b/more_itertools/recipes.py
+@@ -1470,6 +1470,7 @@
+     if maxlen is None:
+         return map(truediv, accumulate(iterator), count(1))
+ 
++    maxlen = _index(maxlen)
+     if maxlen <= 0:
+         raise ValueError('Window size should be positive')
+ 
+@@ -1515,6 +1516,7 @@
+     if maxlen is None:
+         return accumulate(iterator, func=min)
+ 
++    maxlen = _index(maxlen)
+     if maxlen <= 0:
+         raise ValueError('Window size should be positive')
+ 
+@@ -1560,6 +1562,7 @@
+     if maxlen is None:
+         return accumulate(iterator, func=max)
+ 
++    maxlen = _index(maxlen)
+     if maxlen <= 0:
+         raise ValueError('Window size should be positive')
+ 
+@@ -1588,6 +1591,11 @@
+     Supports numeric types such as int, float, Decimal, and Fraction,
+     but not complex numbers which are unorderable.
+     """
++
++    if maxlen is not None:
++        maxlen = _index(maxlen)
++        if maxlen <= 0:
++            raise ValueError('Window size should be positive')
+ 
+     # fmt: off
+     t0, t1, t2, t3 = tee(iterable, 4)
+--- a/tests/test_recipes.py
++++ b/tests/test_recipes.py
+@@ -1634,6 +1634,33 @@
+             list(mi.running_mean(iter(data))),
+         )
+ 
++    def test_maxlen_validation(self):
++        class Indexable:
++            def __index__(self):
++                return 2
++
++        functions = (
++            (mi.running_mean, 1.5),
++            (mi.running_min, 1),
++            (mi.running_max, 2),
++            (mi.running_median, 1.5),
++        )
++        for function, expected in functions:
++            with self.subTest(function=function):
++                self.assertEqual(list(function([3, 1, 2], maxlen=Indexable()))[-1], expected)
++                with self.assertRaises(TypeError):
++                    function([], maxlen=2.5)
++                with self.assertRaises(ValueError):
++                    function([], maxlen=0)
++                with self.assertRaises(ValueError):
++                    function([], maxlen=-1)
++
++        stats = list(mi.running_statistics([3, 1, 2], maxlen=Indexable()))
++        self.assertEqual(stats[-1].size, 2)
++        for maxlen in (2.5, 0, -1):
++            with self.assertRaises((TypeError, ValueError)):
++                mi.running_statistics([], maxlen=maxlen)
++
+ 
+ class RunningMedianTests(TestCase):
+     def test_vs_statistics_median(self):

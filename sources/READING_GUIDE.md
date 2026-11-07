@@ -1,5 +1,36 @@
 # Focused reading guide
 
+November 6 tool-design extension: read Tishby, Pereira and Bialek's
+[information bottleneck manuscript](https://arxiv.org/html/physics/0004057v1),
+Introduction and Section 3.1 (including the known joint-distribution assumption);
+and Golovin and Krause's [revised adaptive-submodularity manuscript](https://arxiv.org/html/1003.3967v5),
+abstract, Introduction and Section 3.1. Read Hay et al.'s
+[Introduction and Section 3 discussion of the myopic policy](https://arxiv.org/pdf/1207.5879),
+including Definition 6 and Theorem 7's statement, without a full proof audit.
+These bounded readings inform the [codebase tool design note](../research/DECISION_THEORY_FOR_CODEBASE_TOOLS_2026-11-06.md).
+The proposed applications are not new empirical results or transferred approximation
+guarantees. Keys: tishby2000bottleneck, golovin2017adaptive, hay2012computations.
+Inherited archive review labels remain unchanged.
+
+November 6 decision-policy review: read the abstract and introduction of
+[Hay et al., Selecting Computations](https://aima.cs.berkeley.edu/~russell/papers/uai12-meta.pdf)
+and refreshed the [proceedings metadata](https://proceedings.mlr.press/r10/hay12a.html).
+The original UAI paper is from 2012; the PMLR reissue is from 2026. This bounded
+reading supports the established metalevel decision framework used in the
+[finite codebase model](../experiments/dependency_memory/codebase_policy/MODEL.md),
+not a complete proof audit, novelty claim or inherited archive-review upgrade.
+Bibliography key: hay2012computations.
+
+November 5 navigation review: read the [Aider repository-map guide](https://aider.chat/docs/repomap.html),
+[Microsoft call-hierarchy specification](https://github.com/microsoft/language-server-protocol/blob/gh-pages/_specifications/lsp/3.17/language/callHierarchy.md),
+[Python AST overview and grammar](https://docs.python.org/3/library/ast.html), and
+[pytest collection-argument guide](https://docs.pytest.org/en/stable/how-to/usage.html).
+The [bounded source note](../experiments/dependency_memory/code_navigation/SOURCES.md)
+records the reviewed sections and existing design precedents. These inform
+prototype engineering; no novelty or efficacy claim or inherited review upgrade
+is made. Bibliography keys are aider-repomap2026, microsoft-lsp-callhierarchy2026,
+python-ast-navigation2026 and pytest-selection2026.
+
 October 23 transport review: the official [plan app-server guide](https://developers.openai.com/siwc/token-sharing-open-source/codex-app-server)
 and [preview limitations](https://developers.openai.com/siwc/token-sharing-open-source/preview-limitations)
 were read for catalog-versus-inference access and local history under `store:false`
@@ -372,3 +403,38 @@ does not establish a configurable per-response output cap or an immutable
 subscription model revision. The [versioned implementation finding](../research/ROLLBACK_SUBSCRIPTION_2026-10-08.md)
 separates those sources from actual installed-client mock observations and live
 calibration. No inherited source-review status is upgraded.
+
+## November 6 coding-task inputs
+
+The [fresh controller manifest](../experiments/dependency_memory/results/context_controller_2026-11-06/manifest.json)
+pins eight historical changes from cachetools, sqlparse, pathspec and Click.
+Original PR metadata, commit identities, archive hashes, reference changes and
+test outcomes remain in that study's intake and evidence directories. These are
+experimental code inputs, not newly reviewed literature or additions to the
+inherited paper corpus. Use the [findings](../research/CONTEXT_CONTROLLER_FINDINGS_2026-11-06.md)
+for the descriptive native-agent result and its limits; the focused bibliography's
+existing decision/information-theory readings retain their separate scope.
+
+The separate [fine-view controller manifest](../experiments/dependency_memory/results/context_controller_v2_2026-11-06/manifest.json)
+pins eight further changes from packaging, dateutil, loguru and itsdangerous.
+The controller was frozen before intake; all original-suite, failing-regression
+and reference-repair checks are retained, including setup failures. These are
+experimental code inputs, not literature review upgrades. The
+[environment note](../experiments/dependency_memory/context_controller_v2/ENVIRONMENT.md)
+records the November 6 check of official native non-interactive execution
+documentation [@openai-codex-noninteractive2026] and distinguishes it from executable/catalog observations and
+inaccessible provider state.
+
+The [fine-view findings](../research/CONTEXT_CONTROLLER_V2_FINDINGS_2026-11-06.md)
+distinguish live coding outcomes from source-output diagnostics and document
+the mismatch between some upstream grading assertions and the symptom-only
+task prompts. Neither inspection upgrades these task inputs into general
+evidence of tool efficacy or a literature novelty claim.
+
+The subsequent [test-runner amendment](../experiments/dependency_memory/results/context_controller_v2_2026-11-06/runtime_correction/AMENDMENT.md)
+is supported by a bounded November 6 reading of the official Python 3.12
+multiprocessing documentation: spawn semantics and safe main-module imports
+[@python312-multiprocessing]. An original/corrected local sandbox fixture and
+the public loguru multiprocessing module provide the execution evidence. This
+standard entry-point correction is separate from the controller and from model
+performance; one original timeout and its missing usage remain in the study.

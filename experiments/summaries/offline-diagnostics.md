@@ -5,6 +5,24 @@
 Generated from [registry.csv](../registry.csv); original reports and frozen
 contracts remain authoritative. Summaries describe the dated study scope.
 
+## codebase-policy
+
+**Exact inspection policies on small codebases** — 2026-11-06 · offline-complete
+
+Enumerated 72 executable Python versions and verified exact rational policies across 144 configurations and 684 comparisons. Primary compact bundles reduce synthetic reading cost by 21.49% and 19.65% in two families and tie in the third, with zero error. Adaptive route reading wins at zero call overhead. A combined view removes a one-step parity failure.
+
+**Limits:** Known finite prior and repair candidates; restricted query menus; shared removal of metadata lookup channels; synthetic byte-plus-call costs. No natural-agent or deployed-harness optimum.
+
+Claims: [C76](../../paper/claims.csv).
+
+Read first: [research/CODEBASE_POLICY_FINDINGS_2026-11-06.md](../../research/CODEBASE_POLICY_FINDINGS_2026-11-06.md); [experiments/dependency_memory/codebase_policy/README.md](../dependency_memory/codebase_policy/README.md); [experiments/dependency_memory/results/codebase_policy_2026-11-06/README.md](../dependency_memory/results/codebase_policy_2026-11-06/README.md).
+
+Implementation: [experiments/dependency_memory/codebase_policy](../dependency_memory/codebase_policy); [scripts/demo_codebase_policy.py](../../scripts/demo_codebase_policy.py); [scripts/export_codebase_policy_report.py](../../scripts/export_codebase_policy_report.py).
+
+Protocol: [experiments/dependency_memory/codebase_policy/PROTOCOL.md](../dependency_memory/codebase_policy/PROTOCOL.md).
+
+Saved results: [experiments/dependency_memory/results/codebase_policy_2026-11-06](../dependency_memory/results/codebase_policy_2026-11-06).
+
 ## literal-context-refinement
 
 **Unused literal constants: offline context refinement** — 2026-10-23 · completed

@@ -1,6 +1,65 @@
 # Before an agent forgets: inspect, retain, or recover?
 
-Living findings draft v0.42 — October 2, 2026. This is a short research summary, not a submission-ready paper. The [manuscript](manuscript.md) is the main paper entry point; the [claim register](claims.csv) links substantive statements to their evidence.
+Living findings draft v0.45 — November 6, 2026. This is a short research summary, not a submission-ready paper. The [manuscript](manuscript.md) is the main paper entry point; the [claim register](claims.csv) links substantive statements to their evidence.
+
+## Finer source selection was implemented but bypassed in the coding workflow
+
+The [follow-up comparison](../research/CONTEXT_CONTROLLER_V2_FINDINGS_2026-11-06.md)
+closes at 32 terminal records across eight further historical bugs: 31 native
+completions and one retained timeout. Both arms have 13/16 passing saved patches;
+all 32 patches independently reproduce 794,304 case outcomes. Completed-and-passing
+native runs are reader 12/16 and revised controller 13/16. The missing usage
+counter and a nine-original/23-corrected test-runner split prevent a complete
+cost comparison and leave the original gain gate ineligible. [C78]
+
+The new controller has four exact source levels and a static omitted-evidence
+penalty, but all 16 quality-arm reads explicitly request the shared full-source
+path. The optimizer and its use of prior ranges are never exercised. All 32
+initial packets replay exactly and give identical source across modes. Changing
+only detail to auto in an offline diagnostic changes all 32 source selections
+and reduces summed packet bytes by 21.25% versus the default reader. No actor saw
+those outputs; this is not evidence of better repairs or model-token savings.
+Strict timestamp-message and private cache-reset checks also expose task-contract
+limitations, without changing primary scores. A practical gain remains
+unestablished. The next interface should give the selector a role while retaining
+access to full source, and its actual use must be checked before evaluation. [C78]
+
+## The practical source selector did not improve the fresh coding workflow
+
+The [fresh native comparison](../research/CONTEXT_CONTROLLER_FINDINGS_2026-11-06.md)
+completes all 24 episodes on eight historical bugs from four new repositories.
+The current reader passes 6/8 trusted suites; fixed batch and adaptive each pass
+5/8. Adaptive uses 18.73% more total reported tokens and 13.17% more agent time.
+Its secondary uncached-input-plus-output total is 14.31% lower, illustrating why
+cache counters, latency and correctness must be kept separate. All 24 production
+patches independently reproduce all 18,678 test-case outcomes. [C77]
+
+Every episode has one successful initial read. The three narrow adaptive views
+are forced by the menu or size constraints. A post hoc replay reproduces all 24
+actual helper packets; fixed and adaptive source is identical on 19 requests.
+The uncalibrated byte-cost objective therefore has limited effective contrast
+and does not establish a quality-preserving efficiency gain. One episode per
+policy/task, selected Python repositories, the study sandbox and unavailable
+server revision limit generalization. That result motivated the finer observation
+menu and repair-evidence proxy tested in the separate follow-up above. [C77]
+
+## Query size and call overhead change the best inspection policy
+
+The [finite codebase experiment](../research/CODEBASE_POLICY_FINDINGS_2026-11-06.md)
+executes two candidate repairs across all 72 authored versions. Under the primary
+zero-error byte-plus-call cost, a compact source bundle costs 21.49% less than
+the default reader for routed configuration, 19.65% less for adapter parity, and
+the same for a local setting. All primary repairs succeed. At zero per-call
+overhead the routed optimum instead uses two adaptive reads. Exact rational
+values are checked by independent bottom-up recursion and executable grading.
+[C76]
+
+The known finite model supplies task semantics, candidate repairs and query
+likelihoods. The 144 sensitivity configurations and 684 policy comparisons are
+constructed calculations, not independent coding trials. Shared metadata
+redaction prevents identifying a version from its hash. This establishes a
+restricted calibration result, with no new LLM outcomes or practical-agent,
+provider-token, dollar or unrestricted-optimality claim. [C76]
 
 ## A larger public quantizer gives a small finite improvement
 

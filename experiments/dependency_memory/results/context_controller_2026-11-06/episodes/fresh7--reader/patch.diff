@@ -1,0 +1,80 @@
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -3270,9 +3270,24 @@
+ 
+     def get_error_hint(self, ctx: Context | None) -> str:
+         result = super().get_error_hint(ctx)
+-        if self.show_envvar and self.envvar is not None:
+-            result += f" (env var: '{self.envvar}')"
++        if self.show_envvar:
++            envvars = self._get_envvar_names()
++
++            if envvars:
++                result += " (env var: {})".format(
++                    ", ".join(f"'{envvar}'" for envvar in envvars)
++                )
++
+         return result
++
++    def _get_envvar_names(self) -> tuple[str, ...]:
++        if self.envvar is None:
++            return ()
++
++        if isinstance(self.envvar, str):
++            return (self.envvar,) if self.envvar else ()
++
++        return tuple(str(envvar) for envvar in self.envvar if envvar)
+ 
+     def _parse_decls(
+         self, decls: cabc.Sequence[str], expose_value: bool
+@@ -3449,9 +3464,12 @@
+ 
+             if envvar is not None:
+                 if isinstance(envvar, str):
+-                    extra["envvars"] = (envvar,)
++                    envvars = (envvar,) if envvar else ()
+                 else:
+-                    extra["envvars"] = tuple(str(d) for d in envvar)
++                    envvars = tuple(str(d) for d in envvar if d)
++
++                if envvars:
++                    extra["envvars"] = envvars
+ 
+         # Temporarily enable resilient parsing to avoid type casting
+         # failing for the default. Might be possible to extend this to
+--- a/tests/test_options.py
++++ b/tests/test_options.py
+@@ -873,6 +873,33 @@
+     result = runner.invoke(cli, ["foo-bar", "--help"], auto_envvar_prefix="TEST")
+     assert not result.exception
+     assert "TEST_FOO_BAR_BAZ" in result.output
++
++
++@pytest.mark.parametrize("envvar", ["", []])
++def test_show_envvar_empty(runner, envvar):
++    @click.command()
++    @click.option("--arg", envvar=envvar, show_envvar=True, type=int)
++    def cmd(arg):
++        pass
++
++    help_result = runner.invoke(cmd, ["--help"])
++    assert "env var" not in help_result.output
++
++    error_result = runner.invoke(cmd, ["--arg", "not-an-int"])
++    assert "env var" not in error_result.output
++
++
++def test_show_envvar_sequence_in_error(runner):
++    @click.command()
++    @click.option(
++        "--units", envvar=["WEATHER_UNITS", "UNITS"], show_envvar=True, type=int
++    )
++    def cmd(units):
++        pass
++
++    result = runner.invoke(cmd, ["--units", "not-an-int"])
++    assert "(env var: 'WEATHER_UNITS', 'UNITS')" in result.output
++    assert "['WEATHER_UNITS', 'UNITS']" not in result.output
+ 
+ 
+ def test_custom_validation(runner):

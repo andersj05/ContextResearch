@@ -1,5 +1,59 @@
 # Current research status
 
+November 6: the [fine-view controller comparison](../research/CONTEXT_CONTROLLER_V2_FINDINGS_2026-11-06.md)
+closes at 32 terminal records: 31 native completions and one retained timeout.
+Both arms have 13/16 passing saved patches; all 32 patches independently reproduce
+794,304 case outcomes. All 16 quality-arm reads bypass the new optimizer.
+Automatic-view source differences and message-contract sensitivity are separate
+offline diagnostics. C78 and living draft v0.45 record no established practical
+gain. The [runtime amendment](../experiments/dependency_memory/results/context_controller_v2_2026-11-06/runtime_correction/AMENDMENT.md)
+and missing usage preserve two infrastructure phases and an incomplete-accounting
+gate. Offline verification covers 1,244 passes and 14 skips across 1,258 IDs;
+all 259 scientific validation categories pass. The
+[verification record](../experiments/dependency_memory/results/context_controller_v2_2026-11-06/VALIDATION.md)
+retains the initial import/file-access errors and their unchanged continuation.
+The seven-page report has been rendered and visually checked.
+
+November 6: the [fresh native coding comparison](../research/CONTEXT_CONTROLLER_FINDINGS_2026-11-06.md)
+closes at 24/24 episodes. The current reader passes 6/8 trusted suites; fixed batch
+and adaptive each pass 5/8. Adaptive uses 18.73% more reported tokens and 13.17%
+more agent time; its uncached-input-plus-output total is 14.31% lower. All 24
+patches independently reproduce 18,678 case outcomes. Every narrow adaptive view
+was forced, and fixed/adaptive source agrees on 19/24 replayed requests. C77 and
+living draft v0.44 record this selected development result; practical improvement
+remains unestablished. Offline verification covers 1,216 passes and 14 skips
+across 1,230 IDs after eight documented socket-environment rechecks; all
+259 scientific validation categories pass. The
+[verification record](../experiments/dependency_memory/results/context_controller_2026-11-06/VALIDATION.md)
+preserves the initial errors and unchanged rechecks.
+
+November 6: the [finite codebase policy experiment](../research/CODEBASE_POLICY_FINDINGS_2026-11-06.md)
+enumerates 72 executable versions, 144 configurations and 684 policy comparisons.
+The primary optimum uses a compact bundle: synthetic reading cost improves by
+21.49% and 19.65% in two families and ties in the third, all with zero repair
+error. Adaptive reading wins for routed configuration at zero call overhead.
+Exact values have independent Bellman and execution checks. C76 and draft v0.43
+record this restricted known-model result; no new model calls or practical-agent
+benefit are established.
+
+November 5 engineering: five [Python navigation prototypes](../experiments/dependency_memory/code_navigation/README.md)
+are implemented with 21 focused invariant tests and 30 bounded offline CLI
+demonstrations. The recommended first candidates are bounded source reading and
+repository mapping; impact tracing, test finding and change batching are also
+runnable. These are development tools, with incomplete static resolution and
+no new model outcomes or established practical benefit.
+
+November 5: the [native Codex development pilot](../experiments/dependency_memory/results/codex_workflow_dev_2026-11-05/README.md)
+closes with 15 attempts, 13 passing patches and two retained permission-blocked
+attempts. Four usable three-way tasks all pass. Optional context records 19.22%
+fewer reported tokens and 24.47% less agent time, but that arm never used a
+reduced source view; no episode invoked grouping. Grouping advice records 20.18%
+more tokens. **A practical helper benefit is not established.** All 15 artifacts
+and grades independently replay; the administrative continuation, missing wall
+time and temporary preview-access gap are disclosed. Offline test coverage is
+1,159 passes and 14 skips across 1,173 IDs after documented environment rechecks. All 259 scientific validation categories pass.
+The larger cohort remains unperformed; C75 and the manuscript boundary are unchanged.
+
 October 23: the [grouped-repair prototype](../experiments/dependency_memory/results/batched_context_2026-10-23/README.md)
 passes its frozen engineering gate. All three policies pass 32/32 member suites
 and 20/20 jobs; grouped selected context uses 45.13% fewer reported tokens and

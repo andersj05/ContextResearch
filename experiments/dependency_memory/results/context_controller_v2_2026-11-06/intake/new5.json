@@ -1,0 +1,23 @@
+{
+  "source": "Connected GitHub fetch_pr and list_pr_changed_filenames",
+  "repository": "dateutil/dateutil",
+  "url": "https://github.com/dateutil/dateutil/pull/1583",
+  "number": 1583,
+  "title": "Fix yearday=366 resolving to Dec 30 instead of Dec 31 in leap years",
+  "body": "## Summary of changes\n\n`relativedelta(yearday=N)` converts N to month/day plus `leapdays=-1` for every N > 59, so that in a leap year the date jumps past Feb 29. That shift is correct for N <= 365, but `yearday=366` maps to the virtual day 32 of December (clamped to 31). The extra -1 then lands on Dec 30, colliding with `yearday=365` and making `yearday=366` unrepresentable in a leap year.\n\n```python\n>>> date(2000, 1, 1) + relativedelta(yearday=365)\ndatetime.date(2000, 12, 30)\n>>> date(2000, 1, 1) + relativedelta(yearday=366)\ndatetime.date(2000, 12, 30)   # before: collides with 365\ndatetime.date(2000, 12, 31)   # after\n```\n\nRestrict the `leapdays=-1` adjustment to `59 < yearday < 366`. Common-year behavior is unchanged (both clamp to Dec 31).\n\n### Pull Request Checklist\n- [x] Changes have tests\n- [x] Authors have been added to AUTHORS.md\n- [x] News fragment added in changelog.d",
+  "base_sha": "5391455e7c7839e300b63649041806fb5219432e",
+  "head_sha": "b4c3ef2056958a2ecd6c4c2906e83896bb7aed91",
+  "merge_commit_sha": "d23ff760f8448b51579016d96f39590018445724",
+  "created_at": "2026-09-27T02:02:43Z",
+  "merged_at": "2026-11-01T04:11:36Z",
+  "diff": "@@ -92,6 +92,7 @@ switch, and thus all their contributions are dual-licensed.\n - Nicholas Herrriot <Nicholas.Herriot@gmail.com> **D**\n - Nicolas Évrard (gh: @nicoe) **D**\n - Nick Smith <nick.smith@MASKED>\n+- Nor.na (gh: @Master-Norna) **D**\n - Orson Adams <orson.network@MASKED> (gh: @parsethis) **D**\n - Paul Brown (gh: @pawl) **D**\n - Paul Dickson (gh @prdickson) **D**\n@@ -0,0 +1,3 @@\n+Fixed issue where ``relativedelta(yearday=366)`` resolved to December 30\n+instead of December 31 in leap years, colliding with ``yearday=365``.\n+Reported and fixed by @Master-Norna (gh pr #1583).\n@@ -208,7 +208,11 @@ def __init__(self, dt1=None, dt2=None,\n                 yday = nlyearday\n             elif yearday:\n                 yday = yearday\n-                if yearday > 59:\n+                # Days after February are converted as common-year days,\n+                # and leapdays=-1 moves them back over Feb 29 in leap\n+                # years. Day 366 becomes December 32, which is clamped to\n+                # December 31, so it must not be moved back.\n+                if 59 < yearday < 366:\n                     self.leapdays = -1\n             if yday:\n                 ydayidx = [31, 59, 90, 120, 151, 181, 212,\n@@ -721,6 +721,16 @@ def testLastDayOfMonthMinus(self):\n             date(2021, 5, 30),\n         ]\n \n+\n+@pytest.mark.parametrize(\"year\", [1900, 2000, 2001, 2024])\n+def test_yearday_is_ordinal_day(year):\n+    first = date(year, 1, 1)\n+    days = range(1, 366 + calendar.isleap(year))\n+    assert [first + relativedelta(yearday=n) for n in days] == [\n+        first + timedelta(days=n - 1) for n in days\n+    ]\n+\n+\n class RelativeDeltaWeeksPropertyGetterTest(unittest.TestCase):\n     \"\"\"Test the weeks property getter\"\"\"\n ",
+  "changed_filenames": [
+    "AUTHORS.md",
+    "changelog.d/1583.bugfix.rst",
+    "src/dateutil/relativedelta.py",
+    "tests/test_relativedelta.py"
+  ],
+  "selected": true,
+  "intake_status": "awaiting local regression validation"
+}
+

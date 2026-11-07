@@ -1,0 +1,67 @@
+--- a/toolz/itertoolz.py
++++ b/toolz/itertoolz.py
+@@ -725,26 +725,30 @@
+         prev = next(it)
+     except StopIteration:
+         return
++    consumed = 0
+     for item in it:
+         yield prev
+         prev = item
++        consumed += n
+     if prev[-1] is no_pad:
++        # Find the actual start of padding using identity, since values in
++        # seq may have an __eq__ method which raises (or has side effects).
++        lo, hi = 0, n
++        while lo < hi:
++            mid = (lo + hi) // 2
++            if prev[mid] is no_pad:
++                hi = mid
++            else:
++                lo = mid + 1
++        actual_remainder = lo
+         try:
+             # If seq defines __len__, then
+-            # we can quickly calculate where no_pad starts
+-            yield prev[:len(seq) % n]
++            # we can validate where no_pad starts
++            reported_length = len(seq)
++            if reported_length != consumed + actual_remainder:
++                raise LookupError("sequence length is inconsistent with its contents")
++            yield prev[:actual_remainder]
+         except TypeError:
+-            # Get first index of no_pad without using .index()
+-            # https://github.com/pytoolz/toolz/issues/387
+-            # Binary search from CPython's bisect module,
+-            # modified for identity testing.
+-            lo, hi = 0, n
+-            while lo < hi:
+-                mid = (lo + hi) // 2
+-                if prev[mid] is no_pad:
+-                    hi = mid
+-                else:
+-                    lo = mid + 1
+             yield prev[:lo]
+     else:
+         yield prev
+--- a/toolz/tests/test_itertoolz.py
++++ b/toolz/tests/test_itertoolz.py
+@@ -355,6 +355,18 @@
+     assert list(partition_all(4, [obj]*7)) == result
+     assert list(partition_all(4, iter([obj]*7))) == result
+ 
++    class InaccurateLength(list):
++        def __init__(self, values, reported_length):
++            super().__init__(values)
++            self.reported_length = reported_length
++
++        def __len__(self):
++            return self.reported_length
++
++    for reported_length in (6, 8, 11):
++        assert raises(LookupError, lambda: list(
++            partition_all(4, InaccurateLength(range(7), reported_length))))
++
+ 
+ def test_count():
+     assert count((1, 2, 3)) == 3

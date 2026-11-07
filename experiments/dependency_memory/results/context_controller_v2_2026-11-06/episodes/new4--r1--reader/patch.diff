@@ -1,0 +1,122 @@
+--- a/src/dateutil/rrule.py
++++ b/src/dateutil/rrule.py
+@@ -94,6 +94,52 @@
+ class rrulebase(object):
+     def __init__(self, cache=False):
+         if cache:
++            self._cache = []
++            self._cache_lock = _thread.allocate_lock()
++            self._invalidate_cache()
++        else:
++            self._cache = None
++            self._cache_complete = False
++            self._len = None
++
++    def __getstate__(self):
++        """Return state without the cache's lock and live generator.
++
++        Cache generators contain implementation details (and, for rrulesets,
++        heap entries) which cannot be copied or pickled.  The recurrence
++        definition is the authoritative state, so a restored cached object
++        starts with a fresh cache.
++        """
++        state = {}
++        if hasattr(self, '__dict__'):
++            state.update(self.__dict__)
++
++        # Include attributes supplied by subclasses using slots.  Defining a
++        # getstate method otherwise prevents pickle from collecting them.
++        for cls in type(self).__mro__:
++            slots = cls.__dict__.get('__slots__', ())
++            if isinstance(slots, str):
++                slots = (slots,)
++            for slot in slots:
++                if slot in ('__dict__', '__weakref__'):
++                    continue
++                name = slot
++                if slot.startswith('__') and not slot.endswith('__'):
++                    name = '_%s%s' % (cls.__name__.lstrip('_'), slot)
++                if hasattr(self, name):
++                    state[name] = getattr(self, name)
++
++        state['_rrulebase_cache'] = self._cache is not None
++        for name in ('_cache', '_cache_lock', '_cache_complete',
++                     '_cache_gen', '_len'):
++            state.pop(name, None)
++        return state
++
++    def __setstate__(self, state):
++        cached = state.pop('_rrulebase_cache', False)
++        for name, value in state.items():
++            setattr(self, name, value)
++        if cached:
+             self._cache = []
+             self._cache_lock = _thread.allocate_lock()
+             self._invalidate_cache()
+--- a/tests/test_rrule.py
++++ b/tests/test_rrule.py
+@@ -2,6 +2,8 @@
+ from __future__ import unicode_literals
+ 
+ from datetime import datetime, date
++import copy
++import pickle
+ import unittest
+ from six import PY2
+ 
+@@ -16,6 +18,10 @@
+ from freezegun import freeze_time
+ 
+ import pytest
++
++
++class SlotRule(rrule):
++    __slots__ = ('marker',)
+ 
+ 
+ @pytest.mark.rrule
+@@ -4912,3 +4918,44 @@
+ 
+         for repstr, wday in zip(with_n_reprs, with_n_wdays):
+             self.assertEqual(repr(wday), repstr)
++
++
++def test_cached_rrule_copy_and_pickle_preserve_runtime_states():
++    for cache_state in ('disabled', 'empty', 'partial', 'complete'):
++        rule = SlotRule(DAILY, count=5,
++                        dtstart=datetime(2020, 1, 1, tzinfo=tz.UTC),
++                        cache=cache_state != 'disabled')
++        rule.marker = {'value': 1}
++        if cache_state == 'partial':
++            iterator = iter(rule)
++            next(iterator)
++        elif cache_state == 'complete':
++            list(rule)
++
++        original_results = list(rule)
++        for restored in (copy.deepcopy(rule), pickle.loads(pickle.dumps(rule))):
++            assert list(restored) == original_results
++            assert restored._dtstart.tzinfo is not None
++            assert restored.marker is not rule.marker
++            assert restored.marker == rule.marker
++            assert (restored._cache is None) == (cache_state == 'disabled')
++
++        if cache_state == 'partial':
++            assert list(iterator) == original_results[1:]
++
++
++def test_cached_rruleset_copy_and_pickle_are_independent():
++    source = rruleset(cache=True)
++    source.rrule(rrule(DAILY, count=4, dtstart=datetime(2020, 1, 1)))
++    source.rdate(datetime(2020, 1, 10))
++    live_iterator = iter(source)
++    assert next(live_iterator) == datetime(2020, 1, 1)
++    list(source)
++
++    for restored in (copy.deepcopy(source), pickle.loads(pickle.dumps(source))):
++        assert list(restored) == list(source)
++        restored.rdate(datetime(2020, 1, 20))
++        assert datetime(2020, 1, 20) in restored
++        assert datetime(2020, 1, 20) not in source
++
++    assert list(live_iterator) == list(source)[1:]

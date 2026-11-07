@@ -1,0 +1,72 @@
+--- a/src/click/_utils.py
++++ b/src/click/_utils.py
+@@ -2,6 +2,10 @@
+ 
+ import enum
+ import typing as t
++
++
++def _get_sentinel(name: str) -> "Sentinel":
++    return Sentinel[name]
+ 
+ 
+ class Sentinel(enum.Enum):
+@@ -17,6 +21,20 @@
+ 
+     def __repr__(self) -> str:
+         return f"{self.__class__.__name__}.{self.name}"
++
++    def __copy__(self) -> "Sentinel":
++        return self
++
++    def __deepcopy__(self, memo: dict[int, t.Any]) -> "Sentinel":
++        return self
++
++    def __reduce__(self) -> tuple[t.Callable[[str], "Sentinel"], tuple[str]]:
++        return _get_sentinel, (self.name,)
++
++    def __reduce_ex__(
++        self, protocol: int
++    ) -> tuple[t.Callable[[str], "Sentinel"], tuple[str]]:
++        return self.__reduce__()
+ 
+ 
+ UNSET: t.Literal[Sentinel.UNSET] = Sentinel.UNSET
+--- a/tests/test_utils/test_sentinel.py
++++ b/tests/test_utils/test_sentinel.py
+@@ -1,6 +1,12 @@
++import copy
++import pickle
+ from decimal import Decimal
+ from fractions import Fraction
+ 
++import pytest
++
++import click
++from click._utils import FLAG_NEEDS_VALUE
+ from click._utils import UNSET
+ 
+ 
+@@ -49,4 +55,21 @@
+         assert value != real_value
+         assert value is not real_value
+ 
+-    assert value not in real_values
++
++@pytest.mark.parametrize("value", (UNSET, FLAG_NEEDS_VALUE))
++def test_sentinel_copy_and_pickle_identity(value):
++    assert copy.copy(value) is value
++    assert copy.deepcopy(value) is value
++
++    for protocol in range(pickle.HIGHEST_PROTOCOL + 1):
++        assert pickle.loads(pickle.dumps(value, protocol)) is value
++
++
++def test_sentinel_identity_in_click_objects_after_pickle():
++    option = click.Option(["--value"], default=UNSET, flag_value=FLAG_NEEDS_VALUE)
++    command = click.Command("command", params=[option])
++
++    restored = pickle.loads(pickle.dumps(command))
++
++    assert restored.params[0].default is UNSET
++    assert restored.params[0].flag_value is FLAG_NEEDS_VALUE

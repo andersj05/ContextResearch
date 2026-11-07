@@ -1,0 +1,144 @@
+{
+  "pull_request": {
+    "pull_request": {
+      "url": "https://github.com/cpburnz/python-pathspec/pull/159",
+      "number": 159,
+      "state": "closed",
+      "merged": true,
+      "mergeable": false,
+      "draft": false,
+      "body": "`PathSpec.__iadd__` updates `patterns` before rebuilding its backend. If backend construction raises, the object reports the new rules through `patterns` and `len()` but continues matching with the old backend. Build both replacements first, and update the object only after successful construction. This also covers the inherited `GitIgnoreSpec` implementation.\n\nOne concrete trigger is adding a simple-backend regex containing lookahead to an RE2-backed spec:\n\n```python\nimport re\nfrom pathspec import PathSpec, RegexPattern\n\nspec = PathSpec([RegexPattern(re.compile(r'.*\\.txt$'), include=True)], backend='re2')\nother = PathSpec([RegexPattern(re.compile(r'(?=keep).*'), include=False)], backend='simple')\nspec += other  # RE2 rejects the lookahead; spec should retain its original rules.\n```\n\nRegression tests exercise a failed backend rebuild for both spec classes, a real RE2 rejection, and a subsequent successful addition. All new cases fail on unchanged master and pass with this change. Full unittest discovery passes with simple and RE2; Hyperscan and Windows-only coverage remain untested locally.\n\nPrepared with OpenAI Codex (GPT-6) assistance; the reproduction, tests, and diff were checked before submission.\n",
+      "title": "Preserve PathSpec state when backend reconstruction fails",
+      "base": "master",
+      "base_sha": "4c5a2261eb0254c0582b51b96557643442292f26",
+      "head": "fix/preserve-spec-on-backend-failure",
+      "head_sha": "7c140644c4baca468c42c2f4987d24ab97ca1d27",
+      "head_repo_id": 1412354602,
+      "head_repo_full_name": "Larry-Labs/python-pathspec",
+      "merge_commit_sha": "e129c7c42b017ed36d89b62c00b23ae9a0cc481e",
+      "user": {
+        "login": "Larry-Labs",
+        "name": "Larry-Labs",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/75778943?v=4",
+        "id": 75778943
+      },
+      "requested_reviewers": null,
+      "requested_team_reviewers": null,
+      "diff": "@@ -141,8 +141,10 @@ def __iadd__(self: Self, other: PathSpec) -> Self:  # type: ignore[misc]\n \t\t(:class:`PathSpec`) to this instance.\n \t\t\"\"\"\n \t\tif isinstance(other, PathSpec):\n-\t\t\tself.patterns = [*self.patterns, *other.patterns]\n-\t\t\tself._backend = self._make_backend(self._backend_name, self.patterns)\n+\t\t\tpatterns = [*self.patterns, *other.patterns]\n+\t\t\tbackend = self._make_backend(self._backend_name, patterns)\n+\t\t\tself.patterns = patterns\n+\t\t\tself._backend = backend\n \t\t\treturn self\n \t\telse:\n \t\t\treturn NotImplemented\n@@ -28,8 +28,11 @@\n from unittest import (\n \tSkipTest,\n \tTestCase)\n+from unittest.mock import (\n+\tpatch)\n \n from pathspec import (\n+\tGitIgnoreSpec,\n \tPathSpec,\n \tRegexPattern)\n from pathspec.backend import (\n@@ -784,6 +787,43 @@ def test_03_iadd_2_mixed(self):\n \t\t\t'test.txt',\n \t\t}, debug)\n \n+\tdef test_03_iadd_backend_failure(self):\n+\t\t\"\"\"\n+\t\tA failed backend rebuild must leave the original spec usable and unchanged.\n+\t\t\"\"\"\n+\t\tfor spec_class in (PathSpec, GitIgnoreSpec):\n+\t\t\twith self.subTest(spec_class=spec_class):\n+\t\t\t\tspec = spec_class.from_lines('gitignore', ['*.txt'], backend='simple')\n+\t\t\t\toriginal_patterns = spec.patterns\n+\t\t\t\tother = spec_class.from_lines('gitignore', ['!keep.txt'], backend='simple')\n+\t\t\t\twith patch.object(spec_class, '_make_backend', side_effect=ValueError('Cannot compile patterns')):\n+\t\t\t\t\twith self.assertRaisesRegex(ValueError, 'Cannot compile patterns'):\n+\t\t\t\t\t\tspec += other\n+\n+\t\t\t\tself.assertIs(spec.patterns, original_patterns)\n+\t\t\t\tself.assertEqual(len(spec), 1)\n+\t\t\t\tself.assertTrue(spec.match_file('keep.txt'))\n+\t\t\t\tspec += other\n+\t\t\t\tself.assertEqual(len(spec), 2)\n+\t\t\t\tself.assertFalse(spec.match_file('keep.txt'))\n+\t\t\t\tself.assertTrue(spec.match_file('other.txt'))\n+\n+\tdef test_03_iadd_incompatible_re2_pattern(self):\n+\t\t\"\"\"An unsupported regex must not become part of the RE2 spec.\"\"\"\n+\t\trequire_backend('re2')\n+\t\timport re2\n+\t\tspec = PathSpec([RegexPattern(re.compile(r'.*\\.txt$'), include=True)], backend='re2')\n+\t\tother = PathSpec([RegexPattern(re.compile(r'(?=keep).*'), include=False)], backend='simple')\n+\t\toriginal_patterns = spec.patterns\n+\t\twith self.assertRaises(re2.error):\n+\t\t\tspec += other\n+\t\tself.assertIs(spec.patterns, original_patterns)\n+\t\tself.assertTrue(spec.match_file('keep.txt'))\n+\t\tspec += PathSpec.from_lines('gitignore', ['!keep.txt'], backend='simple')\n+\t\tself.assertEqual(len(spec), 2)\n+\t\tself.assertFalse(spec.match_file('keep.txt'))\n+\t\tself.assertTrue(spec.match_file('other.txt'))\n+\n \tdef test_04_len(self):\n \t\t\"\"\"\n \t\tTest spec length.",
+      "comments": [
+        {
+          "url": "https://github.com/cpburnz/python-pathspec/pull/159#issuecomment-6092129906",
+          "body": "Thanks for finding and fixing this!",
+          "user": {
+            "login": "cpburnz",
+            "name": "cpburnz",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/2126043?v=4",
+            "id": 2126043
+          },
+          "id": 6092129906,
+          "pull_request_review_id": null,
+          "in_reply_to_id": null,
+          "created_at": "2026-10-10T01:22:34Z",
+          "updated_at": "2026-10-10T01:22:34Z",
+          "review": null,
+          "side": null,
+          "line": null,
+          "start_line": null,
+          "path": null,
+          "body_html": "<p dir=\"auto\">Thanks for finding and fixing this!</p>"
+        }
+      ],
+      "created_at": "2026-10-09T19:27:50Z",
+      "updated_at": "2026-10-10T01:22:45Z",
+      "closed_at": "2026-10-10T01:22:45Z",
+      "merged_at": "2026-10-10T01:22:44Z",
+      "commits": 1,
+      "changed_files": 2,
+      "additions": 44,
+      "deletions": 2,
+      "display_url": "https://github.com/cpburnz/python-pathspec/pull/159",
+      "display_title": "Preserve PathSpec state when backend reconstruction fails"
+    },
+    "url": "https://github.com/cpburnz/python-pathspec/pull/159",
+    "title": "Preserve PathSpec state when backend reconstruction fails",
+    "diff": "@@ -141,8 +141,10 @@ def __iadd__(self: Self, other: PathSpec) -> Self:  # type: ignore[misc]\n \t\t(:class:`PathSpec`) to this instance.\n \t\t\"\"\"\n \t\tif isinstance(other, PathSpec):\n-\t\t\tself.patterns = [*self.patterns, *other.patterns]\n-\t\t\tself._backend = self._make_backend(self._backend_name, self.patterns)\n+\t\t\tpatterns = [*self.patterns, *other.patterns]\n+\t\t\tbackend = self._make_backend(self._backend_name, patterns)\n+\t\t\tself.patterns = patterns\n+\t\t\tself._backend = backend\n \t\t\treturn self\n \t\telse:\n \t\t\treturn NotImplemented\n@@ -28,8 +28,11 @@\n from unittest import (\n \tSkipTest,\n \tTestCase)\n+from unittest.mock import (\n+\tpatch)\n \n from pathspec import (\n+\tGitIgnoreSpec,\n \tPathSpec,\n \tRegexPattern)\n from pathspec.backend import (\n@@ -784,6 +787,43 @@ def test_03_iadd_2_mixed(self):\n \t\t\t'test.txt',\n \t\t}, debug)\n \n+\tdef test_03_iadd_backend_failure(self):\n+\t\t\"\"\"\n+\t\tA failed backend rebuild must leave the original spec usable and unchanged.\n+\t\t\"\"\"\n+\t\tfor spec_class in (PathSpec, GitIgnoreSpec):\n+\t\t\twith self.subTest(spec_class=spec_class):\n+\t\t\t\tspec = spec_class.from_lines('gitignore', ['*.txt'], backend='simple')\n+\t\t\t\toriginal_patterns = spec.patterns\n+\t\t\t\tother = spec_class.from_lines('gitignore', ['!keep.txt'], backend='simple')\n+\t\t\t\twith patch.object(spec_class, '_make_backend', side_effect=ValueError('Cannot compile patterns')):\n+\t\t\t\t\twith self.assertRaisesRegex(ValueError, 'Cannot compile patterns'):\n+\t\t\t\t\t\tspec += other\n+\n+\t\t\t\tself.assertIs(spec.patterns, original_patterns)\n+\t\t\t\tself.assertEqual(len(spec), 1)\n+\t\t\t\tself.assertTrue(spec.match_file('keep.txt'))\n+\t\t\t\tspec += other\n+\t\t\t\tself.assertEqual(len(spec), 2)\n+\t\t\t\tself.assertFalse(spec.match_file('keep.txt'))\n+\t\t\t\tself.assertTrue(spec.match_file('other.txt'))\n+\n+\tdef test_03_iadd_incompatible_re2_pattern(self):\n+\t\t\"\"\"An unsupported regex must not become part of the RE2 spec.\"\"\"\n+\t\trequire_backend('re2')\n+\t\timport re2\n+\t\tspec = PathSpec([RegexPattern(re.compile(r'.*\\.txt$'), include=True)], backend='re2')\n+\t\tother = PathSpec([RegexPattern(re.compile(r'(?=keep).*'), include=False)], backend='simple')\n+\t\toriginal_patterns = spec.patterns\n+\t\twith self.assertRaises(re2.error):\n+\t\t\tspec += other\n+\t\tself.assertIs(spec.patterns, original_patterns)\n+\t\tself.assertTrue(spec.match_file('keep.txt'))\n+\t\tspec += PathSpec.from_lines('gitignore', ['!keep.txt'], backend='simple')\n+\t\tself.assertEqual(len(spec), 2)\n+\t\tself.assertFalse(spec.match_file('keep.txt'))\n+\t\tself.assertTrue(spec.match_file('other.txt'))\n+\n \tdef test_04_len(self):\n \t\t\"\"\"\n \t\tTest spec length.",
+    "comments": [
+      {
+        "url": "https://github.com/cpburnz/python-pathspec/pull/159#issuecomment-6092129906",
+        "body": "Thanks for finding and fixing this!",
+        "user": {
+          "login": "cpburnz",
+          "name": "cpburnz",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/2126043?v=4",
+          "id": 2126043
+        },
+        "id": 6092129906,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2026-10-10T01:22:34Z",
+        "updated_at": "2026-10-10T01:22:34Z",
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<p dir=\"auto\">Thanks for finding and fixing this!</p>"
+      }
+    ],
+    "display_url": "https://github.com/cpburnz/python-pathspec/pull/159",
+    "display_title": "Preserve PathSpec state when backend reconstruction fails"
+  },
+  "commit": {
+    "commit": {
+      "sha": "e129c7c42b017ed36d89b62c00b23ae9a0cc481e",
+      "message": "Merge pull request #159 from Larry-Labs/fix/preserve-spec-on-backend-failure\n\nPreserve PathSpec state when backend reconstruction fails",
+      "url": "https://api.github.com/repos/cpburnz/python-pathspec/commits/e129c7c42b017ed36d89b62c00b23ae9a0cc481e",
+      "html_url": "https://github.com/cpburnz/python-pathspec/commit/e129c7c42b017ed36d89b62c00b23ae9a0cc481e",
+      "diff": "@@ -141,8 +141,10 @@ def __iadd__(self: Self, other: PathSpec) -> Self:  # type: ignore[misc]\n \t\t(:class:`PathSpec`) to this instance.\n \t\t\"\"\"\n \t\tif isinstance(other, PathSpec):\n-\t\t\tself.patterns = [*self.patterns, *other.patterns]\n-\t\t\tself._backend = self._make_backend(self._backend_name, self.patterns)\n+\t\t\tpatterns = [*self.patterns, *other.patterns]\n+\t\t\tbackend = self._make_backend(self._backend_name, patterns)\n+\t\t\tself.patterns = patterns\n+\t\t\tself._backend = backend\n \t\t\treturn self\n \t\telse:\n \t\t\treturn NotImplemented\n@@ -28,8 +28,11 @@\n from unittest import (\n \tSkipTest,\n \tTestCase)\n+from unittest.mock import (\n+\tpatch)\n \n from pathspec import (\n+\tGitIgnoreSpec,\n \tPathSpec,\n \tRegexPattern)\n from pathspec.backend import (\n@@ -784,6 +787,43 @@ def test_03_iadd_2_mixed(self):\n \t\t\t'test.txt',\n \t\t}, debug)\n \n+\tdef test_03_iadd_backend_failure(self):\n+\t\t\"\"\"\n+\t\tA failed backend rebuild must leave the original spec usable and unchanged.\n+\t\t\"\"\"\n+\t\tfor spec_class in (PathSpec, GitIgnoreSpec):\n+\t\t\twith self.subTest(spec_class=spec_class):\n+\t\t\t\tspec = spec_class.from_lines('gitignore', ['*.txt'], backend='simple')\n+\t\t\t\toriginal_patterns = spec.patterns\n+\t\t\t\tother = spec_class.from_lines('gitignore', ['!keep.txt'], backend='simple')\n+\t\t\t\twith patch.object(spec_class, '_make_backend', side_effect=ValueError('Cannot compile patterns')):\n+\t\t\t\t\twith self.assertRaisesRegex(ValueError, 'Cannot compile patterns'):\n+\t\t\t\t\t\tspec += other\n+\n+\t\t\t\tself.assertIs(spec.patterns, original_patterns)\n+\t\t\t\tself.assertEqual(len(spec), 1)\n+\t\t\t\tself.assertTrue(spec.match_file('keep.txt'))\n+\t\t\t\tspec += other\n+\t\t\t\tself.assertEqual(len(spec), 2)\n+\t\t\t\tself.assertFalse(spec.match_file('keep.txt'))\n+\t\t\t\tself.assertTrue(spec.match_file('other.txt'))\n+\n+\tdef test_03_iadd_incompatible_re2_pattern(self):\n+\t\t\"\"\"An unsupported regex must not become part of the RE2 spec.\"\"\"\n+\t\trequire_backend('re2')\n+\t\timport re2\n+\t\tspec = PathSpec([RegexPattern(re.compile(r'.*\\.txt$'), include=True)], backend='re2')\n+\t\tother = PathSpec([RegexPattern(re.compile(r'(?=keep).*'), include=False)], backend='simple')\n+\t\toriginal_patterns = spec.patterns\n+\t\twith self.assertRaises(re2.error):\n+\t\t\tspec += other\n+\t\tself.assertIs(spec.patterns, original_patterns)\n+\t\tself.assertTrue(spec.match_file('keep.txt'))\n+\t\tspec += PathSpec.from_lines('gitignore', ['!keep.txt'], backend='simple')\n+\t\tself.assertEqual(len(spec), 2)\n+\t\tself.assertFalse(spec.match_file('keep.txt'))\n+\t\tself.assertTrue(spec.match_file('other.txt'))\n+\n \tdef test_04_len(self):\n \t\t\"\"\"\n \t\tTest spec length.",
+      "files": [
+        {
+          "filename": "pathspec/pathspec.py",
+          "patch": "@@ -141,8 +141,10 @@ def __iadd__(self: Self, other: PathSpec) -> Self:  # type: ignore[misc]\n \t\t(:class:`PathSpec`) to this instance.\n \t\t\"\"\"\n \t\tif isinstance(other, PathSpec):\n-\t\t\tself.patterns = [*self.patterns, *other.patterns]\n-\t\t\tself._backend = self._make_backend(self._backend_name, self.patterns)\n+\t\t\tpatterns = [*self.patterns, *other.patterns]\n+\t\t\tbackend = self._make_backend(self._backend_name, patterns)\n+\t\t\tself.patterns = patterns\n+\t\t\tself._backend = backend\n \t\t\treturn self\n \t\telse:\n \t\t\treturn NotImplemented"
+        },
+        {
+          "filename": "tests/test_05_pathspec.py",
+          "patch": "@@ -28,8 +28,11 @@\n from unittest import (\n \tSkipTest,\n \tTestCase)\n+from unittest.mock import (\n+\tpatch)\n \n from pathspec import (\n+\tGitIgnoreSpec,\n \tPathSpec,\n \tRegexPattern)\n from pathspec.backend import (\n@@ -784,6 +787,43 @@ def test_03_iadd_2_mixed(self):\n \t\t\t'test.txt',\n \t\t}, debug)\n \n+\tdef test_03_iadd_backend_failure(self):\n+\t\t\"\"\"\n+\t\tA failed backend rebuild must leave the original spec usable and unchanged.\n+\t\t\"\"\"\n+\t\tfor spec_class in (PathSpec, GitIgnoreSpec):\n+\t\t\twith self.subTest(spec_class=spec_class):\n+\t\t\t\tspec = spec_class.from_lines('gitignore', ['*.txt'], backend='simple')\n+\t\t\t\toriginal_patterns = spec.patterns\n+\t\t\t\tother = spec_class.from_lines('gitignore', ['!keep.txt'], backend='simple')\n+\t\t\t\twith patch.object(spec_class, '_make_backend', side_effect=ValueError('Cannot compile patterns')):\n+\t\t\t\t\twith self.assertRaisesRegex(ValueError, 'Cannot compile patterns'):\n+\t\t\t\t\t\tspec += other\n+\n+\t\t\t\tself.assertIs(spec.patterns, original_patterns)\n+\t\t\t\tself.assertEqual(len(spec), 1)\n+\t\t\t\tself.assertTrue(spec.match_file('keep.txt'))\n+\t\t\t\tspec += other\n+\t\t\t\tself.assertEqual(len(spec), 2)\n+\t\t\t\tself.assertFalse(spec.match_file('keep.txt'))\n+\t\t\t\tself.assertTrue(spec.match_file('other.txt'))\n+\n+\tdef test_03_iadd_incompatible_re2_pattern(self):\n+\t\t\"\"\"An unsupported regex must not become part of the RE2 spec.\"\"\"\n+\t\trequire_backend('re2')\n+\t\timport re2\n+\t\tspec = PathSpec([RegexPattern(re.compile(r'.*\\.txt$'), include=True)], backend='re2')\n+\t\tother = PathSpec([RegexPattern(re.compile(r'(?=keep).*'), include=False)], backend='simple')\n+\t\toriginal_patterns = spec.patterns\n+\t\twith self.assertRaises(re2.error):\n+\t\t\tspec += other\n+\t\tself.assertIs(spec.patterns, original_patterns)\n+\t\tself.assertTrue(spec.match_file('keep.txt'))\n+\t\tspec += PathSpec.from_lines('gitignore', ['!keep.txt'], backend='simple')\n+\t\tself.assertEqual(len(spec), 2)\n+\t\tself.assertFalse(spec.match_file('keep.txt'))\n+\t\tself.assertTrue(spec.match_file('other.txt'))\n+\n \tdef test_04_len(self):\n \t\t\"\"\"\n \t\tTest spec length."
+        }
+      ],
+      "repository_full_name": "cpburnz/python-pathspec",
+      "comments": null,
+      "author": {
+        "login": "cpburnz",
+        "name": null,
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/2126043?v=4",
+        "id": 2126043
+      },
+      "committer": {
+        "login": "web-flow",
+        "name": null,
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=4",
+        "id": 19864447
+      },
+      "created_at": "2026-10-10T01:22:44Z",
+      "git_author_email": null,
+      "display_url": "https://github.com/cpburnz/python-pathspec/commit/e129c7c42b017ed36d89b62c00b23ae9a0cc481e",
+      "display_title": "Merge pull request #159 from Larry-Labs/fix/preserve-spec-on-backend-failure"
+    },
+    "url": "https://github.com/cpburnz/python-pathspec/commit/e129c7c42b017ed36d89b62c00b23ae9a0cc481e",
+    "title": "Merge pull request #159 from Larry-Labs/fix/preserve-spec-on-backend-failure\n\nPreserve PathSpec state when backend reconstruction fails",
+    "diff": "@@ -141,8 +141,10 @@ def __iadd__(self: Self, other: PathSpec) -> Self:  # type: ignore[misc]\n \t\t(:class:`PathSpec`) to this instance.\n \t\t\"\"\"\n \t\tif isinstance(other, PathSpec):\n-\t\t\tself.patterns = [*self.patterns, *other.patterns]\n-\t\t\tself._backend = self._make_backend(self._backend_name, self.patterns)\n+\t\t\tpatterns = [*self.patterns, *other.patterns]\n+\t\t\tbackend = self._make_backend(self._backend_name, patterns)\n+\t\t\tself.patterns = patterns\n+\t\t\tself._backend = backend\n \t\t\treturn self\n \t\telse:\n \t\t\treturn NotImplemented\n@@ -28,8 +28,11 @@\n from unittest import (\n \tSkipTest,\n \tTestCase)\n+from unittest.mock import (\n+\tpatch)\n \n from pathspec import (\n+\tGitIgnoreSpec,\n \tPathSpec,\n \tRegexPattern)\n from pathspec.backend import (\n@@ -784,6 +787,43 @@ def test_03_iadd_2_mixed(self):\n \t\t\t'test.txt',\n \t\t}, debug)\n \n+\tdef test_03_iadd_backend_failure(self):\n+\t\t\"\"\"\n+\t\tA failed backend rebuild must leave the original spec usable and unchanged.\n+\t\t\"\"\"\n+\t\tfor spec_class in (PathSpec, GitIgnoreSpec):\n+\t\t\twith self.subTest(spec_class=spec_class):\n+\t\t\t\tspec = spec_class.from_lines('gitignore', ['*.txt'], backend='simple')\n+\t\t\t\toriginal_patterns = spec.patterns\n+\t\t\t\tother = spec_class.from_lines('gitignore', ['!keep.txt'], backend='simple')\n+\t\t\t\twith patch.object(spec_class, '_make_backend', side_effect=ValueError('Cannot compile patterns')):\n+\t\t\t\t\twith self.assertRaisesRegex(ValueError, 'Cannot compile patterns'):\n+\t\t\t\t\t\tspec += other\n+\n+\t\t\t\tself.assertIs(spec.patterns, original_patterns)\n+\t\t\t\tself.assertEqual(len(spec), 1)\n+\t\t\t\tself.assertTrue(spec.match_file('keep.txt'))\n+\t\t\t\tspec += other\n+\t\t\t\tself.assertEqual(len(spec), 2)\n+\t\t\t\tself.assertFalse(spec.match_file('keep.txt'))\n+\t\t\t\tself.assertTrue(spec.match_file('other.txt'))\n+\n+\tdef test_03_iadd_incompatible_re2_pattern(self):\n+\t\t\"\"\"An unsupported regex must not become part of the RE2 spec.\"\"\"\n+\t\trequire_backend('re2')\n+\t\timport re2\n+\t\tspec = PathSpec([RegexPattern(re.compile(r'.*\\.txt$'), include=True)], backend='re2')\n+\t\tother = PathSpec([RegexPattern(re.compile(r'(?=keep).*'), include=False)], backend='simple')\n+\t\toriginal_patterns = spec.patterns\n+\t\twith self.assertRaises(re2.error):\n+\t\t\tspec += other\n+\t\tself.assertIs(spec.patterns, original_patterns)\n+\t\tself.assertTrue(spec.match_file('keep.txt'))\n+\t\tspec += PathSpec.from_lines('gitignore', ['!keep.txt'], backend='simple')\n+\t\tself.assertEqual(len(spec), 2)\n+\t\tself.assertFalse(spec.match_file('keep.txt'))\n+\t\tself.assertTrue(spec.match_file('other.txt'))\n+\n \tdef test_04_len(self):\n \t\t\"\"\"\n \t\tTest spec length.",
+    "display_url": "https://github.com/cpburnz/python-pathspec/commit/e129c7c42b017ed36d89b62c00b23ae9a0cc481e",
+    "display_title": "Merge pull request #159 from Larry-Labs/fix/preserve-spec-on-backend-failure\n\nPreserve PathSpec state when backend reconstruction fails"
+  },
+  "changed_files": {
+    "filenames": [
+      "pathspec/pathspec.py",
+      "tests/test_05_pathspec.py"
+    ]
+  }
+}

@@ -1,0 +1,89 @@
+--- a/pathspec/pathspec.py
++++ b/pathspec/pathspec.py
+@@ -141,8 +141,10 @@
+ 		(:class:`PathSpec`) to this instance.
+ 		"""
+ 		if isinstance(other, PathSpec):
+-			self.patterns = [*self.patterns, *other.patterns]
+-			self._backend = self._make_backend(self._backend_name, self.patterns)
++			patterns = [*self.patterns, *other.patterns]
++			backend = self._make_backend(self._backend_name, patterns)
++			self.patterns = patterns
++			self._backend = backend
+ 			return self
+ 		else:
+ 			return NotImplemented
+--- a/tests/test_05_pathspec.py
++++ b/tests/test_05_pathspec.py
+@@ -28,6 +28,8 @@
+ from unittest import (
+ 	SkipTest,
+ 	TestCase)
++from unittest.mock import (
++	patch)
+ 
+ from pathspec import (
+ 	PathSpec,
+@@ -754,6 +756,26 @@
+ 			'test.txt',
+ 		}, debug)
+ 
++	def test_03_iadd_failed_backend_rebuild_is_atomic(self):
++		"""A failed backend rebuild must not partially apply ``+=``."""
++		spec = PathSpec.from_lines('gitignore', ['old.txt'], backend='simple')
++		other = PathSpec.from_lines('gitignore', ['new.txt'], backend='simple')
++		patterns = spec.patterns
++		old_match = bool(spec.match_file('old.txt'))
++
++		with patch.object(spec, '_make_backend', side_effect=RuntimeError):
++			with self.assertRaises(RuntimeError):
++				spec += other
++
++		self.assertIs(spec.patterns, patterns)
++		self.assertEqual(len(spec), 1)
++		self.assertEqual(bool(spec.match_file('old.txt')), old_match)
++		self.assertFalse(spec.match_file('new.txt'))
++
++		spec += other
++		self.assertEqual(len(spec), 2)
++		self.assertTrue(spec.match_file('new.txt'))
++
+ 	def test_03_iadd_2_mixed(self):
+ 		"""
+ 		Test spec addition using :data:`+=` operator with mixed sequence types.
+--- a/tests/test_06_gitignore.py
++++ b/tests/test_06_gitignore.py
+@@ -20,6 +20,8 @@
+ from unittest import (
+ 	SkipTest,
+ 	TestCase)
++from unittest.mock import (
++	patch)
+ 
+ from pathspec.backend import (
+ 	BackendNamesHint,
+@@ -184,6 +186,24 @@
+ 	The :class:`GitIgnoreSpecTest` class tests the :class:`.GitIgnoreSpec` class.
+ 	"""
+ 
++	def test_failed_iadd_backend_rebuild_is_atomic(self):
++		spec = GitIgnoreSpec.from_lines(['old.txt'], backend='simple')
++		other = GitIgnoreSpec.from_lines(['new.txt'], backend='simple')
++		patterns = spec.patterns
++
++		with patch.object(spec, '_make_backend', side_effect=RuntimeError):
++			with self.assertRaises(RuntimeError):
++				spec += other
++
++		self.assertIs(spec.patterns, patterns)
++		self.assertEqual(len(spec), 1)
++		self.assertTrue(spec.match_file('old.txt'))
++		self.assertFalse(spec.match_file('new.txt'))
++
++		spec += other
++		self.assertEqual(len(spec), 2)
++		self.assertTrue(spec.match_file('new.txt'))
++
+ 	def test_01_reversed_args(self):
+ 		"""
+ 		Test reversed args for `.from_lines()`.

@@ -1,0 +1,70 @@
+--- a/loguru/_logger.py
++++ b/loguru/_logger.py
+@@ -1358,7 +1358,12 @@
+                             raise StopAsyncIteration
+ 
+                         async def athrow(self, *args, **kwargs):
+-                            return await self._gen.athrow(*args, **kwargs)
++                            with catcher:
++                                try:
++                                    return await self._gen.athrow(*args, **kwargs)
++                                except StopAsyncIteration:
++                                    pass
++                            raise StopAsyncIteration
+ 
+                     def catch_wrapper(*args, **kwargs):
+                         gen = function(*args, **kwargs)
+--- a/tests/exceptions/source/modern/decorate_async_generator.py
++++ b/tests/exceptions/source/modern/decorate_async_generator.py
+@@ -93,7 +93,7 @@
+         await gen.asend(None)
+         try:
+             await gen.athrow(ValueError)
+-        except ValueError:
++        except StopAsyncIteration:
+             pass
+         else:
+             raise AssertionError("ValueError not raised")
+--- a/tests/test_exceptions_catch.py
++++ b/tests/test_exceptions_catch.py
+@@ -448,6 +448,40 @@
+     assert asyncio.run(coro()) == 1
+ 
+ 
++def test_async_generator_athrow_is_caught(writer):
++    logger.add(writer, format="{message}", colorize=False)
++
++    @logger.catch(reraise=False)
++    async def generator():
++        yield 1
++
++    async def run():
++        gen = generator()
++        assert await gen.asend(None) == 1
++        with pytest.raises(StopAsyncIteration):
++            await gen.athrow(ValueError("injected"))
++
++    asyncio.run(run())
++    assert "ValueError: injected" in writer.read()
++
++
++def test_async_generator_athrow_is_reraised(writer):
++    logger.add(writer, format="{message}", colorize=False)
++
++    @logger.catch(reraise=True)
++    async def generator():
++        yield 1
++
++    async def run():
++        gen = generator()
++        await gen.asend(None)
++        with pytest.raises(ValueError, match="injected"):
++            await gen.athrow(ValueError("injected"))
++
++    asyncio.run(run())
++    assert "ValueError: injected" in writer.read()
++
++
+ def test_error_when_decorating_class_without_parentheses():
+     with pytest.raises(TypeError):
+ 

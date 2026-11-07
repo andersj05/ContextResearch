@@ -1,0 +1,79 @@
+--- a/loguru/_file_sink.py
++++ b/loguru/_file_sink.py
+@@ -97,6 +97,11 @@
+                 return t
+ 
+     @staticmethod
++    def forward_weekday_initial(t, weekday):
++        days = (weekday - t.weekday()) % 7
++        return t + datetime.timedelta(days=days)
++
++    @staticmethod
+     def forward_interval(t, interval):
+         return t + interval
+ 
+@@ -106,8 +111,9 @@
+         return file.tell() + len(message) > size_limit
+ 
+     class RotationTime:
+-        def __init__(self, step_forward, time_init=None):
++        def __init__(self, step_forward, time_init=None, step_forward_initial=None):
+             self._step_forward = step_forward
++            self._step_forward_initial = step_forward_initial
+             self._time_init = time_init
+             self._limit = None
+ 
+@@ -135,6 +141,9 @@
+                         second=time_init.second,
+                         microsecond=time_init.microsecond,
+                     )
++
++                    if self._step_forward_initial is not None:
++                        limit = self._step_forward_initial(limit)
+ 
+                     if limit <= start_time:
+                         limit = self._step_forward(limit)
+@@ -341,7 +350,8 @@
+                 if time is None:
+                     time = datetime.time(0, 0, 0)
+                 step_forward = partial(Rotation.forward_weekday, weekday=day)
+-                return Rotation.RotationTime(step_forward, time)
++                step_forward_initial = partial(Rotation.forward_weekday_initial, weekday=day)
++                return Rotation.RotationTime(step_forward, time, step_forward_initial)
+             raise ValueError("Cannot parse rotation from: '%s'" % rotation)
+         if isinstance(rotation, (numbers.Real, decimal.Decimal)):
+             return partial(Rotation.rotation_size, size_limit=rotation)
+--- a/tests/test_filesink_rotation.py
++++ b/tests/test_filesink_rotation.py
+@@ -165,6 +165,31 @@
+     assert content == ["a\n", "b\nc\n", "d\n", "e\n"]
+ 
+ 
++@pytest.mark.parametrize(
++    "rotation, before, trigger",
++    [
++        ("tuesday at 13:00", "2017-06-20 12:00:00", "2017-06-20 13:00:00"),
++        ("w1 at 11:00", "2017-06-20 10:00:00", "2017-06-20 11:00:00"),
++        ("sunday at 13:00", "2017-06-18 12:00:00", "2017-06-18 13:00:00"),
++        ("friday at 13:00", "2017-06-23 12:00:00", "2017-06-23 13:00:00"),
++    ],
++)
++def test_weekday_rotation_initial_schedule(freeze_time, tmp_path, rotation, before, trigger):
++    with freeze_time("2017-06-18 12:00:00") as frozen:  # Sunday
++        i = logger.add(tmp_path / "test.log", format="{message}", rotation=rotation)
++        logger.debug("initial")
++
++        frozen.move_to(before)
++        logger.debug("before")
++        assert len(list(tmp_path.iterdir())) == 1
++
++        frozen.move_to(trigger)
++        logger.debug("trigger")
++        logger.remove(i)
++
++    assert len(list(tmp_path.iterdir())) == 2
++
++
+ def test_time_rotation_dst(freeze_time, tmp_path):
+     with freeze_time("2018-10-27 05:00:00", ("CET", 3600)):
+         i = logger.add(tmp_path / "test_{time}.log", format="{message}", rotation="1 day")

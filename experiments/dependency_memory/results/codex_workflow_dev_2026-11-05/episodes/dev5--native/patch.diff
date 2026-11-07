@@ -1,0 +1,131 @@
+--- a/boltons/ioutils.py
++++ b/boltons/ioutils.py
+@@ -301,14 +301,17 @@
+ 
+     def write(self, s):
+         self._checkClosed()
+-        if not isinstance(s, bytes):
++        try:
++            s = memoryview(s)
++        except TypeError:
+             raise TypeError("bytes expected, got {}".format(
+                 type(s).__name__
+             ))
+ 
++        s = s.tobytes()
+         if self.tell() + len(s) >= self._max_size:
+             self.rollover()
+-        self.buffer.write(s)
++        return self.buffer.write(s)
+ 
+     def seek(self, pos, mode=0):
+         self._checkClosed()
+@@ -403,6 +406,7 @@
+             self.rollover()
+         self.buffer.write(s.encode('utf-8'))
+         self._tell = current_pos + len(s)
++        return len(s)
+ 
+     def _traverse_codepoints(self, current_position, n):
+         """Traverse from current position to the right n codepoints"""
+@@ -433,25 +437,23 @@
+     def seek(self, pos, mode=0):
+         """Traverse from offset to the specified codepoint"""
+         self._checkClosed()
+-        # Seek to position from the start of the file
++        current = self.tell()
+         if mode == os.SEEK_SET:
+-            self.buffer.seek(0)
+-            self._traverse_codepoints(0, pos)
+-            self._tell = pos
++            dest_position = pos
+         # Seek to new position relative to current position
+         elif mode == os.SEEK_CUR:
+-            start_pos = self.tell()
+-            self._traverse_codepoints(self.tell(), pos)
+-            self._tell = start_pos + pos
++            dest_position = current + pos
+         elif mode == os.SEEK_END:
+-            self.buffer.seek(0)
+-            dest_position = self.len - pos
+-            self._traverse_codepoints(0, dest_position)
+-            self._tell = dest_position
++            dest_position = self.len + pos
+         else:
+             raise ValueError(
+                 f"Invalid whence ({mode}, should be 0, 1, or 2)"
+             )
++        if dest_position < 0:
++            raise ValueError("negative seek position")
++        self.buffer.seek(0)
++        self._traverse_codepoints(0, dest_position)
++        self._tell = dest_position
+         return self.tell()
+ 
+     def readline(self, length=None):
+@@ -496,6 +498,7 @@
+     @property
+     def len(self):
+         """Determine the number of codepoints in the file"""
++        char_pos = self._tell
+         pos = self.buffer.tell()
+         self.buffer.seek(0)
+         total = 0
+@@ -505,6 +508,7 @@
+                 break
+             total += len(ret)
+         self.buffer.seek(pos)
++        self._tell = char_pos
+         return total
+ 
+ 
+--- a/tests/test_ioutils.py
++++ b/tests/test_ioutils.py
+@@ -274,6 +274,19 @@
+         """Ensure TypeError raised when writing unicode to SpooledBytesIO"""
+         self.assertRaises(TypeError, self.spooled_flo.write, "hi")
+ 
++    def test_write_buffer_returns_count(self):
++        data = memoryview(b"hello")
++        self.assertEqual(self.spooled_flo.write(data), len(data))
++        self.spooled_flo.rollover()
++        self.assertEqual(self.spooled_flo.write(memoryview(b"!")), 1)
++        self.assertEqual(self.spooled_flo.getvalue(), b"hello!")
++
++    def test_buffered_writer_flush(self):
++        writer = io.BufferedWriter(self.spooled_flo)
++        writer.write(b"buffered")
++        writer.flush()
++        self.assertEqual(self.spooled_flo.getvalue(), b"buffered")
++
+     def test_flush_after_rollover(self):
+         """Make sure we can flush before and after rolling to a real file"""
+         self.spooled_flo.write(self.test_str)
+@@ -411,6 +424,27 @@
+         ret = self.spooled_flo.seek(2, os.SEEK_CUR)
+         self.assertEqual(ret, 3)
+ 
++    def test_seek_codepoints_backward_SEEK_CUR(self):
++        for rollover in (False, True):
++            stream = ioutils.SpooledStringIO()
++            stream.write("a\u2014bc")
++            stream.seek(4)
++            if rollover:
++                stream.rollover()
++            self.assertEqual(stream.seek(-2, os.SEEK_CUR), 2)
++            self.assertEqual(stream.read(1), "b")
++
++    def test_negative_absolute_seek_preserves_position(self):
++        for rollover in (False, True):
++            stream = ioutils.SpooledStringIO()
++            stream.write("a\u2014bc")
++            stream.seek(3)
++            if rollover:
++                stream.rollover()
++            with self.assertRaises(ValueError):
++                stream.seek(-1, os.SEEK_SET)
++            self.assertEqual(stream.tell(), 3)
++
+     def test_seek_codepoints_large_SEEK_CUR(self):
+         """Make sure seek() moves to codepoints relative to current_position"""
+         test_str = "".join(random.choice(string.ascii_letters) for

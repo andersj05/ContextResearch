@@ -1,0 +1,109 @@
+--- a/src/dateutil/rrule.py
++++ b/src/dateutil/rrule.py
+@@ -101,6 +101,42 @@
+             self._cache = None
+             self._cache_complete = False
+             self._len = None
++
++    def __getstate__(self):
++        """Return state without the live objects used to implement caching."""
++        state = object.__getstate__(self)
++
++        def clean(value):
++            if isinstance(value, dict):
++                value = value.copy()
++                value.pop('_cache_lock', None)
++                value.pop('_cache_gen', None)
++            return value
++
++        if isinstance(state, tuple):
++            return tuple(clean(value) for value in state)
++        return clean(state)
++
++    def __setstate__(self, state):
++        """Restore state and recreate any enabled cache's runtime machinery."""
++        if isinstance(state, tuple):
++            dict_state, slot_state = state
++            if dict_state:
++                self.__dict__.update(dict_state)
++            if slot_state:
++                for name, value in slot_state.items():
++                    setattr(self, name, value)
++        else:
++            self.__dict__.update(state)
++
++        if self._cache is not None:
++            self._cache_lock = _thread.allocate_lock()
++            if self._cache_complete:
++                self._cache_gen = None
++            else:
++                self._cache_gen = self._iter()
++                for unused in self._cache:
++                    advance_iterator(self._cache_gen)
+ 
+     def __iter__(self):
+         if self._cache_complete:
+--- a/tests/test_rrule.py
++++ b/tests/test_rrule.py
+@@ -2,6 +2,8 @@
+ from __future__ import unicode_literals
+ 
+ from datetime import datetime, date
++import copy
++import pickle
+ import unittest
+ from six import PY2
+ 
+@@ -16,6 +18,52 @@
+ from freezegun import freeze_time
+ 
+ import pytest
++
++
++class TaggedRule(rrule):
++    __slots__ = ("tag",)
++
++
++@pytest.mark.parametrize("operation", [copy.deepcopy, lambda obj: pickle.loads(pickle.dumps(obj))])
++@pytest.mark.parametrize("progress", [0, 2, 5])
++def test_cached_rrule_copy_and_pickle(operation, progress):
++    rule = rrule(DAILY, count=5, dtstart=datetime(2020, 1, 1), cache=True)
++    if progress:
++        list(rule[:progress])
++    expected = list(rule)
++    restored = operation(rule)
++
++    assert list(restored) == expected
++    assert restored._cache is not rule._cache
++    assert list(rule) == expected
++
++
++@pytest.mark.parametrize("operation", [copy.deepcopy, lambda obj: pickle.loads(pickle.dumps(obj))])
++@pytest.mark.parametrize("complete", [False, True])
++def test_cached_rruleset_copy_and_pickle(operation, complete):
++    source = rruleset(cache=True)
++    source.rrule(rrule(DAILY, count=3, dtstart=datetime(2020, 1, 1), cache=True))
++    source.rdate(datetime(2020, 1, 5))
++    if complete:
++        expected = list(source)
++    else:
++        expected = list(source[:2])
++        expected = list(source)
++
++    restored = operation(source)
++    assert list(restored) == expected
++    restored.rdate(datetime(2020, 1, 10))
++    assert list(source) == expected
++
++
++def test_cached_rrule_copy_preserves_subclass_slots_and_timezone():
++    rule = TaggedRule(DAILY, count=2, dtstart=datetime(2020, 1, 1, tzinfo=tz.UTC),
++                      cache=True)
++    rule.tag = "custom"
++    restored = pickle.loads(pickle.dumps(rule))
++    assert restored.tag == "custom"
++    assert restored._tzinfo == tz.UTC
++    assert list(restored) == list(rule)
+ 
+ 
+ @pytest.mark.rrule

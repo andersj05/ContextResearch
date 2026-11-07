@@ -1,0 +1,96 @@
+--- a/pathspec/pathspec.py
++++ b/pathspec/pathspec.py
+@@ -141,8 +141,10 @@
+ 		(:class:`PathSpec`) to this instance.
+ 		"""
+ 		if isinstance(other, PathSpec):
+-			self.patterns = [*self.patterns, *other.patterns]
+-			self._backend = self._make_backend(self._backend_name, self.patterns)
++			patterns = [*self.patterns, *other.patterns]
++			backend = self._make_backend(self._backend_name, patterns)
++			self.patterns = patterns
++			self._backend = backend
+ 			return self
+ 		else:
+ 			return NotImplemented
+--- a/tests/test_05_pathspec.py
++++ b/tests/test_05_pathspec.py
+@@ -27,7 +27,8 @@
+ 	overload)
+ from unittest import (
+ 	SkipTest,
+-	TestCase)
++	TestCase,
++	mock)
+ 
+ from pathspec import (
+ 	PathSpec,
+@@ -754,6 +755,27 @@
+ 			'test.txt',
+ 		}, debug)
+ 
++	def test_iadd_failure_is_atomic(self):
++		spec = PathSpec.from_lines('gitignore', ['old'], backend='simple')
++		other = PathSpec.from_lines('gitignore', ['new'], backend='simple')
++		original_factory = PathSpec._make_backend
++		calls = [0]
++		def factory(name, patterns):
++			calls[0] += 1
++			if calls[0] == 1:
++				raise RuntimeError('boom')
++			return original_factory(name, patterns)
++		with mock.patch.object(PathSpec, '_make_backend', side_effect=factory):
++			with self.assertRaisesRegex(RuntimeError, 'boom'):
++				spec += other
++			self.assertEqual(len(spec), 1)
++			self.assertEqual(spec.patterns, [spec.patterns[0]])
++			self.assertTrue(spec.match_file('old'))
++			self.assertFalse(spec.match_file('new'))
++			spec += other
++		self.assertEqual(len(spec), 2)
++		self.assertTrue(spec.match_file('new'))
++
+ 	def test_03_iadd_2_mixed(self):
+ 		"""
+ 		Test spec addition using :data:`+=` operator with mixed sequence types.
+--- a/tests/test_06_gitignore.py
++++ b/tests/test_06_gitignore.py
+@@ -19,7 +19,8 @@
+ 	Protocol)
+ from unittest import (
+ 	SkipTest,
+-	TestCase)
++	TestCase,
++	mock)
+ 
+ from pathspec.backend import (
+ 	BackendNamesHint,
+@@ -345,6 +346,28 @@
+ 				}, debug)
+ 
+ 
++class GitIgnoreSpecIAddTest(GitIgnoreSpecMixin, TestCase):
++	def test_iadd_failure_is_atomic(self):
++		spec = GitIgnoreSpec.from_lines(['old'], backend='simple')
++		other = GitIgnoreSpec.from_lines(['new'], backend='simple')
++		original_factory = GitIgnoreSpec._make_backend
++		calls = [0]
++		def factory(name, patterns):
++			calls[0] += 1
++			if calls[0] == 1:
++				raise RuntimeError('boom')
++			return original_factory(name, patterns)
++		with mock.patch.object(GitIgnoreSpec, '_make_backend', side_effect=factory):
++			with self.assertRaisesRegex(RuntimeError, 'boom'):
++				spec += other
++			self.assertEqual(len(spec), 1)
++			self.assertTrue(spec.match_file('old'))
++			self.assertFalse(spec.match_file('new'))
++			spec += other
++		self.assertEqual(len(spec), 2)
++		self.assertTrue(spec.match_file('new'))
++
++
+ class GitIgnoreSpecIssue19Test(GitIgnoreSpecMixin, TestCase):
+ 	"""
+ 	The :class:`GitIgnoreSpecIssue19Test` class tests the :class:`.GitIgnoreSpec`

@@ -1,0 +1,69 @@
+--- a/loguru/_logger.py
++++ b/loguru/_logger.py
+@@ -1358,7 +1358,12 @@
+                             raise StopAsyncIteration
+ 
+                         async def athrow(self, *args, **kwargs):
+-                            return await self._gen.athrow(*args, **kwargs)
++                            with catcher:
++                                try:
++                                    return await self._gen.athrow(*args, **kwargs)
++                                except StopAsyncIteration:
++                                    pass
++                            raise StopAsyncIteration
+ 
+                     def catch_wrapper(*args, **kwargs):
+                         gen = function(*args, **kwargs)
+--- a/tests/test_exceptions_catch.py
++++ b/tests/test_exceptions_catch.py
+@@ -95,6 +95,50 @@
+     result = file.read_text("utf8")
+     assert result.count('"天" * a') == 1
+     assert result.count("└ '天'") == 1
++
++
++@pytest.mark.parametrize("reraise", [False, True])
++def test_async_generator_athrow_is_caught(writer, reraise):
++    logger.add(writer, format="{message}", colorize=False)
++
++    @logger.catch(reraise=reraise)
++    async def generator():
++        try:
++            yield 1
++        except ValueError:
++            yield 2
++
++    async def run():
++        gen = generator()
++        assert await gen.asend(None) == 1
++        assert await gen.athrow(ValueError("handled")) == 2
++        with pytest.raises(StopAsyncIteration):
++            await gen.asend(None)
++
++    asyncio.run(run())
++    assert writer.read() == ""  # The exception was handled by the generator.
++
++
++@pytest.mark.parametrize("reraise", [False, True])
++def test_async_generator_athrow_exception_uses_catch(writer, reraise):
++    logger.add(writer, format="{message}", colorize=False)
++
++    @logger.catch(reraise=reraise)
++    async def generator():
++        yield 1
++
++    async def run():
++        gen = generator()
++        await gen.asend(None)
++        if reraise:
++            with pytest.raises(ValueError, match="injected"):
++                await gen.athrow(ValueError("injected"))
++        else:
++            with pytest.raises(StopAsyncIteration):
++                await gen.athrow(ValueError("injected"))
++
++    asyncio.run(run())
++    assert "ValueError: injected" in writer.read()
+ 
+ 
+ def test_has_sys_real_prefix(writer, monkeypatch):

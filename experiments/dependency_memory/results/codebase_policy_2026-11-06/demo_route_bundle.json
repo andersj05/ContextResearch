@@ -1,0 +1,55 @@
+{
+  "family": "route",
+  "menu": "full",
+  "policy": "optimal",
+  "prior": "uniform",
+  "overhead": "1",
+  "penalty": null,
+  "queries": [
+    {
+      "action": "bundle",
+      "selectors": [
+        "routing.py:selected_route",
+        "backend_0.py:configured_value_0",
+        "backend_1.py:configured_value_1",
+        "backend_2.py:configured_value_2",
+        "backend_3.py:configured_value_3"
+      ],
+      "versions_before": 64,
+      "versions_after": 1,
+      "response_bytes": 2529,
+      "cost": "3529/1000",
+      "source": [
+        {
+          "path": "routing.py",
+          "start_line": 1,
+          "text": "def selected_route():\n    \"\"\"Return the configured backend index.\"\"\"\n    return 3\n"
+        },
+        {
+          "path": "backend_0.py",
+          "start_line": 1,
+          "text": "def configured_value_0():\n    \"\"\"Return backend 0's configured batch limit.\"\"\"\n    return 20\n"
+        },
+        {
+          "path": "backend_1.py",
+          "start_line": 1,
+          "text": "def configured_value_1():\n    \"\"\"Return backend 1's configured batch limit.\"\"\"\n    return 20\n"
+        },
+        {
+          "path": "backend_2.py",
+          "start_line": 1,
+          "text": "def configured_value_2():\n    \"\"\"Return backend 2's configured batch limit.\"\"\"\n    return 20\n"
+        },
+        {
+          "path": "backend_3.py",
+          "start_line": 1,
+          "text": "def configured_value_3():\n    \"\"\"Return backend 3's configured batch limit.\"\"\"\n    return 20\n"
+        }
+      ]
+    }
+  ],
+  "selected_patch": "return 20",
+  "repair_passed": true,
+  "synthetic_read_cost": "3529/1000",
+  "note": "Fresh source reads and in-memory patch execution; checkout files were not edited."
+}

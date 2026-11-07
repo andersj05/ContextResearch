@@ -1,0 +1,37 @@
+--- a/src/itsdangerous/timed.py
++++ b/src/itsdangerous/timed.py
+@@ -124,7 +124,14 @@
+         # split the value and the timestamp.
+         if sig_error is not None:
+             if ts_int is not None:
+-                ts_dt = self.timestamp_to_datetime(ts_int)
++                try:
++                    ts_dt = self.timestamp_to_datetime(ts_int)
++                except (OverflowError, OSError, ValueError):
++                    # A malformed signature may contain a timestamp that
++                    # cannot be represented by datetime on this platform.
++                    # Keep reporting the signature failure and omit the
++                    # optional date in that case.
++                    pass
+ 
+             raise BadTimeSignature(str(sig_error), payload=value, date_signed=ts_dt)
+ 
+--- a/tests/test_itsdangerous/test_timed.py
++++ b/tests/test_itsdangerous/test_timed.py
+@@ -83,6 +83,16 @@
+ 
+         assert isinstance(exc_info.value.date_signed, datetime)
+ 
++    def test_sig_error_unrepresentable_date_signed(self, signer, monkeypatch):
++        monkeypatch.setattr(signer, "get_timestamp", lambda: 2**63)
++        signed = signer.sign("value").replace(b"value", b"other", 1)
++
++        with pytest.raises(BadTimeSignature) as exc_info:
++            signer.unsign(signed)
++
++        assert exc_info.value.payload == b"other"
++        assert exc_info.value.date_signed is None
++
+ 
+ class TestTimedSerializer(FreezeMixin, TestSerializer):
+     @pytest.fixture()

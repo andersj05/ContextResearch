@@ -1,0 +1,45 @@
+--- a/sqlparse/sql.py
++++ b/sqlparse/sql.py
+@@ -18,8 +18,16 @@
+ 
+     def get_real_name(self):
+         """Returns the real name (object name) of this identifier."""
+-        # a.b
++        # a.b (or a.b.c): the object name follows the last qualification.
++        # Keep looking from the end so aliases after the qualified name are
++        # not mistaken for part of the name by _get_first_name.
+         dot_idx, _ = self.token_next_by(m=(T.Punctuation, '.'))
++        while dot_idx is not None:
++            next_dot_idx, _ = self.token_next_by(
++                m=(T.Punctuation, '.'), idx=dot_idx)
++            if next_dot_idx is None:
++                break
++            dot_idx = next_dot_idx
+         return self._get_first_name(dot_idx, real_name=True)
+ 
+     def get_alias(self):
+--- a/tests/test_grouping.py
++++ b/tests/test_grouping.py
+@@ -649,6 +649,22 @@
+     assert p.get_real_name() == 'bar'
+ 
+ 
++def test_multi_part_qualified_names():
++    for sql, expected in (
++        ('db.schema.tbl.col', 'col'),
++        ('db.schema.tbl.col AS alias', 'col'),
++        ('"db"."schema"."tbl"."col"', 'col'),
++        ('db.schema.func()', 'func'),
++        ('db.schema.*', '*'),
++    ):
++        p = sqlparse.parse(sql)[0].tokens[0]
++        assert p.get_real_name() == expected
++        assert p.get_name() == ('alias' if sql.endswith('alias') else expected)
++
++    p = sqlparse.parse('db.schema.tbl.col')[0].tokens[0]
++    assert p.get_parent_name() == 'db'
++
++
+ def test_aliased_function_without_as():
+     p = sqlparse.parse('foo() bar')[0].tokens[0]
+     assert p.get_parent_name() is None

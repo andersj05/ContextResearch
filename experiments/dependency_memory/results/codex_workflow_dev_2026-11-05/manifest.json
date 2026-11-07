@@ -1,0 +1,413 @@
+{
+  "schema": 1,
+  "frozen_utc": "2026-11-05T23:37:03.071015+00:00",
+  "kind": "five-task native-Codex development pilot",
+  "model": "gpt-5.6-luna",
+  "effort": "low",
+  "server_revision": null,
+  "seed": 2026110501,
+  "sampling_seed": null,
+  "arms": [
+    "native",
+    "context",
+    "context_group"
+  ],
+  "tasks": [
+    {
+      "repo": "more-itertools/more-itertools",
+      "pr": 1260,
+      "title": "Validate running window sizes through the index protocol",
+      "url": "https://github.com/more-itertools/more-itertools/pull/1260",
+      "created": "2026-09-08T02:30:10Z",
+      "merged": "2026-09-18T19:49:05Z",
+      "merge": "1da45ae4b61a832ed080f08a8833784aad0a9534",
+      "base": "d634820be7a23b6a85441ee67051530fb0a8a960",
+      "head": "7421d802fa4d5b67a6e215d4691db97d669e4392",
+      "body": "With `maxlen=2.5`, `running_min` and `running_max` never expire the oldest candidate and silently compute an unbounded result; `running_mean` silently uses a different window size. Integer-like objects implementing `__index__` also fail despite working with `running_median`.\n\nNormalize `maxlen` through the index protocol in these functions and in `running_statistics`, which also needs integer `Stats.size` values. Add regressions for invalid floats, index-protocol objects, and nonpositive sizes, plus a changelog entry.\n\nValidation: regressions fail before the change; all 913 unittest tests pass on CPython 3.12.14; Ruff lint and formatting pass.\n\nImplemented and locally validated with OpenAI Codex.\n\nIssue tracking: Found during source inspection; no matching open issue was identified for this fix.\n",
+      "id": "dev1",
+      "prompt": "Rolling-window operations mishandle some window sizes. With maxlen=2.5, running_min and running_max silently act like an unbounded window, and running_mean gives the wrong window behavior. Objects implementing __index__ should work consistently with running_median, including for running_statistics. Make these operations accept integer-like window sizes, reject non-integer sizes with TypeError, and reject zero or negative sizes with ValueError. Preserve unbounded behavior when maxlen is None and existing valid-window results. Add regression tests.",
+      "test_root": "tests",
+      "test_files": [
+        "tests/test_recipes.py"
+      ],
+      "selection_reason": "Multiple related functions"
+    },
+    {
+      "repo": "more-itertools/more-itertools",
+      "pr": 1270,
+      "title": "fix nonpositive item limits in constrained_batches",
+      "url": "https://github.com/more-itertools/more-itertools/pull/1270",
+      "created": "2026-09-09T17:15:33Z",
+      "merged": "2026-09-10T15:09:36Z",
+      "merge": "cd47ab22e88241688ddc45f0c9e925ea3f50329d",
+      "base": "19ddb972845ab0e5b9b7449d3fd5930781407441",
+      "head": "e581766aecd209744efdc4cebf741fd6b23c865d",
+      "body": "### issue reference\r\n\r\nno existing issue. this is a small input-validation fix found during source inspection. the repository's contribution guide allows trivial bug fixes without opening an issue first.\r\n\r\n### changes\r\n\r\n`constrained_batches(['a', 'b', 'c'], 10, max_count=0)` currently yields all three items together. negative counts are also silently ignored. reject a supplied `max_count` of zero or less with a clear `ValueError`, alongside the existing `max_size` validation.\r\n\r\n`None` still means no item-count limit. the check runs before consuming input, including when input is empty. the docstring and changelog describe the new validation.\r\n\r\n### checks and tests\r\n\r\n- the regression test failed in all four zero/negative and empty/nonempty cases before the fix and passes afterward. it also checks that rejected input remains unconsumed.\r\n- a boundary test verifies one-item batches, including empty strings.\r\n- `make all-checks` passed on macos with python 3.13.7: 915 tests run, 5 skipped, 100% line coverage, formatting, lint, stub checks, documentation build, and package checks.\r\n- `git diff --check` passed.\r\n\r\n",
+      "id": "dev2",
+      "prompt": "constrained_batches currently silently accepts max_count=0 or a negative count and can consume its input. A supplied nonpositive max_count should raise ValueError before any source item is consumed, including for empty input. None should continue to mean no item-count limit, and a limit of one should work even when items have zero length. Preserve the existing max_size and strict behavior. Add regression tests.",
+      "test_root": "tests",
+      "test_files": [
+        "tests/test_more.py"
+      ],
+      "selection_reason": "Small real bug with executable regression"
+    },
+    {
+      "repo": "pytoolz/toolz",
+      "pr": 635,
+      "title": "Fix interpose([]) raising StopIteration",
+      "url": "https://github.com/pytoolz/toolz/pull/635",
+      "created": "2026-09-18T02:46:04Z",
+      "merged": "2026-09-18T16:40:29Z",
+      "merge": "d2eba0374a452c2b18fe188b04527e22bda3548c",
+      "base": "a1e25cbd2c398b534f0736f5838e416202b0cb28",
+      "head": "22b34ec472ef02041a688b4131ab246353e21932",
+      "body": "## Summary\n- `interpose(el, [])` called `next()` on an empty concat/zip pipeline and raised `StopIteration`.\n- Catch that case and return an empty iterator; nonempty behavior unchanged.\n- Adds a regression test.\n\n## Test plan\n- [x] `pytest toolz/tests/test_itertoolz.py -k interpose`\n- [x] Manual: `list(interpose('a', [])) == []` and `list(interpose('a', [1,2,3])) == [1,'a',2,'a',3]`",
+      "id": "dev3",
+      "prompt": "Calling interpose with an empty iterable raises StopIteration instead of returning an empty iterable. Make empty inputs work while preserving the existing separator placement for one or more items and support for iterators. Add regression tests.",
+      "test_root": "toolz/tests",
+      "test_files": [
+        "toolz/tests/test_itertoolz.py"
+      ],
+      "selection_reason": "Small real bug with executable regression"
+    },
+    {
+      "repo": "pytoolz/toolz",
+      "pr": 603,
+      "title": "Raise `LookupError` in partition_all when length is invalid",
+      "url": "https://github.com/pytoolz/toolz/pull/603",
+      "created": "2025-02-07T21:26:27Z",
+      "merged": "2025-10-16T22:54:43Z",
+      "merge": "5a7e078c941c990dcaca53ac6920e5d5c0b1475f",
+      "base": "08f2604f599847272d801c7f0467451de59fa33a",
+      "head": "defe68c33ddaa2c2a9b3d4e53818a1fbe63c3f85",
+      "body": "Sometimes an iterable's `__len__` is incorrect, which can lead to bad output from `partition_all`. This change ensures `partition_all` checks for this case and raise an exception (when it previously output bad data) so the user can more easily find the invalid iterable and fix it.\r\n\r\nFixes #602. /cc @eriknw ",
+      "id": "dev4",
+      "prompt": "partition_all can emit incorrect data when a sequence reports an inaccurate __len__. Detect inconsistent reported lengths in the final partial partition and raise LookupError instead of emitting missing values or internal padding. Preserve results for normal sequences and iterators, including objects whose __eq__ raises. Add regression tests.",
+      "test_root": "toolz/tests",
+      "test_files": [
+        "toolz/tests/test_itertoolz.py"
+      ],
+      "selection_reason": "Small real bug with executable regression"
+    },
+    {
+      "repo": "mahmoud/boltons",
+      "pr": 513,
+      "title": "Fix spooled stream write compatibility and backwards text seeks",
+      "url": "https://github.com/mahmoud/boltons/pull/513",
+      "created": "2026-09-21T17:04:16Z",
+      "merged": "2026-09-23T23:55:31Z",
+      "merge": "4e5faa3d7e4008d89e0d8bf1ea87b6d9a061a16d",
+      "base": "961dcff3f42e73b245aef65e377fe82763b257bb",
+      "head": "d68651ff9e862a4ebf9dd8c3c6c286ab544d59d2",
+      "body": "## The change\n\nMake spooled streams return their write count, and let SpooledBytesIO accept buffer-protocol inputs. Wrapping the binary stream in `io.BufferedWriter` currently fails on flush because it supplies a memoryview; successful writes also return None instead of their byte or character count. The rollover calculation now uses the buffer size in bytes, including multi-byte memoryviews.\n\nA second fix corrects backwards character-relative seeks in SpooledStringIO and rejects negative absolute destinations without moving the stream. Previously a backwards seek consumed the rest of the buffer while reporting the requested earlier position. UTF-8 navigation now restarts from the beginning for backwards movement.\n\nSix write regression cases and six seek regression cases fail before their respective fixes. All 685 combined tests and module doctests pass afterward on Python 3.11.15. Coverage includes rolled and in-memory streams, Unicode character counts, BufferedWriter flushes, and rollover with a multi-byte memoryview. Documentation examples are updated for the returned values.\n\n## The backstory\n\nThis follows the utility-library investigation in #502. The bug was found through source inspection and a real BufferedWriter integration regression, rather than a production incident. The change keeps spooled streams compatible with standard I/O callers.\n\n## AI assistance\n\n- Harness/tooling: OpenAI Codex acting on behalf of rupayon123.\n- Model: GPT-6-based Codex; exact backend variant not exposed.\n- Original task excerpt: “Execute my daily GitHub contribution and maintenance workflow on my behalf. Do real, verified work, not only research, a plan, configuration changes, or a status summary.” Required reproducible, tested fixes and no duplicate patches.\n",
+      "id": "dev5",
+      "prompt": "The spooled stream classes do not fully interoperate with Python's standard I/O wrappers. Successful writes should return the byte or character count; binary streams should accept buffer-protocol inputs such as memoryview, including when BufferedWriter flushes. Rollover must use the actual number of bytes. Text streams also mishandle backward character-relative seeks and negative absolute positions: backward seeks should land on the requested character, including Unicode, and invalid negative absolute seeks should leave the current position unchanged. Preserve both in-memory and rolled-over behavior. Add regression tests.",
+      "test_root": "tests",
+      "test_files": [
+        "tests/test_ioutils.py"
+      ],
+      "selection_reason": "Class-based integration and several obligations"
+    }
+  ],
+  "schedule": [
+    {
+      "id": "dev5--native",
+      "task_id": "dev5",
+      "arm": "native",
+      "workspace": "C:\\Users\\jense\\AppData\\Local\\Temp\\contextresearch-codex-workflow-20261105\\episodes\\dev5--native",
+      "prompt_sha256": "8adf498a999ee740f86bdede5ca2f9e001bac9a89eb505ed7c900bca068b997d"
+    },
+    {
+      "id": "dev5--context",
+      "task_id": "dev5",
+      "arm": "context",
+      "workspace": "C:\\Users\\jense\\AppData\\Local\\Temp\\contextresearch-codex-workflow-20261105\\episodes\\dev5--context",
+      "prompt_sha256": "c37bc100c60892796a1ec2dec0a7cab3cf586a751fc701bdbc9a81dc6aacf1c1"
+    },
+    {
+      "id": "dev5--context_group",
+      "task_id": "dev5",
+      "arm": "context_group",
+      "workspace": "C:\\Users\\jense\\AppData\\Local\\Temp\\contextresearch-codex-workflow-20261105\\episodes\\dev5--context_group",
+      "prompt_sha256": "da1354ec8f42aeb6ff726a2e82de4e1f2bcebd6a5e9203b63f9a9a9631cabaac"
+    },
+    {
+      "id": "dev4--native",
+      "task_id": "dev4",
+      "arm": "native",
+      "workspace": "C:\\Users\\jense\\AppData\\Local\\Temp\\contextresearch-codex-workflow-20261105\\episodes\\dev4--native",
+      "prompt_sha256": "314d82f7f3521b192983fea9b644e92d95e290184cd4926df8e3800cbdd65993"
+    },
+    {
+      "id": "dev4--context_group",
+      "task_id": "dev4",
+      "arm": "context_group",
+      "workspace": "C:\\Users\\jense\\AppData\\Local\\Temp\\contextresearch-codex-workflow-20261105\\episodes\\dev4--context_group",
+      "prompt_sha256": "cd9c11f9c72b7adaef1e8cf483576b9c3efef07d30b53d2b8890ea891473b9c3"
+    },
+    {
+      "id": "dev4--context",
+      "task_id": "dev4",
+      "arm": "context",
+      "workspace": "C:\\Users\\jense\\AppData\\Local\\Temp\\contextresearch-codex-workflow-20261105\\episodes\\dev4--context",
+      "prompt_sha256": "86914b48a6c5231e0d2a965009fdccdd9e10247729f00e9c9cee06cf93a366b6"
+    },
+    {
+      "id": "dev2--context_group",
+      "task_id": "dev2",
+      "arm": "context_group",
+      "workspace": "C:\\Users\\jense\\AppData\\Local\\Temp\\contextresearch-codex-workflow-20261105\\episodes\\dev2--context_group",
+      "prompt_sha256": "c717d0c3d5cf58e265e632a4fe310a4ebf2ebeda2001237c51f7bd49c37f5f3e"
+    },
+    {
+      "id": "dev2--native",
+      "task_id": "dev2",
+      "arm": "native",
+      "workspace": "C:\\Users\\jense\\AppData\\Local\\Temp\\contextresearch-codex-workflow-20261105\\episodes\\dev2--native",
+      "prompt_sha256": "b9d6e5fd79e561176f120fcb19a2ef94e847f4a1ae218b98f00e1150e47b400c"
+    },
+    {
+      "id": "dev2--context",
+      "task_id": "dev2",
+      "arm": "context",
+      "workspace": "C:\\Users\\jense\\AppData\\Local\\Temp\\contextresearch-codex-workflow-20261105\\episodes\\dev2--context",
+      "prompt_sha256": "e6113363c6137cae45c2e7d7705538c5fff5666e937f1d89df09c26426666927"
+    },
+    {
+      "id": "dev1--context_group",
+      "task_id": "dev1",
+      "arm": "context_group",
+      "workspace": "C:\\Users\\jense\\AppData\\Local\\Temp\\contextresearch-codex-workflow-20261105\\episodes\\dev1--context_group",
+      "prompt_sha256": "807acde098f41b57fc4a5d95d3221d381e7f55fbcae624038f11cb6d842d16d9"
+    },
+    {
+      "id": "dev1--context",
+      "task_id": "dev1",
+      "arm": "context",
+      "workspace": "C:\\Users\\jense\\AppData\\Local\\Temp\\contextresearch-codex-workflow-20261105\\episodes\\dev1--context",
+      "prompt_sha256": "df769588fb6e4490c6aaa63110d7dd8f95385ad9d533ab6ef8d30258829d5446"
+    },
+    {
+      "id": "dev1--native",
+      "task_id": "dev1",
+      "arm": "native",
+      "workspace": "C:\\Users\\jense\\AppData\\Local\\Temp\\contextresearch-codex-workflow-20261105\\episodes\\dev1--native",
+      "prompt_sha256": "72b0168c64f4d784ef7677af40bb6163191957af74deae71c82f12f767e2f31a"
+    },
+    {
+      "id": "dev3--context",
+      "task_id": "dev3",
+      "arm": "context",
+      "workspace": "C:\\Users\\jense\\AppData\\Local\\Temp\\contextresearch-codex-workflow-20261105\\episodes\\dev3--context",
+      "prompt_sha256": "01ec2c39806a6d44d2706790c8e345861e388f004f605be1b38a95b45923a974"
+    },
+    {
+      "id": "dev3--context_group",
+      "task_id": "dev3",
+      "arm": "context_group",
+      "workspace": "C:\\Users\\jense\\AppData\\Local\\Temp\\contextresearch-codex-workflow-20261105\\episodes\\dev3--context_group",
+      "prompt_sha256": "aa0fde2b58d85c345aa499899e83777d2b54481a66d6fe19d0fcc58ca88ab139"
+    },
+    {
+      "id": "dev3--native",
+      "task_id": "dev3",
+      "arm": "native",
+      "workspace": "C:\\Users\\jense\\AppData\\Local\\Temp\\contextresearch-codex-workflow-20261105\\episodes\\dev3--native",
+      "prompt_sha256": "df7d82ab2aa3f5abf45bd38863b9c4d2366463273943d3bfd1ec9c69f5f8f46b"
+    }
+  ],
+  "max_episodes": 15,
+  "max_seconds_per_episode": 600,
+  "workers": 1,
+  "source_bindings": {
+    "experiments/dependency_memory/codex_workflow/__init__.py": "a45e6c0ca9315d28357703e13b098eb00a16828531e4e2e376edc658d7faadcc",
+    "experiments/dependency_memory/codex_workflow/acquire.py": "5148466fdbed41f2f21678a46c0c855cc0cf72f67f8de7362fc4e59bb755831f",
+    "experiments/dependency_memory/codex_workflow/config.py": "31e4e4a2d3d6efc217e40d2290e32025d8bc67b60f3dcccc21d7796e0167a91d",
+    "experiments/dependency_memory/codex_workflow/context_tool.py": "4b94df25172f3a804a89c6e6bc0beeb78d31a19c825a42179f49a3755b8c71f2",
+    "experiments/dependency_memory/codex_workflow/grading.py": "7a819b7af3e2cb577347481d49486d9ccc8bb1b666746f18d3a4f8369f432dbc",
+    "experiments/dependency_memory/codex_workflow/preflight.py": "18b6eb3862b626c12b6d7fec080b70aa0767163c80253b20cfa561979e3bd72a",
+    "experiments/dependency_memory/codex_workflow/PROTOCOL.md": "14295cfa82f88fac6f0351e6461780852b02d13d307f36672218c7146bd5b1fe",
+    "experiments/dependency_memory/codex_workflow/README.md": "99ee99498199b343551366fb8c4be68b0c75e6127b12e5265f2bbfcc6f64d790",
+    "experiments/dependency_memory/codex_workflow/runner.py": "a7337d8f08bab9134990baf74f4c5b198b9bc5d01660000c696f6839aab57cd7",
+    "experiments/dependency_memory/codex_workflow/tasks.json": "ed2218d249e17582a361c0d7128fa093a78489355e606ae35b7ddfdfd6ff2d6e",
+    "experiments/dependency_memory/codex_workflow/test_workflow.py": "15f203f7b41d414660443275178199ea2f32ed09d83ac370a40296fc8175e0a3",
+    "experiments/dependency_memory/codex_workflow/upstream_changes.json": "382c906fd4c81371e54d129707f73b7454153abb9553e3a81f0039c8525b4231"
+  },
+  "client": {
+    "client_version": "codex-cli 0.166.0-alpha.6",
+    "executable_sha256": "4c771af345a7f0c02aca6294008ee0f74078481020f6113641833005b5049305",
+    "model": "gpt-5.6-luna",
+    "model_catalog_entry": [
+      {
+        "id": "gpt-5.6-luna",
+        "model": "gpt-5.6-luna",
+        "upgrade": null,
+        "upgradeInfo": null,
+        "availabilityNux": null,
+        "displayName": "GPT-5.6-Luna",
+        "description": "Older fast and efficient model.",
+        "modelSpecialty": null,
+        "hidden": false,
+        "supportedReasoningEfforts": [
+          {
+            "reasoningEffort": "low",
+            "description": "Fast responses with lighter reasoning"
+          },
+          {
+            "reasoningEffort": "medium",
+            "description": "Balances speed and reasoning depth for everyday tasks"
+          },
+          {
+            "reasoningEffort": "high",
+            "description": "Greater reasoning depth for complex problems"
+          },
+          {
+            "reasoningEffort": "xhigh",
+            "description": "Extra high reasoning depth for complex problems"
+          },
+          {
+            "reasoningEffort": "max",
+            "description": "Maximum reasoning depth for the hardest problems"
+          }
+        ],
+        "defaultReasoningEffort": "medium",
+        "inputModalities": [
+          "text",
+          "image"
+        ],
+        "supportsPersonality": false,
+        "multiAgentVersion": "v1",
+        "additionalSpeedTiers": [
+          "fast"
+        ],
+        "serviceTiers": [
+          {
+            "id": "priority",
+            "name": "Fast",
+            "description": "1.5x speed, increased usage"
+          }
+        ],
+        "defaultServiceTier": null,
+        "availableAccessPrograms": {
+          "cyber": [
+            "standard"
+          ]
+        },
+        "isDefault": false
+      }
+    ],
+    "account_type": "chatgpt",
+    "requires_auth": true,
+    "server_model_revision": null,
+    "subscription_debit": null
+  },
+  "source_archives": [
+    {
+      "task_id": "dev1",
+      "url": "https://codeload.github.com/more-itertools/more-itertools/tar.gz/d634820be7a23b6a85441ee67051530fb0a8a960",
+      "path": "dev1.tar.gz",
+      "sha256": "cf5b23206ed054b912c79ea07a4ef5d023224538a2e1e657498504b7a63f91be",
+      "bytes": 148052
+    },
+    {
+      "task_id": "dev2",
+      "url": "https://codeload.github.com/more-itertools/more-itertools/tar.gz/19ddb972845ab0e5b9b7449d3fd5930781407441",
+      "path": "dev2.tar.gz",
+      "sha256": "95bc86457eb6c11de5865584d9dbd8b69cf7003cb49a3640555e458ef47fb835",
+      "bytes": 146590
+    },
+    {
+      "task_id": "dev3",
+      "url": "https://codeload.github.com/pytoolz/toolz/tar.gz/a1e25cbd2c398b534f0736f5838e416202b0cb28",
+      "path": "dev3.tar.gz",
+      "sha256": "4d737b81b7feff794add1fa21ad8068332f592a4ae6fdbee06ba9f814f13f52b",
+      "bytes": 78922
+    },
+    {
+      "task_id": "dev4",
+      "url": "https://codeload.github.com/pytoolz/toolz/tar.gz/08f2604f599847272d801c7f0467451de59fa33a",
+      "path": "dev4.tar.gz",
+      "sha256": "89dc943c8f84ecfad57e539bbad0a860c748a090fc1a183eb7452eacfead15eb",
+      "bytes": 95316
+    },
+    {
+      "task_id": "dev5",
+      "url": "https://codeload.github.com/mahmoud/boltons/tar.gz/961dcff3f42e73b245aef65e377fe82763b257bb",
+      "path": "dev5.tar.gz",
+      "sha256": "f76efdefb1cd681b2e995d4f435196c279306d9bd4bf78d2f09c39eb9828882b",
+      "bytes": 265434
+    }
+  ],
+  "reference_files": [
+    {
+      "task_id": "dev1",
+      "path": "dev1/more_itertools/recipes.py",
+      "url": "https://raw.githubusercontent.com/more-itertools/more-itertools/7421d802fa4d5b67a6e215d4691db97d669e4392/more_itertools/recipes.py",
+      "sha256": "ea9ac19767d3949d72bd0fc24f51aff33f24a693201b5d8e595a0d58ef8f4b1c",
+      "bytes": 46585
+    },
+    {
+      "task_id": "dev1",
+      "path": "dev1/tests/test_recipes.py",
+      "url": "https://raw.githubusercontent.com/more-itertools/more-itertools/7421d802fa4d5b67a6e215d4691db97d669e4392/tests/test_recipes.py",
+      "sha256": "3bd29d44e99492ea8d720593fa0778b35edd933321de18dc6ebf8f24192a6dc4",
+      "bytes": 58008
+    },
+    {
+      "task_id": "dev2",
+      "path": "dev2/more_itertools/more.py",
+      "url": "https://raw.githubusercontent.com/more-itertools/more-itertools/e581766aecd209744efdc4cebf741fd6b23c865d/more_itertools/more.py",
+      "sha256": "660aa64c4c42429b8b6f6f042f6abfdbfdbbadd47195535d8c9b384f6d40f301",
+      "bytes": 174734
+    },
+    {
+      "task_id": "dev2",
+      "path": "dev2/tests/test_more.py",
+      "url": "https://raw.githubusercontent.com/more-itertools/more-itertools/e581766aecd209744efdc4cebf741fd6b23c865d/tests/test_more.py",
+      "sha256": "715705e2805c4426d7d08a7be75fcde1d9a45b1040999c5d9128cec8f315354c",
+      "bytes": 249317
+    },
+    {
+      "task_id": "dev3",
+      "path": "dev3/toolz/itertoolz.py",
+      "url": "https://raw.githubusercontent.com/pytoolz/toolz/22b34ec472ef02041a688b4131ab246353e21932/toolz/itertoolz.py",
+      "sha256": "93e4d79bc7c6d68250657846454303ba95c0694c9ef165cb7a8e0bdf150711c6",
+      "bytes": 27800
+    },
+    {
+      "task_id": "dev3",
+      "path": "dev3/toolz/tests/test_itertoolz.py",
+      "url": "https://raw.githubusercontent.com/pytoolz/toolz/22b34ec472ef02041a688b4131ab246353e21932/toolz/tests/test_itertoolz.py",
+      "sha256": "08f9e2a205946918e053da0815a86abdca76863b6212a0a7e033c6174130e0b6",
+      "bytes": 19698
+    },
+    {
+      "task_id": "dev4",
+      "path": "dev4/toolz/itertoolz.py",
+      "url": "https://raw.githubusercontent.com/pytoolz/toolz/defe68c33ddaa2c2a9b3d4e53818a1fbe63c3f85/toolz/itertoolz.py",
+      "sha256": "a703a14f11c5debf4b875cecb24d1b5c3dd8f98e48faca5d3063c5ad84b26ebc",
+      "bytes": 27839
+    },
+    {
+      "task_id": "dev4",
+      "path": "dev4/toolz/tests/test_itertoolz.py",
+      "url": "https://raw.githubusercontent.com/pytoolz/toolz/defe68c33ddaa2c2a9b3d4e53818a1fbe63c3f85/toolz/tests/test_itertoolz.py",
+      "sha256": "749f15ef03f38b0d936309fc0705f716364387fd9279d2c85a7084b6923b00d7",
+      "bytes": 19635
+    },
+    {
+      "task_id": "dev5",
+      "path": "dev5/boltons/ioutils.py",
+      "url": "https://raw.githubusercontent.com/mahmoud/boltons/d68651ff9e862a4ebf9dd8c3c6c286ab544d59d2/boltons/ioutils.py",
+      "sha256": "e4e73aaeb038bc240f687e8390c60f471a6b5b673a534c54cb9c9af101b995d2",
+      "bytes": 18247
+    },
+    {
+      "task_id": "dev5",
+      "path": "dev5/tests/test_ioutils.py",
+      "url": "https://raw.githubusercontent.com/mahmoud/boltons/d68651ff9e862a4ebf9dd8c3c6c286ab544d59d2/tests/test_ioutils.py",
+      "sha256": "cc9b6dec8438ad98ffea457c730152d9f60135d1235f03dbb4e94bf4b6b9121f",
+      "bytes": 22657
+    }
+  ]
+}

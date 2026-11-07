@@ -18,15 +18,30 @@ It is a self-contained HTML snapshot as of October 9, 2026.
    searchable study reports, paired math repair comparisons, and recorded model-output replay.
    Start with `./scripts/start_context_lab.ps1` from PowerShell.
 
+For the October 23 grouped-repair result, run
+`python scripts/export_grouped_repair_report.py --serve` and open the printed
+localhost URL. This builds a plain-language report with the three-method token
+comparison, step-by-step recorded replays, and all 20 jobs. The standalone
+`build/grouped-repair-report/index.html` also opens directly in a browser.
+Building or replaying the report makes no model calls.
+
 For research agents, read [AGENTS.md](AGENTS.md), then the three entry points above.
 Load the selected summary and its primary evidence before making a claim. The
 171-paper inherited library is available for targeted retrieval, not required context.
 
 ## Current evidence
 
-The scientific checkpoint is October 2, 2026: C75, living draft v0.42. The local
+The scientific checkpoint is November 6, 2026: C78, living draft v0.45. The local
 theory includes the exact four-bit chain optimum **9/32**, the full asymptotic
-rate curve, and finite coding constructions. Model studies contain useful failure
+rate curve, finite coding constructions, and an exact restricted
+[codebase inspection experiment](research/CODEBASE_POLICY_FINDINGS_2026-11-06.md).
+A fresh [24-episode native coding comparison](research/CONTEXT_CONTROLLER_FINDINGS_2026-11-06.md)
+finds no adaptive-controller gain: 5/8 passing tasks versus 6/8 for the current
+reader, with more total reported tokens and time. The later
+[32-episode fine-view comparison](research/CONTEXT_CONTROLLER_V2_FINDINGS_2026-11-06.md)
+has 13/16 passing saved patches in each arm. Every quality-arm read bypasses the
+new optimizer; one timeout leaves incomplete usage accounting. All 32 patches
+independently replay, but no practical gain is established. Model studies contain useful failure
 observations and strong direct-retention/recovery controls. **Practical improvement
 over deployed or native compaction remains unestablished.** External proof and
 priority review remain open. See [status](docs/STATUS.md) for the current scope;

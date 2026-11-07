@@ -1,0 +1,156 @@
+{
+  "dev1": [
+    {
+      "sha": "56f861481dd4f732546cbcb7a83bd54b1a21b11d",
+      "filename": "docs/versions.rst",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 0,
+      "changes": 1,
+      "blob_url": "https://github.com/more-itertools/more-itertools/blob/7421d802fa4d5b67a6e215d4691db97d669e4392/docs%2Fversions.rst",
+      "raw_url": "https://github.com/more-itertools/more-itertools/raw/7421d802fa4d5b67a6e215d4691db97d669e4392/docs%2Fversions.rst",
+      "contents_url": "https://api.github.com/repos/more-itertools/more-itertools/contents/docs%2Fversions.rst?ref=7421d802fa4d5b67a6e215d4691db97d669e4392",
+      "patch": "@@ -9,6 +9,7 @@ Unreleased\n ----------\n \n * Changes to existing functions:\n+    * :func:`running_min`, :func:`running_max`, :func:`running_mean`, and :func:`running_statistics` now consistently validate *maxlen* as an integer and support the index protocol.\n     * :func:`numeric_range` now preserves its original values and length when reversed, including floating-point ranges and ranges near datetime limits.\n     * :func:`constrained_batches` now raises ``ValueError`` for a nonpositive *max_count*.\n     * :func:`iter_index` was fixed to accept negative *start* and *stop* with general iterables (thanks to gaoflow)"
+    },
+    {
+      "sha": "d39d8cf8f4ff052f99f9f3634c27484c3759f350",
+      "filename": "more_itertools/recipes.py",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 0,
+      "changes": 6,
+      "blob_url": "https://github.com/more-itertools/more-itertools/blob/7421d802fa4d5b67a6e215d4691db97d669e4392/more_itertools%2Frecipes.py",
+      "raw_url": "https://github.com/more-itertools/more-itertools/raw/7421d802fa4d5b67a6e215d4691db97d669e4392/more_itertools%2Frecipes.py",
+      "contents_url": "https://api.github.com/repos/more-itertools/more-itertools/contents/more_itertools%2Frecipes.py?ref=7421d802fa4d5b67a6e215d4691db97d669e4392",
+      "patch": "@@ -1470,6 +1470,7 @@ def running_mean(iterable, *, maxlen=None):\n     if maxlen is None:\n         return map(truediv, accumulate(iterator), count(1))\n \n+    maxlen = _index(maxlen)\n     if maxlen <= 0:\n         raise ValueError('Window size should be positive')\n \n@@ -1515,6 +1516,7 @@ def running_min(iterable, *, maxlen=None):\n     if maxlen is None:\n         return accumulate(iterator, func=min)\n \n+    maxlen = _index(maxlen)\n     if maxlen <= 0:\n         raise ValueError('Window size should be positive')\n \n@@ -1560,6 +1562,7 @@ def running_max(iterable, *, maxlen=None):\n     if maxlen is None:\n         return accumulate(iterator, func=max)\n \n+    maxlen = _index(maxlen)\n     if maxlen <= 0:\n         raise ValueError('Window size should be positive')\n \n@@ -1589,6 +1592,9 @@ def running_statistics(iterable, *, maxlen=None):\n     but not complex numbers which are unorderable.\n     \"\"\"\n \n+    if maxlen is not None:\n+        maxlen = _index(maxlen)\n+\n     # fmt: off\n     t0, t1, t2, t3 = tee(iterable, 4)\n     return map("
+    },
+    {
+      "sha": "f3d065a3b43c1716b2317b5208eff5876570f4b9",
+      "filename": "tests/test_recipes.py",
+      "status": "modified",
+      "additions": 47,
+      "deletions": 0,
+      "changes": 47,
+      "blob_url": "https://github.com/more-itertools/more-itertools/blob/7421d802fa4d5b67a6e215d4691db97d669e4392/tests%2Ftest_recipes.py",
+      "raw_url": "https://github.com/more-itertools/more-itertools/raw/7421d802fa4d5b67a6e215d4691db97d669e4392/tests%2Ftest_recipes.py",
+      "contents_url": "https://api.github.com/repos/more-itertools/more-itertools/contents/tests%2Ftest_recipes.py?ref=7421d802fa4d5b67a6e215d4691db97d669e4392",
+      "patch": "@@ -1709,3 +1709,50 @@ def test_error_cases(self):\n             list(\n                 running_median(['abc', 'def', 'ghi'])\n             )  # Input type that doesn't support division\n+\n+\n+class RunningWindowSizeTests(TestCase):\n+    functions = (\n+        mi.running_min,\n+        mi.running_max,\n+        mi.running_mean,\n+        mi.running_statistics,\n+    )\n+\n+    def test_noninteger_window(self):\n+        for function in self.functions:\n+            for maxlen in (2.5, 2.0, float('nan'), float('inf')):\n+                with self.subTest(function=function, maxlen=maxlen):\n+                    with self.assertRaises(TypeError):\n+                        list(function([1, 2, 3, 4], maxlen=maxlen))\n+\n+    def test_index_protocol(self):\n+        class WindowSize:\n+            def __index__(self):\n+                return 2\n+\n+        for function in self.functions:\n+            with self.subTest(function=function):\n+                expected = list(function([1, 2, 3, 4], maxlen=2))\n+                actual = list(function([1, 2, 3, 4], maxlen=WindowSize()))\n+                self.assertEqual(actual, expected)\n+        self.assertTrue(\n+            all(\n+                isinstance(stats.size, int)\n+                for stats in mi.running_statistics(\n+                    [1, 2, 3], maxlen=WindowSize()\n+                )\n+            )\n+        )\n+\n+    def test_nonpositive_index(self):\n+        class WindowSize:\n+            def __index__(self):\n+                return -1\n+\n+        for function in self.functions:\n+            with (\n+                self.subTest(function=function),\n+                self.assertRaises(ValueError),\n+            ):\n+                list(function([1, 2, 3], maxlen=WindowSize()))"
+    }
+  ],
+  "dev2": [
+    {
+      "sha": "2681798130b59028ff806177f1cba4285d29aed6",
+      "filename": "docs/versions.rst",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 0,
+      "changes": 1,
+      "blob_url": "https://github.com/more-itertools/more-itertools/blob/e581766aecd209744efdc4cebf741fd6b23c865d/docs%2Fversions.rst",
+      "raw_url": "https://github.com/more-itertools/more-itertools/raw/e581766aecd209744efdc4cebf741fd6b23c865d/docs%2Fversions.rst",
+      "contents_url": "https://api.github.com/repos/more-itertools/more-itertools/contents/docs%2Fversions.rst?ref=e581766aecd209744efdc4cebf741fd6b23c865d",
+      "patch": "@@ -9,6 +9,7 @@ Unreleased\n ----------\n \n * Changes to existing functions:\n+    * :func:`constrained_batches` now raises ``ValueError`` for a nonpositive *max_count*.\n     * :func:`iter_index` was fixed to accept negative *start* and *stop* with general iterables (thanks to gaoflow)\n     * :func:`split_before`, :func:`split_after`, and :func:`split_when` no longer yield an empty list for an empty *iterable* when *maxsplit* is ``0``\n "
+    },
+    {
+      "sha": "d435c2ece11f9d1374b692ddb51bd9642da85a3e",
+      "filename": "more_itertools/more.py",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 1,
+      "changes": 4,
+      "blob_url": "https://github.com/more-itertools/more-itertools/blob/e581766aecd209744efdc4cebf741fd6b23c865d/more_itertools%2Fmore.py",
+      "raw_url": "https://github.com/more-itertools/more-itertools/raw/e581766aecd209744efdc4cebf741fd6b23c865d/more_itertools%2Fmore.py",
+      "contents_url": "https://api.github.com/repos/more-itertools/more-itertools/contents/more_itertools%2Fmore.py?ref=e581766aecd209744efdc4cebf741fd6b23c865d",
+      "patch": "@@ -4938,7 +4938,7 @@ def constrained_batches(\n     [(b'12345', b'123'), (b'12345678', b'1', b'1'), (b'12', b'1')]\n \n     If a *max_count* is supplied, the number of items per batch is also\n-    limited:\n+    limited. It must be greater than zero:\n \n     >>> iterable = [b'12345', b'123', b'12345678', b'1', b'1', b'12', b'1']\n     >>> list(constrained_batches(iterable, 10, max_count = 2))\n@@ -4952,6 +4952,8 @@ def constrained_batches(\n     \"\"\"\n     if max_size <= 0:\n         raise ValueError('maximum size must be greater than zero')\n+    if max_count is not None and max_count <= 0:\n+        raise ValueError('maximum count must be greater than zero')\n \n     batch = []\n     batch_size = 0"
+    },
+    {
+      "sha": "cc412ff481fc8e4382cd95ba8ab0b2edb7912180",
+      "filename": "tests/test_more.py",
+      "status": "modified",
+      "additions": 17,
+      "deletions": 0,
+      "changes": 17,
+      "blob_url": "https://github.com/more-itertools/more-itertools/blob/e581766aecd209744efdc4cebf741fd6b23c865d/tests%2Ftest_more.py",
+      "raw_url": "https://github.com/more-itertools/more-itertools/raw/e581766aecd209744efdc4cebf741fd6b23c865d/tests%2Ftest_more.py",
+      "contents_url": "https://api.github.com/repos/more-itertools/more-itertools/contents/tests%2Ftest_more.py?ref=e581766aecd209744efdc4cebf741fd6b23c865d",
+      "patch": "@@ -6117,6 +6117,23 @@ def test_max_count(self):\n         expected = [('1', '1'), ('12345678',), ('12345', '12345')]\n         self.assertEqual(actual, expected)\n \n+    def test_max_count_one(self):\n+        self.assertEqual(\n+            list(mi.constrained_batches(['', 'a', ''], 10, max_count=1)),\n+            [('',), ('a',), ('',)],\n+        )\n+\n+    def test_nonpositive_max_count(self):\n+        for max_count in (0, -1):\n+            for items in ([], ['a', 'b']):\n+                with self.subTest(max_count=max_count, items=items):\n+                    source = iter(items)\n+                    with self.assertRaisesRegex(\n+                        ValueError, 'maximum count must be greater than zero'\n+                    ):\n+                        list(mi.constrained_batches(source, 10, max_count))\n+                    self.assertEqual(list(source), items)\n+\n     def test_strict(self):\n         iterable = ['1', '123456789', '1']\n         size = 8"
+    }
+  ],
+  "dev3": [
+    {
+      "sha": "05c36cca8ca1ebf242486ec4a3fbd578c6b3009a",
+      "filename": "toolz/itertoolz.py",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 1,
+      "changes": 7,
+      "blob_url": "https://github.com/pytoolz/toolz/blob/22b34ec472ef02041a688b4131ab246353e21932/toolz%2Fitertoolz.py",
+      "raw_url": "https://github.com/pytoolz/toolz/raw/22b34ec472ef02041a688b4131ab246353e21932/toolz%2Fitertoolz.py",
+      "contents_url": "https://api.github.com/repos/pytoolz/toolz/contents/toolz%2Fitertoolz.py?ref=22b34ec472ef02041a688b4131ab246353e21932",
+      "patch": "@@ -522,9 +522,14 @@ def interpose(el, seq):\n \n     >>> list(interpose(\"a\", [1, 2, 3]))\n     [1, 'a', 2, 'a', 3]\n+    >>> list(interpose(\"a\", []))\n+    []\n     \"\"\"\n     inposed = concat(zip(itertools.repeat(el), seq))\n-    next(inposed)\n+    try:\n+        next(inposed)\n+    except StopIteration:\n+        return iter([])\n     return inposed\n \n "
+    },
+    {
+      "sha": "3edda8286d24e1b108caf044631ffe0383a96029",
+      "filename": "toolz/tests/test_itertoolz.py",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 0,
+      "changes": 4,
+      "blob_url": "https://github.com/pytoolz/toolz/blob/22b34ec472ef02041a688b4131ab246353e21932/toolz%2Ftests%2Ftest_itertoolz.py",
+      "raw_url": "https://github.com/pytoolz/toolz/raw/22b34ec472ef02041a688b4131ab246353e21932/toolz%2Ftests%2Ftest_itertoolz.py",
+      "contents_url": "https://api.github.com/repos/pytoolz/toolz/contents/toolz%2Ftests%2Ftest_itertoolz.py?ref=22b34ec472ef02041a688b4131ab246353e21932",
+      "patch": "@@ -255,6 +255,10 @@ def test_interpose():\n     assert list(interpose('.', ['a', 'b', 'c'])) == ['a', '.', 'b', '.', 'c']\n \n \n+\n+def test_interpose_empty():\n+    assert list(interpose(\"a\", [])) == []\n+\n def test_frequencies():\n     assert (frequencies([\"cat\", \"pig\", \"cat\", \"eel\",\n                         \"pig\", \"dog\", \"dog\", \"dog\"]) =="
+    }
+  ],
+  "dev4": [
+    {
+      "sha": "1115ac4e385daead30826c1e95c202b6042f22b8",
+      "filename": "toolz/itertoolz.py",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 1,
+      "changes": 7,
+      "blob_url": "https://github.com/pytoolz/toolz/blob/defe68c33ddaa2c2a9b3d4e53818a1fbe63c3f85/toolz%2Fitertoolz.py",
+      "raw_url": "https://github.com/pytoolz/toolz/raw/defe68c33ddaa2c2a9b3d4e53818a1fbe63c3f85/toolz%2Fitertoolz.py",
+      "contents_url": "https://api.github.com/repos/pytoolz/toolz/contents/toolz%2Fitertoolz.py?ref=defe68c33ddaa2c2a9b3d4e53818a1fbe63c3f85",
+      "patch": "@@ -732,7 +732,12 @@ def partition_all(n, seq):\n         try:\n             # If seq defines __len__, then\n             # we can quickly calculate where no_pad starts\n-            yield prev[:len(seq) % n]\n+            end = len(seq) % n\n+            if prev[end - 1] is no_pad or prev[end] is not no_pad:\n+                raise LookupError(\n+                    'The sequence passed to `parition_all` has invalid length'\n+                )\n+            yield prev[:end]\n         except TypeError:\n             # Get first index of no_pad without using .index()\n             # https://github.com/pytoolz/toolz/issues/387"
+    },
+    {
+      "sha": "b0da58a971f532e68212097f2bb8aaf1a6da5359",
+      "filename": "toolz/tests/test_itertoolz.py",
+      "status": "modified",
+      "additions": 14,
+      "deletions": 0,
+      "changes": 14,
+      "blob_url": "https://github.com/pytoolz/toolz/blob/defe68c33ddaa2c2a9b3d4e53818a1fbe63c3f85/toolz%2Ftests%2Ftest_itertoolz.py",
+      "raw_url": "https://github.com/pytoolz/toolz/raw/defe68c33ddaa2c2a9b3d4e53818a1fbe63c3f85/toolz%2Ftests%2Ftest_itertoolz.py",
+      "contents_url": "https://api.github.com/repos/pytoolz/toolz/contents/toolz%2Ftests%2Ftest_itertoolz.py?ref=defe68c33ddaa2c2a9b3d4e53818a1fbe63c3f85",
+      "patch": "@@ -355,6 +355,20 @@ def __eq__(self, other):\n     assert list(partition_all(4, [obj]*7)) == result\n     assert list(partition_all(4, iter([obj]*7))) == result\n \n+    # Test invalid __len__: https://github.com/pytoolz/toolz/issues/602\n+    class ListWithBadLength(list):\n+        def __init__(self, contents, off_by=1):\n+            self.off_by = off_by\n+            super().__init__(contents)\n+\n+        def __len__(self):\n+            return super().__len__() + self.off_by\n+\n+    too_long_list = ListWithBadLength([1, 2], off_by=+1)\n+    assert raises(LookupError, lambda: list(partition_all(5, too_long_list)))\n+    too_short_list = ListWithBadLength([1, 2], off_by=-1)\n+    assert raises(LookupError, lambda: list(partition_all(5, too_short_list)))\n+\n \n def test_count():\n     assert count((1, 2, 3)) == 3"
+    }
+  ],
+  "dev5": [
+    {
+      "sha": "76afdec094440c01613160217fa6ec1503835ea9",
+      "filename": "boltons/ioutils.py",
+      "status": "modified",
+      "additions": 21,
+      "deletions": 16,
+      "changes": 37,
+      "blob_url": "https://github.com/mahmoud/boltons/blob/d68651ff9e862a4ebf9dd8c3c6c286ab544d59d2/boltons%2Fioutils.py",
+      "raw_url": "https://github.com/mahmoud/boltons/raw/d68651ff9e862a4ebf9dd8c3c6c286ab544d59d2/boltons%2Fioutils.py",
+      "contents_url": "https://api.github.com/repos/mahmoud/boltons/contents/boltons%2Fioutils.py?ref=d68651ff9e862a4ebf9dd8c3c6c286ab544d59d2",
+      "patch": "@@ -280,16 +280,16 @@ def __del__(self):\n \n class SpooledBytesIO(SpooledIOBase):\n     \"\"\"\n-    SpooledBytesIO is a spooled file-like-object that only accepts bytes. On\n-    Python 2.x this means the 'str' type; on Python 3.x this means the 'bytes'\n-    type. Bytes are written in and retrieved exactly as given, but it will\n-    raise TypeErrors if something other than bytes are written.\n+    SpooledBytesIO is a spooled file-like object accepting bytes-like objects,\n+    including bytes, bytearray, and memoryview. Writes return the number of\n+    bytes written. Bytes are retrieved exactly as given; writing text raises\n+    TypeError.\n \n     Example::\n \n         >>> from boltons import ioutils\n         >>> with ioutils.SpooledBytesIO() as f:\n-        ...     f.write(b\"Happy IO\")\n+        ...     _ = f.write(b\"Happy IO\")\n         ...     _ = f.seek(0)\n         ...     isinstance(f.getvalue(), bytes)\n         True\n@@ -301,14 +301,10 @@ def read(self, n=-1):\n \n     def write(self, s):\n         self._checkClosed()\n-        if not isinstance(s, bytes):\n-            raise TypeError(\"bytes expected, got {}\".format(\n-                type(s).__name__\n-            ))\n-\n-        if self.tell() + len(s) >= self._max_size:\n-            self.rollover()\n-        self.buffer.write(s)\n+        with memoryview(s) as view:\n+            if self.tell() + view.nbytes >= self._max_size:\n+                self.rollover()\n+            return self.buffer.write(view)\n \n     def seek(self, pos, mode=0):\n         self._checkClosed()\n@@ -376,7 +372,7 @@ class SpooledStringIO(SpooledIOBase):\n \n         >>> from boltons import ioutils\n         >>> with ioutils.SpooledStringIO() as f:\n-        ...     f.write(u\"\\u2014 Hey, an emdash!\")\n+        ...     _ = f.write(u\"\\u2014 Hey, an emdash!\")\n         ...     _ = f.seek(0)\n         ...     isinstance(f.read(), str)\n         True\n@@ -403,6 +399,7 @@ def write(self, s):\n             self.rollover()\n         self.buffer.write(s.encode('utf-8'))\n         self._tell = current_pos + len(s)\n+        return len(s)\n \n     def _traverse_codepoints(self, current_position, n):\n         \"\"\"Traverse from current position to the right n codepoints\"\"\"\n@@ -435,14 +432,22 @@ def seek(self, pos, mode=0):\n         self._checkClosed()\n         # Seek to position from the start of the file\n         if mode == os.SEEK_SET:\n+            if pos < 0:\n+                raise ValueError(\"negative seek position\")\n             self.buffer.seek(0)\n             self._traverse_codepoints(0, pos)\n             self._tell = pos\n         # Seek to new position relative to current position\n         elif mode == os.SEEK_CUR:\n             start_pos = self.tell()\n-            self._traverse_codepoints(self.tell(), pos)\n-            self._tell = start_pos + pos\n+            destination = start_pos + pos\n+            if destination < 0:\n+                raise ValueError(\"negative seek position\")\n+            if pos < 0:\n+                # UTF-8 offsets count characters, so traverse from the start.\n+                return self.seek(destination)\n+            self._traverse_codepoints(start_pos, pos)\n+            self._tell = destination\n         elif mode == os.SEEK_END:\n             self.buffer.seek(0)\n             dest_position = self.len - pos"
+    },
+    {
+      "sha": "f81fdd387a68e4372be4e48dd864c5607c76c0e7",
+      "filename": "tests/test_ioutils.py",
+      "status": "modified",
+      "additions": 70,
+      "deletions": 0,
+      "changes": 70,
+      "blob_url": "https://github.com/mahmoud/boltons/blob/d68651ff9e862a4ebf9dd8c3c6c286ab544d59d2/tests%2Ftest_ioutils.py",
+      "raw_url": "https://github.com/mahmoud/boltons/raw/d68651ff9e862a4ebf9dd8c3c6c286ab544d59d2/tests%2Ftest_ioutils.py",
+      "contents_url": "https://api.github.com/repos/mahmoud/boltons/contents/tests%2Ftest_ioutils.py?ref=d68651ff9e862a4ebf9dd8c3c6c286ab544d59d2",
+      "patch": "@@ -281,6 +281,40 @@ def test_flush_after_rollover(self):\n         self.spooled_flo.rollover()\n         self.assertIsNone(self.spooled_flo.flush())\n \n+    def test_write_returns_byte_count(self):\n+        for rolled in (False, True):\n+            with self.subTest(rolled=rolled):\n+                with ioutils.SpooledBytesIO() as stream:\n+                    if rolled:\n+                        stream.rollover()\n+                    self.assertEqual(stream.write(b'abc'), 3)\n+                    self.assertEqual(stream.write(b''), 0)\n+                    self.assertEqual(stream.getvalue(), b'abc')\n+\n+    def test_buffered_writer_flush(self):\n+        for rolled in (False, True):\n+            with self.subTest(rolled=rolled):\n+                stream = ioutils.SpooledBytesIO()\n+                if rolled:\n+                    stream.rollover()\n+                writer = io.BufferedWriter(stream)\n+                try:\n+                    writer.write(b'payload')\n+                    writer.flush()\n+                    self.assertEqual(stream.getvalue(), b'payload')\n+                finally:\n+                    try:\n+                        writer.close()\n+                    except BlockingIOError:\n+                        stream.close()\n+\n+    def test_buffer_write_rollover_uses_byte_count(self):\n+        with ioutils.SpooledBytesIO(max_size=4) as stream:\n+            with memoryview(bytearray(b'abcd')).cast('I') as view:\n+                self.assertEqual(stream.write(view), 4)\n+            self.assertTrue(stream._rolled)\n+            self.assertEqual(stream.getvalue(), b'abcd')\n+\n     def test_zip_compat(self):\n         \"\"\"Make sure object is compatible with ZipFile library\"\"\"\n         self.spooled_flo.seek(0)\n@@ -357,6 +391,42 @@ def test_invalid_type(self):\n         \"\"\"Ensure TypeError raised when writing bytes to SpooledStringIO\"\"\"\n         self.assertRaises(TypeError, self.spooled_flo.write, b\"hi\")\n \n+    def test_write_returns_character_count(self):\n+        for rolled in (False, True):\n+            with self.subTest(rolled=rolled):\n+                with ioutils.SpooledStringIO() as stream:\n+                    if rolled:\n+                        stream.rollover()\n+                    self.assertEqual(stream.write('a\\u2603b'), 3)\n+                    self.assertEqual(stream.write(''), 0)\n+                    self.assertEqual(stream.getvalue(), 'a\\u2603b')\n+\n+    def test_relative_backwards_seek_uses_character_position(self):\n+        for rolled in (False, True):\n+            with self.subTest(rolled=rolled):\n+                with ioutils.SpooledStringIO() as stream:\n+                    stream.write('a\\u2603bc')\n+                    if rolled:\n+                        stream.rollover()\n+                    stream.seek(3)\n+                    self.assertEqual(stream.seek(-2, os.SEEK_CUR), 1)\n+                    self.assertEqual(stream.read(2), '\\u2603b')\n+                    self.assertEqual(stream.tell(), 3)\n+\n+    def test_negative_destination_rejected_without_moving(self):\n+        for rolled in (False, True):\n+            for offset, whence in ((-1, os.SEEK_SET), (-3, os.SEEK_CUR)):\n+                with self.subTest(rolled=rolled, offset=offset, whence=whence):\n+                    with ioutils.SpooledStringIO() as stream:\n+                        stream.write('a\\u2603bc')\n+                        if rolled:\n+                            stream.rollover()\n+                        stream.seek(2)\n+                        with self.assertRaises(ValueError):\n+                            stream.seek(offset, whence)\n+                        self.assertEqual(stream.tell(), 2)\n+                        self.assertEqual(stream.read(), 'bc')\n+\n     def test_tell_codepoints(self):\n         \"\"\"Verify tell() returns codepoint position, not bytes position\"\"\"\n         self.spooled_flo.write(self.test_str)"
+    }
+  ]
+}

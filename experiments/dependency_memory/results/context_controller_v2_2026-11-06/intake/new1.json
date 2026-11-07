@@ -1,0 +1,21 @@
+{
+  "source": "Connected GitHub fetch_pr and list_pr_changed_filenames",
+  "repository": "pypa/packaging",
+  "url": "https://github.com/pypa/packaging/pull/1436",
+  "number": 1436,
+  "title": "fix: pylock filenames with mixed Windows path separators",
+  "body": "Windows paths can contain both separator styles: for example, `ntpath.join(\"dist/files\", \"example-1.0-py3-none-any.whl\")` produces `dist/files\\example-1.0-py3-none-any.whl`. When a wheel or sdist has no explicit `name`, `_path_name` currently stops after splitting on `/`, leaving `files\\` in the filename. `Pylock.from_dict` then rejects the distribution.\n\nExtract the final component across both separators. The regression tests cover wheels and sdists, relative and drive-qualified paths, and both separator orders. They also check that serialization preserves the original path.\n\nThe [pylock path specification](https://packaging.python.org/en/latest/specifications/pylock-toml/#packages-archive-path), also referenced by the wheel and sdist path fields, permits native paths; using POSIX separators is optional for portability. This fixes filename extraction for valid Windows paths without changing stored paths or artifact-name precedence.\n\nValidation on Windows with Python 3.12:\n\n- Before the fix, four new cases fail and four controls pass.\n- `pytest tests/test_pylock.py tests/test_pylock_select.py -q`: 105 passed.\n- `coverage run -m pytest`: 62,453 passed, 1 Linux-only skip, 427 property tests deselected by the project's default configuration; 100% statement and branch coverage.\n- `nox -s docs`: HTML and LaTeX source builds pass, along with all 418 doctests.\n- `uv build` and `twine check --strict`: wheel and sdist pass.\n- `pre-commit run --all-files`: all hooks pass except mypy's existing Windows-only `os.confstr` error in `_manylinux.py:98`, reproduced on clean upstream `4a920d6`. Running the pinned mypy with `--platform linux` over the same 73 Python files passes.\n\nAI assistance: implemented and tested with OpenAI Codex; independently reviewed by a second Codex agent.\n",
+  "base_sha": "4a920d632a0e81ef2b06dc94d9048eee9e569c8d",
+  "head_sha": "69ddc3fe0afe8f69a97f3a5c148c0f01fb4c6403",
+  "merge_commit_sha": "fa52d7237a74effdadd4ad2627d4ca413234cac2",
+  "created_at": "2026-10-03T10:59:11Z",
+  "merged_at": "2026-10-07T14:40:21Z",
+  "diff": "@@ -252,12 +252,7 @@ def _path_name(path: str | None) -> str | None:\n         return None\n     # If the path is relative it MAY use POSIX-style path separators explicitly\n     # for portability\n-    if \"/\" in path:\n-        return path.rsplit(\"/\", 1)[-1]\n-    elif \"\\\\\" in path:\n-        return path.rsplit(\"\\\\\", 1)[-1]\n-    else:\n-        return path\n+    return path.rsplit(\"/\", 1)[-1].rsplit(\"\\\\\", 1)[-1]\n \n \n def _url_name(url: str | None) -> str | None:\n@@ -453,6 +453,34 @@ def test_dist_filename(\n     assert dist.filename == expected_filename\n \n \n+@pytest.mark.parametrize(\n+    \"directory\", [\"dist/files\\\\\", \"dist\\\\files/\", \"C:/dist\\\\\", \"C:\\\\dist/\"]\n+)\n+@pytest.mark.parametrize(\n+    (\"kind\", \"filename\"),\n+    [(\"sdist\", \"example-1.0.tar.gz\"), (\"wheels\", \"example-1.0-py3-none-any.whl\")],\n+)\n+def test_pylock_mixed_path_separators(directory: str, kind: str, filename: str) -> None:\n+    artifact = {\"path\": directory + filename, \"hashes\": {\"sha256\": \"f\" * 64}}\n+    data = {\n+        \"lock-version\": \"1.0\",\n+        \"created-by\": \"pip\",\n+        \"packages\": [\n+            {\n+                \"name\": \"example\",\n+                \"version\": \"1.0\",\n+                kind: [artifact] if kind == \"wheels\" else artifact,\n+            }\n+        ],\n+    }\n+    pylock = Pylock.from_dict(data)\n+    package = pylock.packages[0]\n+    dist = package.wheels[0] if package.wheels else package.sdist\n+    assert dist is not None\n+    assert dist.filename == filename\n+    assert pylock.to_dict() == data\n+\n+\n def test_missing_sdist_filename() -> None:\n     with pytest.raises(PylockValidationError) as exc_info:\n         _ = PackageSdist(hashes={}).filename",
+  "changed_filenames": [
+    "src/packaging/pylock.py",
+    "tests/test_pylock.py"
+  ],
+  "selected": true,
+  "intake_status": "awaiting local regression validation"
+}
+

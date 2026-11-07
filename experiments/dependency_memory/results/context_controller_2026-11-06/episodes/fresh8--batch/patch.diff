@@ -1,0 +1,67 @@
+--- a/src/click/_utils.py
++++ b/src/click/_utils.py
+@@ -18,6 +18,21 @@
+     def __repr__(self) -> str:
+         return f"{self.__class__.__name__}.{self.name}"
+ 
++    def __reduce__(self) -> tuple[t.Callable[..., t.Any], tuple[type[Sentinel], str]]:
++        """Reconstruct a member by name, rather than by its object value.
++
++        The values used for these members are deliberately unique objects. Enum's
++        default pickle implementation reconstructs from that value, which cannot
++        be looked up after unpickling. Looking up by name also keeps the member's
++        identity when a containing Click object is copied or pickled.
++        """
++        return getattr, (self.__class__, self.name)
++
++    def __reduce_ex__(
++        self, protocol: int
++    ) -> tuple[t.Callable[..., t.Any], tuple[type[Sentinel], str]]:
++        return self.__reduce__()
++
+ 
+ UNSET: t.Literal[Sentinel.UNSET] = Sentinel.UNSET
+ """Sentinel used to indicate that a value is not set."""
+--- a/tests/test_utils/test_sentinel.py
++++ b/tests/test_utils/test_sentinel.py
+@@ -1,7 +1,11 @@
++import copy
++import pickle
+ from decimal import Decimal
+ from fractions import Fraction
+ 
+-from click._utils import UNSET
++import pytest
++
++from click._utils import FLAG_NEEDS_VALUE, Sentinel, UNSET
+ 
+ 
+ def test_unset_sentinel():
+@@ -50,3 +54,27 @@
+         assert value is not real_value
+ 
+     assert value not in real_values
++
++
++@pytest.mark.parametrize("value", Sentinel)
++def test_sentinel_copy_and_pickle_preserve_identity(value):
++    assert copy.copy(value) is value
++    assert copy.deepcopy(value) is value
++
++    for protocol in range(pickle.HIGHEST_PROTOCOL + 1):
++        assert pickle.loads(pickle.dumps(value, protocol)) is value
++
++
++def test_sentinel_identity_is_preserved_in_click_values():
++    from click import Command, Option
++
++    option = Option(["--value"], default=UNSET, flag_value=FLAG_NEEDS_VALUE)
++    command = Command("test", params=[option])
++
++    copied = copy.deepcopy(command)
++    assert copied.params[0].default is UNSET
++    assert copied.params[0].flag_value is FLAG_NEEDS_VALUE
++
++    restored = pickle.loads(pickle.dumps(command))
++    assert restored.params[0].default is UNSET
++    assert restored.params[0].flag_value is FLAG_NEEDS_VALUE

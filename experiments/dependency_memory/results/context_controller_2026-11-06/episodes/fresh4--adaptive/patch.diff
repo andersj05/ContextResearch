@@ -1,0 +1,124 @@
+--- a/sqlparse/engine/grouping.py
++++ b/sqlparse/engine/grouping.py
+@@ -172,6 +172,9 @@
+         return token.is_keyword and token.normalized == 'AS'
+ 
+     def valid_prev(token):
++        if isinstance(token, sql.Function) and \
++                token.token_next_by(i=sql.Over)[1] is not None:
++            return False
+         return token.normalized == 'NULL' or not token.is_keyword
+ 
+     def valid_next(token):
+@@ -337,7 +340,9 @@
+     tidx, token = tlist.token_next_by(i=I_ALIAS, t=T.Number)
+     while token:
+         nidx, next_ = tlist.token_next(tidx)
+-        if isinstance(next_, sql.Identifier):
++        if isinstance(next_, sql.Identifier) and not (
++                isinstance(token, sql.Function) and
++                token.token_next_by(i=sql.Over)[1] is not None):
+             tlist.group_tokens(sql.Identifier, tidx, nidx, extend=True)
+         tidx, token = tlist.token_next_by(i=I_ALIAS, t=T.Number, idx=tidx)
+ 
+@@ -365,6 +370,24 @@
+         tidx, token = tlist.token_next_by(t=T.Name, idx=tidx)
+ 
+ 
++@recurse(sql.Function)
++def group_over(tlist):
++    tidx, token = tlist.token_next_by(m=(T.Keyword, 'OVER'))
++    while token:
++        nidx, next_ = tlist.token_next(tidx)
++        if isinstance(next_, (sql.Identifier, sql.Parenthesis)) or \
++                next_ is not None and next_.ttype == T.Name:
++            pidx, previous = tlist.token_prev(tidx)
++            if isinstance(previous, sql.Function):
++                tlist.group_tokens(sql.Function, pidx, nidx, extend=True)
++                over_idx, _ = previous.token_next_by(m=(T.Keyword, 'OVER'))
++                window_idx, _ = previous.token_next(over_idx)
++                previous.group_tokens(sql.Over, over_idx, window_idx)
++            else:
++                tlist.group_tokens(sql.Over, tidx, nidx)
++        tidx, token = tlist.token_next_by(m=(T.Keyword, 'OVER'), idx=tidx)
++
++
+ @recurse(sql.Identifier)
+ def group_order(tlist):
+     """Group together Identifier and Asc/Desc token"""
+@@ -413,6 +436,7 @@
+         group_begin,
+ 
+         group_functions,
++        group_over,
+         group_where,
+         group_period,
+         group_arrays,
+--- a/sqlparse/sql.py
++++ b/sqlparse/sql.py
+@@ -616,9 +616,22 @@
+ class Function(NameAliasMixin, TokenList):
+     """A function or procedure call."""
+ 
++    def get_alias(self):
++        alias = super().get_alias()
++        if alias != self.get_real_name() or self.parent is None:
++            return alias
++        idx = self.parent.token_index(self)
++        _, keyword = self.parent.token_next_by(m=(T.Keyword, 'AS'), idx=idx)
++        if keyword is not None:
++            _, token = self.parent.token_next(self.parent.token_index(keyword))
++            return token.get_name() if isinstance(token, Identifier) else None
++        return alias
++
+     def get_parameters(self):
+         """Return a list of parameters."""
+-        parenthesis = self.tokens[-1]
++        _, parenthesis = self.token_next_by(i=Parenthesis)
++        if parenthesis is None:
++            return []
+         result = []
+         for token in parenthesis.tokens:
+             if isinstance(token, IdentifierList):
+@@ -628,6 +641,16 @@
+                 result.append(token)
+         return result
+ 
++    def get_window(self):
++        """Return the window specification or named window, if any."""
++        _, over = self.token_next_by(i=Over)
++        if over is not None:
++            return over.tokens[-1]
++
++
++class Over(TokenList):
++    """An OVER clause."""
++
+ 
+ class Begin(TokenList):
+     """A BEGIN/END block."""
+--- a/tests/test_grouping.py
++++ b/tests/test_grouping.py
+@@ -380,6 +380,22 @@
+     assert len(list(p.tokens[0].get_parameters())) == 2
+ 
+ 
++def test_grouping_window_function():
++    p = sqlparse.parse('select sum(a) over w as total')[0]
++    function = p.tokens[2]
++    assert isinstance(function, sql.Function)
++    assert isinstance(function.get_window(), sql.Identifier)
++    assert function.get_window().get_name() == 'w'
++    assert function.get_alias() == 'total'
++    assert [parameter.get_name() for parameter in function.get_parameters()] == ['a']
++
++    p = sqlparse.parse('select sum(a, b) over (partition by c) as total')[0]
++    function = p.tokens[2]
++    assert isinstance(function.get_window(), sql.Parenthesis)
++    assert [parameter.get_name() for parameter in function.get_parameters()] == ['a', 'b']
++    assert str(function) == 'sum(a, b) over (partition by c)'
++
++
+ def test_grouping_function_not_in():
+     # issue183
+     p = sqlparse.parse('in(1, 2)')[0]

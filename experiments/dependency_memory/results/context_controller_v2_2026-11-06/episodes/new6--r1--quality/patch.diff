@@ -1,0 +1,78 @@
+--- a/loguru/_logger.py
++++ b/loguru/_logger.py
+@@ -1358,7 +1358,12 @@
+                             raise StopAsyncIteration
+ 
+                         async def athrow(self, *args, **kwargs):
+-                            return await self._gen.athrow(*args, **kwargs)
++                            with catcher:
++                                try:
++                                    return await self._gen.athrow(*args, **kwargs)
++                                except StopAsyncIteration:
++                                    pass
++                            raise StopAsyncIteration
+ 
+                     def catch_wrapper(*args, **kwargs):
+                         gen = function(*args, **kwargs)
+--- a/tests/test_exceptions_catch.py
++++ b/tests/test_exceptions_catch.py
+@@ -448,6 +448,59 @@
+     assert asyncio.run(coro()) == 1
+ 
+ 
++def test_async_generator_athrow_is_caught(writer):
++    logger.add(writer, format="{message}", catch=False)
++
++    @logger.catch(reraise=False)
++    async def generator():
++        yield
++
++    async def coro():
++        gen = generator()
++        await gen.asend(None)
++        with pytest.raises(StopAsyncIteration):
++            await gen.athrow(ValueError("injected"))
++
++    asyncio.run(coro())
++    assert "An error has been caught" in writer.read()
++    assert "ValueError: injected" in writer.read()
++
++
++def test_async_generator_athrow_reraise(writer):
++    logger.add(writer, format="{message}", catch=False)
++
++    @logger.catch(reraise=True)
++    async def generator():
++        yield
++
++    async def coro():
++        gen = generator()
++        await gen.asend(None)
++        with pytest.raises(ValueError, match="injected"):
++            await gen.athrow(ValueError("injected"))
++
++    asyncio.run(coro())
++    assert "ValueError: injected" in writer.read()
++
++
++def test_async_generator_athrow_exhaustion_is_not_logged(writer):
++    logger.add(writer, format="{message}", catch=False)
++
++    @logger.catch
++    async def generator():
++        yield
++
++    async def coro():
++        gen = generator()
++        await gen.asend(None)
++        with pytest.raises(StopAsyncIteration):
++            await gen.asend(None)
++        await gen.athrow(ValueError("injected after exhaustion"))
++
++    asyncio.run(coro())
++    assert writer.read() == ""
++
++
+ def test_error_when_decorating_class_without_parentheses():
+     with pytest.raises(TypeError):
+ 

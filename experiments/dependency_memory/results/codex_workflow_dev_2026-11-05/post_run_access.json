@@ -1,0 +1,27 @@
+{
+  "purpose": "Post-study ordinary workspace read check through the supported sandbox profile; no model call, no manual ACL or account changes.",
+  "command": [
+    "C:\\Users\\jense\\AppData\\Local\\OpenAI\\Codex\\bin\\cf48bb65779b3399\\codex.EXE",
+    "--no-daemon",
+    "-c",
+    "windows.sandbox=\"elevated\"",
+    "-c",
+    "permissions.finished-study={extends=\":workspace\",filesystem={\":root\"=\"read\"},network={enabled=false}}",
+    "sandbox",
+    "-P",
+    "finished-study",
+    "--include-managed-config",
+    "-C",
+    "C:\\Users\\jense\\Desktop\\ContextResearch",
+    "--",
+    "C:\\Python312\\python.exe",
+    "-c",
+    "import pathlib,json,sys\nflags=[]\nfor p in sys.argv[1:]:\n try:\n  pathlib.Path(p).read_bytes();flags.append(True)\n except PermissionError:\n  flags.append(False)\nprint(json.dumps({'readable':flags,'all_readable':all(flags)}));raise SystemExit(0 if all(flags) else 8)",
+    "C:\\Users\\jense\\Desktop\\ContextResearch\\experiments\\dependency_memory\\codex_workflow\\context_tool.py",
+    "C:\\Users\\jense\\Desktop\\ContextResearch\\experiments\\dependency_memory\\results\\codex_workflow_dev_2026-11-05\\manifest.json",
+    "C:\\Users\\jense\\Desktop\\ContextResearch\\.git\\HEAD"
+  ],
+  "exit_code": 0,
+  "stdout": "{\"readable\": [true, true, true], \"all_readable\": true}\n",
+  "stderr": ""
+}

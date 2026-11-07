@@ -1,0 +1,36 @@
+--- a/pathspec/pathspec.py
++++ b/pathspec/pathspec.py
+@@ -377,6 +377,11 @@
+ 
+ 		for entry in entries:
+ 			norm_file = normalize_file(entry.path, separators)
++			# Directory-only patterns match a path ending in a separator.  Tree
++			# entries normally carry the directory path without that marker, so
++			# add it for matching while retaining the original entry unchanged.
++			if entry.is_dir() and not norm_file.endswith('/'):
++				norm_file += '/'
+ 			include, _index = self._backend.match_file(norm_file)
+ 
+ 			if negate:
+--- a/tests/test_05_pathspec.py
++++ b/tests/test_05_pathspec.py
+@@ -773,6 +773,19 @@
+ 					'Y/Z/c.txt',
+ 				])))
+ 
++	def test_05_match_entries_directory_only(self):
++		"""Directory entries include their type when matching directory patterns."""
++		for sub_test in self.parameterize_from_lines('gitignore', ['build/']):
++			with sub_test() as spec:
++				self.make_dirs(['build', 'other'])
++				self.make_files(['other/build'])
++
++				entries = list(iter_tree_entries(self.temp_dir))
++				includes = list(spec.match_entries(entries))
++
++				self.assertEqual(get_paths_from_entries(includes), {ospath('build')})
++				self.assertIs(includes[0], next(entry for entry in entries if entry.path == ospath('build')))
++
+ 	def test_05_match_file(self):
+ 		"""
+ 		Test matching files individually.

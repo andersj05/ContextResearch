@@ -1,0 +1,281 @@
+{
+  "pull_request": {
+    "pull_request": {
+      "url": "https://github.com/pallets/click/pull/3805",
+      "number": 3805,
+      "state": "closed",
+      "merged": true,
+      "mergeable": false,
+      "draft": false,
+      "body": "Just a small issue I encountered on Python 3.10, where `Enum` has no `__deepcopy__`. Now that every parameter have a sentinel, `copy.deepcopy()` of any `Option`, `Argument` or `Command` fails on Python 3.10. And `pickle` fails on every Python version. This PR fix this issue.",
+      "title": "Fix `copy`, `deepcopy` and `pickle` of `Sentinel` members",
+      "base": "stable",
+      "base_sha": "3cbcf9b11546f4cf10b36d3e2e531733ba6fe001",
+      "head": "fix-sentinel-copy-pickle",
+      "head_sha": "f58ca3e81424a35626c8a475eb59ab95589008ce",
+      "head_repo_id": 1099538997,
+      "head_repo_full_name": "kdeldycke/click",
+      "merge_commit_sha": "4295457ddc7b5ca9a733d59ca40d9651b02b9b1d",
+      "user": {
+        "login": "kdeldycke",
+        "name": "kdeldycke",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/159718?v=4",
+        "id": 159718
+      },
+      "requested_reviewers": null,
+      "requested_team_reviewers": null,
+      "diff": "@@ -1,3 +1,9 @@\n+## Version 8.5.1\n+\n+Unreleased\n+\n+- Fix `copy.deepcopy()` and `pickle` on a `Parameter`, `Option` or `Command`. {pr}`3805`\n+\n ## Version 8.5.0\n \n Released 2026-08-24\n@@ -18,6 +18,15 @@ class Sentinel(enum.Enum):\n     def __repr__(self) -> str:\n         return f\"{self.__class__.__name__}.{self.name}\"\n \n+    def __copy__(self) -> Sentinel:\n+        return self\n+\n+    def __deepcopy__(self, memo: dict[int, t.Any]) -> Sentinel:\n+        return self\n+\n+    def __reduce_ex__(self, protocol: object) -> tuple[t.Any, ...]:\n+        return getattr, (self.__class__, self.name)\n+\n \n UNSET: t.Literal[Sentinel.UNSET] = Sentinel.UNSET\n \"\"\"Sentinel used to indicate that a value is not set.\"\"\"\n@@ -1,6 +1,12 @@\n+import copy\n+import pickle\n from decimal import Decimal\n from fractions import Fraction\n \n+import pytest\n+\n+import click\n+from click._utils import Sentinel\n from click._utils import UNSET\n \n \n@@ -50,3 +56,42 @@ def test_unset_sentinel():\n         assert value is not real_value\n \n     assert value not in real_values\n+\n+\n+@pytest.mark.parametrize(\"sentinel\", tuple(Sentinel))\n+@pytest.mark.parametrize(\n+    \"duplicate\",\n+    (\n+        copy.copy,\n+        copy.deepcopy,\n+        lambda value: pickle.loads(pickle.dumps(value)),\n+    ),\n+    ids=(\"copy\", \"deepcopy\", \"pickle\"),\n+)\n+def test_sentinel_duplication_preserves_identity(sentinel, duplicate):\n+    \"\"\"Sentinels are singletons: copying or pickling one returns the member.\n+\n+    The default ``Enum`` reduction is ``(cls, (member.value,))``, which cannot\n+    round-trip a bare ``object()`` value: the copy or the unpickled value is a\n+    new object and ``Sentinel()`` rejects it.\n+    \"\"\"\n+    assert duplicate(sentinel) is sentinel\n+\n+\n+@pytest.mark.parametrize(\n+    \"duplicate\",\n+    (\n+        copy.copy,\n+        copy.deepcopy,\n+        lambda value: pickle.loads(pickle.dumps(value)),\n+    ),\n+    ids=(\"copy\", \"deepcopy\", \"pickle\"),\n+)\n+def test_parameter_duplication(duplicate):\n+    \"\"\"Every ``Parameter`` holds ``UNSET`` in ``default`` unless one is given.\"\"\"\n+    option = click.Option([\"--name\"])\n+    assert option.default is UNSET\n+\n+    duplicated = duplicate(option)\n+    assert duplicated.default is UNSET\n+    assert duplicated.name == \"name\"",
+      "comments": [
+        {
+          "url": "https://github.com/pallets/click/pull/3805#discussion_r3885621775",
+          "body": "Needs a pr number. ",
+          "user": {
+            "login": "Rowlando13",
+            "name": "Rowlando13",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/67291205?v=4",
+            "id": 67291205
+          },
+          "id": 3885621775,
+          "pull_request_review_id": 5056934831,
+          "in_reply_to_id": null,
+          "created_at": "2026-08-29T04:48:29Z",
+          "updated_at": "2026-08-29T04:48:38Z",
+          "review": null,
+          "side": "RIGHT",
+          "line": 6,
+          "start_line": null,
+          "path": "CHANGES.md",
+          "body_html": "<p dir=\"auto\">Needs a pr number.</p>"
+        },
+        {
+          "url": "https://github.com/pallets/click/pull/3805#pullrequestreview-5056934831",
+          "body": "",
+          "user": {
+            "login": "Rowlando13",
+            "name": "Rowlando13",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/67291205?u=3b3a362ea59d9275842b14a043bba9bcad2d698f&v=4",
+            "id": 67291205
+          },
+          "id": 5056934831,
+          "pull_request_review_id": null,
+          "in_reply_to_id": null,
+          "created_at": "2026-08-29T04:48:38Z",
+          "updated_at": null,
+          "review": "COMMENTED",
+          "side": null,
+          "line": null,
+          "start_line": null,
+          "path": null,
+          "body_html": ""
+        },
+        {
+          "url": "https://github.com/pallets/click/pull/3805#discussion_r3885872537",
+          "body": "Ah good catch! Done in https://github.com/pallets/click/compare/83d425ade9c44e89755017640c2e0189b33ba1d8..f58ca3e81424a35626c8a475eb59ab95589008ce",
+          "user": {
+            "login": "kdeldycke",
+            "name": "kdeldycke",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/159718?v=4",
+            "id": 159718
+          },
+          "id": 3885872537,
+          "pull_request_review_id": 5057217072,
+          "in_reply_to_id": 3885621775,
+          "created_at": "2026-08-29T06:54:24Z",
+          "updated_at": "2026-08-29T06:54:24Z",
+          "review": null,
+          "side": "RIGHT",
+          "line": 6,
+          "start_line": null,
+          "path": "CHANGES.md",
+          "body_html": "<p dir=\"auto\">Ah good catch! Done in <a href=\"https://github.com/pallets/click/compare/83d425ade9c44e89755017640c2e0189b33ba1d8..f58ca3e81424a35626c8a475eb59ab95589008ce\">https://github.com/pallets/click/compare/83d425ade9c44e89755017640c2e0189b33ba1d8..f58ca3e81424a35626c8a475eb59ab95589008ce</a></p>"
+        },
+        {
+          "url": "https://github.com/pallets/click/pull/3805#pullrequestreview-5057217072",
+          "body": "",
+          "user": {
+            "login": "kdeldycke",
+            "name": "kdeldycke",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/159718?u=380aeb7f080829a640b73b3b78e3c18e3945dce4&v=4",
+            "id": 159718
+          },
+          "id": 5057217072,
+          "pull_request_review_id": null,
+          "in_reply_to_id": null,
+          "created_at": "2026-08-29T06:54:24Z",
+          "updated_at": null,
+          "review": "COMMENTED",
+          "side": null,
+          "line": null,
+          "start_line": null,
+          "path": null,
+          "body_html": ""
+        }
+      ],
+      "created_at": "2026-08-28T21:43:45Z",
+      "updated_at": "2026-09-15T00:32:16Z",
+      "closed_at": "2026-08-29T15:12:36Z",
+      "merged_at": "2026-08-29T15:12:36Z",
+      "commits": 1,
+      "changed_files": 3,
+      "additions": 60,
+      "deletions": 0,
+      "display_url": "https://github.com/pallets/click/pull/3805",
+      "display_title": "Fix `copy`, `deepcopy` and `pickle` of `Sentinel` members"
+    },
+    "url": "https://github.com/pallets/click/pull/3805",
+    "title": "Fix `copy`, `deepcopy` and `pickle` of `Sentinel` members",
+    "diff": "@@ -1,3 +1,9 @@\n+## Version 8.5.1\n+\n+Unreleased\n+\n+- Fix `copy.deepcopy()` and `pickle` on a `Parameter`, `Option` or `Command`. {pr}`3805`\n+\n ## Version 8.5.0\n \n Released 2026-08-24\n@@ -18,6 +18,15 @@ class Sentinel(enum.Enum):\n     def __repr__(self) -> str:\n         return f\"{self.__class__.__name__}.{self.name}\"\n \n+    def __copy__(self) -> Sentinel:\n+        return self\n+\n+    def __deepcopy__(self, memo: dict[int, t.Any]) -> Sentinel:\n+        return self\n+\n+    def __reduce_ex__(self, protocol: object) -> tuple[t.Any, ...]:\n+        return getattr, (self.__class__, self.name)\n+\n \n UNSET: t.Literal[Sentinel.UNSET] = Sentinel.UNSET\n \"\"\"Sentinel used to indicate that a value is not set.\"\"\"\n@@ -1,6 +1,12 @@\n+import copy\n+import pickle\n from decimal import Decimal\n from fractions import Fraction\n \n+import pytest\n+\n+import click\n+from click._utils import Sentinel\n from click._utils import UNSET\n \n \n@@ -50,3 +56,42 @@ def test_unset_sentinel():\n         assert value is not real_value\n \n     assert value not in real_values\n+\n+\n+@pytest.mark.parametrize(\"sentinel\", tuple(Sentinel))\n+@pytest.mark.parametrize(\n+    \"duplicate\",\n+    (\n+        copy.copy,\n+        copy.deepcopy,\n+        lambda value: pickle.loads(pickle.dumps(value)),\n+    ),\n+    ids=(\"copy\", \"deepcopy\", \"pickle\"),\n+)\n+def test_sentinel_duplication_preserves_identity(sentinel, duplicate):\n+    \"\"\"Sentinels are singletons: copying or pickling one returns the member.\n+\n+    The default ``Enum`` reduction is ``(cls, (member.value,))``, which cannot\n+    round-trip a bare ``object()`` value: the copy or the unpickled value is a\n+    new object and ``Sentinel()`` rejects it.\n+    \"\"\"\n+    assert duplicate(sentinel) is sentinel\n+\n+\n+@pytest.mark.parametrize(\n+    \"duplicate\",\n+    (\n+        copy.copy,\n+        copy.deepcopy,\n+        lambda value: pickle.loads(pickle.dumps(value)),\n+    ),\n+    ids=(\"copy\", \"deepcopy\", \"pickle\"),\n+)\n+def test_parameter_duplication(duplicate):\n+    \"\"\"Every ``Parameter`` holds ``UNSET`` in ``default`` unless one is given.\"\"\"\n+    option = click.Option([\"--name\"])\n+    assert option.default is UNSET\n+\n+    duplicated = duplicate(option)\n+    assert duplicated.default is UNSET\n+    assert duplicated.name == \"name\"",
+    "comments": [
+      {
+        "url": "https://github.com/pallets/click/pull/3805#discussion_r3885621775",
+        "body": "Needs a pr number. ",
+        "user": {
+          "login": "Rowlando13",
+          "name": "Rowlando13",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/67291205?v=4",
+          "id": 67291205
+        },
+        "id": 3885621775,
+        "pull_request_review_id": 5056934831,
+        "in_reply_to_id": null,
+        "created_at": "2026-08-29T04:48:29Z",
+        "updated_at": "2026-08-29T04:48:38Z",
+        "review": null,
+        "side": "RIGHT",
+        "line": 6,
+        "start_line": null,
+        "path": "CHANGES.md",
+        "body_html": "<p dir=\"auto\">Needs a pr number.</p>"
+      },
+      {
+        "url": "https://github.com/pallets/click/pull/3805#pullrequestreview-5056934831",
+        "body": "",
+        "user": {
+          "login": "Rowlando13",
+          "name": "Rowlando13",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/67291205?u=3b3a362ea59d9275842b14a043bba9bcad2d698f&v=4",
+          "id": 67291205
+        },
+        "id": 5056934831,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2026-08-29T04:48:38Z",
+        "updated_at": null,
+        "review": "COMMENTED",
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": ""
+      },
+      {
+        "url": "https://github.com/pallets/click/pull/3805#discussion_r3885872537",
+        "body": "Ah good catch! Done in https://github.com/pallets/click/compare/83d425ade9c44e89755017640c2e0189b33ba1d8..f58ca3e81424a35626c8a475eb59ab95589008ce",
+        "user": {
+          "login": "kdeldycke",
+          "name": "kdeldycke",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/159718?v=4",
+          "id": 159718
+        },
+        "id": 3885872537,
+        "pull_request_review_id": 5057217072,
+        "in_reply_to_id": 3885621775,
+        "created_at": "2026-08-29T06:54:24Z",
+        "updated_at": "2026-08-29T06:54:24Z",
+        "review": null,
+        "side": "RIGHT",
+        "line": 6,
+        "start_line": null,
+        "path": "CHANGES.md",
+        "body_html": "<p dir=\"auto\">Ah good catch! Done in <a href=\"https://github.com/pallets/click/compare/83d425ade9c44e89755017640c2e0189b33ba1d8..f58ca3e81424a35626c8a475eb59ab95589008ce\">https://github.com/pallets/click/compare/83d425ade9c44e89755017640c2e0189b33ba1d8..f58ca3e81424a35626c8a475eb59ab95589008ce</a></p>"
+      },
+      {
+        "url": "https://github.com/pallets/click/pull/3805#pullrequestreview-5057217072",
+        "body": "",
+        "user": {
+          "login": "kdeldycke",
+          "name": "kdeldycke",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/159718?u=380aeb7f080829a640b73b3b78e3c18e3945dce4&v=4",
+          "id": 159718
+        },
+        "id": 5057217072,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2026-08-29T06:54:24Z",
+        "updated_at": null,
+        "review": "COMMENTED",
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": ""
+      }
+    ],
+    "display_url": "https://github.com/pallets/click/pull/3805",
+    "display_title": "Fix `copy`, `deepcopy` and `pickle` of `Sentinel` members"
+  },
+  "commit": {
+    "commit": {
+      "sha": "4295457ddc7b5ca9a733d59ca40d9651b02b9b1d",
+      "message": "Fix `copy`, `deepcopy` and `pickle` of `Sentinel` members (#3805)",
+      "url": "https://api.github.com/repos/pallets/click/commits/4295457ddc7b5ca9a733d59ca40d9651b02b9b1d",
+      "html_url": "https://github.com/pallets/click/commit/4295457ddc7b5ca9a733d59ca40d9651b02b9b1d",
+      "diff": "@@ -1,3 +1,9 @@\n+## Version 8.5.1\n+\n+Unreleased\n+\n+- Fix `copy.deepcopy()` and `pickle` on a `Parameter`, `Option` or `Command`. {pr}`3805`\n+\n ## Version 8.5.0\n \n Released 2026-08-24\n@@ -18,6 +18,15 @@ class Sentinel(enum.Enum):\n     def __repr__(self) -> str:\n         return f\"{self.__class__.__name__}.{self.name}\"\n \n+    def __copy__(self) -> Sentinel:\n+        return self\n+\n+    def __deepcopy__(self, memo: dict[int, t.Any]) -> Sentinel:\n+        return self\n+\n+    def __reduce_ex__(self, protocol: object) -> tuple[t.Any, ...]:\n+        return getattr, (self.__class__, self.name)\n+\n \n UNSET: t.Literal[Sentinel.UNSET] = Sentinel.UNSET\n \"\"\"Sentinel used to indicate that a value is not set.\"\"\"\n@@ -1,6 +1,12 @@\n+import copy\n+import pickle\n from decimal import Decimal\n from fractions import Fraction\n \n+import pytest\n+\n+import click\n+from click._utils import Sentinel\n from click._utils import UNSET\n \n \n@@ -50,3 +56,42 @@ def test_unset_sentinel():\n         assert value is not real_value\n \n     assert value not in real_values\n+\n+\n+@pytest.mark.parametrize(\"sentinel\", tuple(Sentinel))\n+@pytest.mark.parametrize(\n+    \"duplicate\",\n+    (\n+        copy.copy,\n+        copy.deepcopy,\n+        lambda value: pickle.loads(pickle.dumps(value)),\n+    ),\n+    ids=(\"copy\", \"deepcopy\", \"pickle\"),\n+)\n+def test_sentinel_duplication_preserves_identity(sentinel, duplicate):\n+    \"\"\"Sentinels are singletons: copying or pickling one returns the member.\n+\n+    The default ``Enum`` reduction is ``(cls, (member.value,))``, which cannot\n+    round-trip a bare ``object()`` value: the copy or the unpickled value is a\n+    new object and ``Sentinel()`` rejects it.\n+    \"\"\"\n+    assert duplicate(sentinel) is sentinel\n+\n+\n+@pytest.mark.parametrize(\n+    \"duplicate\",\n+    (\n+        copy.copy,\n+        copy.deepcopy,\n+        lambda value: pickle.loads(pickle.dumps(value)),\n+    ),\n+    ids=(\"copy\", \"deepcopy\", \"pickle\"),\n+)\n+def test_parameter_duplication(duplicate):\n+    \"\"\"Every ``Parameter`` holds ``UNSET`` in ``default`` unless one is given.\"\"\"\n+    option = click.Option([\"--name\"])\n+    assert option.default is UNSET\n+\n+    duplicated = duplicate(option)\n+    assert duplicated.default is UNSET\n+    assert duplicated.name == \"name\"",
+      "files": [
+        {
+          "filename": "CHANGES.md",
+          "patch": "@@ -1,3 +1,9 @@\n+## Version 8.5.1\n+\n+Unreleased\n+\n+- Fix `copy.deepcopy()` and `pickle` on a `Parameter`, `Option` or `Command`. {pr}`3805`\n+\n ## Version 8.5.0\n \n Released 2026-08-24"
+        },
+        {
+          "filename": "src/click/_utils.py",
+          "patch": "@@ -18,6 +18,15 @@ class Sentinel(enum.Enum):\n     def __repr__(self) -> str:\n         return f\"{self.__class__.__name__}.{self.name}\"\n \n+    def __copy__(self) -> Sentinel:\n+        return self\n+\n+    def __deepcopy__(self, memo: dict[int, t.Any]) -> Sentinel:\n+        return self\n+\n+    def __reduce_ex__(self, protocol: object) -> tuple[t.Any, ...]:\n+        return getattr, (self.__class__, self.name)\n+\n \n UNSET: t.Literal[Sentinel.UNSET] = Sentinel.UNSET\n \"\"\"Sentinel used to indicate that a value is not set.\"\"\""
+        },
+        {
+          "filename": "tests/test_utils/test_sentinel.py",
+          "patch": "@@ -1,6 +1,12 @@\n+import copy\n+import pickle\n from decimal import Decimal\n from fractions import Fraction\n \n+import pytest\n+\n+import click\n+from click._utils import Sentinel\n from click._utils import UNSET\n \n \n@@ -50,3 +56,42 @@ def test_unset_sentinel():\n         assert value is not real_value\n \n     assert value not in real_values\n+\n+\n+@pytest.mark.parametrize(\"sentinel\", tuple(Sentinel))\n+@pytest.mark.parametrize(\n+    \"duplicate\",\n+    (\n+        copy.copy,\n+        copy.deepcopy,\n+        lambda value: pickle.loads(pickle.dumps(value)),\n+    ),\n+    ids=(\"copy\", \"deepcopy\", \"pickle\"),\n+)\n+def test_sentinel_duplication_preserves_identity(sentinel, duplicate):\n+    \"\"\"Sentinels are singletons: copying or pickling one returns the member.\n+\n+    The default ``Enum`` reduction is ``(cls, (member.value,))``, which cannot\n+    round-trip a bare ``object()`` value: the copy or the unpickled value is a\n+    new object and ``Sentinel()`` rejects it.\n+    \"\"\"\n+    assert duplicate(sentinel) is sentinel\n+\n+\n+@pytest.mark.parametrize(\n+    \"duplicate\",\n+    (\n+        copy.copy,\n+        copy.deepcopy,\n+        lambda value: pickle.loads(pickle.dumps(value)),\n+    ),\n+    ids=(\"copy\", \"deepcopy\", \"pickle\"),\n+)\n+def test_parameter_duplication(duplicate):\n+    \"\"\"Every ``Parameter`` holds ``UNSET`` in ``default`` unless one is given.\"\"\"\n+    option = click.Option([\"--name\"])\n+    assert option.default is UNSET\n+\n+    duplicated = duplicate(option)\n+    assert duplicated.default is UNSET\n+    assert duplicated.name == \"name\""
+        }
+      ],
+      "repository_full_name": "pallets/click",
+      "comments": null,
+      "author": {
+        "login": "Rowlando13",
+        "name": null,
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/67291205?v=4",
+        "id": 67291205
+      },
+      "committer": {
+        "login": "web-flow",
+        "name": null,
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=4",
+        "id": 19864447
+      },
+      "created_at": "2026-08-29T15:12:36Z",
+      "git_author_email": null,
+      "display_url": "https://github.com/pallets/click/commit/4295457ddc7b5ca9a733d59ca40d9651b02b9b1d",
+      "display_title": "Fix `copy`, `deepcopy` and `pickle` of `Sentinel` members (#3805)"
+    },
+    "url": "https://github.com/pallets/click/commit/4295457ddc7b5ca9a733d59ca40d9651b02b9b1d",
+    "title": "Fix `copy`, `deepcopy` and `pickle` of `Sentinel` members (#3805)",
+    "diff": "@@ -1,3 +1,9 @@\n+## Version 8.5.1\n+\n+Unreleased\n+\n+- Fix `copy.deepcopy()` and `pickle` on a `Parameter`, `Option` or `Command`. {pr}`3805`\n+\n ## Version 8.5.0\n \n Released 2026-08-24\n@@ -18,6 +18,15 @@ class Sentinel(enum.Enum):\n     def __repr__(self) -> str:\n         return f\"{self.__class__.__name__}.{self.name}\"\n \n+    def __copy__(self) -> Sentinel:\n+        return self\n+\n+    def __deepcopy__(self, memo: dict[int, t.Any]) -> Sentinel:\n+        return self\n+\n+    def __reduce_ex__(self, protocol: object) -> tuple[t.Any, ...]:\n+        return getattr, (self.__class__, self.name)\n+\n \n UNSET: t.Literal[Sentinel.UNSET] = Sentinel.UNSET\n \"\"\"Sentinel used to indicate that a value is not set.\"\"\"\n@@ -1,6 +1,12 @@\n+import copy\n+import pickle\n from decimal import Decimal\n from fractions import Fraction\n \n+import pytest\n+\n+import click\n+from click._utils import Sentinel\n from click._utils import UNSET\n \n \n@@ -50,3 +56,42 @@ def test_unset_sentinel():\n         assert value is not real_value\n \n     assert value not in real_values\n+\n+\n+@pytest.mark.parametrize(\"sentinel\", tuple(Sentinel))\n+@pytest.mark.parametrize(\n+    \"duplicate\",\n+    (\n+        copy.copy,\n+        copy.deepcopy,\n+        lambda value: pickle.loads(pickle.dumps(value)),\n+    ),\n+    ids=(\"copy\", \"deepcopy\", \"pickle\"),\n+)\n+def test_sentinel_duplication_preserves_identity(sentinel, duplicate):\n+    \"\"\"Sentinels are singletons: copying or pickling one returns the member.\n+\n+    The default ``Enum`` reduction is ``(cls, (member.value,))``, which cannot\n+    round-trip a bare ``object()`` value: the copy or the unpickled value is a\n+    new object and ``Sentinel()`` rejects it.\n+    \"\"\"\n+    assert duplicate(sentinel) is sentinel\n+\n+\n+@pytest.mark.parametrize(\n+    \"duplicate\",\n+    (\n+        copy.copy,\n+        copy.deepcopy,\n+        lambda value: pickle.loads(pickle.dumps(value)),\n+    ),\n+    ids=(\"copy\", \"deepcopy\", \"pickle\"),\n+)\n+def test_parameter_duplication(duplicate):\n+    \"\"\"Every ``Parameter`` holds ``UNSET`` in ``default`` unless one is given.\"\"\"\n+    option = click.Option([\"--name\"])\n+    assert option.default is UNSET\n+\n+    duplicated = duplicate(option)\n+    assert duplicated.default is UNSET\n+    assert duplicated.name == \"name\"",
+    "display_url": "https://github.com/pallets/click/commit/4295457ddc7b5ca9a733d59ca40d9651b02b9b1d",
+    "display_title": "Fix `copy`, `deepcopy` and `pickle` of `Sentinel` members (#3805)"
+  },
+  "changed_files": {
+    "filenames": [
+      "CHANGES.md",
+      "src/click/_utils.py",
+      "tests/test_utils/test_sentinel.py"
+    ]
+  }
+}

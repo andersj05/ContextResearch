@@ -1,0 +1,79 @@
+--- a/src/dateutil/rrule.py
++++ b/src/dateutil/rrule.py
+@@ -101,6 +101,44 @@
+             self._cache = None
+             self._cache_complete = False
+             self._len = None
++
++    def __getstate__(self):
++        """Return state without the lock and live cache generator.
++
++        Generators and locks are deliberately runtime-only.  The generated
++        values are retained, however, so a partially consumed cache can be
++        reconstructed at the same point on the other side of a copy/pickle.
++        """
++        state = dict(self.__dict__)
++        state.pop('_cache_lock', None)
++        state.pop('_cache_gen', None)
++        slots = {}
++        for cls in type(self).__mro__:
++            for name in getattr(cls, '__slots__', ()):
++                if name not in ('__dict__', '__weakref__') and hasattr(self, name):
++                    slots[name] = getattr(self, name)
++        if slots:
++            state['_rrulebase_slots'] = slots
++        return state
++
++    def __setstate__(self, state):
++        slots = state.pop('_rrulebase_slots', {})
++        self.__dict__.update(state)
++        for name, value in slots.items():
++            setattr(self, name, value)
++        if self._cache is not None:
++            self._cache_lock = _thread.allocate_lock()
++            if self._cache_complete:
++                self._cache_gen = None
++            else:
++                self._cache_gen = self._iter()
++                for _ in self._cache:
++                    try:
++                        advance_iterator(self._cache_gen)
++                    except StopIteration:
++                        self._cache_gen = None
++                        self._cache_complete = True
++                        break
+ 
+     def __iter__(self):
+         if self._cache_complete:
+--- a/tests/test_rrule.py
++++ b/tests/test_rrule.py
+@@ -3,6 +3,8 @@
+ 
+ from datetime import datetime, date
+ import unittest
++import copy
++import pickle
+ from six import PY2
+ 
+ from dateutil import tz
+@@ -20,6 +22,20 @@
+ 
+ @pytest.mark.rrule
+ class RRuleTest(unittest.TestCase):
++    def testCachedRulePickleAndDeepcopy(self):
++        for consumed in (0, 2, 5):
++            rule = rrule(DAILY, count=5, dtstart=datetime(2020, 1, 1),
++                         cache=True)
++            iterator = iter(rule)
++            for _ in range(consumed):
++                next(iterator)
++            expected = list(rule)
++            remaining = list(iterator)
++            for restored in (pickle.loads(pickle.dumps(rule)),
++                             copy.deepcopy(rule)):
++                self.assertEqual(list(restored), expected)
++            self.assertEqual(remaining, expected[consumed:])
++
+     def _rrulestr_reverse_test(self, rule):
+         """
+         Call with an `rrule` and it will test that `str(rrule)` generates a

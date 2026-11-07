@@ -1,0 +1,96 @@
+--- a/src/cachetools/_cachedmethod.py
++++ b/src/cachetools/_cachedmethod.py
+@@ -44,6 +44,13 @@
+ 
+     def __call__(self, *args, **kwargs):
+         raise NotImplementedError()  # pragma: no cover
++
++    def _bind(self, args):
++        if self._obj is None:
++            if not args:
++                raise TypeError("missing instance for cached method")
++            return getattr(args[0], self.__name__), args[1:]
++        return self, args
+ 
+     def cache_clear(self):
+         raise NotImplementedError()  # pragma: no cover
+@@ -156,6 +163,7 @@
+                 self.__pending = set()
+ 
+             def __call__(self, *args, **kwargs):
++                self, args = self._bind(args)
+                 cache = self.cache
+                 lock = self.cache_lock
+                 cond = self.cache_condition
+@@ -203,6 +211,7 @@
+                 self.__hits = self.__misses = 0
+ 
+             def __call__(self, *args, **kwargs):
++                self, args = self._bind(args)
+                 cache = self.cache
+                 lock = self.cache_lock
+                 key = self.cache_key(*args, **kwargs)
+@@ -243,6 +252,7 @@
+                 self.__hits = self.__misses = 0
+ 
+             def __call__(self, *args, **kwargs):
++                self, args = self._bind(args)
+                 cache = self.cache
+                 key = self.cache_key(*args, **kwargs)
+                 try:
+@@ -310,6 +320,7 @@
+                 self.__pending = set()
+ 
+             def __call__(self, *args, **kwargs):
++                self, args = self._bind(args)
+                 return wrapper(self._obj, self.__pending, *args, **kwargs)
+ 
+             # objtype: backward-compatible @classmethod handling with Python < 3.13
+@@ -349,6 +360,7 @@
+                 super().__init__(obj, method, cache, key, lock)
+ 
+             def __call__(self, *args, **kwargs):
++                self, args = self._bind(args)
+                 return wrapper(self._obj, *args, **kwargs)
+ 
+             # objtype: backward-compatible @classmethod handling with Python < 3.13
+@@ -383,6 +395,7 @@
+                 super().__init__(obj, method, cache, key)
+ 
+             def __call__(self, *args, **kwargs):
++                self, args = self._bind(args)
+                 return wrapper(self._obj, *args, **kwargs)
+ 
+             # objtype: backward-compatible @classmethod handling with Python < 3.13
+--- a/tests/test_cachedmethod.py
++++ b/tests/test_cachedmethod.py
+@@ -92,6 +92,29 @@
+ 
+         cached.cache.clear()
+         self.assertEqual(cached.get(1), 2)
++
++    def test_class_call_with_explicit_instance(self):
++        cached = Cached(self.cache(20))
++
++        for name in (
++            "get",
++            "get_typed",
++            "get_info",
++            "get_lock",
++            "get_lock_info",
++            "get_cond",
++            "get_cond_info",
++            "get_lock_cond",
++            "get_lock_cond_info",
++        ):
++            result = getattr(Cached, name)(cached, value=0)
++            self.assertEqual(getattr(cached, name)(value=0), result)
++
++        class Derived(Cached):
++            pass
++
++        derived = Derived(self.cache(2))
++        self.assertEqual(Cached.get(derived, value=1), 0)
+ 
+     def test_decorator_typed(self):
+         cached = Cached(self.cache(3))

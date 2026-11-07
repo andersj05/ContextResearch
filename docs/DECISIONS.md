@@ -2451,3 +2451,143 @@ and historical context is excluded from new-call accounting. Report per-task
 and per-family results without treating repeats as independent new problems
 or applying the parent independent-pair test. See the
 [frozen repeat protocol](../experiments/dependency_memory/inspectable_math_repeats/PROTOCOL.md).
+
+
+## November 5, 2026 — Native Codex development integration
+
+The user requests five development tasks before a broader practical evaluation.
+Use five pinned historical merged Python bug fixes from three upstream projects,
+with native Codex, optional source selection, and selection plus advisory grouping.
+All methods can batch edits and retrieve full source. Keep GPT-5.6 Luna low through
+the existing subscription, with a fixed 15-episode allocation and single-worker
+execution. Preserve setup failures, mutable-model and billing uncertainty, and
+all actual patches. Compare independent tests, full agent time and reported usage.
+This is development evidence; the proposed larger fresh cohort remains unperformed.
+See the [bounded protocol](../experiments/dependency_memory/codex_workflow/PROTOCOL.md)
+and [run records](../experiments/dependency_memory/results/codex_workflow_dev_2026-11-05/README.md).
+
+Two attempted boltons treatments were blocked by persistent checkout permissions.
+Keep both, with no replacement samples. A separately frozen administrative
+continuation rebuilds only never-admitted checkouts and requires an offline
+boundary check before each of the remaining twelve admissions. The total stays
+fifteen. Only four tasks yield usable three-way coding comparisons. Report actual
+helper use and full-source fallbacks, not just configuration names; none of the
+four context-only runs used a reduced view, and no run invoked grouping. The
+observed configuration-level token/time differences therefore do not establish
+the proposed mechanism's benefit. Keep the broader practical-benefit claim open.
+
+## November 5 2026 Code navigation candidates
+
+Build a separate read-only Python toolkit with map, bounded context, impact, tests and batch commands. Keep the original frozen Codex helper and all model evidence unchanged. Rank bounded source reading and repository mapping first because the pilot showed nonuse and whole-module fallbacks. Test selection and batching remain advisory; static graph absence is not independence.
+
+The user requested runnable candidate tools and a showcase document. The current work is offline development: 21 focused invariant tests and 30 CLI demonstrations, with no model allocation reopened. A fresh efficacy study must distinguish optional adoption from forced-use diagnostics and account for total episode usage. See the [tool guide](../experiments/dependency_memory/code_navigation/README.md) and [saved demonstrations](../experiments/dependency_memory/results/code_navigation_2026-11-05/README.md).
+
+## November 6 2026 Exact codebase inspection
+
+Build the user-requested small-codebase experiment with three authored executable
+families and known finite priors. Freeze a shared observation adapter and a
+byte-plus-call price before comparing policies. Keep the existing reader unchanged;
+remove repository/file hashes and global index metadata from both policies because
+finite-world lookup would bypass the intended source inspection. Give the default
+reader optimal continuation, and verify all candidate repairs by execution.
+
+The [completed comparison](../research/CODEBASE_POLICY_FINDINGS_2026-11-06.md)
+finds compact batches optimal in the primary setting, adaptive reading cheaper
+when round trips are free, and a tie for the local task. A combined view removes
+the atomic parity one-step failure. Preserve all sensitivity settings and scope
+C76 to the known finite model. These results motivate a practical controller;
+they do not establish an advantage for a live coding agent or reopen any model
+allocation. The main implementation and its independent replay pass unchanged.
+
+## November 6 2026 Decision theory for tool construction
+
+The user requests a deeper connection between codebase tools, decision theory
+and information theory. The [design extension](../research/DECISION_THEORY_FOR_CODEBASE_TOOLS_2026-11-06.md)
+separates the construction of source views from the policy choosing them. It
+prioritizes a bounded batch-versus-narrow controller as a proposed next prototype,
+with a fixed-bundle control and explicit adoption measurement. Treat relevance
+scores as heuristics until calibrated, charge controller and indexing work, and
+preserve complementary evidence and recovery paths. This is a research proposal;
+the completed finite experiment, claim C76 and closed model allocations remain
+unchanged. No practical efficacy or unrestricted optimality claim is added.
+
+## November 6 2026 Fresh controller comparison
+
+Implement and freeze a static batch-versus-narrow controller before fresh task
+selection, then compare eight historical bugs from four repositories outside the
+earlier pilot. The [protocol](../experiments/dependency_memory/context_controller/PROTOCOL.md)
+allocates 24 native Codex episodes, with current-reader and fixed-batch controls,
+600 seconds each, and no retries of admissions. All arms receive identical task
+prompts and a prescribed initial read; ordinary fallback reads remain available.
+This tests a mechanism under instructed use, not optional adoption. Validate each
+base/regression/reference trio before launch and grade production changes with
+trusted tests. Freeze the uncalibrated cost heuristic and retain failures/ties.
+The Windows setup and Click test-selection corrections occurred during intake,
+before evaluation; their original failures remain recorded. Initial smoke usage
+is separate from coding results. Practical performance is not yet established.
+
+## November 6: keep the current reader after the fresh controller comparison
+
+The 24-episode allocation is closed with 6/8 trusted-suite passes for the current
+reader and 5/8 for both newer policies. Adaptive uses 18.73% more total reported
+tokens and 13.17% more agent time; its lower uncached-input-plus-output counter
+does not establish monetary savings. All 24 patches independently replay. Keep
+the current reader as the comparison default; do not promote the heuristic on
+this evidence. C77 and the [findings](../research/CONTEXT_CONTROLLER_FINDINGS_2026-11-06.md)
+retain every failure and the selected-cohort limits.
+
+All three narrow adaptive views were forced; cost optimization changes source
+on only three of the eight actual adaptive requests relative to fixed batching.
+Prioritize better source granularity, public contracts/tests, awareness of
+already-read source and a correctness-aware utility before a separately frozen
+new comparison. No additional model episodes are authorized or run by this
+closure. The separate CLI adapter fixes option placement and has four offline
+checks; it never changed the frozen actor implementation. Captured-output hashes,
+stdin/file line endings and the post hoc exact menu replay are documented in the
+[audit notes](../experiments/dependency_memory/results/context_controller_2026-11-06/AUDIT_NOTES.md).
+
+## November 6, 2026: new fine-view controller allocation
+
+The user requests finer source views and an objective accounting for repair quality, followed by fresh-task testing. Version the controller and results separately, preserve the closed v1 study, and freeze the new controller before selecting tasks. Compare our current reader with the combined revised package on eight new tasks and two repetitions per policy: 32 native Codex episodes, one worker, 600 seconds each, plus at most two infrastructure smokes. The quality term is an explicitly uncalibrated omitted-evidence proxy. Existing public tests and source relationships are available; evaluator regressions and reference repairs are excluded. Record helper-range state as an information channel and invalidate changed files. The [protocol](../experiments/dependency_memory/context_controller_v2/PROTOCOL.md) prespecifies practical-gain thresholds and retains all failures. No old allocation is extended, and no fresh outcome has yet been observed.
+
+## November 6, 2026: preserve the timeout and correct the Windows test entry point
+
+The ninth coding admission, `new7--r1--reader`, timed out at 600 seconds during
+actor tests without terminal usage. Its saved patch passes trusted grading.
+Inspection and local sandbox controls verify that the unguarded pytest wrapper
+reexecutes in spawned workers. Add only the standard main guard through a
+separate hash-bound resume script, under the protocol's infrastructure-correction
+rule. The [amendment](../experiments/dependency_memory/results/context_controller_v2_2026-11-06/runtime_correction/AMENDMENT.md)
+preserves the frozen original code and all nine original records, and applies
+the correction only to the 23 unstarted identities. No additional model smoke,
+replacement, episode, changed controller, prompt, budget or grader is allowed.
+
+Report two infrastructure phases and the permanent usage gap. The original
+complete-accounting practical-gain gate cannot pass. Data-integrity and patch
+replay checks can pass separately without turning missing accounting into a
+successful audit. Continue the original allocation to observe repair outcomes
+and actual tool use; do not infer a clean pooled efficiency effect from it.
+
+## November 6, 2026: close the fine-view allocation without a gain claim
+
+Close all 32 scheduled identities with 31 known native completions and the one
+retained timeout. Both arms have 13/16 passing saved patches. All 16 quality-arm
+reads explicitly request full detail and bypass the new optimizer; the first
+32 literal requests replay with identical source under every mode. The
+automatic-view diagnostic changes selection on all 32 fixed requests, but those
+outputs were never shown to the coding actors. Do not transfer its byte savings
+to model-token, repair-quality, time or monetary claims.
+
+Keep the original strict grades. All four timestamp patches pass a separately
+declared message-contract sensitivity, and both second-repetition recurrence
+patches fail internal cache-reset assertions not explicit in the task prompt.
+These qualify the interpretation of repair quality; they do not replace the
+primary metric. The missing usage and runtime phase change independently prevent
+a complete-accounting gain claim.
+
+Finish only the planned offline source/patch verification, repository checks and
+findings document for this allocation. Any later live comparison needs a new
+frozen contract, a real-repair exposure check for the selector and explicit
+alignment between the issue prompt and grading requirements. Candidate interface
+changes and quality-proxy calibration remain unperformed. See the
+[findings](../research/CONTEXT_CONTROLLER_V2_FINDINGS_2026-11-06.md).

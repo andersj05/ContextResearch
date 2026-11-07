@@ -1,0 +1,81 @@
+{
+  "family": "route",
+  "menu": "full",
+  "policy": "default",
+  "prior": "uniform",
+  "overhead": "1",
+  "penalty": null,
+  "queries": [
+    {
+      "action": "entry_d1",
+      "selectors": [
+        "app.py:required_value"
+      ],
+      "versions_before": 64,
+      "versions_after": 1,
+      "response_bytes": 3495,
+      "cost": "899/200",
+      "source": [
+        {
+          "path": "app.py",
+          "start_line": 7,
+          "text": "def required_value():\n    route = selected_route()\n    if route == 0:\n        return configured_value_0()\n    if route == 1:\n        return configured_value_1()\n    if route == 2:\n        return configured_value_2()\n    return configured_value_3()\n"
+        },
+        {
+          "path": "backend_0.py",
+          "start_line": 1,
+          "text": "def configured_value_0():\n    \"\"\"Return backend 0's configured batch limit.\"\"\"\n    return 20\n"
+        },
+        {
+          "path": "backend_1.py",
+          "start_line": 1,
+          "text": "def configured_value_1():\n    \"\"\"Return backend 1's configured batch limit.\"\"\"\n    return 20\n"
+        },
+        {
+          "path": "backend_2.py",
+          "start_line": 1,
+          "text": "def configured_value_2():\n    \"\"\"Return backend 2's configured batch limit.\"\"\"\n    return 20\n"
+        },
+        {
+          "path": "backend_3.py",
+          "start_line": 1,
+          "text": "def configured_value_3():\n    \"\"\"Return backend 3's configured batch limit.\"\"\"\n    return 20\n"
+        },
+        {
+          "path": "routing.py",
+          "start_line": 1,
+          "text": "def selected_route():\n    \"\"\"Return the configured backend index.\"\"\"\n    return 3\n"
+        },
+        {
+          "path": "app.py",
+          "start_line": 1,
+          "text": "from routing import selected_route\n"
+        },
+        {
+          "path": "app.py",
+          "start_line": 2,
+          "text": "from backend_0 import configured_value_0\n"
+        },
+        {
+          "path": "app.py",
+          "start_line": 3,
+          "text": "from backend_1 import configured_value_1\n"
+        },
+        {
+          "path": "app.py",
+          "start_line": 4,
+          "text": "from backend_2 import configured_value_2\n"
+        },
+        {
+          "path": "app.py",
+          "start_line": 5,
+          "text": "from backend_3 import configured_value_3\n"
+        }
+      ]
+    }
+  ],
+  "selected_patch": "return 20",
+  "repair_passed": true,
+  "synthetic_read_cost": "899/200",
+  "note": "Fresh source reads and in-memory patch execution; checkout files were not edited."
+}

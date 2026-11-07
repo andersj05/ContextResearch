@@ -1,0 +1,181 @@
+[
+  {
+    "id": "fresh1",
+    "repo": "tkem/cachetools",
+    "pr": 408,
+    "url": "https://github.com/tkem/cachetools/pull/408",
+    "title": "Fix Cache.__setitem__ over-evicting when growing an existing key",
+    "base": "13bb86a55e36e501cf0b3e4c35db516ed9409fd7",
+    "head": "b0ea1a4a0b38e1d3c60e802d171d776795c7a81b",
+    "merge": "4296bbde2be128341b17126e43a06271259ae477",
+    "merged": "2026-07-30T15:27:00Z",
+    "created": "2026-07-25T00:22:03Z",
+    "prompt": "When updating an existing cache entry to a larger value, unrelated entries can be evicted even when the resulting total size fits maxsize. For example, an LRU cache with capacity 10 and getsizeof=lambda v:v, containing a=3 and b=3, should retain a when b becomes 7. Correct size accounting and eviction for growing, shrinking and equal-size replacements, including cases where eviction removes the key being updated. Preserve existing behavior across cache types and add regression tests.",
+    "production_root": "src/cachetools",
+    "test_root": "tests",
+    "test_files": [
+      "tests/__init__.py"
+    ],
+    "files": [
+      "src/cachetools/__init__.py",
+      "tests/__init__.py"
+    ]
+  },
+  {
+    "id": "fresh2",
+    "repo": "tkem/cachetools",
+    "pr": 436,
+    "url": "https://github.com/tkem/cachetools/pull/436",
+    "title": "Fix #435: Restore class access to cached instance methods",
+    "base": "0985ec0d8fefdce90bcbba2dfe88117dad9bb6f6",
+    "head": "d5dea00bfbae5dad5f9a175ed670590ac2ce28b6",
+    "merge": "c59bf8dc9c3ce8b9a246b189a3dc8e325f97f974",
+    "merged": "2026-10-11T19:33:11Z",
+    "created": "2026-10-07T02:00:56Z",
+    "prompt": "Calling a cached instance method through its class with an explicit instance fails, although calling it through the instance works. Example.value(example, 3) should behave like example.value(3), including keyword calls and base-class dispatch. Restore this behavior across cachedmethod variants while preserving locking, condition handling, cache statistics, instance isolation, introspection and __wrapped__ compatibility. Do not redesign the deprecated classmethod behavior. Add regression tests.",
+    "production_root": "src/cachetools",
+    "test_root": "tests",
+    "test_files": [
+      "tests/test_cachedmethod.py"
+    ],
+    "files": [
+      "src/cachetools/_cachedmethod.py",
+      "tests/test_cachedmethod.py"
+    ]
+  },
+  {
+    "id": "fresh3",
+    "repo": "andialbrecht/sqlparse",
+    "pr": 865,
+    "url": "https://github.com/andialbrecht/sqlparse/pull/865",
+    "title": "Fix get_real_name for names with more than two dotted parts (#332)",
+    "base": "f80af6a4007f11ada847218df8c29dc859238290",
+    "head": "b4835c451720119b5664e012d0d7fdfaeab5c2a4",
+    "merge": "f66d12c245412f28c58f045b646eb53c0e691b8b",
+    "merged": "2026-07-25T09:44:58Z",
+    "created": "2026-07-19T06:55:44Z",
+    "prompt": "Parsing a fully qualified name with three or more dotted components returns an intermediate component as its real name. For db.schema.tbl.col the real name and unaliased name should be col. Handle aliases, quoted components, qualified function calls and wildcards consistently. Preserve existing parent-name semantics and one- and two-part names. Add regression tests.",
+    "production_root": "sqlparse",
+    "test_root": "tests",
+    "test_files": [
+      "tests/test_parse.py"
+    ],
+    "files": [
+      "sqlparse/sql.py",
+      "tests/test_parse.py"
+    ]
+  },
+  {
+    "id": "fresh4",
+    "repo": "andialbrecht/sqlparse",
+    "pr": 768,
+    "url": "https://github.com/andialbrecht/sqlparse/pull/768",
+    "title": "Fixes #701: Add the OVER clause and include it in the Function tokens.",
+    "base": "d8f81471cfc2c39ac43128e2a0c8cc67c313cc40",
+    "head": "2af1f0e29822610aae89b763a5935fa797e48f8c",
+    "merge": "e03b74e608b71dd06824c2cb42421c0d790248e3",
+    "merged": "2024-04-13T11:41:02Z",
+    "created": "2024-03-26T14:04:45Z",
+    "prompt": "SQL window functions are split into separate function and OVER-clause tokens, which makes traversal of the complete function expression incorrect. Treat OVER followed by a named window or parenthesized window specification as a clause associated with the preceding function, preserving whitespace and aliases. Function parameter inspection must continue to return the actual arguments when a window clause follows them. Preserve ordinary function parsing and add regression tests. Represent the clause as sql.Over, and expose Function.get_window() to return its named-window Identifier or parenthesized window specification when present.",
+    "production_root": "sqlparse",
+    "test_root": "tests",
+    "test_files": [
+      "tests/test_grouping.py"
+    ],
+    "files": [
+      "sqlparse/engine/grouping.py",
+      "sqlparse/sql.py",
+      "tests/test_grouping.py"
+    ]
+  },
+  {
+    "id": "fresh5",
+    "repo": "cpburnz/python-pathspec",
+    "pr": 147,
+    "url": "https://github.com/cpburnz/python-pathspec/pull/147",
+    "title": "Match directory entries with directory-only patterns",
+    "base": "811bde1c624e85accee683b9cbf07c01538afacb",
+    "head": "93e8b4b31e20a98bc1f4d83299ff8919ad95c806",
+    "merge": "45bd0ab182c02dd1af79ce188cc35185edbb87b2",
+    "merged": "2026-09-28T02:57:14Z",
+    "created": "2026-09-22T09:06:14Z",
+    "prompt": "Directory-only ignore rules such as build/ fail to match directory TreeEntry objects, including empty directories returned by tree entry matching. Correct entry-based matching for PathSpec and GitIgnoreSpec while preserving returned object identity and original paths, exclusions and negate=True behavior, and custom or already-present separators. Ordinary files named build and string/file-only matching should retain their existing behavior. Add regression tests.",
+    "production_root": "pathspec",
+    "test_root": "tests",
+    "test_files": [
+      "tests/test_05_pathspec.py"
+    ],
+    "files": [
+      "pathspec/pathspec.py",
+      "tests/test_05_pathspec.py"
+    ]
+  },
+  {
+    "id": "fresh6",
+    "repo": "cpburnz/python-pathspec",
+    "pr": 159,
+    "url": "https://github.com/cpburnz/python-pathspec/pull/159",
+    "title": "Preserve PathSpec state when backend reconstruction fails",
+    "base": "4c5a2261eb0254c0582b51b96557643442292f26",
+    "head": "7c140644c4baca468c42c2f4987d24ab97ca1d27",
+    "merge": "e129c7c42b017ed36d89b62c00b23ae9a0cc481e",
+    "merged": "2026-10-10T01:22:44Z",
+    "created": "2026-10-09T19:27:50Z",
+    "prompt": "If in-place addition of another PathSpec fails during backend reconstruction, the original object can report the new patterns while still matching with its old backend. A failed += should leave its pattern list, length and matching behavior unchanged for both PathSpec and GitIgnoreSpec; a subsequent successful addition should still work normally. Preserve backend selection and supported addition behavior. Add regression tests.",
+    "production_root": "pathspec",
+    "test_root": "tests",
+    "test_files": [
+      "tests/test_05_pathspec.py"
+    ],
+    "files": [
+      "pathspec/pathspec.py",
+      "tests/test_05_pathspec.py"
+    ]
+  },
+  {
+    "id": "fresh7",
+    "repo": "pallets/click",
+    "pr": 3884,
+    "url": "https://github.com/pallets/click/pull/3884",
+    "title": "Fix `show_envvar` output for a sequence or an empty `envvar`",
+    "base": "bb695aaecdef95832d167fc1d508921745aa824e",
+    "head": "c53d3732b98c764932e146c007146ad402acb229",
+    "merge": "8c73ff134480f436faa0d041bd19aaf949aac22c",
+    "merged": "2026-10-06T20:59:00Z",
+    "created": "2026-10-06T13:28:53Z",
+    "prompt": "With show_envvar=True, Click formats environment-variable hints incorrectly when envvar is a sequence or an empty value. A sequence such as ['WEATHER_UNITS', 'UNITS'] should list the individually quoted names in an invalid-value error, rather than quote the list representation. Empty envvar values such as '' and [] should produce neither an empty help annotation nor an error hint, consistently with no explicit envvar. Preserve valid single-variable behavior and automatic environment-variable prefixes. Add regression tests.",
+    "production_root": "src/click",
+    "test_root": "tests",
+    "test_files": [
+      "tests/test_options.py"
+    ],
+    "files": [
+      "CHANGES.md",
+      "src/click/core.py",
+      "tests/test_options.py"
+    ]
+  },
+  {
+    "id": "fresh8",
+    "repo": "pallets/click",
+    "pr": 3805,
+    "url": "https://github.com/pallets/click/pull/3805",
+    "title": "Fix `copy`, `deepcopy` and `pickle` of `Sentinel` members",
+    "base": "3cbcf9b11546f4cf10b36d3e2e531733ba6fe001",
+    "head": "f58ca3e81424a35626c8a475eb59ab95589008ce",
+    "merge": "4295457ddc7b5ca9a733d59ca40d9651b02b9b1d",
+    "merged": "2026-08-29T15:12:36Z",
+    "created": "2026-08-28T21:43:45Z",
+    "prompt": "Click's internal sentinel members do not consistently preserve their singleton identity through copying and serialization. Deepcopy can fail on Python 3.10, and pickling fails across Python versions; this also affects parameters, options and commands containing sentinel values. Make shallow copy, deepcopy and pickle round trips preserve the sentinel member identity, including supported pickle protocols, without changing ordinary sentinel behavior. Add regression tests.",
+    "production_root": "src/click",
+    "test_root": "tests",
+    "test_files": [
+      "tests/test_utils/test_sentinel.py"
+    ],
+    "files": [
+      "CHANGES.md",
+      "src/click/_utils.py",
+      "tests/test_utils/test_sentinel.py"
+    ]
+  }
+]

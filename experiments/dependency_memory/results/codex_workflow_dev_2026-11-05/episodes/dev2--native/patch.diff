@@ -1,0 +1,42 @@
+--- a/more_itertools/more.py
++++ b/more_itertools/more.py
+@@ -4952,6 +4952,8 @@
+     """
+     if max_size <= 0:
+         raise ValueError('maximum size must be greater than zero')
++    if max_count is not None and max_count <= 0:
++        raise ValueError('maximum count must be greater than zero')
+ 
+     batch = []
+     batch_size = 0
+--- a/tests/test_more.py
++++ b/tests/test_more.py
+@@ -6151,6 +6151,28 @@
+         with self.assertRaises(ValueError):
+             list(mi.constrained_batches([], 0))
+ 
++    def test_bad_max_count(self):
++        consumed = False
++
++        def source():
++            nonlocal consumed
++            consumed = True
++            yield 'item'
++
++        for max_count in (0, -1):
++            with self.subTest(max_count=max_count):
++                with self.assertRaises(ValueError):
++                    list(mi.constrained_batches(source(), 10, max_count))
++                self.assertFalse(consumed)
++
++        with self.assertRaises(ValueError):
++            list(mi.constrained_batches([], 10, -1))
++
++    def test_max_count_one_with_zero_length_items(self):
++        iterable = ['', '', '']
++        actual = list(mi.constrained_batches(iterable, 1, max_count=1))
++        self.assertEqual(actual, [('',), ('',), ('',)])
++
+ 
+ class GrayProductTests(TestCase):
+     def test_basic(self):

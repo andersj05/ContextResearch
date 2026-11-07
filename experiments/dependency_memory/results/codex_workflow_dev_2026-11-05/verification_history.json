@@ -1,0 +1,41 @@
+{
+  "recorded_utc": "2026-11-06T00:30:06.497215+00:00",
+  "model_calls_after_collection": 0,
+  "events": [
+    {
+      "step": "prompt hash verification",
+      "initial_outcome": "Raw stored prompt files do not match the submitted LF-text hash because Windows write_text stores CRLF.",
+      "resolution": "All fifteen CRLF-normalized texts match both frozen manifest and admission hashes. Original files preserved; verifier records raw and normalized hashes."
+    },
+    {
+      "step": "patch reconstruction",
+      "initial_outcome": "Git inherited core.autocrlf=true and converted reconstructed files to CRLF; normalized content matched.",
+      "resolution": "Use per-command core.autocrlf=false and core.eol=lf; compare exact bytes without normalizing saved artifacts."
+    },
+    {
+      "step": "offline unittest discovery",
+      "initial_outcome": "Default start-directory discovery failed on package-relative imports.",
+      "resolution": "Use --top-level-directory .; retained first discovery log."
+    },
+    {
+      "step": "isolated unittest imports",
+      "initial_outcome": "Some old test modules use top-level imports that isolated child interpreters cannot resolve with only the repository root.",
+      "resolution": "The original rooted run covered 889 IDs (875 passes, 14 skips). Supplemental child environments supplied both import roots for the other 284 IDs. One legacy fixture encountered WinError 5 during atomic replacement; its exact test passed once in a fresh OS temporary directory. Combined final coverage is 1,173 IDs: 1,159 passes and 14 skips. Original outcomes are retained."
+    },
+    {
+      "step": "post-study workspace access",
+      "outcome": "Supported ordinary workspace profile can read the helper, study manifest and Git HEAD again; no manual ACL/account changes or model calls."
+    },
+    {
+      "step": "repository scientific validation",
+      "command": "python scripts/validate_context_repo.py",
+      "exit_code": 0,
+      "status": "PASS",
+      "check_categories": 259,
+      "errors": [],
+      "record": "verification/repository_validation.json",
+      "scope_note": "Standard offline validator; the optional 171-million-partition native exact-chain search was not rerun."
+    }
+  ],
+  "final_verification_utc": "2026-11-06T00:50:21.464790+00:00"
+}

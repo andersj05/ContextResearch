@@ -1,0 +1,42 @@
+--- a/more_itertools/more.py
++++ b/more_itertools/more.py
+@@ -4952,6 +4952,8 @@
+     """
+     if max_size <= 0:
+         raise ValueError('maximum size must be greater than zero')
++    if max_count is not None and max_count <= 0:
++        raise ValueError('maximum count must be greater than zero')
+ 
+     batch = []
+     batch_size = 0
+--- a/tests/test_more.py
++++ b/tests/test_more.py
+@@ -6117,6 +6117,28 @@
+         expected = [('1', '1'), ('12345678',), ('12345', '12345')]
+         self.assertEqual(actual, expected)
+ 
++    def test_nonpositive_max_count(self):
++        for max_count in (0, -1):
++            consumed = []
++
++            def source():
++                consumed.append(True)
++                yield 'item'
++
++            with self.subTest(max_count=max_count):
++                with self.assertRaises(ValueError):
++                    list(mi.constrained_batches(source(), 10, max_count))
++                self.assertEqual(consumed, [])
++
++                with self.assertRaises(ValueError):
++                    list(mi.constrained_batches([], 10, max_count))
++
++    def test_max_count_one_with_zero_length_items(self):
++        self.assertEqual(
++            list(mi.constrained_batches(['', ''], 1, max_count=1)),
++            [('',), ('',)],
++        )
++
+     def test_strict(self):
+         iterable = ['1', '123456789', '1']
+         size = 8

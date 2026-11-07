@@ -1,0 +1,44 @@
+--- a/src/dateutil/relativedelta.py
++++ b/src/dateutil/relativedelta.py
+@@ -207,9 +207,15 @@
+             if nlyearday:
+                 yday = nlyearday
+             elif yearday:
+-                yday = yearday
+-                if yearday > 59:
+-                    self.leapdays = -1
++                if yearday > 366:
++                    raise ValueError("invalid year day (%d)" % yearday)
++                # A yearday is an ordinal in the year being applied.  Keep
++                # it as an offset from January 1 so leap years (including
++                # century years) are handled by datetime's calendar math.
++                self.month = 1
++                self.day = 1
++                self.days += yearday - 1
++                yday = 0
+             if yday:
+                 ydayidx = [31, 59, 90, 120, 151, 181, 212,
+                            243, 273, 304, 334, 366]
+--- a/tests/test_relativedelta.py
++++ b/tests/test_relativedelta.py
+@@ -581,6 +581,20 @@
+     def testInvalidYearDay(self):
+         with self.assertRaises(ValueError):
+             relativedelta(yearday=367)
++
++    def testYearDayIsAnOrdinalInTheAppliedYear(self):
++        cases = (
++            (2000, 60, date(2000, 2, 29)),
++            (2000, 366, date(2000, 12, 31)),
++            (1900, 60, date(1900, 3, 1)),
++            (1900, 365, date(1900, 12, 31)),
++            (2001, 59, date(2001, 2, 28)),
++            (2001, 60, date(2001, 3, 1)),
++        )
++        for year, yearday, expected in cases:
++            with self.subTest(year=year, yearday=yearday):
++                self.assertEqual(date(year, 1, 1) + relativedelta(yearday=yearday),
++                                 expected)
+ 
+     def testAddTimedeltaToUnpopulatedRelativedelta(self):
+         td = timedelta(

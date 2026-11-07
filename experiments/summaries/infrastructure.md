@@ -5,6 +5,22 @@
 Generated from [registry.csv](../registry.csv); original reports and frozen
 contracts remain authoritative. Summaries describe the dated study scope.
 
+## code-navigation-prototypes
+
+**Five Python code navigation prototypes** — 2026-11-05 · offline-complete
+
+Implemented bounded context, repository mapping, impact tracing, test finding and change batching. Twenty-one focused invariant tests and 30 offline CLI demonstrations pass on five reused base snapshots plus one authored example. Responses respect a 12000-byte cap. No new model calls.
+
+**Limits:** Python-only incomplete static analysis. Engineering priority ranking, not measured efficacy. Previously used development codebases, lexical test false positives and unresolved references remain visible; no agent adoption, token, correctness or monetary improvement established.
+
+Read first: [experiments/dependency_memory/code_navigation/README.md](../dependency_memory/code_navigation/README.md); [experiments/dependency_memory/results/code_navigation_2026-11-05/README.md](../dependency_memory/results/code_navigation_2026-11-05/README.md).
+
+Implementation: [experiments/dependency_memory/code_navigation](../dependency_memory/code_navigation); [scripts/code_nav.py](../../scripts/code_nav.py); [scripts/build_code_navigation_showcase.py](../../scripts/build_code_navigation_showcase.py).
+
+Protocol: [experiments/dependency_memory/code_navigation/PROTOCOL.md](../dependency_memory/code_navigation/PROTOCOL.md).
+
+Saved results: [experiments/dependency_memory/results/code_navigation_2026-11-05](../dependency_memory/results/code_navigation_2026-11-05).
+
 ## october-closeout
 
 **October 2 scientific checkpoint** — 2026-10-02 · checkpoint

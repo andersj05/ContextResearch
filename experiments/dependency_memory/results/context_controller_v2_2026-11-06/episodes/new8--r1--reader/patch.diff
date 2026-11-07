@@ -1,0 +1,47 @@
+--- a/src/itsdangerous/timed.py
++++ b/src/itsdangerous/timed.py
+@@ -124,7 +124,14 @@
+         # split the value and the timestamp.
+         if sig_error is not None:
+             if ts_int is not None:
+-                ts_dt = self.timestamp_to_datetime(ts_int)
++                try:
++                    ts_dt = self.timestamp_to_datetime(ts_int)
++                except (OverflowError, OSError, ValueError):
++                    # A decoded timestamp may be outside the platform's
++                    # datetime range. The signature is already invalid, so
++                    # report the expected exception without leaking the
++                    # conversion error.
++                    pass
+ 
+             raise BadTimeSignature(str(sig_error), payload=value, date_signed=ts_dt)
+ 
+--- a/tests/test_itsdangerous/test_timed.py
++++ b/tests/test_itsdangerous/test_timed.py
+@@ -8,6 +8,8 @@
+ 
+ from itsdangerous.exc import BadTimeSignature
+ from itsdangerous.exc import SignatureExpired
++from itsdangerous.encoding import base64_encode
++from itsdangerous.encoding import int_to_bytes
+ from itsdangerous.signer import Signer
+ from itsdangerous.timed import TimedSerializer
+ from itsdangerous.timed import TimestampSigner
+@@ -83,6 +85,17 @@
+ 
+         assert isinstance(exc_info.value.date_signed, datetime)
+ 
++    def test_sig_error_out_of_range_timestamp(self, signer):
++        signed = signer.sign("value")
++        timestamp = base64_encode(int_to_bytes(2**64 - 1))
++        signed = signed.replace(signed.split(b".")[1], timestamp, 1)
++
++        with pytest.raises(BadTimeSignature) as exc_info:
++            signer.unsign(signed)
++
++        assert exc_info.value.payload == b"value"
++        assert exc_info.value.date_signed is None
++
+ 
+ class TestTimedSerializer(FreezeMixin, TestSerializer):
+     @pytest.fixture()

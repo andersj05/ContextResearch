@@ -1,0 +1,57 @@
+--- a/src/cachetools/__init__.py
++++ b/src/cachetools/__init__.py
+@@ -79,13 +79,16 @@
+             raise ValueError("value size must be non-negative")
+         if size > maxsize:
+             raise ValueError("value too large")
+-        if key not in self.__data or self.__size[key] < size:
+-            while self.__currsize + size > maxsize:
+-                self.popitem()
+         if key in self.__data:
+             diffsize = size - self.__size[key]
+         else:
+             diffsize = size
++        while self.__currsize + diffsize > maxsize:
++            self.popitem()
++            # If eviction removed the item being replaced, its old size is
++            # no longer part of the current size.
++            if key not in self.__data:
++                diffsize = size
+         self.__data[key] = value
+         self.__size[key] = size
+         self.__currsize += diffsize
+--- a/tests/__init__.py
++++ b/tests/__init__.py
+@@ -76,6 +76,32 @@
+         self.assertEqual(2, len(cache))
+         self.assertEqual("a", cache[1])
+         self.assertEqual("b", cache[2])
++
++    def test_update_getsizeof(self):
++        cache = self.Cache(maxsize=10, getsizeof=lambda value: value)
++
++        cache["a"] = 3
++        cache["b"] = 3
++        cache["b"] = 7
++        self.assertEqual(10, cache.currsize)
++        self.assertEqual(3, cache["a"])
++        self.assertEqual(7, cache["b"])
++
++        cache["b"] = 3
++        self.assertEqual(6, cache.currsize)
++        cache["b"] = 3
++        self.assertEqual(6, cache.currsize)
++
++    def test_update_getsizeof_evicted_key(self):
++        cache = self.Cache(maxsize=3, getsizeof=lambda value: value)
++
++        cache["a"] = 2
++        cache["b"] = 1
++        cache["a"] = 3
++
++        self.assertEqual(3, cache.currsize)
++        self.assertEqual(3, cache["a"])
++        self.assertNotIn("b", cache)
+ 
+     def test_delete(self):
+         cache = self.Cache(maxsize=2)

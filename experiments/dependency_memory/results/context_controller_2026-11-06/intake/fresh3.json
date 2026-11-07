@@ -1,0 +1,144 @@
+{
+  "pull_request": {
+    "pull_request": {
+      "url": "https://github.com/andialbrecht/sqlparse/pull/865",
+      "number": 865,
+      "state": "closed",
+      "merged": true,
+      "mergeable": false,
+      "draft": false,
+      "body": "Fixes #332.\n\n### The bug\n\n`get_real_name()` returns the wrong component for a fully-qualified name with more than two dotted parts:\n\n```python\nimport sqlparse\nident = sqlparse.parse(\"db.schema.tbl.col\")[0].tokens[0]\nident.get_real_name()   # 'schema'  — should be 'col'\nident.get_name()        # 'schema'  — should be 'col' (get_name falls back to real name)\n```\n\nMore cases on current `master`: `a.b.c` → `'b'` (should be `'c'`), `x.y.z AS w` → real name `'y'` (should be `'z'`), `mydb.sch.func(1)` → `'sch'` (should be `'func'`). Two-part names like `a.b` → `'b'` are correct and stay correct.\n\nThis is issue #332 (open since 2017): the \"object name\" of `db.schema.tbl.col` is the last component, but the current result is an intermediate one that is neither the object nor its parent.\n\n### Root cause\n\n`NameAliasMixin.get_real_name` (`sqlparse/sql.py`) anchors on the **first** dot:\n\n```python\ndot_idx, _ = self.token_next_by(m=(T.Punctuation, '.'))   # first dot\nreturn self._get_first_name(dot_idx, real_name=True)      # first name from there\n```\n\n`token_next_by` returns the first dot, so `_get_first_name` returns the component right after it — the second part. For a 2-part name the first dot is also the last, so it happened to be correct; for 3+ parts it stops too early.\n\n`get_parent_name` documents the opposite intent — *\"A parent object is identified by the first occurring dot\"* — so the first-dot logic belongs there, not in `get_real_name`. The docstring of `get_real_name` says \"the real name (object name)\", which is unambiguously the component after the **last** dot.\n\n### The fix\n\nAnchor `get_real_name` on the last dot instead of the first. `get_parent_name` is untouched, so parent name and real name now come from opposite ends of the dotted path, as intended.\n\n### Verification\n\n- The repro above now returns `col`; `a.b.c` → `c`, `x.y.z AS w` → real `z` / alias `w`, `mydb.sch.func(1)` → `func`, `db.sch.\"My Table\"` → `My Table`, `a.b.*` → `*`. Two-part names and `get_parent_name` are unchanged.\n- Added `test_get_real_name_multi_part_dotted`; it fails on `master` (`assert 'col' == 'schema'`) and passes with the fix.\n- Full suite: `488 passed, 2 xfailed, 1 xpassed` (was 487 + the new test) — no existing test relied on the old behavior. `ruff check sqlparse/sql.py` clean.\n\n---\n\nThis PR was authored by an AI coding agent (Claude Code) running on this account: the AI found the bug, ran the repro, wrote the test, and wrote this description. The human account holder reviews every change and is accountable for it. The verification above is real and re-runnable from the diff. If this isn't the kind of contribution you want, say so and I'll close it.\n",
+      "title": "Fix get_real_name for names with more than two dotted parts (#332)",
+      "base": "master",
+      "base_sha": "f80af6a4007f11ada847218df8c29dc859238290",
+      "head": "fix/get-real-name-multipart-332",
+      "head_sha": "b4835c451720119b5664e012d0d7fdfaeab5c2a4",
+      "head_repo_id": 1305491035,
+      "head_repo_full_name": "chuenchen309/sqlparse",
+      "merge_commit_sha": "f66d12c245412f28c58f045b646eb53c0e691b8b",
+      "user": {
+        "login": "chuenchen309",
+        "name": "chuenchen309",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/48723787?v=4",
+        "id": 48723787
+      },
+      "requested_reviewers": null,
+      "requested_team_reviewers": null,
+      "diff": "@@ -18,8 +18,11 @@ class NameAliasMixin:\n \n     def get_real_name(self):\n         \"\"\"Returns the real name (object name) of this identifier.\"\"\"\n-        # a.b\n-        dot_idx, _ = self.token_next_by(m=(T.Punctuation, '.'))\n+        # a.b.c -> real name is the component after the *last* dot\n+        dot_idx = None\n+        for idx, tok in enumerate(self.tokens):\n+            if tok.match(T.Punctuation, '.'):\n+                dot_idx = idx\n         return self._get_first_name(dot_idx, real_name=True)\n \n     def get_alias(self):\n@@ -466,6 +466,24 @@ def test_get_real_name():\n     assert 't' == stmts[0].tokens[2].get_alias()\n \n \n+def test_get_real_name_multi_part_dotted():\n+    # issue 332: for a fully-qualified name the real name is the component\n+    # after the *last* dot, not an intermediate one.\n+    ident = sqlparse.parse(\"db.schema.tbl.col\")[0].tokens[0]\n+    assert 'col' == ident.get_real_name()\n+    assert 'col' == ident.get_name()\n+    # the parent object still anchors on the first dot\n+    assert 'db' == ident.get_parent_name()\n+\n+    aliased = sqlparse.parse(\"x.y.z AS w\")[0].tokens[0]\n+    assert 'z' == aliased.get_real_name()\n+    assert 'w' == aliased.get_alias()\n+\n+    # two-part names and function calls stay correct\n+    assert 'b' == sqlparse.parse(\"a.b\")[0].tokens[0].get_real_name()\n+    assert 'func' == sqlparse.parse(\"mydb.sch.func(1)\")[0].tokens[0].get_real_name()\n+\n+\n def test_from_subquery():\n     # issue 446\n     s = 'from(select 1)'",
+      "comments": [
+        {
+          "url": "https://github.com/andialbrecht/sqlparse/pull/865#issuecomment-5078027121",
+          "body": "Thanks!",
+          "user": {
+            "login": "andialbrecht",
+            "name": "andialbrecht",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/25632?v=4",
+            "id": 25632
+          },
+          "id": 5078027121,
+          "pull_request_review_id": null,
+          "in_reply_to_id": null,
+          "created_at": "2026-07-25T09:45:07Z",
+          "updated_at": "2026-07-25T09:45:07Z",
+          "review": null,
+          "side": null,
+          "line": null,
+          "start_line": null,
+          "path": null,
+          "body_html": "<p dir=\"auto\">Thanks!</p>"
+        }
+      ],
+      "created_at": "2026-07-19T06:55:44Z",
+      "updated_at": "2026-07-25T09:45:07Z",
+      "closed_at": "2026-07-25T09:44:58Z",
+      "merged_at": "2026-07-25T09:44:58Z",
+      "commits": 1,
+      "changed_files": 2,
+      "additions": 23,
+      "deletions": 2,
+      "display_url": "https://github.com/andialbrecht/sqlparse/pull/865",
+      "display_title": "Fix get_real_name for names with more than two dotted parts (#332)"
+    },
+    "url": "https://github.com/andialbrecht/sqlparse/pull/865",
+    "title": "Fix get_real_name for names with more than two dotted parts (#332)",
+    "diff": "@@ -18,8 +18,11 @@ class NameAliasMixin:\n \n     def get_real_name(self):\n         \"\"\"Returns the real name (object name) of this identifier.\"\"\"\n-        # a.b\n-        dot_idx, _ = self.token_next_by(m=(T.Punctuation, '.'))\n+        # a.b.c -> real name is the component after the *last* dot\n+        dot_idx = None\n+        for idx, tok in enumerate(self.tokens):\n+            if tok.match(T.Punctuation, '.'):\n+                dot_idx = idx\n         return self._get_first_name(dot_idx, real_name=True)\n \n     def get_alias(self):\n@@ -466,6 +466,24 @@ def test_get_real_name():\n     assert 't' == stmts[0].tokens[2].get_alias()\n \n \n+def test_get_real_name_multi_part_dotted():\n+    # issue 332: for a fully-qualified name the real name is the component\n+    # after the *last* dot, not an intermediate one.\n+    ident = sqlparse.parse(\"db.schema.tbl.col\")[0].tokens[0]\n+    assert 'col' == ident.get_real_name()\n+    assert 'col' == ident.get_name()\n+    # the parent object still anchors on the first dot\n+    assert 'db' == ident.get_parent_name()\n+\n+    aliased = sqlparse.parse(\"x.y.z AS w\")[0].tokens[0]\n+    assert 'z' == aliased.get_real_name()\n+    assert 'w' == aliased.get_alias()\n+\n+    # two-part names and function calls stay correct\n+    assert 'b' == sqlparse.parse(\"a.b\")[0].tokens[0].get_real_name()\n+    assert 'func' == sqlparse.parse(\"mydb.sch.func(1)\")[0].tokens[0].get_real_name()\n+\n+\n def test_from_subquery():\n     # issue 446\n     s = 'from(select 1)'",
+    "comments": [
+      {
+        "url": "https://github.com/andialbrecht/sqlparse/pull/865#issuecomment-5078027121",
+        "body": "Thanks!",
+        "user": {
+          "login": "andialbrecht",
+          "name": "andialbrecht",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/25632?v=4",
+          "id": 25632
+        },
+        "id": 5078027121,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2026-07-25T09:45:07Z",
+        "updated_at": "2026-07-25T09:45:07Z",
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<p dir=\"auto\">Thanks!</p>"
+      }
+    ],
+    "display_url": "https://github.com/andialbrecht/sqlparse/pull/865",
+    "display_title": "Fix get_real_name for names with more than two dotted parts (#332)"
+  },
+  "commit": {
+    "commit": {
+      "sha": "f66d12c245412f28c58f045b646eb53c0e691b8b",
+      "message": "Fix get_real_name for names with more than two dotted parts (#332)\n\nget_real_name anchored on the first dot (via token_next_by), so it\nreturned the second component of a fully-qualified name. For a 2-part\nname the first dot is also the last, so it was accidentally correct;\nfor 3+ parts it returned an intermediate component:\n\n    parse(\"db.schema.tbl.col\")[0].tokens[0].get_real_name()\n    # 'schema', should be 'col'\n\nThe object name is the component after the last dot. Anchor on the last\ndot instead. get_parent_name still uses the first dot, as documented, so\nparent/real name now come from opposite ends as intended.",
+      "url": "https://api.github.com/repos/andialbrecht/sqlparse/commits/f66d12c245412f28c58f045b646eb53c0e691b8b",
+      "html_url": "https://github.com/andialbrecht/sqlparse/commit/f66d12c245412f28c58f045b646eb53c0e691b8b",
+      "diff": "@@ -18,8 +18,11 @@ class NameAliasMixin:\n \n     def get_real_name(self):\n         \"\"\"Returns the real name (object name) of this identifier.\"\"\"\n-        # a.b\n-        dot_idx, _ = self.token_next_by(m=(T.Punctuation, '.'))\n+        # a.b.c -> real name is the component after the *last* dot\n+        dot_idx = None\n+        for idx, tok in enumerate(self.tokens):\n+            if tok.match(T.Punctuation, '.'):\n+                dot_idx = idx\n         return self._get_first_name(dot_idx, real_name=True)\n \n     def get_alias(self):\n@@ -466,6 +466,24 @@ def test_get_real_name():\n     assert 't' == stmts[0].tokens[2].get_alias()\n \n \n+def test_get_real_name_multi_part_dotted():\n+    # issue 332: for a fully-qualified name the real name is the component\n+    # after the *last* dot, not an intermediate one.\n+    ident = sqlparse.parse(\"db.schema.tbl.col\")[0].tokens[0]\n+    assert 'col' == ident.get_real_name()\n+    assert 'col' == ident.get_name()\n+    # the parent object still anchors on the first dot\n+    assert 'db' == ident.get_parent_name()\n+\n+    aliased = sqlparse.parse(\"x.y.z AS w\")[0].tokens[0]\n+    assert 'z' == aliased.get_real_name()\n+    assert 'w' == aliased.get_alias()\n+\n+    # two-part names and function calls stay correct\n+    assert 'b' == sqlparse.parse(\"a.b\")[0].tokens[0].get_real_name()\n+    assert 'func' == sqlparse.parse(\"mydb.sch.func(1)\")[0].tokens[0].get_real_name()\n+\n+\n def test_from_subquery():\n     # issue 446\n     s = 'from(select 1)'",
+      "files": [
+        {
+          "filename": "sqlparse/sql.py",
+          "patch": "@@ -18,8 +18,11 @@ class NameAliasMixin:\n \n     def get_real_name(self):\n         \"\"\"Returns the real name (object name) of this identifier.\"\"\"\n-        # a.b\n-        dot_idx, _ = self.token_next_by(m=(T.Punctuation, '.'))\n+        # a.b.c -> real name is the component after the *last* dot\n+        dot_idx = None\n+        for idx, tok in enumerate(self.tokens):\n+            if tok.match(T.Punctuation, '.'):\n+                dot_idx = idx\n         return self._get_first_name(dot_idx, real_name=True)\n \n     def get_alias(self):"
+        },
+        {
+          "filename": "tests/test_parse.py",
+          "patch": "@@ -466,6 +466,24 @@ def test_get_real_name():\n     assert 't' == stmts[0].tokens[2].get_alias()\n \n \n+def test_get_real_name_multi_part_dotted():\n+    # issue 332: for a fully-qualified name the real name is the component\n+    # after the *last* dot, not an intermediate one.\n+    ident = sqlparse.parse(\"db.schema.tbl.col\")[0].tokens[0]\n+    assert 'col' == ident.get_real_name()\n+    assert 'col' == ident.get_name()\n+    # the parent object still anchors on the first dot\n+    assert 'db' == ident.get_parent_name()\n+\n+    aliased = sqlparse.parse(\"x.y.z AS w\")[0].tokens[0]\n+    assert 'z' == aliased.get_real_name()\n+    assert 'w' == aliased.get_alias()\n+\n+    # two-part names and function calls stay correct\n+    assert 'b' == sqlparse.parse(\"a.b\")[0].tokens[0].get_real_name()\n+    assert 'func' == sqlparse.parse(\"mydb.sch.func(1)\")[0].tokens[0].get_real_name()\n+\n+\n def test_from_subquery():\n     # issue 446\n     s = 'from(select 1)'"
+        }
+      ],
+      "repository_full_name": "andialbrecht/sqlparse",
+      "comments": null,
+      "author": {
+        "login": "chuenchen309",
+        "name": null,
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/48723787?v=4",
+        "id": 48723787
+      },
+      "committer": {
+        "login": "andialbrecht",
+        "name": null,
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/25632?v=4",
+        "id": 25632
+      },
+      "created_at": "2026-07-25T09:44:58Z",
+      "git_author_email": null,
+      "display_url": "https://github.com/andialbrecht/sqlparse/commit/f66d12c245412f28c58f045b646eb53c0e691b8b",
+      "display_title": "Fix get_real_name for names with more than two dotted parts (#332)"
+    },
+    "url": "https://github.com/andialbrecht/sqlparse/commit/f66d12c245412f28c58f045b646eb53c0e691b8b",
+    "title": "Fix get_real_name for names with more than two dotted parts (#332)\n\nget_real_name anchored on the first dot (via token_next_by), so it\nreturned the second component of a fully-qualified name. For a 2-part\nname the first dot is also the last, so it was accidentally correct;\nfor 3+ parts it returned an intermediate component:\n\n    parse(\"db.schema.tbl.col\")[0].tokens[0].get_real_name()\n    # 'schema', should be 'col'\n\nThe object name is the component after the last dot. Anchor on the last\ndot instead. get_parent_name still uses the first dot, as documented, so\nparent/real name now come from opposite ends as intended.",
+    "diff": "@@ -18,8 +18,11 @@ class NameAliasMixin:\n \n     def get_real_name(self):\n         \"\"\"Returns the real name (object name) of this identifier.\"\"\"\n-        # a.b\n-        dot_idx, _ = self.token_next_by(m=(T.Punctuation, '.'))\n+        # a.b.c -> real name is the component after the *last* dot\n+        dot_idx = None\n+        for idx, tok in enumerate(self.tokens):\n+            if tok.match(T.Punctuation, '.'):\n+                dot_idx = idx\n         return self._get_first_name(dot_idx, real_name=True)\n \n     def get_alias(self):\n@@ -466,6 +466,24 @@ def test_get_real_name():\n     assert 't' == stmts[0].tokens[2].get_alias()\n \n \n+def test_get_real_name_multi_part_dotted():\n+    # issue 332: for a fully-qualified name the real name is the component\n+    # after the *last* dot, not an intermediate one.\n+    ident = sqlparse.parse(\"db.schema.tbl.col\")[0].tokens[0]\n+    assert 'col' == ident.get_real_name()\n+    assert 'col' == ident.get_name()\n+    # the parent object still anchors on the first dot\n+    assert 'db' == ident.get_parent_name()\n+\n+    aliased = sqlparse.parse(\"x.y.z AS w\")[0].tokens[0]\n+    assert 'z' == aliased.get_real_name()\n+    assert 'w' == aliased.get_alias()\n+\n+    # two-part names and function calls stay correct\n+    assert 'b' == sqlparse.parse(\"a.b\")[0].tokens[0].get_real_name()\n+    assert 'func' == sqlparse.parse(\"mydb.sch.func(1)\")[0].tokens[0].get_real_name()\n+\n+\n def test_from_subquery():\n     # issue 446\n     s = 'from(select 1)'",
+    "display_url": "https://github.com/andialbrecht/sqlparse/commit/f66d12c245412f28c58f045b646eb53c0e691b8b",
+    "display_title": "Fix get_real_name for names with more than two dotted parts (#332)\n\nget_real_name anchored on the first dot (via token_next_by), so it\nreturned the second component of a fully-qualified name. For a 2-part\nname the first dot is also the last, so it was accidentally correct;\nfor 3+ parts it returned an intermediate component:\n\n    parse(\"db.schema.tbl.col\")[0].tokens[0].get_real_name()\n    # 'schema', should be 'col'\n\nThe object name is the component after the last dot. Anchor on the last\ndot instead. get_parent_name still uses the first dot, as documented, so\nparent/real name now come from opposite ends as intended."
+  },
+  "changed_files": {
+    "filenames": [
+      "sqlparse/sql.py",
+      "tests/test_parse.py"
+    ]
+  }
+}

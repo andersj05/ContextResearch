@@ -1,0 +1,21 @@
+{
+  "source": "Connected GitHub fetch_pr and list_pr_changed_filenames",
+  "repository": "pypa/packaging",
+  "url": "https://github.com/pypa/packaging/pull/1360",
+  "number": 1360,
+  "title": "fix(tags): preserve explicitly empty platform iterables",
+  "body": "Passing `platforms=[]` currently falls through `platforms or platform_tags()` in the three public tag generators. That silently substitutes the running host's platform tags, while an equivalent empty iterator remains empty.\n\nDistinguish an omitted `None` from an explicitly empty iterable in `cpython_tags()`, `generic_tags()`, and `compatible_tags()`. Focused regressions cover each generator, including the universal `*-none-any` tags that `compatible_tags()` should still return.\n\nTests: `PYTHONPATH=src uv run --no-project --with 'pytest>=6.2' --with pretend --with hypothesis python -m pytest -q tests/test_tags.py` (237 passed).\n",
+  "base_sha": "2d873eb6002021a8c007c933fbdab58b37a5079b",
+  "head_sha": "dc7a44cb856f96cc4a540172febd9d46da987ba8",
+  "merge_commit_sha": "4e79787a31c99348649bb0dafee2a5078d3595be",
+  "created_at": "2026-08-02T01:06:45Z",
+  "merged_at": "2026-08-08T01:39:53Z",
+  "diff": "@@ -448,7 +448,7 @@ def cpython_tags(\n         except ValueError:  # noqa: PERF203\n             pass\n \n-    platforms = list(platforms or platform_tags())\n+    platforms = list(platform_tags() if platforms is None else platforms)\n     for abi in abis:\n         for platform_ in platforms:\n             yield Tag(interpreter, abi, platform_)\n@@ -555,7 +555,7 @@ def generic_tags(\n         interp_version = interpreter_version(warn=warn)\n         interpreter = f\"{interp_name}{interp_version}\"\n     abis = _generic_abi() if abis is None else list(abis)\n-    platforms = list(platforms or platform_tags())\n+    platforms = list(platform_tags() if platforms is None else platforms)\n     if \"none\" not in abis:\n         abis.append(\"none\")\n     for abi in abis:\n@@ -629,7 +629,7 @@ def compatible_tags(\n     \"\"\"\n     if not python_version:\n         python_version = sys.version_info[:2]\n-    platforms = list(platforms or platform_tags())\n+    platforms = list(platform_tags() if platforms is None else platforms)\n     for version in _py_interpreter_range(python_version):\n         for platform_ in platforms:\n             yield Tag(version, \"none\", platform_)\n@@ -1298,6 +1298,9 @@ def test_platforms_defaults_needs_underscore(\n         result = list(tags.cpython_tags((3, 11), abis=[\"whatever\"]))\n         assert tags.Tag(\"cp311\", \"whatever\", \"plat1\") in result\n \n+    def test_empty_platforms(self) -> None:\n+        assert list(tags.cpython_tags((3, 11), abis=[\"whatever\"], platforms=[])) == []\n+\n     def test_platform_name_space_normalization(\n         self, monkeypatch: pytest.MonkeyPatch\n     ) -> None:\n@@ -1508,6 +1511,10 @@ def test_platforms_default(self, monkeypatch: pytest.MonkeyPatch) -> None:\n         result = list(tags.generic_tags(interpreter=\"sillywalk\", abis=[\"none\"]))\n         assert result == [tags.Tag(\"sillywalk\", \"none\", \"plat\")]\n \n+    def test_empty_platforms(self) -> None:\n+        result = list(tags.generic_tags(\"sillywalk\", [\"abi\"], []))\n+        assert result == []\n+\n \n class TestPurePythonTags:\n     def test_python_version(self) -> None:\n@@ -1566,6 +1573,13 @@ def test_all_args(self) -> None:\n             tags.Tag(\"py30\", \"none\", \"any\"),\n         ]\n \n+    def test_empty_platforms(self) -> None:\n+        result = list(tags.compatible_tags((3,), \"cp3\", []))\n+        assert result == [\n+            tags.Tag(\"cp3\", \"none\", \"any\"),\n+            tags.Tag(\"py3\", \"none\", \"any\"),\n+        ]\n+\n     def test_all_args_needs_underscore(self) -> None:\n         result = list(tags.compatible_tags((3, 11), \"cp311\", [\"plat1\", \"plat2\"]))\n         assert result == [",
+  "changed_filenames": [
+    "src/packaging/tags.py",
+    "tests/test_tags.py"
+  ],
+  "selected": true,
+  "intake_status": "awaiting local regression validation"
+}
+

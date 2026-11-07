@@ -1,0 +1,57 @@
+--- a/src/cachetools/__init__.py
++++ b/src/cachetools/__init__.py
+@@ -79,16 +79,23 @@
+             raise ValueError("value size must be non-negative")
+         if size > maxsize:
+             raise ValueError("value too large")
+-        if key not in self.__data or self.__size[key] < size:
++        if key in self.__data:
++            oldsize = self.__size[key]
++            # A replacement only needs to make room for its size delta.  In
++            # particular, don't evict anything when the resulting cache fits.
++            if self.__currsize - oldsize + size <= maxsize:
++                self.__currsize -= oldsize
++            else:
++                while self.__currsize + size > maxsize:
++                    self.popitem()
++                if key in self.__data:
++                    self.__currsize -= oldsize
++        else:
+             while self.__currsize + size > maxsize:
+                 self.popitem()
+-        if key in self.__data:
+-            diffsize = size - self.__size[key]
+-        else:
+-            diffsize = size
+         self.__data[key] = value
+         self.__size[key] = size
+-        self.__currsize += diffsize
++        self.__currsize += size
+ 
+     def __delitem__(self, key):
+         size = self.__size.pop(key)
+--- a/tests/test_lru.py
++++ b/tests/test_lru.py
+@@ -7,6 +7,22 @@
+ 
+ class LRUCacheTest(unittest.TestCase, CacheTestMixin):
+     Cache = LRUCache
++
++    def test_getsizeof_replacement(self):
++        cache = self.Cache(maxsize=10, getsizeof=lambda value: value)
++        cache["a"] = 3
++        cache["b"] = 3
++
++        cache["b"] = 7
++        self.assertEqual({"a": 3, "b": 7}, dict(cache))
++        self.assertEqual(10, cache.currsize)
++
++        cache["b"] = 2
++        self.assertEqual({"a": 3, "b": 2}, dict(cache))
++        self.assertEqual(5, cache.currsize)
++
++        cache["b"] = 2
++        self.assertEqual(5, cache.currsize)
+ 
+     def test_lru(self):
+         cache = LRUCache[int, int](maxsize=2)

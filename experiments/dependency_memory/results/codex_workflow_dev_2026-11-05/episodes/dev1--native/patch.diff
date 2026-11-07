@@ -1,0 +1,124 @@
+--- a/more_itertools/recipes.py
++++ b/more_itertools/recipes.py
+@@ -101,6 +101,14 @@
+ _marker = object()
+ 
+ 
++def _validate_window_size(maxlen):
++    """Convert an integer-like window size and validate its range."""
++    maxlen = _index(maxlen)
++    if maxlen <= 0:
++        raise ValueError('Window size should be positive')
++    return maxlen
++
++
+ # heapq max-heap functions are available for Python 3.14+
+ try:
+     from heapq import heappush_max, heappushpop_max
+@@ -1421,9 +1429,7 @@
+     iterator = iter(iterable)
+ 
+     if maxlen is not None:
+-        maxlen = _index(maxlen)
+-        if maxlen <= 0:
+-            raise ValueError('Window size should be positive')
++        maxlen = _validate_window_size(maxlen)
+         return _running_median_windowed(iterator, maxlen)
+ 
+     if not _max_heap_available:
+@@ -1470,8 +1476,7 @@
+     if maxlen is None:
+         return map(truediv, accumulate(iterator), count(1))
+ 
+-    if maxlen <= 0:
+-        raise ValueError('Window size should be positive')
++    maxlen = _validate_window_size(maxlen)
+ 
+     return _windowed_running_mean(iterator, maxlen)
+ 
+@@ -1515,8 +1520,7 @@
+     if maxlen is None:
+         return accumulate(iterator, func=min)
+ 
+-    if maxlen <= 0:
+-        raise ValueError('Window size should be positive')
++    maxlen = _validate_window_size(maxlen)
+ 
+     return _windowed_running_min(iterator, maxlen)
+ 
+@@ -1560,8 +1564,7 @@
+     if maxlen is None:
+         return accumulate(iterator, func=max)
+ 
+-    if maxlen <= 0:
+-        raise ValueError('Window size should be positive')
++    maxlen = _validate_window_size(maxlen)
+ 
+     return _windowed_running_max(iterator, maxlen)
+ 
+@@ -1588,6 +1591,9 @@
+     Supports numeric types such as int, float, Decimal, and Fraction,
+     but not complex numbers which are unorderable.
+     """
++
++    if maxlen is not None:
++        maxlen = _validate_window_size(maxlen)
+ 
+     # fmt: off
+     t0, t1, t2, t3 = tee(iterable, 4)
+--- a/tests/test_recipes.py
++++ b/tests/test_recipes.py
+@@ -1634,6 +1634,20 @@
+             list(mi.running_mean(iter(data))),
+         )
+ 
++    def test_integer_like_maxlen_and_invalid_sizes(self):
++        class Indexable:
++            def __index__(self):
++                return 2
++
++        data = [4, 3, 7, 0]
++        self.assertEqual(list(mi.running_mean(data, maxlen=Indexable())), [4.0, 3.5, 5.0, 3.5])
++        for size in (2.5, '2'):
++            with self.assertRaises(TypeError):
++                list(mi.running_mean(data, maxlen=size))
++        for size in (0, -1):
++            with self.assertRaises(ValueError):
++                list(mi.running_mean(data, maxlen=size))
++
+ 
+ class RunningMedianTests(TestCase):
+     def test_vs_statistics_median(self):
+@@ -1709,3 +1723,32 @@
+             list(
+                 running_median(['abc', 'def', 'ghi'])
+             )  # Input type that doesn't support division
++
++
++class RunningWindowValidationTests(TestCase):
++    def test_integer_like_and_invalid_maxlen(self):
++        class Indexable:
++            def __index__(self):
++                return 2
++
++        data = [4, 3, 7, 0]
++        expected = {
++            mi.running_min: [4, 3, 3, 0],
++            mi.running_max: [4, 4, 7, 7],
++        }
++        for function, result in expected.items():
++            with self.subTest(function=function.__name__):
++                self.assertEqual(list(function(data, maxlen=Indexable())), result)
++
++        stats = list(mi.running_statistics(data, maxlen=Indexable()))
++        self.assertEqual([stat.size for stat in stats], [1, 2, 2, 2])
++
++        for function in (mi.running_min, mi.running_max, mi.running_statistics):
++            for size in (2.5, '2'):
++                with self.subTest(function=function.__name__, size=size):
++                    with self.assertRaises(TypeError):
++                        list(function(data, maxlen=size))
++            for size in (0, -1):
++                with self.subTest(function=function.__name__, size=size):
++                    with self.assertRaises(ValueError):
++                        list(function(data, maxlen=size))

@@ -1,0 +1,12 @@
+Fix the issue below in this repository. Locate the code, implement the repair, add appropriate regression tests and run tests. You may edit multiple functions/files. Preserve unrelated behavior. Use only this repository and installed local tools; no web or other repositories. Do not commit. Finish with a short change and test summary.
+
+Python/test runtime: C:/Users/jense/AppData/Local/Temp/contextresearch-controller-20261106/runtime/Scripts/python.exe. Run tests using that interpreter with .context-tool/test.py [pytest arguments]; the wrapper sets source imports and test configuration. Dependencies are installed and network access is disabled.
+
+A source reader is available at .context-tool/reader.py. After localizing the issue, make at least one read call for relevant source BEFORE your first production edit. Use it for further source reads when useful; ordinary search and file reads remain available. Do not modify .context-tool; its files provide the reader and experimental receipts.
+Examples (PowerShell):
+& 'C:/Users/jense/AppData/Local/Temp/contextresearch-controller-20261106/runtime/Scripts/python.exe' .context-tool/reader.py map --query 'some function'
+& 'C:/Users/jense/AppData/Local/Temp/contextresearch-controller-20261106/runtime/Scripts/python.exe' .context-tool/reader.py read 'exact symbol ID from map' --question 'the behavior you are investigating'
+You can request multiple symbols in one read. Results contain exact source, locations, hashes and unresolved references. Follow next_start_line with read TARGET --start-line N; use --max-bytes before read to increase the budget. A small view is not a completeness guarantee.
+
+Issue:
+Parsing a fully qualified name with three or more dotted components returns an intermediate component as its real name. For db.schema.tbl.col the real name and unaliased name should be col. Handle aliases, quoted components, qualified function calls and wildcards consistently. Preserve existing parent-name semantics and one- and two-part names. Add regression tests.

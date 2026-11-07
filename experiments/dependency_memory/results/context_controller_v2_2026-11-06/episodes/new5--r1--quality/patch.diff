@@ -1,0 +1,66 @@
+--- a/src/dateutil/relativedelta.py
++++ b/src/dateutil/relativedelta.py
+@@ -106,6 +106,8 @@
+                  year=None, month=None, day=None, weekday=None,
+                  yearday=None, nlyearday=None,
+                  hour=None, minute=None, second=None, microsecond=None):
++
++        self._yearday = None
+ 
+         if dt1 and dt2:
+             # datetime is a subclass of date. So both must be date
+@@ -208,7 +210,15 @@
+                 yday = nlyearday
+             elif yearday:
+                 yday = yearday
+-                if yearday > 59:
++                if yearday == 60:
++                    # Use February 28 as the non-leap baseline, then add the
++                    # leap day when the target year is leap.  The general
++                    # non-leap conversion below would use March 1, which
++                    # incorrectly becomes February 28 after leapdays is
++                    # applied.
++                    self.leapdays = 0
++                    self._yearday = yearday
++                elif yearday > 59 and yearday != 366:
+                     self.leapdays = -1
+             if yday:
+                 ydayidx = [31, 59, 90, 120, 151, 181, 212,
+@@ -380,7 +390,10 @@
+             if value is not None:
+                 repl[attr] = value
+         days = self.days
+-        if self.leapdays and month > 2 and calendar.isleap(year):
++        if self._yearday == 60 and calendar.isleap(year):
++            days -= 1
++        if (self.leapdays and (month > 2 or self._yearday == 60)
++                and calendar.isleap(year)):
+             days += self.leapdays
+         ret = (other.replace(**repl)
+                + datetime.timedelta(days=days,
+--- a/tests/test_relativedelta.py
++++ b/tests/test_relativedelta.py
+@@ -581,6 +581,23 @@
+     def testInvalidYearDay(self):
+         with self.assertRaises(ValueError):
+             relativedelta(yearday=367)
++
++    def testYearDayLeapBoundaries(self):
++        cases = (
++            (2000, 60, date(2000, 2, 29)),
++            (2001, 60, date(2001, 3, 1)),
++            (2000, 365, date(2000, 12, 30)),
++            (2001, 365, date(2001, 12, 31)),
++            (2000, 366, date(2000, 12, 31)),
++            (2004, 366, date(2004, 12, 31)),
++            (1900, 60, date(1900, 3, 1)),
++            (1900, 366, date(1900, 12, 31)),
++        )
++        for year, yearday, expected in cases:
++            with self.subTest(year=year, yearday=yearday):
++                self.assertEqual(
++                    date(year, 1, 1) + relativedelta(yearday=yearday),
++                    expected)
+ 
+     def testAddTimedeltaToUnpopulatedRelativedelta(self):
+         td = timedelta(

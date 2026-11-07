@@ -1,0 +1,98 @@
+--- a/sqlparse/engine/grouping.py
++++ b/sqlparse/engine/grouping.py
+@@ -365,6 +365,19 @@
+         tidx, token = tlist.token_next_by(t=T.Name, idx=tidx)
+ 
+ 
++@recurse()
++def group_over(tlist):
++    tidx, token = tlist.token_next_by(m=(T.Keyword, 'OVER'))
++    while token:
++        nidx, next_ = tlist.token_next(tidx)
++        if isinstance(next_, (sql.Identifier, sql.Parenthesis)):
++            pidx, prev_ = tlist.token_prev(tidx, skip_ws=True)
++            over = tlist.group_tokens(sql.Over, tidx, nidx)
++            if isinstance(prev_, sql.Function):
++                tlist.group_tokens(sql.Function, pidx, tidx, extend=True)
++        tidx, token = tlist.token_next_by(m=(T.Keyword, 'OVER'), idx=tidx)
++
++
+ @recurse(sql.Identifier)
+ def group_order(tlist):
+     """Group together Identifier and Asc/Desc token"""
+@@ -425,6 +438,7 @@
+         group_comparison,
+         group_as,
+         group_aliased,
++        group_over,
+         group_assignment,
+ 
+         align_comments,
+--- a/sqlparse/sql.py
++++ b/sqlparse/sql.py
+@@ -618,7 +618,8 @@
+ 
+     def get_parameters(self):
+         """Return a list of parameters."""
+-        parenthesis = self.tokens[-1]
++        parenthesis = next(token for token in self.tokens
++                           if isinstance(token, Parenthesis))
+         result = []
+         for token in parenthesis.tokens:
+             if isinstance(token, IdentifierList):
+@@ -628,6 +629,31 @@
+                 result.append(token)
+         return result
+ 
++    def get_alias(self):
++        for token in self.tokens:
++            if isinstance(token, Over):
++                for child in token.tokens:
++                    if isinstance(child, Identifier) and child.get_alias():
++                        return child.get_alias()
++        return super().get_alias()
++
++    def get_window(self):
++        """Return the window specification associated with this function."""
++        over = self.token_next_by(i=Over)[1]
++        if over is None:
++            return None
++        for token in over.tokens:
++            if isinstance(token, Parenthesis):
++                return token
++            if isinstance(token, Identifier):
++                window = token.token_next_by(i=Parenthesis)[1]
++                return window or token
++        return None
++
++
++class Over(TokenList):
++    """An OVER clause attached to a window function."""
++
+ 
+ class Begin(TokenList):
+     """A BEGIN/END block."""
+--- a/tests/test_parse.py
++++ b/tests/test_parse.py
+@@ -136,6 +136,21 @@
+ def test_parse_casted_params():
+     t = sqlparse.parse("foo(DATE '2023-11-14', TIMESTAMP '2023-11-15')")[0].tokens[0].get_parameters()
+     assert len(t) == 2
++
++
++def test_parse_window_function():
++    function = sqlparse.parse(
++        'select sum(value) OVER (PARTITION BY category) AS total')[0].tokens[2]
++    assert isinstance(function, sql.Function)
++    assert isinstance(function.tokens[-1], sql.Over)
++    assert isinstance(function.get_window(), sql.Parenthesis)
++    assert len(function.get_parameters()) == 1
++    assert function.get_alias() == 'total'
++
++
++def test_parse_named_window_function():
++    function = sqlparse.parse('rank() OVER window_name')[0].tokens[0]
++    assert isinstance(function.get_window(), sql.Identifier)
+ 
+ 
+ def test_parse_div_operator():

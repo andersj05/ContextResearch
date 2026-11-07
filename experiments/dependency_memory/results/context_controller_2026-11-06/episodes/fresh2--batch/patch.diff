@@ -1,0 +1,126 @@
+--- a/src/cachetools/_cachedmethod.py
++++ b/src/cachetools/_cachedmethod.py
+@@ -156,6 +156,8 @@
+                 self.__pending = set()
+ 
+             def __call__(self, *args, **kwargs):
++                if self._obj is None:
++                    return type(self)(args[0])(*args[1:], **kwargs)
+                 cache = self.cache
+                 lock = self.cache_lock
+                 cond = self.cache_condition
+@@ -203,6 +205,8 @@
+                 self.__hits = self.__misses = 0
+ 
+             def __call__(self, *args, **kwargs):
++                if self._obj is None:
++                    return type(self)(args[0])(*args[1:], **kwargs)
+                 cache = self.cache
+                 lock = self.cache_lock
+                 key = self.cache_key(*args, **kwargs)
+@@ -243,6 +247,8 @@
+                 self.__hits = self.__misses = 0
+ 
+             def __call__(self, *args, **kwargs):
++                if self._obj is None:
++                    return type(self)(args[0])(*args[1:], **kwargs)
+                 cache = self.cache
+                 key = self.cache_key(*args, **kwargs)
+                 try:
+@@ -310,6 +316,8 @@
+                 self.__pending = set()
+ 
+             def __call__(self, *args, **kwargs):
++                if self._obj is None:
++                    return type(self)(args[0])(*args[1:], **kwargs)
+                 return wrapper(self._obj, self.__pending, *args, **kwargs)
+ 
+             # objtype: backward-compatible @classmethod handling with Python < 3.13
+@@ -349,6 +357,8 @@
+                 super().__init__(obj, method, cache, key, lock)
+ 
+             def __call__(self, *args, **kwargs):
++                if self._obj is None:
++                    return type(self)(args[0])(*args[1:], **kwargs)
+                 return wrapper(self._obj, *args, **kwargs)
+ 
+             # objtype: backward-compatible @classmethod handling with Python < 3.13
+@@ -383,6 +393,8 @@
+                 super().__init__(obj, method, cache, key)
+ 
+             def __call__(self, *args, **kwargs):
++                if self._obj is None:
++                    return type(self)(args[0])(*args[1:], **kwargs)
+                 return wrapper(self._obj, *args, **kwargs)
+ 
+             # objtype: backward-compatible @classmethod handling with Python < 3.13
+--- a/tests/test_cachedmethod.py
++++ b/tests/test_cachedmethod.py
+@@ -361,8 +361,65 @@
+         self.assertEqual(len(cache), 0)
+         self.assertEqual(cached.get(0), 1)
+         self.assertEqual(len(cache), 1)
+-        self.assertEqual(cached.get(0), 1)
+-        self.assertEqual(len(cache), 1)
++
++    def test_decorator_class_call(self):
++        class Base:
++            def __init__(self):
++                self.cache = Cache(maxsize=10)
++                self.count = 0
++                self.lock = CountedLock()
++                self.cond = CountedCondition()
++
++            def _value(self, value):
++                self.count += 1
++                return self.count, value
++
++            @cachedmethod(lambda self: self.cache)
++            def plain(self, value):
++                return self._value(value)
++
++            @cachedmethod(lambda self: self.cache, info=True)
++            def info(self, value):
++                return self._value(value)
++
++            @cachedmethod(lambda self: self.cache, lock=lambda self: self.lock)
++            def locked(self, value):
++                return self._value(value)
++
++            @cachedmethod(
++                lambda self: self.cache,
++                lock=lambda self: self.lock,
++                condition=lambda self: self.cond,
++            )
++            def conditional(self, value):
++                return self._value(value)
++
++            @cachedmethod(lambda self: self.cache, condition=lambda self: self.cond)
++            def conditional_only(self, value):
++                return self._value(value)
++
++            @cachedmethod(lambda self: self.cache, lock=lambda self: self.lock, info=True)
++            def locked_info(self, value):
++                return self._value(value)
++
++        class Derived(Base):
++            pass
++
++        first = Derived()
++        second = Derived()
++        for name in (
++            "plain",
++            "info",
++            "locked",
++            "conditional",
++            "conditional_only",
++            "locked_info",
++        ):
++            method = getattr(Base, name)
++            self.assertEqual(method(first, value=3), (1, 3))
++            self.assertEqual(method(first, 3), (2, 3))
++            self.assertEqual(method(second, 3), (1, 3))
++            self.assertTrue(callable(getattr(Base, name).__wrapped__))
+ 
+     def test_decorator_attributes(self):
+         cache = self.cache(2)

@@ -1,0 +1,77 @@
+--- a/pathspec/pathspec.py
++++ b/pathspec/pathspec.py
+@@ -141,8 +141,10 @@
+ 		(:class:`PathSpec`) to this instance.
+ 		"""
+ 		if isinstance(other, PathSpec):
+-			self.patterns = [*self.patterns, *other.patterns]
+-			self._backend = self._make_backend(self._backend_name, self.patterns)
++			patterns = [*self.patterns, *other.patterns]
++			backend = self._make_backend(self._backend_name, patterns)
++			self.patterns = patterns
++			self._backend = backend
+ 			return self
+ 		else:
+ 			return NotImplemented
+--- a/tests/test_05_pathspec.py
++++ b/tests/test_05_pathspec.py
+@@ -1370,3 +1370,28 @@
+ 					self.assertTrue(spec.match_file(name))
+ 					self.assertFalse(spec.match_file('foo/'))
+ 					self.assertFalse(spec.match_file('foo/other'))
++
++
++class PathSpecInPlaceAddTest(TestCase):
++	def test_failed_backend_reconstruction_rolls_back(self):
++		spec = PathSpec.from_lines('gitignore', ['old'], backend='simple')
++		other = PathSpec.from_lines('gitignore', ['new'], backend='simple')
++		old_patterns = list(spec.patterns)
++		old_make_backend = spec._make_backend
++
++		def fail_once(name, patterns):
++			spec._make_backend = old_make_backend
++			raise RuntimeError('backend construction failed')
++
++		spec._make_backend = fail_once
++		with self.assertRaises(RuntimeError):
++			spec += other
++		self.assertEqual(spec.patterns, old_patterns)
++		self.assertEqual(len(spec), len(old_patterns))
++		self.assertTrue(spec.match_file('old'))
++		self.assertFalse(spec.match_file('new'))
++
++		spec += other
++		self.assertEqual(len(spec), 2)
++		self.assertTrue(spec.match_file('old'))
++		self.assertTrue(spec.match_file('new'))
+--- a/tests/test_06_gitignore.py
++++ b/tests/test_06_gitignore.py
+@@ -1166,3 +1166,28 @@
+ 					self.assertTrue(spec.match_file(name))
+ 					self.assertFalse(spec.match_file('foo/'))
+ 					self.assertFalse(spec.match_file('foo/other'))
++
++
++class GitIgnoreSpecInPlaceAddTest(TestCase):
++	def test_failed_backend_reconstruction_rolls_back(self):
++		spec = GitIgnoreSpec.from_lines(['old'], backend='simple')
++		other = GitIgnoreSpec.from_lines(['new'], backend='simple')
++		old_patterns = list(spec.patterns)
++		old_make_backend = spec._make_backend
++
++		def fail_once(name, patterns):
++			spec._make_backend = old_make_backend
++			raise RuntimeError('backend construction failed')
++
++		spec._make_backend = fail_once
++		with self.assertRaises(RuntimeError):
++			spec += other
++		self.assertEqual(spec.patterns, old_patterns)
++		self.assertEqual(len(spec), len(old_patterns))
++		self.assertTrue(spec.match_file('old'))
++		self.assertFalse(spec.match_file('new'))
++
++		spec += other
++		self.assertEqual(len(spec), 2)
++		self.assertTrue(spec.match_file('old'))
++		self.assertTrue(spec.match_file('new'))

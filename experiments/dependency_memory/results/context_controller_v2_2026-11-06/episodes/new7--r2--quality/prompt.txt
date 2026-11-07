@@ -1,0 +1,12 @@
+Fix the issue below in this repository. Locate the code, implement the repair, add appropriate regression tests and run tests. You may edit multiple functions/files. Preserve unrelated behavior. Use only this repository and installed local tools; no web or other repositories. Do not commit. Finish with a short change and test summary.
+
+Python/test runtime: C:/Users/jense/AppData/Local/Temp/contextresearch-controller-v2-20261106/runtime/Scripts/python.exe. Run tests using that interpreter with .context-tool/test.py [pytest arguments]; the wrapper sets source imports and test configuration. Dependencies are installed and network access is disabled.
+
+A source reader is available at .context-tool/reader.py. After localizing the issue, make at least one read call for relevant source BEFORE your first production edit. Use it for further source reads when useful; ordinary search and file reads remain available. Do not modify .context-tool; its files provide the reader and experimental receipts.
+Examples (PowerShell):
+& 'C:/Users/jense/AppData/Local/Temp/contextresearch-controller-v2-20261106/runtime/Scripts/python.exe' .context-tool/reader.py map --query 'some function'
+& 'C:/Users/jense/AppData/Local/Temp/contextresearch-controller-v2-20261106/runtime/Scripts/python.exe' .context-tool/reader.py read 'exact symbol ID from map' --question 'the behavior you are investigating'
+You can request multiple symbols in one read. Results contain exact source, locations, hashes and unresolved references where available. The reader records returned source ranges and invalidates them when source files change; ordinary reads are not tracked. Follow next_start_line with read TARGET --start-line N; use --max-bytes on either side of read to increase the budget. Use --detail full to request a full-body view. Exact source slices may omit gaps; consult the view labels. A small view is not a completeness guarantee.
+
+Issue:
+A weekday-and-time file rotation rule can rotate for the first time on the file's creation day instead of the requested weekday. For example, a sink created Sunday at noon with rotation='tuesday at 13:00' must not rotate Sunday at 13:00; its first scheduled rotation is Tuesday at 13:00. Correct the initial scheduling for weekday names and numeric weekday syntax, including earlier/later target times and week wraparound. Preserve daily, interval and timezone-aware rotation behavior. Add regression tests.

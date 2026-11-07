@@ -1,0 +1,41 @@
+--- a/src/packaging/pylock.py
++++ b/src/packaging/pylock.py
+@@ -252,12 +252,7 @@
+         return None
+     # If the path is relative it MAY use POSIX-style path separators explicitly
+     # for portability
+-    if "/" in path:
+-        return path.rsplit("/", 1)[-1]
+-    elif "\\" in path:
+-        return path.rsplit("\\", 1)[-1]
+-    else:
+-        return path
++    return re.split(r"[/\\]", path)[-1]
+ 
+ 
+ def _url_name(url: str | None) -> str | None:
+--- a/tests/test_pylock.py
++++ b/tests/test_pylock.py
+@@ -453,6 +453,22 @@
+     assert dist.filename == expected_filename
+ 
+ 
++@pytest.mark.parametrize(
++    ("dist", "path"),
++    [
++        (PackageWheel, r"dist/files\example-1.0-py3-none-any.whl"),
++        (PackageWheel, r"C:\dist/files/example-1.0-py3-none-any.whl"),
++        (PackageSdist, r"dist/files\example-1.0.tar.gz"),
++        (PackageSdist, r"C:\dist/files/example-1.0.tar.gz"),
++    ],
++)
++def test_mixed_path_separators_determine_dist_filename(
++    dist: type[PackageSdist] | type[PackageWheel], path: str
++) -> None:
++    artifact = dist(path=path, hashes={})
++    assert artifact.filename == path.rsplit("/", 1)[-1].rsplit("\\", 1)[-1]
++
++
+ def test_missing_sdist_filename() -> None:
+     with pytest.raises(PylockValidationError) as exc_info:
+         _ = PackageSdist(hashes={}).filename

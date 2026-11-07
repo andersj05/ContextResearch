@@ -1,0 +1,716 @@
+{
+  "pull_request": {
+    "pull_request": {
+      "url": "https://github.com/tkem/cachetools/pull/436",
+      "number": 436,
+      "state": "closed",
+      "merged": true,
+      "mergeable": false,
+      "draft": false,
+      "body": "# Description\r\n\r\nRestore calls to a `cachedmethod` through its class when the instance is explicitly supplied: `Example.value(example, 3)` now uses the same per-instance wrapper as `example.value(3)`.\r\n\r\nClass access currently creates a wrapper bound to `None`, so evaluating the cache factory raises `AttributeError`. The shared descriptor now returns an unbound callable which binds the supplied instance through the existing descriptor. Locking, condition handling and per-instance statistics continue to use the existing wrappers. The original method remains available as `__wrapped__`.\r\n\r\n## Motivation and Context\r\n\r\nThis ordinary instance-method invocation worked in cachetools 6.2.0 and fails on current master. It is separate from the deprecated `@classmethod` behavior.\r\n\r\n## Related Issue\r\n\r\nFixes #435.\r\n\r\n## Has this been tested and documented?\r\n\r\n- Original baseline: `tox -e py`, 338 tests passed.\r\n- The new class-call regression coverage failed on the original implementation (nine wrapper variants and a base-class call).\r\n- The complete default `tox` run passed on Windows Python 3.12.14: 341 tests, 58 doctests, strict documentation build, Pyright (zero errors/warnings), Ruff and formatting. Other Python versions/platforms have not been tested locally.\r\n- Independent review caught a `__wrapped__` compatibility risk, which was corrected and covered by a regression test. The reviewer then reran the method/classmethod tests through tox: 56 passed.\r\n- Removed the class-access documentation paragraph at the maintainer request; retained a short implementation comment about the existing self-named receiver convention.\r\n\r\nAI assistance: this is an autonomous, user-authorized Codex contribution. Codex investigated the regression, wrote the fix and tests, ran validation, and used a separate agent for review. No manual human review or production incident is claimed.\r\n\r\nReview update (2026-10-11): the shipped type stub still rejects explicit receiver class calls. A separate Pyright probe confirms this; the repository Pyright check passes because that regression test uses Any. Descriptor typing remains outside this narrow runtime fix.\r\n",
+      "title": "Fix #435: Restore class access to cached instance methods",
+      "base": "develop",
+      "base_sha": "0985ec0d8fefdce90bcbba2dfe88117dad9bb6f6",
+      "head": "codex/cachedmethod-unbound",
+      "head_sha": "d5dea00bfbae5dad5f9a175ed670590ac2ce28b6",
+      "head_repo_id": 1408121022,
+      "head_repo_full_name": "harbinresearcher/cachetools",
+      "merge_commit_sha": "c59bf8dc9c3ce8b9a246b189a3dc8e325f97f974",
+      "user": {
+        "login": "harbinresearcher",
+        "name": "harbinresearcher",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/245993535?v=4",
+        "id": 245993535
+      },
+      "requested_reviewers": null,
+      "requested_team_reviewers": null,
+      "diff": "@@ -84,10 +84,14 @@ def __set_name__(self, owner, name):\n     def __get__(self, obj, objtype=None):\n         wrapper = self.Wrapper(obj)  # type: ignore\n         if obj is None:\n-            # Return the wrapper itself without modification when accessed\n-            # through the class to support class-level introspection, such\n-            # as for mocking with autospec=True in unittest.mock.\n-            pass\n+            descriptor = self\n+\n+            # As in the previous function wrapper, the receiver is named self.\n+            @functools.wraps(wrapper.__wrapped__)\n+            def unbound(self, *args, **kwargs):\n+                return descriptor.__get__(self, objtype)(*args, **kwargs)\n+\n+            return unbound\n         elif self.__attrname is not None:\n             # replace descriptor instance with wrapper in instance dict\n             try:\n@@ -1,6 +1,7 @@\n import unittest\n import unittest.mock\n import warnings\n+from typing import Any\n \n from cachetools import Cache, cachedmethod, keys\n \n@@ -683,6 +684,50 @@ def test_none_info(self):\n             wrapper.cache_info()\n \n \n+class UnboundMethodTest(unittest.TestCase):\n+    def test_class_call(self):\n+        for name in (\n+            \"get\",\n+            \"get_typed\",\n+            \"get_info\",\n+            \"get_lock\",\n+            \"get_lock_info\",\n+            \"get_cond\",\n+            \"get_cond_info\",\n+            \"get_lock_cond\",\n+            \"get_lock_cond_info\",\n+        ):\n+            with self.subTest(name=name):\n+                cached = Cached(Cache(2))\n+                unbound = getattr(Cached, name)\n+                self.assertEqual(unbound(cached, 1), 0)\n+                bound = getattr(cached, name)\n+                self.assertEqual(bound(1), 0)\n+                self.assertEqual(unbound(self=cached, value=2), 1)\n+                self.assertEqual(bound(value=2), 1)\n+                self.assertEqual(cached.count, 2)\n+                if name.endswith(\"info\"):\n+                    self.assertEqual(bound.cache_info(), (2, 2, 2, 2))\n+                other = Cached(Cache(2), count=10)\n+                self.assertEqual(unbound(other, 1), 10)\n+                self.assertEqual(bound(1), 0)\n+\n+    def test_base_class_call(self):\n+        cached = Unhashable(Cache(2))\n+        unbound: Any = Cached.get\n+        self.assertEqual(unbound(cached, 1), 0)\n+        self.assertEqual(cached.get(1), 0)\n+        self.assertEqual(cached.count, 1)\n+\n+    def test_wrapped_method(self):\n+        cached = Cached(Cache(2))\n+        unbound = Cached.get\n+        self.assertIs(unbound.__wrapped__, cached.get.__wrapped__)\n+        self.assertEqual(unbound.__wrapped__(cached, 1), 0)\n+        self.assertEqual(unbound.__wrapped__(cached, 1), 1)\n+        self.assertEqual(len(cached.cache), 0)\n+\n+\n class AutospecTest(unittest.TestCase):\n     def test_autospec_no_warnings(self):\n ",
+      "comments": [
+        {
+          "url": "https://github.com/tkem/cachetools/pull/436#issuecomment-6045075940",
+          "body": "## [Codecov](https://app.codecov.io/gh/tkem/cachetools/pull/436?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=Thomas+Kemmer) Report\n:white_check_mark: All modified and coverable lines are covered by tests.\n:white_check_mark: Project coverage is 100.00%. Comparing base ([`9976f1a`](https://app.codecov.io/gh/tkem/cachetools/commit/9976f1a8076631560f49c5b0dfda7e4d00ee0a4a?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=Thomas+Kemmer)) to head ([`d5dea00`](https://app.codecov.io/gh/tkem/cachetools/commit/d5dea00bfbae5dad5f9a175ed670590ac2ce28b6?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=Thomas+Kemmer)).\n:warning: Report is 1 commits behind head on develop.\n\n<details><summary>Additional details and impacted files</summary>\n\n\n\n```diff\n@@            Coverage Diff            @@\n##           develop      #436   +/-   ##\n=========================================\n  Coverage   100.00%   100.00%           \n=========================================\n  Files            5         5           \n  Lines         1098      1102    +4     \n=========================================\n+ Hits          1098      1102    +4     \n```\n</details>\n\n[:umbrella: View full report in Codecov by Harness](https://app.codecov.io/gh/tkem/cachetools/pull/436?dropdown=coverage&src=pr&el=continue&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=Thomas+Kemmer).   \n:loudspeaker: Have feedback on the report? [Share it here](https://about.codecov.io/codecov-pr-comment-feedback/?utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=Thomas+Kemmer).\n<details><summary> :rocket: New features to boost your workflow: </summary>\n\n- :snowflake: [Test Analytics](https://docs.codecov.com/docs/test-analytics): Detect flaky tests, report on failures, and find test suite problems.\n</details>",
+          "user": {
+            "login": "codecov[bot]",
+            "name": "codecov[bot]",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/in/254?v=4",
+            "id": 22429695
+          },
+          "id": 6045075940,
+          "pull_request_review_id": null,
+          "in_reply_to_id": null,
+          "created_at": "2026-10-07T19:17:40Z",
+          "updated_at": "2026-10-11T18:37:00Z",
+          "review": null,
+          "side": null,
+          "line": null,
+          "start_line": null,
+          "path": null,
+          "body_html": "<h2 dir=\"auto\"><a href=\"https://app.codecov.io/gh/tkem/cachetools/pull/436?dropdown=coverage&amp;src=pr&amp;el=h1&amp;utm_medium=referral&amp;utm_source=github&amp;utm_content=comment&amp;utm_campaign=pr+comments&amp;utm_term=Thomas+Kemmer\" rel=\"nofollow\">Codecov</a> Report</h2>\n<p dir=\"auto\">✅ All modified and coverable lines are covered by tests.<br>\n✅ Project coverage is 100.00%. Comparing base (<a href=\"https://app.codecov.io/gh/tkem/cachetools/commit/9976f1a8076631560f49c5b0dfda7e4d00ee0a4a?dropdown=coverage&amp;el=desc&amp;utm_medium=referral&amp;utm_source=github&amp;utm_content=comment&amp;utm_campaign=pr+comments&amp;utm_term=Thomas+Kemmer\" rel=\"nofollow\"><code class=\"notranslate\">9976f1a</code></a>) to head (<a href=\"https://app.codecov.io/gh/tkem/cachetools/commit/d5dea00bfbae5dad5f9a175ed670590ac2ce28b6?dropdown=coverage&amp;el=desc&amp;utm_medium=referral&amp;utm_source=github&amp;utm_content=comment&amp;utm_campaign=pr+comments&amp;utm_term=Thomas+Kemmer\" rel=\"nofollow\"><code class=\"notranslate\">d5dea00</code></a>).<br>\n<g-emoji class=\"g-emoji\" alias=\"warning\">⚠️</g-emoji> Report is 1 commits behind head on develop.</p>\n<details><summary>Additional details and impacted files</summary>\n<div class=\"highlight highlight-source-diff notranslate position-relative overflow-auto\" dir=\"auto\" data-snippet-clipboard-copy-content=\"@@            Coverage Diff            @@\n##           develop      #436   +/-   ##\n=========================================\n  Coverage   100.00%   100.00%           \n=========================================\n  Files            5         5           \n  Lines         1098      1102    +4     \n=========================================\n+ Hits          1098      1102    +4     \"><pre class=\"notranslate\"><span class=\"pl-mdr\">@@            Coverage Diff            @@</span>\n<span class=\"pl-c\"><span class=\"pl-c\">#</span>#           develop      #436   +/-   ##</span>\n=========================================\n  Coverage   100.00%   100.00%           \n=========================================\n  Files            5         5           \n  Lines         1098      1102    +4     \n=========================================\n<span class=\"pl-mi1\"><span class=\"pl-mi1\">+</span> Hits          1098      1102    +4     </span></pre></div>\n</details>\n<p dir=\"auto\"><a href=\"https://app.codecov.io/gh/tkem/cachetools/pull/436?dropdown=coverage&amp;src=pr&amp;el=continue&amp;utm_medium=referral&amp;utm_source=github&amp;utm_content=comment&amp;utm_campaign=pr+comments&amp;utm_term=Thomas+Kemmer\" rel=\"nofollow\">☔ View full report in Codecov by Harness</a>.<br>\n📢 Have feedback on the report? <a href=\"https://about.codecov.io/codecov-pr-comment-feedback/?utm_medium=referral&amp;utm_source=github&amp;utm_content=comment&amp;utm_campaign=pr+comments&amp;utm_term=Thomas+Kemmer\" rel=\"nofollow\">Share it here</a>.</p>\n<details><summary> 🚀 New features to boost your workflow: </summary>\n<ul dir=\"auto\">\n<li>❄️ <a href=\"https://docs.codecov.com/docs/test-analytics\" rel=\"nofollow\">Test Analytics</a>: Detect flaky tests, report on failures, and find test suite problems.</li>\n</ul>\n</details>"
+        },
+        {
+          "url": "https://github.com/tkem/cachetools/pull/436#discussion_r4239129049",
+          "body": "Since this is kind-of \"normal\" Python method behavior and worked in `cachetools` v6.x, I'd prefer to _not_ mention this in the docs explicitly.",
+          "user": {
+            "login": "tkem",
+            "name": "tkem",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/2833077?v=4",
+            "id": 2833077
+          },
+          "id": 4239129049,
+          "pull_request_review_id": 5480729203,
+          "in_reply_to_id": null,
+          "created_at": "2026-10-10T20:38:24Z",
+          "updated_at": "2026-10-10T20:45:13Z",
+          "review": null,
+          "side": "RIGHT",
+          "line": null,
+          "start_line": null,
+          "path": "docs/index.rst",
+          "body_html": "<p dir=\"auto\">Since this is kind-of \"normal\" Python method behavior and worked in <code class=\"notranslate\">cachetools</code> v6.x, I'd prefer to <em>not</em> mention this in the docs explicitly.</p>"
+        },
+        {
+          "url": "https://github.com/tkem/cachetools/pull/436#pullrequestreview-5480729203",
+          "body": "If you'd be so kind to drop the changes to docs/index.rst, to keep it brief, I'd be ready to merge this, thank you.\n",
+          "user": {
+            "login": "tkem",
+            "name": "tkem",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/2833077?u=b498fae9ae3931a43a30420d6a2a100ec1ac5db0&v=4",
+            "id": 2833077
+          },
+          "id": 5480729203,
+          "pull_request_review_id": null,
+          "in_reply_to_id": null,
+          "created_at": "2026-10-10T20:45:13Z",
+          "updated_at": null,
+          "review": "CHANGES_REQUESTED",
+          "side": null,
+          "line": null,
+          "start_line": null,
+          "path": null,
+          "body_html": "<p dir=\"auto\">If you'd be so kind to drop the changes to docs/index.rst, to keep it brief, I'd be ready to merge this, thank you.</p>"
+        },
+        {
+          "url": "https://github.com/tkem/cachetools/pull/436#discussion_r4239155140",
+          "body": "This hard-codes the receiver keyword as `self`, so class calls do not preserve the wrapped method's ordinary call signature. For example, a method declared as `def value(obj, number)` supports `Example.value(obj=example, number=3)` before decoration, but this wrapper raises `TypeError: ... missing ... 'self'`; `functools.wraps` changes introspection metadata, not Python's runtime argument binding. Please dispatch the receiver using the wrapped callable's actual first parameter (including positional-only behavior) rather than introducing a fixed keyword name.",
+          "user": {
+            "login": "Copilot",
+            "name": "Copilot",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/in/946600?v=4",
+            "id": 175728472
+          },
+          "id": 4239155140,
+          "pull_request_review_id": 5480755029,
+          "in_reply_to_id": null,
+          "created_at": "2026-10-10T20:48:14Z",
+          "updated_at": "2026-10-10T20:48:15Z",
+          "review": null,
+          "side": "RIGHT",
+          "line": 92,
+          "start_line": 91,
+          "path": "src/cachetools/_cachedmethod.py",
+          "body_html": "<p dir=\"auto\">This hard-codes the receiver keyword as <code class=\"notranslate\">self</code>, so class calls do not preserve the wrapped method's ordinary call signature. For example, a method declared as <code class=\"notranslate\">def value(obj, number)</code> supports <code class=\"notranslate\">Example.value(obj=example, number=3)</code> before decoration, but this wrapper raises <code class=\"notranslate\">TypeError: ... missing ... 'self'</code>; <code class=\"notranslate\">functools.wraps</code> changes introspection metadata, not Python's runtime argument binding. Please dispatch the receiver using the wrapped callable's actual first parameter (including positional-only behavior) rather than introducing a fixed keyword name.</p>"
+        },
+        {
+          "url": "https://github.com/tkem/cachetools/pull/436#discussion_r4239155153",
+          "body": "Annotating this as `Any` hides that the shipped type stub still rejects the newly supported public call form. `src/cachetools/__init__.pyi:204-207` says class access returns `_cachedmethod_wrapper[_P, _R]`, whose call accepts only `_P` (the arguments after the instance), so a typed `Cached.get(cached, 1)` is reported as one argument too many. Add distinct class-access `__get__` overloads (including the info wrapper) that retain the explicit receiver, and exercise this call without erasing its type.",
+          "user": {
+            "login": "Copilot",
+            "name": "Copilot",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/in/946600?v=4",
+            "id": 175728472
+          },
+          "id": 4239155153,
+          "pull_request_review_id": 5480755029,
+          "in_reply_to_id": null,
+          "created_at": "2026-10-10T20:48:14Z",
+          "updated_at": "2026-10-10T20:48:15Z",
+          "review": null,
+          "side": "RIGHT",
+          "line": 718,
+          "start_line": 717,
+          "path": "tests/test_cachedmethod.py",
+          "body_html": "<p dir=\"auto\">Annotating this as <code class=\"notranslate\">Any</code> hides that the shipped type stub still rejects the newly supported public call form. <code class=\"notranslate\">src/cachetools/__init__.pyi:204-207</code> says class access returns <code class=\"notranslate\">_cachedmethod_wrapper[_P, _R]</code>, whose call accepts only <code class=\"notranslate\">_P</code> (the arguments after the instance), so a typed <code class=\"notranslate\">Cached.get(cached, 1)</code> is reported as one argument too many. Add distinct class-access <code class=\"notranslate\">__get__</code> overloads (including the info wrapper) that retain the explicit receiver, and exercise this call without erasing its type.</p>"
+        },
+        {
+          "url": "https://github.com/tkem/cachetools/pull/436#pullrequestreview-5480755029",
+          "body": "<!-- ccr-overview-v2 -->\n\n### 🟡 Changes recommended\n\nReceiver keyword handling is incorrect and the public type stub does not support the new call form.\n\n<details open>\n<summary><strong>2 open findings</strong></summary>\n\n- <picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://github.githubassets.com/static/images/icons/copilot-code-review/medium-v2-dark.svg\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://github.githubassets.com/static/images/icons/copilot-code-review/medium-v2-light.svg\"><img src=\"https://github.githubassets.com/static/images/icons/copilot-code-review/medium-v2-light.png\" alt=\"Medium severity\" width=\"62\" height=\"18\" align=\"texttop\"></picture> [Preserve wrapped method receiver parameter names and binding behavior](https://github.com/tkem/cachetools/pull/436#discussion_r4239155140) · New\n- <picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://github.githubassets.com/static/images/icons/copilot-code-review/low-v2-dark.svg\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://github.githubassets.com/static/images/icons/copilot-code-review/low-v2-light.svg\"><img src=\"https://github.githubassets.com/static/images/icons/copilot-code-review/low-v2-light.png\" alt=\"Low severity\" width=\"62\" height=\"18\" align=\"texttop\"></picture> [Fix class-access type stubs to preserve the explicit receiver](https://github.com/tkem/cachetools/pull/436#discussion_r4239155153) · New\n</details>\n\n<details>\n<summary><strong>What changed in this PR</strong></summary>\n\nRestores class-level invocation of `cachedmethod` instance methods using an explicitly supplied instance.\n\n**Changes:**\n- Adds an unbound class-access wrapper.\n- Adds regression coverage for wrapper variants and `__wrapped__`.\n- Documents class-level invocation.\n\n| File | Description |\r\n| ---- | ----------- |\r\n| `src/​cachetools/​_cachedmethod.py` | Implements unbound class access. |\r\n| `tests/​test_cachedmethod.py` | Tests class calls and wrapper reuse. |\r\n| `docs/​index.rst` | Documents class-level calls. |\n</details>\n\n🧠 **Review effort:** Balanced\n\n---\n\n💡 <a href=\"/tkem/cachetools/new/develop?filename=.github/skills/code-review/SKILL.md\" class=\"Link--inTextBlock\" target=\"_blank\" rel=\"noopener noreferrer\">Add a `code-review` agent skill</a> or configure MCP servers for context-aware, tailored reviews. <a href=\"https://docs.github.com/copilot/how-tos/use-copilot-agents/request-a-code-review/use-code-review?tool=webui#mcp-servers-and-agent-skills\" class=\"Link--inTextBlock\" target=\"_blank\" rel=\"noopener noreferrer\">Learn more in the docs.</a>",
+          "user": {
+            "login": "copilot-pull-request-reviewer[bot]",
+            "name": "copilot-pull-request-reviewer[bot]",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/in/946600?v=4",
+            "id": 175728472
+          },
+          "id": 5480755029,
+          "pull_request_review_id": null,
+          "in_reply_to_id": null,
+          "created_at": "2026-10-10T20:48:15Z",
+          "updated_at": null,
+          "review": "COMMENTED",
+          "side": null,
+          "line": null,
+          "start_line": null,
+          "path": null,
+          "body_html": "\n<h3 dir=\"auto\">🟡 Changes recommended</h3>\n<p dir=\"auto\">Receiver keyword handling is incorrect and the public type stub does not support the new call form.</p>\n<details open=\"\">\n<summary><strong>2 open findings</strong></summary>\n<ul dir=\"auto\">\n<li><themed-picture data-catalyst-inline=\"true\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://camo.githubusercontent.com/cb6d10b2182e7341312004e938462213d9cb31e1f1e7987fb021c38e31c6d974/68747470733a2f2f6769746875622e6769746875626173736574732e636f6d2f7374617469632f696d616765732f69636f6e732f636f70696c6f742d636f64652d7265766965772f6d656469756d2d76322d6461726b2e737667\" data-canonical-src=\"https://github.githubassets.com/static/images/icons/copilot-code-review/medium-v2-dark.svg\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://camo.githubusercontent.com/053055dd9104a64ca12152416e8fb067a751f78a33db1dd70dfcc6d69fc0e752/68747470733a2f2f6769746875622e6769746875626173736574732e636f6d2f7374617469632f696d616765732f69636f6e732f636f70696c6f742d636f64652d7265766965772f6d656469756d2d76322d6c696768742e737667\" data-canonical-src=\"https://github.githubassets.com/static/images/icons/copilot-code-review/medium-v2-light.svg\"><img src=\"https://camo.githubusercontent.com/61bc3f51460c23a17b60ad45bd0941ac833960ebf1f0f46c74b915e68f750e93/68747470733a2f2f6769746875622e6769746875626173736574732e636f6d2f7374617469632f696d616765732f69636f6e732f636f70696c6f742d636f64652d7265766965772f6d656469756d2d76322d6c696768742e706e67\" alt=\"Medium severity\" width=\"62\" height=\"18\" align=\"texttop\" data-canonical-src=\"https://github.githubassets.com/static/images/icons/copilot-code-review/medium-v2-light.png\"></picture></themed-picture> <a href=\"https://github.com/tkem/cachetools/pull/436#discussion_r4239155140\" data-hovercard-type=\"pull_request\" data-hovercard-url=\"/tkem/cachetools/pull/436/hovercard\">Preserve wrapped method receiver parameter names and binding behavior</a> · New</li>\n<li><themed-picture data-catalyst-inline=\"true\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://camo.githubusercontent.com/f2d593585e93a18c598f6c46fd19979473c9100201d552142c450e03a3db7816/68747470733a2f2f6769746875622e6769746875626173736574732e636f6d2f7374617469632f696d616765732f69636f6e732f636f70696c6f742d636f64652d7265766965772f6c6f772d76322d6461726b2e737667\" data-canonical-src=\"https://github.githubassets.com/static/images/icons/copilot-code-review/low-v2-dark.svg\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://camo.githubusercontent.com/a84a579de753f1898c230531524baa5b5711cb20e1b8154681f124cb7aac777c/68747470733a2f2f6769746875622e6769746875626173736574732e636f6d2f7374617469632f696d616765732f69636f6e732f636f70696c6f742d636f64652d7265766965772f6c6f772d76322d6c696768742e737667\" data-canonical-src=\"https://github.githubassets.com/static/images/icons/copilot-code-review/low-v2-light.svg\"><img src=\"https://camo.githubusercontent.com/0ed7919ac116f938883e9a187291a1081d863ad712697b774e141f8e4192685e/68747470733a2f2f6769746875622e6769746875626173736574732e636f6d2f7374617469632f696d616765732f69636f6e732f636f70696c6f742d636f64652d7265766965772f6c6f772d76322d6c696768742e706e67\" alt=\"Low severity\" width=\"62\" height=\"18\" align=\"texttop\" data-canonical-src=\"https://github.githubassets.com/static/images/icons/copilot-code-review/low-v2-light.png\"></picture></themed-picture> <a href=\"https://github.com/tkem/cachetools/pull/436#discussion_r4239155153\" data-hovercard-type=\"pull_request\" data-hovercard-url=\"/tkem/cachetools/pull/436/hovercard\">Fix class-access type stubs to preserve the explicit receiver</a> · New</li>\n</ul>\n</details>\n<details>\n<summary><strong>What changed in this PR</strong></summary>\n<p dir=\"auto\">Restores class-level invocation of <code class=\"notranslate\">cachedmethod</code> instance methods using an explicitly supplied instance.</p>\n<p dir=\"auto\"><strong>Changes:</strong></p>\n<ul dir=\"auto\">\n<li>Adds an unbound class-access wrapper.</li>\n<li>Adds regression coverage for wrapper variants and <code class=\"notranslate\">__wrapped__</code>.</li>\n<li>Documents class-level invocation.</li>\n</ul>\n<markdown-accessiblity-table><table role=\"table\">\n<thead>\n<tr>\n<th>File</th>\n<th>Description</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code class=\"notranslate\">src/​cachetools/​_cachedmethod.py</code></td>\n<td>Implements unbound class access.</td>\n</tr>\n<tr>\n<td><code class=\"notranslate\">tests/​test_cachedmethod.py</code></td>\n<td>Tests class calls and wrapper reuse.</td>\n</tr>\n<tr>\n<td><code class=\"notranslate\">docs/​index.rst</code></td>\n<td>Documents class-level calls.</td>\n</tr>\n</tbody>\n</table></markdown-accessiblity-table>\n</details>\n<p dir=\"auto\">🧠 <strong>Review effort:</strong> Balanced</p>\n<hr>\n<p dir=\"auto\">💡 <a href=\"/tkem/cachetools/new/develop?filename=.github/skills/code-review/SKILL.md\">Add a <code class=\"notranslate\">code-review</code> agent skill</a> or configure MCP servers for context-aware, tailored reviews. <a href=\"https://docs.github.com/copilot/how-tos/use-copilot-agents/request-a-code-review/use-code-review?tool=webui#mcp-servers-and-agent-skills\">Learn more in the docs.</a></p>"
+        },
+        {
+          "url": "https://github.com/tkem/cachetools/pull/436#discussion_r4240259101",
+          "body": "Frankly, I'd consider the suggested fix involving introspection to be a bit of \"over-engineering\". AFAIK there haven't been any real-world issues with class access, so I think the example of a cached method using a different name than `self` _and_ using this as a keyword arg is somewhat contived.\r\nSo _please_, do not `import inspect` to \"fix\" this - a comment would be in order, though.",
+          "user": {
+            "login": "tkem",
+            "name": "tkem",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/2833077?v=4",
+            "id": 2833077
+          },
+          "id": 4240259101,
+          "pull_request_review_id": 5481897543,
+          "in_reply_to_id": 4239155140,
+          "created_at": "2026-10-11T04:29:48Z",
+          "updated_at": "2026-10-11T04:29:49Z",
+          "review": null,
+          "side": "RIGHT",
+          "line": 92,
+          "start_line": 91,
+          "path": "src/cachetools/_cachedmethod.py",
+          "body_html": "<p dir=\"auto\">Frankly, I'd consider the suggested fix involving introspection to be a bit of \"over-engineering\". AFAIK there haven't been any real-world issues with class access, so I think the example of a cached method using a different name than <code class=\"notranslate\">self</code> <em>and</em> using this as a keyword arg is somewhat contived.<br>\nSo <em>please</em>, do not <code class=\"notranslate\">import inspect</code> to \"fix\" this - a comment would be in order, though.</p>"
+        },
+        {
+          "url": "https://github.com/tkem/cachetools/pull/436#pullrequestreview-5481897543",
+          "body": "",
+          "user": {
+            "login": "tkem",
+            "name": "tkem",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/2833077?u=b498fae9ae3931a43a30420d6a2a100ec1ac5db0&v=4",
+            "id": 2833077
+          },
+          "id": 5481897543,
+          "pull_request_review_id": null,
+          "in_reply_to_id": null,
+          "created_at": "2026-10-11T04:29:49Z",
+          "updated_at": null,
+          "review": "COMMENTED",
+          "side": null,
+          "line": null,
+          "start_line": null,
+          "path": null,
+          "body_html": ""
+        },
+        {
+          "url": "https://github.com/tkem/cachetools/pull/436#discussion_r4240506610",
+          "body": "Removed the docs/index.rst changes in d5dea00. The PR now changes only the runtime helper and regression tests. The complete default tox suite passed again: 341 tests, 58 doctests, strict docs, Pyright, Ruff and formatting.",
+          "user": {
+            "login": "harbinresearcher",
+            "name": "harbinresearcher",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/245993535?v=4",
+            "id": 245993535
+          },
+          "id": 4240506610,
+          "pull_request_review_id": 5482152028,
+          "in_reply_to_id": 4239129049,
+          "created_at": "2026-10-11T06:18:13Z",
+          "updated_at": "2026-10-11T06:18:13Z",
+          "review": null,
+          "side": "RIGHT",
+          "line": null,
+          "start_line": null,
+          "path": "docs/index.rst",
+          "body_html": "<p dir=\"auto\">Removed the docs/index.rst changes in <a class=\"commit-link\" data-hovercard-type=\"commit\" data-hovercard-url=\"https://github.com/tkem/cachetools/commit/d5dea00bfbae5dad5f9a175ed670590ac2ce28b6/hovercard\" href=\"https://github.com/tkem/cachetools/commit/d5dea00bfbae5dad5f9a175ed670590ac2ce28b6\"><tt>d5dea00</tt></a>. The PR now changes only the runtime helper and regression tests. The complete default tox suite passed again: 341 tests, 58 doctests, strict docs, Pyright, Ruff and formatting.</p>"
+        },
+        {
+          "url": "https://github.com/tkem/cachetools/pull/436#pullrequestreview-5482152028",
+          "body": "",
+          "user": {
+            "login": "harbinresearcher",
+            "name": "harbinresearcher",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/245993535?u=de70d5d6230c7c118d84f2aab984f80def4d6a45&v=4",
+            "id": 245993535
+          },
+          "id": 5482152028,
+          "pull_request_review_id": null,
+          "in_reply_to_id": null,
+          "created_at": "2026-10-11T06:18:13Z",
+          "updated_at": null,
+          "review": "COMMENTED",
+          "side": null,
+          "line": null,
+          "start_line": null,
+          "path": null,
+          "body_html": ""
+        },
+        {
+          "url": "https://github.com/tkem/cachetools/pull/436#discussion_r4240506694",
+          "body": "Kept the existing self-named receiver behavior and added a short implementation comment in d5dea00, following the maintainer guidance. No inspect dependency or signature introspection was added.",
+          "user": {
+            "login": "harbinresearcher",
+            "name": "harbinresearcher",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/245993535?v=4",
+            "id": 245993535
+          },
+          "id": 4240506694,
+          "pull_request_review_id": 5482152129,
+          "in_reply_to_id": 4239155140,
+          "created_at": "2026-10-11T06:18:15Z",
+          "updated_at": "2026-10-11T06:18:15Z",
+          "review": null,
+          "side": "RIGHT",
+          "line": 92,
+          "start_line": 91,
+          "path": "src/cachetools/_cachedmethod.py",
+          "body_html": "<p dir=\"auto\">Kept the existing self-named receiver behavior and added a short implementation comment in <a class=\"commit-link\" data-hovercard-type=\"commit\" data-hovercard-url=\"https://github.com/tkem/cachetools/commit/d5dea00bfbae5dad5f9a175ed670590ac2ce28b6/hovercard\" href=\"https://github.com/tkem/cachetools/commit/d5dea00bfbae5dad5f9a175ed670590ac2ce28b6\"><tt>d5dea00</tt></a>, following the maintainer guidance. No inspect dependency or signature introspection was added.</p>"
+        },
+        {
+          "url": "https://github.com/tkem/cachetools/pull/436#pullrequestreview-5482152129",
+          "body": "",
+          "user": {
+            "login": "harbinresearcher",
+            "name": "harbinresearcher",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/245993535?u=de70d5d6230c7c118d84f2aab984f80def4d6a45&v=4",
+            "id": 245993535
+          },
+          "id": 5482152129,
+          "pull_request_review_id": null,
+          "in_reply_to_id": null,
+          "created_at": "2026-10-11T06:18:15Z",
+          "updated_at": null,
+          "review": "COMMENTED",
+          "side": null,
+          "line": null,
+          "start_line": null,
+          "path": null,
+          "body_html": ""
+        },
+        {
+          "url": "https://github.com/tkem/cachetools/pull/436#discussion_r4240506777",
+          "body": "Confirmed with a separate Pyright probe that the current stub rejects Example.value(example, 3). This PR deliberately left the existing stubs unchanged; the passing repository Pyright run does not cover that call form because the regression test uses Any. To keep the runtime regression fix brief as requested by the maintainer, I have not expanded it into descriptor typing changes. This remains a known typing limitation, rather than a resolved finding.",
+          "user": {
+            "login": "harbinresearcher",
+            "name": "harbinresearcher",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/245993535?v=4",
+            "id": 245993535
+          },
+          "id": 4240506777,
+          "pull_request_review_id": 5482152205,
+          "in_reply_to_id": 4239155153,
+          "created_at": "2026-10-11T06:18:17Z",
+          "updated_at": "2026-10-11T06:18:17Z",
+          "review": null,
+          "side": "RIGHT",
+          "line": 718,
+          "start_line": 717,
+          "path": "tests/test_cachedmethod.py",
+          "body_html": "<p dir=\"auto\">Confirmed with a separate Pyright probe that the current stub rejects Example.value(example, 3). This PR deliberately left the existing stubs unchanged; the passing repository Pyright run does not cover that call form because the regression test uses Any. To keep the runtime regression fix brief as requested by the maintainer, I have not expanded it into descriptor typing changes. This remains a known typing limitation, rather than a resolved finding.</p>"
+        },
+        {
+          "url": "https://github.com/tkem/cachetools/pull/436#pullrequestreview-5482152205",
+          "body": "",
+          "user": {
+            "login": "harbinresearcher",
+            "name": "harbinresearcher",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/245993535?u=de70d5d6230c7c118d84f2aab984f80def4d6a45&v=4",
+            "id": 245993535
+          },
+          "id": 5482152205,
+          "pull_request_review_id": null,
+          "in_reply_to_id": null,
+          "created_at": "2026-10-11T06:18:17Z",
+          "updated_at": null,
+          "review": "COMMENTED",
+          "side": null,
+          "line": null,
+          "start_line": null,
+          "path": null,
+          "body_html": ""
+        }
+      ],
+      "created_at": "2026-10-07T02:00:56Z",
+      "updated_at": "2026-10-11T19:33:11Z",
+      "closed_at": "2026-10-11T19:33:11Z",
+      "merged_at": "2026-10-11T19:33:11Z",
+      "commits": 2,
+      "changed_files": 2,
+      "additions": 53,
+      "deletions": 4,
+      "display_url": "https://github.com/tkem/cachetools/pull/436",
+      "display_title": "Fix #435: Restore class access to cached instance methods"
+    },
+    "url": "https://github.com/tkem/cachetools/pull/436",
+    "title": "Fix #435: Restore class access to cached instance methods",
+    "diff": "@@ -84,10 +84,14 @@ def __set_name__(self, owner, name):\n     def __get__(self, obj, objtype=None):\n         wrapper = self.Wrapper(obj)  # type: ignore\n         if obj is None:\n-            # Return the wrapper itself without modification when accessed\n-            # through the class to support class-level introspection, such\n-            # as for mocking with autospec=True in unittest.mock.\n-            pass\n+            descriptor = self\n+\n+            # As in the previous function wrapper, the receiver is named self.\n+            @functools.wraps(wrapper.__wrapped__)\n+            def unbound(self, *args, **kwargs):\n+                return descriptor.__get__(self, objtype)(*args, **kwargs)\n+\n+            return unbound\n         elif self.__attrname is not None:\n             # replace descriptor instance with wrapper in instance dict\n             try:\n@@ -1,6 +1,7 @@\n import unittest\n import unittest.mock\n import warnings\n+from typing import Any\n \n from cachetools import Cache, cachedmethod, keys\n \n@@ -683,6 +684,50 @@ def test_none_info(self):\n             wrapper.cache_info()\n \n \n+class UnboundMethodTest(unittest.TestCase):\n+    def test_class_call(self):\n+        for name in (\n+            \"get\",\n+            \"get_typed\",\n+            \"get_info\",\n+            \"get_lock\",\n+            \"get_lock_info\",\n+            \"get_cond\",\n+            \"get_cond_info\",\n+            \"get_lock_cond\",\n+            \"get_lock_cond_info\",\n+        ):\n+            with self.subTest(name=name):\n+                cached = Cached(Cache(2))\n+                unbound = getattr(Cached, name)\n+                self.assertEqual(unbound(cached, 1), 0)\n+                bound = getattr(cached, name)\n+                self.assertEqual(bound(1), 0)\n+                self.assertEqual(unbound(self=cached, value=2), 1)\n+                self.assertEqual(bound(value=2), 1)\n+                self.assertEqual(cached.count, 2)\n+                if name.endswith(\"info\"):\n+                    self.assertEqual(bound.cache_info(), (2, 2, 2, 2))\n+                other = Cached(Cache(2), count=10)\n+                self.assertEqual(unbound(other, 1), 10)\n+                self.assertEqual(bound(1), 0)\n+\n+    def test_base_class_call(self):\n+        cached = Unhashable(Cache(2))\n+        unbound: Any = Cached.get\n+        self.assertEqual(unbound(cached, 1), 0)\n+        self.assertEqual(cached.get(1), 0)\n+        self.assertEqual(cached.count, 1)\n+\n+    def test_wrapped_method(self):\n+        cached = Cached(Cache(2))\n+        unbound = Cached.get\n+        self.assertIs(unbound.__wrapped__, cached.get.__wrapped__)\n+        self.assertEqual(unbound.__wrapped__(cached, 1), 0)\n+        self.assertEqual(unbound.__wrapped__(cached, 1), 1)\n+        self.assertEqual(len(cached.cache), 0)\n+\n+\n class AutospecTest(unittest.TestCase):\n     def test_autospec_no_warnings(self):\n ",
+    "comments": [
+      {
+        "url": "https://github.com/tkem/cachetools/pull/436#issuecomment-6045075940",
+        "body": "## [Codecov](https://app.codecov.io/gh/tkem/cachetools/pull/436?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=Thomas+Kemmer) Report\n:white_check_mark: All modified and coverable lines are covered by tests.\n:white_check_mark: Project coverage is 100.00%. Comparing base ([`9976f1a`](https://app.codecov.io/gh/tkem/cachetools/commit/9976f1a8076631560f49c5b0dfda7e4d00ee0a4a?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=Thomas+Kemmer)) to head ([`d5dea00`](https://app.codecov.io/gh/tkem/cachetools/commit/d5dea00bfbae5dad5f9a175ed670590ac2ce28b6?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=Thomas+Kemmer)).\n:warning: Report is 1 commits behind head on develop.\n\n<details><summary>Additional details and impacted files</summary>\n\n\n\n```diff\n@@            Coverage Diff            @@\n##           develop      #436   +/-   ##\n=========================================\n  Coverage   100.00%   100.00%           \n=========================================\n  Files            5         5           \n  Lines         1098      1102    +4     \n=========================================\n+ Hits          1098      1102    +4     \n```\n</details>\n\n[:umbrella: View full report in Codecov by Harness](https://app.codecov.io/gh/tkem/cachetools/pull/436?dropdown=coverage&src=pr&el=continue&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=Thomas+Kemmer).   \n:loudspeaker: Have feedback on the report? [Share it here](https://about.codecov.io/codecov-pr-comment-feedback/?utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=Thomas+Kemmer).\n<details><summary> :rocket: New features to boost your workflow: </summary>\n\n- :snowflake: [Test Analytics](https://docs.codecov.com/docs/test-analytics): Detect flaky tests, report on failures, and find test suite problems.\n</details>",
+        "user": {
+          "login": "codecov[bot]",
+          "name": "codecov[bot]",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/in/254?v=4",
+          "id": 22429695
+        },
+        "id": 6045075940,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2026-10-07T19:17:40Z",
+        "updated_at": "2026-10-11T18:37:00Z",
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<h2 dir=\"auto\"><a href=\"https://app.codecov.io/gh/tkem/cachetools/pull/436?dropdown=coverage&amp;src=pr&amp;el=h1&amp;utm_medium=referral&amp;utm_source=github&amp;utm_content=comment&amp;utm_campaign=pr+comments&amp;utm_term=Thomas+Kemmer\" rel=\"nofollow\">Codecov</a> Report</h2>\n<p dir=\"auto\">✅ All modified and coverable lines are covered by tests.<br>\n✅ Project coverage is 100.00%. Comparing base (<a href=\"https://app.codecov.io/gh/tkem/cachetools/commit/9976f1a8076631560f49c5b0dfda7e4d00ee0a4a?dropdown=coverage&amp;el=desc&amp;utm_medium=referral&amp;utm_source=github&amp;utm_content=comment&amp;utm_campaign=pr+comments&amp;utm_term=Thomas+Kemmer\" rel=\"nofollow\"><code class=\"notranslate\">9976f1a</code></a>) to head (<a href=\"https://app.codecov.io/gh/tkem/cachetools/commit/d5dea00bfbae5dad5f9a175ed670590ac2ce28b6?dropdown=coverage&amp;el=desc&amp;utm_medium=referral&amp;utm_source=github&amp;utm_content=comment&amp;utm_campaign=pr+comments&amp;utm_term=Thomas+Kemmer\" rel=\"nofollow\"><code class=\"notranslate\">d5dea00</code></a>).<br>\n<g-emoji class=\"g-emoji\" alias=\"warning\">⚠️</g-emoji> Report is 1 commits behind head on develop.</p>\n<details><summary>Additional details and impacted files</summary>\n<div class=\"highlight highlight-source-diff notranslate position-relative overflow-auto\" dir=\"auto\" data-snippet-clipboard-copy-content=\"@@            Coverage Diff            @@\n##           develop      #436   +/-   ##\n=========================================\n  Coverage   100.00%   100.00%           \n=========================================\n  Files            5         5           \n  Lines         1098      1102    +4     \n=========================================\n+ Hits          1098      1102    +4     \"><pre class=\"notranslate\"><span class=\"pl-mdr\">@@            Coverage Diff            @@</span>\n<span class=\"pl-c\"><span class=\"pl-c\">#</span>#           develop      #436   +/-   ##</span>\n=========================================\n  Coverage   100.00%   100.00%           \n=========================================\n  Files            5         5           \n  Lines         1098      1102    +4     \n=========================================\n<span class=\"pl-mi1\"><span class=\"pl-mi1\">+</span> Hits          1098      1102    +4     </span></pre></div>\n</details>\n<p dir=\"auto\"><a href=\"https://app.codecov.io/gh/tkem/cachetools/pull/436?dropdown=coverage&amp;src=pr&amp;el=continue&amp;utm_medium=referral&amp;utm_source=github&amp;utm_content=comment&amp;utm_campaign=pr+comments&amp;utm_term=Thomas+Kemmer\" rel=\"nofollow\">☔ View full report in Codecov by Harness</a>.<br>\n📢 Have feedback on the report? <a href=\"https://about.codecov.io/codecov-pr-comment-feedback/?utm_medium=referral&amp;utm_source=github&amp;utm_content=comment&amp;utm_campaign=pr+comments&amp;utm_term=Thomas+Kemmer\" rel=\"nofollow\">Share it here</a>.</p>\n<details><summary> 🚀 New features to boost your workflow: </summary>\n<ul dir=\"auto\">\n<li>❄️ <a href=\"https://docs.codecov.com/docs/test-analytics\" rel=\"nofollow\">Test Analytics</a>: Detect flaky tests, report on failures, and find test suite problems.</li>\n</ul>\n</details>"
+      },
+      {
+        "url": "https://github.com/tkem/cachetools/pull/436#discussion_r4239129049",
+        "body": "Since this is kind-of \"normal\" Python method behavior and worked in `cachetools` v6.x, I'd prefer to _not_ mention this in the docs explicitly.",
+        "user": {
+          "login": "tkem",
+          "name": "tkem",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/2833077?v=4",
+          "id": 2833077
+        },
+        "id": 4239129049,
+        "pull_request_review_id": 5480729203,
+        "in_reply_to_id": null,
+        "created_at": "2026-10-10T20:38:24Z",
+        "updated_at": "2026-10-10T20:45:13Z",
+        "review": null,
+        "side": "RIGHT",
+        "line": null,
+        "start_line": null,
+        "path": "docs/index.rst",
+        "body_html": "<p dir=\"auto\">Since this is kind-of \"normal\" Python method behavior and worked in <code class=\"notranslate\">cachetools</code> v6.x, I'd prefer to <em>not</em> mention this in the docs explicitly.</p>"
+      },
+      {
+        "url": "https://github.com/tkem/cachetools/pull/436#pullrequestreview-5480729203",
+        "body": "If you'd be so kind to drop the changes to docs/index.rst, to keep it brief, I'd be ready to merge this, thank you.\n",
+        "user": {
+          "login": "tkem",
+          "name": "tkem",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/2833077?u=b498fae9ae3931a43a30420d6a2a100ec1ac5db0&v=4",
+          "id": 2833077
+        },
+        "id": 5480729203,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2026-10-10T20:45:13Z",
+        "updated_at": null,
+        "review": "CHANGES_REQUESTED",
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<p dir=\"auto\">If you'd be so kind to drop the changes to docs/index.rst, to keep it brief, I'd be ready to merge this, thank you.</p>"
+      },
+      {
+        "url": "https://github.com/tkem/cachetools/pull/436#discussion_r4239155140",
+        "body": "This hard-codes the receiver keyword as `self`, so class calls do not preserve the wrapped method's ordinary call signature. For example, a method declared as `def value(obj, number)` supports `Example.value(obj=example, number=3)` before decoration, but this wrapper raises `TypeError: ... missing ... 'self'`; `functools.wraps` changes introspection metadata, not Python's runtime argument binding. Please dispatch the receiver using the wrapped callable's actual first parameter (including positional-only behavior) rather than introducing a fixed keyword name.",
+        "user": {
+          "login": "Copilot",
+          "name": "Copilot",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/in/946600?v=4",
+          "id": 175728472
+        },
+        "id": 4239155140,
+        "pull_request_review_id": 5480755029,
+        "in_reply_to_id": null,
+        "created_at": "2026-10-10T20:48:14Z",
+        "updated_at": "2026-10-10T20:48:15Z",
+        "review": null,
+        "side": "RIGHT",
+        "line": 92,
+        "start_line": 91,
+        "path": "src/cachetools/_cachedmethod.py",
+        "body_html": "<p dir=\"auto\">This hard-codes the receiver keyword as <code class=\"notranslate\">self</code>, so class calls do not preserve the wrapped method's ordinary call signature. For example, a method declared as <code class=\"notranslate\">def value(obj, number)</code> supports <code class=\"notranslate\">Example.value(obj=example, number=3)</code> before decoration, but this wrapper raises <code class=\"notranslate\">TypeError: ... missing ... 'self'</code>; <code class=\"notranslate\">functools.wraps</code> changes introspection metadata, not Python's runtime argument binding. Please dispatch the receiver using the wrapped callable's actual first parameter (including positional-only behavior) rather than introducing a fixed keyword name.</p>"
+      },
+      {
+        "url": "https://github.com/tkem/cachetools/pull/436#discussion_r4239155153",
+        "body": "Annotating this as `Any` hides that the shipped type stub still rejects the newly supported public call form. `src/cachetools/__init__.pyi:204-207` says class access returns `_cachedmethod_wrapper[_P, _R]`, whose call accepts only `_P` (the arguments after the instance), so a typed `Cached.get(cached, 1)` is reported as one argument too many. Add distinct class-access `__get__` overloads (including the info wrapper) that retain the explicit receiver, and exercise this call without erasing its type.",
+        "user": {
+          "login": "Copilot",
+          "name": "Copilot",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/in/946600?v=4",
+          "id": 175728472
+        },
+        "id": 4239155153,
+        "pull_request_review_id": 5480755029,
+        "in_reply_to_id": null,
+        "created_at": "2026-10-10T20:48:14Z",
+        "updated_at": "2026-10-10T20:48:15Z",
+        "review": null,
+        "side": "RIGHT",
+        "line": 718,
+        "start_line": 717,
+        "path": "tests/test_cachedmethod.py",
+        "body_html": "<p dir=\"auto\">Annotating this as <code class=\"notranslate\">Any</code> hides that the shipped type stub still rejects the newly supported public call form. <code class=\"notranslate\">src/cachetools/__init__.pyi:204-207</code> says class access returns <code class=\"notranslate\">_cachedmethod_wrapper[_P, _R]</code>, whose call accepts only <code class=\"notranslate\">_P</code> (the arguments after the instance), so a typed <code class=\"notranslate\">Cached.get(cached, 1)</code> is reported as one argument too many. Add distinct class-access <code class=\"notranslate\">__get__</code> overloads (including the info wrapper) that retain the explicit receiver, and exercise this call without erasing its type.</p>"
+      },
+      {
+        "url": "https://github.com/tkem/cachetools/pull/436#pullrequestreview-5480755029",
+        "body": "<!-- ccr-overview-v2 -->\n\n### 🟡 Changes recommended\n\nReceiver keyword handling is incorrect and the public type stub does not support the new call form.\n\n<details open>\n<summary><strong>2 open findings</strong></summary>\n\n- <picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://github.githubassets.com/static/images/icons/copilot-code-review/medium-v2-dark.svg\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://github.githubassets.com/static/images/icons/copilot-code-review/medium-v2-light.svg\"><img src=\"https://github.githubassets.com/static/images/icons/copilot-code-review/medium-v2-light.png\" alt=\"Medium severity\" width=\"62\" height=\"18\" align=\"texttop\"></picture> [Preserve wrapped method receiver parameter names and binding behavior](https://github.com/tkem/cachetools/pull/436#discussion_r4239155140) · New\n- <picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://github.githubassets.com/static/images/icons/copilot-code-review/low-v2-dark.svg\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://github.githubassets.com/static/images/icons/copilot-code-review/low-v2-light.svg\"><img src=\"https://github.githubassets.com/static/images/icons/copilot-code-review/low-v2-light.png\" alt=\"Low severity\" width=\"62\" height=\"18\" align=\"texttop\"></picture> [Fix class-access type stubs to preserve the explicit receiver](https://github.com/tkem/cachetools/pull/436#discussion_r4239155153) · New\n</details>\n\n<details>\n<summary><strong>What changed in this PR</strong></summary>\n\nRestores class-level invocation of `cachedmethod` instance methods using an explicitly supplied instance.\n\n**Changes:**\n- Adds an unbound class-access wrapper.\n- Adds regression coverage for wrapper variants and `__wrapped__`.\n- Documents class-level invocation.\n\n| File | Description |\r\n| ---- | ----------- |\r\n| `src/​cachetools/​_cachedmethod.py` | Implements unbound class access. |\r\n| `tests/​test_cachedmethod.py` | Tests class calls and wrapper reuse. |\r\n| `docs/​index.rst` | Documents class-level calls. |\n</details>\n\n🧠 **Review effort:** Balanced\n\n---\n\n💡 <a href=\"/tkem/cachetools/new/develop?filename=.github/skills/code-review/SKILL.md\" class=\"Link--inTextBlock\" target=\"_blank\" rel=\"noopener noreferrer\">Add a `code-review` agent skill</a> or configure MCP servers for context-aware, tailored reviews. <a href=\"https://docs.github.com/copilot/how-tos/use-copilot-agents/request-a-code-review/use-code-review?tool=webui#mcp-servers-and-agent-skills\" class=\"Link--inTextBlock\" target=\"_blank\" rel=\"noopener noreferrer\">Learn more in the docs.</a>",
+        "user": {
+          "login": "copilot-pull-request-reviewer[bot]",
+          "name": "copilot-pull-request-reviewer[bot]",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/in/946600?v=4",
+          "id": 175728472
+        },
+        "id": 5480755029,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2026-10-10T20:48:15Z",
+        "updated_at": null,
+        "review": "COMMENTED",
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "\n<h3 dir=\"auto\">🟡 Changes recommended</h3>\n<p dir=\"auto\">Receiver keyword handling is incorrect and the public type stub does not support the new call form.</p>\n<details open=\"\">\n<summary><strong>2 open findings</strong></summary>\n<ul dir=\"auto\">\n<li><themed-picture data-catalyst-inline=\"true\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://camo.githubusercontent.com/cb6d10b2182e7341312004e938462213d9cb31e1f1e7987fb021c38e31c6d974/68747470733a2f2f6769746875622e6769746875626173736574732e636f6d2f7374617469632f696d616765732f69636f6e732f636f70696c6f742d636f64652d7265766965772f6d656469756d2d76322d6461726b2e737667\" data-canonical-src=\"https://github.githubassets.com/static/images/icons/copilot-code-review/medium-v2-dark.svg\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://camo.githubusercontent.com/053055dd9104a64ca12152416e8fb067a751f78a33db1dd70dfcc6d69fc0e752/68747470733a2f2f6769746875622e6769746875626173736574732e636f6d2f7374617469632f696d616765732f69636f6e732f636f70696c6f742d636f64652d7265766965772f6d656469756d2d76322d6c696768742e737667\" data-canonical-src=\"https://github.githubassets.com/static/images/icons/copilot-code-review/medium-v2-light.svg\"><img src=\"https://camo.githubusercontent.com/61bc3f51460c23a17b60ad45bd0941ac833960ebf1f0f46c74b915e68f750e93/68747470733a2f2f6769746875622e6769746875626173736574732e636f6d2f7374617469632f696d616765732f69636f6e732f636f70696c6f742d636f64652d7265766965772f6d656469756d2d76322d6c696768742e706e67\" alt=\"Medium severity\" width=\"62\" height=\"18\" align=\"texttop\" data-canonical-src=\"https://github.githubassets.com/static/images/icons/copilot-code-review/medium-v2-light.png\"></picture></themed-picture> <a href=\"https://github.com/tkem/cachetools/pull/436#discussion_r4239155140\" data-hovercard-type=\"pull_request\" data-hovercard-url=\"/tkem/cachetools/pull/436/hovercard\">Preserve wrapped method receiver parameter names and binding behavior</a> · New</li>\n<li><themed-picture data-catalyst-inline=\"true\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://camo.githubusercontent.com/f2d593585e93a18c598f6c46fd19979473c9100201d552142c450e03a3db7816/68747470733a2f2f6769746875622e6769746875626173736574732e636f6d2f7374617469632f696d616765732f69636f6e732f636f70696c6f742d636f64652d7265766965772f6c6f772d76322d6461726b2e737667\" data-canonical-src=\"https://github.githubassets.com/static/images/icons/copilot-code-review/low-v2-dark.svg\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://camo.githubusercontent.com/a84a579de753f1898c230531524baa5b5711cb20e1b8154681f124cb7aac777c/68747470733a2f2f6769746875622e6769746875626173736574732e636f6d2f7374617469632f696d616765732f69636f6e732f636f70696c6f742d636f64652d7265766965772f6c6f772d76322d6c696768742e737667\" data-canonical-src=\"https://github.githubassets.com/static/images/icons/copilot-code-review/low-v2-light.svg\"><img src=\"https://camo.githubusercontent.com/0ed7919ac116f938883e9a187291a1081d863ad712697b774e141f8e4192685e/68747470733a2f2f6769746875622e6769746875626173736574732e636f6d2f7374617469632f696d616765732f69636f6e732f636f70696c6f742d636f64652d7265766965772f6c6f772d76322d6c696768742e706e67\" alt=\"Low severity\" width=\"62\" height=\"18\" align=\"texttop\" data-canonical-src=\"https://github.githubassets.com/static/images/icons/copilot-code-review/low-v2-light.png\"></picture></themed-picture> <a href=\"https://github.com/tkem/cachetools/pull/436#discussion_r4239155153\" data-hovercard-type=\"pull_request\" data-hovercard-url=\"/tkem/cachetools/pull/436/hovercard\">Fix class-access type stubs to preserve the explicit receiver</a> · New</li>\n</ul>\n</details>\n<details>\n<summary><strong>What changed in this PR</strong></summary>\n<p dir=\"auto\">Restores class-level invocation of <code class=\"notranslate\">cachedmethod</code> instance methods using an explicitly supplied instance.</p>\n<p dir=\"auto\"><strong>Changes:</strong></p>\n<ul dir=\"auto\">\n<li>Adds an unbound class-access wrapper.</li>\n<li>Adds regression coverage for wrapper variants and <code class=\"notranslate\">__wrapped__</code>.</li>\n<li>Documents class-level invocation.</li>\n</ul>\n<markdown-accessiblity-table><table role=\"table\">\n<thead>\n<tr>\n<th>File</th>\n<th>Description</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code class=\"notranslate\">src/​cachetools/​_cachedmethod.py</code></td>\n<td>Implements unbound class access.</td>\n</tr>\n<tr>\n<td><code class=\"notranslate\">tests/​test_cachedmethod.py</code></td>\n<td>Tests class calls and wrapper reuse.</td>\n</tr>\n<tr>\n<td><code class=\"notranslate\">docs/​index.rst</code></td>\n<td>Documents class-level calls.</td>\n</tr>\n</tbody>\n</table></markdown-accessiblity-table>\n</details>\n<p dir=\"auto\">🧠 <strong>Review effort:</strong> Balanced</p>\n<hr>\n<p dir=\"auto\">💡 <a href=\"/tkem/cachetools/new/develop?filename=.github/skills/code-review/SKILL.md\">Add a <code class=\"notranslate\">code-review</code> agent skill</a> or configure MCP servers for context-aware, tailored reviews. <a href=\"https://docs.github.com/copilot/how-tos/use-copilot-agents/request-a-code-review/use-code-review?tool=webui#mcp-servers-and-agent-skills\">Learn more in the docs.</a></p>"
+      },
+      {
+        "url": "https://github.com/tkem/cachetools/pull/436#discussion_r4240259101",
+        "body": "Frankly, I'd consider the suggested fix involving introspection to be a bit of \"over-engineering\". AFAIK there haven't been any real-world issues with class access, so I think the example of a cached method using a different name than `self` _and_ using this as a keyword arg is somewhat contived.\r\nSo _please_, do not `import inspect` to \"fix\" this - a comment would be in order, though.",
+        "user": {
+          "login": "tkem",
+          "name": "tkem",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/2833077?v=4",
+          "id": 2833077
+        },
+        "id": 4240259101,
+        "pull_request_review_id": 5481897543,
+        "in_reply_to_id": 4239155140,
+        "created_at": "2026-10-11T04:29:48Z",
+        "updated_at": "2026-10-11T04:29:49Z",
+        "review": null,
+        "side": "RIGHT",
+        "line": 92,
+        "start_line": 91,
+        "path": "src/cachetools/_cachedmethod.py",
+        "body_html": "<p dir=\"auto\">Frankly, I'd consider the suggested fix involving introspection to be a bit of \"over-engineering\". AFAIK there haven't been any real-world issues with class access, so I think the example of a cached method using a different name than <code class=\"notranslate\">self</code> <em>and</em> using this as a keyword arg is somewhat contived.<br>\nSo <em>please</em>, do not <code class=\"notranslate\">import inspect</code> to \"fix\" this - a comment would be in order, though.</p>"
+      },
+      {
+        "url": "https://github.com/tkem/cachetools/pull/436#pullrequestreview-5481897543",
+        "body": "",
+        "user": {
+          "login": "tkem",
+          "name": "tkem",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/2833077?u=b498fae9ae3931a43a30420d6a2a100ec1ac5db0&v=4",
+          "id": 2833077
+        },
+        "id": 5481897543,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2026-10-11T04:29:49Z",
+        "updated_at": null,
+        "review": "COMMENTED",
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": ""
+      },
+      {
+        "url": "https://github.com/tkem/cachetools/pull/436#discussion_r4240506610",
+        "body": "Removed the docs/index.rst changes in d5dea00. The PR now changes only the runtime helper and regression tests. The complete default tox suite passed again: 341 tests, 58 doctests, strict docs, Pyright, Ruff and formatting.",
+        "user": {
+          "login": "harbinresearcher",
+          "name": "harbinresearcher",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/245993535?v=4",
+          "id": 245993535
+        },
+        "id": 4240506610,
+        "pull_request_review_id": 5482152028,
+        "in_reply_to_id": 4239129049,
+        "created_at": "2026-10-11T06:18:13Z",
+        "updated_at": "2026-10-11T06:18:13Z",
+        "review": null,
+        "side": "RIGHT",
+        "line": null,
+        "start_line": null,
+        "path": "docs/index.rst",
+        "body_html": "<p dir=\"auto\">Removed the docs/index.rst changes in <a class=\"commit-link\" data-hovercard-type=\"commit\" data-hovercard-url=\"https://github.com/tkem/cachetools/commit/d5dea00bfbae5dad5f9a175ed670590ac2ce28b6/hovercard\" href=\"https://github.com/tkem/cachetools/commit/d5dea00bfbae5dad5f9a175ed670590ac2ce28b6\"><tt>d5dea00</tt></a>. The PR now changes only the runtime helper and regression tests. The complete default tox suite passed again: 341 tests, 58 doctests, strict docs, Pyright, Ruff and formatting.</p>"
+      },
+      {
+        "url": "https://github.com/tkem/cachetools/pull/436#pullrequestreview-5482152028",
+        "body": "",
+        "user": {
+          "login": "harbinresearcher",
+          "name": "harbinresearcher",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/245993535?u=de70d5d6230c7c118d84f2aab984f80def4d6a45&v=4",
+          "id": 245993535
+        },
+        "id": 5482152028,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2026-10-11T06:18:13Z",
+        "updated_at": null,
+        "review": "COMMENTED",
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": ""
+      },
+      {
+        "url": "https://github.com/tkem/cachetools/pull/436#discussion_r4240506694",
+        "body": "Kept the existing self-named receiver behavior and added a short implementation comment in d5dea00, following the maintainer guidance. No inspect dependency or signature introspection was added.",
+        "user": {
+          "login": "harbinresearcher",
+          "name": "harbinresearcher",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/245993535?v=4",
+          "id": 245993535
+        },
+        "id": 4240506694,
+        "pull_request_review_id": 5482152129,
+        "in_reply_to_id": 4239155140,
+        "created_at": "2026-10-11T06:18:15Z",
+        "updated_at": "2026-10-11T06:18:15Z",
+        "review": null,
+        "side": "RIGHT",
+        "line": 92,
+        "start_line": 91,
+        "path": "src/cachetools/_cachedmethod.py",
+        "body_html": "<p dir=\"auto\">Kept the existing self-named receiver behavior and added a short implementation comment in <a class=\"commit-link\" data-hovercard-type=\"commit\" data-hovercard-url=\"https://github.com/tkem/cachetools/commit/d5dea00bfbae5dad5f9a175ed670590ac2ce28b6/hovercard\" href=\"https://github.com/tkem/cachetools/commit/d5dea00bfbae5dad5f9a175ed670590ac2ce28b6\"><tt>d5dea00</tt></a>, following the maintainer guidance. No inspect dependency or signature introspection was added.</p>"
+      },
+      {
+        "url": "https://github.com/tkem/cachetools/pull/436#pullrequestreview-5482152129",
+        "body": "",
+        "user": {
+          "login": "harbinresearcher",
+          "name": "harbinresearcher",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/245993535?u=de70d5d6230c7c118d84f2aab984f80def4d6a45&v=4",
+          "id": 245993535
+        },
+        "id": 5482152129,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2026-10-11T06:18:15Z",
+        "updated_at": null,
+        "review": "COMMENTED",
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": ""
+      },
+      {
+        "url": "https://github.com/tkem/cachetools/pull/436#discussion_r4240506777",
+        "body": "Confirmed with a separate Pyright probe that the current stub rejects Example.value(example, 3). This PR deliberately left the existing stubs unchanged; the passing repository Pyright run does not cover that call form because the regression test uses Any. To keep the runtime regression fix brief as requested by the maintainer, I have not expanded it into descriptor typing changes. This remains a known typing limitation, rather than a resolved finding.",
+        "user": {
+          "login": "harbinresearcher",
+          "name": "harbinresearcher",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/245993535?v=4",
+          "id": 245993535
+        },
+        "id": 4240506777,
+        "pull_request_review_id": 5482152205,
+        "in_reply_to_id": 4239155153,
+        "created_at": "2026-10-11T06:18:17Z",
+        "updated_at": "2026-10-11T06:18:17Z",
+        "review": null,
+        "side": "RIGHT",
+        "line": 718,
+        "start_line": 717,
+        "path": "tests/test_cachedmethod.py",
+        "body_html": "<p dir=\"auto\">Confirmed with a separate Pyright probe that the current stub rejects Example.value(example, 3). This PR deliberately left the existing stubs unchanged; the passing repository Pyright run does not cover that call form because the regression test uses Any. To keep the runtime regression fix brief as requested by the maintainer, I have not expanded it into descriptor typing changes. This remains a known typing limitation, rather than a resolved finding.</p>"
+      },
+      {
+        "url": "https://github.com/tkem/cachetools/pull/436#pullrequestreview-5482152205",
+        "body": "",
+        "user": {
+          "login": "harbinresearcher",
+          "name": "harbinresearcher",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/245993535?u=de70d5d6230c7c118d84f2aab984f80def4d6a45&v=4",
+          "id": 245993535
+        },
+        "id": 5482152205,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2026-10-11T06:18:17Z",
+        "updated_at": null,
+        "review": "COMMENTED",
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": ""
+      }
+    ],
+    "display_url": "https://github.com/tkem/cachetools/pull/436",
+    "display_title": "Fix #435: Restore class access to cached instance methods"
+  },
+  "commit": {
+    "commit": {
+      "sha": "c59bf8dc9c3ce8b9a246b189a3dc8e325f97f974",
+      "message": "Fix #435: Restore class access to cached instance methods (#436)\n\n* Restore unbound calls to cached instance methods",
+      "url": "https://api.github.com/repos/tkem/cachetools/commits/c59bf8dc9c3ce8b9a246b189a3dc8e325f97f974",
+      "html_url": "https://github.com/tkem/cachetools/commit/c59bf8dc9c3ce8b9a246b189a3dc8e325f97f974",
+      "diff": "@@ -84,10 +84,14 @@ def __set_name__(self, owner, name):\n     def __get__(self, obj, objtype=None):\n         wrapper = self.Wrapper(obj)  # type: ignore\n         if obj is None:\n-            # Return the wrapper itself without modification when accessed\n-            # through the class to support class-level introspection, such\n-            # as for mocking with autospec=True in unittest.mock.\n-            pass\n+            descriptor = self\n+\n+            # As in the previous function wrapper, the receiver is named self.\n+            @functools.wraps(wrapper.__wrapped__)\n+            def unbound(self, *args, **kwargs):\n+                return descriptor.__get__(self, objtype)(*args, **kwargs)\n+\n+            return unbound\n         elif self.__attrname is not None:\n             # replace descriptor instance with wrapper in instance dict\n             try:\n@@ -1,6 +1,7 @@\n import unittest\n import unittest.mock\n import warnings\n+from typing import Any\n \n from cachetools import Cache, cachedmethod, keys\n \n@@ -683,6 +684,50 @@ def test_none_info(self):\n             wrapper.cache_info()\n \n \n+class UnboundMethodTest(unittest.TestCase):\n+    def test_class_call(self):\n+        for name in (\n+            \"get\",\n+            \"get_typed\",\n+            \"get_info\",\n+            \"get_lock\",\n+            \"get_lock_info\",\n+            \"get_cond\",\n+            \"get_cond_info\",\n+            \"get_lock_cond\",\n+            \"get_lock_cond_info\",\n+        ):\n+            with self.subTest(name=name):\n+                cached = Cached(Cache(2))\n+                unbound = getattr(Cached, name)\n+                self.assertEqual(unbound(cached, 1), 0)\n+                bound = getattr(cached, name)\n+                self.assertEqual(bound(1), 0)\n+                self.assertEqual(unbound(self=cached, value=2), 1)\n+                self.assertEqual(bound(value=2), 1)\n+                self.assertEqual(cached.count, 2)\n+                if name.endswith(\"info\"):\n+                    self.assertEqual(bound.cache_info(), (2, 2, 2, 2))\n+                other = Cached(Cache(2), count=10)\n+                self.assertEqual(unbound(other, 1), 10)\n+                self.assertEqual(bound(1), 0)\n+\n+    def test_base_class_call(self):\n+        cached = Unhashable(Cache(2))\n+        unbound: Any = Cached.get\n+        self.assertEqual(unbound(cached, 1), 0)\n+        self.assertEqual(cached.get(1), 0)\n+        self.assertEqual(cached.count, 1)\n+\n+    def test_wrapped_method(self):\n+        cached = Cached(Cache(2))\n+        unbound = Cached.get\n+        self.assertIs(unbound.__wrapped__, cached.get.__wrapped__)\n+        self.assertEqual(unbound.__wrapped__(cached, 1), 0)\n+        self.assertEqual(unbound.__wrapped__(cached, 1), 1)\n+        self.assertEqual(len(cached.cache), 0)\n+\n+\n class AutospecTest(unittest.TestCase):\n     def test_autospec_no_warnings(self):\n ",
+      "files": [
+        {
+          "filename": "src/cachetools/_cachedmethod.py",
+          "patch": "@@ -84,10 +84,14 @@ def __set_name__(self, owner, name):\n     def __get__(self, obj, objtype=None):\n         wrapper = self.Wrapper(obj)  # type: ignore\n         if obj is None:\n-            # Return the wrapper itself without modification when accessed\n-            # through the class to support class-level introspection, such\n-            # as for mocking with autospec=True in unittest.mock.\n-            pass\n+            descriptor = self\n+\n+            # As in the previous function wrapper, the receiver is named self.\n+            @functools.wraps(wrapper.__wrapped__)\n+            def unbound(self, *args, **kwargs):\n+                return descriptor.__get__(self, objtype)(*args, **kwargs)\n+\n+            return unbound\n         elif self.__attrname is not None:\n             # replace descriptor instance with wrapper in instance dict\n             try:"
+        },
+        {
+          "filename": "tests/test_cachedmethod.py",
+          "patch": "@@ -1,6 +1,7 @@\n import unittest\n import unittest.mock\n import warnings\n+from typing import Any\n \n from cachetools import Cache, cachedmethod, keys\n \n@@ -683,6 +684,50 @@ def test_none_info(self):\n             wrapper.cache_info()\n \n \n+class UnboundMethodTest(unittest.TestCase):\n+    def test_class_call(self):\n+        for name in (\n+            \"get\",\n+            \"get_typed\",\n+            \"get_info\",\n+            \"get_lock\",\n+            \"get_lock_info\",\n+            \"get_cond\",\n+            \"get_cond_info\",\n+            \"get_lock_cond\",\n+            \"get_lock_cond_info\",\n+        ):\n+            with self.subTest(name=name):\n+                cached = Cached(Cache(2))\n+                unbound = getattr(Cached, name)\n+                self.assertEqual(unbound(cached, 1), 0)\n+                bound = getattr(cached, name)\n+                self.assertEqual(bound(1), 0)\n+                self.assertEqual(unbound(self=cached, value=2), 1)\n+                self.assertEqual(bound(value=2), 1)\n+                self.assertEqual(cached.count, 2)\n+                if name.endswith(\"info\"):\n+                    self.assertEqual(bound.cache_info(), (2, 2, 2, 2))\n+                other = Cached(Cache(2), count=10)\n+                self.assertEqual(unbound(other, 1), 10)\n+                self.assertEqual(bound(1), 0)\n+\n+    def test_base_class_call(self):\n+        cached = Unhashable(Cache(2))\n+        unbound: Any = Cached.get\n+        self.assertEqual(unbound(cached, 1), 0)\n+        self.assertEqual(cached.get(1), 0)\n+        self.assertEqual(cached.count, 1)\n+\n+    def test_wrapped_method(self):\n+        cached = Cached(Cache(2))\n+        unbound = Cached.get\n+        self.assertIs(unbound.__wrapped__, cached.get.__wrapped__)\n+        self.assertEqual(unbound.__wrapped__(cached, 1), 0)\n+        self.assertEqual(unbound.__wrapped__(cached, 1), 1)\n+        self.assertEqual(len(cached.cache), 0)\n+\n+\n class AutospecTest(unittest.TestCase):\n     def test_autospec_no_warnings(self):\n "
+        }
+      ],
+      "repository_full_name": "tkem/cachetools",
+      "comments": null,
+      "author": {
+        "login": "harbinresearcher",
+        "name": null,
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/245993535?v=4",
+        "id": 245993535
+      },
+      "committer": {
+        "login": "web-flow",
+        "name": null,
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=4",
+        "id": 19864447
+      },
+      "created_at": "2026-10-11T19:33:11Z",
+      "git_author_email": null,
+      "display_url": "https://github.com/tkem/cachetools/commit/c59bf8dc9c3ce8b9a246b189a3dc8e325f97f974",
+      "display_title": "Fix #435: Restore class access to cached instance methods (#436)"
+    },
+    "url": "https://github.com/tkem/cachetools/commit/c59bf8dc9c3ce8b9a246b189a3dc8e325f97f974",
+    "title": "Fix #435: Restore class access to cached instance methods (#436)\n\n* Restore unbound calls to cached instance methods",
+    "diff": "@@ -84,10 +84,14 @@ def __set_name__(self, owner, name):\n     def __get__(self, obj, objtype=None):\n         wrapper = self.Wrapper(obj)  # type: ignore\n         if obj is None:\n-            # Return the wrapper itself without modification when accessed\n-            # through the class to support class-level introspection, such\n-            # as for mocking with autospec=True in unittest.mock.\n-            pass\n+            descriptor = self\n+\n+            # As in the previous function wrapper, the receiver is named self.\n+            @functools.wraps(wrapper.__wrapped__)\n+            def unbound(self, *args, **kwargs):\n+                return descriptor.__get__(self, objtype)(*args, **kwargs)\n+\n+            return unbound\n         elif self.__attrname is not None:\n             # replace descriptor instance with wrapper in instance dict\n             try:\n@@ -1,6 +1,7 @@\n import unittest\n import unittest.mock\n import warnings\n+from typing import Any\n \n from cachetools import Cache, cachedmethod, keys\n \n@@ -683,6 +684,50 @@ def test_none_info(self):\n             wrapper.cache_info()\n \n \n+class UnboundMethodTest(unittest.TestCase):\n+    def test_class_call(self):\n+        for name in (\n+            \"get\",\n+            \"get_typed\",\n+            \"get_info\",\n+            \"get_lock\",\n+            \"get_lock_info\",\n+            \"get_cond\",\n+            \"get_cond_info\",\n+            \"get_lock_cond\",\n+            \"get_lock_cond_info\",\n+        ):\n+            with self.subTest(name=name):\n+                cached = Cached(Cache(2))\n+                unbound = getattr(Cached, name)\n+                self.assertEqual(unbound(cached, 1), 0)\n+                bound = getattr(cached, name)\n+                self.assertEqual(bound(1), 0)\n+                self.assertEqual(unbound(self=cached, value=2), 1)\n+                self.assertEqual(bound(value=2), 1)\n+                self.assertEqual(cached.count, 2)\n+                if name.endswith(\"info\"):\n+                    self.assertEqual(bound.cache_info(), (2, 2, 2, 2))\n+                other = Cached(Cache(2), count=10)\n+                self.assertEqual(unbound(other, 1), 10)\n+                self.assertEqual(bound(1), 0)\n+\n+    def test_base_class_call(self):\n+        cached = Unhashable(Cache(2))\n+        unbound: Any = Cached.get\n+        self.assertEqual(unbound(cached, 1), 0)\n+        self.assertEqual(cached.get(1), 0)\n+        self.assertEqual(cached.count, 1)\n+\n+    def test_wrapped_method(self):\n+        cached = Cached(Cache(2))\n+        unbound = Cached.get\n+        self.assertIs(unbound.__wrapped__, cached.get.__wrapped__)\n+        self.assertEqual(unbound.__wrapped__(cached, 1), 0)\n+        self.assertEqual(unbound.__wrapped__(cached, 1), 1)\n+        self.assertEqual(len(cached.cache), 0)\n+\n+\n class AutospecTest(unittest.TestCase):\n     def test_autospec_no_warnings(self):\n ",
+    "display_url": "https://github.com/tkem/cachetools/commit/c59bf8dc9c3ce8b9a246b189a3dc8e325f97f974",
+    "display_title": "Fix #435: Restore class access to cached instance methods (#436)\n\n* Restore unbound calls to cached instance methods"
+  },
+  "changed_files": {
+    "filenames": [
+      "src/cachetools/_cachedmethod.py",
+      "tests/test_cachedmethod.py"
+    ]
+  }
+}

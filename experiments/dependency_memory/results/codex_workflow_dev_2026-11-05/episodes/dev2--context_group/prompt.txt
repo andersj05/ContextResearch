@@ -1,0 +1,14 @@
+Fix the issue below in this repository. Work autonomously: locate the relevant code, make the patch, add appropriate regression tests, and run tests. You may edit multiple functions/files together. Preserve unrelated behavior. Use only this repository and the installed local tools; no web or other repositories. Do not commit. Finish with a short summary of the change and test results.
+
+The test interpreter is C:/Users/jense/AppData/Local/Temp/contextresearch-codex-workflow-20261105/runtime/Scripts/python.exe. Use it with -m pytest; dependencies are already installed. Network access is disabled; report environment limitations if a test requires it.
+
+Issue:
+constrained_batches currently silently accepts max_count=0 or a negative count and can consume its input. A supplied nonpositive max_count should raise ValueError before any source item is consumed, including for empty input. None should continue to mean no item-count limit, and a limit of one should work even when items have zero length. Preserve the existing max_size and strict behavior. Add regression tests.
+
+An optional local context helper is available at .context-tool/context_tool.py. After locating relevant symbols, prefer its selected view when useful; ordinary file reads remain available whenever needed. It never edits source. Commands:
+python .context-tool/context_tool.py symbols path/to/file.py --match name
+python .context-tool/context_tool.py select path/to/file.py Symbol [OtherSymbol ...]
+Views include original line numbers and local dependencies. Imported implementations are not resolved. Fall back to ordinary reads on uncertainty.
+For requests affecting multiple symbols in one file, you may also use:
+python .context-tool/context_tool.py group path/to/file.py Symbol OtherSymbol [MoreSymbols ...]
+This suggests pairs without direct local dependencies; inspect shared state and behavior yourself. Apply compatible requested edits together when useful.

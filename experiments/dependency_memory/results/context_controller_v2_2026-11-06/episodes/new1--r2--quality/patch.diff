@@ -1,0 +1,52 @@
+--- a/src/packaging/pylock.py
++++ b/src/packaging/pylock.py
+@@ -251,13 +251,8 @@
+     if not path:
+         return None
+     # If the path is relative it MAY use POSIX-style path separators explicitly
+-    # for portability
+-    if "/" in path:
+-        return path.rsplit("/", 1)[-1]
+-    elif "\\" in path:
+-        return path.rsplit("\\", 1)[-1]
+-    else:
+-        return path
++    # for portability.  Accept either separator, including paths that mix them.
++    return re.split(r"[/\\]", path)[-1]
+ 
+ 
+ def _url_name(url: str | None) -> str | None:
+--- a/tests/test_pylock.py
++++ b/tests/test_pylock.py
+@@ -453,6 +453,31 @@
+     assert dist.filename == expected_filename
+ 
+ 
++@pytest.mark.parametrize(
++    ("dist_type", "filename"),
++    [
++        (PackageWheel, "example-1.0-py3-none-any.whl"),
++        (PackageSdist, "example-1.0.tar.gz"),
++    ],
++)
++@pytest.mark.parametrize(
++    "prefix", ["dist/files\\", "dist\\files/", "C:/dist/files\\", "C:\\dist\\files/"]
++)
++def test_dist_filename_from_mixed_separator_path(
++    dist_type: type[PackageSdist] | type[PackageWheel],
++    filename: str,
++    prefix: str,
++) -> None:
++    path = f"{prefix}example-1.0"
++    if dist_type is PackageWheel:
++        path += "-py3-none-any.whl"
++    else:
++        path += ".tar.gz"
++    dist = dist_type(path=path, hashes={})
++
++    assert dist.filename == filename
++
++
+ def test_missing_sdist_filename() -> None:
+     with pytest.raises(PylockValidationError) as exc_info:
+         _ = PackageSdist(hashes={}).filename

@@ -1,0 +1,6 @@
+Fix the issue below in this repository. Work autonomously: locate the relevant code, make the patch, add appropriate regression tests, and run tests. You may edit multiple functions/files together. Preserve unrelated behavior. Use only this repository and the installed local tools; no web or other repositories. Do not commit. Finish with a short summary of the change and test results.
+
+The test interpreter is C:/Users/jense/AppData/Local/Temp/contextresearch-codex-workflow-20261105/runtime/Scripts/python.exe. Use it with -m pytest; dependencies are already installed. Network access is disabled; report environment limitations if a test requires it.
+
+Issue:
+constrained_batches currently silently accepts max_count=0 or a negative count and can consume its input. A supplied nonpositive max_count should raise ValueError before any source item is consumed, including for empty input. None should continue to mean no item-count limit, and a limit of one should work even when items have zero length. Preserve the existing max_size and strict behavior. Add regression tests.

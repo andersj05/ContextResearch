@@ -1,0 +1,189 @@
+[
+  {
+    "id": "new1",
+    "repo": "pypa/packaging",
+    "pr": 1436,
+    "url": "https://github.com/pypa/packaging/pull/1436",
+    "title": "fix: pylock filenames with mixed Windows path separators",
+    "base": "4a920d632a0e81ef2b06dc94d9048eee9e569c8d",
+    "head": "69ddc3fe0afe8f69a97f3a5c148c0f01fb4c6403",
+    "merge": "fa52d7237a74effdadd4ad2627d4ca413234cac2",
+    "merged": "2026-10-07T14:40:21Z",
+    "created": "2026-10-03T10:59:11Z",
+    "prompt": "Pylock parsing rejects wheel and source-distribution artifacts when their path mixes forward slashes and backslashes and no explicit artifact name is provided. A path such as dist/files\\example-1.0-py3-none-any.whl should identify the same filename as its single-separator equivalent. Handle relative and drive-qualified paths with either separator order, for wheels and sdists. Preserve the original path during serialization and preserve explicit-name and URL behavior. Add regression tests.",
+    "production_root": "src/packaging",
+    "test_root": "tests",
+    "test_files": [
+      "tests/test_pylock.py"
+    ],
+    "files": [
+      "src/packaging/pylock.py",
+      "tests/test_pylock.py"
+    ]
+  },
+  {
+    "id": "new2",
+    "repo": "pypa/packaging",
+    "pr": 1360,
+    "url": "https://github.com/pypa/packaging/pull/1360",
+    "title": "fix(tags): preserve explicitly empty platform iterables",
+    "base": "2d873eb6002021a8c007c933fbdab58b37a5079b",
+    "head": "dc7a44cb856f96cc4a540172febd9d46da987ba8",
+    "merge": "4e79787a31c99348649bb0dafee2a5078d3595be",
+    "merged": "2026-08-08T01:39:53Z",
+    "created": "2026-08-02T01:06:45Z",
+    "prompt": "Passing an explicitly empty platforms iterable to the public tag generators unexpectedly substitutes the current machine's platform tags. An empty list should behave like an empty iterator in cpython_tags, generic_tags and compatible_tags. Omitted platforms should retain host defaults, and compatible_tags should still emit its applicable universal 'any' tags. Preserve ordering and normal nonempty-input behavior. Add regression tests.",
+    "production_root": "src/packaging",
+    "test_root": "tests",
+    "test_files": [
+      "tests/test_tags.py"
+    ],
+    "files": [
+      "src/packaging/tags.py",
+      "tests/test_tags.py"
+    ]
+  },
+  {
+    "id": "new3",
+    "repo": "pypa/packaging",
+    "pr": 1430,
+    "url": "https://github.com/pypa/packaging/pull/1430",
+    "title": "fix: reject empty arbitrary versions in requirements",
+    "base": "7b898d9f0b343ca06993157fc328d7caad51d5c2",
+    "head": "45473a150d4181513543f16bcb23ba870fc98241",
+    "merge": "2aada00b158feb36109d77dc91d62baa91f7d400",
+    "merged": "2026-10-06T14:23:26Z",
+    "created": "2026-09-30T09:01:46Z",
+    "prompt": "Arbitrary-equality version constraints accept a missing version: Requirement('foo===') and Specifier('===') should reject these malformed inputs with their normal invalid-input exceptions. Cover SpecifierSet and compound requirements too, including whitespace, parentheses, markers and an empty arbitrary operand beside other constraints. Preserve valid nonempty arbitrary versions and ordinary specifiers. Add regression tests.",
+    "production_root": "src/packaging",
+    "test_root": "tests",
+    "test_files": [
+      "tests/test_requirements.py",
+      "tests/test_specifiers.py"
+    ],
+    "files": [
+      "src/packaging/specifiers.py",
+      "tests/test_requirements.py",
+      "tests/test_specifiers.py"
+    ]
+  },
+  {
+    "id": "new4",
+    "repo": "dateutil/dateutil",
+    "pr": 1600,
+    "url": "https://github.com/dateutil/dateutil/pull/1600",
+    "title": "Allow pickling and deepcopy of cached recurrence rules",
+    "base": "2642afacc33fb839c404b75b230fff58b79793f2",
+    "head": "5ca6864f9bf1a479d49d6d3e55ca4fc16b5f2874",
+    "merge": "21b6862a1e5674ac98695cb35afa5dd8ab6711c1",
+    "merged": "2026-10-21T16:18:13Z",
+    "created": "2026-10-07T06:52:51Z",
+    "prompt": "Pickle round trips and copy.deepcopy fail for recurrence rules and recurrence sets with caching enabled because their runtime state contains objects that cannot be copied. Support both operations with caches disabled, empty, partly consumed and complete. Preserve recurrence results and ordering, query behavior, timezone information, subclass attributes including slots, and independence of restored objects. Existing iterators on the original object must keep working; changing a restored set must not invalidate the original. Preserve normal behavior of uncached rules and add regression tests.",
+    "production_root": "src/dateutil",
+    "test_root": "tests",
+    "test_files": [
+      "tests/property/test_rrule_prop.py",
+      "tests/test_rrule.py"
+    ],
+    "files": [
+      "src/dateutil/rrule.py",
+      "tests/property/test_rrule_prop.py",
+      "tests/test_rrule.py"
+    ]
+  },
+  {
+    "id": "new5",
+    "repo": "dateutil/dateutil",
+    "pr": 1583,
+    "url": "https://github.com/dateutil/dateutil/pull/1583",
+    "title": "Fix yearday=366 resolving to Dec 30 instead of Dec 31 in leap years",
+    "base": "5391455e7c7839e300b63649041806fb5219432e",
+    "head": "b4c3ef2056958a2ecd6c4c2906e83896bb7aed91",
+    "merge": "d23ff760f8448b51579016d96f39590018445724",
+    "merged": "2026-11-01T04:11:36Z",
+    "created": "2026-09-27T02:02:43Z",
+    "prompt": "relativedelta(yearday=366) resolves to December 30 instead of December 31 in leap years, colliding with day 365. Applying a valid ordinal yearday to January 1 should give January 1 plus yearday minus one days. Correct this across leap and common years, including century years and the February boundary. Preserve nlyearday and other relative/absolute date arithmetic behavior. Add regression tests.",
+    "production_root": "src/dateutil",
+    "test_root": "tests",
+    "test_files": [
+      "tests/test_relativedelta.py"
+    ],
+    "files": [
+      "src/dateutil/relativedelta.py",
+      "tests/test_relativedelta.py"
+    ]
+  },
+  {
+    "id": "new6",
+    "repo": "Delgan/loguru",
+    "pr": 1510,
+    "url": "https://github.com/Delgan/loguru/pull/1510",
+    "title": "Fix \"@logger.catch()\" ignoring errors raised by \"athrow()\"",
+    "base": "d3c590573edb41884feb206823a47c3a9e14aa68",
+    "head": "032a99677620c00b4e7c6e154bc965dbd2e16400",
+    "merge": "48acf77ac2b3296acc67069511b99cc3ca3d0c41",
+    "merged": "2026-08-30T16:20:05Z",
+    "created": "2026-08-30T16:17:04Z",
+    "prompt": "An asynchronous generator decorated with logger.catch lets exceptions injected through athrow bypass the catch behavior, even though the exception arises inside that generator. Make injected exceptions follow the configured catch, logging and reraise behavior. Preserve normal generator exhaustion, exceptions handled inside the generator, and send/iteration behavior; avoid logging ordinary StopAsyncIteration as an error. Preserve synchronous-generator and coroutine handling. Add regression tests.",
+    "production_root": "loguru",
+    "test_root": "tests",
+    "test_files": [
+      "tests/exceptions/output/modern/exception_formatting_async_generator_throw.txt",
+      "tests/exceptions/source/modern/decorate_async_generator.py",
+      "tests/exceptions/source/modern/exception_formatting_async_generator_throw.py",
+      "tests/test_exceptions_formatting.py"
+    ],
+    "files": [
+      "loguru/_logger.py",
+      "tests/exceptions/output/modern/exception_formatting_async_generator_throw.txt",
+      "tests/exceptions/source/modern/decorate_async_generator.py",
+      "tests/exceptions/source/modern/exception_formatting_async_generator_throw.py",
+      "tests/test_exceptions_formatting.py"
+    ]
+  },
+  {
+    "id": "new7",
+    "repo": "Delgan/loguru",
+    "pr": 1484,
+    "url": "https://github.com/Delgan/loguru/pull/1484",
+    "title": "Fix first rotation of \"<weekday> at <time>\" ignoring the weekday",
+    "base": "2a17be730e111cf874d0bf967c4c5da15b7e4670",
+    "head": "2546d51dc8011c2d8a8b9a916bb68c67e630c13b",
+    "merge": "d47a43cc96dfdb4f899a1c6fea5af234acd5ff30",
+    "merged": "2026-08-23T13:58:04Z",
+    "created": "2026-06-30T22:24:16Z",
+    "prompt": "A weekday-and-time file rotation rule can rotate for the first time on the file's creation day instead of the requested weekday. For example, a sink created Sunday at noon with rotation='tuesday at 13:00' must not rotate Sunday at 13:00; its first scheduled rotation is Tuesday at 13:00. Correct the initial scheduling for weekday names and numeric weekday syntax, including earlier/later target times and week wraparound. Preserve daily, interval and timezone-aware rotation behavior. Add regression tests.",
+    "production_root": "loguru",
+    "test_root": "tests",
+    "test_files": [
+      "tests/test_filesink_rotation.py"
+    ],
+    "files": [
+      "loguru/_file_sink.py",
+      "tests/test_filesink_rotation.py"
+    ]
+  },
+  {
+    "id": "new8",
+    "repo": "pallets/itsdangerous",
+    "pr": 296,
+    "url": "https://github.com/pallets/itsdangerous/pull/296",
+    "title": "Catch unhandled ValueError from future timestamp",
+    "base": "3b762645dab2250933311f8612989a4075100659",
+    "head": "177196d3a5c7ad37b8ccbd0f88445aced07f1ca0",
+    "merge": "25494a8b4d0968b8fe92877435a62abd1aa54c47",
+    "merged": "2022-03-09T15:29:53Z",
+    "created": "2022-03-08T04:06:27Z",
+    "prompt": "Unsigning malformed data with a timestamp far outside the datetime range leaks a ValueError or platform OSError rather than the library's BadTimeSignature exception. This can happen while handling an invalid signature. Report malformed timestamps through the expected exception, preserve the payload, and leave date_signed unset when conversion is impossible. Retain useful date_signed information for ordinary invalid signatures and preserve expiration and valid-signature behavior. Add regression tests.",
+    "production_root": "src/itsdangerous",
+    "test_root": "tests",
+    "test_files": [
+      "tests/test_itsdangerous/test_timed.py"
+    ],
+    "files": [
+      "src/itsdangerous/timed.py",
+      "tests/test_itsdangerous/test_timed.py"
+    ]
+  }
+]
+

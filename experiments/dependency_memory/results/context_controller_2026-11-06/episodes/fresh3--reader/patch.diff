@@ -1,0 +1,42 @@
+--- a/sqlparse/sql.py
++++ b/sqlparse/sql.py
+@@ -18,8 +18,11 @@
+ 
+     def get_real_name(self):
+         """Returns the real name (object name) of this identifier."""
+-        # a.b
+-        dot_idx, _ = self.token_next_by(m=(T.Punctuation, '.'))
++        # a.b, or the last component of a multi-part qualified name.
++        dot_idx = None
++        for idx, token in enumerate(self.tokens):
++            if token.match(T.Punctuation, '.'):
++                dot_idx = idx
+         return self._get_first_name(dot_idx, real_name=True)
+ 
+     def get_alias(self):
+--- a/tests/test_grouping.py
++++ b/tests/test_grouping.py
+@@ -649,6 +649,23 @@
+     assert p.get_real_name() == 'bar'
+ 
+ 
++@pytest.mark.parametrize('sql, real_name', [
++    ('db.schema.tbl.col', 'col'),
++    ('db.schema.func()', 'func'),
++    ('"db"."schema"."col" alias', 'col'),
++    ('db.schema.*', '*'),
++])
++def test_multi_part_qualified_real_name(sql, real_name):
++    identifier = sqlparse.parse(sql)[0].tokens[0]
++    assert identifier.get_real_name() == real_name
++    assert identifier.get_name() == real_name
++
++
++def test_multi_part_qualified_parent_name_remains_first_component():
++    identifier = sqlparse.parse('db.schema.tbl.col')[0].tokens[0]
++    assert identifier.get_parent_name() == 'db'
++
++
+ def test_aliased_function_without_as():
+     p = sqlparse.parse('foo() bar')[0].tokens[0]
+     assert p.get_parent_name() is None

@@ -1439,9 +1439,133 @@ External correctness/priority, useful near-C67 codes, broader laws and
 natural-agent/model/token/provider-cost benefit remain open. Zero model
 calls and natural episodes. [C75]
 
+### 8.26 Exact inspection on authored codebases
+
+A separate November 6 finite decision experiment enumerates 72 executable
+Python versions: 64 routed configurations, four adapter-polarity cases and four
+local-setting cases. Both candidate repairs are executed for every version.
+Policies share the unchanged context reader, public finite model and observation
+adapter. Repository/file hashes and global index metadata are excluded from
+actor observations because they identify unseen variants in a known finite
+population. The query menu, prior, repair candidates and cost model are fixed.
+[C76]
+
+At uniform prior, zero error and price one per call plus response bytes/1000,
+the exact full-menu costs are 3.529, 2.225 and 1.844, versus 4.495, 2.769 and
+1.844 for a default depth-1 request followed by optimal continuation. A compact
+single bundle attains all three optima; these primary gains do not require
+adaptive query selection. At zero per-call overhead, the routed optimum uses
+two adaptive reads totaling 1759 bytes. In the atomic parity menu at overhead
+one and error penalty 16, the exact loss is 3.706 versus 8 for one-step choice;
+adding a bundle lets the one-step policy attain the full-menu optimum. [C76]
+
+Exact rational Bellman recursion is checked by an independent bottom-up
+calculation and executable repair grades across 144 configurations and 684
+policy comparisons. This applies established sequential decision principles
+[@hay2012computations]. Known likelihoods, public candidate repairs and offline
+model construction are substantial assumptions. The result covers a restricted
+inspection menu, not arbitrary tools, unknown repositories, model coding
+behavior, provider tokens or monetary savings. See the
+[findings](../research/CODEBASE_POLICY_FINDINGS_2026-11-06.md) and
+[frozen protocol](../experiments/dependency_memory/codebase_policy/PROTOCOL.md).
+[C76]
+
+### 8.27 Practical source selection on fresh native coding tasks
+
+A separate frozen development comparison tests the unchanged current reader,
+the largest fitting bundle from a shared candidate pool, and an adaptive subset
+selector on eight historical Python bugs from cachetools, sqlparse, pathspec and
+Click. The controller is frozen before task intake. Each arm gets the same task
+prompt and a required initial read before production edits; ordinary source
+reads and tests remain available. Twenty-four native Codex episodes use the
+requested gpt-5.6-luna low alias, with shuffled task order, rotated arm order and
+a 600-second episode limit. All complete, with no admitted reruns. [C77]
+
+The current reader passes trusted suites on 6/8 tasks, versus 5/8 for both fixed
+batching and adaptive selection. Total reported input-plus-output is 3627557,
+3759112 and 4307054 respectively. Adaptive therefore uses 18.73% more reported
+tokens and 13.17% more agent time than the current reader; its secondary
+uncached-input-plus-output total is 14.31% lower. Failed repairs remain in every
+resource total. All 24 production patches independently reproduce 18678 trusted
+test-case outcomes, including the failures and skips. [C77]
+
+The adaptive rule enumerates at most 256 subsets using uncalibrated static need
+scores and a fixed 1000-byte-equivalent call overhead. It has no quality penalty
+or prior-read ledger. Every episode has one successful helper read. All three
+narrow adaptive views are forced by candidate absence or size limits. A post hoc
+fixed-request replay reproduces every actual helper packet and returns identical
+fixed/adaptive source on 19/24 requests; only three of the eight actual adaptive
+requests differ from fixed batching. This is an output diagnostic, not an
+inferred counterfactual repair. [C77]
+
+The comparison is unblinded and selected, with one episode per policy/task.
+Model server revision, provider sampling seed and actual subscription charges
+are unavailable. Concrete access probes, controlled source snapshots and
+captured command outputs do not establish hidden provider behavior. The Windows
+actor environment has Git-inspection failures and filesystem source enumeration;
+standard stress-test exclusions and optional-backend skips remain recorded.
+The result supplies no practical efficiency improvement, general superiority
+claim or native-compaction benefit. See the
+[findings](../research/CONTEXT_CONTROLLER_FINDINGS_2026-11-06.md) and
+[protocol](../experiments/dependency_memory/context_controller/PROTOCOL.md). [C77]
+
+### 8.28 Finer source views and a repair-evidence objective
+
+A separately frozen follow-up implements exact signature, outline, focused and
+full-body source views, related public tests and an invalidating ledger of
+previously returned ranges. An 80-state beam minimizes serialized bytes plus
+estimated later-read bytes plus 1800 times omitted repair evidence. The evidence
+weights are fixed static proxies, not calibrated correctness probabilities or
+an information-theoretic optimum. This combines several implementation changes,
+so a live difference would not isolate the quality term.
+
+The allocation contains eight new historical Python bugs from four repositories,
+two policies and two repetitions: 32 terminal records, 31 known native
+completions and one retained timeout. Each arm has 13/16 passing saved production
+patches, with identical task-level outcomes. The timeout's passing patch is
+included in this frozen metric; completed-and-passing native runs are reader
+12/16 and revised controller 13/16. All 32 production patches independently
+reproduce 794304 trusted case outcomes; these are not independent model trials.
+[C78]
+
+Every initial request explicitly asks for full detail. All 16 quality-arm reads
+therefore bypass the optimizer and use the same bounded depth-zero operation
+as the reader. The reader makes one later default-depth-one read. There are no
+live fine-view selections, automatically selected public-test views or uses of
+the revised range-aware selection. Literal-request replay reproduces all 32
+initial packets and returns identical source under reader, quality and cost-only
+modes. An additional check verifies the sole later read's source slices.
+
+After nine admissions, a verified main guard corrects Windows worker reentry
+into the actor's test wrapper [@python312-multiprocessing]. The 23 unstarted
+identities use the corrected wrapper; original results remain unchanged. One
+reader episode lacks terminal usage, so observed token subtotals are not
+complete comparable costs and the frozen gain gate is ineligible. The two
+runtime phases also prevent a clean pooled timing attribution. No admitted
+identity is replaced or repeated.
+
+A post hoc fixed-request diagnostic changes only detail to auto. All 32 quality
+selections then differ from reader and cost-only source, match literal source
+and satisfy their byte budgets. Summed quality packet bytes are 21.25% below
+the default reader in that diagnostic, but no coding actor sees these outputs.
+A separate message-contract sensitivity makes all four timestamp patches pass
+297 secondary cases each; their strict primary failures remain. Both second
+recurrence-copy patches retain 28 private cache-reset failures each, a policy
+not explicit in the symptom prompt. These qualify the interpretation of suite
+agreement as repair quality and do not change the primary metric.
+
+This selected, prescribed-use and unblinded comparison establishes no practical
+gain or effectiveness of the unused optimizer. Freshness is relative to this
+project, not model pretraining. Exact server revision, provider seed and billing
+are unavailable. Source remains recoverable, so this is a tool-interface
+experiment, not an irreversible-compaction result. See the
+[findings](../research/CONTEXT_CONTROLLER_V2_FINDINGS_2026-11-06.md) and
+[frozen protocol](../experiments/dependency_memory/context_controller_v2/PROTOCOL.md).
+[C78]
+
 ## 9. Limitations and open results
 
-The bit-model source values are independent; real tasks have semantic structure, correlated observations, and adaptive actions. The record diagnostics are constructed examples, not independent task samples. The recovery reference assumes reliable access, opaque record selection, a known routing distribution, and a public revision schedule. It excludes archive storage costs and does not optimize natural-language summaries. Source-only model inference has been evaluated only on one inspected classifier; the static control covers three inspected programs and one constructed family without universal certification; an open-ended native-agent benchmark remains unperformed. The one-block exact optimum is a local exhaustive computational result; external review and novelty assessment of the mathematical results, exact finite optima and codes with useful finite convergence near the characterized curves, rate-distortion characterizations beyond the uniform four-bit source and stated two-class source-independent query priors, and the prevalence of the mechanism in real agents remain open. A novelty claim also requires deeper reductions to functional compression and causal coding [@kaspi2013; @functionalcoloring2010; @causalrefinement2019]. The [external review packet](../research/EXTERNAL_REVIEW_PACKET_2026-09-19.md) distinguishes asymptotic graph-coloring results and source-aware refinement encoders from this source-inaccessible updater; no theorem-transfer or priority conclusion is established.
+The bit-model source values are independent; real tasks have semantic structure, correlated observations, and adaptive actions. The record diagnostics are constructed examples, not independent task samples. The recovery reference assumes reliable access, opaque record selection, a known routing distribution, and a public revision schedule. It excludes archive storage costs and does not optimize natural-language summaries. Source-only model inference has been evaluated only on one inspected classifier; the static control covers three inspected programs and one constructed family without universal certification; a broad, replicated native-compaction benchmark remains unperformed. The one-block exact optimum is a local exhaustive computational result; external review and novelty assessment of the mathematical results, exact finite optima and codes with useful finite convergence near the characterized curves, rate-distortion characterizations beyond the uniform four-bit source and stated two-class source-independent query priors, and the prevalence of the mechanism in real agents remain open. A novelty claim also requires deeper reductions to functional compression and causal coding [@kaspi2013; @functionalcoloring2010; @causalrefinement2019]. The [external review packet](../research/EXTERNAL_REVIEW_PACKET_2026-09-19.md) distinguishes asymptotic graph-coloring results and source-aware refinement encoders from this source-inaccessible updater; no theorem-transfer or priority conclusion is established.
 
 ## 10. Reproducibility
 

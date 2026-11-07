@@ -1,0 +1,46 @@
+--- a/src/packaging/specifiers.py
++++ b/src/packaging/specifiers.py
+@@ -364,6 +364,8 @@
+         spec = spec.strip()
+         if spec.startswith("==="):
+             operator, version = spec[:3], spec[3:].strip()
++            if not version:
++                raise InvalidSpecifier(f"Invalid specifier: {spec!r}")
+         elif spec.startswith(("~=", "==", "!=", "<=", ">=")):
+             operator, version = spec[:2], spec[2:].strip()
+         else:
+--- a/tests/test_requirements.py
++++ b/tests/test_requirements.py
+@@ -179,6 +179,22 @@
+     assert str(req) == norm_req
+ 
+ 
++@pytest.mark.parametrize(
++    "requirement",
++    [
++        "foo===",
++        "foo=== ; python_version >= '3'",
++        "foo ( === )",
++        "foo ( === ), >=1.0",
++        "foo>=1.0,===",
++        "foo (>=1.0, ===)",
++    ],
++)
++def test_empty_arbitrary_equality_operand_is_invalid(requirement: str) -> None:
++    with pytest.raises(InvalidRequirement):
++        Requirement(requirement)
++
++
+ def test_requirement_marker_with_embedded_double_quote_round_trips() -> None:
+     req_string = 'demo; \'a" == os_name or python_version >= "0" or "b\' == os_name'
+     req = Requirement(req_string)
+--- a/tests/test_specifiers.py
++++ b/tests/test_specifiers.py
+@@ -61,6 +61,7 @@
+             "=>2.0",
+             # Version-less specifier
+             "==",
++            "===",
+             # Local segment on operators which don't support them
+             "~=1.0+5",
+             ">=1.0+deadbeef",

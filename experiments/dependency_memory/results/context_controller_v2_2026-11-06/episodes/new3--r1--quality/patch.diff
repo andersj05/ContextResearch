@@ -1,0 +1,51 @@
+--- a/src/packaging/specifiers.py
++++ b/src/packaging/specifiers.py
+@@ -247,7 +247,7 @@
+                 # but included entirely as an escape hatch.
+                 ===  # Only match for the identity operator
+                 \s*
+-                [^\s;)]*  # The arbitrary version can be just about anything,
++                [^\s;)]+  # The arbitrary version can be just about anything,
+                           # we match everything except for whitespace, a
+                           # semi-colon for marker support, and a closing paren
+                           # since versions can be enclosed in them.
+--- a/tests/test_requirements.py
++++ b/tests/test_requirements.py
+@@ -283,6 +283,24 @@
+         with pytest.raises(InvalidRequirement, match="Invalid specifier: 'y'"):
+             Requirement(to_parse)
+ 
++    @pytest.mark.parametrize(
++        "to_parse",
++        [
++            "foo===",
++            "foo=== ",
++            "foo(===)",
++            "foo===,>=1",
++            "foo>=1,===",
++            'foo===; python_version >= "3"',
++            'foo ( === ) ; python_version >= "3"',
++        ],
++    )
++    def test_error_when_arbitrary_equality_has_no_version(
++        self, to_parse: str
++    ) -> None:
++        with pytest.raises(InvalidRequirement):
++            Requirement(to_parse)
++
+     def test_error_when_empty_string(self) -> None:
+         # GIVEN
+         to_parse = ""
+--- a/tests/test_specifiers.py
++++ b/tests/test_specifiers.py
+@@ -61,6 +61,10 @@
+             "=>2.0",
+             # Version-less specifier
+             "==",
++            # Arbitrary equality also requires a nonempty operand
++            "===",
++            "=== ",
++            "(===)",
+             # Local segment on operators which don't support them
+             "~=1.0+5",
+             ">=1.0+deadbeef",

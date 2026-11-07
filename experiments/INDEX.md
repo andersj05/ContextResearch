@@ -12,10 +12,13 @@ this catalog; see [scope and maintenance](README.md).
 
 ## Model studies
 
-[Read all 44 summaries](summaries/model-studies.md).
+[Read all 47 summaries](summaries/model-studies.md).
 
 | Study | Evidence date | Status |
 |---|---|---|
+| [Fine source views and repair-evidence controller on fresh tasks](summaries/model-studies.md#context-controller-v2-fresh) | 2026-11-06 | closed-with-gaps |
+| [Practical context controller on fresh Codex coding tasks](summaries/model-studies.md#context-controller-fresh) | 2026-11-06 | completed |
+| [Native Codex context-helper development pilot](summaries/model-studies.md#codex-workflow-development) | 2026-11-05 | closed-with-gaps |
 | [Public-verifier source-context recovery](summaries/model-studies.md#verified-context-recovery) | 2026-10-23 | completed |
 | [Real repository functions with controlled bugs](summaries/model-studies.md#repository-context) | 2026-10-23 | completed |
 | [Dependency source-context retrieval development](summaries/model-studies.md#dependency-source-context) | 2026-10-23 | completed |
@@ -92,10 +95,11 @@ this catalog; see [scope and maintenance](README.md).
 
 ## Offline diagnostics and evidence replays
 
-[Read all 20 summaries](summaries/offline-diagnostics.md).
+[Read all 21 summaries](summaries/offline-diagnostics.md).
 
 | Study | Evidence date | Status |
 |---|---|---|
+| [Exact inspection policies on small codebases](summaries/offline-diagnostics.md#codebase-policy) | 2026-11-06 | offline-complete |
 | [Unused literal constants: offline context refinement](summaries/offline-diagnostics.md#literal-context-refinement) | 2026-10-23 | completed |
 | [Complete inspectable results and model-access audit](summaries/offline-diagnostics.md#inspectable-complete-review) | 2026-10-19 | offline-complete |
 | [Inspectable replay software fixture](summaries/offline-diagnostics.md#inspectable-replay-fixture) | 2026-10-16 | offline-complete |
@@ -130,9 +134,10 @@ this catalog; see [scope and maintenance](README.md).
 
 ## Shared infrastructure and verification records
 
-[Read all 2 summaries](summaries/infrastructure.md).
+[Read all 3 summaries](summaries/infrastructure.md).
 
 | Study | Evidence date | Status |
 |---|---|---|
+| [Five Python code navigation prototypes](summaries/infrastructure.md#code-navigation-prototypes) | 2026-11-05 | offline-complete |
 | [October 2 scientific checkpoint](summaries/infrastructure.md#october-closeout) | 2026-10-02 | checkpoint |
 | [Shared transport and preparation audits](summaries/infrastructure.md#runtime-support) | 2026-10-01 | offline-complete |

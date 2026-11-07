@@ -1,0 +1,96 @@
+--- a/src/packaging/pylock.py
++++ b/src/packaging/pylock.py
+@@ -252,12 +252,8 @@
+         return None
+     # If the path is relative it MAY use POSIX-style path separators explicitly
+     # for portability
+-    if "/" in path:
+-        return path.rsplit("/", 1)[-1]
+-    elif "\\" in path:
+-        return path.rsplit("\\", 1)[-1]
+-    else:
+-        return path
++    separator = max(path.rfind("/"), path.rfind("\\"))
++    return path[separator + 1 :]
+ 
+ 
+ def _url_name(url: str | None) -> str | None:
+--- a/tests/test_pylock.py
++++ b/tests/test_pylock.py
+@@ -335,6 +335,20 @@
+         ),
+         (
+             PackageSdist(
++                path="dist/files\\example-1.0.tar.gz",
++                hashes={},
++            ),
++            "example-1.0.tar.gz",
++        ),
++        (
++            PackageSdist(
++                path="C:\\dist/files/example-1.0.tar.gz",
++                hashes={},
++            ),
++            "example-1.0.tar.gz",
++        ),
++        (
++            PackageSdist(
+                 path="example-1.0.tar.gz",
+                 hashes={},
+             ),
+@@ -392,6 +406,20 @@
+         (
+             PackageWheel(
+                 path=".\\example-1.0-py3-none-any.whl",
++                hashes={},
++            ),
++            "example-1.0-py3-none-any.whl",
++        ),
++        (
++            PackageWheel(
++                path="dist/files\\example-1.0-py3-none-any.whl",
++                hashes={},
++            ),
++            "example-1.0-py3-none-any.whl",
++        ),
++        (
++            PackageWheel(
++                path="C:\\dist/files/example-1.0-py3-none-any.whl",
+                 hashes={},
+             ),
+             "example-1.0-py3-none-any.whl",
+@@ -451,6 +479,34 @@
+     dist: PackageSdist | PackageWheel, expected_filename: str
+ ) -> None:
+     assert dist.filename == expected_filename
++
++
++@pytest.mark.parametrize(
++    "path",
++    [
++        "dist/files\\example-1.0-py3-none-any.whl",
++        "C:\\dist/files/example-1.0.tar.gz",
++    ],
++)
++def test_mixed_separator_path_is_preserved_in_serialization(path: str) -> None:
++    dist_key = "wheels" if path.endswith(".whl") else "sdist"
++    dist_value: Any = {"path": path, "hashes": {"sha256": "0" * 64}}
++    package = {
++        "name": "example",
++        "version": "1.0",
++        dist_key: [dist_value] if dist_key == "wheels" else dist_value,
++    }
++    data = {
++        "lock-version": "1.0",
++        "created-by": "test",
++        "packages": [package],
++    }
++
++    serialized = Pylock.from_dict(data).to_dict()
++    serialized_dist = serialized["packages"][0][dist_key]
++    if dist_key == "wheels":
++        serialized_dist = serialized_dist[0]
++    assert serialized_dist["path"] == path
+ 
+ 
+ def test_missing_sdist_filename() -> None:
