@@ -1,0 +1,153 @@
+{
+  "queried_utc": "2026-11-07T04:22:02.334Z",
+  "repo": "python-attrs/attrs",
+  "number": 1593,
+  "result": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Action completed."
+        }
+      ],
+      "structuredContent": {
+        "pull_request": {
+          "url": "https://github.com/python-attrs/attrs/pull/1593",
+          "number": 1593,
+          "state": "closed",
+          "merged": true,
+          "mergeable": false,
+          "draft": false,
+          "body": "# Summary\n\nFixes #1575.\n\n`_is_class_var()` now unwraps `ForwardRef.__forward_arg__` before applying the existing string-prefix checks.\nThis lets `attrs` recognize Python 3.14-style forward references such as `ForwardRef(\"ClassVar[str]\", is_class=True)` as class variables when `ClassVar` was only imported under `TYPE_CHECKING`.\n\nTests cover both the direct `_is_class_var()` case and the Python 3.14 `attrs.define` behavior from the issue.\n\n\n# Pull Request Checklist\n\n- [x] I acknowledge this project's [**AI policy**](https://github.com/python-attrs/attrs/blob/main/.github/AI_POLICY.md).\n- [x] This pull request is [**not** from my `main` branch](https://hynek.me/articles/pull-requests-branch/).\n  - [x] Consider granting [push permissions to the PR branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/allowing-changes-to-a-pull-request-branch-created-from-a-fork), so maintainers can fix minor issues themselves without pestering you.\n- [x] There's **tests** for all new and changed code.\n- [x] Changes or additions to public APIs are reflected in our type stubs (files ending in ``.pyi``).\n    - [x] ...and used in the stub test file `typing-examples/baseline.py` or, if necessary, `typing-examples/mypy.py`.\n    - [x] If they've been added to `attr/__init__.pyi`, they've *also* been re-imported in `attrs/__init__.pyi`.\n- [x] The **documentation** has been updated.\n    - [x] New functions/classes have to be added to `docs/api.rst` by hand.\n    - [x] Changes to the signatures of `@attr.s()` and `@attrs.define()` have to be added by hand too.\n    - [x] Changed/added classes/methods/functions have appropriate `versionadded`, `versionchanged`, or `deprecated` [directives](http://www.sphinx-doc.org/en/stable/markup/para.html#directive-versionadded).\n          The next version is the second number in the current release + 1.\n          The first number represents the current year.\n          So if the current version on PyPI is 26.2.0, the next version is gonna be 26.3.0.\n          If the next version is the first in the new year, it'll be 27.1.0.\n    - [x] Documentation in `.rst` and `.md` files is written using [semantic newlines](https://rhodesmill.org/brandon/2012/one-sentence-per-line/).\n- [x] Changes have news fragments in [`changelog.d`](https://github.com/python-attrs/attrs/blob/main/changelog.d).\n",
+          "title": "Fix ClassVar forward reference detection",
+          "base": "main",
+          "base_sha": "6851ab593cd25f3c14393e9355d57d22bec2a074",
+          "head": "fix/classvar-forwardref",
+          "head_sha": "2e082f1c1efb019885fbdb601b32f8464dbe5d47",
+          "head_repo_id": 1305498886,
+          "head_repo_full_name": "wanxiankai/attrs",
+          "merge_commit_sha": "97f8d175656bc03c373a1c9038048a4d312c307c",
+          "user": {
+            "login": "wanxiankai",
+            "name": "wanxiankai",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/20761408?v=4",
+            "id": 20761408
+          },
+          "requested_reviewers": null,
+          "requested_team_reviewers": null,
+          "diff": "@@ -0,0 +1 @@\n+Unimported `typing.ClassVar` annotations created as forward references are now detected as class variables.\n@@ -297,6 +297,7 @@ def _is_class_var(annot):\n     annotations which would put attrs-based classes at a performance\n     disadvantage compared to plain old classes.\n     \"\"\"\n+    annot = getattr(annot, \"__forward_arg__\", annot)\n     annot = str(annot)\n \n     # Annotation can be quoted.\n@@ -434,6 +434,23 @@ class C:\n \n         assert_init_annotations(C)\n \n+    @pytest.mark.skipif(\n+        sys.version_info[:2] < (3, 14),\n+        reason=\"Python 3.14 changed annotation evaluation behavior.\",\n+    )\n+    def test_missing_classvar_import(self, slots):\n+        \"\"\"\n+        Unimported ClassVars are recognized as ForwardRefs.\n+        \"\"\"\n+\n+        @attr.s(auto_attribs=True, slots=slots)\n+        class C:\n+            cls_var: ClassVar[str]  # noqa: F821\n+            value: int = 1\n+\n+        assert \"cls_var\" not in attr.fields_dict(C)\n+        assert 1 == C().value\n+\n     def test_keyword_only_auto_attribs(self):\n         \"\"\"\n         `kw_only` propagates to attributes defined via `auto_attribs`.\n@@ -691,6 +708,7 @@ class A:\n         \"typing.ClassVar\",\n         \"'typing.ClassVar[dict]'\",\n         \"t.ClassVar[int]\",\n+        typing.ForwardRef(\"ClassVar[str]\"),\n     ],\n )\n def test_is_class_var(annot):",
+          "comments": [
+            {
+              "url": "https://github.com/python-attrs/attrs/pull/1593#issuecomment-5141157978",
+              "body": "<!-- __CODSPEED_PERFORMANCE_REPORT_COMMENT__ -->\n## Merging this PR will **not alter performance**\n\n\n`✅ 17` untouched benchmarks  \n`⏩ 2` skipped benchmarks[^skipped]  \n\n\n\n\n\n---\n\n<sub>Comparing <code>wanxiankai:fix/classvar-forwardref</code> (2e082f1) with <code>main</code> (6851ab5)</sub>\n\n<a href=\"https://app.codspeed.io/python-attrs/attrs/branches/wanxiankai%3Afix%2Fclassvar-forwardref?utm_source=github&utm_medium=comment-v2&utm_content=button\">\n  <picture>\n    <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://codspeed.io/pr-report/open-in-codspeed-dark.svg\">\n    <source media=\"(prefers-color-scheme: light)\" srcset=\"https://codspeed.io/pr-report/open-in-codspeed-light.svg\">\n    <img alt=\"Open in CodSpeed\" src=\"https://codspeed.io/pr-report/open-in-codspeed-light.svg\" width=\"169\" height=\"32\">\n  </picture>\n</a>\n\n\n[^skipped]: 2 benchmarks were skipped, so the baseline results were used instead. If they were deleted from the codebase, [click here and archive them to remove them from the performance reports](https://app.codspeed.io/python-attrs/attrs/branches/wanxiankai%3Afix%2Fclassvar-forwardref?q=is%3Askipped&utm_source=github&utm_medium=comment-v2&utm_content=archive).\n",
+              "user": {
+                "login": "codspeed[bot]",
+                "name": "codspeed[bot]",
+                "email": null,
+                "avatar_url": "https://avatars.githubusercontent.com/in/257293?v=4",
+                "id": 117304815
+              },
+              "id": 5141157978,
+              "pull_request_review_id": null,
+              "in_reply_to_id": null,
+              "created_at": "2026-07-31T08:59:13Z",
+              "updated_at": "2026-07-31T13:14:32Z",
+              "review": null,
+              "side": null,
+              "line": null,
+              "start_line": null,
+              "path": null,
+              "body_html": "\n<h2 dir=\"auto\">Merging this PR will <strong>not alter performance</strong></h2>\n<p dir=\"auto\"><code class=\"notranslate\">✅ 17</code> untouched benchmarks<br>\n<code class=\"notranslate\">⏩ 2</code> skipped benchmarks<sup><a href=\"#user-content-fn-skipped-7228ec471b96eb45f3697616edcee3a1\" id=\"user-content-fnref-skipped-7228ec471b96eb45f3697616edcee3a1\" data-footnote-ref=\"\" aria-describedby=\"footnote-label\">1</a></sup></p>\n<hr>\n<p dir=\"auto\"><sub>Comparing <code class=\"notranslate\">wanxiankai:fix/classvar-forwardref</code> (<a class=\"commit-link\" data-hovercard-type=\"commit\" data-hovercard-url=\"https://github.com/python-attrs/attrs/commit/2e082f1c1efb019885fbdb601b32f8464dbe5d47/hovercard\" href=\"https://github.com/python-attrs/attrs/commit/2e082f1c1efb019885fbdb601b32f8464dbe5d47\"><tt>2e082f1</tt></a>) with <code class=\"notranslate\">main</code> (<a class=\"commit-link\" data-hovercard-type=\"commit\" data-hovercard-url=\"https://github.com/python-attrs/attrs/commit/6851ab593cd25f3c14393e9355d57d22bec2a074/hovercard\" href=\"https://github.com/python-attrs/attrs/commit/6851ab593cd25f3c14393e9355d57d22bec2a074\"><tt>6851ab5</tt></a>)</sub></p>\n<a href=\"https://app.codspeed.io/python-attrs/attrs/branches/wanxiankai%3Afix%2Fclassvar-forwardref?utm_source=github&amp;utm_medium=comment-v2&amp;utm_content=button\" rel=\"nofollow\">\n  <themed-picture data-catalyst-inline=\"true\"><picture>\n    <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://camo.githubusercontent.com/66830c830b488aed84a2fca66f0df1c16a3cbb6f20441ecedd5ab4d7aedbbc96/68747470733a2f2f636f6473706565642e696f2f70722d7265706f72742f6f70656e2d696e2d636f6473706565642d6461726b2e737667\" data-canonical-src=\"https://codspeed.io/pr-report/open-in-codspeed-dark.svg\">\n    <source media=\"(prefers-color-scheme: light)\" srcset=\"https://camo.githubusercontent.com/37ec631e3e98c9a0e8ed01a340059281ec37e84dd0e0315c80b4a48df69dfdc2/68747470733a2f2f636f6473706565642e696f2f70722d7265706f72742f6f70656e2d696e2d636f6473706565642d6c696768742e737667\" data-canonical-src=\"https://codspeed.io/pr-report/open-in-codspeed-light.svg\">\n    <img alt=\"Open in CodSpeed\" src=\"https://camo.githubusercontent.com/37ec631e3e98c9a0e8ed01a340059281ec37e84dd0e0315c80b4a48df69dfdc2/68747470733a2f2f636f6473706565642e696f2f70722d7265706f72742f6f70656e2d696e2d636f6473706565642d6c696768742e737667\" width=\"169\" height=\"32\" data-canonical-src=\"https://codspeed.io/pr-report/open-in-codspeed-light.svg\">\n  </picture></themed-picture>\n</a>\n<section data-footnotes=\"\" class=\"footnotes\"><h2 id=\"footnote-label\" class=\"sr-only\" dir=\"auto\">Footnotes</h2>\n<ol dir=\"auto\">\n<li id=\"user-content-fn-skipped-7228ec471b96eb45f3697616edcee3a1\">\n<p dir=\"auto\">2 benchmarks were skipped, so the baseline results were used instead. If they were deleted from the codebase, <a href=\"https://app.codspeed.io/python-attrs/attrs/branches/wanxiankai%3Afix%2Fclassvar-forwardref?q=is%3Askipped&amp;utm_source=github&amp;utm_medium=comment-v2&amp;utm_content=archive\">click here and archive them to remove them from the performance reports</a>. <a href=\"#user-content-fnref-skipped-7228ec471b96eb45f3697616edcee3a1\" data-footnote-backref=\"\" aria-label=\"Back to reference 1\" class=\"data-footnote-backref\">↩</a></p>\n</li>\n</ol>\n</section>"
+            },
+            {
+              "url": "https://github.com/python-attrs/attrs/pull/1593#pullrequestreview-4828864070",
+              "body": "cool, thanks!",
+              "user": {
+                "login": "hynek",
+                "name": "hynek",
+                "email": null,
+                "avatar_url": "https://avatars.githubusercontent.com/u/41240?u=c77db9d353f9df8435a5bfcdaab2121c047f0456&v=4",
+                "id": 41240
+              },
+              "id": 4828864070,
+              "pull_request_review_id": null,
+              "in_reply_to_id": null,
+              "created_at": "2026-07-31T13:27:42Z",
+              "updated_at": null,
+              "review": "APPROVED",
+              "side": null,
+              "line": null,
+              "start_line": null,
+              "path": null,
+              "body_html": "<p dir=\"auto\">cool, thanks!</p>"
+            }
+          ],
+          "created_at": "2026-07-19T07:10:31Z",
+          "updated_at": "2026-07-31T13:30:57Z",
+          "closed_at": "2026-07-31T13:30:57Z",
+          "merged_at": "2026-07-31T13:30:57Z",
+          "commits": 3,
+          "changed_files": 3,
+          "additions": 20,
+          "deletions": 0,
+          "display_url": "https://github.com/python-attrs/attrs/pull/1593",
+          "display_title": "Fix ClassVar forward reference detection"
+        },
+        "url": "https://github.com/python-attrs/attrs/pull/1593",
+        "title": "Fix ClassVar forward reference detection",
+        "diff": "@@ -0,0 +1 @@\n+Unimported `typing.ClassVar` annotations created as forward references are now detected as class variables.\n@@ -297,6 +297,7 @@ def _is_class_var(annot):\n     annotations which would put attrs-based classes at a performance\n     disadvantage compared to plain old classes.\n     \"\"\"\n+    annot = getattr(annot, \"__forward_arg__\", annot)\n     annot = str(annot)\n \n     # Annotation can be quoted.\n@@ -434,6 +434,23 @@ class C:\n \n         assert_init_annotations(C)\n \n+    @pytest.mark.skipif(\n+        sys.version_info[:2] < (3, 14),\n+        reason=\"Python 3.14 changed annotation evaluation behavior.\",\n+    )\n+    def test_missing_classvar_import(self, slots):\n+        \"\"\"\n+        Unimported ClassVars are recognized as ForwardRefs.\n+        \"\"\"\n+\n+        @attr.s(auto_attribs=True, slots=slots)\n+        class C:\n+            cls_var: ClassVar[str]  # noqa: F821\n+            value: int = 1\n+\n+        assert \"cls_var\" not in attr.fields_dict(C)\n+        assert 1 == C().value\n+\n     def test_keyword_only_auto_attribs(self):\n         \"\"\"\n         `kw_only` propagates to attributes defined via `auto_attribs`.\n@@ -691,6 +708,7 @@ class A:\n         \"typing.ClassVar\",\n         \"'typing.ClassVar[dict]'\",\n         \"t.ClassVar[int]\",\n+        typing.ForwardRef(\"ClassVar[str]\"),\n     ],\n )\n def test_is_class_var(annot):",
+        "comments": [
+          {
+            "url": "https://github.com/python-attrs/attrs/pull/1593#issuecomment-5141157978",
+            "body": "<!-- __CODSPEED_PERFORMANCE_REPORT_COMMENT__ -->\n## Merging this PR will **not alter performance**\n\n\n`✅ 17` untouched benchmarks  \n`⏩ 2` skipped benchmarks[^skipped]  \n\n\n\n\n\n---\n\n<sub>Comparing <code>wanxiankai:fix/classvar-forwardref</code> (2e082f1) with <code>main</code> (6851ab5)</sub>\n\n<a href=\"https://app.codspeed.io/python-attrs/attrs/branches/wanxiankai%3Afix%2Fclassvar-forwardref?utm_source=github&utm_medium=comment-v2&utm_content=button\">\n  <picture>\n    <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://codspeed.io/pr-report/open-in-codspeed-dark.svg\">\n    <source media=\"(prefers-color-scheme: light)\" srcset=\"https://codspeed.io/pr-report/open-in-codspeed-light.svg\">\n    <img alt=\"Open in CodSpeed\" src=\"https://codspeed.io/pr-report/open-in-codspeed-light.svg\" width=\"169\" height=\"32\">\n  </picture>\n</a>\n\n\n[^skipped]: 2 benchmarks were skipped, so the baseline results were used instead. If they were deleted from the codebase, [click here and archive them to remove them from the performance reports](https://app.codspeed.io/python-attrs/attrs/branches/wanxiankai%3Afix%2Fclassvar-forwardref?q=is%3Askipped&utm_source=github&utm_medium=comment-v2&utm_content=archive).\n",
+            "user": {
+              "login": "codspeed[bot]",
+              "name": "codspeed[bot]",
+              "email": null,
+              "avatar_url": "https://avatars.githubusercontent.com/in/257293?v=4",
+              "id": 117304815
+            },
+            "id": 5141157978,
+            "pull_request_review_id": null,
+            "in_reply_to_id": null,
+            "created_at": "2026-07-31T08:59:13Z",
+            "updated_at": "2026-07-31T13:14:32Z",
+            "review": null,
+            "side": null,
+            "line": null,
+            "start_line": null,
+            "path": null,
+            "body_html": "\n<h2 dir=\"auto\">Merging this PR will <strong>not alter performance</strong></h2>\n<p dir=\"auto\"><code class=\"notranslate\">✅ 17</code> untouched benchmarks<br>\n<code class=\"notranslate\">⏩ 2</code> skipped benchmarks<sup><a href=\"#user-content-fn-skipped-7228ec471b96eb45f3697616edcee3a1\" id=\"user-content-fnref-skipped-7228ec471b96eb45f3697616edcee3a1\" data-footnote-ref=\"\" aria-describedby=\"footnote-label\">1</a></sup></p>\n<hr>\n<p dir=\"auto\"><sub>Comparing <code class=\"notranslate\">wanxiankai:fix/classvar-forwardref</code> (<a class=\"commit-link\" data-hovercard-type=\"commit\" data-hovercard-url=\"https://github.com/python-attrs/attrs/commit/2e082f1c1efb019885fbdb601b32f8464dbe5d47/hovercard\" href=\"https://github.com/python-attrs/attrs/commit/2e082f1c1efb019885fbdb601b32f8464dbe5d47\"><tt>2e082f1</tt></a>) with <code class=\"notranslate\">main</code> (<a class=\"commit-link\" data-hovercard-type=\"commit\" data-hovercard-url=\"https://github.com/python-attrs/attrs/commit/6851ab593cd25f3c14393e9355d57d22bec2a074/hovercard\" href=\"https://github.com/python-attrs/attrs/commit/6851ab593cd25f3c14393e9355d57d22bec2a074\"><tt>6851ab5</tt></a>)</sub></p>\n<a href=\"https://app.codspeed.io/python-attrs/attrs/branches/wanxiankai%3Afix%2Fclassvar-forwardref?utm_source=github&amp;utm_medium=comment-v2&amp;utm_content=button\" rel=\"nofollow\">\n  <themed-picture data-catalyst-inline=\"true\"><picture>\n    <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://camo.githubusercontent.com/66830c830b488aed84a2fca66f0df1c16a3cbb6f20441ecedd5ab4d7aedbbc96/68747470733a2f2f636f6473706565642e696f2f70722d7265706f72742f6f70656e2d696e2d636f6473706565642d6461726b2e737667\" data-canonical-src=\"https://codspeed.io/pr-report/open-in-codspeed-dark.svg\">\n    <source media=\"(prefers-color-scheme: light)\" srcset=\"https://camo.githubusercontent.com/37ec631e3e98c9a0e8ed01a340059281ec37e84dd0e0315c80b4a48df69dfdc2/68747470733a2f2f636f6473706565642e696f2f70722d7265706f72742f6f70656e2d696e2d636f6473706565642d6c696768742e737667\" data-canonical-src=\"https://codspeed.io/pr-report/open-in-codspeed-light.svg\">\n    <img alt=\"Open in CodSpeed\" src=\"https://camo.githubusercontent.com/37ec631e3e98c9a0e8ed01a340059281ec37e84dd0e0315c80b4a48df69dfdc2/68747470733a2f2f636f6473706565642e696f2f70722d7265706f72742f6f70656e2d696e2d636f6473706565642d6c696768742e737667\" width=\"169\" height=\"32\" data-canonical-src=\"https://codspeed.io/pr-report/open-in-codspeed-light.svg\">\n  </picture></themed-picture>\n</a>\n<section data-footnotes=\"\" class=\"footnotes\"><h2 id=\"footnote-label\" class=\"sr-only\" dir=\"auto\">Footnotes</h2>\n<ol dir=\"auto\">\n<li id=\"user-content-fn-skipped-7228ec471b96eb45f3697616edcee3a1\">\n<p dir=\"auto\">2 benchmarks were skipped, so the baseline results were used instead. If they were deleted from the codebase, <a href=\"https://app.codspeed.io/python-attrs/attrs/branches/wanxiankai%3Afix%2Fclassvar-forwardref?q=is%3Askipped&amp;utm_source=github&amp;utm_medium=comment-v2&amp;utm_content=archive\">click here and archive them to remove them from the performance reports</a>. <a href=\"#user-content-fnref-skipped-7228ec471b96eb45f3697616edcee3a1\" data-footnote-backref=\"\" aria-label=\"Back to reference 1\" class=\"data-footnote-backref\">↩</a></p>\n</li>\n</ol>\n</section>"
+          },
+          {
+            "url": "https://github.com/python-attrs/attrs/pull/1593#pullrequestreview-4828864070",
+            "body": "cool, thanks!",
+            "user": {
+              "login": "hynek",
+              "name": "hynek",
+              "email": null,
+              "avatar_url": "https://avatars.githubusercontent.com/u/41240?u=c77db9d353f9df8435a5bfcdaab2121c047f0456&v=4",
+              "id": 41240
+            },
+            "id": 4828864070,
+            "pull_request_review_id": null,
+            "in_reply_to_id": null,
+            "created_at": "2026-07-31T13:27:42Z",
+            "updated_at": null,
+            "review": "APPROVED",
+            "side": null,
+            "line": null,
+            "start_line": null,
+            "path": null,
+            "body_html": "<p dir=\"auto\">cool, thanks!</p>"
+          }
+        ],
+        "display_url": "https://github.com/python-attrs/attrs/pull/1593",
+        "display_title": "Fix ClassVar forward reference detection"
+      },
+      "isError": false
+    }
+  }
+}

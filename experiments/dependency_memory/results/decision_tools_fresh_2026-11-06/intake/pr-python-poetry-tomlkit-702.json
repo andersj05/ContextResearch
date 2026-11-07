@@ -1,0 +1,109 @@
+{
+  "queried_utc": "2026-11-07T04:22:09.533Z",
+  "repo": "python-poetry/tomlkit",
+  "number": 702,
+  "result": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Action completed."
+        }
+      ],
+      "structuredContent": {
+        "pull_request": {
+          "url": "https://github.com/python-poetry/tomlkit/pull/702",
+          "number": 702,
+          "state": "closed",
+          "merged": true,
+          "mergeable": false,
+          "draft": false,
+          "body": "## Summary\n- Fixes a round-trip section-reordering bug where two sub-tables of the same super-table (such as `[tool.poetry]` and `[tool.other]`) separated by an Array of Tables (`[[plugins]]`) were merged in-place before `[[plugins]]` instead of being wrapped in `OutOfOrderTableProxy`.\n- `Container._raw_append()` previously checked `if item.is_table() and key is not None:` when appending to `self._table_keys`, which excluded `AoT` items (`isinstance(item, (Table, AoT))`).\n- Adds a regression test `test_string_output_order_is_preserved_for_out_of_order_tables_separated_by_aot` in `tests/test_toml_document.py`.\n\nFixes #409.\n",
+          "title": "Fix out-of-order super-table ordering when separated by AoT",
+          "base": "master",
+          "base_sha": "85d391e1ba90fcf1fd15f6f14fecc774c1e500eb",
+          "head": "fix/out-of-order-table-after-aot",
+          "head_sha": "cdcdf19118a815b115d079c9f7584b0e088cec54",
+          "head_repo_id": 1444109408,
+          "head_repo_full_name": "jeff-grimes-pplx/tomlkit",
+          "merge_commit_sha": "29c31d2d08f6e6070345e07c8e0a0b9bb8a2ed85",
+          "user": {
+            "login": "jeff-grimes-pplx",
+            "name": "jeff-grimes-pplx",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/207642104?v=4",
+            "id": 207642104
+          },
+          "requested_reviewers": null,
+          "requested_team_reviewers": null,
+          "diff": "@@ -835,6 +835,23 @@ def test_string_output_order_is_preserved_for_out_of_order_tables() -> None:\n     assert expected == doc.as_string()\n \n \n+def test_string_output_order_is_preserved_for_out_of_order_tables_separated_by_aot() -> (\n+    None\n+):\n+    content = \"\"\"[tool.poetry]\n+name = \"foo\"\n+\n+[[plugins]]\n+name = \"bar\"\n+\n+[tool.other]\n+a = \"b\"\n+\"\"\"\n+\n+    doc = parse(content)\n+    assert doc.as_string() == content\n+\n+\n def test_remove_from_out_of_order_table() -> None:\n     content = \"\"\"[a]\n x = 1\n@@ -543,7 +543,7 @@ def _raw_append(self, key: Key | None, item: Item) -> None:\n             self._map[key] = len(self._body)\n \n         self._body.append((key, item))\n-        if item.is_table() and key is not None:\n+        if isinstance(item, (Table, AoT)) and key is not None:\n             self._table_keys.append(key)\n \n         if key is not None:",
+          "comments": [
+            {
+              "url": "https://github.com/python-poetry/tomlkit/pull/702#pullrequestreview-5808775808",
+              "body": "",
+              "user": {
+                "login": "frostming",
+                "name": "frostming",
+                "email": null,
+                "avatar_url": "https://avatars.githubusercontent.com/u/16336606?u=a7b978637f9d4058fe4008bc50c9af8969311720&v=4",
+                "id": 16336606
+              },
+              "id": 5808775808,
+              "pull_request_review_id": null,
+              "in_reply_to_id": null,
+              "created_at": "2026-11-07T00:16:43Z",
+              "updated_at": null,
+              "review": "APPROVED",
+              "side": null,
+              "line": null,
+              "start_line": null,
+              "path": null,
+              "body_html": ""
+            }
+          ],
+          "created_at": "2026-11-03T10:05:16Z",
+          "updated_at": "2026-11-07T00:16:53Z",
+          "closed_at": "2026-11-07T00:16:53Z",
+          "merged_at": "2026-11-07T00:16:53Z",
+          "commits": 2,
+          "changed_files": 2,
+          "additions": 18,
+          "deletions": 1,
+          "display_url": "https://github.com/python-poetry/tomlkit/pull/702",
+          "display_title": "Fix out-of-order super-table ordering when separated by AoT"
+        },
+        "url": "https://github.com/python-poetry/tomlkit/pull/702",
+        "title": "Fix out-of-order super-table ordering when separated by AoT",
+        "diff": "@@ -835,6 +835,23 @@ def test_string_output_order_is_preserved_for_out_of_order_tables() -> None:\n     assert expected == doc.as_string()\n \n \n+def test_string_output_order_is_preserved_for_out_of_order_tables_separated_by_aot() -> (\n+    None\n+):\n+    content = \"\"\"[tool.poetry]\n+name = \"foo\"\n+\n+[[plugins]]\n+name = \"bar\"\n+\n+[tool.other]\n+a = \"b\"\n+\"\"\"\n+\n+    doc = parse(content)\n+    assert doc.as_string() == content\n+\n+\n def test_remove_from_out_of_order_table() -> None:\n     content = \"\"\"[a]\n x = 1\n@@ -543,7 +543,7 @@ def _raw_append(self, key: Key | None, item: Item) -> None:\n             self._map[key] = len(self._body)\n \n         self._body.append((key, item))\n-        if item.is_table() and key is not None:\n+        if isinstance(item, (Table, AoT)) and key is not None:\n             self._table_keys.append(key)\n \n         if key is not None:",
+        "comments": [
+          {
+            "url": "https://github.com/python-poetry/tomlkit/pull/702#pullrequestreview-5808775808",
+            "body": "",
+            "user": {
+              "login": "frostming",
+              "name": "frostming",
+              "email": null,
+              "avatar_url": "https://avatars.githubusercontent.com/u/16336606?u=a7b978637f9d4058fe4008bc50c9af8969311720&v=4",
+              "id": 16336606
+            },
+            "id": 5808775808,
+            "pull_request_review_id": null,
+            "in_reply_to_id": null,
+            "created_at": "2026-11-07T00:16:43Z",
+            "updated_at": null,
+            "review": "APPROVED",
+            "side": null,
+            "line": null,
+            "start_line": null,
+            "path": null,
+            "body_html": ""
+          }
+        ],
+        "display_url": "https://github.com/python-poetry/tomlkit/pull/702",
+        "display_title": "Fix out-of-order super-table ordering when separated by AoT"
+      },
+      "isError": false
+    }
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "queried_utc": "2026-11-07T04:22:03.817Z",
+  "repo": "python-attrs/attrs",
+  "number": 1513,
+  "result": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Action completed."
+        }
+      ],
+      "structuredContent": {
+        "pull_request": {
+          "url": "https://github.com/python-attrs/attrs/pull/1513",
+          "number": 1513,
+          "state": "closed",
+          "merged": true,
+          "mergeable": false,
+          "draft": false,
+          "body": "## Summary\n\n`validators.disabled()` unconditionally re-enables validators in its `finally` block instead of restoring the previous state. This breaks nested usage — the inner context manager prematurely re-enables validators when it exits.\n\n```python\nwith disabled():\n    with disabled():\n        pass\n    # BUG: validators are now ENABLED even though we're still in the outer disabled()\n    C(x=\"not_int\")  # raises TypeError unexpectedly\n```\n\nThe fix saves the current state with `get_run_validators()` before disabling, then restores it in `finally`. This is a one-line semantic change.\n\nThe same pattern of nesting breakage also applies when `set_run_validators(False)` was called before entering `disabled()` — the context manager would unexpectedly override that.\n",
+          "title": "Fix validators.disabled() to save/restore state on nesting",
+          "base": "main",
+          "base_sha": "ab7f8b2f4c0f747d5b1575247ce35e5adaad182e",
+          "head": "fix/disabled-context-manager-nesting",
+          "head_sha": "91f3695fe70a6d58c95660addd5ef8d46bfebd61",
+          "head_repo_id": 1162382603,
+          "head_repo_full_name": "bysiber/attrs",
+          "merge_commit_sha": "af9c510912ce604a94896cc35c27368d5baf6ae6",
+          "user": {
+            "login": "bysiber",
+            "name": "bysiber",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/101993364?v=4",
+            "id": 101993364
+          },
+          "requested_reviewers": null,
+          "requested_team_reviewers": null,
+          "diff": "@@ -0,0 +1 @@\n+The `attrs.validators.disabled()` contextmanager can now be nested.\n@@ -79,12 +79,14 @@ def disabled():\n         This context manager is not thread-safe!\n \n     .. versionadded:: 21.3.0\n+    .. versionchanged:: 26.1.0 The contextmanager is nestable.\n     \"\"\"\n+    prev = get_run_validators()\n     set_run_validators(False)\n     try:\n         yield\n     finally:\n-        set_run_validators(True)\n+        set_run_validators(prev)\n \n \n @attrs(repr=False, slots=True, unsafe_hash=True)\n@@ -97,6 +97,22 @@ def test_disabled_ctx_with_errors(self):\n \n         assert _config._run_validators is True\n \n+    def test_disabled_ctx_nested(self):\n+        \"\"\"\n+        Nested contextmanagers restore correct state.\n+        \"\"\"\n+        assert _config._run_validators is True\n+\n+        with validator_module.disabled():\n+            assert _config._run_validators is False\n+\n+            with validator_module.disabled():\n+                assert _config._run_validators is False\n+\n+            assert _config._run_validators is False\n+\n+        assert _config._run_validators is True\n+\n \n class TestInstanceOf:\n     \"\"\"",
+          "comments": [
+            {
+              "url": "https://github.com/python-attrs/attrs/pull/1513#issuecomment-4060593774",
+              "body": "I'm going to be honest with you: I've spent much more time in the past weeks thinking about how to deal with your pull requests than this is saving time. It was inevitable that my projects get hit by AI slop, so I guess it's nothing personal, but it's kinda putting many things that I've practiced in the past on its head.\r\n\r\nIn the end, I've decided to finish up the PRs that I find worthwhile, since I don't want to appear petty but I also don't have the nerves to point out things to you that are clearly documented.\r\n\r\nIf you plan to contribute more in the future, I ask you to follow our processes and heed our [AI policy](https://github.com/python-attrs/attrs/blob/main/.github/AI_POLICY.md). Just deleting the pull request checklist is plain rude and violating half of the items on it too. None of you pull requests have added tests or changelog entries. I'm honestly not sure what your thinking process behind that was but in the future I will close such pull requests without comment.\r\n\r\nThank you.",
+              "user": {
+                "login": "hynek",
+                "name": "hynek",
+                "email": null,
+                "avatar_url": "https://avatars.githubusercontent.com/u/41240?v=4",
+                "id": 41240
+              },
+              "id": 4060593774,
+              "pull_request_review_id": null,
+              "in_reply_to_id": null,
+              "created_at": "2026-03-14T13:58:02Z",
+              "updated_at": "2026-03-14T13:58:02Z",
+              "review": null,
+              "side": null,
+              "line": null,
+              "start_line": null,
+              "path": null,
+              "body_html": "<p dir=\"auto\">I'm going to be honest with you: I've spent much more time in the past weeks thinking about how to deal with your pull requests than this is saving time. It was inevitable that my projects get hit by AI slop, so I guess it's nothing personal, but it's kinda putting many things that I've practiced in the past on its head.</p>\n<p dir=\"auto\">In the end, I've decided to finish up the PRs that I find worthwhile, since I don't want to appear petty but I also don't have the nerves to point out things to you that are clearly documented.</p>\n<p dir=\"auto\">If you plan to contribute more in the future, I ask you to follow our processes and heed our <a href=\"https://github.com/python-attrs/attrs/blob/main/.github/AI_POLICY.md\">AI policy</a>. Just deleting the pull request checklist is plain rude and violating half of the items on it too. None of you pull requests have added tests or changelog entries. I'm honestly not sure what your thinking process behind that was but in the future I will close such pull requests without comment.</p>\n<p dir=\"auto\">Thank you.</p>"
+            },
+            {
+              "url": "https://github.com/python-attrs/attrs/pull/1513#pullrequestreview-3948900071",
+              "body": "",
+              "user": {
+                "login": "hynek",
+                "name": "hynek",
+                "email": null,
+                "avatar_url": "https://avatars.githubusercontent.com/u/41240?u=c77db9d353f9df8435a5bfcdaab2121c047f0456&v=4",
+                "id": 41240
+              },
+              "id": 3948900071,
+              "pull_request_review_id": null,
+              "in_reply_to_id": null,
+              "created_at": "2026-03-14T14:23:52Z",
+              "updated_at": null,
+              "review": "APPROVED",
+              "side": null,
+              "line": null,
+              "start_line": null,
+              "path": null,
+              "body_html": ""
+            }
+          ],
+          "created_at": "2026-02-20T07:48:10Z",
+          "updated_at": "2026-03-14T14:26:05Z",
+          "closed_at": "2026-03-14T14:26:05Z",
+          "merged_at": "2026-03-14T14:26:05Z",
+          "commits": 5,
+          "changed_files": 3,
+          "additions": 20,
+          "deletions": 1,
+          "display_url": "https://github.com/python-attrs/attrs/pull/1513",
+          "display_title": "Fix validators.disabled() to save/restore state on nesting"
+        },
+        "url": "https://github.com/python-attrs/attrs/pull/1513",
+        "title": "Fix validators.disabled() to save/restore state on nesting",
+        "diff": "@@ -0,0 +1 @@\n+The `attrs.validators.disabled()` contextmanager can now be nested.\n@@ -79,12 +79,14 @@ def disabled():\n         This context manager is not thread-safe!\n \n     .. versionadded:: 21.3.0\n+    .. versionchanged:: 26.1.0 The contextmanager is nestable.\n     \"\"\"\n+    prev = get_run_validators()\n     set_run_validators(False)\n     try:\n         yield\n     finally:\n-        set_run_validators(True)\n+        set_run_validators(prev)\n \n \n @attrs(repr=False, slots=True, unsafe_hash=True)\n@@ -97,6 +97,22 @@ def test_disabled_ctx_with_errors(self):\n \n         assert _config._run_validators is True\n \n+    def test_disabled_ctx_nested(self):\n+        \"\"\"\n+        Nested contextmanagers restore correct state.\n+        \"\"\"\n+        assert _config._run_validators is True\n+\n+        with validator_module.disabled():\n+            assert _config._run_validators is False\n+\n+            with validator_module.disabled():\n+                assert _config._run_validators is False\n+\n+            assert _config._run_validators is False\n+\n+        assert _config._run_validators is True\n+\n \n class TestInstanceOf:\n     \"\"\"",
+        "comments": [
+          {
+            "url": "https://github.com/python-attrs/attrs/pull/1513#issuecomment-4060593774",
+            "body": "I'm going to be honest with you: I've spent much more time in the past weeks thinking about how to deal with your pull requests than this is saving time. It was inevitable that my projects get hit by AI slop, so I guess it's nothing personal, but it's kinda putting many things that I've practiced in the past on its head.\r\n\r\nIn the end, I've decided to finish up the PRs that I find worthwhile, since I don't want to appear petty but I also don't have the nerves to point out things to you that are clearly documented.\r\n\r\nIf you plan to contribute more in the future, I ask you to follow our processes and heed our [AI policy](https://github.com/python-attrs/attrs/blob/main/.github/AI_POLICY.md). Just deleting the pull request checklist is plain rude and violating half of the items on it too. None of you pull requests have added tests or changelog entries. I'm honestly not sure what your thinking process behind that was but in the future I will close such pull requests without comment.\r\n\r\nThank you.",
+            "user": {
+              "login": "hynek",
+              "name": "hynek",
+              "email": null,
+              "avatar_url": "https://avatars.githubusercontent.com/u/41240?v=4",
+              "id": 41240
+            },
+            "id": 4060593774,
+            "pull_request_review_id": null,
+            "in_reply_to_id": null,
+            "created_at": "2026-03-14T13:58:02Z",
+            "updated_at": "2026-03-14T13:58:02Z",
+            "review": null,
+            "side": null,
+            "line": null,
+            "start_line": null,
+            "path": null,
+            "body_html": "<p dir=\"auto\">I'm going to be honest with you: I've spent much more time in the past weeks thinking about how to deal with your pull requests than this is saving time. It was inevitable that my projects get hit by AI slop, so I guess it's nothing personal, but it's kinda putting many things that I've practiced in the past on its head.</p>\n<p dir=\"auto\">In the end, I've decided to finish up the PRs that I find worthwhile, since I don't want to appear petty but I also don't have the nerves to point out things to you that are clearly documented.</p>\n<p dir=\"auto\">If you plan to contribute more in the future, I ask you to follow our processes and heed our <a href=\"https://github.com/python-attrs/attrs/blob/main/.github/AI_POLICY.md\">AI policy</a>. Just deleting the pull request checklist is plain rude and violating half of the items on it too. None of you pull requests have added tests or changelog entries. I'm honestly not sure what your thinking process behind that was but in the future I will close such pull requests without comment.</p>\n<p dir=\"auto\">Thank you.</p>"
+          },
+          {
+            "url": "https://github.com/python-attrs/attrs/pull/1513#pullrequestreview-3948900071",
+            "body": "",
+            "user": {
+              "login": "hynek",
+              "name": "hynek",
+              "email": null,
+              "avatar_url": "https://avatars.githubusercontent.com/u/41240?u=c77db9d353f9df8435a5bfcdaab2121c047f0456&v=4",
+              "id": 41240
+            },
+            "id": 3948900071,
+            "pull_request_review_id": null,
+            "in_reply_to_id": null,
+            "created_at": "2026-03-14T14:23:52Z",
+            "updated_at": null,
+            "review": "APPROVED",
+            "side": null,
+            "line": null,
+            "start_line": null,
+            "path": null,
+            "body_html": ""
+          }
+        ],
+        "display_url": "https://github.com/python-attrs/attrs/pull/1513",
+        "display_title": "Fix validators.disabled() to save/restore state on nesting"
+      },
+      "isError": false
+    }
+  }
+}

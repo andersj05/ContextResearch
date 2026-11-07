@@ -1,0 +1,285 @@
+{
+  "queried_utc": "2026-11-07T04:22:04.328Z",
+  "repo": "python-attrs/attrs",
+  "number": 1496,
+  "result": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Action completed."
+        }
+      ],
+      "structuredContent": {
+        "pull_request": {
+          "url": "https://github.com/python-attrs/attrs/pull/1496",
+          "number": 1496,
+          "state": "closed",
+          "merged": true,
+          "mergeable": false,
+          "draft": false,
+          "body": "# IMPORTANT\r\nThe pre-commit hooks are reverting my work-around for the \"ty\" issue, even with an attempted work around for the pre-commit issue. Rather than adding yet another work-around, I'm going to see what the maintainers suggest.\r\n\r\n# Summary\r\n\r\nReplaces #1495 (I renamed my branch, which closed the draft PR.)\r\n\r\nThe `optional` validator (`attrs.validators.optional`) should accept any `tuple` of validators, just as it accepts any `list` of validators. It looks like the peculiar type annotation syntax for variable-length `tuple`s (`tuple[<type>, ...]`) was overlooked, and the exactly-one-element form (`tuple[<type>]`) was inadvertently used instead.\r\n\r\nThe proposed change corrects the annotation.\r\n\r\n# Pull Request Check List\r\n\r\n<!--\r\nThis is just a friendly reminder about the most common mistakes.\r\nPlease make sure that you tick all boxes.\r\nBut please read our [contribution guide](https://github.com/python-attrs/attrs/blob/main/.github/CONTRIBUTING.md) at least once, it will save you unnecessary review cycles!\r\n\r\nIf an item doesn't apply to your pull request, **check it anyway** to make it apparent that there's nothing left to do.\r\nIf your pull request is a documentation fix or a trivial typo, feel free to delete the whole thing.\r\n-->\r\n\r\n- [x] Do **not** open pull requests from your `main` branch – [**use a separate branch**](https://hynek.me/articles/pull-requests-branch/)!\r\n  - There's a ton of footguns waiting if you don't heed this warning. You can still go back to your project, create a branch from your main branch, push it, and open the pull request from the new branch.\r\n  - This is not a pre-requisite for your pull request to be accepted, but **you have been warned**.\r\n- (N/A) Added **tests** for changed code.\r\n  Our CI fails if coverage is not 100%.\r\n- [x] Changes or additions to public APIs are reflected in our type stubs (files ending in ``.pyi``).\r\n    - [x] ...and used in the stub test file `typing-examples/baseline.py` or, if necessary, `typing-examples/mypy.py`.\r\n    - (N/A) If they've been added to `attr/__init__.pyi`, they've *also* been re-imported in `attrs/__init__.pyi`.\r\n- (N/A) Updated **documentation** for changed code.\r\n    - New functions/classes have to be added to `docs/api.rst` by hand.\r\n    - Changes to the signatures of `@attr.s()` and `@attrs.define()` have to be added by hand too.\r\n    - Changed/added classes/methods/functions have appropriate `versionadded`, `versionchanged`, or `deprecated` [directives](http://www.sphinx-doc.org/en/stable/markup/para.html#directive-versionadded).\r\n          The next version is the second number in the current release + 1.\r\n          The first number represents the current year.\r\n          So if the current version on PyPI is 22.2.0, the next version is gonna be 22.3.0.\r\n          If the next version is the first in the new year, it'll be 23.1.0.\r\n      - If something changed that affects both `attrs.define()` and `attr.s()`, you have to add version directives to both.\r\n- (N/A) Documentation in `.rst` and `.md` files is written using [semantic newlines](https://rhodesmill.org/brandon/2012/one-sentence-per-line/).\r\n- [x] Changes (and possible deprecations) have news fragments in [`changelog.d`](https://github.com/python-attrs/attrs/blob/main/changelog.d).\r\n- [x] Consider granting [push permissions to the PR branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/allowing-changes-to-a-pull-request-branch-created-from-a-fork), so maintainers can fix minor issues themselves without pestering you.\r\n\r\n<!--\r\nIf you have *any* questions to *any* of the points above, just **submit and ask**!\r\nThis checklist is here to *help* you, not to deter you from contributing!\r\n-->\r\n",
+          "title": "Fix `optional` validator to accept tuples of len > 1",
+          "base": "main",
+          "base_sha": "e92fe52dfe1eb07167e6473724c5a8ada978add0",
+          "head": "FixOptionalValidatorAnnotation",
+          "head_sha": "e0a6b93efdc58d8b959c172de66b4c67f64cb629",
+          "head_repo_id": 1045959803,
+          "head_repo_full_name": "finite-state-machine/attrs",
+          "merge_commit_sha": "eccd966d80aff5196efc959316961cfa780439f9",
+          "user": {
+            "login": "finite-state-machine",
+            "name": "finite-state-machine",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/38001514?v=4",
+            "id": 38001514
+          },
+          "requested_reviewers": null,
+          "requested_team_reviewers": null,
+          "diff": "@@ -0,0 +1 @@\n+Fix type annotations for `attrs.validators.optional()`, so it no longer rejects tuples with more than one validator.\n@@ -54,7 +54,7 @@ def optional(\n     validator: (\n         _ValidatorType[_T]\n         | list[_ValidatorType[_T]]\n-        | tuple[_ValidatorType[_T]]\n+        | tuple[_ValidatorType[_T], ...]\n     ),\n ) -> _ValidatorType[_T | None]: ...\n def in_(options: Container[_T]) -> _ValidatorType[_T]: ...\n@@ -94,6 +94,15 @@ class Validated:\n     num: int = attrs.field(validator=attrs.validators.ge(0))\n \n \n+@attrs.define\n+class ValidatedOptionalOverTuple:\n+    num: int | None = attrs.field(\n+        validator=attrs.validators.optional(\n+            (attrs.validators.instance_of(int), attrs.validators.ge(0))  # ty:ignore [invalid-argument-type]\n+        )\n+    )\n+\n+\n @attrs.define\n class ValidatedInconsistentOr:\n     num: int | str = attrs.field(",
+          "comments": [
+            {
+              "url": "https://github.com/python-attrs/attrs/pull/1496#issuecomment-3707479612",
+              "body": "The \"ty\" type checker seems to be doing a poor job of inferring the type of the `ge` validator: it thinks the specialization is `Literal[0]` rather than `int`. To me, this feels like \"ty\" bug which would require an ugly `cast(int, 0)` or `int(0)` to work around, but I also understand the automated testing needs to pass (when nothing's wrong), or it's not useful.\r\n\r\nhttps://github.com/python-attrs/attrs/actions/runs/20684969634/job/59384179969?pr=1496\r\n\r\nWhat would you suggest, @Tinche?",
+              "user": {
+                "login": "finite-state-machine",
+                "name": "finite-state-machine",
+                "email": null,
+                "avatar_url": "https://avatars.githubusercontent.com/u/38001514?v=4",
+                "id": 38001514
+              },
+              "id": 3707479612,
+              "pull_request_review_id": null,
+              "in_reply_to_id": null,
+              "created_at": "2026-01-04T00:29:41Z",
+              "updated_at": "2026-01-04T00:30:03Z",
+              "review": null,
+              "side": null,
+              "line": null,
+              "start_line": null,
+              "path": null,
+              "body_html": "<p dir=\"auto\">The \"ty\" type checker seems to be doing a poor job of inferring the type of the <code class=\"notranslate\">ge</code> validator: it thinks the specialization is <code class=\"notranslate\">Literal[0]</code> rather than <code class=\"notranslate\">int</code>. To me, this feels like \"ty\" bug which would require an ugly <code class=\"notranslate\">cast(int, 0)</code> or <code class=\"notranslate\">int(0)</code> to work around, but I also understand the automated testing needs to pass (when nothing's wrong), or it's not useful.</p>\n<p dir=\"auto\"><a href=\"https://github.com/python-attrs/attrs/actions/runs/20684969634/job/59384179969?pr=1496\">https://github.com/python-attrs/attrs/actions/runs/20684969634/job/59384179969?pr=1496</a></p>\n<p dir=\"auto\">What would you suggest, <a class=\"user-mention notranslate\" data-hovercard-type=\"user\" data-hovercard-url=\"/users/Tinche/hovercard\" data-octo-click=\"hovercard-link-click\" data-octo-dimensions=\"link_type:self\" href=\"https://github.com/Tinche\">@Tinche</a>?</p>"
+            },
+            {
+              "url": "https://github.com/python-attrs/attrs/pull/1496#issuecomment-3707489544",
+              "body": "# IMPORTANT\r\n\r\nI've tried to work-around the \"ty\" issue, but the pre-commit hooks have \"helpfully\" undone my fix (my change: [c1129cc](https://github.com/python-attrs/attrs/pull/1496/commits/c1129cc578d0742c57bca719189e95384d5313a6), \"helpful\" hook's change: [5b41382](https://github.com/python-attrs/attrs/pull/1496/commits/5b413827365559bac9cb7b72e0b75a0ce4328772)) [edit:] and again, despite `[skip pre-commit.ci]` in the commit message.",
+              "user": {
+                "login": "finite-state-machine",
+                "name": "finite-state-machine",
+                "email": null,
+                "avatar_url": "https://avatars.githubusercontent.com/u/38001514?v=4",
+                "id": 38001514
+              },
+              "id": 3707489544,
+              "pull_request_review_id": null,
+              "in_reply_to_id": null,
+              "created_at": "2026-01-04T00:45:35Z",
+              "updated_at": "2026-01-04T01:07:47Z",
+              "review": null,
+              "side": null,
+              "line": null,
+              "start_line": null,
+              "path": null,
+              "body_html": "<h1 dir=\"auto\">IMPORTANT</h1>\n<p dir=\"auto\">I've tried to work-around the \"ty\" issue, but the pre-commit hooks have \"helpfully\" undone my fix (my change: <a href=\"https://github.com/python-attrs/attrs/pull/1496/commits/c1129cc578d0742c57bca719189e95384d5313a6\">c1129cc</a>, \"helpful\" hook's change: <a href=\"https://github.com/python-attrs/attrs/pull/1496/commits/5b413827365559bac9cb7b72e0b75a0ce4328772\">5b41382</a>) [edit:] and again, despite <code class=\"notranslate\">[skip pre-commit.ci]</code> in the commit message.</p>"
+            },
+            {
+              "url": "https://github.com/python-attrs/attrs/pull/1496#issuecomment-3711052902",
+              "body": "If the type hints are correct, there should be no workarounds to appease ty, but a `# ty: ignore[invalid-argument-type]`\r\n\r\nWould it be possible to create a minimal reproducer for https://play.ty.dev/ so we could report it to them?\r\n",
+              "user": {
+                "login": "hynek",
+                "name": "hynek",
+                "email": null,
+                "avatar_url": "https://avatars.githubusercontent.com/u/41240?v=4",
+                "id": 41240
+              },
+              "id": 3711052902,
+              "pull_request_review_id": null,
+              "in_reply_to_id": null,
+              "created_at": "2026-01-05T16:03:14Z",
+              "updated_at": "2026-01-05T16:03:14Z",
+              "review": null,
+              "side": null,
+              "line": null,
+              "start_line": null,
+              "path": null,
+              "body_html": "<p dir=\"auto\">If the type hints are correct, there should be no workarounds to appease ty, but a <code class=\"notranslate\"># ty: ignore[invalid-argument-type]</code></p>\n<p dir=\"auto\">Would it be possible to create a minimal reproducer for <a href=\"https://play.ty.dev/\" rel=\"nofollow\">https://play.ty.dev/</a> so we could report it to them?</p>"
+            },
+            {
+              "url": "https://github.com/python-attrs/attrs/pull/1496#pullrequestreview-3948830121",
+              "body": "hey sorry for the delay.\n\nTin went to ty and they confirmed it's a bug on their end so I silenced it: https://github.com/astral-sh/ty/issues/3016",
+              "user": {
+                "login": "hynek",
+                "name": "hynek",
+                "email": null,
+                "avatar_url": "https://avatars.githubusercontent.com/u/41240?u=c77db9d353f9df8435a5bfcdaab2121c047f0456&v=4",
+                "id": 41240
+              },
+              "id": 3948830121,
+              "pull_request_review_id": null,
+              "in_reply_to_id": null,
+              "created_at": "2026-03-14T13:02:43Z",
+              "updated_at": null,
+              "review": "APPROVED",
+              "side": null,
+              "line": null,
+              "start_line": null,
+              "path": null,
+              "body_html": "<p dir=\"auto\">hey sorry for the delay.</p>\n<p dir=\"auto\">Tin went to ty and they confirmed it's a bug on their end so I silenced it: <a class=\"issue-link js-issue-link\" data-error-text=\"Failed to load title\" data-id=\"4052470683\" data-permission-text=\"Title is private\" data-url=\"https://github.com/astral-sh/ty/issues/3016\" data-hovercard-type=\"issue\" data-hovercard-url=\"/astral-sh/ty/issues/3016/hovercard\" href=\"https://github.com/astral-sh/ty/issues/3016\">astral-sh/ty#3016</a></p>"
+            },
+            {
+              "url": "https://github.com/python-attrs/attrs/pull/1496#issuecomment-5019613935",
+              "body": "btw they fixed it https://github.com/python-attrs/attrs/commit/d544dd2dacb4cbd660891e323ad92751ba65b4e0#diff-e10f24b187121e04f2c17b95e4ca93a4561df24405af2ed9344ebe58c6a7eb5a",
+              "user": {
+                "login": "hynek",
+                "name": "hynek",
+                "email": null,
+                "avatar_url": "https://avatars.githubusercontent.com/u/41240?v=4",
+                "id": 41240
+              },
+              "id": 5019613935,
+              "pull_request_review_id": null,
+              "in_reply_to_id": null,
+              "created_at": "2026-07-20T07:04:05Z",
+              "updated_at": "2026-07-20T07:04:05Z",
+              "review": null,
+              "side": null,
+              "line": null,
+              "start_line": null,
+              "path": null,
+              "body_html": "<p dir=\"auto\">btw they fixed it <a class=\"commit-link\" href=\"https://github.com/python-attrs/attrs/commit/d544dd2dacb4cbd660891e323ad92751ba65b4e0#diff-e10f24b187121e04f2c17b95e4ca93a4561df24405af2ed9344ebe58c6a7eb5a\"><tt>d544dd2</tt>#diff-e10f24b187121e04f2c17b95e4ca93a4561df24405af2ed9344ebe58c6a7eb5a</a></p>"
+            }
+          ],
+          "created_at": "2026-01-04T00:14:48Z",
+          "updated_at": "2026-07-20T07:04:05Z",
+          "closed_at": "2026-03-14T13:06:36Z",
+          "merged_at": "2026-03-14T13:06:36Z",
+          "commits": 13,
+          "changed_files": 3,
+          "additions": 11,
+          "deletions": 1,
+          "display_url": "https://github.com/python-attrs/attrs/pull/1496",
+          "display_title": "Fix `optional` validator to accept tuples of len > 1"
+        },
+        "url": "https://github.com/python-attrs/attrs/pull/1496",
+        "title": "Fix `optional` validator to accept tuples of len > 1",
+        "diff": "@@ -0,0 +1 @@\n+Fix type annotations for `attrs.validators.optional()`, so it no longer rejects tuples with more than one validator.\n@@ -54,7 +54,7 @@ def optional(\n     validator: (\n         _ValidatorType[_T]\n         | list[_ValidatorType[_T]]\n-        | tuple[_ValidatorType[_T]]\n+        | tuple[_ValidatorType[_T], ...]\n     ),\n ) -> _ValidatorType[_T | None]: ...\n def in_(options: Container[_T]) -> _ValidatorType[_T]: ...\n@@ -94,6 +94,15 @@ class Validated:\n     num: int = attrs.field(validator=attrs.validators.ge(0))\n \n \n+@attrs.define\n+class ValidatedOptionalOverTuple:\n+    num: int | None = attrs.field(\n+        validator=attrs.validators.optional(\n+            (attrs.validators.instance_of(int), attrs.validators.ge(0))  # ty:ignore [invalid-argument-type]\n+        )\n+    )\n+\n+\n @attrs.define\n class ValidatedInconsistentOr:\n     num: int | str = attrs.field(",
+        "comments": [
+          {
+            "url": "https://github.com/python-attrs/attrs/pull/1496#issuecomment-3707479612",
+            "body": "The \"ty\" type checker seems to be doing a poor job of inferring the type of the `ge` validator: it thinks the specialization is `Literal[0]` rather than `int`. To me, this feels like \"ty\" bug which would require an ugly `cast(int, 0)` or `int(0)` to work around, but I also understand the automated testing needs to pass (when nothing's wrong), or it's not useful.\r\n\r\nhttps://github.com/python-attrs/attrs/actions/runs/20684969634/job/59384179969?pr=1496\r\n\r\nWhat would you suggest, @Tinche?",
+            "user": {
+              "login": "finite-state-machine",
+              "name": "finite-state-machine",
+              "email": null,
+              "avatar_url": "https://avatars.githubusercontent.com/u/38001514?v=4",
+              "id": 38001514
+            },
+            "id": 3707479612,
+            "pull_request_review_id": null,
+            "in_reply_to_id": null,
+            "created_at": "2026-01-04T00:29:41Z",
+            "updated_at": "2026-01-04T00:30:03Z",
+            "review": null,
+            "side": null,
+            "line": null,
+            "start_line": null,
+            "path": null,
+            "body_html": "<p dir=\"auto\">The \"ty\" type checker seems to be doing a poor job of inferring the type of the <code class=\"notranslate\">ge</code> validator: it thinks the specialization is <code class=\"notranslate\">Literal[0]</code> rather than <code class=\"notranslate\">int</code>. To me, this feels like \"ty\" bug which would require an ugly <code class=\"notranslate\">cast(int, 0)</code> or <code class=\"notranslate\">int(0)</code> to work around, but I also understand the automated testing needs to pass (when nothing's wrong), or it's not useful.</p>\n<p dir=\"auto\"><a href=\"https://github.com/python-attrs/attrs/actions/runs/20684969634/job/59384179969?pr=1496\">https://github.com/python-attrs/attrs/actions/runs/20684969634/job/59384179969?pr=1496</a></p>\n<p dir=\"auto\">What would you suggest, <a class=\"user-mention notranslate\" data-hovercard-type=\"user\" data-hovercard-url=\"/users/Tinche/hovercard\" data-octo-click=\"hovercard-link-click\" data-octo-dimensions=\"link_type:self\" href=\"https://github.com/Tinche\">@Tinche</a>?</p>"
+          },
+          {
+            "url": "https://github.com/python-attrs/attrs/pull/1496#issuecomment-3707489544",
+            "body": "# IMPORTANT\r\n\r\nI've tried to work-around the \"ty\" issue, but the pre-commit hooks have \"helpfully\" undone my fix (my change: [c1129cc](https://github.com/python-attrs/attrs/pull/1496/commits/c1129cc578d0742c57bca719189e95384d5313a6), \"helpful\" hook's change: [5b41382](https://github.com/python-attrs/attrs/pull/1496/commits/5b413827365559bac9cb7b72e0b75a0ce4328772)) [edit:] and again, despite `[skip pre-commit.ci]` in the commit message.",
+            "user": {
+              "login": "finite-state-machine",
+              "name": "finite-state-machine",
+              "email": null,
+              "avatar_url": "https://avatars.githubusercontent.com/u/38001514?v=4",
+              "id": 38001514
+            },
+            "id": 3707489544,
+            "pull_request_review_id": null,
+            "in_reply_to_id": null,
+            "created_at": "2026-01-04T00:45:35Z",
+            "updated_at": "2026-01-04T01:07:47Z",
+            "review": null,
+            "side": null,
+            "line": null,
+            "start_line": null,
+            "path": null,
+            "body_html": "<h1 dir=\"auto\">IMPORTANT</h1>\n<p dir=\"auto\">I've tried to work-around the \"ty\" issue, but the pre-commit hooks have \"helpfully\" undone my fix (my change: <a href=\"https://github.com/python-attrs/attrs/pull/1496/commits/c1129cc578d0742c57bca719189e95384d5313a6\">c1129cc</a>, \"helpful\" hook's change: <a href=\"https://github.com/python-attrs/attrs/pull/1496/commits/5b413827365559bac9cb7b72e0b75a0ce4328772\">5b41382</a>) [edit:] and again, despite <code class=\"notranslate\">[skip pre-commit.ci]</code> in the commit message.</p>"
+          },
+          {
+            "url": "https://github.com/python-attrs/attrs/pull/1496#issuecomment-3711052902",
+            "body": "If the type hints are correct, there should be no workarounds to appease ty, but a `# ty: ignore[invalid-argument-type]`\r\n\r\nWould it be possible to create a minimal reproducer for https://play.ty.dev/ so we could report it to them?\r\n",
+            "user": {
+              "login": "hynek",
+              "name": "hynek",
+              "email": null,
+              "avatar_url": "https://avatars.githubusercontent.com/u/41240?v=4",
+              "id": 41240
+            },
+            "id": 3711052902,
+            "pull_request_review_id": null,
+            "in_reply_to_id": null,
+            "created_at": "2026-01-05T16:03:14Z",
+            "updated_at": "2026-01-05T16:03:14Z",
+            "review": null,
+            "side": null,
+            "line": null,
+            "start_line": null,
+            "path": null,
+            "body_html": "<p dir=\"auto\">If the type hints are correct, there should be no workarounds to appease ty, but a <code class=\"notranslate\"># ty: ignore[invalid-argument-type]</code></p>\n<p dir=\"auto\">Would it be possible to create a minimal reproducer for <a href=\"https://play.ty.dev/\" rel=\"nofollow\">https://play.ty.dev/</a> so we could report it to them?</p>"
+          },
+          {
+            "url": "https://github.com/python-attrs/attrs/pull/1496#pullrequestreview-3948830121",
+            "body": "hey sorry for the delay.\n\nTin went to ty and they confirmed it's a bug on their end so I silenced it: https://github.com/astral-sh/ty/issues/3016",
+            "user": {
+              "login": "hynek",
+              "name": "hynek",
+              "email": null,
+              "avatar_url": "https://avatars.githubusercontent.com/u/41240?u=c77db9d353f9df8435a5bfcdaab2121c047f0456&v=4",
+              "id": 41240
+            },
+            "id": 3948830121,
+            "pull_request_review_id": null,
+            "in_reply_to_id": null,
+            "created_at": "2026-03-14T13:02:43Z",
+            "updated_at": null,
+            "review": "APPROVED",
+            "side": null,
+            "line": null,
+            "start_line": null,
+            "path": null,
+            "body_html": "<p dir=\"auto\">hey sorry for the delay.</p>\n<p dir=\"auto\">Tin went to ty and they confirmed it's a bug on their end so I silenced it: <a class=\"issue-link js-issue-link\" data-error-text=\"Failed to load title\" data-id=\"4052470683\" data-permission-text=\"Title is private\" data-url=\"https://github.com/astral-sh/ty/issues/3016\" data-hovercard-type=\"issue\" data-hovercard-url=\"/astral-sh/ty/issues/3016/hovercard\" href=\"https://github.com/astral-sh/ty/issues/3016\">astral-sh/ty#3016</a></p>"
+          },
+          {
+            "url": "https://github.com/python-attrs/attrs/pull/1496#issuecomment-5019613935",
+            "body": "btw they fixed it https://github.com/python-attrs/attrs/commit/d544dd2dacb4cbd660891e323ad92751ba65b4e0#diff-e10f24b187121e04f2c17b95e4ca93a4561df24405af2ed9344ebe58c6a7eb5a",
+            "user": {
+              "login": "hynek",
+              "name": "hynek",
+              "email": null,
+              "avatar_url": "https://avatars.githubusercontent.com/u/41240?v=4",
+              "id": 41240
+            },
+            "id": 5019613935,
+            "pull_request_review_id": null,
+            "in_reply_to_id": null,
+            "created_at": "2026-07-20T07:04:05Z",
+            "updated_at": "2026-07-20T07:04:05Z",
+            "review": null,
+            "side": null,
+            "line": null,
+            "start_line": null,
+            "path": null,
+            "body_html": "<p dir=\"auto\">btw they fixed it <a class=\"commit-link\" href=\"https://github.com/python-attrs/attrs/commit/d544dd2dacb4cbd660891e323ad92751ba65b4e0#diff-e10f24b187121e04f2c17b95e4ca93a4561df24405af2ed9344ebe58c6a7eb5a\"><tt>d544dd2</tt>#diff-e10f24b187121e04f2c17b95e4ca93a4561df24405af2ed9344ebe58c6a7eb5a</a></p>"
+          }
+        ],
+        "display_url": "https://github.com/python-attrs/attrs/pull/1496",
+        "display_title": "Fix `optional` validator to accept tuples of len > 1"
+      },
+      "isError": false
+    }
+  }
+}

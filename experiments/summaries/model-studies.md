@@ -44,19 +44,35 @@ Protocol: [experiments/dependency_memory/context_controller/PROTOCOL.md](../depe
 
 Saved results: [experiments/dependency_memory/results/context_controller_2026-11-06](../dependency_memory/results/context_controller_2026-11-06).
 
+## decision-tools-fresh
+
+**Fresh comparison of complete roots with selected support** — 2026-11-06 · prepared
+
+Controller frozen before intake; all eight tasks pass public/reference qualification and fail their target regressions. All eight native local preflights and eleven focused runner checks pass. The 32-identity allocation is frozen; fresh native outcomes remain pending.
+
+**Limits:** Prescribed initial use, selected eight-task development cohort and uncalibrated static quality proxies. One declared unrelated Windows exclusion and two verified clock-label aliases. Initial local errors remain preserved. No practical gain has been observed.
+
+Read first: [experiments/dependency_memory/results/decision_tools_fresh_2026-11-06/README.md](../dependency_memory/results/decision_tools_fresh_2026-11-06/README.md).
+
+Implementation: [experiments/dependency_memory/decision_tools](../dependency_memory/decision_tools).
+
+Protocol: [experiments/dependency_memory/decision_tools/FRESH_PROTOCOL.md](../dependency_memory/decision_tools/FRESH_PROTOCOL.md); [experiments/dependency_memory/results/decision_tools_fresh_2026-11-06/CONTRACTS.md](../dependency_memory/results/decision_tools_fresh_2026-11-06/CONTRACTS.md); [experiments/dependency_memory/results/decision_tools_fresh_2026-11-06/ENVIRONMENT.md](../dependency_memory/results/decision_tools_fresh_2026-11-06/ENVIRONMENT.md).
+
+Saved results: [experiments/dependency_memory/results/decision_tools_fresh_2026-11-06](../dependency_memory/results/decision_tools_fresh_2026-11-06).
+
 ## decision-tools-exposure
 
-**Authored native exposure of decision-sensitive tools** — 2026-11-06 · prepared
+**Authored native exposure of decision-sensitive tools** — 2026-11-06 · completed
 
-Two authored native episodes are allocated at 360 seconds each. Both original fixtures fail and both references pass guarded tests including a spawned worker. Core and runner checks cover 1293 IDs; model outcomes are pending.
+Two authored native identities complete with unchanged helpers, recorded usage, passing repairs and independent patch replay. Exact captured source and optimizer/public-test exposure pass; the planner output matches its supplied model. A Git path correction precedes all admissions.
 
 **Limits:** Prescribed tool use and an explicitly supplied planner model. These fixtures cannot establish practical gain or fresh-task generalization. No admitted identity may be repeated.
 
 Read first: [experiments/dependency_memory/results/decision_tools_exposure_2026-11-06/README.md](../dependency_memory/results/decision_tools_exposure_2026-11-06/README.md); [experiments/dependency_memory/decision_tools/README.md](../dependency_memory/decision_tools/README.md).
 
-Implementation: [experiments/dependency_memory/decision_tools/exposure.py](../dependency_memory/decision_tools/exposure.py); [experiments/dependency_memory/decision_tools/test_exposure.py](../dependency_memory/decision_tools/test_exposure.py).
+Implementation: [experiments/dependency_memory/decision_tools/exposure.py](../dependency_memory/decision_tools/exposure.py); [experiments/dependency_memory/decision_tools/test_exposure.py](../dependency_memory/decision_tools/test_exposure.py); [experiments/dependency_memory/decision_tools/exposure_resume.py](../dependency_memory/decision_tools/exposure_resume.py); [experiments/dependency_memory/decision_tools/audit_exposure.py](../dependency_memory/decision_tools/audit_exposure.py).
 
-Protocol: [experiments/dependency_memory/decision_tools/NATIVE_EXPOSURE_PROTOCOL.md](../dependency_memory/decision_tools/NATIVE_EXPOSURE_PROTOCOL.md).
+Protocol: [experiments/dependency_memory/decision_tools/NATIVE_EXPOSURE_PROTOCOL.md](../dependency_memory/decision_tools/NATIVE_EXPOSURE_PROTOCOL.md); [experiments/dependency_memory/results/decision_tools_exposure_2026-11-06/GIT_PATH_AMENDMENT.md](../dependency_memory/results/decision_tools_exposure_2026-11-06/GIT_PATH_AMENDMENT.md).
 
 Saved results: [experiments/dependency_memory/results/decision_tools_exposure_2026-11-06](../dependency_memory/results/decision_tools_exposure_2026-11-06).
 

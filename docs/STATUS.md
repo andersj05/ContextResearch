@@ -8,8 +8,14 @@ requests, with literal-source and budget checks passing; this is development
 evidence only. The core suite plus ten new runner checks cover all 1,293 current
 test IDs (1,279 pass, 14 skip); all 259 scientific validation categories pass.
 The [two-episode authored exposure allocation](../experiments/dependency_memory/decision_tools/NATIVE_EXPOSURE_PROTOCOL.md)
-is prepared, with failing originals and passing reference repairs. It precedes
-a separate fresh-task comparison; no new agent gain is claimed. Completed
+passes both native identities and both independent repair replays. A narrow Git
+path correction occurred before any admission. A
+[fresh comparison](../experiments/dependency_memory/decision_tools/FRESH_PROTOCOL.md)
+has eight qualified tasks, passing native local preflights and a frozen
+32-identity allocation. Eleven fresh-runner checks extend reconciled offline
+coverage to 1,304 IDs (1,290 passes, 14 skips). Its prompt contracts, one unrelated
+Windows test exclusion and dynamic-case aliases are explicit. No practical agent
+gain is claimed. Completed
 studies below remain frozen.
 
 November 6: the [fine-view controller comparison](../research/CONTEXT_CONTROLLER_V2_FINDINGS_2026-11-06.md)

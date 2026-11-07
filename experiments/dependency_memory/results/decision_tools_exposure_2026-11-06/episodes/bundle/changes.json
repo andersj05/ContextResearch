@@ -1,0 +1,7 @@
+[
+  {
+    "path": "gateway.py",
+    "before": "from codec import decode_text\n\ndef parse_text(value):\n    \"\"\"Read a user-provided text value.\"\"\"\n    if not isinstance(value, str):\n        raise TypeError(\"string required\")\n    return decode_text(value)\n",
+    "after": "from codec import decode_text\n\ndef parse_text(value):\n    \"\"\"Read a user-provided text value.\"\"\"\n    if not isinstance(value, str):\n        raise TypeError(\"string required\")\n    return decode_text(value.strip())\n"
+  }
+]

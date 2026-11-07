@@ -1,0 +1,109 @@
+{
+  "queried_utc": "2026-11-07T04:22:06.032Z",
+  "repo": "marshmallow-code/marshmallow",
+  "number": 3082,
+  "result": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Action completed."
+        }
+      ],
+      "structuredContent": {
+        "pull_request": {
+          "url": "https://github.com/marshmallow-code/marshmallow/pull/3082",
+          "number": 3082,
+          "state": "closed",
+          "merged": true,
+          "mergeable": false,
+          "draft": false,
+          "body": "Remake of #3074 by a human being.",
+          "title": "Fix Pluck handling of empty data_key",
+          "base": "dev",
+          "base_sha": "d08471b17880c62b789971ada638707a11d3f8d4",
+          "head": "pluck_empty_data_key",
+          "head_sha": "488ffb5d288d0e9a1e8028becd7e2d4ff7417b3a",
+          "head_repo_id": 14284859,
+          "head_repo_full_name": "marshmallow-code/marshmallow",
+          "merge_commit_sha": "5761beab3985d654d712f9326e08bfb2e2ec9c4c",
+          "user": {
+            "login": "lafrech",
+            "name": "lafrech",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/1767010?v=4",
+            "id": 1767010
+          },
+          "requested_reviewers": null,
+          "requested_team_reviewers": null,
+          "diff": "@@ -710,7 +710,9 @@ def __init__(\n     @property\n     def _field_data_key(self) -> str:\n         only_field = self.schema.fields[self.field_name]\n-        return only_field.data_key or self.field_name\n+        return (\n+            only_field.data_key if only_field.data_key is not None else self.field_name\n+        )\n \n     def _serialize(self, nested_obj, attr, obj, **kwargs):\n         ret = super()._serialize(nested_obj, attr, obj, **kwargs)\n@@ -349,6 +349,22 @@ class MySchema(Schema):\n         }\n \n \n+class TestPluckFiekd:\n+    @pytest.mark.parametrize(\"many\", [False, True])\n+    def test_pluck_empty_data_key(self, many):\n+        class ChildSchema(Schema):\n+            value = fields.Integer(data_key=\"\")\n+\n+        class ParentSchema(Schema):\n+            child = fields.Pluck(ChildSchema, \"value\", many=many)\n+\n+        schema = ParentSchema()\n+        serialized = {\"child\": [2, 3] if many else 2}\n+        deserialized = {\"child\": [{\"value\": 2}, {\"value\": 3}] if many else {\"value\": 2}}\n+        assert schema.load(serialized) == deserialized\n+        assert schema.dump(deserialized) == serialized\n+\n+\n class TestListNested:\n     @pytest.mark.parametrize(\"param\", (\"only\", \"exclude\", \"dump_only\", \"load_only\"))\n     def test_list_nested_only_exclude_dump_only_load_only_propagated_to_nested(",
+          "comments": [
+            {
+              "url": "https://github.com/marshmallow-code/marshmallow/pull/3082#pullrequestreview-5564978551",
+              "body": "",
+              "user": {
+                "login": "sloria",
+                "name": "sloria",
+                "email": null,
+                "avatar_url": "https://avatars.githubusercontent.com/u/2379650?u=23c31d00581a9a82aba3862ab6b564522937d087&v=4",
+                "id": 2379650
+              },
+              "id": 5564978551,
+              "pull_request_review_id": null,
+              "in_reply_to_id": null,
+              "created_at": "2026-10-18T21:14:06Z",
+              "updated_at": null,
+              "review": "APPROVED",
+              "side": null,
+              "line": null,
+              "start_line": null,
+              "path": null,
+              "body_html": ""
+            }
+          ],
+          "created_at": "2026-10-18T19:33:39Z",
+          "updated_at": "2026-10-19T16:55:46Z",
+          "closed_at": "2026-10-19T16:55:44Z",
+          "merged_at": "2026-10-19T16:55:44Z",
+          "commits": 1,
+          "changed_files": 2,
+          "additions": 19,
+          "deletions": 1,
+          "display_url": "https://github.com/marshmallow-code/marshmallow/pull/3082",
+          "display_title": "Fix Pluck handling of empty data_key"
+        },
+        "url": "https://github.com/marshmallow-code/marshmallow/pull/3082",
+        "title": "Fix Pluck handling of empty data_key",
+        "diff": "@@ -710,7 +710,9 @@ def __init__(\n     @property\n     def _field_data_key(self) -> str:\n         only_field = self.schema.fields[self.field_name]\n-        return only_field.data_key or self.field_name\n+        return (\n+            only_field.data_key if only_field.data_key is not None else self.field_name\n+        )\n \n     def _serialize(self, nested_obj, attr, obj, **kwargs):\n         ret = super()._serialize(nested_obj, attr, obj, **kwargs)\n@@ -349,6 +349,22 @@ class MySchema(Schema):\n         }\n \n \n+class TestPluckFiekd:\n+    @pytest.mark.parametrize(\"many\", [False, True])\n+    def test_pluck_empty_data_key(self, many):\n+        class ChildSchema(Schema):\n+            value = fields.Integer(data_key=\"\")\n+\n+        class ParentSchema(Schema):\n+            child = fields.Pluck(ChildSchema, \"value\", many=many)\n+\n+        schema = ParentSchema()\n+        serialized = {\"child\": [2, 3] if many else 2}\n+        deserialized = {\"child\": [{\"value\": 2}, {\"value\": 3}] if many else {\"value\": 2}}\n+        assert schema.load(serialized) == deserialized\n+        assert schema.dump(deserialized) == serialized\n+\n+\n class TestListNested:\n     @pytest.mark.parametrize(\"param\", (\"only\", \"exclude\", \"dump_only\", \"load_only\"))\n     def test_list_nested_only_exclude_dump_only_load_only_propagated_to_nested(",
+        "comments": [
+          {
+            "url": "https://github.com/marshmallow-code/marshmallow/pull/3082#pullrequestreview-5564978551",
+            "body": "",
+            "user": {
+              "login": "sloria",
+              "name": "sloria",
+              "email": null,
+              "avatar_url": "https://avatars.githubusercontent.com/u/2379650?u=23c31d00581a9a82aba3862ab6b564522937d087&v=4",
+              "id": 2379650
+            },
+            "id": 5564978551,
+            "pull_request_review_id": null,
+            "in_reply_to_id": null,
+            "created_at": "2026-10-18T21:14:06Z",
+            "updated_at": null,
+            "review": "APPROVED",
+            "side": null,
+            "line": null,
+            "start_line": null,
+            "path": null,
+            "body_html": ""
+          }
+        ],
+        "display_url": "https://github.com/marshmallow-code/marshmallow/pull/3082",
+        "display_title": "Fix Pluck handling of empty data_key"
+      },
+      "isError": false
+    }
+  }
+}

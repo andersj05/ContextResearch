@@ -1,0 +1,373 @@
+{
+  "queried_utc": "2026-11-07T04:22:01.889Z",
+  "repo": "pallets/jinja",
+  "number": 2029,
+  "result": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Action completed."
+        }
+      ],
+      "structuredContent": {
+        "pull_request": {
+          "url": "https://github.com/pallets/jinja/pull/2029",
+          "number": 2029,
+          "state": "closed",
+          "merged": true,
+          "mergeable": false,
+          "draft": false,
+          "body": "Fix pickle/copy support for the `missing` singleton:\r\n\r\n* Fix pickle support for the `missing` singleton.\r\n* Add unit test for pickling the `missing` singleton.\r\n* Add unit test for copying the `missing` singleton.\r\n\r\nFixes #2027\r\n",
+          "title": "Fix pickle/copy support for the `missing` singleton",
+          "base": "stable",
+          "base_sha": "ba8847a466d0f3ad622502f86e819737a4b9fdc7",
+          "head": "fix-undefined-pickle-copy",
+          "head_sha": "7232b8246200155226adb672db8b3ef305cf29da",
+          "head_repo_id": 866182419,
+          "head_repo_full_name": "mattclay/jinja",
+          "merge_commit_sha": "1dc04bccf9384cced4262d7ca7157638b0ebd970",
+          "user": {
+            "login": "mattclay",
+            "name": "mattclay",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/806360?v=4",
+            "id": 806360
+          },
+          "requested_reviewers": null,
+          "requested_team_reviewers": null,
+          "diff": "@@ -24,6 +24,8 @@ Unreleased\n     call. :issue:`2021`\n -   Fix dunder protocol (`copy`/`pickle`/etc) interaction with ``Undefined``\n     objects. :issue:`2025`\n+-   Fix `copy`/`pickle` support for the internal ``missing`` object.\n+    :issue:`2027`\n \n \n Version 3.1.4\n@@ -18,8 +18,17 @@\n \n F = t.TypeVar(\"F\", bound=t.Callable[..., t.Any])\n \n-# special singleton representing missing values for the runtime\n-missing: t.Any = type(\"MissingType\", (), {\"__repr__\": lambda x: \"missing\"})()\n+\n+class _MissingType:\n+    def __repr__(self) -> str:\n+        return \"missing\"\n+\n+    def __reduce__(self) -> str:\n+        return \"missing\"\n+\n+\n+missing: t.Any = _MissingType()\n+\"\"\"Special singleton representing missing values for the runtime.\"\"\"\n \n internal_code: t.MutableSet[CodeType] = set()\n \n@@ -1,3 +1,4 @@\n+import copy\n import pickle\n import random\n from collections import deque\n@@ -183,3 +184,14 @@ def test_consume():\n     consume(x)\n     with pytest.raises(StopIteration):\n         next(x)\n+\n+\n+@pytest.mark.parametrize(\"protocol\", range(pickle.HIGHEST_PROTOCOL + 1))\n+def test_pickle_missing(protocol: int) -> None:\n+    \"\"\"Test that missing can be pickled while remaining a singleton.\"\"\"\n+    assert pickle.loads(pickle.dumps(missing, protocol)) is missing\n+\n+\n+def test_copy_missing() -> None:\n+    \"\"\"Test that missing can be copied while remaining a singleton.\"\"\"\n+    assert copy.copy(missing) is missing",
+          "comments": [
+            {
+              "url": "https://github.com/pallets/jinja/pull/2029#issuecomment-2387200539",
+              "body": "Returning `\"missing\"` from `__reduce__` is a [documented solution](https://docs.python.org/3/library/pickle.html#object.__reduce__) for singleton types:\r\n\r\n> If a string is returned, the string should be interpreted as the name of a global variable. It should be the object’s local name relative to its module; the pickle module searches the module namespace to determine the object’s module. **This behaviour is typically useful for singletons.**",
+              "user": {
+                "login": "mattclay",
+                "name": "mattclay",
+                "email": null,
+                "avatar_url": "https://avatars.githubusercontent.com/u/806360?v=4",
+                "id": 806360
+              },
+              "id": 2387200539,
+              "pull_request_review_id": null,
+              "in_reply_to_id": null,
+              "created_at": "2024-10-01T22:32:14Z",
+              "updated_at": "2024-10-01T22:32:14Z",
+              "review": null,
+              "side": null,
+              "line": null,
+              "start_line": null,
+              "path": null,
+              "body_html": "<p dir=\"auto\">Returning <code class=\"notranslate\">\"missing\"</code> from <code class=\"notranslate\">__reduce__</code> is a <a href=\"https://docs.python.org/3/library/pickle.html#object.__reduce__\" rel=\"nofollow\">documented solution</a> for singleton types:</p>\n<blockquote>\n<p dir=\"auto\">If a string is returned, the string should be interpreted as the name of a global variable. It should be the object’s local name relative to its module; the pickle module searches the module namespace to determine the object’s module. <strong>This behaviour is typically useful for singletons.</strong></p>\n</blockquote>"
+            },
+            {
+              "url": "https://github.com/pallets/jinja/pull/2029#discussion_r1783613732",
+              "body": "I used this form to minimize changes, but it could be replaced with an actual `class` definition if desired.",
+              "user": {
+                "login": "mattclay",
+                "name": "mattclay",
+                "email": null,
+                "avatar_url": "https://avatars.githubusercontent.com/u/806360?v=4",
+                "id": 806360
+              },
+              "id": 1783613732,
+              "pull_request_review_id": 2341583057,
+              "in_reply_to_id": null,
+              "created_at": "2024-10-01T22:40:28Z",
+              "updated_at": "2024-10-01T22:40:59Z",
+              "review": null,
+              "side": "RIGHT",
+              "line": null,
+              "start_line": null,
+              "path": "src/jinja2/utils.py",
+              "body_html": "<p dir=\"auto\">I used this form to minimize changes, but it could be replaced with an actual <code class=\"notranslate\">class</code> definition if desired.</p>"
+            },
+            {
+              "url": "https://github.com/pallets/jinja/pull/2029#pullrequestreview-2341583057",
+              "body": "",
+              "user": {
+                "login": "mattclay",
+                "name": "mattclay",
+                "email": null,
+                "avatar_url": "https://avatars.githubusercontent.com/u/806360?u=51de79126c74acef005e14d6254ec603879f534b&v=4",
+                "id": 806360
+              },
+              "id": 2341583057,
+              "pull_request_review_id": null,
+              "in_reply_to_id": null,
+              "created_at": "2024-10-01T22:40:28Z",
+              "updated_at": null,
+              "review": "COMMENTED",
+              "side": null,
+              "line": null,
+              "start_line": null,
+              "path": null,
+              "body_html": ""
+            },
+            {
+              "url": "https://github.com/pallets/jinja/pull/2029#discussion_r1783653918",
+              "body": "Yeah, that makes more sense. I don't see a reason a \"singleton\" was done this way, it's enough to call the class `_MissingType` to indicate it's not public.",
+              "user": {
+                "login": "davidism",
+                "name": "davidism",
+                "email": null,
+                "avatar_url": "https://avatars.githubusercontent.com/u/1242887?v=4",
+                "id": 1242887
+              },
+              "id": 1783653918,
+              "pull_request_review_id": 2341639404,
+              "in_reply_to_id": 1783613732,
+              "created_at": "2024-10-01T23:55:14Z",
+              "updated_at": "2024-10-01T23:55:14Z",
+              "review": null,
+              "side": "RIGHT",
+              "line": null,
+              "start_line": null,
+              "path": "src/jinja2/utils.py",
+              "body_html": "<p dir=\"auto\">Yeah, that makes more sense. I don't see a reason a \"singleton\" was done this way, it's enough to call the class <code class=\"notranslate\">_MissingType</code> to indicate it's not public.</p>"
+            },
+            {
+              "url": "https://github.com/pallets/jinja/pull/2029#pullrequestreview-2341639404",
+              "body": "",
+              "user": {
+                "login": "davidism",
+                "name": "davidism",
+                "email": null,
+                "avatar_url": "https://avatars.githubusercontent.com/u/1242887?u=29ff4f38edbe04843926a375069da256b7e75fd2&v=4",
+                "id": 1242887
+              },
+              "id": 2341639404,
+              "pull_request_review_id": null,
+              "in_reply_to_id": null,
+              "created_at": "2024-10-01T23:55:14Z",
+              "updated_at": null,
+              "review": "COMMENTED",
+              "side": null,
+              "line": null,
+              "start_line": null,
+              "path": null,
+              "body_html": ""
+            },
+            {
+              "url": "https://github.com/pallets/jinja/pull/2029#discussion_r1783657782",
+              "body": "Always the challenge when interacting with unfamiliar projects/maintainers around finding the balance of \"minimize changes\" vs \"if you were building this today, it would look very different\" :laughing: ",
+              "user": {
+                "login": "nitzmahone",
+                "name": "nitzmahone",
+                "email": null,
+                "avatar_url": "https://avatars.githubusercontent.com/u/6775756?v=4",
+                "id": 6775756
+              },
+              "id": 1783657782,
+              "pull_request_review_id": 2341644106,
+              "in_reply_to_id": 1783613732,
+              "created_at": "2024-10-02T00:02:20Z",
+              "updated_at": "2024-10-02T00:02:20Z",
+              "review": null,
+              "side": "RIGHT",
+              "line": null,
+              "start_line": null,
+              "path": "src/jinja2/utils.py",
+              "body_html": "<p dir=\"auto\">Always the challenge when interacting with unfamiliar projects/maintainers around finding the balance of \"minimize changes\" vs \"if you were building this today, it would look very different\" 😆</p>"
+            },
+            {
+              "url": "https://github.com/pallets/jinja/pull/2029#pullrequestreview-2341644106",
+              "body": "",
+              "user": {
+                "login": "nitzmahone",
+                "name": "nitzmahone",
+                "email": null,
+                "avatar_url": "https://avatars.githubusercontent.com/u/6775756?u=a5ed01c80ef3e69f42da2c9a4dfb774429379a21&v=4",
+                "id": 6775756
+              },
+              "id": 2341644106,
+              "pull_request_review_id": null,
+              "in_reply_to_id": null,
+              "created_at": "2024-10-02T00:02:20Z",
+              "updated_at": null,
+              "review": "COMMENTED",
+              "side": null,
+              "line": null,
+              "start_line": null,
+              "path": null,
+              "body_html": ""
+            }
+          ],
+          "created_at": "2024-10-01T22:28:15Z",
+          "updated_at": "2025-01-03T00:19:04Z",
+          "closed_at": "2024-12-19T16:20:39Z",
+          "merged_at": "2024-12-19T16:20:39Z",
+          "commits": 1,
+          "changed_files": 3,
+          "additions": 25,
+          "deletions": 2,
+          "display_url": "https://github.com/pallets/jinja/pull/2029",
+          "display_title": "Fix pickle/copy support for the `missing` singleton"
+        },
+        "url": "https://github.com/pallets/jinja/pull/2029",
+        "title": "Fix pickle/copy support for the `missing` singleton",
+        "diff": "@@ -24,6 +24,8 @@ Unreleased\n     call. :issue:`2021`\n -   Fix dunder protocol (`copy`/`pickle`/etc) interaction with ``Undefined``\n     objects. :issue:`2025`\n+-   Fix `copy`/`pickle` support for the internal ``missing`` object.\n+    :issue:`2027`\n \n \n Version 3.1.4\n@@ -18,8 +18,17 @@\n \n F = t.TypeVar(\"F\", bound=t.Callable[..., t.Any])\n \n-# special singleton representing missing values for the runtime\n-missing: t.Any = type(\"MissingType\", (), {\"__repr__\": lambda x: \"missing\"})()\n+\n+class _MissingType:\n+    def __repr__(self) -> str:\n+        return \"missing\"\n+\n+    def __reduce__(self) -> str:\n+        return \"missing\"\n+\n+\n+missing: t.Any = _MissingType()\n+\"\"\"Special singleton representing missing values for the runtime.\"\"\"\n \n internal_code: t.MutableSet[CodeType] = set()\n \n@@ -1,3 +1,4 @@\n+import copy\n import pickle\n import random\n from collections import deque\n@@ -183,3 +184,14 @@ def test_consume():\n     consume(x)\n     with pytest.raises(StopIteration):\n         next(x)\n+\n+\n+@pytest.mark.parametrize(\"protocol\", range(pickle.HIGHEST_PROTOCOL + 1))\n+def test_pickle_missing(protocol: int) -> None:\n+    \"\"\"Test that missing can be pickled while remaining a singleton.\"\"\"\n+    assert pickle.loads(pickle.dumps(missing, protocol)) is missing\n+\n+\n+def test_copy_missing() -> None:\n+    \"\"\"Test that missing can be copied while remaining a singleton.\"\"\"\n+    assert copy.copy(missing) is missing",
+        "comments": [
+          {
+            "url": "https://github.com/pallets/jinja/pull/2029#issuecomment-2387200539",
+            "body": "Returning `\"missing\"` from `__reduce__` is a [documented solution](https://docs.python.org/3/library/pickle.html#object.__reduce__) for singleton types:\r\n\r\n> If a string is returned, the string should be interpreted as the name of a global variable. It should be the object’s local name relative to its module; the pickle module searches the module namespace to determine the object’s module. **This behaviour is typically useful for singletons.**",
+            "user": {
+              "login": "mattclay",
+              "name": "mattclay",
+              "email": null,
+              "avatar_url": "https://avatars.githubusercontent.com/u/806360?v=4",
+              "id": 806360
+            },
+            "id": 2387200539,
+            "pull_request_review_id": null,
+            "in_reply_to_id": null,
+            "created_at": "2024-10-01T22:32:14Z",
+            "updated_at": "2024-10-01T22:32:14Z",
+            "review": null,
+            "side": null,
+            "line": null,
+            "start_line": null,
+            "path": null,
+            "body_html": "<p dir=\"auto\">Returning <code class=\"notranslate\">\"missing\"</code> from <code class=\"notranslate\">__reduce__</code> is a <a href=\"https://docs.python.org/3/library/pickle.html#object.__reduce__\" rel=\"nofollow\">documented solution</a> for singleton types:</p>\n<blockquote>\n<p dir=\"auto\">If a string is returned, the string should be interpreted as the name of a global variable. It should be the object’s local name relative to its module; the pickle module searches the module namespace to determine the object’s module. <strong>This behaviour is typically useful for singletons.</strong></p>\n</blockquote>"
+          },
+          {
+            "url": "https://github.com/pallets/jinja/pull/2029#discussion_r1783613732",
+            "body": "I used this form to minimize changes, but it could be replaced with an actual `class` definition if desired.",
+            "user": {
+              "login": "mattclay",
+              "name": "mattclay",
+              "email": null,
+              "avatar_url": "https://avatars.githubusercontent.com/u/806360?v=4",
+              "id": 806360
+            },
+            "id": 1783613732,
+            "pull_request_review_id": 2341583057,
+            "in_reply_to_id": null,
+            "created_at": "2024-10-01T22:40:28Z",
+            "updated_at": "2024-10-01T22:40:59Z",
+            "review": null,
+            "side": "RIGHT",
+            "line": null,
+            "start_line": null,
+            "path": "src/jinja2/utils.py",
+            "body_html": "<p dir=\"auto\">I used this form to minimize changes, but it could be replaced with an actual <code class=\"notranslate\">class</code> definition if desired.</p>"
+          },
+          {
+            "url": "https://github.com/pallets/jinja/pull/2029#pullrequestreview-2341583057",
+            "body": "",
+            "user": {
+              "login": "mattclay",
+              "name": "mattclay",
+              "email": null,
+              "avatar_url": "https://avatars.githubusercontent.com/u/806360?u=51de79126c74acef005e14d6254ec603879f534b&v=4",
+              "id": 806360
+            },
+            "id": 2341583057,
+            "pull_request_review_id": null,
+            "in_reply_to_id": null,
+            "created_at": "2024-10-01T22:40:28Z",
+            "updated_at": null,
+            "review": "COMMENTED",
+            "side": null,
+            "line": null,
+            "start_line": null,
+            "path": null,
+            "body_html": ""
+          },
+          {
+            "url": "https://github.com/pallets/jinja/pull/2029#discussion_r1783653918",
+            "body": "Yeah, that makes more sense. I don't see a reason a \"singleton\" was done this way, it's enough to call the class `_MissingType` to indicate it's not public.",
+            "user": {
+              "login": "davidism",
+              "name": "davidism",
+              "email": null,
+              "avatar_url": "https://avatars.githubusercontent.com/u/1242887?v=4",
+              "id": 1242887
+            },
+            "id": 1783653918,
+            "pull_request_review_id": 2341639404,
+            "in_reply_to_id": 1783613732,
+            "created_at": "2024-10-01T23:55:14Z",
+            "updated_at": "2024-10-01T23:55:14Z",
+            "review": null,
+            "side": "RIGHT",
+            "line": null,
+            "start_line": null,
+            "path": "src/jinja2/utils.py",
+            "body_html": "<p dir=\"auto\">Yeah, that makes more sense. I don't see a reason a \"singleton\" was done this way, it's enough to call the class <code class=\"notranslate\">_MissingType</code> to indicate it's not public.</p>"
+          },
+          {
+            "url": "https://github.com/pallets/jinja/pull/2029#pullrequestreview-2341639404",
+            "body": "",
+            "user": {
+              "login": "davidism",
+              "name": "davidism",
+              "email": null,
+              "avatar_url": "https://avatars.githubusercontent.com/u/1242887?u=29ff4f38edbe04843926a375069da256b7e75fd2&v=4",
+              "id": 1242887
+            },
+            "id": 2341639404,
+            "pull_request_review_id": null,
+            "in_reply_to_id": null,
+            "created_at": "2024-10-01T23:55:14Z",
+            "updated_at": null,
+            "review": "COMMENTED",
+            "side": null,
+            "line": null,
+            "start_line": null,
+            "path": null,
+            "body_html": ""
+          },
+          {
+            "url": "https://github.com/pallets/jinja/pull/2029#discussion_r1783657782",
+            "body": "Always the challenge when interacting with unfamiliar projects/maintainers around finding the balance of \"minimize changes\" vs \"if you were building this today, it would look very different\" :laughing: ",
+            "user": {
+              "login": "nitzmahone",
+              "name": "nitzmahone",
+              "email": null,
+              "avatar_url": "https://avatars.githubusercontent.com/u/6775756?v=4",
+              "id": 6775756
+            },
+            "id": 1783657782,
+            "pull_request_review_id": 2341644106,
+            "in_reply_to_id": 1783613732,
+            "created_at": "2024-10-02T00:02:20Z",
+            "updated_at": "2024-10-02T00:02:20Z",
+            "review": null,
+            "side": "RIGHT",
+            "line": null,
+            "start_line": null,
+            "path": "src/jinja2/utils.py",
+            "body_html": "<p dir=\"auto\">Always the challenge when interacting with unfamiliar projects/maintainers around finding the balance of \"minimize changes\" vs \"if you were building this today, it would look very different\" 😆</p>"
+          },
+          {
+            "url": "https://github.com/pallets/jinja/pull/2029#pullrequestreview-2341644106",
+            "body": "",
+            "user": {
+              "login": "nitzmahone",
+              "name": "nitzmahone",
+              "email": null,
+              "avatar_url": "https://avatars.githubusercontent.com/u/6775756?u=a5ed01c80ef3e69f42da2c9a4dfb774429379a21&v=4",
+              "id": 6775756
+            },
+            "id": 2341644106,
+            "pull_request_review_id": null,
+            "in_reply_to_id": null,
+            "created_at": "2024-10-02T00:02:20Z",
+            "updated_at": null,
+            "review": "COMMENTED",
+            "side": null,
+            "line": null,
+            "start_line": null,
+            "path": null,
+            "body_html": ""
+          }
+        ],
+        "display_url": "https://github.com/pallets/jinja/pull/2029",
+        "display_title": "Fix pickle/copy support for the `missing` singleton"
+      },
+      "isError": false
+    }
+  }
+}

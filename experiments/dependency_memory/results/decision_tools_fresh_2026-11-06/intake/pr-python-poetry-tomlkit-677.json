@@ -1,0 +1,153 @@
+{
+  "queried_utc": "2026-11-07T04:22:10.045Z",
+  "repo": "python-poetry/tomlkit",
+  "number": 677,
+  "result": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Action completed."
+        }
+      ],
+      "structuredContent": {
+        "pull_request": {
+          "url": "https://github.com/python-poetry/tomlkit/pull/677",
+          "number": 677,
+          "state": "closed",
+          "merged": true,
+          "mergeable": false,
+          "draft": false,
+          "body": "## Summary\n\nFixes #675. Updating an out-of-order table could raise `IndexError` or silently discard sibling keys. The replacement path removed entire later table fragments, even when they contained unrelated entries. It now removes only the replaced key, dropping a fragment only when it is empty.\n\nThe 12 regression cases cover table, array-of-tables and scalar replacements, both update orders, and with/without the initial `pop`. They check the retained proxy, document values and serialized round-trip, including preservation of `d = 1` from the report.\n\nValidation on current master (`eddd27e`):\n- All 12 regression cases fail before the fix.\n- Full suite: 1,215 passed, including the pinned TOML conformance fixtures.\n- Ruff lint/format and `git diff --check` pass.\n- Mypy reports the same six diagnostics on the original source and the patch; it is not green.\n\n## Agent Drafting Metadata\n\n- Agent: Codex\n- Model: GPT-6\n- Notes: Codex assisted the investigation, implementation, regression tests and PR description. The listed checks were run locally. Published as a draft for author review.\n",
+          "title": "Fix sibling data loss when updating out-of-order tables",
+          "base": "master",
+          "base_sha": "eddd27e43a62fe58707c311bfad2f52e72493f53",
+          "head": "fix/issue-675-preserve-table-fragments",
+          "head_sha": "9cfbeba6fb5f18a8d133e20043c51f39d9205899",
+          "head_repo_id": 1429455147,
+          "head_repo_full_name": "rajmodi8905/tomlkit",
+          "merge_commit_sha": "55d07680cabf023885d511d2bf2000963e4e3dc7",
+          "user": {
+            "login": "rajmodi8905",
+            "name": "rajmodi8905",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/189959158?v=4",
+            "id": 189959158
+          },
+          "requested_reviewers": null,
+          "requested_team_reviewers": null,
+          "diff": "@@ -1603,6 +1603,28 @@ def test_delete_key_from_out_of_order_table() -> None:\n     )\n \n \n+@pytest.mark.parametrize(\"replacement\", [{\"z\": 1}, [{\"z\": 1}], 1])\n+@pytest.mark.parametrize(\"remove_subtable\", [False, True])\n+@pytest.mark.parametrize(\"sibling_first\", [False, True])\n+def test_update_out_of_order_table_preserves_siblings(\n+    replacement: Any, remove_subtable: bool, sibling_first: bool\n+) -> None:\n+    doc = parse(\"[y.y.b]\\nc = 1\\n[y]\\nd = 1\\n[y.b]\\ne = 2\\n[y.y]\\n\")\n+    if remove_subtable:\n+        doc[\"y\"][\"y\"].pop(\"b\")\n+\n+    table = doc[\"y\"]\n+    updates = {\"y\": replacement, \"b\": {\"e\": -0.5}}\n+    if sibling_first:\n+        updates = dict(reversed(updates.items()))\n+    table.update(updates)\n+\n+    expected = {\"y\": {\"y\": replacement, \"d\": 1, \"b\": {\"e\": -0.5}}}\n+    assert table.unwrap() == expected[\"y\"]\n+    assert doc.unwrap() == expected\n+    assert parse(doc.as_string()).unwrap() == expected\n+\n+\n def test_parse_aot_without_ending_newline() -> None:\n     content = '''\\\n [[products]]\n@@ -1254,11 +1254,13 @@ def _is_table_or_aot(it: Any) -> bool:\n         _key: Key = key if isinstance(key, Key) else SingleKey(key)\n \n         if _key in self._tables_map:\n-            # Overwrite the first table and remove others\n+            # Overwrite the first occurrence and remove this key from later parts.\n             map_indices = self._tables_map[_key]\n             while len(map_indices) > 1:\n                 table = self._tables[map_indices.pop()]\n-                self._remove_table(table)\n+                del table[key]\n+                if not table:\n+                    self._remove_table(table)\n             old_value = self._tables[map_indices[0]][key]\n             if _is_table_or_aot(old_value) and not _is_table_or_aot(value):\n                 # Remove the entry from the map and set value again.",
+          "comments": [
+            {
+              "url": "https://github.com/python-poetry/tomlkit/pull/677#issuecomment-6336899022",
+              "body": "Verified against the report in #675, on this branch's head 9cfbeba versus `master` at eddd27e (Python 3.11.10, Linux, editable install, `tests/toml-test` submodule initialised):\n\n| check | `master` eddd27e | this PR 9cfbeba |\n|---|---|---|\n| the #675 reproducer (`pop(\"b\")`, then `update({\"y\": [{\"z\": 1}], \"b\": {\"e\": -0.5}})`) | `IndexError: list index out of range` | succeeds; `dumps` gives `[[y.y]]\\nz = 1\\n[y]\\nd = 1\\n[y.b]\\ne = -0.5\\n`, and `tomllib.loads` of that equals `doc.unwrap()` |\n| the sibling observation from the #675 thread (`doc[\"y\"][\"y\"] = [{\"z\": 1}]`, `doc[\"y\"][\"b\"] = {\"e\": 0}`), with and without the `pop` | `d = 1` missing from `dumps` and `unwrap` in both cases | `d = 1` kept in both cases |\n| `pytest tests` | 1203 passed | 1215 passed (the 12 new parametrised cases) |\n\nSo the fix settles the sibling question from the thread as well: it was the same mechanism. The one red check (ubuntu-latest / 3.9) fails in \"Set up Python\" because the runner image has no 3.9 build for Ubuntu 26.04; it does not reach the tests.\n",
+              "user": {
+                "login": "Upua",
+                "name": "Upua",
+                "email": null,
+                "avatar_url": "https://avatars.githubusercontent.com/u/118358176?v=4",
+                "id": 118358176
+              },
+              "id": 6336899022,
+              "pull_request_review_id": null,
+              "in_reply_to_id": null,
+              "created_at": "2026-10-22T09:00:18Z",
+              "updated_at": "2026-10-22T09:00:18Z",
+              "review": null,
+              "side": null,
+              "line": null,
+              "start_line": null,
+              "path": null,
+              "body_html": "<p dir=\"auto\">Verified against the report in <a class=\"issue-link js-issue-link\" data-error-text=\"Failed to load title\" data-id=\"5973610725\" data-permission-text=\"Title is private\" data-url=\"https://github.com/python-poetry/tomlkit/issues/675\" data-hovercard-type=\"issue\" data-hovercard-url=\"/python-poetry/tomlkit/issues/675/hovercard\" href=\"https://github.com/python-poetry/tomlkit/issues/675\">#675</a>, on this branch's head <a class=\"commit-link\" data-hovercard-type=\"commit\" data-hovercard-url=\"https://github.com/python-poetry/tomlkit/commit/9cfbeba6fb5f18a8d133e20043c51f39d9205899/hovercard\" href=\"https://github.com/python-poetry/tomlkit/commit/9cfbeba6fb5f18a8d133e20043c51f39d9205899\"><tt>9cfbeba</tt></a> versus <code class=\"notranslate\">master</code> at <a class=\"commit-link\" data-hovercard-type=\"commit\" data-hovercard-url=\"https://github.com/python-poetry/tomlkit/commit/eddd27e43a62fe58707c311bfad2f52e72493f53/hovercard\" href=\"https://github.com/python-poetry/tomlkit/commit/eddd27e43a62fe58707c311bfad2f52e72493f53\"><tt>eddd27e</tt></a> (Python 3.11.10, Linux, editable install, <code class=\"notranslate\">tests/toml-test</code> submodule initialised):</p>\n<markdown-accessiblity-table><table role=\"table\">\n<thead>\n<tr>\n<th>check</th>\n<th><code class=\"notranslate\">master</code> <a class=\"commit-link\" data-hovercard-type=\"commit\" data-hovercard-url=\"https://github.com/python-poetry/tomlkit/commit/eddd27e43a62fe58707c311bfad2f52e72493f53/hovercard\" href=\"https://github.com/python-poetry/tomlkit/commit/eddd27e43a62fe58707c311bfad2f52e72493f53\"><tt>eddd27e</tt></a></th>\n<th>this PR <a class=\"commit-link\" data-hovercard-type=\"commit\" data-hovercard-url=\"https://github.com/python-poetry/tomlkit/commit/9cfbeba6fb5f18a8d133e20043c51f39d9205899/hovercard\" href=\"https://github.com/python-poetry/tomlkit/commit/9cfbeba6fb5f18a8d133e20043c51f39d9205899\"><tt>9cfbeba</tt></a></th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>the <a class=\"issue-link js-issue-link\" data-error-text=\"Failed to load title\" data-id=\"5973610725\" data-permission-text=\"Title is private\" data-url=\"https://github.com/python-poetry/tomlkit/issues/675\" data-hovercard-type=\"issue\" data-hovercard-url=\"/python-poetry/tomlkit/issues/675/hovercard\" href=\"https://github.com/python-poetry/tomlkit/issues/675\">#675</a> reproducer (<code class=\"notranslate\">pop(\"b\")</code>, then <code class=\"notranslate\">update({\"y\": [{\"z\": 1}], \"b\": {\"e\": -0.5}})</code>)</td>\n<td><code class=\"notranslate\">IndexError: list index out of range</code></td>\n<td>succeeds; <code class=\"notranslate\">dumps</code> gives <code class=\"notranslate\">[[y.y]]\\nz = 1\\n[y]\\nd = 1\\n[y.b]\\ne = -0.5\\n</code>, and <code class=\"notranslate\">tomllib.loads</code> of that equals <code class=\"notranslate\">doc.unwrap()</code></td>\n</tr>\n<tr>\n<td>the sibling observation from the <a class=\"issue-link js-issue-link\" data-error-text=\"Failed to load title\" data-id=\"5973610725\" data-permission-text=\"Title is private\" data-url=\"https://github.com/python-poetry/tomlkit/issues/675\" data-hovercard-type=\"issue\" data-hovercard-url=\"/python-poetry/tomlkit/issues/675/hovercard\" href=\"https://github.com/python-poetry/tomlkit/issues/675\">#675</a> thread (<code class=\"notranslate\">doc[\"y\"][\"y\"] = [{\"z\": 1}]</code>, <code class=\"notranslate\">doc[\"y\"][\"b\"] = {\"e\": 0}</code>), with and without the <code class=\"notranslate\">pop</code></td>\n<td><code class=\"notranslate\">d = 1</code> missing from <code class=\"notranslate\">dumps</code> and <code class=\"notranslate\">unwrap</code> in both cases</td>\n<td><code class=\"notranslate\">d = 1</code> kept in both cases</td>\n</tr>\n<tr>\n<td><code class=\"notranslate\">pytest tests</code></td>\n<td>1203 passed</td>\n<td>1215 passed (the 12 new parametrised cases)</td>\n</tr>\n</tbody>\n</table></markdown-accessiblity-table>\n<p dir=\"auto\">So the fix settles the sibling question from the thread as well: it was the same mechanism. The one red check (ubuntu-latest / 3.9) fails in \"Set up Python\" because the runner image has no 3.9 build for Ubuntu 26.04; it does not reach the tests.</p>"
+            },
+            {
+              "url": "https://github.com/python-poetry/tomlkit/pull/677#issuecomment-6442635005",
+              "body": "Hi maintainers, could someone review this fix for #675 when you have a moment? The reporter has verified it against the original reproducer. Happy to address any feedback, and thanks for your time.",
+              "user": {
+                "login": "rajmodi8905",
+                "name": "rajmodi8905",
+                "email": null,
+                "avatar_url": "https://avatars.githubusercontent.com/u/189959158?v=4",
+                "id": 189959158
+              },
+              "id": 6442635005,
+              "pull_request_review_id": null,
+              "in_reply_to_id": null,
+              "created_at": "2026-10-27T13:06:41Z",
+              "updated_at": "2026-10-27T13:06:41Z",
+              "review": null,
+              "side": null,
+              "line": null,
+              "start_line": null,
+              "path": null,
+              "body_html": "<p dir=\"auto\">Hi maintainers, could someone review this fix for <a class=\"issue-link js-issue-link\" data-error-text=\"Failed to load title\" data-id=\"5973610725\" data-permission-text=\"Title is private\" data-url=\"https://github.com/python-poetry/tomlkit/issues/675\" data-hovercard-type=\"issue\" data-hovercard-url=\"/python-poetry/tomlkit/issues/675/hovercard\" href=\"https://github.com/python-poetry/tomlkit/issues/675\">#675</a> when you have a moment? The reporter has verified it against the original reproducer. Happy to address any feedback, and thanks for your time.</p>"
+            }
+          ],
+          "created_at": "2026-10-22T08:27:03Z",
+          "updated_at": "2026-11-06T08:43:43Z",
+          "closed_at": "2026-11-06T08:43:43Z",
+          "merged_at": "2026-11-06T08:43:43Z",
+          "commits": 1,
+          "changed_files": 2,
+          "additions": 26,
+          "deletions": 2,
+          "display_url": "https://github.com/python-poetry/tomlkit/pull/677",
+          "display_title": "Fix sibling data loss when updating out-of-order tables"
+        },
+        "url": "https://github.com/python-poetry/tomlkit/pull/677",
+        "title": "Fix sibling data loss when updating out-of-order tables",
+        "diff": "@@ -1603,6 +1603,28 @@ def test_delete_key_from_out_of_order_table() -> None:\n     )\n \n \n+@pytest.mark.parametrize(\"replacement\", [{\"z\": 1}, [{\"z\": 1}], 1])\n+@pytest.mark.parametrize(\"remove_subtable\", [False, True])\n+@pytest.mark.parametrize(\"sibling_first\", [False, True])\n+def test_update_out_of_order_table_preserves_siblings(\n+    replacement: Any, remove_subtable: bool, sibling_first: bool\n+) -> None:\n+    doc = parse(\"[y.y.b]\\nc = 1\\n[y]\\nd = 1\\n[y.b]\\ne = 2\\n[y.y]\\n\")\n+    if remove_subtable:\n+        doc[\"y\"][\"y\"].pop(\"b\")\n+\n+    table = doc[\"y\"]\n+    updates = {\"y\": replacement, \"b\": {\"e\": -0.5}}\n+    if sibling_first:\n+        updates = dict(reversed(updates.items()))\n+    table.update(updates)\n+\n+    expected = {\"y\": {\"y\": replacement, \"d\": 1, \"b\": {\"e\": -0.5}}}\n+    assert table.unwrap() == expected[\"y\"]\n+    assert doc.unwrap() == expected\n+    assert parse(doc.as_string()).unwrap() == expected\n+\n+\n def test_parse_aot_without_ending_newline() -> None:\n     content = '''\\\n [[products]]\n@@ -1254,11 +1254,13 @@ def _is_table_or_aot(it: Any) -> bool:\n         _key: Key = key if isinstance(key, Key) else SingleKey(key)\n \n         if _key in self._tables_map:\n-            # Overwrite the first table and remove others\n+            # Overwrite the first occurrence and remove this key from later parts.\n             map_indices = self._tables_map[_key]\n             while len(map_indices) > 1:\n                 table = self._tables[map_indices.pop()]\n-                self._remove_table(table)\n+                del table[key]\n+                if not table:\n+                    self._remove_table(table)\n             old_value = self._tables[map_indices[0]][key]\n             if _is_table_or_aot(old_value) and not _is_table_or_aot(value):\n                 # Remove the entry from the map and set value again.",
+        "comments": [
+          {
+            "url": "https://github.com/python-poetry/tomlkit/pull/677#issuecomment-6336899022",
+            "body": "Verified against the report in #675, on this branch's head 9cfbeba versus `master` at eddd27e (Python 3.11.10, Linux, editable install, `tests/toml-test` submodule initialised):\n\n| check | `master` eddd27e | this PR 9cfbeba |\n|---|---|---|\n| the #675 reproducer (`pop(\"b\")`, then `update({\"y\": [{\"z\": 1}], \"b\": {\"e\": -0.5}})`) | `IndexError: list index out of range` | succeeds; `dumps` gives `[[y.y]]\\nz = 1\\n[y]\\nd = 1\\n[y.b]\\ne = -0.5\\n`, and `tomllib.loads` of that equals `doc.unwrap()` |\n| the sibling observation from the #675 thread (`doc[\"y\"][\"y\"] = [{\"z\": 1}]`, `doc[\"y\"][\"b\"] = {\"e\": 0}`), with and without the `pop` | `d = 1` missing from `dumps` and `unwrap` in both cases | `d = 1` kept in both cases |\n| `pytest tests` | 1203 passed | 1215 passed (the 12 new parametrised cases) |\n\nSo the fix settles the sibling question from the thread as well: it was the same mechanism. The one red check (ubuntu-latest / 3.9) fails in \"Set up Python\" because the runner image has no 3.9 build for Ubuntu 26.04; it does not reach the tests.\n",
+            "user": {
+              "login": "Upua",
+              "name": "Upua",
+              "email": null,
+              "avatar_url": "https://avatars.githubusercontent.com/u/118358176?v=4",
+              "id": 118358176
+            },
+            "id": 6336899022,
+            "pull_request_review_id": null,
+            "in_reply_to_id": null,
+            "created_at": "2026-10-22T09:00:18Z",
+            "updated_at": "2026-10-22T09:00:18Z",
+            "review": null,
+            "side": null,
+            "line": null,
+            "start_line": null,
+            "path": null,
+            "body_html": "<p dir=\"auto\">Verified against the report in <a class=\"issue-link js-issue-link\" data-error-text=\"Failed to load title\" data-id=\"5973610725\" data-permission-text=\"Title is private\" data-url=\"https://github.com/python-poetry/tomlkit/issues/675\" data-hovercard-type=\"issue\" data-hovercard-url=\"/python-poetry/tomlkit/issues/675/hovercard\" href=\"https://github.com/python-poetry/tomlkit/issues/675\">#675</a>, on this branch's head <a class=\"commit-link\" data-hovercard-type=\"commit\" data-hovercard-url=\"https://github.com/python-poetry/tomlkit/commit/9cfbeba6fb5f18a8d133e20043c51f39d9205899/hovercard\" href=\"https://github.com/python-poetry/tomlkit/commit/9cfbeba6fb5f18a8d133e20043c51f39d9205899\"><tt>9cfbeba</tt></a> versus <code class=\"notranslate\">master</code> at <a class=\"commit-link\" data-hovercard-type=\"commit\" data-hovercard-url=\"https://github.com/python-poetry/tomlkit/commit/eddd27e43a62fe58707c311bfad2f52e72493f53/hovercard\" href=\"https://github.com/python-poetry/tomlkit/commit/eddd27e43a62fe58707c311bfad2f52e72493f53\"><tt>eddd27e</tt></a> (Python 3.11.10, Linux, editable install, <code class=\"notranslate\">tests/toml-test</code> submodule initialised):</p>\n<markdown-accessiblity-table><table role=\"table\">\n<thead>\n<tr>\n<th>check</th>\n<th><code class=\"notranslate\">master</code> <a class=\"commit-link\" data-hovercard-type=\"commit\" data-hovercard-url=\"https://github.com/python-poetry/tomlkit/commit/eddd27e43a62fe58707c311bfad2f52e72493f53/hovercard\" href=\"https://github.com/python-poetry/tomlkit/commit/eddd27e43a62fe58707c311bfad2f52e72493f53\"><tt>eddd27e</tt></a></th>\n<th>this PR <a class=\"commit-link\" data-hovercard-type=\"commit\" data-hovercard-url=\"https://github.com/python-poetry/tomlkit/commit/9cfbeba6fb5f18a8d133e20043c51f39d9205899/hovercard\" href=\"https://github.com/python-poetry/tomlkit/commit/9cfbeba6fb5f18a8d133e20043c51f39d9205899\"><tt>9cfbeba</tt></a></th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>the <a class=\"issue-link js-issue-link\" data-error-text=\"Failed to load title\" data-id=\"5973610725\" data-permission-text=\"Title is private\" data-url=\"https://github.com/python-poetry/tomlkit/issues/675\" data-hovercard-type=\"issue\" data-hovercard-url=\"/python-poetry/tomlkit/issues/675/hovercard\" href=\"https://github.com/python-poetry/tomlkit/issues/675\">#675</a> reproducer (<code class=\"notranslate\">pop(\"b\")</code>, then <code class=\"notranslate\">update({\"y\": [{\"z\": 1}], \"b\": {\"e\": -0.5}})</code>)</td>\n<td><code class=\"notranslate\">IndexError: list index out of range</code></td>\n<td>succeeds; <code class=\"notranslate\">dumps</code> gives <code class=\"notranslate\">[[y.y]]\\nz = 1\\n[y]\\nd = 1\\n[y.b]\\ne = -0.5\\n</code>, and <code class=\"notranslate\">tomllib.loads</code> of that equals <code class=\"notranslate\">doc.unwrap()</code></td>\n</tr>\n<tr>\n<td>the sibling observation from the <a class=\"issue-link js-issue-link\" data-error-text=\"Failed to load title\" data-id=\"5973610725\" data-permission-text=\"Title is private\" data-url=\"https://github.com/python-poetry/tomlkit/issues/675\" data-hovercard-type=\"issue\" data-hovercard-url=\"/python-poetry/tomlkit/issues/675/hovercard\" href=\"https://github.com/python-poetry/tomlkit/issues/675\">#675</a> thread (<code class=\"notranslate\">doc[\"y\"][\"y\"] = [{\"z\": 1}]</code>, <code class=\"notranslate\">doc[\"y\"][\"b\"] = {\"e\": 0}</code>), with and without the <code class=\"notranslate\">pop</code></td>\n<td><code class=\"notranslate\">d = 1</code> missing from <code class=\"notranslate\">dumps</code> and <code class=\"notranslate\">unwrap</code> in both cases</td>\n<td><code class=\"notranslate\">d = 1</code> kept in both cases</td>\n</tr>\n<tr>\n<td><code class=\"notranslate\">pytest tests</code></td>\n<td>1203 passed</td>\n<td>1215 passed (the 12 new parametrised cases)</td>\n</tr>\n</tbody>\n</table></markdown-accessiblity-table>\n<p dir=\"auto\">So the fix settles the sibling question from the thread as well: it was the same mechanism. The one red check (ubuntu-latest / 3.9) fails in \"Set up Python\" because the runner image has no 3.9 build for Ubuntu 26.04; it does not reach the tests.</p>"
+          },
+          {
+            "url": "https://github.com/python-poetry/tomlkit/pull/677#issuecomment-6442635005",
+            "body": "Hi maintainers, could someone review this fix for #675 when you have a moment? The reporter has verified it against the original reproducer. Happy to address any feedback, and thanks for your time.",
+            "user": {
+              "login": "rajmodi8905",
+              "name": "rajmodi8905",
+              "email": null,
+              "avatar_url": "https://avatars.githubusercontent.com/u/189959158?v=4",
+              "id": 189959158
+            },
+            "id": 6442635005,
+            "pull_request_review_id": null,
+            "in_reply_to_id": null,
+            "created_at": "2026-10-27T13:06:41Z",
+            "updated_at": "2026-10-27T13:06:41Z",
+            "review": null,
+            "side": null,
+            "line": null,
+            "start_line": null,
+            "path": null,
+            "body_html": "<p dir=\"auto\">Hi maintainers, could someone review this fix for <a class=\"issue-link js-issue-link\" data-error-text=\"Failed to load title\" data-id=\"5973610725\" data-permission-text=\"Title is private\" data-url=\"https://github.com/python-poetry/tomlkit/issues/675\" data-hovercard-type=\"issue\" data-hovercard-url=\"/python-poetry/tomlkit/issues/675/hovercard\" href=\"https://github.com/python-poetry/tomlkit/issues/675\">#675</a> when you have a moment? The reporter has verified it against the original reproducer. Happy to address any feedback, and thanks for your time.</p>"
+          }
+        ],
+        "display_url": "https://github.com/python-poetry/tomlkit/pull/677",
+        "display_title": "Fix sibling data loss when updating out-of-order tables"
+      },
+      "isError": false
+    }
+  }
+}

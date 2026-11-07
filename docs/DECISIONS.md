@@ -2615,3 +2615,31 @@ Never repeat an admitted identity. These checks establish at most workflow
 exposure; freeze a separate controller and task-intake rule before seeking any
 fresh-task improvement. Preserve the 1,293-ID offline coverage and 259-category
 scientific validation separately from model evidence.
+
+## November 6: freeze complete-root support selection for fresh intake
+
+Both authored native exposures pass and both repairs independently replay.
+Preserve the pre-admission Git path failure and its forward-slash correction;
+no model identity was repeated. The planner receives a valid supplied-model
+output, but policy-following and utility are not demonstrated.
+
+Freeze the unchanged source controller and the [fresh protocol](../experiments/dependency_memory/decision_tools/FRESH_PROTOCOL.md)
+before searching for tasks. Compare reader versus bundle on eight unused bugs,
+two repetitions each, with the prior 15% efficiency / two-additional-repairs
+thresholds and complete-accounting requirement. Seek concrete cross-definition
+behavior and align prompts with all graded contracts. Leave the planner out of
+this comparison so its modeling overhead does not change the treatment.
+
+## November 6: accept and freeze the eight-task bundle comparison
+
+Freeze 32 reader/bundle identities after all eight tasks satisfy public-pass,
+target-regression-fail and reference-pass checks, and after eight real native
+sandbox/import/Git/spawn/public-test preflights pass. Keep the initial pytest
+configuration errors and the two branch-tip/merge-base corrections. One
+unrelated Windows datetime-message test is explicitly excluded for b6 in both
+arms and grading. Two Marshmallow clock-generated case labels receive a narrow
+AST-verified identity mapping; raw labels and outcomes remain intact. These
+choices precede every fresh native admission. The [task contracts](../experiments/dependency_memory/results/decision_tools_fresh_2026-11-06/CONTRACTS.md)
+and [environment](../experiments/dependency_memory/results/decision_tools_fresh_2026-11-06/ENVIRONMENT.md)
+are bound in the allocation. The original practical-gain thresholds remain
+unchanged and all admitted identities remain non-repeatable.

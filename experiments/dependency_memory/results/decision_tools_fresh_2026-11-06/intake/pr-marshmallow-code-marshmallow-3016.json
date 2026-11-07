@@ -1,0 +1,373 @@
+{
+  "queried_utc": "2026-11-07T04:22:06.516Z",
+  "repo": "marshmallow-code/marshmallow",
+  "number": 3016,
+  "result": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Action completed."
+        }
+      ],
+      "structuredContent": {
+        "pull_request": {
+          "url": "https://github.com/marshmallow-code/marshmallow/pull/3016",
+          "number": 3016,
+          "state": "closed",
+          "merged": true,
+          "mergeable": false,
+          "draft": false,
+          "body": "`validate.URL` rejects an absolute URL whose fragment follows an empty path with no query:\n\n```python\nfrom marshmallow import validate\nvalidate.URL()(\"https://example.com#frag\")   # ValidationError: Not a valid URL.\n```\n\nAdding a path or a query makes it pass (`https://example.com/#frag`, `https://example.com?a=1#frag`), so only the bare-host + fragment case is affected. Per RFC 3986 a fragment may follow an empty path, and anchor links to a domain root (`https://example.com#section`) are common and valid.\n\nThe tail regex after the host allowed `/`, `/…` or `?…`, but a `#fragment` could only appear inside the path/query part. This adds `#` to the set of characters that may introduce the URL tail. As a consequence a bare `#frag` is now also accepted in relative mode, which matches the existing handling of a bare `?query` and is an RFC 3986 same-document reference.\n\n### Testing\n\nAdded cases to the existing parametrized URL tests in `tests/test_validate.py` (absolute `#fragment` / `user@host#fragment`, and a bare `#frag` in both relative lists). Full test suite passes (`1188 passed`); `ruff check`/`ruff format` clean.\n\n---\nUsed AI assistance on this; I reviewed and tested the change myself.",
+          "title": "Fix URL validator rejecting a fragment after an empty path",
+          "base": "dev",
+          "base_sha": "3207be31474530f7c0685dfbd7b4faca5b35fbf5",
+          "head": "fix-url-fragment-empty-path",
+          "head_sha": "8789c964681861b5901a310972f66f37a8dc810d",
+          "head_repo_id": 1324352687,
+          "head_repo_full_name": "hdimer/marshmallow",
+          "merge_commit_sha": "902f99c4151d1f0c4c3b8e8dfbafc7b6a76aeaa6",
+          "user": {
+            "login": "hdimer",
+            "name": "hdimer",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/94395445?v=4",
+            "id": 94395445
+          },
+          "requested_reviewers": null,
+          "requested_team_reviewers": null,
+          "diff": "@@ -188,3 +188,4 @@ Contributors (chronological)\n - `@rstar327 <https://github.com/rstar327>`_\n - Kadir Can Ozden  `@bysiber  <https://github.com/bysiber>`_\n - Dhruvil Darji  `@dhruvildarji  <https://github.com/dhruvildarji>`_\n+- Haïm Dimer `@hdimer  <https://github.com/hdimer>`_\n@@ -9,6 +9,11 @@ Features:\n - If `by_value` is enabled on an enum with a `None` value `allow_none` now defaults to `True`.\n   Thanks :user:`GeraldineGalindo` for the suggestion (:issue:`2985`).\n \n+Bug fixes:\n+\n+- `marshmallow.validate.URL` accepts a fragment that follows an empty path,\n+  e.g. ``https://example.com#frag`` (:pr:`3016`). Thanks :user:`hdimer` for the PR.\n+\n 4.3.0 (2026-04-03)\n ------------------\n \n@@ -157,7 +157,7 @@ def _regex_generator(\n                     r\"(?::\\d+)?\",\n                 )\n             )\n-            relative_part = r\"(?:/?|[/?]\\S+)\\Z\"\n+            relative_part = r\"(?:/?|[/?#]\\S+)\\Z\"\n \n             if relative:\n                 if absolute:\n@@ -32,6 +32,8 @@\n         \"http://:pass@example.com\",\n         \"http://@example.com\",\n         \"http://AZaz09-._~%2A!$&'()*+,;=:@example.com\",\n+        \"http://example.org#fragment\",\n+        \"http://user@example.com#fragment\",\n     ],\n )\n def test_url_absolute_valid(valid_url):\n@@ -88,6 +90,7 @@ def test_url_absolute_invalid(invalid_url):\n         \"/foo/bar\",\n         \"/foo?bar\",\n         \"/foo?bar#baz\",\n+        \"#frag\",\n     ],\n )\n def test_url_relative_valid(valid_url):\n@@ -124,6 +127,7 @@ def test_url_relative_invalid(invalid_url):\n         \"/foo?bar\",\n         \"?bar\",\n         \"/foo?bar#baz\",\n+        \"#frag\",\n     ],\n )\n def test_url_relative_only_valid(valid_url):",
+          "comments": [
+            {
+              "url": "https://github.com/marshmallow-code/marshmallow/pull/3016#discussion_r3738092541",
+              "body": "I'd remove the comment.",
+              "user": {
+                "login": "lafrech",
+                "name": "lafrech",
+                "email": null,
+                "avatar_url": "https://avatars.githubusercontent.com/u/1767010?v=4",
+                "id": 1767010
+              },
+              "id": 3738092541,
+              "pull_request_review_id": 4885750122,
+              "in_reply_to_id": null,
+              "created_at": "2026-08-07T18:56:21Z",
+              "updated_at": "2026-08-07T18:57:36Z",
+              "review": null,
+              "side": "RIGHT",
+              "line": 160,
+              "start_line": null,
+              "path": "src/marshmallow/validate.py",
+              "body_html": "<p dir=\"auto\">I'd remove the comment.</p>"
+            },
+            {
+              "url": "https://github.com/marshmallow-code/marshmallow/pull/3016#pullrequestreview-4885750122",
+              "body": "Thanks.\n\nI suck at regexes but I think Django ORM does that too: https://github.com/django/django/blob/stable/6.0.x/django/core/validators.py#L130.\n\n",
+              "user": {
+                "login": "lafrech",
+                "name": "lafrech",
+                "email": null,
+                "avatar_url": "https://avatars.githubusercontent.com/u/1767010?u=0260c9e45ac409854f01a7b21363788a35174875&v=4",
+                "id": 1767010
+              },
+              "id": 4885750122,
+              "pull_request_review_id": null,
+              "in_reply_to_id": null,
+              "created_at": "2026-08-07T18:57:36Z",
+              "updated_at": null,
+              "review": "APPROVED",
+              "side": null,
+              "line": null,
+              "start_line": null,
+              "path": null,
+              "body_html": "<p dir=\"auto\">Thanks.</p>\n<p dir=\"auto\">I suck at regexes but I think Django ORM does that too: <a href=\"https://github.com/django/django/blob/stable/6.0.x/django/core/validators.py#L130\">https://github.com/django/django/blob/stable/6.0.x/django/core/validators.py#L130</a>.</p>"
+            },
+            {
+              "url": "https://github.com/marshmallow-code/marshmallow/pull/3016#issuecomment-5220959056",
+              "body": "BTW anyone knows why I only get \"rebase and merge\" and \"squash and merge\" options anymore on the green merge button above ? What happened to the \"normal merge\" option?",
+              "user": {
+                "login": "lafrech",
+                "name": "lafrech",
+                "email": null,
+                "avatar_url": "https://avatars.githubusercontent.com/u/1767010?v=4",
+                "id": 1767010
+              },
+              "id": 5220959056,
+              "pull_request_review_id": null,
+              "in_reply_to_id": null,
+              "created_at": "2026-08-07T19:00:44Z",
+              "updated_at": "2026-08-07T19:00:44Z",
+              "review": null,
+              "side": null,
+              "line": null,
+              "start_line": null,
+              "path": null,
+              "body_html": "<p dir=\"auto\">BTW anyone knows why I only get \"rebase and merge\" and \"squash and merge\" options anymore on the green merge button above ? What happened to the \"normal merge\" option?</p>"
+            },
+            {
+              "url": "https://github.com/marshmallow-code/marshmallow/pull/3016#issuecomment-5222951779",
+              "body": "@lafrech Allow merge commits is unchecked in settings. Feel free to re-enable it, but is there an advantage to that over the other options?\r\n\r\n\r\n<img width=\"1124\" height=\"620\" alt=\"Screenshot 2026-08-07 at 18 45 36@2x\" src=\"https://github.com/user-attachments/assets/c60fdbef-2182-4074-a7b1-5eca579716c2\" />\r\n",
+              "user": {
+                "login": "sloria",
+                "name": "sloria",
+                "email": null,
+                "avatar_url": "https://avatars.githubusercontent.com/u/2379650?v=4",
+                "id": 2379650
+              },
+              "id": 5222951779,
+              "pull_request_review_id": null,
+              "in_reply_to_id": null,
+              "created_at": "2026-08-07T22:46:36Z",
+              "updated_at": "2026-08-07T22:46:36Z",
+              "review": null,
+              "side": null,
+              "line": null,
+              "start_line": null,
+              "path": null,
+              "body_html": "<p dir=\"auto\"><a class=\"user-mention notranslate\" data-hovercard-type=\"user\" data-hovercard-url=\"/users/lafrech/hovercard\" data-octo-click=\"hovercard-link-click\" data-octo-dimensions=\"link_type:self\" href=\"https://github.com/lafrech\">@lafrech</a> Allow merge commits is unchecked in settings. Feel free to re-enable it, but is there an advantage to that over the other options?</p>\n<a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://private-user-images.githubusercontent.com/2379650/633175329-c60fdbef-2182-4074-a7b1-5eca579716c2.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3OTQwMjU1OTcsIm5iZiI6MTc5NDAyNTI5NywicGF0aCI6Ii8yMzc5NjUwLzYzMzE3NTMyOS1jNjBmZGJlZi0yMTgyLTQwNzQtYTdiMS01ZWNhNTc5NzE2YzIucG5nP1gtQW16LUFsZ29yaXRobT1BV1M0LUhNQUMtU0hBMjU2JlgtQW16LUNyZWRlbnRpYWw9QUtJQVZDT0RZTFNBNTNQUUs0WkElMkYyMDI2MTEwNyUyRnVzLWVhc3QtMSUyRnMzJTJGYXdzNF9yZXF1ZXN0JlgtQW16LURhdGU9MjAyNjExMDdUMDQyMTM3WiZYLUFtei1FeHBpcmVzPTMwMCZYLUFtei1TaWduYXR1cmU9OWFjNGU0MmQyYzk3NmQ4YmM2MmFlMDdjNjMwZGEzZjIwN2I5ZDI5MDgyOTI3YTA2NDA0MWM0YzdmZjVkNjIxOCZYLUFtei1TaWduZWRIZWFkZXJzPWhvc3QmcmVzcG9uc2UtY29udGVudC10eXBlPWltYWdlJTJGcG5nIn0.oay9uc5YtjGDhuYzeJeztmLn6vC0DgjwrNAI_3wOhlQ\"><img width=\"1124\" height=\"620\" alt=\"Screenshot 2026-08-07 at 18 45 36@2x\" src=\"https://private-user-images.githubusercontent.com/2379650/633175329-c60fdbef-2182-4074-a7b1-5eca579716c2.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3OTQwMjU1OTcsIm5iZiI6MTc5NDAyNTI5NywicGF0aCI6Ii8yMzc5NjUwLzYzMzE3NTMyOS1jNjBmZGJlZi0yMTgyLTQwNzQtYTdiMS01ZWNhNTc5NzE2YzIucG5nP1gtQW16LUFsZ29yaXRobT1BV1M0LUhNQUMtU0hBMjU2JlgtQW16LUNyZWRlbnRpYWw9QUtJQVZDT0RZTFNBNTNQUUs0WkElMkYyMDI2MTEwNyUyRnVzLWVhc3QtMSUyRnMzJTJGYXdzNF9yZXF1ZXN0JlgtQW16LURhdGU9MjAyNjExMDdUMDQyMTM3WiZYLUFtei1FeHBpcmVzPTMwMCZYLUFtei1TaWduYXR1cmU9OWFjNGU0MmQyYzk3NmQ4YmM2MmFlMDdjNjMwZGEzZjIwN2I5ZDI5MDgyOTI3YTA2NDA0MWM0YzdmZjVkNjIxOCZYLUFtei1TaWduZWRIZWFkZXJzPWhvc3QmcmVzcG9uc2UtY29udGVudC10eXBlPWltYWdlJTJGcG5nIn0.oay9uc5YtjGDhuYzeJeztmLn6vC0DgjwrNAI_3wOhlQ\" style=\"max-width: 100%; height: auto; max-height: 620px;; aspect-ratio: 1124 / 620; background-color: var(--bgColor-muted); border-radius: 6px\" class=\"js-gh-image-fallback\"></a>"
+            },
+            {
+              "url": "https://github.com/marshmallow-code/marshmallow/pull/3016#issuecomment-5224761899",
+              "body": "Done, removed.",
+              "user": {
+                "login": "hdimer",
+                "name": "hdimer",
+                "email": null,
+                "avatar_url": "https://avatars.githubusercontent.com/u/94395445?v=4",
+                "id": 94395445
+              },
+              "id": 5224761899,
+              "pull_request_review_id": null,
+              "in_reply_to_id": null,
+              "created_at": "2026-08-08T05:38:05Z",
+              "updated_at": "2026-08-08T05:38:05Z",
+              "review": null,
+              "side": null,
+              "line": null,
+              "start_line": null,
+              "path": null,
+              "body_html": "<p dir=\"auto\">Done, removed.</p>"
+            },
+            {
+              "url": "https://github.com/marshmallow-code/marshmallow/pull/3016#issuecomment-5225611304",
+              "body": "> @lafrech Allow merge commits is unchecked in settings. Feel free to re-enable it, but is there an advantage to that over the other options?\r\n\r\nAh OK. Fine, then.\r\n\r\nTypically, in my repos, I rebase CI PRs and merge non-trivial PRs. A side-benefit of the merge is that the commit contains the PR number. Also, I have projects for which merges are fine but rebases nearly impossible, although this shouldn't happen here, as we expect users to rebase PRs.\r\n\r\nOverall, this setting is fine for marshmallow.",
+              "user": {
+                "login": "lafrech",
+                "name": "lafrech",
+                "email": null,
+                "avatar_url": "https://avatars.githubusercontent.com/u/1767010?v=4",
+                "id": 1767010
+              },
+              "id": 5225611304,
+              "pull_request_review_id": null,
+              "in_reply_to_id": null,
+              "created_at": "2026-08-08T09:58:53Z",
+              "updated_at": "2026-08-08T09:58:53Z",
+              "review": null,
+              "side": null,
+              "line": null,
+              "start_line": null,
+              "path": null,
+              "body_html": "<blockquote>\n<p dir=\"auto\"><a class=\"user-mention notranslate\" data-hovercard-type=\"user\" data-hovercard-url=\"/users/lafrech/hovercard\" data-octo-click=\"hovercard-link-click\" data-octo-dimensions=\"link_type:self\" href=\"https://github.com/lafrech\">@lafrech</a> Allow merge commits is unchecked in settings. Feel free to re-enable it, but is there an advantage to that over the other options?</p>\n</blockquote>\n<p dir=\"auto\">Ah OK. Fine, then.</p>\n<p dir=\"auto\">Typically, in my repos, I rebase CI PRs and merge non-trivial PRs. A side-benefit of the merge is that the commit contains the PR number. Also, I have projects for which merges are fine but rebases nearly impossible, although this shouldn't happen here, as we expect users to rebase PRs.</p>\n<p dir=\"auto\">Overall, this setting is fine for marshmallow.</p>"
+            },
+            {
+              "url": "https://github.com/marshmallow-code/marshmallow/pull/3016#issuecomment-5225625862",
+              "body": "LGTM. I'll be AFK for a few days. Holding this in case another maintainer wants to review. I can merge and release when I'm back.",
+              "user": {
+                "login": "lafrech",
+                "name": "lafrech",
+                "email": null,
+                "avatar_url": "https://avatars.githubusercontent.com/u/1767010?v=4",
+                "id": 1767010
+              },
+              "id": 5225625862,
+              "pull_request_review_id": null,
+              "in_reply_to_id": null,
+              "created_at": "2026-08-08T10:03:30Z",
+              "updated_at": "2026-08-08T10:03:30Z",
+              "review": null,
+              "side": null,
+              "line": null,
+              "start_line": null,
+              "path": null,
+              "body_html": "<p dir=\"auto\">LGTM. I'll be AFK for a few days. Holding this in case another maintainer wants to review. I can merge and release when I'm back.</p>"
+            }
+          ],
+          "created_at": "2026-08-05T18:11:01Z",
+          "updated_at": "2026-08-08T14:24:08Z",
+          "closed_at": "2026-08-08T14:24:08Z",
+          "merged_at": "2026-08-08T14:24:08Z",
+          "commits": 4,
+          "changed_files": 4,
+          "additions": 11,
+          "deletions": 1,
+          "display_url": "https://github.com/marshmallow-code/marshmallow/pull/3016",
+          "display_title": "Fix URL validator rejecting a fragment after an empty path"
+        },
+        "url": "https://github.com/marshmallow-code/marshmallow/pull/3016",
+        "title": "Fix URL validator rejecting a fragment after an empty path",
+        "diff": "@@ -188,3 +188,4 @@ Contributors (chronological)\n - `@rstar327 <https://github.com/rstar327>`_\n - Kadir Can Ozden  `@bysiber  <https://github.com/bysiber>`_\n - Dhruvil Darji  `@dhruvildarji  <https://github.com/dhruvildarji>`_\n+- Haïm Dimer `@hdimer  <https://github.com/hdimer>`_\n@@ -9,6 +9,11 @@ Features:\n - If `by_value` is enabled on an enum with a `None` value `allow_none` now defaults to `True`.\n   Thanks :user:`GeraldineGalindo` for the suggestion (:issue:`2985`).\n \n+Bug fixes:\n+\n+- `marshmallow.validate.URL` accepts a fragment that follows an empty path,\n+  e.g. ``https://example.com#frag`` (:pr:`3016`). Thanks :user:`hdimer` for the PR.\n+\n 4.3.0 (2026-04-03)\n ------------------\n \n@@ -157,7 +157,7 @@ def _regex_generator(\n                     r\"(?::\\d+)?\",\n                 )\n             )\n-            relative_part = r\"(?:/?|[/?]\\S+)\\Z\"\n+            relative_part = r\"(?:/?|[/?#]\\S+)\\Z\"\n \n             if relative:\n                 if absolute:\n@@ -32,6 +32,8 @@\n         \"http://:pass@example.com\",\n         \"http://@example.com\",\n         \"http://AZaz09-._~%2A!$&'()*+,;=:@example.com\",\n+        \"http://example.org#fragment\",\n+        \"http://user@example.com#fragment\",\n     ],\n )\n def test_url_absolute_valid(valid_url):\n@@ -88,6 +90,7 @@ def test_url_absolute_invalid(invalid_url):\n         \"/foo/bar\",\n         \"/foo?bar\",\n         \"/foo?bar#baz\",\n+        \"#frag\",\n     ],\n )\n def test_url_relative_valid(valid_url):\n@@ -124,6 +127,7 @@ def test_url_relative_invalid(invalid_url):\n         \"/foo?bar\",\n         \"?bar\",\n         \"/foo?bar#baz\",\n+        \"#frag\",\n     ],\n )\n def test_url_relative_only_valid(valid_url):",
+        "comments": [
+          {
+            "url": "https://github.com/marshmallow-code/marshmallow/pull/3016#discussion_r3738092541",
+            "body": "I'd remove the comment.",
+            "user": {
+              "login": "lafrech",
+              "name": "lafrech",
+              "email": null,
+              "avatar_url": "https://avatars.githubusercontent.com/u/1767010?v=4",
+              "id": 1767010
+            },
+            "id": 3738092541,
+            "pull_request_review_id": 4885750122,
+            "in_reply_to_id": null,
+            "created_at": "2026-08-07T18:56:21Z",
+            "updated_at": "2026-08-07T18:57:36Z",
+            "review": null,
+            "side": "RIGHT",
+            "line": 160,
+            "start_line": null,
+            "path": "src/marshmallow/validate.py",
+            "body_html": "<p dir=\"auto\">I'd remove the comment.</p>"
+          },
+          {
+            "url": "https://github.com/marshmallow-code/marshmallow/pull/3016#pullrequestreview-4885750122",
+            "body": "Thanks.\n\nI suck at regexes but I think Django ORM does that too: https://github.com/django/django/blob/stable/6.0.x/django/core/validators.py#L130.\n\n",
+            "user": {
+              "login": "lafrech",
+              "name": "lafrech",
+              "email": null,
+              "avatar_url": "https://avatars.githubusercontent.com/u/1767010?u=0260c9e45ac409854f01a7b21363788a35174875&v=4",
+              "id": 1767010
+            },
+            "id": 4885750122,
+            "pull_request_review_id": null,
+            "in_reply_to_id": null,
+            "created_at": "2026-08-07T18:57:36Z",
+            "updated_at": null,
+            "review": "APPROVED",
+            "side": null,
+            "line": null,
+            "start_line": null,
+            "path": null,
+            "body_html": "<p dir=\"auto\">Thanks.</p>\n<p dir=\"auto\">I suck at regexes but I think Django ORM does that too: <a href=\"https://github.com/django/django/blob/stable/6.0.x/django/core/validators.py#L130\">https://github.com/django/django/blob/stable/6.0.x/django/core/validators.py#L130</a>.</p>"
+          },
+          {
+            "url": "https://github.com/marshmallow-code/marshmallow/pull/3016#issuecomment-5220959056",
+            "body": "BTW anyone knows why I only get \"rebase and merge\" and \"squash and merge\" options anymore on the green merge button above ? What happened to the \"normal merge\" option?",
+            "user": {
+              "login": "lafrech",
+              "name": "lafrech",
+              "email": null,
+              "avatar_url": "https://avatars.githubusercontent.com/u/1767010?v=4",
+              "id": 1767010
+            },
+            "id": 5220959056,
+            "pull_request_review_id": null,
+            "in_reply_to_id": null,
+            "created_at": "2026-08-07T19:00:44Z",
+            "updated_at": "2026-08-07T19:00:44Z",
+            "review": null,
+            "side": null,
+            "line": null,
+            "start_line": null,
+            "path": null,
+            "body_html": "<p dir=\"auto\">BTW anyone knows why I only get \"rebase and merge\" and \"squash and merge\" options anymore on the green merge button above ? What happened to the \"normal merge\" option?</p>"
+          },
+          {
+            "url": "https://github.com/marshmallow-code/marshmallow/pull/3016#issuecomment-5222951779",
+            "body": "@lafrech Allow merge commits is unchecked in settings. Feel free to re-enable it, but is there an advantage to that over the other options?\r\n\r\n\r\n<img width=\"1124\" height=\"620\" alt=\"Screenshot 2026-08-07 at 18 45 36@2x\" src=\"https://github.com/user-attachments/assets/c60fdbef-2182-4074-a7b1-5eca579716c2\" />\r\n",
+            "user": {
+              "login": "sloria",
+              "name": "sloria",
+              "email": null,
+              "avatar_url": "https://avatars.githubusercontent.com/u/2379650?v=4",
+              "id": 2379650
+            },
+            "id": 5222951779,
+            "pull_request_review_id": null,
+            "in_reply_to_id": null,
+            "created_at": "2026-08-07T22:46:36Z",
+            "updated_at": "2026-08-07T22:46:36Z",
+            "review": null,
+            "side": null,
+            "line": null,
+            "start_line": null,
+            "path": null,
+            "body_html": "<p dir=\"auto\"><a class=\"user-mention notranslate\" data-hovercard-type=\"user\" data-hovercard-url=\"/users/lafrech/hovercard\" data-octo-click=\"hovercard-link-click\" data-octo-dimensions=\"link_type:self\" href=\"https://github.com/lafrech\">@lafrech</a> Allow merge commits is unchecked in settings. Feel free to re-enable it, but is there an advantage to that over the other options?</p>\n<a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://private-user-images.githubusercontent.com/2379650/633175329-c60fdbef-2182-4074-a7b1-5eca579716c2.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3OTQwMjU1OTcsIm5iZiI6MTc5NDAyNTI5NywicGF0aCI6Ii8yMzc5NjUwLzYzMzE3NTMyOS1jNjBmZGJlZi0yMTgyLTQwNzQtYTdiMS01ZWNhNTc5NzE2YzIucG5nP1gtQW16LUFsZ29yaXRobT1BV1M0LUhNQUMtU0hBMjU2JlgtQW16LUNyZWRlbnRpYWw9QUtJQVZDT0RZTFNBNTNQUUs0WkElMkYyMDI2MTEwNyUyRnVzLWVhc3QtMSUyRnMzJTJGYXdzNF9yZXF1ZXN0JlgtQW16LURhdGU9MjAyNjExMDdUMDQyMTM3WiZYLUFtei1FeHBpcmVzPTMwMCZYLUFtei1TaWduYXR1cmU9OWFjNGU0MmQyYzk3NmQ4YmM2MmFlMDdjNjMwZGEzZjIwN2I5ZDI5MDgyOTI3YTA2NDA0MWM0YzdmZjVkNjIxOCZYLUFtei1TaWduZWRIZWFkZXJzPWhvc3QmcmVzcG9uc2UtY29udGVudC10eXBlPWltYWdlJTJGcG5nIn0.oay9uc5YtjGDhuYzeJeztmLn6vC0DgjwrNAI_3wOhlQ\"><img width=\"1124\" height=\"620\" alt=\"Screenshot 2026-08-07 at 18 45 36@2x\" src=\"https://private-user-images.githubusercontent.com/2379650/633175329-c60fdbef-2182-4074-a7b1-5eca579716c2.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3OTQwMjU1OTcsIm5iZiI6MTc5NDAyNTI5NywicGF0aCI6Ii8yMzc5NjUwLzYzMzE3NTMyOS1jNjBmZGJlZi0yMTgyLTQwNzQtYTdiMS01ZWNhNTc5NzE2YzIucG5nP1gtQW16LUFsZ29yaXRobT1BV1M0LUhNQUMtU0hBMjU2JlgtQW16LUNyZWRlbnRpYWw9QUtJQVZDT0RZTFNBNTNQUUs0WkElMkYyMDI2MTEwNyUyRnVzLWVhc3QtMSUyRnMzJTJGYXdzNF9yZXF1ZXN0JlgtQW16LURhdGU9MjAyNjExMDdUMDQyMTM3WiZYLUFtei1FeHBpcmVzPTMwMCZYLUFtei1TaWduYXR1cmU9OWFjNGU0MmQyYzk3NmQ4YmM2MmFlMDdjNjMwZGEzZjIwN2I5ZDI5MDgyOTI3YTA2NDA0MWM0YzdmZjVkNjIxOCZYLUFtei1TaWduZWRIZWFkZXJzPWhvc3QmcmVzcG9uc2UtY29udGVudC10eXBlPWltYWdlJTJGcG5nIn0.oay9uc5YtjGDhuYzeJeztmLn6vC0DgjwrNAI_3wOhlQ\" style=\"max-width: 100%; height: auto; max-height: 620px;; aspect-ratio: 1124 / 620; background-color: var(--bgColor-muted); border-radius: 6px\" class=\"js-gh-image-fallback\"></a>"
+          },
+          {
+            "url": "https://github.com/marshmallow-code/marshmallow/pull/3016#issuecomment-5224761899",
+            "body": "Done, removed.",
+            "user": {
+              "login": "hdimer",
+              "name": "hdimer",
+              "email": null,
+              "avatar_url": "https://avatars.githubusercontent.com/u/94395445?v=4",
+              "id": 94395445
+            },
+            "id": 5224761899,
+            "pull_request_review_id": null,
+            "in_reply_to_id": null,
+            "created_at": "2026-08-08T05:38:05Z",
+            "updated_at": "2026-08-08T05:38:05Z",
+            "review": null,
+            "side": null,
+            "line": null,
+            "start_line": null,
+            "path": null,
+            "body_html": "<p dir=\"auto\">Done, removed.</p>"
+          },
+          {
+            "url": "https://github.com/marshmallow-code/marshmallow/pull/3016#issuecomment-5225611304",
+            "body": "> @lafrech Allow merge commits is unchecked in settings. Feel free to re-enable it, but is there an advantage to that over the other options?\r\n\r\nAh OK. Fine, then.\r\n\r\nTypically, in my repos, I rebase CI PRs and merge non-trivial PRs. A side-benefit of the merge is that the commit contains the PR number. Also, I have projects for which merges are fine but rebases nearly impossible, although this shouldn't happen here, as we expect users to rebase PRs.\r\n\r\nOverall, this setting is fine for marshmallow.",
+            "user": {
+              "login": "lafrech",
+              "name": "lafrech",
+              "email": null,
+              "avatar_url": "https://avatars.githubusercontent.com/u/1767010?v=4",
+              "id": 1767010
+            },
+            "id": 5225611304,
+            "pull_request_review_id": null,
+            "in_reply_to_id": null,
+            "created_at": "2026-08-08T09:58:53Z",
+            "updated_at": "2026-08-08T09:58:53Z",
+            "review": null,
+            "side": null,
+            "line": null,
+            "start_line": null,
+            "path": null,
+            "body_html": "<blockquote>\n<p dir=\"auto\"><a class=\"user-mention notranslate\" data-hovercard-type=\"user\" data-hovercard-url=\"/users/lafrech/hovercard\" data-octo-click=\"hovercard-link-click\" data-octo-dimensions=\"link_type:self\" href=\"https://github.com/lafrech\">@lafrech</a> Allow merge commits is unchecked in settings. Feel free to re-enable it, but is there an advantage to that over the other options?</p>\n</blockquote>\n<p dir=\"auto\">Ah OK. Fine, then.</p>\n<p dir=\"auto\">Typically, in my repos, I rebase CI PRs and merge non-trivial PRs. A side-benefit of the merge is that the commit contains the PR number. Also, I have projects for which merges are fine but rebases nearly impossible, although this shouldn't happen here, as we expect users to rebase PRs.</p>\n<p dir=\"auto\">Overall, this setting is fine for marshmallow.</p>"
+          },
+          {
+            "url": "https://github.com/marshmallow-code/marshmallow/pull/3016#issuecomment-5225625862",
+            "body": "LGTM. I'll be AFK for a few days. Holding this in case another maintainer wants to review. I can merge and release when I'm back.",
+            "user": {
+              "login": "lafrech",
+              "name": "lafrech",
+              "email": null,
+              "avatar_url": "https://avatars.githubusercontent.com/u/1767010?v=4",
+              "id": 1767010
+            },
+            "id": 5225625862,
+            "pull_request_review_id": null,
+            "in_reply_to_id": null,
+            "created_at": "2026-08-08T10:03:30Z",
+            "updated_at": "2026-08-08T10:03:30Z",
+            "review": null,
+            "side": null,
+            "line": null,
+            "start_line": null,
+            "path": null,
+            "body_html": "<p dir=\"auto\">LGTM. I'll be AFK for a few days. Holding this in case another maintainer wants to review. I can merge and release when I'm back.</p>"
+          }
+        ],
+        "display_url": "https://github.com/marshmallow-code/marshmallow/pull/3016",
+        "display_title": "Fix URL validator rejecting a fragment after an empty path"
+      },
+      "isError": false
+    }
+  }
+}

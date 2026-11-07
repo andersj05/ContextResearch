@@ -64,7 +64,9 @@ native exposure checks and a future frozen fresh-task comparison. The separate
 episodes, not an efficacy comparison. Ten runner checks pass in addition to the
 25 tool checks. The full core suite and runner allocation together cover all
 1,293 current test IDs: 1,279 pass and 14 skip; all 259 scientific validation
-categories pass. Native coding outcomes for these tools have not yet been
-collected. The
+categories pass. Both [authored native exposures](../results/decision_tools_exposure_2026-11-06/README.md)
+complete and pass independent patch replay; neither is an efficacy comparison.
+The [fresh comparison protocol](FRESH_PROTOCOL.md) freezes the controller before
+new task intake. The
 [development record](../results/decision_tools_development_2026-11-06/README.md)
 will retain diagnostic failures and revisions instead of replacing old studies.

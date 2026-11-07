@@ -1,0 +1,109 @@
+{
+  "queried_utc": "2026-11-07T04:22:08.013Z",
+  "repo": "marshmallow-code/marshmallow",
+  "number": 2903,
+  "result": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Action completed."
+        }
+      ],
+      "structuredContent": {
+        "pull_request": {
+          "url": "https://github.com/marshmallow-code/marshmallow/pull/2903",
+          "number": 2903,
+          "state": "closed",
+          "merged": true,
+          "mergeable": false,
+          "draft": false,
+          "body": "## Summary\n\nWhen using dot-delimited `partial` with nested schemas, the sub-partial prefix is derived from `field_name` (the `data_key`) instead of `attr_name`. This causes the nested partial to silently break when a field has `data_key` set.\n\n## Problem\n\nThe `partial` parameter accepts dot-delimited attribute names:\n```python\nschema.load(data, partial=(\"address.zip_code\",))\n```\n\nIn `_deserialize`, the top-level partial check correctly uses `attr_name`:\n```python\npartial_is_collection and attr_name in partial\n```\n\nBut the nested sub-partial extraction uses `field_name` (which is the `data_key` if set):\n```python\nprefix = field_name + \".\"  # field_name could be \"homeAddress\" (data_key)\n```\n\nIf a field is declared as `address = Nested(AddressSchema, data_key=\"homeAddress\")`, then:\n- `attr_name` = `\"address\"`\n- `field_name` = `\"homeAddress\"` (from data_key)\n- User passes `partial=(\"address.zip_code\",)`\n- `prefix` = `\"homeAddress.\"` — doesn't match `\"address.zip_code\"`\n- Result: `sub_partial` is empty, nested schema doesn't get `partial`\n\n## Fix\n\nUse `attr_name` instead of `field_name` for the prefix, consistent with how the top-level partial check works.\n",
+          "title": "Fix nested partial to use attr_name instead of data_key for prefix",
+          "base": "dev",
+          "base_sha": "65374df0c31cdc45acc4435741779298201306a2",
+          "head": "fix/nested-partial-data-key",
+          "head_sha": "7f8ac62da6150191f465ed44ae00043a4dcb611c",
+          "head_repo_id": 1162293134,
+          "head_repo_full_name": "bysiber/marshmallow",
+          "merge_commit_sha": "252090c7c707166cf4fcfcdc73eb4376b7bbc4b7",
+          "user": {
+            "login": "bysiber",
+            "name": "bysiber",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/101993364?v=4",
+            "id": 101993364
+          },
+          "requested_reviewers": null,
+          "requested_team_reviewers": null,
+          "diff": "@@ -186,3 +186,4 @@ Contributors (chronological)\n - Emmanuel Ferdman  `@emmanuel-ferdman  <https://github.com/emmanuel-ferdman>`_\n - Fridayworks `@worksbyfriday  <https://github.com/worksbyfriday>`_\n - `@rstar327 <https://github.com/rstar327>`_\n+- Kadir Can Ozden  `@bysiber  <https://github.com/bysiber>`_\n@@ -12,6 +12,8 @@ Bug fixes:\n   Thanks :user:`nosnickid` for the report and :user:`worksbyfriday` for the PR.\n - Fix `marshmallow.validate.OneOf` emitting extra pairs when labels outnumber choices (:issue:`2869`).\n   Thanks: user:`T90REAL` for the report and :user:`rstar327` for the PR.\n+- Fix behavior when passing a dot-delited attribute name to ``partial`` for a key with ``data_key`` set (:pr:`2903`).\n+  Thanks :user:`bysiber` for the PR.\n \n \n 4.2.2 (2026-02-04)\n@@ -654,7 +654,7 @@ def _deserialize(\n                 d_kwargs = {}\n                 # Allow partial loading of nested schemas.\n                 if partial_is_collection:\n-                    prefix = field_name + \".\"\n+                    prefix = attr_name + \".\"\n                     len_prefix = len(prefix)\n                     sub_partial = [\n                         f[len_prefix:] for f in partial if f.startswith(prefix)\n@@ -2307,6 +2307,26 @@ class SchemaB(Schema):\n         with pytest.raises(ValidationError):\n             SchemaB().load({\"z\": {\"x\": 0}})\n \n+    def test_nested_partial_tuple_with_data_key(self):\n+        class AddressSchema(Schema):\n+            zip_code = fields.String(required=True)\n+            city = fields.String(required=True)\n+\n+        class PersonSchema(Schema):\n+            address = fields.Nested(\n+                AddressSchema, data_key=\"homeAddress\", required=True\n+            )\n+\n+        data = {\"homeAddress\": {\"city\": \"Springfield\"}}\n+        # partial uses attr_name (\"address.zip_code\"), not data_key\n+        result = PersonSchema().load(data, partial=(\"address.zip_code\",))\n+        assert result[\"address\"][\"city\"] == \"Springfield\"\n+        assert \"zip_code\" not in result[\"address\"]\n+        # Without partial, it should fail on the missing required field\n+        with pytest.raises(ValidationError) as excinfo:\n+            PersonSchema().load(data)\n+        assert \"zip_code\" in excinfo.value.messages[\"homeAddress\"]\n+\n \n @pytest.mark.parametrize(\"FieldClass\", ALL_FIELDS)\n def test_required_field_failure(FieldClass):",
+          "comments": [
+            {
+              "url": "https://github.com/marshmallow-code/marshmallow/pull/2903#pullrequestreview-3831921438",
+              "body": "Can you please add a test to demonstrate the issue/fix?",
+              "user": {
+                "login": "sloria",
+                "name": "sloria",
+                "email": null,
+                "avatar_url": "https://avatars.githubusercontent.com/u/2379650?u=23c31d00581a9a82aba3862ab6b564522937d087&v=4",
+                "id": 2379650
+              },
+              "id": 3831921438,
+              "pull_request_review_id": null,
+              "in_reply_to_id": null,
+              "created_at": "2026-02-20T13:01:14Z",
+              "updated_at": null,
+              "review": "COMMENTED",
+              "side": null,
+              "line": null,
+              "start_line": null,
+              "path": null,
+              "body_html": "<p dir=\"auto\">Can you please add a test to demonstrate the issue/fix?</p>"
+            }
+          ],
+          "created_at": "2026-02-20T04:54:25Z",
+          "updated_at": "2026-03-25T22:27:12Z",
+          "closed_at": "2026-03-25T22:27:12Z",
+          "merged_at": "2026-03-25T22:27:12Z",
+          "commits": 4,
+          "changed_files": 4,
+          "additions": 24,
+          "deletions": 1,
+          "display_url": "https://github.com/marshmallow-code/marshmallow/pull/2903",
+          "display_title": "Fix nested partial to use attr_name instead of data_key for prefix"
+        },
+        "url": "https://github.com/marshmallow-code/marshmallow/pull/2903",
+        "title": "Fix nested partial to use attr_name instead of data_key for prefix",
+        "diff": "@@ -186,3 +186,4 @@ Contributors (chronological)\n - Emmanuel Ferdman  `@emmanuel-ferdman  <https://github.com/emmanuel-ferdman>`_\n - Fridayworks `@worksbyfriday  <https://github.com/worksbyfriday>`_\n - `@rstar327 <https://github.com/rstar327>`_\n+- Kadir Can Ozden  `@bysiber  <https://github.com/bysiber>`_\n@@ -12,6 +12,8 @@ Bug fixes:\n   Thanks :user:`nosnickid` for the report and :user:`worksbyfriday` for the PR.\n - Fix `marshmallow.validate.OneOf` emitting extra pairs when labels outnumber choices (:issue:`2869`).\n   Thanks: user:`T90REAL` for the report and :user:`rstar327` for the PR.\n+- Fix behavior when passing a dot-delited attribute name to ``partial`` for a key with ``data_key`` set (:pr:`2903`).\n+  Thanks :user:`bysiber` for the PR.\n \n \n 4.2.2 (2026-02-04)\n@@ -654,7 +654,7 @@ def _deserialize(\n                 d_kwargs = {}\n                 # Allow partial loading of nested schemas.\n                 if partial_is_collection:\n-                    prefix = field_name + \".\"\n+                    prefix = attr_name + \".\"\n                     len_prefix = len(prefix)\n                     sub_partial = [\n                         f[len_prefix:] for f in partial if f.startswith(prefix)\n@@ -2307,6 +2307,26 @@ class SchemaB(Schema):\n         with pytest.raises(ValidationError):\n             SchemaB().load({\"z\": {\"x\": 0}})\n \n+    def test_nested_partial_tuple_with_data_key(self):\n+        class AddressSchema(Schema):\n+            zip_code = fields.String(required=True)\n+            city = fields.String(required=True)\n+\n+        class PersonSchema(Schema):\n+            address = fields.Nested(\n+                AddressSchema, data_key=\"homeAddress\", required=True\n+            )\n+\n+        data = {\"homeAddress\": {\"city\": \"Springfield\"}}\n+        # partial uses attr_name (\"address.zip_code\"), not data_key\n+        result = PersonSchema().load(data, partial=(\"address.zip_code\",))\n+        assert result[\"address\"][\"city\"] == \"Springfield\"\n+        assert \"zip_code\" not in result[\"address\"]\n+        # Without partial, it should fail on the missing required field\n+        with pytest.raises(ValidationError) as excinfo:\n+            PersonSchema().load(data)\n+        assert \"zip_code\" in excinfo.value.messages[\"homeAddress\"]\n+\n \n @pytest.mark.parametrize(\"FieldClass\", ALL_FIELDS)\n def test_required_field_failure(FieldClass):",
+        "comments": [
+          {
+            "url": "https://github.com/marshmallow-code/marshmallow/pull/2903#pullrequestreview-3831921438",
+            "body": "Can you please add a test to demonstrate the issue/fix?",
+            "user": {
+              "login": "sloria",
+              "name": "sloria",
+              "email": null,
+              "avatar_url": "https://avatars.githubusercontent.com/u/2379650?u=23c31d00581a9a82aba3862ab6b564522937d087&v=4",
+              "id": 2379650
+            },
+            "id": 3831921438,
+            "pull_request_review_id": null,
+            "in_reply_to_id": null,
+            "created_at": "2026-02-20T13:01:14Z",
+            "updated_at": null,
+            "review": "COMMENTED",
+            "side": null,
+            "line": null,
+            "start_line": null,
+            "path": null,
+            "body_html": "<p dir=\"auto\">Can you please add a test to demonstrate the issue/fix?</p>"
+          }
+        ],
+        "display_url": "https://github.com/marshmallow-code/marshmallow/pull/2903",
+        "display_title": "Fix nested partial to use attr_name instead of data_key for prefix"
+      },
+      "isError": false
+    }
+  }
+}
