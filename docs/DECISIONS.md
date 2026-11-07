@@ -2591,3 +2591,14 @@ frozen contract, a real-repair exposure check for the selector and explicit
 alignment between the issue prompt and grading requirements. Candidate interface
 changes and quality-proxy calibration remain unperformed. See the
 [findings](../research/CONTEXT_CONTROLLER_V2_FINDINGS_2026-11-06.md).
+
+## November 6: continue practical tool invention in new packages
+
+The user explicitly requests continued development, practical-gain tests and
+commits. The completed navigation and native-controller studies are preserved
+in commit 84a7300c. A new decision_tools package changes full detail to constrain
+requested roots while supporting evidence remains selected. A separate finite
+probe planner minimizes declared decision loss plus observation cost; it does
+not infer calibrated beliefs or execute tests. Both get authored checks and
+old-task development diagnostics before any fresh frozen native allocation.
+No closed coding identity is repeated or relabeled as new evidence.

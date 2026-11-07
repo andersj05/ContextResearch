@@ -5,6 +5,22 @@
 Generated from [registry.csv](../registry.csv); original reports and frozen
 contracts remain authoritative. Summaries describe the dated study scope.
 
+## decision-tools-development
+
+**Decision-sensitive source bundles and diagnostic planning** — 2026-11-06 · checkpoint
+
+Two development tools preserve full requested source while selecting support and plan diagnostic observations under an explicit finite loss model. Twenty-five focused tests pass. On 32 old full requests, selection runs on 30 and public tests appear on 15; source and budget checks pass, with 7.6% more packet bytes. No new native outcome or practical gain.
+
+**Limits:** Source selection uses uncalibrated static proxies. Probe planning is exact only for supplied deterministic predictions, priors, losses, costs and depth. Authored and reused-task diagnostics are not fresh coding outcomes or practical gains. Earlier allocations stay frozen.
+
+Read first: [experiments/dependency_memory/decision_tools/README.md](../dependency_memory/decision_tools/README.md); [experiments/dependency_memory/results/decision_tools_development_2026-11-06/README.md](../dependency_memory/results/decision_tools_development_2026-11-06/README.md).
+
+Implementation: [experiments/dependency_memory/decision_tools](../dependency_memory/decision_tools); [scripts/decision_context.py](../../scripts/decision_context.py); [scripts/plan_code_probes.py](../../scripts/plan_code_probes.py); [scripts/check_decision_bundle_exposure.py](../../scripts/check_decision_bundle_exposure.py).
+
+Protocol: [experiments/dependency_memory/decision_tools/PROTOCOL.md](../dependency_memory/decision_tools/PROTOCOL.md).
+
+Saved results: [experiments/dependency_memory/results/decision_tools_development_2026-11-06](../dependency_memory/results/decision_tools_development_2026-11-06).
+
 ## code-navigation-prototypes
 
 **Five Python code navigation prototypes** — 2026-11-05 · offline-complete

@@ -1,0 +1,111 @@
+{
+  "version": "decision-probes-v1",
+  "loss_units": "one unit for a wrong convert-versus-keep decision",
+  "model_assumptions": "Authored illustration only. Four equally weighted caller/callee unit combinations; reading either contract reveals its unit exactly. Conversion is needed exactly when the units differ. These are not calibrated beliefs about a real repository.",
+  "scope": "Exact finite deterministic-observation planning under the supplied prior, losses, costs and depth; no calibrated agent-success claim.",
+  "observations": {},
+  "posterior": {
+    "seconds_seconds": "1/4",
+    "seconds_milliseconds": "1/4",
+    "milliseconds_seconds": "1/4",
+    "milliseconds_milliseconds": "1/4"
+  },
+  "baseline_decision": "convert",
+  "baseline_expected_loss": "1/2",
+  "expected_total_loss": "1/5",
+  "net_value": "3/10",
+  "depth": 2,
+  "state_limit": 50000,
+  "policy": {
+    "action": "probe",
+    "probe": "inspect_caller_contract",
+    "expected_total_loss": "1/5",
+    "cost": "1/10",
+    "branches": {
+      "milliseconds": {
+        "probability": "1/2",
+        "next": {
+          "action": "probe",
+          "probe": "inspect_callee_contract",
+          "expected_total_loss": "1/10",
+          "cost": "1/10",
+          "branches": {
+            "milliseconds": {
+              "probability": "1/2",
+              "next": {
+                "action": "stop",
+                "decision": "keep",
+                "expected_loss": "0"
+              }
+            },
+            "seconds": {
+              "probability": "1/2",
+              "next": {
+                "action": "stop",
+                "decision": "convert",
+                "expected_loss": "0"
+              }
+            }
+          }
+        }
+      },
+      "seconds": {
+        "probability": "1/2",
+        "next": {
+          "action": "probe",
+          "probe": "inspect_callee_contract",
+          "expected_total_loss": "1/10",
+          "cost": "1/10",
+          "branches": {
+            "milliseconds": {
+              "probability": "1/2",
+              "next": {
+                "action": "stop",
+                "decision": "convert",
+                "expected_loss": "0"
+              }
+            },
+            "seconds": {
+              "probability": "1/2",
+              "next": {
+                "action": "stop",
+                "decision": "keep",
+                "expected_loss": "0"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "ranked_probes": [
+    {
+      "probe": "inspect_callee_contract",
+      "cost": "1/10",
+      "expected_terminal_loss_after_probe": "1/2",
+      "myopic_net_value": "-1/10",
+      "lookahead_total_loss": "1/5",
+      "lookahead_net_value": "3/10",
+      "information_gain_bits": 1.0
+    },
+    {
+      "probe": "inspect_caller_contract",
+      "cost": "1/10",
+      "expected_terminal_loss_after_probe": "1/2",
+      "myopic_net_value": "-1/10",
+      "lookahead_total_loss": "1/5",
+      "lookahead_net_value": "3/10",
+      "information_gain_bits": 1.0
+    }
+  ],
+  "executed_probes": 0,
+  "limits": [
+    "Inputs may be subjective or wrong; the tool does not validate them.",
+    "Outcome predictions are deterministic conditional on a hypothesis; all dependence is through that hypothesis.",
+    "Costs are constant per probe and share declared loss units, not automatically tokens, seconds or dollars.",
+    "Model construction and planning overhead must be charged in any agent comparison.",
+    "Stopping is optimal only in this supplied model and horizon; it is not permission to skip required validation."
+  ],
+  "states_visited": 9,
+  "planning_seconds": 0.0010493000008864328
+}

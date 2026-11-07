@@ -1,5 +1,13 @@
 # Current research status
 
+Active development: the user requests continued tool invention, practical-gain
+testing and commits. The new [decision tools](../experiments/dependency_memory/decision_tools/README.md)
+implement full root source with selected support, plus explicit loss-sensitive
+probe planning. Twenty-five focused tests pass. The new selector runs on 30/32 old full-source
+requests, with literal-source and budget checks passing; this is development
+evidence only. Full validation precedes any new bounded native allocation. No new agent gain
+is claimed. Completed studies below remain frozen.
+
 November 6: the [fine-view controller comparison](../research/CONTEXT_CONTROLLER_V2_FINDINGS_2026-11-06.md)
 closes at 32 terminal records: 31 native completions and one retained timeout.
 Both arms have 13/16 passing saved patches; all 32 patches independently reproduce

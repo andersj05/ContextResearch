@@ -438,3 +438,15 @@ multiprocessing documentation: spawn semantics and safe main-module imports
 the public loguru multiprocessing module provide the execution evidence. This
 standard entry-point correction is separate from the controller and from model
 performance; one original timeout and its missing usage remain in the study.
+
+### November 6 decision-tool continuation
+
+Rechecked Hay et al. (2012), introductory metalevel formulation and the
+myopic-policy stopping discussion (definition 6), for the finite probe planner.
+The bounded model and exact expectations are an engineering application, not
+a novelty claim or calibrated code-repair probability. Other sections are not
+newly reviewed. The official non-interactive Codex page, now redirecting to
+learn.chatgpt.com/docs/non-interactive-mode, was rechecked only for JSON event
+output and ephemeral client session files; it does not establish hidden server
+state or timeout accounting. The [development protocol](../experiments/dependency_memory/decision_tools/PROTOCOL.md)
+records these scopes and requires binding the installed client before launch.

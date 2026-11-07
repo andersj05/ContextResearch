@@ -1,0 +1,18 @@
+{
+  "assumptions": "Authored illustration only. Four equally weighted caller/callee unit combinations; reading either contract reveals its unit exactly. Conversion is needed exactly when the units differ. These are not calibrated beliefs about a real repository.",
+  "loss_units": "one unit for a wrong convert-versus-keep decision",
+  "hypotheses": [
+    {"id": "seconds_seconds", "prior": "1/4"},
+    {"id": "seconds_milliseconds", "prior": "1/4"},
+    {"id": "milliseconds_seconds", "prior": "1/4"},
+    {"id": "milliseconds_milliseconds", "prior": "1/4"}
+  ],
+  "decisions": [
+    {"id": "keep", "loss": {"seconds_seconds": 0, "seconds_milliseconds": 1, "milliseconds_seconds": 1, "milliseconds_milliseconds": 0}},
+    {"id": "convert", "loss": {"seconds_seconds": 1, "seconds_milliseconds": 0, "milliseconds_seconds": 0, "milliseconds_milliseconds": 1}}
+  ],
+  "probes": [
+    {"id": "inspect_caller_contract", "cost": "1/10", "outcomes": {"seconds_seconds": "seconds", "seconds_milliseconds": "seconds", "milliseconds_seconds": "milliseconds", "milliseconds_milliseconds": "milliseconds"}},
+    {"id": "inspect_callee_contract", "cost": "1/10", "outcomes": {"seconds_seconds": "seconds", "seconds_milliseconds": "milliseconds", "milliseconds_seconds": "seconds", "milliseconds_milliseconds": "milliseconds"}}
+  ]
+}

@@ -87,3 +87,9 @@ the model collection, saves an input-bound replay plan and never overwrites
 individual replay results. The accounting auditor subsequently checks exact case
 outcomes. A known accounting gap still produces a failed overall accounting
 audit even when source integrity and patch replay pass.
+
+The new development adapters are `decision_context.py` for full root source
+with selected supporting evidence and `plan_code_probes.py` for explicit
+hypothesis/loss-based diagnostic planning. See the
+[decision-tool guide](../experiments/dependency_memory/decision_tools/README.md).
+Neither tool calls a model or establishes a practical gain by itself.
