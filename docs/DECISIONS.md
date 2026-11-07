@@ -2602,3 +2602,16 @@ probe planner minimizes declared decision loss plus observation cost; it does
 not infer calibrated beliefs or execute tests. Both get authored checks and
 old-task development diagnostics before any fresh frozen native allocation.
 No closed coding identity is repeated or relabeled as new evidence.
+
+## November 6: verify native tool exposure before another efficacy allocation
+
+Allocate two authored native episodes at 360 seconds each under the separate
+[exposure protocol](../experiments/dependency_memory/decision_tools/NATIVE_EXPOSURE_PROTOCOL.md).
+The source trial must actually exercise support selection while retaining full
+requested definitions; the planner trial receives a declared finite model.
+Require exact-workspace import checks, a guarded spawned-worker test, targeted
+access denials, immutable helpers and independent production-only patch grading.
+Never repeat an admitted identity. These checks establish at most workflow
+exposure; freeze a separate controller and task-intake rule before seeking any
+fresh-task improvement. Preserve the 1,293-ID offline coverage and 259-category
+scientific validation separately from model evidence.

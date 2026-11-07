@@ -44,6 +44,22 @@ Protocol: [experiments/dependency_memory/context_controller/PROTOCOL.md](../depe
 
 Saved results: [experiments/dependency_memory/results/context_controller_2026-11-06](../dependency_memory/results/context_controller_2026-11-06).
 
+## decision-tools-exposure
+
+**Authored native exposure of decision-sensitive tools** — 2026-11-06 · prepared
+
+Two authored native episodes are allocated at 360 seconds each. Both original fixtures fail and both references pass guarded tests including a spawned worker. Core and runner checks cover 1293 IDs; model outcomes are pending.
+
+**Limits:** Prescribed tool use and an explicitly supplied planner model. These fixtures cannot establish practical gain or fresh-task generalization. No admitted identity may be repeated.
+
+Read first: [experiments/dependency_memory/results/decision_tools_exposure_2026-11-06/README.md](../dependency_memory/results/decision_tools_exposure_2026-11-06/README.md); [experiments/dependency_memory/decision_tools/README.md](../dependency_memory/decision_tools/README.md).
+
+Implementation: [experiments/dependency_memory/decision_tools/exposure.py](../dependency_memory/decision_tools/exposure.py); [experiments/dependency_memory/decision_tools/test_exposure.py](../dependency_memory/decision_tools/test_exposure.py).
+
+Protocol: [experiments/dependency_memory/decision_tools/NATIVE_EXPOSURE_PROTOCOL.md](../dependency_memory/decision_tools/NATIVE_EXPOSURE_PROTOCOL.md).
+
+Saved results: [experiments/dependency_memory/results/decision_tools_exposure_2026-11-06](../dependency_memory/results/decision_tools_exposure_2026-11-06).
+
 ## codex-workflow-development
 
 **Native Codex context-helper development pilot** — 2026-11-05 · closed-with-gaps

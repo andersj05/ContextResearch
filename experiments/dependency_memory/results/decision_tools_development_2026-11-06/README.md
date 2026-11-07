@@ -13,8 +13,8 @@ Initial focused verification: 12 source-reader checks and 12 planner tests pass.
 The initial source-test setup used the host sandbox's temporary folder and met
 permission errors before test bodies ran. It was changed to isolated temporary
 directories inside the writable checkout. No scientific coding episode was
-launched or repeated. Full repository validation and old-request source
-diagnostics are still required before a new native allocation.
+launched or repeated. Subsequent full verification and source diagnostics are
+recorded below.
 
 Each later diagnostic revision uses a new output directory and preserves its
 bound plan and outputs. Replayed old requests are development observations,
@@ -36,5 +36,20 @@ Revision two adds consistent explicit support-disable semantics in the reader
 control and saves implementation copies before the diagnostic. Revision one
 has exact post-run copies checked against its pre-run bindings. Original plans,
 outputs and source snapshots remain unchanged. [Revised focused verification](revised_checks/record.json)
-records 25 passing tests, including the additional interface check. Full
-repository checks remain pending.
+records 25 passing tests, including the additional interface check.
+
+## Completed offline verification
+
+[Completion](validation/completion.json) reconciles the original 1,283-ID core
+suite with the ten separately added exposure-runner tests. Their disjoint union
+equals all 1,293 current discovered IDs: 1,279 pass and 14 skip, with no failures,
+errors or retries in either allocation. The initial nine-test runner check is
+also retained; the later check follows timeout-output handling and import-origin
+preflight additions. It is not a replacement scientific episode.
+
+All 259 categories in the [full scientific validation](validation/scientific-validation.json)
+pass. That run covers the core feature checkpoint; later exposure documentation
+and catalog additions receive separate navigation checks. Controlled stdout,
+stderr, module allocations and results are retained with a hash-bound
+[artifact map](validation/artifacts.json). These are local engineering checks,
+not model outcomes or practical gains.

@@ -5,8 +5,12 @@ testing and commits. The new [decision tools](../experiments/dependency_memory/d
 implement full root source with selected support, plus explicit loss-sensitive
 probe planning. Twenty-five focused tests pass. The new selector runs on 30/32 old full-source
 requests, with literal-source and budget checks passing; this is development
-evidence only. Full validation precedes any new bounded native allocation. No new agent gain
-is claimed. Completed studies below remain frozen.
+evidence only. The core suite plus ten new runner checks cover all 1,293 current
+test IDs (1,279 pass, 14 skip); all 259 scientific validation categories pass.
+The [two-episode authored exposure allocation](../experiments/dependency_memory/decision_tools/NATIVE_EXPOSURE_PROTOCOL.md)
+is prepared, with failing originals and passing reference repairs. It precedes
+a separate fresh-task comparison; no new agent gain is claimed. Completed
+studies below remain frozen.
 
 November 6: the [fine-view controller comparison](../research/CONTEXT_CONTROLLER_V2_FINDINGS_2026-11-06.md)
 closes at 32 terminal records: 31 native completions and one retained timeout.

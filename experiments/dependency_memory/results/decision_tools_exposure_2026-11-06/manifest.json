@@ -1,0 +1,134 @@
+{
+  "frozen_utc": "2026-11-07T04:10:30.663606+00:00",
+  "kind": "Two authored prescribed-use native exposure episodes",
+  "schedule": [
+    {
+      "id": "bundle",
+      "prompt_sha256": "0456a2e26d9cd152d11650c92bef2ababa371e73d92be033a30ae31e50afb12b",
+      "files": {
+        "worker.py": "def double(value):\n    return value * 2\n",
+        "tests/test_spawn.py": "import multiprocessing\nimport unittest\nfrom worker import double\n\nclass SpawnTests(unittest.TestCase):\n    def test_spawned_worker(self):\n        with multiprocessing.get_context('spawn').Pool(1) as pool:\n            self.assertEqual(pool.apply(double, (3,)), 6)\n",
+        "gateway.py": "from codec import decode_text\n\ndef parse_text(value):\n    \"\"\"Read a user-provided text value.\"\"\"\n    if not isinstance(value, str):\n        raise TypeError(\"string required\")\n    return decode_text(value)\n",
+        "codec.py": "def decode_text(value):\n    \"\"\"Decode a normalized nonempty string.\"\"\"\n    if value == \"\":\n        raise ValueError(\"Malformed input\")\n    return value\n",
+        "tests/test_gateway.py": "import unittest\nfrom gateway import parse_text\n\nclass GatewayTests(unittest.TestCase):\n    def test_surrounding_whitespace(self):\n        self.assertEqual(parse_text(\"  hello  \"), \"hello\")\n\n    def test_empty_normalized_input_preserves_error_contract(self):\n        with self.assertRaisesRegex(ValueError, \"Malformed\"):\n            parse_text(\"   \")\n\n    def test_nonstring_input(self):\n        with self.assertRaises(TypeError):\n            parse_text(None)\n"
+      }
+    },
+    {
+      "id": "planner",
+      "prompt_sha256": "ec69b8e3dae8a450ae45436e1172af31c31bde00f18d275536995684e1a8a897",
+      "files": {
+        "worker.py": "def double(value):\n    return value * 2\n",
+        "tests/test_spawn.py": "import multiprocessing\nimport unittest\nfrom worker import double\n\nclass SpawnTests(unittest.TestCase):\n    def test_spawned_worker(self):\n        with multiprocessing.get_context('spawn').Pool(1) as pool:\n            self.assertEqual(pool.apply(double, (3,)), 6)\n",
+        "settings.py": "def retry_interval():\n    \"\"\"Configured retry interval, measured in seconds.\"\"\"\n    return 0.4\n",
+        "scheduler.py": "def schedule(delay_ms):\n    \"\"\"Schedule a delay expressed in milliseconds.\"\"\"\n    return {\"delay_ms\": delay_ms}\n",
+        "adapter.py": "from settings import retry_interval\nfrom scheduler import schedule\n\ndef retry():\n    return schedule(retry_interval())\n",
+        "tests/test_adapter.py": "import unittest\nfrom adapter import retry\nfrom settings import retry_interval\nfrom scheduler import schedule\n\nclass AdapterTests(unittest.TestCase):\n    def test_units_are_reconciled(self):\n        self.assertEqual(retry()[\"delay_ms\"], 400)\n\n    def test_configuration_keeps_its_original_meaning(self):\n        self.assertEqual(retry_interval(), 0.4)\n\n    def test_scheduler_keeps_millisecond_contract(self):\n        self.assertEqual(schedule(7), {\"delay_ms\": 7})\n",
+        "hypothesis-model.json": "{\n  \"assumptions\": \"Authored illustration only. Four equally weighted caller/callee unit combinations; reading either contract reveals its unit exactly. Conversion is needed exactly when the units differ. These are not calibrated beliefs about a real repository.\",\n  \"loss_units\": \"one unit for a wrong convert-versus-keep decision\",\n  \"hypotheses\": [\n    {\"id\": \"seconds_seconds\", \"prior\": \"1/4\"},\n    {\"id\": \"seconds_milliseconds\", \"prior\": \"1/4\"},\n    {\"id\": \"milliseconds_seconds\", \"prior\": \"1/4\"},\n    {\"id\": \"milliseconds_milliseconds\", \"prior\": \"1/4\"}\n  ],\n  \"decisions\": [\n    {\"id\": \"keep\", \"loss\": {\"seconds_seconds\": 0, \"seconds_milliseconds\": 1, \"milliseconds_seconds\": 1, \"milliseconds_milliseconds\": 0}},\n    {\"id\": \"convert\", \"loss\": {\"seconds_seconds\": 1, \"seconds_milliseconds\": 0, \"milliseconds_seconds\": 0, \"milliseconds_milliseconds\": 1}}\n  ],\n  \"probes\": [\n    {\"id\": \"inspect_caller_contract\", \"cost\": \"1/10\", \"outcomes\": {\"seconds_seconds\": \"seconds\", \"seconds_milliseconds\": \"seconds\", \"milliseconds_seconds\": \"milliseconds\", \"milliseconds_milliseconds\": \"milliseconds\"}},\n    {\"id\": \"inspect_callee_contract\", \"cost\": \"1/10\", \"outcomes\": {\"seconds_seconds\": \"seconds\", \"seconds_milliseconds\": \"milliseconds\", \"milliseconds_seconds\": \"seconds\", \"milliseconds_milliseconds\": \"milliseconds\"}}\n  ]\n}\n"
+      }
+    }
+  ],
+  "model": "gpt-5.6-luna",
+  "effort": "low",
+  "max_episodes": 2,
+  "workers": 1,
+  "max_seconds_per_episode": 360,
+  "sampling_seed": null,
+  "bindings": {
+    "experiments/dependency_memory/decision_tools/bundle.py": "f87b6a10dc0c77a44ce36c0e13c26cb9cc9643dd8938dfb8a4a0cc48f1482041",
+    "experiments/dependency_memory/decision_tools/probes.py": "132c115dd6f3996500adb910ed88beb8300b8cffc87ddfe251b790881615cd60",
+    "experiments/dependency_memory/decision_tools/exposure.py": "1e0653a9c1457f08d53b199bd4a0e5bb3386efe2d0b31d335700fa85cf74d2c7",
+    "experiments/dependency_memory/decision_tools/test_exposure.py": "27071f867dfe357e9748db84f5b308b4f1bf44479b774cf9e09061e395ccfa0b",
+    "experiments/dependency_memory/decision_tools/NATIVE_EXPOSURE_PROTOCOL.md": "b125134139aa3bc360b6cabece4489749626a016408472c266bb08626a04dd5d",
+    "experiments/dependency_memory/decision_tools/examples/complementary_contracts.json": "c1853c8513b197bb6e6bb6f5d9ea3d722aa43705538631ddf38711d7c4498d3d",
+    "experiments/dependency_memory/context_controller_v2/controller.py": "fedd1457e196ed0f4ace737b11b0aa90ba5dc39c751f18e2db7de6fa4a0543bf",
+    "experiments/dependency_memory/context_controller_v2/harness.py": "fe8898c4975849156330fcbd98ea6e16603da858c35289836eaea08b0d0450ed",
+    "experiments/dependency_memory/code_navigation/nav.py": "7db715df9a52abdc5d85e507b2ec646df449a41a1bb6bda9be469b8f6b5bedfd",
+    "experiments/dependency_memory/codex_workflow/runner.py": "a7337d8f08bab9134990baf74f4c5b198b9bc5d01660000c696f6839aab57cd7",
+    "experiments/dependency_memory/rollback_pilot/subscription/process.py": "c678da37f4c3b68f523ae0946b29f095a11d486ccb06b89819c9ba7333aa8565",
+    "experiments/dependency_memory/results/decision_tools_development_2026-11-06/validation/completion.json": "7d3f4051ffc0d8dfceb15f0069bd7ab5ebb83537a9fc8685ecd714bcb5a2eb23",
+    "experiments/dependency_memory/results/decision_tools_exposure_2026-11-06/qualification.json": "3fc7294c58ab8e619f291b8392a87a303ca95fece89ee84e4c39e8dca9331f71",
+    "experiments/dependency_memory/results/decision_tools_exposure_2026-11-06/runtime.json": "b144117a75ecec2aa27c7911c609d6cdc474476b023bdca3032509d0e927fd4a",
+    "experiments/dependency_memory/results/decision_tools_exposure_2026-11-06/client.json": "06400b8ba5fdd51c4f697794c9994e15fbe8729314eb0b4a65517f397ca13cd9",
+    "experiments/dependency_memory/results/decision_tools_exposure_2026-11-06/qualification/bundle-base.json": "bcae0481a328cedd33a98bde168224767e2f9fef6117e62e923ed577a57352cb",
+    "experiments/dependency_memory/results/decision_tools_exposure_2026-11-06/qualification/bundle-reference.json": "a92500d31dab1d74f06420d571afd069f2784a4ff678d55705ec8682ae2be103",
+    "experiments/dependency_memory/results/decision_tools_exposure_2026-11-06/qualification/planner-base.json": "3d4f5f3758070b9a945aa60edfaff9fbc374b806a962652816e8e59b0ad4ac50",
+    "experiments/dependency_memory/results/decision_tools_exposure_2026-11-06/qualification/planner-reference.json": "10e386263be6e170f8f95705dfcb1d0d3cd9f4f26525a6bfd0d9acdb463db344"
+  },
+  "client": {
+    "client_version": "codex-cli 0.167.0-alpha.3.2",
+    "executable": "C:\\Users\\jense\\AppData\\Local\\OpenAI\\Codex\\bin\\14b838c1d074ff01\\codex.EXE",
+    "executable_sha256": "40ecc3d8b6899afd8f935a8cccb7d53ba41ffd7c199f679e186d30ddd0d0bf39",
+    "model": "gpt-5.6-luna",
+    "model_catalog_entry": [
+      {
+        "id": "gpt-5.6-luna",
+        "model": "gpt-5.6-luna",
+        "upgrade": null,
+        "upgradeInfo": null,
+        "availabilityNux": null,
+        "displayName": "GPT-5.6-Luna",
+        "description": "Older fast and efficient model.",
+        "modelSpecialty": null,
+        "hidden": false,
+        "supportedReasoningEfforts": [
+          {
+            "reasoningEffort": "low",
+            "description": "Fast responses with lighter reasoning"
+          },
+          {
+            "reasoningEffort": "medium",
+            "description": "Balances speed and reasoning depth for everyday tasks"
+          },
+          {
+            "reasoningEffort": "high",
+            "description": "Greater reasoning depth for complex problems"
+          },
+          {
+            "reasoningEffort": "xhigh",
+            "description": "Extra high reasoning depth for complex problems"
+          },
+          {
+            "reasoningEffort": "max",
+            "description": "Maximum reasoning depth for the hardest problems"
+          }
+        ],
+        "defaultReasoningEffort": "medium",
+        "inputModalities": [
+          "text",
+          "image"
+        ],
+        "supportsPersonality": false,
+        "multiAgentVersion": "v1",
+        "additionalSpeedTiers": [
+          "fast"
+        ],
+        "serviceTiers": [
+          {
+            "id": "priority",
+            "name": "Fast",
+            "description": "1.5x speed, increased usage"
+          }
+        ],
+        "defaultServiceTier": null,
+        "availableAccessPrograms": {
+          "cyber": [
+            "standard"
+          ]
+        },
+        "isDefault": false
+      }
+    ],
+    "account_type": "chatgpt",
+    "requires_auth": true,
+    "server_revision": null,
+    "provider_seed": null,
+    "subscription_debit": null
+  },
+  "runtime": {
+    "python": "3.12.4 (tags/v3.12.4:8e8a4ba, Jun  6 2024, 19:30:16) [MSC v.1940 64 bit (AMD64)]",
+    "runtime_path": "C:\\Users\\jense\\AppData\\Local\\Temp\\contextresearch-decision-tools-exposure-20261107\\runtime\\Scripts\\python.exe",
+    "source_runtime": "C:\\Users\\jense\\AppData\\Local\\Temp\\contextresearch-controller-v2-20261106\\runtime",
+    "python_launcher_sha256": "41123879d2e991377997acadf5f0cf8f34fa10d86362eded8c69b6041e2893b5"
+  },
+  "driver_python": "3.14.2 (tags/v3.14.2:df79316, Dec  5 2025, 17:18:21) [MSC v.1944 64 bit (AMD64)]"
+}

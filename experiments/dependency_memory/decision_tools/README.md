@@ -59,7 +59,12 @@ world, and exhaustive tree enumeration checks 20 additional tiny models within
 one test. These are engineering and mathematical checks, not model trials.
 
 [Development protocol](PROTOCOL.md) separates old-task source diagnostics,
-native exposure checks and a future frozen fresh-task comparison. Native coding
-outcomes for these tools have not yet been collected. The
+native exposure checks and a future frozen fresh-task comparison. The separate
+[native exposure protocol](NATIVE_EXPOSURE_PROTOCOL.md) allocates two authored
+episodes, not an efficacy comparison. Ten runner checks pass in addition to the
+25 tool checks. The full core suite and runner allocation together cover all
+1,293 current test IDs: 1,279 pass and 14 skip; all 259 scientific validation
+categories pass. Native coding outcomes for these tools have not yet been
+collected. The
 [development record](../results/decision_tools_development_2026-11-06/README.md)
 will retain diagnostic failures and revisions instead of replacing old studies.
