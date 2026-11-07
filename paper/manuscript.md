@@ -1596,6 +1596,12 @@ development criterion is established, not population-level reliability, an
 isolated fine-view or objective-term benefit, dollar savings or compaction
 efficacy. Source remains recoverable.
 
+This result follows several development iterations with retained negative
+outcomes. Passing one cohort's frozen criterion is not a multiplicity-adjusted
+confirmatory result, and its reported operational totals do not include the
+entire research program's development cost. Independent replication with the
+implementation unchanged remains necessary for a broader practical claim.
+
 One initial offline replay times out inside the parent workspace sandbox, and
 its next grade is interrupted. Both are retained; the unchanged grader then
 reproduces all 32 outcomes outside that sandbox, matching original grading.

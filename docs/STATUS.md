@@ -14,10 +14,14 @@ The [offline replay correction](../experiments/dependency_memory/results/decisio
 retains one sandbox timeout and an interrupted second grade, then reproduces every
 outcome in the original unconfined grading environment. Native scores and costs
 are unchanged. The separate [regression-witness tool](../experiments/dependency_memory/repair_witness/README.md)
-has 21 passing raw-source checks, including eight real execution fixtures. Its
-all-identity retrospective diagnostic and repository-wide validation are in
-progress. Earlier allocations remain closed; a future efficacy comparison needs
-a separate frozen transfer cohort.
+has 21 passing raw-source checks. Its complete 32-identity retrospective diagnostic
+finds that a valid before/after witness can still miss an incomplete repair.
+All 1,355 current offline test IDs are reconciled: 1,341 pass and 14 skip after
+retained import-environment failures, without repeating completed tests.
+All 266 scientific validation categories pass, and paper assembly resolves all
+50 cited sources. The [verification record](../experiments/dependency_memory/results/decision_tools_fresh_2026-11-06/VALIDATION.md)
+retains every initial failure and continuation. Earlier allocations remain closed;
+a future efficacy comparison needs a separate frozen transfer cohort.
 
 November 6: the [fine-view controller comparison](../research/CONTEXT_CONTROLLER_V2_FINDINGS_2026-11-06.md)
 closes at 32 terminal records: 31 native completions and one retained timeout.

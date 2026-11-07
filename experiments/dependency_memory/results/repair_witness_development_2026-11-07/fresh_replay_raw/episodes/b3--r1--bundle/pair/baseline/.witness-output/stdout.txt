@@ -1,0 +1,26 @@
+SOURCE_ORIGINS {"attr": "C:\\Users\\jense\\Desktop\\ContextResearch\\build\\repair-witness\\fresh-replay-raw\\b3--r1--bundle\\.context-tool\\witness\\219d5b71caa7454e81f275f1b1251663\\baseline\\src\\attr\\__init__.py", "attrs": "C:\\Users\\jense\\Desktop\\ContextResearch\\build\\repair-witness\\fresh-replay-raw\\b3--r1--bundle\\.context-tool\\witness\\219d5b71caa7454e81f275f1b1251663\\baseline\\src\\attrs\\__init__.py"}
+............................................FF...F                       [100%]
+================================== FAILURES ===================================
+__________________________ test_is_class_var[annot1] __________________________
+tests\test_annotations.py:702: in test_is_class_var
+    assert _is_class_var(annot)
+E   AssertionError: assert False
+E    +  where False = _is_class_var(ForwardRef('ClassVar[str]'))
+__________________________ test_is_class_var[annot2] __________________________
+tests\test_annotations.py:702: in test_is_class_var
+    assert _is_class_var(annot)
+E   AssertionError: assert False
+E    +  where False = _is_class_var(ForwardRef('typing.ClassVar[str]'))
+_______ test_forward_ref_class_var_is_ignored_during_class_construction _______
+tests\test_annotations.py:713: in test_forward_ref_class_var_is_ignored_during_class_construction
+    assert [a.name for a in attr.fields(C)] == ["instance_var"]
+E   AssertionError: assert ['class_var', 'instance_var'] == ['instance_var']
+E     
+E     At index 0 diff: 'class_var' != 'instance_var'
+E     Left contains one more item: 'instance_var'
+E     Use -v to get more diff
+=========================== short test summary info ===========================
+FAILED tests/test_annotations.py::test_is_class_var[annot1] - AssertionError:...
+FAILED tests/test_annotations.py::test_is_class_var[annot2] - AssertionError:...
+FAILED tests/test_annotations.py::test_forward_ref_class_var_is_ignored_during_class_construction
+3 failed, 47 passed in 0.62s

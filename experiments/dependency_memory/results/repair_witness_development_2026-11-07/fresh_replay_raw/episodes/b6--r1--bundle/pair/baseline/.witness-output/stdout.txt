@@ -1,0 +1,20 @@
+SOURCE_ORIGINS {"marshmallow": "C:\\Users\\jense\\Desktop\\ContextResearch\\build\\repair-witness\\fresh-replay-raw\\b6--r1--bundle\\.context-tool\\witness\\42e75c0ae6bf4e85bbaee51a1a81208b\\baseline\\src\\marshmallow\\__init__.py"}
+........................................................................ [ 18%]
+........................................................................ [ 37%]
+........................................................................ [ 56%]
+........................................................................ [ 75%]
+....................................................F................... [ 94%]
+......................                                                   [100%]
+================================== FAILURES ===================================
+___________ TestValidation.test_nested_partial_tuple_with_data_key ____________
+tests\test_deserialization.py:2304: in test_nested_partial_tuple_with_data_key
+    result = UserSchema().load(data, partial=("address.zip_code",))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\marshmallow\schema.py:730: in load
+    return self._do_load(
+src\marshmallow\schema.py:938: in _do_load
+    raise exc
+E   marshmallow.exceptions.ValidationError: {'homeAddress': {'zip_code': ['Missing data for required field.']}}
+=========================== short test summary info ===========================
+FAILED tests/test_deserialization.py::TestValidation::test_nested_partial_tuple_with_data_key
+1 failed, 381 passed in 1.89s

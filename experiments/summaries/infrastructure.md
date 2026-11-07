@@ -7,11 +7,11 @@ contracts remain authoritative. Summaries describe the dated study scope.
 
 ## repair-witness-development
 
-**Paired regression-witness tool development** — 2026-11-07 · checkpoint
+**Paired regression-witness tool development** — 2026-11-07 · offline-complete
 
-Original 17 tool checks and three adapter checks pass. The first retrospective attempt stops before tests when Git archive changes source line endings. A separate raw-blob version passes 21 checks, including eight execution fixtures and four raw-Git invariants. All 32 saved identities are included in a separately frozen raw-source diagnostic now running; no model calls.
+The raw-source witness tool passes 21 checks after retaining the original archive line-ending failure. All 32 saved identities receive a retrospective diagnostic: 24 failure-to-pass witnesses, three non-detecting test sets, four inconclusive clock-label comparisons and one missing test set. One failed trusted repair has a witness; one correct repair has non-detecting tests. Source/case audit verifies 496 artifacts and 8558 case outcomes; zero model calls.
 
-**Limits:** Offline development, no native model allocation or practical gain. A witnessed failure-to-pass transition does not establish test relevance, full contract coverage or general repair correctness.
+**Limits:** Retrospective final-test observations, not counterfactual agent actions or native benefit. A witness does not establish complete contract coverage; both-pass does not imply an incorrect patch. Strict identity handling preserves four inconclusive comparisons. Original prototype, failed preparation and raw-source continuation stay separate.
 
 Read first: [experiments/dependency_memory/repair_witness/README.md](../dependency_memory/repair_witness/README.md); [experiments/dependency_memory/results/repair_witness_development_2026-11-07/README.md](../dependency_memory/results/repair_witness_development_2026-11-07/README.md).
 

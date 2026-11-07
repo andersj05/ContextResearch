@@ -1,0 +1,77 @@
+"""Reconcile saved pairs with raw source bytes, case XML and classifications."""
+from collections import Counter
+from pathlib import Path
+import sys
+import xml.etree.ElementTree as ET
+
+ROOT = Path(__file__).resolve().parents[4]
+sys.path.insert(0, str(ROOT))
+from experiments.dependency_memory.decision_tools.fresh_common import read, write, digest, now, RUN as NATIVE
+from experiments.dependency_memory.decision_tools.fresh_audit import files_from_archive
+from experiments.dependency_memory.repair_witness import raw_witness as witness
+
+RUN = Path(__file__).resolve().parent / 'fresh_replay_raw'
+manifest, summary = read(RUN / 'manifest.json'), read(RUN / 'summary.json')
+for relative, expected in manifest['bindings'].items():
+    assert digest(ROOT / relative) == expected, relative
+tasks = {task['id']: task for task in manifest['tasks']}
+expected_ids = [row['id'] for row in manifest['identities']]
+assert [row['id'] for row in summary['episodes']] == expected_ids and len(expected_ids) == 32
+verified, artifact_count, paired_cases = [], 0, 0
+for row in summary['episodes']:
+    folder = RUN / 'episodes' / row['id']
+    assert row == read(folder / 'result.json')
+    native = read(NATIVE / 'episodes' / row['id'] / 'result.json')
+    assert row['trusted_repair_success'] == native['success'] and row['model_calls'] == 0
+    prep = read(folder / 'preparation.json')
+    assert prep['production_archive_bytes_verified']
+    for item in row['retained_artifacts']:
+        assert digest(RUN / item['retained_path']) == item['sha256']
+        artifact_count += 1
+    if row['observation'] == 'no_present_modified_test_file':
+        assert not prep['selected_actor_test_files'] and not row['retained_artifacts']
+        verified.append({'id': row['id'], 'observation': row['observation'], 'reason': 'No present modified test file.'})
+        continue
+    pair, inputs = read(folder / 'pair/result.json'), read(folder / 'pair/inputs.json')
+    assert pair['baseline_commit'] == prep['local_snapshot_commit']
+    assert inputs['source_tool_sha256'] == digest(ROOT / 'experiments/dependency_memory/repair_witness/raw_witness.py')
+    task = tasks[row['task_id']]
+    source = files_from_archive(NATIVE / 'source_archives' / task.get('archive_name', task['id'] + '.tar.gz'))
+    baseline = {name: raw for name, raw in source.items() if witness.in_sources(name, task['production_roots'])}
+    current = dict(baseline)
+    for change in read(NATIVE / 'episodes' / row['id'] / 'changes.json'):
+        if witness.in_sources(change['path'], task['production_roots']):
+            if change['after'] is None:current.pop(change['path'])
+            else:current[change['path']] = change['after'].encode('utf-8')
+    for variant, raw_files in [('baseline', baseline), ('current', current)]:
+        hashes = witness.inventory(raw_files)
+        assert {name: value for name, value in inputs[variant + '_files'].items()
+                if witness.in_sources(name, task['production_roots'])} == hashes
+        record = pair['records'][variant]
+        assert record['source_before'] == hashes
+        assert record['source_unchanged'] == (record['source_before'] == record['source_after'])
+        xml = folder / 'pair' / variant / '.witness-output/cases.xml'
+        cases = []
+        for case in ET.parse(xml).getroot().iter('testcase'):
+            present = [kind for kind in ('failure', 'error', 'skipped') if case.find(kind) is not None]
+            assert len(present) <= 1
+            cases.append({'name': case.attrib.get('classname', '') + '::' + case.attrib['name'],
+                          'status': present[0] if present else 'passed'})
+        assert cases == record['cases'] and dict(Counter(case['status'] for case in cases)) == record['case_counts']
+        paired_cases += len(cases)
+    nonproduction = lambda variant: {name: value for name, value in inputs[variant + '_files'].items()
+                                     if not witness.in_sources(name, task['production_roots'])}
+    assert nonproduction('baseline') == nonproduction('current')
+    observed = witness.classify(pair['records']['baseline'], pair['records']['current'])
+    assert observed['observation'] == row['observation'] == pair['observation']
+    assert row['pair_seconds'] == pair['total_seconds']
+    verified.append({'id': row['id'], 'observation': row['observation'], 'reason': observed.get('reason'),
+                     'trusted_repair_success': native['success']})
+assert dict(Counter(row['observation'] for row in verified)) == summary['observations']
+assert sum(row['total_seconds_including_preparation'] for row in summary['episodes']) == summary['total_local_seconds']
+write(RUN / 'audit.json', {'verified_utc': now(), 'passed': True, 'identities': len(verified),
+      'paired_identities': 31, 'retained_artifacts_verified': artifact_count, 'individual_case_outcomes': paired_cases,
+      'manifest_sha256': digest(RUN / 'manifest.json'), 'summary_sha256': digest(RUN / 'summary.json'),
+      'audit_source_sha256': digest(__file__), 'episodes': verified, 'model_calls': 0,
+      'scope': 'Source/case/classification reconciliation of retained observations, not another agent experiment.'})
+print({'verified_identities': len(verified), 'retained_artifacts': artifact_count, 'individual_case_outcomes': paired_cases})

@@ -44,3 +44,8 @@ the quality objective or demonstrate repeated adaptive reading. The exact server
 revision, provider seed and subscription debit remain unavailable. Transfer to
 other libraries, general reliability, deployment and compaction benefits require
 separate evidence.
+
+The [completed verification](VALIDATION.md) reconciles all 1,355 offline test IDs
+(1,341 pass, 14 skip), passes all 266 scientific check categories and builds the
+paper with 50 resolved citations. Initial discovery/import errors and their
+unexecuted-test continuation are retained; completed tests are not repeated.

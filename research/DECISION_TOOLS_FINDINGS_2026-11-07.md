@@ -106,16 +106,16 @@ two additional successful repairs, token/time ratios within 1.10, and no
 reader-2/2 to bundle-0/2 reversal. The median task token ratio is 0.8891 and the
 median task time ratio is 0.9546; these do not replace the pooled primary totals.
 
-| Task | Reader passes | Bundle passes | Bundle/reader tokens |
-|---|---:|---:|---:|
-| Jinja async overlay inheritance | 2/2 | 2/2 | 0.722 |
-| Jinja missing singleton copy/pickle | 2/2 | 2/2 | 0.880 |
-| attrs ClassVar forward reference | 2/2 | 2/2 | 0.779 |
-| attrs nested validator state | 2/2 | 2/2 | 0.898 |
-| Marshmallow empty Pluck key | 2/2 | 2/2 | 0.841 |
-| Marshmallow nested partial alias | 2/2 | 2/2 | 1.298 |
-| TOMLKit out-of-order rendering | 1/2 | 2/2 | 1.230 |
-| TOMLKit sibling preservation | 0/2 | 1/2 | 1.054 |
+| Task | Reader passes | Bundle passes | Bundle/reader tokens | Bundle/reader time |
+|---|---:|---:|---:|---:|
+| Jinja async overlay inheritance | 2/2 | 2/2 | 0.722 | 0.962 |
+| Jinja missing singleton copy/pickle | 2/2 | 2/2 | 0.880 | 0.839 |
+| attrs ClassVar forward reference | 2/2 | 2/2 | 0.779 | 1.018 |
+| attrs nested validator state | 2/2 | 2/2 | 0.898 | 1.052 |
+| Marshmallow empty Pluck key | 2/2 | 2/2 | 0.841 | 0.846 |
+| Marshmallow nested partial alias | 2/2 | 2/2 | 1.298 | 1.119 |
+| TOMLKit out-of-order rendering | 1/2 | 2/2 | 1.230 | 0.947 |
+| TOMLKit sibling preservation | 0/2 | 1/2 | 1.054 | 0.900 |
 
 The additional successes occur in the second repetition of the two TOMLKit
 tasks. One failed reader attempt leaves no patch; the other three failed
@@ -161,6 +161,13 @@ prevents a confident mechanism or broad deployment claim. The appropriate next
 efficacy test is a separately frozen transfer cohort with this implementation
 unchanged, rather than tuning against these now-observed tasks.
 
+This is the first native comparison to pass the development gate after several
+tool iterations. Earlier negative studies remain part of the record. Selecting
+and stopping on a favorable development result can overstate reliability; no
+multiplicity-adjusted confirmatory conclusion is claimed. The reported resource
+ratios cover this frozen 32-run allocation, not the cost of the entire research
+program. Independent replication is the next test of practical transfer.
+
 ## Separate ongoing tool development
 
 The [regression-witness prototype](../experiments/dependency_memory/repair_witness/README.md)
@@ -169,4 +176,19 @@ Its motivation includes observed repairs that pass actor-written tests while
 missing trusted sibling-preservation regressions. A before/after witness can
 show that a test distinguishes two source versions; it cannot establish full
 contract coverage or general repair correctness. Its retrospective replay is
-separately specified and will not alter this native allocation or its scores.
+separately specified and does not alter this native allocation or its scores.
+
+That [retrospective diagnostic](../experiments/dependency_memory/results/repair_witness_development_2026-11-07/README.md)
+now includes every saved identity: 24 failure-to-pass witnesses, three test sets
+that also pass on original source, four inconclusive comparisons with changing
+clock-generated case labels, and one missing test set. One incomplete repair
+has a witness, while one correct repair has a non-detecting test set. Exact
+source/case reconciliation verifies 8,558 case outcomes. This supports using the
+tool to inspect proposed regression evidence, with no claim of native utility,
+complete coverage or a replacement correctness oracle.
+
+The [validation record](../experiments/dependency_memory/results/decision_tools_fresh_2026-11-06/VALIDATION.md)
+retains initial environment/import failures and their bounded continuations.
+All 1,355 current offline test IDs are reconciled: 1,341 pass and 14 skip, with
+no completed test repeated. The completed native analysis is also checked by a
+read-only verifier integrated into the repository's scientific validation.

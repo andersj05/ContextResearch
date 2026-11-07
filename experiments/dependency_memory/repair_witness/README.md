@@ -51,5 +51,8 @@ The replay adapter passes three checks for exact before-images, wrapper
 protection and complete modified-test selection. A separate no-pytest check
 reports all eight execution cases as skipped individually. That confirms
 bookkeeping only. The original runtime subsequently passes all 17 checks, and
-the raw-source version passes all 21. The complete cohort diagnostic is running;
-its observations cannot replace trusted repair grading.
+the raw-source version passes all 21. The [complete cohort diagnostic](../results/repair_witness_development_2026-11-07/README.md)
+records 24 failure-to-pass witnesses, three non-detecting test sets, four
+inconclusive comparisons and one missing test set. A witness occurs for one
+failed trusted repair; a non-detecting test set occurs for one correct repair.
+These observations help assess proposed tests and cannot replace trusted grading.

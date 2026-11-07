@@ -1,0 +1,25 @@
+SOURCE_ORIGINS {"marshmallow": "C:\\Users\\jense\\Desktop\\ContextResearch\\build\\repair-witness\\fresh-replay-raw\\b5--r1--bundle\\.context-tool\\witness\\1a2f46fa02934dd7809a3e18c5fbf905\\baseline\\src\\marshmallow\\__init__.py"}
+........................................................................ [ 35%]
+........................................................................ [ 70%]
+........................F...................................             [100%]
+================================== FAILURES ===================================
+_______________ TestPluckSchema.test_pluck_with_empty_data_key ________________
+tests\test_schema.py:2072: in test_pluck_with_empty_data_key
+    dumped = schema.dump(blog)
+             ^^^^^^^^^^^^^^^^^
+src\marshmallow\schema.py:572: in dump
+    result = self._serialize(processed_obj, many=many)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\marshmallow\schema.py:541: in _serialize
+    value = field_obj.serialize(attr_name, obj, accessor=self.get_attribute)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\marshmallow\fields.py:340: in serialize
+    return self._serialize(value, attr, obj, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\marshmallow\fields.py:721: in _serialize
+    return ret[self._field_data_key]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'name'
+=========================== short test summary info ===========================
+FAILED tests/test_schema.py::TestPluckSchema::test_pluck_with_empty_data_key
+1 failed, 203 passed in 1.70s
