@@ -136,10 +136,11 @@ this catalog; see [scope and maintenance](README.md).
 
 ## Shared infrastructure and verification records
 
-[Read all 4 summaries](summaries/infrastructure.md).
+[Read all 5 summaries](summaries/infrastructure.md).
 
 | Study | Evidence date | Status |
 |---|---|---|
+| [Paired regression-witness tool development](summaries/infrastructure.md#repair-witness-development) | 2026-11-07 | prepared |
 | [Decision-sensitive source bundles and diagnostic planning](summaries/infrastructure.md#decision-tools-development) | 2026-11-06 | checkpoint |
 | [Five Python code navigation prototypes](summaries/infrastructure.md#code-navigation-prototypes) | 2026-11-05 | offline-complete |
 | [October 2 scientific checkpoint](summaries/infrastructure.md#october-closeout) | 2026-10-02 | checkpoint |

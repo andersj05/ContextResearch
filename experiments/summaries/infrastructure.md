@@ -5,6 +5,22 @@
 Generated from [registry.csv](../registry.csv); original reports and frozen
 contracts remain authoritative. Summaries describe the dated study scope.
 
+## repair-witness-development
+
+**Paired regression-witness tool development** — 2026-11-07 · prepared
+
+Prototype compares identical current tests and support files against original and current production source, recording imports, snapshots, cases and cost. Five outcome/archive and four real-Git snapshot checks pass; eight real Python/pytest execution checks remain pending.
+
+**Limits:** Offline development, no native model allocation or practical gain. A witnessed failure-to-pass transition does not establish test relevance, full contract coverage or general repair correctness.
+
+Read first: [experiments/dependency_memory/repair_witness/README.md](../dependency_memory/repair_witness/README.md); [experiments/dependency_memory/results/repair_witness_development_2026-11-07/README.md](../dependency_memory/results/repair_witness_development_2026-11-07/README.md).
+
+Implementation: [experiments/dependency_memory/repair_witness](../dependency_memory/repair_witness); [scripts/check_regression_witness.py](../../scripts/check_regression_witness.py).
+
+Protocol: [experiments/dependency_memory/repair_witness/PROTOCOL.md](../dependency_memory/repair_witness/PROTOCOL.md).
+
+Saved results: [experiments/dependency_memory/results/repair_witness_development_2026-11-07](../dependency_memory/results/repair_witness_development_2026-11-07).
+
 ## decision-tools-development
 
 **Decision-sensitive source bundles and diagnostic planning** — 2026-11-06 · checkpoint

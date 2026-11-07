@@ -2643,3 +2643,19 @@ choices precede every fresh native admission. The [task contracts](../experiment
 and [environment](../experiments/dependency_memory/results/decision_tools_fresh_2026-11-06/ENVIRONMENT.md)
 are bound in the allocation. The original practical-gain thresholds remain
 unchanged and all admitted identities remain non-repeatable.
+
+## November 7: develop regression witnesses outside the running comparison
+
+The first TOML sibling-update pair produces passing actor-authored tests but
+failing trusted regressions. Develop a separate
+[paired regression checker](../experiments/dependency_memory/repair_witness/PROTOCOL.md)
+without changing any frozen actor, task or controller input. It compares the
+same current tests against explicit original/current production copies and
+records source/import integrity, individual outcomes and total local cost.
+Both-pass observations cannot establish detection of the old bug; even a
+failure-to-pass witness cannot establish coverage of every contract variant.
+The saved traces already include failed intermediate checks after edits, so
+do not assume lack of a pristine-baseline check caused the observed failures.
+Nine outcome/archive/snapshot checks pass; actual paired pytest execution and
+retrospective saved-patch diagnostics remain pending until timed collection
+ends. Any native comparison needs a new prospective allocation.
