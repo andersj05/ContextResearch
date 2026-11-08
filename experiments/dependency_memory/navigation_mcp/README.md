@@ -1,0 +1,86 @@
+# Source-navigation MCP adapter
+
+Separate development prototype, November 8, 2026. It exposes the existing
+source policies directly in an MCP tool catalog. This may reduce the friction
+of finding and invoking a command-line helper; practical adoption and repair
+benefit remain untested. It is excluded from the frozen
+[64-identity transfer study](../native_tool_transfer/PROTOCOL.md).
+
+The server supplies `code_map` and `code_read`. An explicit startup flag adds
+the independently developed [shared-state view](../shared_state/README.md) as
+`code_state`. Root and policy (`reader`, `cost`, `bundle`) are fixed at startup.
+No tool accepts a root or policy override. All source-selection code remains
+unchanged. An adapter-only index override gives Git a closed stdin and suppresses
+Windows console creation; it preserves the original enumeration/fallback rules.
+The frozen index source is not modified.
+
+```powershell
+py -3.12 -m venv build/navigation-mcp-runtime
+build/navigation-mcp-runtime/Scripts/python.exe -m pip install -r experiments/dependency_memory/navigation_mcp/requirements.txt
+build/navigation-mcp-runtime/Scripts/python.exe -m experiments.dependency_memory.navigation_mcp.serve --root PATH --mode bundle
+```
+
+This launches a stdio server; a compatible MCP client supplies requests over
+stdin and reads responses from stdout. It does not register a server with an
+agent, modify global configuration, call a model or start a network listener.
+The SDK is optional and pinned to 1.26.0 for this prototype. Runtime dependencies
+belong in the separate environment, not any frozen experiment runtime.
+
+## Source and state contract
+
+Python files are parsed rather than imported. The existing index honors its
+documented file limits, ignore rules and symlink exclusions. Static relationships
+are incomplete. Each call rebuilds the index. File hashes bind returned content;
+reading multiple files is not an atomic filesystem snapshot. An optional
+`expected_snapshot` refuses an obsolete index revision.
+
+A process-local ledger records ranges returned by `code_read`, invalidated
+when their file hash changes or the file disappears. Calls serialize index,
+selection and ledger updates. Ordinary reads are untracked; the ledger is not
+proof of what the model remembers. Map signatures and state access lines are
+not treated as complete read ranges. A new server process starts an empty ledger.
+Source remains recoverable, so this is not an irreversible-memory experiment.
+
+`max_bytes` limits the UTF-8 JSON **text packet**, including its own size field.
+MCP and JSON-RPC framing add bytes. The server returns one text content block
+without a duplicated `structuredContent` representation. These byte counts are
+not model token counts, session cost or dollars. SDK validation/error responses
+are outside the successful source-packet byte contract.
+
+## Verification and future comparison
+
+```powershell
+python -m unittest experiments.dependency_memory.navigation_mcp.test_adapter -v
+build/navigation-mcp-runtime/Scripts/python.exe -m unittest experiments.dependency_memory.navigation_mcp.test_transport -v
+```
+
+Core checks exercise source fidelity, unchanged policy outputs, byte limits,
+continuations and invalidation. SDK checks use a real subprocess and stdio
+client for initialization, discovery, calls, strict input validation and stale
+revision refusal. They are skipped when the optional SDK is unavailable;
+skips do not establish transport compatibility. No native-agent trial is included.
+
+The [saved qualification](../results/navigation_mcp_development_2026-11-08/README.md)
+records 13 passing checks and retains the earlier setup failures and stalled
+transport attempts. Verification under a restricted Windows sandbox did not
+complete. The successful bounded verification used the unconfined environment;
+it does not establish compatibility with every sandbox or native client.
+
+A future delivery comparison should hold source policies, tool descriptions,
+source budgets, ordinary tools and tasks fixed as closely as the interfaces
+allow, declaring the remaining prompt/schema differences. Compare optional
+CLI availability, optional MCP availability and ordinary tools. Keep nonusers
+in primary outcomes, charge startup/schema/context/tool overhead, and record
+actual calls. Add `code_state` only in a separately named treatment. Do not
+attribute a repair gain to the source selector when only delivery changed.
+
+## Primary references
+
+On November 8, 2026, the official
+[Codex MCP documentation](https://learn.chatgpt.com/docs/extend/mcp?surface=cli)
+documents local stdio servers and startup command/arguments/working directory.
+The pinned [SDK README](https://github.com/modelcontextprotocol/python-sdk/blob/v1.26.0/README.md)
+documents FastMCP, direct `CallToolResult` responses and client sessions. The
+[decorator implementation](https://github.com/modelcontextprotocol/python-sdk/blob/v1.26.0/src/mcp/server/fastmcp/server.py)
+confirms tool annotations and `structured_output=False`. Documentation review
+and an SDK client test do not establish behavior of a native agent session.

@@ -1,0 +1,88 @@
+--- a/src/cattrs/preconf/msgspec.py
++++ b/src/cattrs/preconf/msgspec.py
+@@ -24,6 +24,7 @@
+     get_origin,
+     is_bare,
+     is_mapping,
++    is_deque,
+     is_sequence,
+     is_subclass,
+ )
+@@ -144,6 +145,11 @@
+ 
+ def seq_unstructure_factory(type, converter: Converter) -> UnstructureHook:
+     """The msgspec unstructure hook factory for sequences."""
++    # msgspec doesn't reliably recognize collections.deque (in particular
++    # empty deques), so always materialize these as JSON arrays.  Keep the
++    # regular element hook selection to preserve custom hooks.
++    if is_deque(type):
++        return converter.gen_unstructure_iterable(type)
+     if is_bare(type):
+         type_arg = Any
+     else:
+@@ -199,6 +205,11 @@
+     if attrs_has(type) and any(isinstance(a.type, str) for a in attribs):
+         resolve_types(type)
+         attribs = fields(base)
++    elif is_dataclass(base) and any(isinstance(a.type, str) for a in attribs):
++        hints = get_type_hints(base)
++        for attr in attribs:
++            if attr.name in hints:
++                attr.type = hints[attr.name]
+ 
+     if msgspec_skips_private and any(attr.name.startswith("_") for attr in attribs):
+         # Private attributes we have to do ourselves.
+--- a/tests/preconf/test_msgspec_cpython.py
++++ b/tests/preconf/test_msgspec_cpython.py
+@@ -3,6 +3,8 @@
+ from __future__ import annotations
+ 
+ from dataclasses import dataclass
++from collections import deque
++from typing import Deque
+ from datetime import datetime, timezone
+ from enum import Enum
+ from typing import (
+@@ -21,6 +23,7 @@
+ from attrs import define
+ from hypothesis import given
+ from msgspec import Struct, to_builtins
++from msgspec.json import Encoder
+ from pytest import fixture
+ 
+ from cattrs.fns import identity
+@@ -232,3 +235,34 @@
+     """A private class reached through a namedtuple during a probe gets a working hook."""
+     assert converter.unstructure(WithNC(NC(C(1)))) == {"n": ({"_a": 1},)}
+     assert converter.unstructure(C(2)) == {"_a": 2}
++
++
++def test_deque_roundtrip(converter: Conv):
++    """Bare and typed deques are encoded as arrays, including when empty."""
++    for target, value in ((deque, deque()), (Deque[int], deque([1, 2]))):
++        encoded = converter.dumps(value, target)
++        assert encoded in (b"[]", b"[1,2]")
++        assert converter.loads(encoded, target) == value
++
++
++def test_deque_in_postponed_dataclass(converter: Conv):
++    """Deque fields in dataclasses resolve postponed annotations."""
++
++    @dataclass
++    class Container:
++        values: deque[int]
++
++    value = Container(deque([1, 2]))
++    assert converter.loads(converter.dumps(value), Container) == value
++
++
++def test_deque_element_hook_and_enc_hook(converter: Conv):
++    """Deque element hooks and the encoder hook remain effective."""
++
++    @define
++    class Item:
++        value: int
++
++    converter.register_unstructure_hook(Item, lambda item: item.value + 1)
++    converter.encoder = Encoder(enc_hook=lambda value: value)
++    assert converter.dumps(deque([Item(1)]), deque[Item]) == b"[2]"

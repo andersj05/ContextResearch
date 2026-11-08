@@ -1,0 +1,103 @@
+--- a/src/cattrs/preconf/msgspec.py
++++ b/src/cattrs/preconf/msgspec.py
+@@ -24,6 +24,7 @@
+     get_origin,
+     is_bare,
+     is_mapping,
++    is_deque,
+     is_sequence,
+     is_subclass,
+ )
+@@ -150,6 +151,13 @@
+         args = get_args(type)
+         type_arg = args[0]
+     handler = converter.get_unstructure_hook(type_arg, cache_result=False)
++
++    # msgspec doesn't reliably recognize deques as JSON arrays (in
++    # particular, empty deques can be passed through unchanged).  Always use
++    # cattrs' iterable hook for them so bare and typed deques have the same
++    # JSON representation and element hooks as other sequences.
++    if is_deque(type):
++        return converter.gen_unstructure_iterable(type)
+ 
+     if handler in (identity, to_builtins):
+         return handler
+@@ -196,9 +204,19 @@
+     origin = get_origin(type)
+     base = origin or type
+     attribs = fields(base)
+-    if attrs_has(type) and any(isinstance(a.type, str) for a in attribs):
+-        resolve_types(type)
+-        attribs = fields(base)
++    if any(isinstance(a.type, str) for a in attribs):
++        if attrs_has(type):
++            resolve_types(type)
++            attribs = fields(base)
++        else:
++            # msgspec's dataclass passthrough cannot resolve postponed
++            # annotations for deques, so let the generated cattrs hook do it.
++            try:
++                resolved = get_type_hints(type)
++            except (NameError, TypeError):
++                resolved = {}
++            if any(is_deque(t) for t in resolved.values()):
++                return _gen_attrs_hook(type, converter)
+ 
+     if msgspec_skips_private and any(attr.name.startswith("_") for attr in attribs):
+         # Private attributes we have to do ourselves.
+--- a/tests/preconf/test_msgspec_cpython.py
++++ b/tests/preconf/test_msgspec_cpython.py
+@@ -3,6 +3,7 @@
+ from __future__ import annotations
+ 
+ from dataclasses import dataclass
++from collections import deque
+ from datetime import datetime, timezone
+ from enum import Enum
+ from typing import (
+@@ -16,6 +17,7 @@
+     MutableSequence,
+     NamedTuple,
+     Sequence,
++    Deque,
+ )
+ 
+ from attrs import define
+@@ -60,6 +62,11 @@
+     """Msgspec doesn't skip private attributes on dataclasses, so this should work OOB."""
+ 
+     _a: int
++
++
++@dataclass
++class DataclassDeque:
++    value: "deque[int]"
+ 
+ 
+ class N(NamedTuple):
+@@ -195,6 +202,25 @@
+     assert converter.structure({"b": 1}, B) == B(1)
+ 
+ 
++def test_deques_are_json_arrays_and_roundtrip(converter: Conv):
++    """Bare and typed deques, including empty ones, use JSON arrays."""
++    for value, target in (
++        (deque(), deque),
++        (deque([1, 2]), Deque[int]),
++        (deque([1, 2]), deque[int]),
++    ):
++        dumped = converter.dumps(value, unstructure_as=target)
++        assert dumped == b"[]" if not value else dumped == b"[1,2]"
++        assert converter.loads(dumped, target) == value
++
++
++def test_deque_fields_in_dataclasses_with_postponed_annotations(converter: Conv):
++    value = DataclassDeque(deque([1, 2]))
++
++    assert converter.dumps(value) == b'{"value":[1,2]}'
++    assert converter.loads(converter.dumps(value), DataclassDeque) == value
++
++
+ @given(simple_typed_classes(text_codec="ascii", allow_infinity=False, allow_nan=False))
+ def test_simple_classes(cls_and_vals):
+     cl, posargs, kwargs = cls_and_vals

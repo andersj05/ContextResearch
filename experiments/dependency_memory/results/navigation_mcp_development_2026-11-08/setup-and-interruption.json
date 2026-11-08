@@ -1,0 +1,50 @@
+{
+  "created_utc": "2026-11-08T06:11:20.196979+00:00",
+  "model_calls": 0,
+  "setup": [
+    {
+      "command": "py -3.12 -m venv build/navigation-mcp-runtime",
+      "sandboxed": true,
+      "exit_code": 1,
+      "observation": "ensurepip returned nonzero; exact underlying stderr unavailable"
+    },
+    {
+      "command": "build/navigation-mcp-runtime/Scripts/python.exe -m pip install --disable-pip-version-check -r experiments/dependency_memory/navigation_mcp/requirements.txt",
+      "sandboxed": false,
+      "exit_code": 1,
+      "observation": "No module named pip"
+    },
+    {
+      "command": "build/navigation-mcp-runtime/Scripts/python.exe -m ensurepip --upgrade",
+      "sandboxed": false,
+      "exit_code": 0,
+      "observation": "pip 24.0 installed"
+    },
+    {
+      "command": "build/navigation-mcp-runtime/Scripts/python.exe -m pip install --disable-pip-version-check -r experiments/dependency_memory/navigation_mcp/requirements.txt",
+      "sandboxed": false,
+      "exit_code": 0,
+      "observation": "MCP SDK 1.26.0 and dependencies installed in separate environment"
+    }
+  ],
+  "initial_verification": {
+    "sandboxed": true,
+    "session_id": 65632,
+    "command": "build/navigation-mcp-runtime/Scripts/python.exe -m experiments.dependency_memory.navigation_mcp.verify --output experiments/dependency_memory/results/navigation_mcp_development_2026-11-08/initial-checks.json",
+    "process_created_local": "2026-11-08T01:09:10.510564-05:00",
+    "interrupted_by_utc": "2026-11-08T06:10:47+00:00",
+    "exit_code_after_targeted_termination": 1,
+    "result_file_written": false,
+    "observation": "No verifier result or progress output. Narrow process inspection found verifier launcher and Python child, with no MCP server subprocess. Exact stuck location and cause unproven. Only matching verifier processes were stopped.",
+    "completed_test_count": null
+  },
+  "code_sha256": {
+    "experiments/dependency_memory/navigation_mcp/__init__.py": "fab4cb4ee0d5db7f168ac06f084a2f7def62cd5555f9a3f6a4462732019df622",
+    "experiments/dependency_memory/navigation_mcp/adapter.py": "130cb5de3eaae6c753e12e68544d0f2352db2b0a599e582055a0182fca386817",
+    "experiments/dependency_memory/navigation_mcp/serve.py": "ebbbc86ecf65b92e1c1abcf1966a0b9d2a91eb5804ec8eaaa051c321dbda0f51",
+    "experiments/dependency_memory/navigation_mcp/test_adapter.py": "c70659cb6f8e4a8061865c9a395bb0f53135c9a9c2234078fc06ea2b840783d7",
+    "experiments/dependency_memory/navigation_mcp/test_transport.py": "db3fd5098e91a8bb95baa343020d32c5a3708a872cd127d3622d986e8b90c5f8",
+    "experiments/dependency_memory/navigation_mcp/verify.py": "f7e79670eb724a29c00d2b177fb54eef09e6b7bc76a59381fe24c0a8c54820db"
+  },
+  "continuation": "Same verifier and tests, with bounded parent process and unconfined execution. No source/tool policy change and no model call."
+}

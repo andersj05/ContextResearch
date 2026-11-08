@@ -5,22 +5,6 @@
 Generated from [registry.csv](../registry.csv); original reports and frozen
 contracts remain authoritative. Summaries describe the dated study scope.
 
-## native-tool-transfer
-
-**Optional source tools against an ordinary native tool baseline** — 2026-11-08 · prepared
-
-Four policies and optional-use instructions were frozen before intake. Eight unused fixes across five repositories pass source/reference qualification; all 16 final native/helper preflights and 18 runner/audit checks pass. The 64-identity allocation is frozen; no coding outcomes yet.
-
-**Limits:** Prospective development allocation, not a result. Availability includes nonuse; source remains recoverable. Existing quality and later-reading terms are uncalibrated. Baseline uses ordinary native tools under matched isolation, not every deployed feature. Earlier allocations remain closed.
-
-Read first: [research/NATIVE_TOOL_TRANSFER_DESIGN_2026-11-08.md](../../research/NATIVE_TOOL_TRANSFER_DESIGN_2026-11-08.md); [experiments/dependency_memory/native_tool_transfer/README.md](../dependency_memory/native_tool_transfer/README.md); [experiments/dependency_memory/results/native_tool_transfer_2026-11-08/README.md](../dependency_memory/results/native_tool_transfer_2026-11-08/README.md).
-
-Implementation: [experiments/dependency_memory/native_tool_transfer](../dependency_memory/native_tool_transfer).
-
-Protocol: [experiments/dependency_memory/native_tool_transfer/PROTOCOL.md](../dependency_memory/native_tool_transfer/PROTOCOL.md).
-
-Saved results: [experiments/dependency_memory/results/native_tool_transfer_2026-11-08](../dependency_memory/results/native_tool_transfer_2026-11-08).
-
 ## rollback-pilot
 
 **Luna rollback experiment design and review** — 2026-10-08 · prepared

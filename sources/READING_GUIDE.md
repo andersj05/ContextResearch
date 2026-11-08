@@ -1,5 +1,16 @@
 # Focused reading guide
 
+November 8 tool-delivery review: read the official
+[Codex MCP page](https://learn.chatgpt.com/docs/extend/mcp?surface=cli) for local
+stdio startup configuration, and the pinned
+[Python SDK 1.26.0 README](https://github.com/modelcontextprotocol/python-sdk/blob/v1.26.0/README.md)
+for FastMCP tools, direct results and client sessions. The tagged decorator
+implementation and package metadata were also inspected. These bounded readings
+support the separate [MCP adapter](../experiments/dependency_memory/navigation_mcp/README.md).
+SDK transport checks remain distinct from native-agent discovery, adoption and
+repair utility. Keys: openai-codex-mcp2026 and mcp-python-sdk126. No inherited
+source-review status is upgraded.
+
 November 8 objective-calibration review: read Sections 2-3 of Callaway et al.'s
 [Learning to select computations, v3](https://cocosci.princeton.edu/papers/callawayLearningToSelect.pdf)
 and verified [version/author metadata](https://arxiv.org/abs/1711.06892v3).

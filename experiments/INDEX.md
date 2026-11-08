@@ -12,10 +12,11 @@ this catalog; see [scope and maintenance](README.md).
 
 ## Model studies
 
-[Read all 49 summaries](summaries/model-studies.md).
+[Read all 50 summaries](summaries/model-studies.md).
 
 | Study | Evidence date | Status |
 |---|---|---|
+| [Optional source tools against an ordinary native tool baseline](summaries/model-studies.md#native-tool-transfer) | 2026-11-08 | checkpoint |
 | [Fresh comparison of complete roots with selected support](summaries/model-studies.md#decision-tools-fresh) | 2026-11-07 | completed |
 | [Fine source views and repair-evidence controller on fresh tasks](summaries/model-studies.md#context-controller-v2-fresh) | 2026-11-06 | closed-with-gaps |
 | [Practical context controller on fresh Codex coding tasks](summaries/model-studies.md#context-controller-fresh) | 2026-11-06 | completed |
@@ -125,11 +126,10 @@ this catalog; see [scope and maintenance](README.md).
 
 ## Prepared studies and unperformed evaluations
 
-[Read all 5 summaries](summaries/planned-studies.md).
+[Read all 4 summaries](summaries/planned-studies.md).
 
 | Study | Evidence date | Status |
 |---|---|---|
-| [Optional source tools against an ordinary native tool baseline](summaries/planned-studies.md#native-tool-transfer) | 2026-11-08 | prepared |
 | [Luna rollback experiment design and review](summaries/planned-studies.md#rollback-pilot) | 2026-10-08 | prepared |
 | [Prospective workflow method v1](summaries/planned-studies.md#prospective-method) | 2026-10-01 | prepared |
 | [Observed-workflow evaluation packet](summaries/planned-studies.md#workflow-evaluation-plan) | 2026-09-29 | prepared |
@@ -137,11 +137,12 @@ this catalog; see [scope and maintenance](README.md).
 
 ## Shared infrastructure and verification records
 
-[Read all 6 summaries](summaries/infrastructure.md).
+[Read all 7 summaries](summaries/infrastructure.md).
 
 | Study | Evidence date | Status |
 |---|---|---|
 | [Shared instance-state views for code navigation](summaries/infrastructure.md#shared-state-development) | 2026-11-08 | offline-complete |
+| [Direct MCP delivery of existing source-navigation policies](summaries/infrastructure.md#navigation-mcp-development) | 2026-11-08 | offline-complete |
 | [Paired regression-witness tool development](summaries/infrastructure.md#repair-witness-development) | 2026-11-07 | offline-complete |
 | [Decision-sensitive source bundles and diagnostic planning](summaries/infrastructure.md#decision-tools-development) | 2026-11-06 | checkpoint |
 | [Five Python code navigation prototypes](summaries/infrastructure.md#code-navigation-prototypes) | 2026-11-05 | offline-complete |

@@ -8,6 +8,22 @@ contracts remain authoritative. Summaries describe the dated study scope.
 Reported costs and counts are study-specific. These studies do not establish
 production or native-compaction gains. Missing answers remain missing.
 
+## native-tool-transfer
+
+**Optional source tools against an ordinary native tool baseline** — 2026-11-08 · checkpoint
+
+The first five of 64 native identities pass trusted grading, with no helper calls. A reviewed export continuation preserves 16 generated mypy cache binaries and the fifth original completion; collection resumes only the remaining 59 identities. All 227 frozen bindings remain unchanged. Final audit and independent replays are pending.
+
+**Limits:** Ongoing selected development allocation, not a gain result. Administrative artifact-export recovery follows observed completions. Availability includes nonuse; source remains recoverable. Quality and later-reading terms are uncalibrated. Independent final audit and patch replays are pending.
+
+Read first: [research/NATIVE_TOOL_TRANSFER_DESIGN_2026-11-08.md](../../research/NATIVE_TOOL_TRANSFER_DESIGN_2026-11-08.md); [experiments/dependency_memory/native_tool_transfer/README.md](../dependency_memory/native_tool_transfer/README.md); [experiments/dependency_memory/results/native_tool_transfer_2026-11-08/README.md](../dependency_memory/results/native_tool_transfer_2026-11-08/README.md).
+
+Implementation: [experiments/dependency_memory/native_tool_transfer](../dependency_memory/native_tool_transfer).
+
+Protocol: [experiments/dependency_memory/native_tool_transfer/PROTOCOL.md](../dependency_memory/native_tool_transfer/PROTOCOL.md); [experiments/dependency_memory/results/native_tool_transfer_2026-11-08/artifact_recovery/AMENDMENT.md](../dependency_memory/results/native_tool_transfer_2026-11-08/artifact_recovery/AMENDMENT.md).
+
+Saved results: [experiments/dependency_memory/results/native_tool_transfer_2026-11-08](../dependency_memory/results/native_tool_transfer_2026-11-08).
+
 ## decision-tools-fresh
 
 **Fresh comparison of complete roots with selected support** — 2026-11-07 · completed

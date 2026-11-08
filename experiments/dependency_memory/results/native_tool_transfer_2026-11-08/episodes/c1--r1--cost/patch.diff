@@ -1,0 +1,96 @@
+--- a/src/cattrs/preconf/msgspec.py
++++ b/src/cattrs/preconf/msgspec.py
+@@ -23,9 +23,11 @@
+     get_args,
+     get_origin,
+     is_bare,
++    is_deque,
+     is_mapping,
+     is_sequence,
+     is_subclass,
++    adapted_fields,
+ )
+ from ..cols import is_namedtuple
+ from ..converters import BaseConverter, Converter
+@@ -144,6 +146,12 @@
+ 
+ def seq_unstructure_factory(type, converter: Converter) -> UnstructureHook:
+     """The msgspec unstructure hook factory for sequences."""
++    # msgspec doesn't support deque objects, even though it supports the
++    # sequence protocols they implement.  Always materialize these as a
++    # normal JSON array, including bare and empty deques.
++    if is_deque(type):
++        return converter.gen_unstructure_iterable(type)
++
+     if is_bare(type):
+         type_arg = Any
+     else:
+@@ -195,10 +203,13 @@
+     """
+     origin = get_origin(type)
+     base = origin or type
+-    attribs = fields(base)
++    # ``dataclasses.fields`` preserves postponed annotations as strings.
++    # adapted_fields resolves those without mutating the dataclass, which is
++    # important both for probing and for the generated hook.
++    attribs = adapted_fields(base)
+     if attrs_has(type) and any(isinstance(a.type, str) for a in attribs):
+         resolve_types(type)
+-        attribs = fields(base)
++        attribs = adapted_fields(base)
+ 
+     if msgspec_skips_private and any(attr.name.startswith("_") for attr in attribs):
+         # Private attributes we have to do ourselves.
+--- a/tests/preconf/test_msgspec_cpython.py
++++ b/tests/preconf/test_msgspec_cpython.py
+@@ -3,6 +3,7 @@
+ from __future__ import annotations
+ 
+ from dataclasses import dataclass
++from collections import deque
+ from datetime import datetime, timezone
+ from enum import Enum
+ from typing import (
+@@ -16,6 +17,7 @@
+     MutableSequence,
+     NamedTuple,
+     Sequence,
++    Deque,
+ )
+ 
+ from attrs import define
+@@ -60,6 +62,16 @@
+     """Msgspec doesn't skip private attributes on dataclasses, so this should work OOB."""
+ 
+     _a: int
++
++
++@dataclass
++class PostponedDeque:
++    values: Deque[int]
++
++
++@define
++class AttrsDeque:
++    values: Deque[int]
+ 
+ 
+ class N(NamedTuple):
+@@ -153,6 +165,17 @@
+     assert not is_passthrough(converter.get_unstructure_hook(NC))
+ 
+ 
++def test_deques_are_json_arrays_and_round_trip(converter: Conv):
++    """Bare, typed, empty, and nested deques work with msgspec."""
++    assert converter.dumps(deque()) == b"[]"
++    assert converter.dumps(deque([1, 2])) == b"[1,2]"
++    converter.register_unstructure_hook(int, str)
++    assert converter.dumps(deque([1, 2])) == b'["1","2"]'
++    assert converter.loads(converter.dumps(deque([1, 2])), Deque[int]) == deque([1, 2])
++    assert converter.loads(converter.dumps(AttrsDeque(deque([1]))), AttrsDeque) == AttrsDeque(deque([1]))
++    assert converter.loads(converter.dumps(PostponedDeque(deque())), PostponedDeque) == PostponedDeque(deque())
++
++
+ def test_unstructure_pt_mappings(converter: Conv):
+     """Mapping are passed through for unstructuring."""
+     assert is_passthrough(converter.get_unstructure_hook(Dict[str, str]))

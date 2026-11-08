@@ -1,0 +1,93 @@
+--- a/src/cattrs/preconf/msgspec.py
++++ b/src/cattrs/preconf/msgspec.py
+@@ -12,19 +12,19 @@
+ from typing import Any, TypeVar, Union, get_type_hints
+ 
+ from attrs import has as attrs_has
+-from attrs import resolve_types
+ from msgspec import Struct, convert, to_builtins
+ from msgspec.json import Encoder, decode
+ from typing_extensions import TypeForm
+ 
+ from .._compat import (
+-    fields,
++    adapted_fields,
+     frozendict,
+     get_args,
+     get_origin,
+     is_bare,
+     is_mapping,
+     is_sequence,
++    is_deque,
+     is_subclass,
+ )
+ from ..cols import is_namedtuple
+@@ -151,7 +151,9 @@
+         type_arg = args[0]
+     handler = converter.get_unstructure_hook(type_arg, cache_result=False)
+ 
+-    if handler in (identity, to_builtins):
++    # msgspec doesn't reliably encode collections.deque. In particular, its
++    # passthrough hook can leave a deque for the encoder to handle directly.
++    if not is_deque(type) and handler in (identity, to_builtins):
+         return handler
+     return converter.gen_unstructure_iterable(type)
+ 
+@@ -195,10 +197,7 @@
+     """
+     origin = get_origin(type)
+     base = origin or type
+-    attribs = fields(base)
+-    if attrs_has(type) and any(isinstance(a.type, str) for a in attribs):
+-        resolve_types(type)
+-        attribs = fields(base)
++    attribs = adapted_fields(base)
+ 
+     if msgspec_skips_private and any(attr.name.startswith("_") for attr in attribs):
+         # Private attributes we have to do ourselves.
+--- a/tests/preconf/test_msgspec_cpython.py
++++ b/tests/preconf/test_msgspec_cpython.py
+@@ -3,6 +3,8 @@
+ from __future__ import annotations
+ 
+ from dataclasses import dataclass
++from collections import deque
++from typing import Deque
+ from datetime import datetime, timezone
+ from enum import Enum
+ from typing import (
+@@ -62,6 +64,16 @@
+     _a: int
+ 
+ 
++@dataclass
++class DataclassDeque:
++    values: Deque[int]
++
++
++@define
++class AttrsDeque:
++    values: deque[int]
++
++
+ class N(NamedTuple):
+     a: int
+ 
+@@ -153,6 +165,17 @@
+     assert not is_passthrough(converter.get_unstructure_hook(NC))
+ 
+ 
++def test_deques_are_json_arrays_and_roundtrip(converter: Conv):
++    """Bare, typed, and nested deques use JSON arrays with msgspec."""
++    for target, value in ((deque, deque()), (deque[int], deque([1, 2]))):
++        assert converter.dumps(value, target) in (b"[]", b"[1,2]")
++        assert converter.loads(converter.dumps(value, target), target) == value
++
++    for cls in (AttrsDeque, DataclassDeque):
++        value = cls(deque([1, 2]))
++        assert converter.loads(converter.dumps(value), cls) == value
++
++
+ def test_unstructure_pt_mappings(converter: Conv):
+     """Mapping are passed through for unstructuring."""
+     assert is_passthrough(converter.get_unstructure_hook(Dict[str, str]))

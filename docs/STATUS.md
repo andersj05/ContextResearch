@@ -5,10 +5,25 @@ November 8 UTC: the renewed practical-tool goal remains active. A separate
 freezes ordinary native tools, the existing reader, and cost/quality bundle
 variants before new intake. Eight unused fixes across five repositories now
 qualify for a frozen 64-identity allocation: all 16 final native/helper
-preflights and 18 runner/audit checks pass. No coding episode has been admitted.
+preflights and 18 runner/audit checks pass. Collection began at 05:34 UTC on
+November 8. Five repairs pass, with no helper calls. The fifth export stopped
+on generated mypy cache binaries; a
+[reviewed export continuation](../experiments/dependency_memory/results/native_tool_transfer_2026-11-08/artifact_recovery/AMENDMENT.md)
+preserves its original source/accounting and completes its first trusted grade
+without a model retry. Collection resumes only the 59 remaining identities.
+All 227 frozen bindings remain intact. Full scientific
+validation passes, and all 1,388 offline test IDs are reconciled (1,374 pass,
+14 skip) with one retained Windows temporary-file error and successful continuation.
 The [design note](../research/NATIVE_TOOL_TRANSFER_DESIGN_2026-11-08.md) explains
 the ordinary-tool control, voluntary adoption and isolated quality-term contrast.
 C79 remains a candidate result and does not complete the broader objective.
+
+A separate [MCP adapter](../experiments/dependency_memory/navigation_mcp/README.md)
+passes 13 authored checks, including actual SDK stdio discovery and calls.
+Its retained Windows/Git stdin stall is corrected only in the adapter.
+Native adoption and efficacy are untested; it is excluded from the current
+64-identity comparison. Full repository checks for these later additions
+remain deferred until timed collection ends.
 
 November 7: the [complete-root source-bundle comparison](../research/DECISION_TOOLS_FINDINGS_2026-11-07.md)
 finishes all 32 native identities. Bundle passes **15/16** trusted repair suites

@@ -2712,3 +2712,23 @@ retains failed metadata, plugin-startup, root-fixture and timeout attempts and
 explicitly identifies reused unaffected checks. No model smoke allocation or
 post-outcome replacement was used. The manifest now freezes all 64 identities,
 prompts, runtime, source/test contracts, analysis and independent audit code.
+
+## November 8: preserve optional nonuse and separate delivery experiments
+
+The first task's four native repairs all pass; none of the three optional
+helpers is invoked. Keep every nonuser in the frozen comparison and do not
+credit source selection for cost differences without source-tool exposure.
+A separate [MCP adapter](../experiments/dependency_memory/navigation_mcp/README.md)
+exposes the existing policies in a tool catalog, with shared-state discovery
+opt-in. Thirteen local checks include real SDK calls. This is implementation
+qualification, not native adoption or efficacy. Retain the interrupted and
+timed-out attempts and the adapter-only Git stdin correction. Do not insert
+MCP or the new state view into the running allocation.
+
+The fifth known native completion triggers the original binary-diff stop on
+new mypy SQLite caches. The [administrative continuation](../experiments/dependency_memory/results/native_tool_transfer_2026-11-08/artifact_recovery/AMENDMENT.md)
+retains those bytes, checks 112 original staged file identities and helper
+hashes, exports the existing production edit and invokes its first trusted
+grade. The original source, models, accounting, policies and tests remain
+unchanged. The narrow parent export callback then applies only to the remaining
+never-admitted work. No model identity is repeated or added.

@@ -1,0 +1,14 @@
+import faulthandler
+from pathlib import Path
+import runpy
+import subprocess
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+faulthandler.dump_traceback_later(10, repeat=True)
+original_run = subprocess.run
+def without_protocol_stdin(*args, **kwargs):
+    kwargs.setdefault('stdin', subprocess.DEVNULL)
+    return original_run(*args, **kwargs)
+subprocess.run = without_protocol_stdin
+runpy.run_module('experiments.dependency_memory.navigation_mcp.serve', run_name='__main__')
