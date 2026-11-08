@@ -21,6 +21,22 @@ Protocol: [experiments/dependency_memory/navigation_mcp_smoke/PROTOCOL.md](../de
 
 Saved results: [experiments/dependency_memory/results/navigation_mcp_smoke_2026-11-08](../dependency_memory/results/navigation_mcp_smoke_2026-11-08).
 
+## mcp-policy-transfer
+
+**Fresh optional source policies through native MCP** — 2026-11-08 · prepared
+
+Pre-intake source-policy, population and prompt-template freeze. Public task qualification may proceed without model calls. The proposed eight-task four-arm two-repeat allocation has no admitted identities.
+
+**Limits:** Model smoke, real-project isolation/runtime qualification, exact task and analysis freeze, and explicit payload/destination approval remain gates. No efficacy, adoption or quality-term benefit measured.
+
+Read first: [experiments/dependency_memory/mcp_policy_transfer/README.md](../dependency_memory/mcp_policy_transfer/README.md); [experiments/dependency_memory/results/mcp_policy_transfer_2026-11-08/README.md](../dependency_memory/results/mcp_policy_transfer_2026-11-08/README.md).
+
+Implementation: [experiments/dependency_memory/mcp_policy_transfer](../dependency_memory/mcp_policy_transfer).
+
+Protocol: [experiments/dependency_memory/mcp_policy_transfer/PROTOCOL.md](../dependency_memory/mcp_policy_transfer/PROTOCOL.md); [experiments/dependency_memory/mcp_policy_transfer/INTAKE.md](../dependency_memory/mcp_policy_transfer/INTAKE.md); [experiments/dependency_memory/mcp_policy_transfer/PROMPT_TEMPLATE.md](../dependency_memory/mcp_policy_transfer/PROMPT_TEMPLATE.md).
+
+Saved results: [experiments/dependency_memory/results/mcp_policy_transfer_2026-11-08](../dependency_memory/results/mcp_policy_transfer_2026-11-08).
+
 ## rollback-pilot
 
 **Luna rollback experiment design and review** — 2026-10-08 · prepared

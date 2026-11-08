@@ -1,0 +1,46 @@
+"""Freeze prospective discovery rules before public candidate search."""
+from datetime import datetime,timezone
+import hashlib
+import json
+from pathlib import Path
+
+root=Path(__file__).resolve().parents[1]
+package=root/'experiments/dependency_memory/mcp_policy_transfer'
+run=root/'experiments/dependency_memory/results/mcp_policy_transfer_2026-11-08'
+inputs=[
+    'experiments/dependency_memory/codex_workflow/tasks.json',
+    'experiments/dependency_memory/context_controller/tasks.json',
+    'experiments/dependency_memory/context_controller_v2/tasks.json',
+    'experiments/dependency_memory/results/decision_tools_fresh_2026-11-06/tasks.json',
+    'experiments/dependency_memory/results/native_tool_transfer_2026-11-08/tasks.json',
+    'experiments/dependency_memory/results/decision_tools_fresh_2026-11-06/intake/candidates.json',
+    'experiments/dependency_memory/results/decision_tools_fresh_2026-11-06/intake/candidates_v2.json',
+    'experiments/dependency_memory/results/native_tool_transfer_2026-11-08/intake/candidates.json',
+]
+sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+excluded={}
+for relative in inputs:
+    for task in json.loads((root/relative).read_text(encoding='utf-8')):
+        key=task['repo'].casefold()+'#'+str(task['pr'])
+        row=excluded.setdefault(key,{'repo':task['repo'],'pr':task['pr'],'origins':[]})
+        row['origins'].append({'path':relative,'task_id':task['id']})
+inventory={'prior_repositories':sorted({v['repo'].casefold() for v in excluded.values()}),
+    'excluded_tasks':list(excluded.values()),'inputs_sha256':{p:sha(root/p) for p in inputs}}
+def write(path,value):
+    with path.open('x',encoding='utf-8',newline='\n') as f:json.dump(value,f,indent=2);f.write('\n')
+write(run/'prior-cohort-exclusions.json',inventory)
+(run/'intake-freeze-driver.py.txt').write_bytes(Path(__file__).read_bytes())
+base=root/'experiments/dependency_memory'
+files=[base/p for p in ('code_navigation/nav.py','context_controller_v2/controller.py','decision_tools/bundle.py',
+    'shared_state/inspect.py','navigation_mcp/adapter.py','navigation_mcp/index.py','navigation_mcp/serve.py',
+    'navigation_mcp/telemetry.py','navigation_mcp/blocking_stdio.py','navigation_mcp/deployment.py')]
+files+=list(package.glob('*.md'))+[package/'__init__.py',run/'prior-cohort-exclusions.json',run/'intake-freeze-driver.py.txt']
+record={'frozen_utc':datetime.now(timezone.utc).isoformat(),'stage':'before public candidate search',
+    'candidate_queries_before_freeze':0,'model_calls':0,'model_admissions_allowed_now':0,
+    'proposed_model_identities_after_all_gates':64,'proposed_seconds_per_identity':600,
+    'repositories_in_order':['Python-Markdown/markdown','python-humanize/humanize','mahmoud/boltons','tkem/cachetools','pypa/tomli','lepture/mistune'],
+    'source_policy_weight':1800,'shared_state_enabled':False,
+    'bindings_sha256':{p.relative_to(root).as_posix():sha(p) for p in files}}
+write(run/'intake-freeze.json',record)
+print(json.dumps({'frozen':True,'bindings':len(record['bindings_sha256']),
+    'excluded_prs':len(excluded),'prior_repositories':inventory['prior_repositories'],'model_admissions_allowed_now':0}))

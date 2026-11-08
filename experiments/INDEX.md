@@ -126,11 +126,12 @@ this catalog; see [scope and maintenance](README.md).
 
 ## Prepared studies and unperformed evaluations
 
-[Read all 5 summaries](summaries/planned-studies.md).
+[Read all 6 summaries](summaries/planned-studies.md).
 
 | Study | Evidence date | Status |
 |---|---|---|
 | [One authored required-use native MCP repair smoke](summaries/planned-studies.md#navigation-mcp-smoke) | 2026-11-08 | prepared |
+| [Fresh optional source policies through native MCP](summaries/planned-studies.md#mcp-policy-transfer) | 2026-11-08 | prepared |
 | [Luna rollback experiment design and review](summaries/planned-studies.md#rollback-pilot) | 2026-10-08 | prepared |
 | [Prospective workflow method v1](summaries/planned-studies.md#prospective-method) | 2026-10-01 | prepared |
 | [Observed-workflow evaluation packet](summaries/planned-studies.md#workflow-evaluation-plan) | 2026-09-29 | prepared |
