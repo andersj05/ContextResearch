@@ -6,13 +6,13 @@ freezes ordinary native tools, the existing reader, and cost/quality bundle
 variants before new intake. Eight unused fixes across five repositories now
 qualify for a frozen 64-identity allocation: all 16 final native/helper
 preflights and 18 runner/audit checks pass. Collection began at 05:34 UTC on
-November 8. Five repairs pass, with no helper calls. The fifth export stopped
+November 8. The first eight repairs pass, with no helper calls. The fifth export stopped
 on generated mypy cache binaries; a
 [reviewed export continuation](../experiments/dependency_memory/results/native_tool_transfer_2026-11-08/artifact_recovery/AMENDMENT.md)
 preserves its original source/accounting and completes its first trusted grade
 without a model retry. Collection resumes only the 59 remaining identities.
-All 227 frozen bindings remain intact. Full scientific
-validation passes, and all 1,388 offline test IDs are reconciled (1,374 pass,
+All 227 frozen bindings remain intact. Before admission, full scientific
+validation passed and all 1,388 offline test IDs were reconciled (1,374 pass,
 14 skip) with one retained Windows temporary-file error and successful continuation.
 The [design note](../research/NATIVE_TOOL_TRANSFER_DESIGN_2026-11-08.md) explains
 the ordinary-tool control, voluntary adoption and isolated quality-term contrast.
