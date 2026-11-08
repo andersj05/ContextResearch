@@ -1,9 +1,9 @@
 # Optional tools against ordinary native tools
 
-Collection checkpoint, November 8: the first **20 of 64** identities are graded,
-with **19 passing** trusted suites. These are the first repetitions of five
-tasks; all 15 helper-enabled identities have no helper receipts. The
-[case-coverage inspection](diagnostics/five-task-checkpoint.json) preserves every
+Collection checkpoint, November 8: the first **24 of 64** identities are graded,
+with **23 passing** trusted suites. These are the first repetitions of six
+tasks; all 18 helper-enabled identities have no helper receipts. The
+[case-coverage inspection](diagnostics/six-task-checkpoint.json) preserves every
 qualified reference case. This is an incomplete availability comparison, not
 evidence that the source selector improves repairs. Final audit and independent
 patch replays remain pending. The failed ordinary-tools repair changes valid

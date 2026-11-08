@@ -6,7 +6,7 @@ freezes ordinary native tools, the existing reader, and cost/quality bundle
 variants before new intake. Eight unused fixes across five repositories now
 qualify for a frozen 64-identity allocation: all 16 final native/helper
 preflights and 18 runner/audit checks pass. Collection began at 05:34 UTC on
-November 8. The first 20 identities are graded: 19 pass trusted suites and none
+November 8. The first 24 identities are graded: 23 pass trusted suites and none
 records a helper call. The fifth export stopped
 on generated mypy cache binaries; a
 [reviewed export continuation](../experiments/dependency_memory/results/native_tool_transfer_2026-11-08/artifact_recovery/AMENDMENT.md)

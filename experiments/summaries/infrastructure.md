@@ -33,7 +33,7 @@ Read first: [experiments/dependency_memory/navigation_mcp/README.md](../dependen
 
 Implementation: [experiments/dependency_memory/navigation_mcp](../dependency_memory/navigation_mcp).
 
-Protocol: [experiments/dependency_memory/navigation_mcp/QUALIFICATION.md](../dependency_memory/navigation_mcp/QUALIFICATION.md); [experiments/dependency_memory/navigation_mcp/DEPLOYMENT_CHECKS.md](../dependency_memory/navigation_mcp/DEPLOYMENT_CHECKS.md); [experiments/dependency_memory/navigation_mcp/TELEMETRY_CHECKS.md](../dependency_memory/navigation_mcp/TELEMETRY_CHECKS.md); [experiments/dependency_memory/navigation_mcp/NATIVE_PREFLIGHT.md](../dependency_memory/navigation_mcp/NATIVE_PREFLIGHT.md); [experiments/dependency_memory/navigation_mcp/MULTI_INSTANCE_CHECKS.md](../dependency_memory/navigation_mcp/MULTI_INSTANCE_CHECKS.md).
+Protocol: [experiments/dependency_memory/navigation_mcp/QUALIFICATION.md](../dependency_memory/navigation_mcp/QUALIFICATION.md); [experiments/dependency_memory/navigation_mcp/DEPLOYMENT_CHECKS.md](../dependency_memory/navigation_mcp/DEPLOYMENT_CHECKS.md); [experiments/dependency_memory/navigation_mcp/TELEMETRY_CHECKS.md](../dependency_memory/navigation_mcp/TELEMETRY_CHECKS.md); [experiments/dependency_memory/navigation_mcp/NATIVE_PREFLIGHT.md](../dependency_memory/navigation_mcp/NATIVE_PREFLIGHT.md); [experiments/dependency_memory/navigation_mcp/MULTI_INSTANCE_CHECKS.md](../dependency_memory/navigation_mcp/MULTI_INSTANCE_CHECKS.md); [experiments/dependency_memory/navigation_mcp/SANDBOX_PREFLIGHT.md](../dependency_memory/navigation_mcp/SANDBOX_PREFLIGHT.md).
 
 Saved results: [experiments/dependency_memory/results/navigation_mcp_development_2026-11-08](../dependency_memory/results/navigation_mcp_development_2026-11-08).
 

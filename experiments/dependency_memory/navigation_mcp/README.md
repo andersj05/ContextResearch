@@ -105,6 +105,10 @@ one stale-source request correctly fails. Multiple server instances are
 retained separately. This establishes the tested native connection, while
 model adoption, model receipt and OS-sandbox behavior remain untested.
 
+The [next isolation preflight](SANDBOX_PREFLIGHT.md) is planned but unperformed.
+It must wait until the current coding collection finishes before changing
+native Windows access profiles. It adds no coding-model allocation.
+
 A future delivery comparison should hold source policies, tool descriptions,
 source budgets, ordinary tools and tasks fixed as closely as the interfaces
 allow, declaring the remaining prompt/schema differences. Compare optional

@@ -188,3 +188,36 @@ the tested agent and task distribution, not universal information value.
 Until such calibration exists, 1800 times the uncovered-evidence score remains
 an engineering heuristic, and reduced entropy remains distinct from better
 repair decisions.
+
+## Delivery qualification does not calibrate the objective
+
+The later November 8 [MCP connection check](../experiments/dependency_memory/results/navigation_mcp_development_2026-11-08/README.md)
+now verifies native-client discovery and direct source calls without a model
+turn. It exposes a lifecycle issue absent from the single-server SDK check:
+multiple server instances need separate journals and range ledgers. Twenty-five
+local checks pass after that correction. This makes a future treatment concrete;
+it does not add repair evidence to the frozen CLI comparison.
+
+The first five tasks of that comparison have 20 completed repairs, 19 passing,
+and no helper use in the 15 helper-enabled identities. Keep this checkpoint
+distinct from the final allocation. It supplies no observations of the optimizer
+choosing useful source. A native-versus-helper difference could include changed
+instructions and stochastic trajectories; it cannot by itself credit a view
+that was never returned. Likewise, nonuser outcomes do not tell us how to fit
+the evidence penalty conditional on a read decision.
+
+For a subsequent source-policy test, hold delivery and descriptions fixed across
+reader, cost and quality policies. If optional adoption remains absent, changing
+the weight cannot repair that delivery failure. First establish whether the
+interface is chosen and operates correctly; then test whole-repair benefit
+without excluding nonusers. A required-call diagnostic can investigate source
+content, but must be named separately from voluntary adoption.
+
+The proposed first-read calibration has a useful operational consequence: the
+randomized view must be assigned after the qualifying request arrives, rather
+than exposing the policy in startup configuration. Record what made that request
+eligible and charge candidate generation and logging in every compared arm.
+Evaluate the remaining repair, including compensating reads and tests. A view
+that saves initial bytes but causes more investigation or a regression has not
+improved the intended objective. This remains an unperformed design; no new
+model allocation or learned repair-loss estimate is claimed.

@@ -1,0 +1,93 @@
+--- a/src/cattrs/gen/__init__.py
++++ b/src/cattrs/gen/__init__.py
+@@ -73,7 +73,7 @@
+     cl: type[T],
+     converter: BaseConverter,
+     typevar_map: dict[str, Any] = {},
+-    _cattrs_omit_if_default: bool = False,
++    _cattrs_omit_if_default: bool | None = None,
+     _cattrs_use_linecache: bool = True,
+     _cattrs_use_alias: bool | Literal["from_converter"] = "from_converter",
+     _cattrs_include_init_false: bool = False,
+@@ -110,6 +110,9 @@
+     """
+ 
+     fn_name = "unstructure_" + cl.__name__
++    if _cattrs_omit_if_default is None:
++        # BaseConverter deliberately has no omit_if_default setting.
++        _cattrs_omit_if_default = getattr(converter, "omit_if_default", False)
+     globs = {}
+     lines = []
+     invocation_lines = []
+@@ -254,7 +257,7 @@
+ def make_dict_unstructure_fn(
+     cl: type[T],
+     converter: BaseConverter,
+-    _cattrs_omit_if_default: bool = False,
++    _cattrs_omit_if_default: bool | None = None,
+     _cattrs_use_linecache: bool = True,
+     _cattrs_use_alias: bool | Literal["from_converter"] = "from_converter",
+     _cattrs_include_init_false: bool = False,
+@@ -284,6 +287,10 @@
+         unstructuring.
+     """
+     origin = get_origin(cl)
++    if _cattrs_omit_if_default is None:
++        # Resolve this here, at hook generation time, so manually generated hooks
++        # inherit the converter's policy just like converter-generated hooks do.
++        _cattrs_omit_if_default = getattr(converter, "omit_if_default", False)
+     attrs = adapted_fields(origin or cl)  # type: ignore
+ 
+     mapping = {}
+--- a/tests/test_gen_dict.py
++++ b/tests/test_gen_dict.py
+@@ -1,6 +1,7 @@
+ """Tests for generated dict functions."""
+ 
+ from math import ceil
++from dataclasses import dataclass
+ from typing import Annotated, Dict, Literal, Type, Union
+ 
+ import pytest
+@@ -16,6 +17,41 @@
+ from .helpers import assert_only_unstructured
+ from .typed import nested_typed_classes, simple_typed_classes, simple_typed_dataclasses
+ from .untyped import nested_classes, simple_classes
++
++
++@pytest.mark.parametrize("converter_cls", [Converter, BaseConverter])
++def test_generated_unstructure_inherits_converter_omit_if_default(converter_cls):
++    @define
++    class AttrsClass:
++        kept: int = 0
++        renamed: int = 0
++
++    @dataclass
++    class Dataclass:
++        kept: int = 0
++
++    converter = converter_cls(omit_if_default=True) if converter_cls is Converter else converter_cls()
++    attrs_hook = make_dict_unstructure_fn(
++        AttrsClass, converter, renamed=override(rename="renamed_value")
++    )
++    converter.register_unstructure_hook(AttrsClass, attrs_hook)
++    converter.register_unstructure_hook(Dataclass, make_dict_unstructure_fn(Dataclass, converter))
++
++    assert converter.unstructure(AttrsClass()) == ({} if converter_cls is Converter else {"kept": 0, "renamed_value": 0})
++    assert converter.unstructure(Dataclass()) == ({} if converter_cls is Converter else {"kept": 0})
++
++
++def test_generated_unstructure_explicit_and_field_overrides():
++    @define
++    class Example:
++        omitted: int = 0
++        retained: int = 0
++
++    converter = Converter(omit_if_default=True)
++    assert make_dict_unstructure_fn(
++        Example, converter, _cattrs_omit_if_default=False,
++        omitted=override(omit_if_default=True),
++    )(Example()) == {"retained": 0}
+ 
+ 
+ @given(nested_classes() | simple_classes())

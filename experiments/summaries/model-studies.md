@@ -12,7 +12,7 @@ production or native-compaction gains. Missing answers remain missing.
 
 **Optional source tools against an ordinary native tool baseline** — 2026-11-08 · checkpoint
 
-The first 20 of 64 native identities are graded across five first-repetition tasks: 19 pass trusted suites, and all 15 helper-enabled identities have zero helper receipts. One ordinary-tools repair fails valid-input rendering checks. The recorded cache-export continuation preserves original completions; final audit and independent patch replays are pending.
+The first 24 of 64 native identities are graded across six first-repetition tasks: 23 pass trusted suites, and all 18 helper-enabled identities have zero helper receipts. One ordinary-tools repair fails valid-input rendering checks. The recorded cache-export continuation preserves original completions; final audit and independent patch replays are pending.
 
 **Limits:** Ongoing selected development allocation, not a gain result. Administrative artifact-export recovery follows observed completions. Availability includes nonuse; source remains recoverable. Quality and later-reading terms are uncalibrated. Independent final audit and patch replays are pending.
 

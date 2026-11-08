@@ -1,0 +1,111 @@
+--- a/src/cattrs/gen/__init__.py
++++ b/src/cattrs/gen/__init__.py
+@@ -73,7 +73,7 @@
+     cl: type[T],
+     converter: BaseConverter,
+     typevar_map: dict[str, Any] = {},
+-    _cattrs_omit_if_default: bool = False,
++    _cattrs_omit_if_default: bool | Literal["from_converter"] = "from_converter",
+     _cattrs_use_linecache: bool = True,
+     _cattrs_use_alias: bool | Literal["from_converter"] = "from_converter",
+     _cattrs_include_init_false: bool = False,
+@@ -110,6 +110,9 @@
+     """
+ 
+     fn_name = "unstructure_" + cl.__name__
++    if _cattrs_omit_if_default == "from_converter":
++        # BaseConverter doesn't have it so we're careful.
++        _cattrs_omit_if_default = getattr(converter, "omit_if_default", False)
+     globs = {}
+     lines = []
+     invocation_lines = []
+@@ -254,7 +257,7 @@
+ def make_dict_unstructure_fn(
+     cl: type[T],
+     converter: BaseConverter,
+-    _cattrs_omit_if_default: bool = False,
++    _cattrs_omit_if_default: bool | Literal["from_converter"] = "from_converter",
+     _cattrs_use_linecache: bool = True,
+     _cattrs_use_alias: bool | Literal["from_converter"] = "from_converter",
+     _cattrs_include_init_false: bool = False,
+@@ -285,6 +288,10 @@
+     """
+     origin = get_origin(cl)
+     attrs = adapted_fields(origin or cl)  # type: ignore
++
++    if _cattrs_omit_if_default == "from_converter":
++        # BaseConverter doesn't have it so we're careful.
++        _cattrs_omit_if_default = getattr(converter, "omit_if_default", False)
+ 
+     mapping = {}
+     if _cattrs_use_alias == "from_converter":
+--- a/tests/test_gen_dict.py
++++ b/tests/test_gen_dict.py
+@@ -1,6 +1,7 @@
+ """Tests for generated dict functions."""
+ 
+ from math import ceil
++from dataclasses import dataclass
+ from typing import Annotated, Dict, Literal, Type, Union
+ 
+ import pytest
+@@ -11,11 +12,58 @@
+ from cattrs import BaseConverter, Converter
+ from cattrs._compat import adapted_fields, fields
+ from cattrs.errors import ClassValidationError, ForbiddenExtraKeysError
+-from cattrs.gen import make_dict_structure_fn, make_dict_unstructure_fn, override
++from cattrs.gen import (
++    make_dict_structure_fn,
++    make_dict_unstructure_fn,
++    make_dict_unstructure_fn_from_attrs,
++    override,
++)
+ 
+ from .helpers import assert_only_unstructured
+ from .typed import nested_typed_classes, simple_typed_classes, simple_typed_dataclasses
+ from .untyped import nested_classes, simple_classes
++
++
++@pytest.mark.parametrize("use_dataclass", [False, True])
++def test_generated_unstructure_inherits_converter_omit_if_default(use_dataclass):
++    """Omitting the hook option uses the converter's setting."""
++    if use_dataclass:
++
++        @dataclass
++        class Example:
++            value: int = 0
++
++    else:
++
++        @define
++        class Example:
++            value: int = 0
++
++    converter = Converter(omit_if_default=True)
++    hook = make_dict_unstructure_fn(Example, converter)
++    converter.register_unstructure_hook(Example, hook)
++    assert converter.unstructure(Example()) == {}
++
++    # Explicit and per-field settings retain precedence over the inherited setting.
++    assert make_dict_unstructure_fn(Example, converter, _cattrs_omit_if_default=False)(
++        Example()
++    ) == {"value": 0}
++    assert make_dict_unstructure_fn(
++        Example, converter, value=override(omit_if_default=False)
++    )(Example()) == {"value": 0}
++
++
++def test_generated_unstructure_from_attrs_inherits_converter_setting_and_rename():
++    @define
++    class Example:
++        value: int = 0
++
++    converter = Converter(omit_if_default=True)
++    hook = make_dict_unstructure_fn_from_attrs(
++        adapted_fields(Example), Example, converter, value=override(rename="renamed")
++    )
++    assert hook(Example()) == {}
++    assert hook(Example(1)) == {"renamed": 1}
+ 
+ 
+ @given(nested_classes() | simple_classes())
