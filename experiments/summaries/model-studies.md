@@ -12,7 +12,7 @@ production or native-compaction gains. Missing answers remain missing.
 
 **Optional source tools against an ordinary native tool baseline** — 2026-11-08 · checkpoint
 
-The first eight of 64 native identities pass trusted grading across two first-repetition tasks; all six helper-enabled identities are nonusers. A reviewed export continuation preserves generated mypy cache binaries and the fifth original completion. All 227 frozen bindings remain unchanged. Final audit and independent replays are pending.
+The first 16 of 64 native identities are graded across four first-repetition tasks: 15 pass trusted suites, and all 12 helper-enabled identities have zero helper receipts. One ordinary-tools repair fails valid-input rendering checks. The recorded cache-export continuation preserves original completions; final audit and independent patch replays are pending.
 
 **Limits:** Ongoing selected development allocation, not a gain result. Administrative artifact-export recovery follows observed completions. Availability includes nonuse; source remains recoverable. Quality and later-reading terms are uncalibrated. Independent final audit and patch replays are pending.
 

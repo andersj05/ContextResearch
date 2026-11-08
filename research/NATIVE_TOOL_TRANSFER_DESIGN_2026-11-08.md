@@ -2,7 +2,7 @@
 
 November 8 UTC, 2026. Research design and bounded literature reading. The
 [four-arm transfer allocation](../experiments/dependency_memory/native_tool_transfer/PROTOCOL.md)
-is frozen after qualification; it has no native coding results yet. C79 remains a
+was frozen after qualification, before any native coding results. C79 remains a
 selected development result against a prescribed-use reader.
 
 The useful claim would be that a tool helps an agent finish real repairs with
@@ -141,3 +141,50 @@ returns 30 supported views; 25 expose candidate methods absent from direct call
 links. Independent archive inspection verifies 699 returned lines. These are
 offline exposure and fidelity observations, not repair gains. It is excluded
 from the frozen transfer allocation and needs its own subsequent efficacy test.
+
+## Separate adoption from source-view value
+
+Later November 8 development checkpoint: the first two tasks' eight native
+repairs pass, and all six helper-enabled identities are nonusers. This partial
+observation is not a gain result or a reason to replace the remaining allocation.
+It motivates examining delivery separately. The
+[MCP adapter](../experiments/dependency_memory/navigation_mcp/README.md) now passes
+13 authored checks, including actual SDK stdio calls, with zero native model
+calls. It remains excluded from the current experiment.
+
+A future availability comparison should retain ordinary tools as a control
+and count every assigned task, including nonusers. Optional CLI and optional
+MCP delivery can then be compared while holding the source policy fixed.
+The treatment includes discoverability, schema/instruction overhead, startup,
+call syntax and response framing. Our current CLI also has a visible state
+file, whereas the MCP prototype keeps its returned-range ledger in process
+memory. Align that access or explicitly report it as another difference. A
+similar source packet alone does not make the interfaces informationally
+identical. Keep shared-state discovery disabled when testing delivery of the
+existing two-operation interface.
+
+To calibrate source views, a separate possible design randomizes the view only
+after the first eligible read request. Before that point, every episode would
+have the same interface, instructions and visible configuration, with no exposed
+assignment. Record the requested symbols, question, source revision and other
+allowed pre-request features, then assign one of the feasible views using a
+declared randomization rule. Evaluate the remaining whole repair and its costs.
+This makes the first request precede the source-view treatment; it does not
+require replaying inaccessible hidden model state. It is a proposal, not a
+tested protocol or a new model allocation.
+
+That design answers a narrower question about episodes reaching the read
+decision. It cannot replace the all-task availability estimate. Later tool
+use, additional reads and tests are treatment consequences and belong in cost
+and outcome accounting; selecting only successful or frequent users would
+change the population again. Unused tasks stay visible in the adoption report.
+
+Known assignment probabilities and held-out repositories would support fitting
+and checking an empirical repair-loss/cost model. The features must exist before
+the decision; trusted test outcomes and reference patches cannot enter the
+selector at runtime. Actual stochastic model behavior, missing responses and
+repeat clustering still limit inference. The resulting predictor would target
+the tested agent and task distribution, not universal information value.
+Until such calibration exists, 1800 times the uncovered-evidence score remains
+an engineering heuristic, and reduced entropy remains distinct from better
+repair decisions.

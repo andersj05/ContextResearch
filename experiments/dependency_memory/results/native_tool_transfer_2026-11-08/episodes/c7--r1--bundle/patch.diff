@@ -1,0 +1,107 @@
+--- a/tests/test_api.py
++++ b/tests/test_api.py
+@@ -12,6 +12,16 @@
+ import pytest
+ 
+ import tomlkit
++
++
++@pytest.mark.parametrize("value", ["bad\x00comment", "bad\x1fcomment", "bad\x7fcomment", "bad\rcarriage"])
++def test_comment_rejects_forbidden_controls(value: str) -> None:
++    with pytest.raises(ValueError, match="^Comment cannot contain"):
++        tomlkit.comment(value)
++
++
++def test_comment_preserves_crlf_and_allows_tabs_and_unicode() -> None:
++    assert tomlkit.comment("one\t🙂\r\ntwo").as_string() == "# one\t🙂\r\n# two\n"
+ 
+ from tomlkit import dump
+ from tomlkit import dumps
+--- a/tests/test_items.py
++++ b/tests/test_items.py
+@@ -23,6 +23,22 @@
+ from tomlkit import parse
+ from tomlkit.container import OutOfOrderTableProxy
+ from tomlkit.exceptions import NonExistentKey
++
++
++@pytest.mark.parametrize("value", ["bad\x00comment", "bad\x1fcomment", "bad\x7fcomment", "bad\rcarriage"])
++def test_item_comment_rejects_controls_without_mutation(value: str) -> None:
++    item = api.integer(1)
++    before = item.as_string()
++    with pytest.raises(ValueError, match="^Comment cannot contain"):
++        item.comment(value)
++    assert item.as_string() == before
++
++
++def test_array_add_line_rejects_controls_without_mutation() -> None:
++    array = api.array()
++    with pytest.raises(ValueError, match="^Comment cannot contain"):
++        array.add_line(1, comment="bad\x00comment")
++    assert array.as_string() == "[]"
+ from tomlkit.items import Array
+ from tomlkit.items import Bool
+ from tomlkit.items import Comment
+--- a/tomlkit/_utils.py
++++ b/tomlkit/_utils.py
+@@ -104,6 +104,21 @@
+ 
+ # https://toml.io/en/v1.0.0#string
+ CONTROL_CHARS = frozenset(chr(c) for c in range(0x20)) | {chr(0x7F)}
++
++
++def validate_comment(string: str) -> None:
++    """Reject controls that cannot occur in a TOML comment.
++
++    CR is permitted only as part of a CRLF line ending.  The caller may
++    still impose stricter rules about whether multiline comments are allowed.
++    """
++    for index, char in enumerate(string):
++        if char == "\r":
++            if index + 1 < len(string) and string[index + 1] == "\n":
++                continue
++            raise ValueError("Comment cannot contain forbidden control characters")
++        if char in CONTROL_CHARS - {"\t", "\n"}:
++            raise ValueError("Comment cannot contain forbidden control characters")
+ _escaped = {
+     "b": "\b",
+     "t": "\t",
+--- a/tomlkit/api.py
++++ b/tomlkit/api.py
+@@ -349,6 +349,9 @@
+     A multiline string produces one ``#``-prefixed line per line so that the
+     result is still valid TOML.
+     """
++    from tomlkit._utils import validate_comment
++
++    validate_comment(string)
+     lines = string.split("\n")
+     rendered = "\n".join(f"# {line}" if line else "#" for line in lines)
+     return Comment(Trivia(comment_ws="  ", comment=rendered))
+--- a/tomlkit/items.py
++++ b/tomlkit/items.py
+@@ -30,6 +30,7 @@
+ from tomlkit._types import _CustomInt
+ from tomlkit._types import _CustomList
+ from tomlkit._utils import CONTROL_CHARS
++from tomlkit._utils import validate_comment
+ from tomlkit._utils import escape_string
+ from tomlkit.exceptions import ConvertError
+ from tomlkit.exceptions import InvalidStringError
+@@ -575,6 +576,7 @@
+ 
+     def comment(self, comment: str) -> Item:
+         """Attach a comment to this item"""
++        validate_comment(comment)
+         if "\n" in comment or "\r" in comment:
+             raise ValueError("Comment cannot contain line breaks")
+         if not comment.strip().startswith("#"):
+@@ -1618,6 +1620,8 @@
+             4, 5, 6,
+         ]
+         """
++        if comment is not None:
++            validate_comment(comment)
+         if comment and ("\n" in comment or "\r" in comment):
+             raise ValueError("Comment cannot contain line breaks")
+         new_values: list[Item] = []

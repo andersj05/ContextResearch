@@ -26,6 +26,22 @@ agent, modify global configuration, call a model or start a network listener.
 The SDK is optional and pinned to 1.26.0 for this prototype. Runtime dependencies
 belong in the separate environment, not any frozen experiment runtime.
 
+For a portable workspace installation, use the separately checked packager:
+
+```powershell
+python -m experiments.dependency_memory.navigation_mcp.deployment --destination PATH/.context-tool/source-mcp --repository PATH --python SDK_PYTHON
+```
+
+The destination must be new. The packager copies only seven implementation
+modules, empty package initializers and a launcher, with a file-hash manifest.
+It prints a command/arguments/working-directory object for an MCP client; it
+does not register it. The selected Python interpreter must already contain the
+SDK. Python `-I` and trusted module aliases prevent the repository or inherited
+PYTHONPATH from supplying the standalone import names used by the frozen source
+policies. Four [deployment checks](DEPLOYMENT_CHECKS.md), including an actual SDK
+read with conflicting repository modules, pass. This is import-path isolation;
+native process permissions and model exposure are still unqualified.
+
 ## Source and state contract
 
 Python files are parsed rather than imported. The existing index honors its
@@ -73,6 +89,12 @@ CLI availability, optional MCP availability and ordinary tools. Keep nonusers
 in primary outcomes, charge startup/schema/context/tool overhead, and record
 actual calls. Add `code_state` only in a separately named treatment. Do not
 attribute a repair gain to the source selector when only delivery changed.
+
+Also align or disclose returned-range state access: the existing CLI keeps a
+workspace file, while this prototype uses process memory. A source-view
+randomization after the first eligible read is a separate proposed calibration
+design, described in the [research note](../../../research/NATIVE_TOOL_TRANSFER_DESIGN_2026-11-08.md).
+It would study readers, while the availability comparison retains all tasks.
 
 ## Primary references
 

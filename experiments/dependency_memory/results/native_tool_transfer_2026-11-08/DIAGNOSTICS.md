@@ -25,3 +25,10 @@ fidelity and independent patch replay remain separate audits.
 new skips, executed failures versus coverage, and nonuse versus uncaptured use.
 Partial reports identify their pending allocation explicitly. These diagnostics
 do not create extra model calls or establish a gain from early results.
+
+A [separate command-text inspection](diagnostics/command-mentions-checkpoint.json)
+covers the first 12 terminal identities. It finds no literal references to the
+listed helper filenames/configuration paths in completed shell commands, and
+no successful helper receipts. Its case-sensitive substring method is declared
+in the record; a reference alone would not prove execution. This supplements
+receipt-based nonuse reporting and is not a new primary outcome or model call.

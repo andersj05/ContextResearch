@@ -1,0 +1,29 @@
+import io
+import json
+from pathlib import Path
+import sys
+import time
+import unittest
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from experiments.dependency_memory.navigation_mcp import test_deployment, deployment
+from experiments.dependency_memory.native_tool_transfer.common import ROOT, write, digest, now
+from importlib.metadata import version
+
+stream = io.StringIO()
+suite = unittest.defaultTestLoader.loadTestsFromModule(test_deployment)
+started = time.perf_counter()
+result = unittest.TextTestRunner(stream=stream, verbosity=2).run(suite)
+paths = [ROOT/'experiments/dependency_memory/navigation_mcp'/name for name in
+         ('deployment.py', 'test_deployment.py', 'DEPLOYMENT_CHECKS.md')]
+paths += [ROOT/deployment.BASE/relative for relative in deployment.FILES]
+record = {'recorded_utc': now(), 'python': sys.version, 'mcp': version('mcp'),
+          'tests_run': result.testsRun, 'success': result.wasSuccessful(),
+          'failures': [{'id': case.id(), 'traceback': trace} for case, trace in result.failures],
+          'errors': [{'id': case.id(), 'traceback': trace} for case, trace in result.errors],
+          'skips': [{'id': case.id(), 'reason': reason} for case, reason in result.skipped],
+          'seconds': time.perf_counter() - started, 'console': stream.getvalue(),
+          'bindings': {p.relative_to(ROOT).as_posix(): digest(p) for p in paths},
+          'model_calls': 0, 'scope': 'Local SDK and isolated Python imports, not native-agent or OS-sandbox qualification.'}
+write(ROOT/'experiments/dependency_memory/results/navigation_mcp_development_2026-11-08/deployment-checks.json', record)
+print(json.dumps({key: record[key] for key in ('tests_run','success','skips','seconds')}))
+raise SystemExit(0 if result.wasSuccessful() and not result.skipped else 1)

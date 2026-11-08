@@ -1,12 +1,15 @@
 # Optional tools against ordinary native tools
 
-Collection checkpoint, November 8 at 06:43 UTC: the first **8 of 64** identities
-pass trusted grading. These are the first repetitions of two tasks; all six
-helper-enabled identities are nonusers. The
-[case-coverage inspection](diagnostics/two-task-checkpoint.json) preserves every
+Collection checkpoint, November 8: the first **16 of 64** identities are graded,
+with **15 passing** trusted suites. These are the first repetitions of four
+tasks; all 12 helper-enabled identities have no helper receipts. The
+[case-coverage inspection](diagnostics/four-task-checkpoint.json) preserves every
 qualified reference case. This is an incomplete availability comparison, not
 evidence that the source selector improves repairs. Final audit and independent
-patch replays remain pending.
+patch replays remain pending. The failed ordinary-tools repair changes valid
+comment line endings and Unicode handling. The three helper-enabled repairs
+for that task pass, but none invokes the source helper; this does not establish
+that source selection caused the difference.
 
 The [reviewed export continuation](artifact_recovery/AMENDMENT.md) retains
 generated mypy SQLite caches after the fifth completion triggered the binary

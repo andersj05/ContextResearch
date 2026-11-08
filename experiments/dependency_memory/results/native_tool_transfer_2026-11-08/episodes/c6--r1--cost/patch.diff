@@ -1,0 +1,69 @@
+--- a/tests/test_items.py
++++ b/tests/test_items.py
+@@ -1483,6 +1483,33 @@
+     assert docstr == expected
+ 
+ 
++def test_array_of_tables_assignment_keeps_all_views_in_sync() -> None:
++    doc = parse("[[items]]\na = 1\n\n[[items]]\na = 2\n")
++    items = doc["items"]
++
++    items[0:1] = [{"a": 3}, {"a": 4}]
++    assert [table["a"] for table in items] == [3, 4, 2]
++    assert items == list(items)
++    assert doc.unwrap()["items"] == [{"a": 3}, {"a": 4}, {"a": 2}]
++    assert parse(doc.as_string()).unwrap() == doc.unwrap()
++
++    del items[1:2]
++    assert [table["a"] for table in items] == [3, 2]
++    assert parse(doc.as_string()).unwrap() == doc.unwrap()
++
++
++def test_array_of_tables_extended_assignment_is_atomic() -> None:
++    doc = parse("[[items]]\na = 1\n\n[[items]]\na = 2\n\n[[items]]\na = 3\n")
++    items = doc["items"]
++    before = doc.unwrap()
++
++    with pytest.raises(ValueError):
++        items[::2] = [{"a": 9}]
++
++    assert doc.unwrap() == before
++    assert parse(doc.as_string()).unwrap() == before
++
++
+ def test_badly_formatted_array_and_item_removal() -> None:
+     expected = """
+ x = [
+--- a/tomlkit/items.py
++++ b/tomlkit/items.py
+@@ -2335,7 +2335,29 @@
+         return self._body[key]
+ 
+     def __setitem__(self, key: slice | int, value: Any) -> None:  # type: ignore[override]
+-        self._body[key] = item(value, _parent=self)
++        if isinstance(key, slice):
++            # Convert the complete RHS before changing either representation.
++            # In particular, list's extended-slice length check must be able to
++            # reject the assignment without leaving _body partially changed.
++            values = [item(v, _parent=self) for v in value]
++            if not all(isinstance(v, Table) for v in values):
++                raise ValueError("Unsupported array of tables value type")
++            if key.step not in (None, 1):
++                expected = len(range(*key.indices(len(self))))
++                if len(values) != expected:
++                    raise ValueError(
++                        f"attempt to assign sequence of size {len(values)} "
++                        f"to extended slice of size {expected}"
++                    )
++            self._body[key] = values
++            list.__setitem__(self, key, values)
++            return
++
++        converted = item(value, _parent=self)
++        if not isinstance(converted, Table):
++            raise ValueError(f"Unsupported array of tables value type: {type(value)}")
++        self._body[key] = converted
++        list.__setitem__(self, key, converted)
+ 
+     def __delitem__(self, key: slice | int) -> None:  # type: ignore[override]
+         del self._body[key]

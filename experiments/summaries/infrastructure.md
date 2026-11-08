@@ -25,7 +25,7 @@ Saved results: [experiments/dependency_memory/results/shared_state_development_2
 
 **Direct MCP delivery of existing source-navigation policies** — 2026-11-08 · offline-complete
 
-Thirteen authored checks pass, including real SDK stdio discovery and calls, exact source, budget accounting and invalidation. A retained Git-stdin stall is corrected in an adapter-only index override; all frozen selectors remain unchanged. Zero model calls.
+Seventeen distinct authored checks pass: 13 source/SDK checks and four portable-deployment checks. Actual stdio calls verify exact source, budget accounting and invalidation; conflicting repository imports are not executed by the isolated launcher. A retained Git-stdin stall is corrected only in the adapter. Zero model calls.
 
 **Limits:** Local Python 3.12.4 and MCP SDK 1.26.0 qualification in an unconfined environment. Retains failed setup, interrupted sandbox check and unconfined timeout. No native-client adoption, repair gain or total model-token measurement. Full repository checks deferred during the separate timed collection.
 
@@ -33,7 +33,7 @@ Read first: [experiments/dependency_memory/navigation_mcp/README.md](../dependen
 
 Implementation: [experiments/dependency_memory/navigation_mcp](../dependency_memory/navigation_mcp).
 
-Protocol: [experiments/dependency_memory/navigation_mcp/QUALIFICATION.md](../dependency_memory/navigation_mcp/QUALIFICATION.md).
+Protocol: [experiments/dependency_memory/navigation_mcp/QUALIFICATION.md](../dependency_memory/navigation_mcp/QUALIFICATION.md); [experiments/dependency_memory/navigation_mcp/DEPLOYMENT_CHECKS.md](../dependency_memory/navigation_mcp/DEPLOYMENT_CHECKS.md).
 
 Saved results: [experiments/dependency_memory/results/navigation_mcp_development_2026-11-08](../dependency_memory/results/navigation_mcp_development_2026-11-08).
 

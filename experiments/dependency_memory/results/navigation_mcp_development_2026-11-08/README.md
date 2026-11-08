@@ -52,3 +52,20 @@ model-token or dollar measurement. The checks do not prove complete static
 relationships, arbitrary concurrency safety, all-platform compatibility or
 universal process isolation. Full repository checks are deferred until the
 ongoing timed native collection has ended.
+
+## Portable deployment follow-up
+
+The [separate deployment plan](../../navigation_mcp/DEPLOYMENT_CHECKS.md) adds four
+passing checks without changing the original seven source-tool modules or
+13-check receipt. The [saved result](deployment-checks.json) and
+[bounded process record](deployment-launch.json) retain the tested bindings and
+runtime output. The packager refuses existing destinations, copies only its
+declared modules and returns an isolated startup command. An actual SDK read
+succeeds with conflicting `nav`, `source_views`, `experiments` and
+`sitecustomize` modules in the target repository and an inherited Python path;
+their execution marker remains absent.
+
+These are **17 distinct passing checks** across the original and deployment
+qualifications, with zero model calls. A portable import context does not
+establish operating-system isolation, native MCP exposure or practical gain.
+The current native comparison remains unchanged.

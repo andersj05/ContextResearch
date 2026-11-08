@@ -2732,3 +2732,12 @@ hashes, exports the existing production edit and invokes its first trusted
 grade. The original source, models, accounting, policies and tests remain
 unchanged. The narrow parent export callback then applies only to the remaining
 never-admitted work. No model identity is repeated or added.
+
+For a future delivery comparison, align or declare state access as well as
+prompts and schemas: the CLI ledger is a file, while the MCP ledger is process
+memory. A possible source-view calibration would randomize after the first
+eligible read, separately from the all-task availability comparison. This is
+an unperformed design, not an added model allocation. The portable MCP launcher
+also isolates Python imports and copies only declared implementation modules;
+four further SDK/deployment checks pass, while native sandbox/exposure checks
+remain unperformed.

@@ -1,0 +1,96 @@
+--- a/tests/test_items.py
++++ b/tests/test_items.py
+@@ -2,6 +2,7 @@
+ 
+ import copy
+ import ctypes
++import json
+ import math
+ import pickle
+ import sys
+@@ -20,6 +21,7 @@
+ from tests.util import assert_is_ppo
+ from tests.util import elementary_test
+ from tomlkit import api
++from tomlkit import dumps
+ from tomlkit import parse
+ from tomlkit.container import OutOfOrderTableProxy
+ from tomlkit.exceptions import NonExistentKey
+@@ -177,6 +179,38 @@
+     d[0] = ["c", "C"]
+     assert isinstance(d[0], Array)
+     assert d[0][1] == "C"
++
++
++def test_aot_slice_assignment_keeps_all_views_in_sync() -> None:
++    document = parse("[[items]]\nid = 1\n[[items]]\nid = 2\n[[items]]\nid = 3\n")
++    aot = document["items"]
++
++    aot[1:2] = [{"id": 20}, {"id": 21}]
++    aot[::2] = [item({"id": 10}), item({"id": 30})]
++
++    assert [table["id"] for table in aot] == [10, 20, 30, 3]
++    assert aot == aot.value
++    assert json.loads(json.dumps(aot)) == aot.unwrap()
++
++    rendered = dumps(document)
++    reparsed = parse(rendered)
++    assert reparsed["items"].unwrap() == aot.unwrap()
++    assert all(isinstance(table, Table) for table in aot)
++
++
++def test_aot_extended_slice_assignment_is_atomic_and_deletion_after_insert() -> None:
++    aot = parse("[[items]]\nid = 1\n[[items]]\nid = 2\n[[items]]\nid = 3\n")["items"]
++    original = aot.unwrap()
++
++    with pytest.raises(ValueError):
++        aot[::2] = [{"id": 9}]
++    assert aot.unwrap() == original
++
++    aot[1:1] = [{"id": 9}, {"id": 8}]
++    del aot[-2:]
++    assert aot.unwrap() == [{"id": 1}, {"id": 9}, {"id": 8}]
++    aot[::-1] = [aot[1], aot[0], aot[2]]
++    assert aot.unwrap() == [{"id": 8}, {"id": 1}, {"id": 9}]
+ 
+ 
+ def test_time_unwrap() -> None:
+--- a/tomlkit/items.py
++++ b/tomlkit/items.py
+@@ -2335,7 +2335,27 @@
+         return self._body[key]
+ 
+     def __setitem__(self, key: slice | int, value: Any) -> None:  # type: ignore[override]
+-        self._body[key] = item(value, _parent=self)
++        if isinstance(key, slice):
++            # Convert each replacement independently.  In particular, passing
++            # the whole RHS to ``item`` would turn a slice of dictionaries into
++            # an AoT (or an Array), rather than into table elements.
++            replacement = [item(v, _parent=self) for v in value]
++            if any(not isinstance(v, Table) for v in replacement):
++                raise ValueError("Unsupported assignment value type")
++            for table in replacement:
++                table._is_aot_element = True
++            # Let list perform the assignment first: this validates extended
++            # slice lengths before either representation is changed.
++            list.__setitem__(self, key, replacement)
++            self._body[key] = replacement
++            return
++
++        replacement = item(value, _parent=self)
++        if not isinstance(replacement, Table):
++            raise ValueError(f"Unsupported assignment value type: {type(replacement)}")
++        replacement._is_aot_element = True
++        list.__setitem__(self, key, replacement)
++        self._body[key] = replacement
+ 
+     def __delitem__(self, key: slice | int) -> None:  # type: ignore[override]
+         del self._body[key]
+@@ -2345,6 +2365,7 @@
+         value = item(value, _parent=self)
+         if not isinstance(value, Table):
+             raise ValueError(f"Unsupported insert value type: {type(value)}")
++        value._is_aot_element = True
+         length = len(self)
+         if index < 0:
+             index += length

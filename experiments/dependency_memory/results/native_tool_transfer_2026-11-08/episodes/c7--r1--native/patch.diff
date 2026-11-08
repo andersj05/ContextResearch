@@ -1,0 +1,110 @@
+--- a/tests/test_items.py
++++ b/tests/test_items.py
+@@ -1235,6 +1235,28 @@
+     assert doc.as_string() == "x = 1\n"
+ 
+ 
++@pytest.mark.parametrize("bad", ["\x00", "\x08", "\x0b", "\x0c", "\x1f", "\x7f", "\r"])
++def test_comment_rejects_forbidden_controls_without_mutating(bad: str) -> None:
++    doc = api.document()
++    doc["x"] = 1
++    with pytest.raises(ValueError, match="^Comment cannot contain"):
++        doc["x"].comment("old" + bad)
++    assert doc.as_string() == "x = 1\n"
++
++
++def test_comment_factory_rejects_controls_and_preserves_crlf() -> None:
++    with pytest.raises(ValueError, match="^Comment cannot contain"):
++        api.comment("bad\x00comment")
++    assert api.comment("one\r\ntwo").as_string() == "# one\r\n# two\r\n"
++
++
++def test_array_add_line_rejects_controls_without_mutating() -> None:
++    array = api.array()
++    with pytest.raises(ValueError, match="^Comment cannot contain"):
++        array.add_line(1, comment="bad\x01comment")
++    assert array.as_string() == "[]"
++
++
+ def test_comment_method_keeps_existing_hash_prefix() -> None:
+     doc = api.document()
+     doc["x"] = 1
+--- a/tomlkit/_utils.py
++++ b/tomlkit/_utils.py
+@@ -12,6 +12,16 @@
+ from typing import Any
+ 
+ from tomlkit._compat import decode
++
++
++def validate_comment(comment: str) -> None:
++    """Reject characters which cannot occur in a TOML comment."""
++    for index, char in enumerate(comment):
++        code = ord(char)
++        if code == 13 and index + 1 < len(comment) and comment[index + 1] == "\n":
++            continue
++        if (code < 32 and code not in (9, 10)) or code == 127:
++            raise ValueError("Comment cannot contain forbidden control characters")
+ 
+ 
+ RFC_3339_LOOSE = re.compile(
+--- a/tomlkit/api.py
++++ b/tomlkit/api.py
+@@ -12,6 +12,7 @@
+ from typing import TypeVar
+ 
+ from tomlkit._utils import parse_rfc3339
++from tomlkit._utils import validate_comment
+ from tomlkit.container import Container
+ from tomlkit.exceptions import UnexpectedCharError
+ from tomlkit.items import CUSTOM_ENCODERS
+@@ -349,9 +350,19 @@
+     A multiline string produces one ``#``-prefixed line per line so that the
+     result is still valid TOML.
+     """
+-    lines = string.split("\n")
+-    rendered = "\n".join(f"# {line}" if line else "#" for line in lines)
+-    return Comment(Trivia(comment_ws="  ", comment=rendered))
++    validate_comment(string)
++    lines = string.splitlines(keepends=True) or [""]
++    rendered_parts = []
++    for line in lines:
++        ending = ""
++        if line.endswith("\r\n"):
++            line, ending = line[:-2], "\r\n"
++        elif line.endswith("\n"):
++            line, ending = line[:-1], "\n"
++        rendered_parts.append((f"# {line}" if line else "#") + ending)
++    rendered = "".join(rendered_parts)
++    trail = "\r\n" if "\r\n" in string and "\n" not in string.replace("\r\n", "") else "\n"
++    return Comment(Trivia(comment_ws="  ", comment=rendered, trail=trail))
+ 
+ 
+ def register_encoder(encoder: E) -> E:
+--- a/tomlkit/items.py
++++ b/tomlkit/items.py
+@@ -31,6 +31,7 @@
+ from tomlkit._types import _CustomList
+ from tomlkit._utils import CONTROL_CHARS
+ from tomlkit._utils import escape_string
++from tomlkit._utils import validate_comment
+ from tomlkit.exceptions import ConvertError
+ from tomlkit.exceptions import InvalidStringError
+ 
+@@ -575,6 +576,7 @@
+ 
+     def comment(self, comment: str) -> Item:
+         """Attach a comment to this item"""
++        validate_comment(comment)
+         if "\n" in comment or "\r" in comment:
+             raise ValueError("Comment cannot contain line breaks")
+         if not comment.strip().startswith("#"):
+@@ -1618,6 +1620,8 @@
+             4, 5, 6,
+         ]
+         """
++        if comment is not None:
++            validate_comment(comment)
+         if comment and ("\n" in comment or "\r" in comment):
+             raise ValueError("Comment cannot contain line breaks")
+         new_values: list[Item] = []
