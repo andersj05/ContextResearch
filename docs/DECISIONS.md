@@ -2741,3 +2741,13 @@ an unperformed design, not an added model allocation. The portable MCP launcher
 also isolates Python imports and copies only declared implementation modules;
 four further SDK/deployment checks pass, while native sandbox/exposure checks
 remain unperformed.
+
+The subsequent instrumented-server check retains exact produced packets and
+selector receipts. Its first 23-check run has one tuple/JSON-list assertion
+failure, corrected without changing implementation. A zero-inference native
+preflight then reveals that inventory and thread connections start separate
+server instances. Preserve all attempts and use a unique journal per instance;
+do not combine independent range ledgers. All 25 local checks and the fifth
+native connection attempt now pass. Direct native-client delivery is qualified
+on this fixture; model adoption, model receipt and OS isolation remain separate.
+Do not add this MCP treatment to the ongoing 64-identity comparison.

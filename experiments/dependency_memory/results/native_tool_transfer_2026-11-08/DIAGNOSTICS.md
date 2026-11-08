@@ -1,5 +1,13 @@
 # Additional read-only diagnostics during collection
 
+The coding allocation remains serial, but the workstation is not reserved for
+it alone. Scoped local SDK checks and zero-inference MCP client probes run
+during collection as separate development work; their process timings are
+retained in the MCP result package. No additional coding model runs alongside
+the assigned actor. Background workstation load is not calibrated, so small
+wall-time differences must not be interpreted as intrinsic selector speed.
+Full repository validation and independent repair replays remain deferred.
+
 The implementation in [inspect_native_tool_transfer.py](../../../../scripts/inspect_native_tool_transfer.py)
 was added during collection, after observing the first ordinary-tools baseline
 pass. It is not part of the pre-admission source/analysis freeze. It changes no

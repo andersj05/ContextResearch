@@ -5,7 +5,7 @@ from typing import Annotated, Literal
 from .adapter import MODES, SourceTools
 
 
-def create_server(root, mode='bundle', *, enable_state=False):
+def create_server(root, mode='bundle', *, enable_state=False, journal=None):
     # Optional dependency: ordinary repository tests can use adapter.py alone.
     from mcp.server.fastmcp import FastMCP
     from mcp.types import CallToolResult, TextContent, ToolAnnotations
@@ -20,6 +20,9 @@ def create_server(root, mode='bundle', *, enable_state=False):
     Snapshot = Annotated[str, Field(strict=True, pattern='^[0-9a-f]{64}$')] | None
 
     backend = SourceTools(root, mode, enable_state=enable_state)
+    if journal is not None:
+        from .telemetry import RecordedSourceTools
+        backend = RecordedSourceTools(backend, journal)
     server = FastMCP('Source navigation', instructions=(
         'Optional Python source navigation. Source remains available through '
         'ordinary reads. Use code_map identifiers with code_read. Packets report '
@@ -83,8 +86,27 @@ def main(argv=None):
     parser.add_argument('--root', required=True)
     parser.add_argument('--mode', choices=MODES, default='bundle')
     parser.add_argument('--enable-state', action='store_true')
+    recording = parser.add_mutually_exclusive_group()
+    recording.add_argument('--journal', help='Exclusive evidence file outside the source root')
+    recording.add_argument('--journal-directory', help='Existing external directory for one exclusive journal per server instance')
     args = parser.parse_args(argv)
-    create_server(args.root, args.mode, enable_state=args.enable_state).run(transport='stdio')
+    from contextlib import nullcontext
+    from pathlib import Path
+    from .telemetry import Journal
+    root = Path(args.root).resolve(strict=True)
+    record_path = args.journal or args.journal_directory
+    if record_path and Path(record_path).resolve().is_relative_to(root):
+        parser.error('The evidence journal must be outside the source root')
+    metadata = {'root': str(root), 'mode': args.mode, 'state_enabled': args.enable_state}
+    if args.journal_directory:
+        context = Journal.in_directory(args.journal_directory, metadata)
+    elif args.journal:
+        context = Journal(args.journal, metadata)
+    else:
+        context = nullcontext(None)
+    with context as journal:
+        create_server(root, args.mode, enable_state=args.enable_state,
+                      journal=journal).run(transport='stdio')
 
 
 if __name__ == '__main__':

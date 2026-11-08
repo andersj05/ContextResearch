@@ -6,7 +6,7 @@ freezes ordinary native tools, the existing reader, and cost/quality bundle
 variants before new intake. Eight unused fixes across five repositories now
 qualify for a frozen 64-identity allocation: all 16 final native/helper
 preflights and 18 runner/audit checks pass. Collection began at 05:34 UTC on
-November 8. The first 16 identities are graded: 15 pass trusted suites and none
+November 8. The first 20 identities are graded: 19 pass trusted suites and none
 records a helper call. The fifth export stopped
 on generated mypy cache binaries; a
 [reviewed export continuation](../experiments/dependency_memory/results/native_tool_transfer_2026-11-08/artifact_recovery/AMENDMENT.md)
@@ -20,10 +20,13 @@ the ordinary-tool control, voluntary adoption and isolated quality-term contrast
 C79 remains a candidate result and does not complete the broader objective.
 
 A separate [MCP adapter](../experiments/dependency_memory/navigation_mcp/README.md)
-passes 17 distinct authored checks, including actual SDK calls and portable
-deployment with conflicting repository imports.
+passes 25 distinct authored checks, including actual SDK calls, portable
+deployment with conflicting repository imports and an evidence journal.
+One tuple/JSON-list test assertion was corrected with its original failure retained.
 Its retained Windows/Git stdin stall is corrected only in the adapter.
-Native adoption and efficacy are untested; it is excluded from the current
+The native client now passes discovery and direct calls without a model turn,
+after retained configuration/catalog failures and a journal lifecycle correction.
+Native adoption, OS-sandbox compatibility and efficacy are untested; it is excluded from the current
 64-identity comparison. Full repository checks for these later additions
 remain deferred until timed collection ends.
 

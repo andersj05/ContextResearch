@@ -1,0 +1,6 @@
+import os,runpy,sys
+from pathlib import Path
+target,folder,*arguments=sys.argv[1:]
+sys.stderr=(Path(folder)/('server-'+str(os.getpid())+'-stderr.txt')).open('x',encoding='utf-8',buffering=1)
+sys.argv=[target,*arguments]
+runpy.run_path(target,run_name='__main__')

@@ -11,6 +11,13 @@ SDK transport checks remain distinct from native-agent discovery, adoption and
 repair utility. Keys: openai-codex-mcp2026 and mcp-python-sdk126. No inherited
 source-review status is upgraded.
 
+The same-day native connection follow-up reads the official
+[app-server MCP method descriptions](https://learn.chatgpt.com/docs/app-server)
+and checks the installed client's generated schema for discovery and direct
+tool-call parameters. This is a bounded addition to openai-codex-appserver2026.
+The saved local preflight separately establishes tested client behavior; the
+documentation supplies no model-adoption or server-internal isolation result.
+
 November 8 objective-calibration review: read Sections 2-3 of Callaway et al.'s
 [Learning to select computations, v3](https://cocosci.princeton.edu/papers/callawayLearningToSelect.pdf)
 and verified [version/author metadata](https://arxiv.org/abs/1711.06892v3).

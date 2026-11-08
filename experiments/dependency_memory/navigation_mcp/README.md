@@ -32,7 +32,7 @@ For a portable workspace installation, use the separately checked packager:
 python -m experiments.dependency_memory.navigation_mcp.deployment --destination PATH/.context-tool/source-mcp --repository PATH --python SDK_PYTHON
 ```
 
-The destination must be new. The packager copies only seven implementation
+The destination must be new. The current packager copies eight implementation
 modules, empty package initializers and a launcher, with a file-hash manifest.
 It prints a command/arguments/working-directory object for an MCP client; it
 does not register it. The selected Python interpreter must already contain the
@@ -40,7 +40,22 @@ SDK. Python `-I` and trusted module aliases prevent the repository or inherited
 PYTHONPATH from supplying the standalone import names used by the frozen source
 policies. Four [deployment checks](DEPLOYMENT_CHECKS.md), including an actual SDK
 read with conflicting repository modules, pass. This is import-path isolation;
-native process permissions and model exposure are still unqualified.
+native process permissions and model exposure are still unqualified. The later
+journal qualification repeats these deployment checks after adding recording.
+
+For an instrumented run, add `--journal ABSOLUTE_PATH_OUTSIDE_SOURCE_ROOT` to
+the packager or server startup. The file must be new and its parent must exist.
+It retains requests, exact produced packets, selector receipts, state changes
+and backend errors. A write failure refuses further recorded operations.
+Hash links detect accidental changes; they are not authentication. The caller
+must separately enforce OS access to this external evidence path. SDK validation
+errors and actual model receipt still require native-client records.
+
+When a client may start multiple server processes, use
+`--journal-directory EXISTING_DIRECTORY_OUTSIDE_SOURCE_ROOT` instead. Each
+instance receives a unique exclusive journal and keeps its own ledger. The
+native client preflight observed separate inventory and thread instances;
+sharing one exclusive journal file caused a retained startup failure.
 
 ## Source and state contract
 
@@ -77,10 +92,18 @@ revision refusal. They are skipped when the optional SDK is unavailable;
 skips do not establish transport compatibility. No native-agent trial is included.
 
 The [saved qualification](../results/navigation_mcp_development_2026-11-08/README.md)
-records 13 passing checks and retains the earlier setup failures and stalled
+passes 25 distinct checks across source, SDK, deployment and journal behavior.
+It retains a corrected JSON-representation assertion as well as earlier setup failures and stalled
 transport attempts. Verification under a restricted Windows sandbox did not
 complete. The successful bounded verification used the unconfined environment;
 it does not establish compatibility with every sandbox or native client.
+
+The separate [native protocol preflight](NATIVE_PREFLIGHT.md) now verifies
+catalog discovery and four direct source calls through the pinned native
+client, with no model turn. Three successful packets match their journals and
+one stale-source request correctly fails. Multiple server instances are
+retained separately. This establishes the tested native connection, while
+model adoption, model receipt and OS-sandbox behavior remain untested.
 
 A future delivery comparison should hold source policies, tool descriptions,
 source budgets, ordinary tools and tasks fixed as closely as the interfaces

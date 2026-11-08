@@ -1,0 +1,22 @@
+import hashlib,io,json,platform,sys,time,unittest
+from datetime import datetime,timezone
+from pathlib import Path
+from importlib import metadata
+from experiments.dependency_memory.navigation_mcp import test_adapter,test_transport,test_deployment,test_telemetry
+from experiments.dependency_memory.navigation_mcp.verify import flattened
+root=Path.cwd()
+package=root/'experiments/dependency_memory/navigation_mcp'
+paths=sorted(package.glob('*.py'))+[package/'TELEMETRY_CHECKS.md']
+paths += [root/'experiments/dependency_memory'/p for p in ('code_navigation/nav.py','context_controller_v2/controller.py','decision_tools/bundle.py','shared_state/inspect.py')]
+bindings={p.relative_to(root).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}
+suite=unittest.defaultTestLoader.loadTestsFromName('experiments.dependency_memory.navigation_mcp.test_telemetry.JournalTests.test_exact_responses_and_earlier_ledger_survive_later_source_changes')
+ids=[t.id() for t in flattened(suite)]
+assert len(ids)==len(set(ids))
+stream=io.StringIO()
+start=time.perf_counter()
+result=unittest.TextTestRunner(stream=stream,verbosity=2).run(suite)
+changed=[str(p) for p in paths if hashlib.sha256(p.read_bytes()).hexdigest()!=bindings[p.relative_to(root).as_posix()]]
+record=dict(recorded_utc=datetime.now(timezone.utc).isoformat(),python=sys.version,platform=platform.platform(),mcp=metadata.version('mcp'),test_ids=ids,tests_run=result.testsRun,success=result.wasSuccessful(),failures=[(t.id(),e) for t,e in result.failures],errors=[(t.id(),e) for t,e in result.errors],skips=[(t.id(),e) for t,e in result.skipped],seconds=time.perf_counter()-start,console=stream.getvalue(),bindings=bindings,changed_inputs=changed,model_calls=0,scope='Local source/SDK/deployment/recording checks; no native-client or OS-sandbox qualification.')
+with Path(sys.argv[1]).open('x',encoding='utf-8',newline='\n') as f:json.dump(record,f,indent=2);f.write('\n')
+print(json.dumps({k:record[k] for k in ('tests_run','success','failures','errors','skips','seconds','changed_inputs')}))
+raise SystemExit(0 if result.wasSuccessful() and not result.skipped and not changed else 1)

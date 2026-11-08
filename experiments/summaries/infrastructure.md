@@ -25,15 +25,15 @@ Saved results: [experiments/dependency_memory/results/shared_state_development_2
 
 **Direct MCP delivery of existing source-navigation policies** — 2026-11-08 · offline-complete
 
-Seventeen distinct authored checks pass: 13 source/SDK checks and four portable-deployment checks. Actual stdio calls verify exact source, budget accounting and invalidation; conflicting repository imports are not executed by the isolated launcher. A retained Git-stdin stall is corrected only in the adapter. Zero model calls.
+Twenty-five local source/SDK/deployment/journal checks pass. A zero-inference native-client preflight passes discovery and four direct source calls, after retained configuration/catalog failures and a multiple-server journal correction. Native packets match the journal; zero model turns.
 
-**Limits:** Local Python 3.12.4 and MCP SDK 1.26.0 qualification in an unconfined environment. Retains failed setup, interrupted sandbox check and unconfined timeout. No native-client adoption, repair gain or total model-token measurement. Full repository checks deferred during the separate timed collection.
+**Limits:** Local Python 3.12.4, MCP SDK 1.26.0 and pinned native client in an unconfined environment. All setup, assertion and connection failures retained. No voluntary model adoption, model-context delivery, OS isolation, repair gain or total-token measurement. Full repository checks deferred during timed collection.
 
 Read first: [experiments/dependency_memory/navigation_mcp/README.md](../dependency_memory/navigation_mcp/README.md); [experiments/dependency_memory/results/navigation_mcp_development_2026-11-08/README.md](../dependency_memory/results/navigation_mcp_development_2026-11-08/README.md).
 
 Implementation: [experiments/dependency_memory/navigation_mcp](../dependency_memory/navigation_mcp).
 
-Protocol: [experiments/dependency_memory/navigation_mcp/QUALIFICATION.md](../dependency_memory/navigation_mcp/QUALIFICATION.md); [experiments/dependency_memory/navigation_mcp/DEPLOYMENT_CHECKS.md](../dependency_memory/navigation_mcp/DEPLOYMENT_CHECKS.md).
+Protocol: [experiments/dependency_memory/navigation_mcp/QUALIFICATION.md](../dependency_memory/navigation_mcp/QUALIFICATION.md); [experiments/dependency_memory/navigation_mcp/DEPLOYMENT_CHECKS.md](../dependency_memory/navigation_mcp/DEPLOYMENT_CHECKS.md); [experiments/dependency_memory/navigation_mcp/TELEMETRY_CHECKS.md](../dependency_memory/navigation_mcp/TELEMETRY_CHECKS.md); [experiments/dependency_memory/navigation_mcp/NATIVE_PREFLIGHT.md](../dependency_memory/navigation_mcp/NATIVE_PREFLIGHT.md); [experiments/dependency_memory/navigation_mcp/MULTI_INSTANCE_CHECKS.md](../dependency_memory/navigation_mcp/MULTI_INSTANCE_CHECKS.md).
 
 Saved results: [experiments/dependency_memory/results/navigation_mcp_development_2026-11-08](../dependency_memory/results/navigation_mcp_development_2026-11-08).
 

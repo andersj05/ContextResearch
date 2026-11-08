@@ -1,0 +1,77 @@
+--- a/jsonschema/_utils.py
++++ b/jsonschema/_utils.py
+@@ -298,18 +298,33 @@
+             ),
+         )
+ 
+-    for keyword in [
+-        "properties", "additionalProperties", "unevaluatedProperties",
+-    ]:
+-        if keyword in schema:
+-            schema_value = schema[keyword]
+-            if validator.is_type(schema_value, "boolean") and schema_value:
+-                evaluated_keys += instance.keys()
+-
+-            elif validator.is_type(schema_value, "object"):
+-                for property in schema_value:
+-                    if property in instance:
+-                        evaluated_keys.append(property)
++    if "properties" in schema:
++        properties = schema["properties"]
++        if validator.is_type(properties, "object"):
++            for property in properties:
++                if property in instance:
++                    evaluated_keys.append(property)
++
++    if "additionalProperties" in schema:
++        additional = schema["additionalProperties"]
++        if validator.is_type(additional, "boolean") and additional:
++            evaluated_keys += instance.keys()
++        elif validator.is_type(additional, "object"):
++            for property in find_additional_properties(instance, schema):
++                if validator.evolve(schema=additional).is_valid(instance[property]):
++                    evaluated_keys.append(property)
++
++    if "unevaluatedProperties" in schema:
++        unevaluated = schema["unevaluatedProperties"]
++        if validator.is_type(unevaluated, "boolean") and unevaluated:
++            evaluated_keys += instance.keys()
++        elif validator.is_type(unevaluated, "object"):
++            already_evaluated = set(evaluated_keys)
++            for property, value in instance.items():
++                if property not in already_evaluated and validator.evolve(
++                    schema=unevaluated,
++                ).is_valid(value):
++                    evaluated_keys.append(property)
+ 
+     if "patternProperties" in schema:
+         for property in instance:
+--- a/jsonschema/tests/test_validators.py
++++ b/jsonschema/tests/test_validators.py
+@@ -736,6 +736,26 @@
+             "Unevaluated properties are not allowed "
+             "('bar', 'foo' were unexpected)",
+         )
++
++    def test_schema_valued_additionalProperties_evaluates_properties(self):
++        schema = {
++            "additionalProperties": {"type": "string"},
++            "unevaluatedProperties": False,
++        }
++        self.assertIsNone(validators._LATEST_VERSION(schema).validate({"foo": "bar"}))
++
++    def test_schema_valued_additionalProperties_rejects_invalid_values(self):
++        schema = {
++            "additionalProperties": {"type": "string"},
++            "unevaluatedProperties": False,
++        }
++        errors = list(validators._LATEST_VERSION(schema).iter_errors({"foo": 1}))
++        self.assertEqual(len(errors), 2)
++        self.assertIn("is not of type 'string'", errors[0].message)
++
++    def test_schema_valued_unevaluatedProperties_evaluates_valid_properties(self):
++        schema = {"unevaluatedProperties": {"type": "string"}}
++        self.assertIsNone(validators._LATEST_VERSION(schema).validate({"foo": "bar"}))
+ 
+     def test_unevaluated_properties_on_invalid_type(self):
+         schema = {"type": "object", "unevaluatedProperties": False}

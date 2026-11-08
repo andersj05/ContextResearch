@@ -14,6 +14,7 @@ FILES = (
     'code_navigation/nav.py', 'context_controller_v2/controller.py',
     'decision_tools/bundle.py', 'shared_state/inspect.py',
     'navigation_mcp/adapter.py', 'navigation_mcp/index.py', 'navigation_mcp/serve.py',
+    'navigation_mcp/telemetry.py',
 )
 LAUNCHER = '''"""Isolated entry point for the copied source tools."""
 import sys
@@ -35,13 +36,23 @@ def sha(raw):
     return hashlib.sha256(raw).hexdigest()
 
 
-def deploy(destination, repository, python, *, mode='bundle', enable_state=False):
+def deploy(destination, repository, python, *, mode='bundle', enable_state=False,
+           journal=None, journal_directory=None):
     destination = Path(destination).resolve()
     repository, python = Path(repository).resolve(strict=True), Path(python).resolve(strict=True)
     if not repository.is_dir() or not python.is_file() or mode not in ('reader', 'cost', 'bundle'):
         raise ValueError('Expected a repository directory, Python executable and fixed source policy')
     if type(enable_state) is not bool:
         raise ValueError('enable_state must be boolean')
+    journal = None if journal is None else Path(journal).resolve()
+    journal_directory = None if journal_directory is None else Path(journal_directory).resolve(strict=True)
+    if journal is not None and journal_directory is not None:
+        raise ValueError('Choose a journal file or an instance journal directory')
+    if journal is not None and (journal.is_relative_to(repository) or journal.exists()):
+        raise ValueError('Journal must be a new path outside the source root')
+    if journal_directory is not None and (not journal_directory.is_dir()
+            or journal_directory.is_relative_to(repository)):
+        raise ValueError('Journal directory must exist outside the source root')
     if destination.exists():
         raise FileExistsError('Deployment directory must be new; nothing is overwritten')
     # Read the complete declared implementation before creating an output tree.
@@ -64,9 +75,15 @@ def deploy(destination, repository, python, *, mode='bundle', enable_state=False
     args = ['-I', str(launcher), '--root', str(repository), '--mode', mode]
     if enable_state:
         args.append('--enable-state')
+    if journal is not None:
+        args.extend(['--journal', str(journal)])
+    if journal_directory is not None:
+        args.extend(['--journal-directory', str(journal_directory)])
     startup = {'command': str(python), 'args': args, 'cwd': str(destination)}
     manifest = {'version': 'source-tool-deployment-v1', 'copied_files_sha256': paths,
         'repository': str(repository), 'mode': mode, 'state_enabled': enable_state,
+        'journal': str(journal) if journal is not None else None,
+        'journal_directory': str(journal_directory) if journal_directory is not None else None,
         'startup': startup, 'sdk_requirement': 'mcp==1.26.0',
         'dependency_scope': 'SDK/runtime installed separately; no tests, evaluator files or research notes copied.',
         'isolation_scope': 'Python import-path isolation, not an operating-system filesystem/network sandbox.',
@@ -82,9 +99,13 @@ def main(argv=None):
     parser.add_argument('--python', required=True)
     parser.add_argument('--mode', choices=('reader', 'cost', 'bundle'), default='bundle')
     parser.add_argument('--enable-state', action='store_true')
+    recording = parser.add_mutually_exclusive_group()
+    recording.add_argument('--journal')
+    recording.add_argument('--journal-directory')
     args = parser.parse_args(argv)
     manifest = deploy(args.destination, args.repository, args.python,
-                      mode=args.mode, enable_state=args.enable_state)
+                      mode=args.mode, enable_state=args.enable_state, journal=args.journal,
+                      journal_directory=args.journal_directory)
     print(json.dumps(manifest['startup'], indent=2))
 
 
