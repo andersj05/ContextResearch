@@ -1,0 +1,44 @@
+from pathlib import Path
+from datetime import datetime, timezone
+import hashlib, json, os, subprocess, sys, time
+root = Path.cwd()
+run = root / 'experiments/dependency_memory/results/mcp_policy_transfer_2026-11-08'
+folder = root / 'build/mcp-policy-intake-offline-20261108/modules/b61c186a6a35fb92'
+read = lambda p: json.loads(p.read_text(encoding='utf-8'))
+sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
+first = read(folder / 'result.json')
+ids = sorted(i for i, s in first['covered_test_outcomes'].items() if s == 'error')
+assert len(ids) == 8 and first['errors'] == 8 and first['failures'] == 0
+assert first['coverage_passed']
+assert '[WinError 10013]' in (folder / 'stderr.log').read_text(encoding='utf-8')
+paths = [folder / n for n in ('result.json', 'stderr.log', 'job.json')]
+paths += [run / 'RECHECK_PLAN.md', Path(__file__)]
+paths += list((root / 'experiments/dependency_memory/inspectable_repair').glob('*.py'))
+bindings = {p.relative_to(root).as_posix(): sha(p) for p in paths}
+out = run / 'verification/loopback-recheck'
+out.mkdir(exist_ok=False)
+scratch = root / 'tmp/mcp-policy-intake-loopback-recheck'
+scratch.mkdir(exist_ok=False)
+command = [sys.executable, '-m', 'unittest', *ids, '-v']
+manifest = {'created_utc': datetime.now(timezone.utc).isoformat(), 'test_ids': ids,
+            'attempts_per_identity': 1, 'model_calls': 0, 'command': command,
+            'bindings_sha256': bindings, 'execution_environment': 'outside-workspace-sandbox'}
+(out / 'manifest.json').write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf-8', newline='\n')
+(out / 'driver.py.txt').write_bytes(Path(__file__).read_bytes())
+env = dict(os.environ, PYTHONDONTWRITEBYTECODE='1', PYTHONUTF8='1',
+           TEMP=str(scratch), TMP=str(scratch), TMPDIR=str(scratch),
+           PYTHONPATH=os.pathsep.join([str(root / 'experiments/dependency_memory'), str(root)]))
+started = time.perf_counter()
+result = subprocess.run(command, cwd=root, env=env, stdin=subprocess.DEVNULL,
+                        capture_output=True, timeout=180,
+                        creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
+(out / 'stdout.txt').write_bytes(result.stdout)
+(out / 'stderr.txt').write_bytes(result.stderr)
+record = {'exit_code': result.returncode, 'seconds': time.perf_counter() - started,
+          'test_ids': ids, 'changed_inputs': [p for p, digest in bindings.items() if sha(root / p) != digest],
+          'original_errors_retained': True, 'model_calls': 0,
+          'stdout_sha256': sha(out / 'stdout.txt'), 'stderr_sha256': sha(out / 'stderr.txt')}
+(out / 'record.json').write_text(json.dumps(record, indent=2) + '\n', encoding='utf-8', newline='\n')
+print(json.dumps(record))
+print(result.stderr.decode('utf-8', errors='replace'))
+raise SystemExit(result.returncode)

@@ -46,6 +46,9 @@ files with control checkouts and checks that original test ASTs survive addition
 This structural check accompanies manual diff review; it is not a semantic proof.
 Saved audits and verification records report their own coverage and bindings.
 Reproduction commands are in [OPERATIONS.md](../../mcp_policy_transfer/OPERATIONS.md).
+The [verification summary](VERIFICATION.md) accounts for all 1,455 offline test
+IDs, the declared eight-test environment recheck, 266 passing scientific check
+categories and both unchanged freezes.
 
 No practical gain, adoption or separate quality-term benefit is measured here.
 The proposed 64 model identities remain unadmitted. A successful separately

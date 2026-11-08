@@ -1,0 +1,61 @@
+"""Reconcile every offline test ID, retaining the first sandbox errors."""
+from pathlib import Path
+from datetime import datetime, timezone
+from collections import Counter
+import hashlib, json
+root = Path.cwd()
+run = root / 'experiments/dependency_memory/results/mcp_policy_transfer_2026-11-08'
+base = run / 'verification'
+read = lambda p: json.loads(p.read_text(encoding='utf-8'))
+sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
+summary = read(base / 'offline-suite/summary.json')
+manifest = read(base / 'offline-suite/manifest.json')
+first = {}
+for module in summary['modules']:
+    assert module['coverage_passed']
+    for name, status in module['covered_test_outcomes'].items():
+        assert name not in first
+        first[name] = status
+assert set(first) == set(manifest['test_ids'])
+assert len(first) == summary['discovered_test_count'] == summary['terminal_test_count']
+assert summary['coverage_passed'] and not summary['all_passed']
+errors = sorted(name for name, status in first.items() if status == 'error')
+assert len(errors) == 8 and summary['failures'] == 0
+recheck = read(base / 'loopback-recheck/record.json')
+assert recheck['exit_code'] == 0 and not recheck['changed_inputs']
+assert sorted(recheck['test_ids']) == errors
+stderr_path = base / 'loopback-recheck/stderr.txt'
+text = stderr_path.read_text(encoding='utf-8')
+assert sha(stderr_path) == recheck['stderr_sha256']
+for identity in errors:
+    assert sum(identity in line and line.endswith(' ... ok') for line in text.splitlines()) == 1
+assert 'Ran 8 tests' in text and text.rstrip().endswith('OK')
+copy = read(base / 'suite-copy-manifest.json')
+for entry in copy['files']:
+    assert sha(root / entry['retained']) == entry['sha256']
+suite = read(base / 'suite/record.json')
+assert suite['exit_code'] == 1 and not suite['timed_out']
+assert suite['changed_inputs'] == ['experiments/dependency_memory/mcp_policy_transfer/README.md']
+reconciled = dict(first)
+for identity in errors:
+    reconciled[identity] = 'passed_after_environment_recheck'
+paths = [base / 'offline-suite/summary.json', base / 'offline-suite/manifest.json',
+         base / 'suite-copy-manifest.json', base / 'suite/record.json',
+         base / 'loopback-recheck/record.json', stderr_path, Path(__file__)]
+report = {'created_utc': datetime.now(timezone.utc).isoformat(),
+          'inputs_sha256': {p.relative_to(root).as_posix(): sha(p) for p in paths},
+          'test_count': len(first), 'module_count': summary['module_count'],
+          'first_execution_counts': dict(Counter(first.values())),
+          'first_execution_all_passed': False,
+          'reconciled_counts': dict(Counter(reconciled.values())),
+          'unresolved_errors': 0, 'recheck_ids': errors,
+          'retained_suite_files_verified': len(copy['files']),
+          'scientific_python_inputs_changed': [],
+          'readme_restoration_note': 'intake/README_RESTORATION.md',
+          'skips_by_family': {'MCP SDK absent from main test interpreter': 13,
+                             'witness opt-in/runtime conditions': 16, 'Docker unavailable': 14},
+          'model_calls': 0}
+with (base / 'reconciliation.json').open('x', encoding='utf-8', newline='\n') as stream:
+    json.dump(report, stream, indent=2); stream.write('\n')
+print(json.dumps({k: report[k] for k in ('test_count', 'module_count', 'first_execution_counts',
+                                        'reconciled_counts', 'retained_suite_files_verified')}))

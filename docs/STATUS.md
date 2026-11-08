@@ -9,6 +9,9 @@ pass. All failed controls and Windows compatibility corrections remain retained.
 The proposed 64 model identities are unadmitted. The separate authored smoke
 still awaits the explicit egress approval below; actor-boundary qualification and
 final launch freeze also remain open. This preparation is not an efficacy result.
+Its [verification](../experiments/dependency_memory/results/mcp_policy_transfer_2026-11-08/VERIFICATION.md)
+passes 266 scientific check categories and reconciles 1,455 offline IDs: 1,412
+pass (eight after a retained environment recheck) and 43 declared skips.
 
 November 8 UTC: the renewed practical-tool goal remains active. The
 [optional-tool transfer allocation](../experiments/dependency_memory/native_tool_transfer/PROTOCOL.md)
