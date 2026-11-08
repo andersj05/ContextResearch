@@ -151,6 +151,20 @@ This brings the component's distinct checked IDs to 28 across the recorded
 environments. It is not an SDK requalification or an OS isolation result.
 
 The [concurrent Windows preflight](../../navigation_mcp/SANDBOX_PREFLIGHT.md)
-is implemented but unperformed. It will retain simultaneous actor/server
-probes and native MCP calls with zero model turns, after the closed repair
-allocation's verification finishes.
+now passes in [attempt ten](sandbox-probe/concurrent-10/result.json). It records
+five simultaneous actor/server inspections and seven native RPCs, including
+four source calls, with no model turn. Only the two unconfined positive controls
+reach the owned listener. Three successful packets match the active journal;
+the fourth request receives the expected stale-source error. The second
+inventory server has no requests, and every started request is reconciled.
+Journals have no graceful-close marker because cleanup terminates the owned
+process tree. All pre-attempt input hashes are unchanged.
+
+The [attempt record](SANDBOX_ATTEMPTS.md) preserves nine failures, including
+legacy loopback access, path/Git and platform-environment problems, and the
+default SDK event loop's socket-pair stall under network-disabled MXC. A
+separate blocking stdio entry point resolves the observed startup stall while
+retaining the same source selector, SDK argument models and permissions.
+The [36-check qualification](blocking-module-qualification-01/record.json)
+includes seven new protocol/independent-client tests. The fixture remains
+authored and no model has invoked the tools in these preflights.

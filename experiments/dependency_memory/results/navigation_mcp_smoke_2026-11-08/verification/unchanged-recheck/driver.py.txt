@@ -1,0 +1,47 @@
+import hashlib
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import time
+
+root = Path(__file__).resolve().parents[1]
+run = root / 'experiments/dependency_memory/results/navigation_mcp_smoke_2026-11-08'
+output = run / 'verification/unchanged-recheck'
+output.mkdir(exist_ok=False)
+identity = 'experiments.dependency_memory.inspectable_repair.test_math_continuation.ContinuationTests.test_only_never_admitted_tasks_within_cumulative_budget'
+original = root / 'build/mcp-smoke-suite-20261108'
+summary = json.loads((original/'summary.json').read_text(encoding='utf-8'))
+bad = [(r['module'], k, v) for r in summary['modules'] for k, v in r['covered_test_outcomes'].items()
+       if v in ('error','failed','unexpected_success')]
+if not summary['coverage_passed'] or bad != [('experiments.dependency_memory.inspectable_repair.test_math_continuation', identity, 'error')]:
+    raise ValueError('Original failure partition differs from the declared sole recheck')
+module = original / 'modules/157aa08dd70b2d36'
+trace = (module/'stderr.log').read_text(encoding='utf-8')
+if 'PermissionError: [WinError 5]' not in trace or 'os.replace(temporary, path)' not in trace:
+    raise ValueError('Original error does not match the declared file-replacement failure')
+paths = [original/'manifest.json', original/'summary.json', module/'result.json', module/'stderr.log',
+         run/'VERIFICATION.md', Path(__file__)]
+package = root / 'experiments/dependency_memory/inspectable_repair'
+paths += [package/n for n in ('test_math_continuation.py','runner.py','client.py','math_continuation.py','math_report.py')]
+sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
+bindings = {p.relative_to(root).as_posix():sha(p) for p in paths}
+command = [sys.executable,'-m','unittest',identity,'-v']
+manifest = {'identity':identity,'command':command,'rechecks_allowed':1,'model_calls':0,'bindings_sha256':bindings}
+(output/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n',encoding='utf-8',newline='\n')
+(output/'driver.py.txt').write_bytes(Path(__file__).read_bytes())
+started = time.perf_counter()
+result = subprocess.run(command,cwd=root,stdin=subprocess.DEVNULL,capture_output=True,timeout=120,
+    env=dict(os.environ,PYTHONDONTWRITEBYTECODE='1',PYTHONUTF8='1',
+        PYTHONPATH=os.pathsep.join([str(root/'experiments/dependency_memory'),str(root)])),
+    creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
+(output/'stdout.txt').write_bytes(result.stdout)
+(output/'stderr.txt').write_bytes(result.stderr)
+record = {'identity':identity,'exit_code':result.returncode,'seconds':time.perf_counter()-started,
+    'changed_inputs':[p for p,digest in bindings.items() if sha(root/p)!=digest],
+    'original_all_passed':summary['all_passed'],'original_error_retained':True,'model_calls':0}
+(output/'record.json').write_text(json.dumps(record,indent=2)+'\n',encoding='utf-8',newline='\n')
+print(json.dumps(record))
+print(result.stderr.decode('utf-8',errors='replace'))
+raise SystemExit(result.returncode)

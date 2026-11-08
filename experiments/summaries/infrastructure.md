@@ -25,9 +25,9 @@ Saved results: [experiments/dependency_memory/results/shared_state_development_2
 
 **Direct MCP delivery of existing source-navigation policies** — 2026-11-08 · offline-complete
 
-Twenty-five local source/SDK/deployment/journal checks and three later canary controls pass. A zero-inference native-client preflight passes discovery and four direct source calls after retained configuration/catalog failures and a multiple-server journal correction. Native packets match their journal. Concurrent OS-isolation code is implemented but unperformed; zero model turns.
+Thirty-six authored source/SDK/deployment/journal/protocol checks pass. A concurrent MXC preflight passes five actor/server access inspections and four native source calls with network disabled. Exact packets match the journal. Nine failed isolation attempts and earlier connection failures remain retained; zero model turns.
 
-**Limits:** Local Python 3.12.4 and MCP SDK 1.26.0; native connection ran unconfined. Canary controls ran in main Python, with 101 extra discovery-hook tests, all 104 passing. All earlier failures retained. No model adoption, model-context delivery, OS-isolation result, repair gain or total-token measurement. Full repository verification passes with declared optional-runtime skips; native isolation remains unperformed.
+**Limits:** Pinned local Python 3.12.4, MCP SDK 1.26.0 and native client. The blocking stdio loop is a limited serial protocol implementation; cancellation cannot interrupt an executing call. Concrete checks do not prove universal isolation, model adoption or repair gain. Current full scientific validation passes 266 categories. The 1439-ID offline suite retains one file-replacement error and a declared unchanged passing recheck; 39 SDK/fixture checks pass.
 
 Read first: [experiments/dependency_memory/navigation_mcp/README.md](../dependency_memory/navigation_mcp/README.md); [experiments/dependency_memory/results/navigation_mcp_development_2026-11-08/README.md](../dependency_memory/results/navigation_mcp_development_2026-11-08/README.md).
 

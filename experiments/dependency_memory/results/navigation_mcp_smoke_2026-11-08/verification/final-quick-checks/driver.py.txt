@@ -1,0 +1,75 @@
+"""Retain quick checks and reconcile completed pre-admission verification."""
+from datetime import datetime, timezone
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+import sys
+import time
+
+root = Path(__file__).resolve().parents[1]
+run = root / 'experiments/dependency_memory/results/navigation_mcp_smoke_2026-11-08'
+verification = run / 'verification'
+read = lambda p: json.loads(p.read_text(encoding='utf-8'))
+sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
+for mode in ('sdk', 'full', 'suite'):
+    folder = verification / mode
+    record = read(folder / 'record.json')
+    assert record['exit_code'] == (1 if mode == 'suite' else 0)
+    assert not record['changed_inputs']
+    assert all(sha(root/p) == digest for p, digest in record['inputs_sha256'].items())
+    assert sha(folder/'stdout.txt') == record['stdout_sha256']
+    assert sha(folder/'stderr.txt') == record['stderr_sha256']
+full = read(verification / 'full/stdout.txt')
+assert full['status'] == 'PASS' and not full['errors'] and len(full['checks']) == 266
+copies = read(verification / 'suite-copy-manifest.json')
+assert copies['all_copies_verified'] and len(copies['files']) == 643
+assert all(sha(root/f['retained']) == f['sha256'] for f in copies['files'])
+summary = read(verification / 'offline-suite/summary.json')
+assert summary['coverage_passed'] and not summary['all_passed']
+assert (summary['tests_run'], summary['errors'], summary['failures'], summary['skips']) == (1439, 1, 0, 43)
+identity = 'experiments.dependency_memory.inspectable_repair.test_math_continuation.ContinuationTests.test_only_never_admitted_tasks_within_cumulative_budget'
+bad = [(k,v) for m in summary['modules'] for k,v in m['covered_test_outcomes'].items()
+       if v in ('error', 'failed', 'unexpected_success')]
+assert bad == [(identity, 'error')]
+recheck = read(verification / 'unchanged-recheck/record.json')
+assert recheck['identity'] == identity and recheck['exit_code'] == 0 and not recheck['changed_inputs']
+assert recheck['original_error_retained'] and not recheck['original_all_passed']
+bindings = read(verification / 'unchanged-recheck/manifest.json')['bindings_sha256']
+assert all(sha(root/p) == digest for p,digest in bindings.items())
+assert 'Ran 1 test' in (verification / 'unchanged-recheck/stderr.txt').read_text(encoding='utf-8')
+assert 'Ran 39 tests' in (verification / 'sdk/stderr.txt').read_text(encoding='utf-8')
+out = verification / 'final-quick-checks'
+out.mkdir(exist_ok=False)
+(out/'driver.py.txt').write_bytes(Path(__file__).read_bytes())
+checks = []
+for name, command in (
+    ('index', [sys.executable, 'scripts/build_experiment_index.py', '--check']),
+    ('navigation', [sys.executable, 'scripts/validate_context_repo.py', '--navigation-only']),
+    ('paper', [sys.executable, 'scripts/build_paper.py']),
+    ('staged-whitespace', ['git', 'diff', '--cached', '--check']),
+):
+    started = time.perf_counter()
+    result = subprocess.run(command, cwd=root, stdin=subprocess.DEVNULL, capture_output=True, timeout=120)
+    (out/(name+'-stdout.txt')).write_bytes(result.stdout)
+    (out/(name+'-stderr.txt')).write_bytes(result.stderr)
+    record = {'name':name, 'command':command, 'exit_code':result.returncode, 'seconds':time.perf_counter()-started}
+    checks.append(record)
+    if result.returncode:
+        (out/'record.json').write_text(json.dumps({'passed':False,'checks':checks},indent=2)+'\n',encoding='utf-8',newline='\n')
+        raise RuntimeError('Quick check failed: '+name)
+(out/'record.json').write_text(json.dumps({'passed':True,'checks':checks},indent=2)+'\n',encoding='utf-8',newline='\n')
+paths = [p for p in verification.rglob('*') if p.is_file() and '__pycache__' not in p.parts]
+paths += [run/'VERIFICATION.md', run/'VALIDATION_COMPLETE.md']
+code = read(verification/'sdk/record.json')['inputs_sha256']
+validation = {'created_utc':datetime.now(timezone.utc).isoformat(), 'passed':True,
+    'scope':'Pre-admission verification; original offline error retained, sole declared unchanged recheck supplements coverage.',
+    'sdk_and_fixture_tests_passed':39, 'offline_discovered_ids':1439, 'offline_modules':160,
+    'original_offline_passed':1395, 'original_offline_errors':1, 'offline_skips':43,
+    'unchanged_recheck_passed':1, 'reconciled_passed_ids':1396,
+    'original_all_passed':False, 'full_scientific_categories_passed':266,
+    'code_bindings_sha256':code,
+    'verification_bindings_sha256':{p.relative_to(root).as_posix():sha(p) for p in paths}}
+with (run/'validation.json').open('x',encoding='utf-8',newline='\n') as f:
+    json.dump(validation,f,indent=2); f.write('\n')
+print(json.dumps({k:v for k,v in validation.items() if not k.endswith('sha256')}))

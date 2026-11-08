@@ -189,6 +189,30 @@ class SourceAdapterTests(unittest.TestCase):
                 self.assertEqual(original.enumeration, changed.enumeration)
                 self.assertEqual(set(original.symbols), set(changed.symbols))
 
+    def test_real_git_listing_keeps_tracked_ignored_and_untracked_rules(self):
+        import os
+        import subprocess
+        env = dict(os.environ, GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM='1',
+                   GIT_CONFIG_COUNT='1', GIT_CONFIG_KEY_0='safe.directory',
+                   GIT_CONFIG_VALUE_0=self.root.as_posix())
+        def git(*args):
+            return subprocess.run(['git', *args], cwd=self.root, env=env,
+                stdin=subprocess.DEVNULL, capture_output=True, check=True, timeout=10)
+        git('init', '-q')
+        (self.root / '.gitignore').write_text('ignored.py\ntracked.py\n', encoding='utf-8')
+        (self.root / 'ignored.py').write_text('def ignored(): pass\n', encoding='utf-8')
+        (self.root / 'tracked.py').write_text('def tracked(): pass\n', encoding='utf-8')
+        git('add', '-f', 'tracked.py')
+        before = Path.cwd()
+        with patch.dict(os.environ, env):
+            index = ProtocolIndex(self.root)
+        self.assertEqual(Path.cwd(), before)
+        self.assertEqual(index.enumeration, 'git tracked and untracked nonignored files')
+        names = {(symbol.path, symbol.qualname) for symbol in index.symbols.values()}
+        self.assertIn(('example.py', 'parse'), names)
+        self.assertIn(('tracked.py', 'tracked'), names)
+        self.assertNotIn(('ignored.py', 'ignored'), names)
+
 
 if __name__ == '__main__':
     unittest.main()

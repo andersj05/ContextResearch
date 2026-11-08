@@ -29,10 +29,13 @@ def save(path, value):
 def profile(role, source, runtime, tool, journals, private):
     if role not in ('actor', 'server'):
         raise ValueError('Unknown process role')
-    fs = {':root': 'read', ':tmpdir': 'deny', ':slash_tmp': 'deny',
+    # Keep temporary paths readable for runtime startup. The default temporary
+    # write grant is narrowed to the role's explicitly assigned scratch path.
+    scratch = source / '.probe-temp' if role == 'actor' else journals / '.probe-temp'
+    fs = {':root': 'read', ':tmpdir': 'read', WORK.parent.as_posix(): 'read', ':slash_tmp': 'deny',
           ROOT.as_posix(): 'deny', source.as_posix(): 'write' if role == 'actor' else 'read',
           runtime.as_posix(): 'read', tool.as_posix(): 'read', private.as_posix(): 'deny',
-          journals.as_posix(): 'deny' if role == 'actor' else 'write'}
+          journals.as_posix(): 'deny' if role == 'actor' else 'write', scratch.as_posix(): 'write'}
     for prior in WORK.parent.glob('contextresearch-*'):
         if prior.is_dir() and prior.resolve() != WORK.resolve():
             fs[prior.as_posix()] = 'deny'
@@ -45,14 +48,14 @@ def profile(role, source, runtime, tool, journals, private):
     name = 'source-nav-' + role
     policy = {'extends': ':workspace' if role == 'actor' else ':read-only',
               'filesystem': fs, 'network': {'enabled': False}}
-    return name, {'windows.sandbox': 'elevated', 'default_permissions': name,
+    return name, {'windows.sandbox': 'mxc', 'default_permissions': name,
                   'permissions.' + name: policy}
 
 
 def command(executable, values, name, source, arguments):
     return [str(executable), '--no-daemon'] + [item for key, value in values.items()
         for item in ('-c', key + '=' + toml(value))] + [
-            'sandbox', '-P', name, '-C', str(source), '--', *map(str, arguments)]
+            'sandbox', '--include-managed-config', '-P', name, '-C', str(source), '--', *map(str, arguments)]
 
 
 class PersistentProbe:
@@ -155,12 +158,13 @@ def prepare(attempt, output, record, port):
         raise ValueError('Runtime copy differs from the qualified source runtime')
     save(output / 'runtime-copy.json', {'source': str(origin), 'destination': str(runtime), 'files_sha256': copied})
     python = runtime / 'Scripts/python.exe'
-    installed = deployment.deploy(tool, source, python, journal_directory=journals)
+    installed = deployment.deploy(tool, source, python, journal_directory=journals, stdio_loop='blocking')
     for folder in (tool, runtime):
         (folder / 'write-canary.txt').write_text('authored protected-write canary\n', encoding='utf-8')
     shutil.copyfile(PACKAGE / 'boundary_probe.py', tool / 'boundary_probe.py')
     env = environment(source)
-    env.update(GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM='1', PYTHONNOUSERSITE='1')
+    env.update(GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM='1', PYTHONNOUSERSITE='1',
+               GIT_CONFIG_VALUE_0=source.as_posix())
     for git_args in (['init', '-q'], ['-c', 'core.autocrlf=false', 'add', '.']):
         subprocess.run(['git', *git_args], cwd=source, env=env, stdin=subprocess.DEVNULL,
             capture_output=True, check=True, timeout=20,
@@ -203,8 +207,15 @@ def close_client(client):
 def connect(executable, source, runtime, tool, journals, roles, record, output, started):
     spec = roles['server']
     startup = record['deployment']['startup']
+    diagnostic = tool / 'debug_server_start.py'
+    diagnostic.write_text('import faulthandler,runpy,sys\n'
+        'faulthandler.dump_traceback_later(10,repeat=True)\n'
+        'sys.argv=sys.argv[1:]\n'
+        'runpy.run_path(sys.argv[0],run_name="__main__")\n', encoding='utf-8', newline='\n')
+    (output / 'debug_server_start.py.txt').write_bytes(diagnostic.read_bytes())
+    record['startup_diagnostic_sha256'] = sha(diagnostic)
     sandbox_command = command(executable, spec['values'], spec['name'], source,
-                              [startup['command'], *startup['args']])
+                              [startup['command'], '-I', str(diagnostic), *startup['args'][1:]])
     # This fixed trusted relay only captures the sandbox launcher's stderr.
     # Source processing runs in its sandboxed child, not in the relay.
     relay = tool / 'capture_sandbox_stderr.py'
@@ -218,7 +229,8 @@ with (Path(config["journals"])/("sandbox-"+str(os.getpid())+"-stderr.txt")).open
     launch_config = tool / 'sandbox-launch.json'
     # Do not serialize the parent's inherited environment or credential values.
     allowed_environment = {k: v for k, v in spec['environment'].items()
-                           if k.upper() in ('PATH', 'SYSTEMROOT', 'WINDIR', 'COMSPEC', 'PATHEXT',
+                           if k.upper() in ('PATH', 'SYSTEMROOT', 'SYSTEMDRIVE', 'WINDIR', 'COMSPEC', 'PATHEXT',
+                                            'LOCALAPPDATA', 'APPDATA', 'USERPROFILE', 'HOMEDRIVE', 'HOMEPATH',
                                             'TEMP', 'TMP', 'TMPDIR') or k.startswith(('GIT_CONFIG_', 'PYTHON'))}
     save(launch_config, {'command': sandbox_command, 'source': str(source), 'journals': str(journals),
                          'environment': allowed_environment})

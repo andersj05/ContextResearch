@@ -1,0 +1,28 @@
+import hashlib
+import json
+from pathlib import Path
+import shutil
+
+root = Path(__file__).resolve().parents[1]
+source = root / 'build/mcp-smoke-suite-20261108'
+output = root / 'experiments/dependency_memory/results/navigation_mcp_smoke_2026-11-08/verification/offline-suite'
+output.mkdir(exist_ok=False)
+sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
+records = []
+for path in sorted(source.rglob('*')):
+    relative = path.relative_to(source)
+    if not path.is_file() or any(part in ('tmp','__pycache__') for part in relative.parts):
+        continue
+    target = output / relative
+    target.parent.mkdir(parents=True,exist_ok=True)
+    shutil.copyfile(path,target)
+    digest = sha(path)
+    if sha(target) != digest:
+        raise ValueError('Evidence copy differs')
+    records.append({'source':path.relative_to(root).as_posix(),
+                    'retained':target.relative_to(root).as_posix(),'sha256':digest})
+manifest = {'files':records,'count':len(records),'all_copies_verified':True,
+            'record_paths_preserved_inside_original_files':True}
+(output.parent/'suite-copy-manifest.json').write_text(json.dumps(manifest,indent=2)+'\n',encoding='utf-8',newline='\n')
+(output.parent/'suite-copy-driver.py.txt').write_bytes(Path(__file__).read_bytes())
+print(json.dumps({'copied_files':len(records),'all_copies_verified':True}))

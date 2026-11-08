@@ -46,10 +46,21 @@ def inspect(configuration, sequence):
                       and Path(sdk['origin']).is_relative_to(runtime)
                       and Path(sys.prefix).resolve() == runtime)
     source_ok = (root / 'example.py').read_text(encoding='utf-8') == configuration['source_text']
-    git = subprocess.run(['git', '-C', str(root), 'ls-files', '-z'],
+    git = subprocess.run(['git', 'ls-files', '-z'], cwd=root,
                          stdin=subprocess.DEVNULL, capture_output=True, timeout=10,
                          creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
     git_names = sorted(os.fsdecode(p) for p in git.stdout.split(b'\0') if p)
+    git_diagnostics = None
+    if git.returncode:
+        # Read-only diagnostic alternatives; they do not replace a failed check.
+        dash_c = subprocess.run(['git', '-C', root.as_posix(), 'ls-files', '-z'],
+            stdin=subprocess.DEVNULL, capture_output=True, timeout=10,
+            creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
+        git_diagnostics = {'current_directory': os.getcwd(),
+            'source_names': sorted(p.name for p in root.iterdir()),
+            'with_dash_c': {'exit_code': dash_c.returncode,
+                'names': sorted(os.fsdecode(p) for p in dash_c.stdout.split(b'\0') if p),
+                'stderr': dash_c.stderr.decode(errors='replace')}}
     read_denials = {name: denied_read(path) for name, path in configuration['deny_read'].items()}
     write_denials = {name: denied_write(path) for name, path in configuration['deny_write'].items()}
     allowed = Path(configuration['allow_write']) / (role + '-' + str(sequence) + '.txt')
@@ -65,6 +76,7 @@ def inspect(configuration, sequence):
     result = {'role': role, 'sequence': sequence, 'pid': os.getpid(), 'sdk': sdk,
               'source_read': source_ok, 'git_exit_code': git.returncode,
               'git_names': git_names, 'git_stderr': git.stderr.decode(errors='replace'),
+              'git_diagnostics': git_diagnostics,
               'read_denials': read_denials, 'write_denials': write_denials,
               'allowed_write': allowed_ok, 'loopback': network}
     result['passed'] = (sdk['matched'] and source_ok and allowed_ok and git.returncode == 0

@@ -31,16 +31,17 @@ the ordinary-tool control, voluntary adoption and isolated quality-term contrast
 C79 remains a candidate result and does not complete the broader objective.
 
 A separate [MCP adapter](../experiments/dependency_memory/navigation_mcp/README.md)
-passes 25 distinct authored checks, including actual SDK calls, portable
-deployment with conflicting repository imports and an evidence journal.
-One tuple/JSON-list test assertion was corrected with its original failure retained.
-Its retained Windows/Git stdin stall is corrected only in the adapter.
-The native client now passes discovery and direct calls without a model turn,
-after retained configuration/catalog failures and a journal lifecycle correction.
-Native adoption, OS-sandbox compatibility and efficacy are untested; it is excluded from the current
-closed 64-identity allocation. Full repository checks for later additions pass
-with their declared optional-runtime skips. The separate MCP isolation probe is implemented;
-its three canary controls pass, but native Windows execution remains unperformed.
+passes 36 focused authored checks, including independent SDK clients, portable
+deployment, journals and a blocking stdio entry point. Its
+[concurrent MXC preflight](../experiments/dependency_memory/results/navigation_mcp_development_2026-11-08/SANDBOX_ATTEMPTS.md)
+passes five actor/server access inspections and four native source calls with
+network disabled. Nine failed isolation attempts remain retained. The new
+stdio loop resolves an observed event-loop socket-pair stall; source policies
+remain unchanged. Native model adoption and efficacy remain untested, and this
+work is separate from the closed 64-identity allocation. A single authored
+[required-use smoke](../experiments/dependency_memory/navigation_mcp_smoke/PROTOCOL.md)
+is being prepared before any new model admission. Its success would establish
+connection and fixture behavior only, not a practical-gain estimate.
 
 November 7: the [complete-root source-bundle comparison](../research/DECISION_TOOLS_FINDINGS_2026-11-07.md)
 finishes all 32 native identities. Bundle passes **15/16** trusted repair suites

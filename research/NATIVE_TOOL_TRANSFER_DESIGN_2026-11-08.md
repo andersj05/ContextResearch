@@ -223,3 +223,34 @@ Evaluate the remaining repair, including compensating reads and tests. A view
 that saves initial bytes but causes more investigation or a regression has not
 improved the intended objective. This remains an unperformed design; no new
 model allocation or learned repair-loss estimate is claimed.
+
+## Qualification checkpoint and the next comparison
+
+The later [concurrent Windows qualification](../experiments/dependency_memory/results/navigation_mcp_development_2026-11-08/SANDBOX_ATTEMPTS.md)
+passes five simultaneous actor/server inspections and four direct native
+source calls. It required a separate serial stdio loop because the default
+Python event loop stalled while creating a local socket pair under the tested
+network-disabled MXC profile. All failures remain retained. This changes the
+delivery implementation, not the source-policy objective or its evidence base.
+
+The immediate [authored smoke](../experiments/dependency_memory/navigation_mcp_smoke/PROTOCOL.md)
+uses one required-use coding identity. It checks whether model-initiated MCP
+calls, exact source packets and an independently graded production repair work
+together. It cannot estimate optional adoption or a treatment effect.
+
+If that compatibility check succeeds, the next useful fresh-task comparison
+should keep the same MCP catalog, descriptions, journal isolation and runtime
+for reader, cost and bundle policies, with ordinary native tools as a separate
+control. Treat nonuse as an outcome of availability. The source policies stay
+frozen before task intake, and eligibility must depend on source provenance and
+base/reference test qualification rather than selector output or agent success.
+The quality-term contrast remains bundle versus cost; bundle versus reader
+tests a larger interface/menu change. A gain over native requires counting the
+MCP startup, schema, selection, reading, testing and unsuccessful work.
+
+Matched budget limits also define the practical question. If a task times out,
+retain its patch, terminal status and any missing usage. A later protocol can
+prospectively continue other assigned identities while withholding complete-cost
+claims, but cannot retroactively reopen the stopped C80 allocation. Decide that
+rule, the finite cohort and the gain thresholds before intake. No such future
+task allocation is frozen by this design discussion.

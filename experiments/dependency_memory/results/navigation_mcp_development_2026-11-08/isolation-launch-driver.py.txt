@@ -1,0 +1,47 @@
+"""Bound and retain one zero-model concurrent-access preflight."""
+from pathlib import Path
+import hashlib
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+
+root = Path(__file__).resolve().parents[1]
+attempt = sys.argv[1]
+if not re.fullmatch('[a-z0-9-]{1,40}', attempt):
+    raise ValueError('Invalid attempt name')
+out = root / 'experiments/dependency_memory/results/navigation_mcp_development_2026-11-08'
+target = out / ('isolation-launch-' + attempt + '.json')
+if target.exists():
+    raise FileExistsError('Never overwrite a preflight launch')
+command = [sys.executable, '-m', 'experiments.dependency_memory.navigation_mcp.isolation', '--attempt', attempt]
+env = {k: v for k, v in os.environ.items() if not k.startswith(('OPENAI_', 'ANTHROPIC_',
+    'CODEX_THREAD', 'CODEX_PARENT', 'CODEX_SANDBOX', 'CODEX_INTERNAL', 'CODEX_APP_SERVER'))}
+env['PYTHONPATH'] = str(root)
+started = time.perf_counter()
+process = subprocess.Popen(command, cwd=root, env=env, stdin=subprocess.DEVNULL,
+    stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, encoding='utf-8', errors='replace',
+    creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
+print(json.dumps({'attempt': attempt, 'pid': process.pid, 'limit_seconds': 300, 'model_turns': 0}), flush=True)
+timed_out, termination = False, None
+try:
+    stdout, stderr = process.communicate(timeout=300)
+except subprocess.TimeoutExpired:
+    timed_out = True
+    killed = subprocess.run(['taskkill', '/PID', str(process.pid), '/T', '/F'],
+        capture_output=True, text=True, timeout=15,
+        creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
+    termination = {'exit_code': killed.returncode, 'stdout': killed.stdout, 'stderr': killed.stderr}
+    stdout, stderr = process.communicate(timeout=15)
+record = {'attempt': attempt, 'command': command, 'pid': process.pid, 'exit_code': process.returncode,
+          'seconds': time.perf_counter() - started, 'timed_out': timed_out, 'termination': termination,
+          'stdout': stdout, 'stderr': stderr, 'model_turns_requested': 0,
+          'driver_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
+with target.open('x', encoding='utf-8', newline='\n') as stream:
+    json.dump(record, stream, indent=2)
+    stream.write('\n')
+print(stdout, end='')
+print(json.dumps({k: record[k] for k in ('attempt', 'exit_code', 'seconds', 'timed_out')}))
+raise SystemExit(0 if process.returncode == 0 and not timed_out else 1)

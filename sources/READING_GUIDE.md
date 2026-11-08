@@ -1,5 +1,16 @@
 # Focused reading guide
 
+November 8 blocking-transport follow-up: read the MCP 2025-11-25 stdio transport,
+initialization/version-negotiation and tool discovery/call sections
+[@mcp-stdio-spec2025; @mcp-lifecycle-spec2025; @mcp-tools-spec2025]. Inspect the
+installed SDK 1.26.0 tool-registration/argument-model code and Python 3.12.4
+socket-pair/proactor initialization for the retained Windows startup diagnosis.
+The [local attempt record](../experiments/dependency_memory/results/navigation_mcp_development_2026-11-08/SANDBOX_ATTEMPTS.md)
+supplies execution evidence. Official Codex Windows documentation was also
+rechecked for per-command MXC selection and its compatibility limits. These
+bounded implementation readings establish neither tool efficacy nor universal
+protocol or OS enforcement.
+
 November 8 isolation follow-up: read the official
 [permissions page](https://learn.chatgpt.com/docs/permissions) for path precedence
 and the separation of command permissions from MCP control, the

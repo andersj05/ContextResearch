@@ -13,14 +13,14 @@ from ..code_navigation import nav
 class ProtocolIndex(nav.Index):
     def _paths(self):
         paths = None
-        options = {'stdin': subprocess.DEVNULL, 'capture_output': True,
+        options = {'stdin': subprocess.DEVNULL, 'capture_output': True, 'cwd': self.root,
                    'timeout': 10, 'check': False}
         if os.name == 'nt':
             options['creationflags'] = subprocess.CREATE_NO_WINDOW
         try:
-            probe = subprocess.run(['git', '-C', str(self.root), 'rev-parse', '--show-toplevel'], **options)
+            probe = subprocess.run(['git', 'rev-parse', '--show-toplevel'], **options)
             if probe.returncode == 0 and Path(os.fsdecode(probe.stdout).strip()).resolve() == self.root:
-                result = subprocess.run(['git', '-C', str(self.root), 'ls-files', '-z',
+                result = subprocess.run(['git', 'ls-files', '-z',
                                          '--cached', '--others', '--exclude-standard'], **options)
                 if result.returncode == 0:
                     paths = [os.fsdecode(item) for item in result.stdout.split(b'\0') if item]

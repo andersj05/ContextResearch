@@ -1,7 +1,9 @@
 # Isolated source-server preflight plan
 
-November 8, 2026. Unperformed follow-up to the successful native connection
-check. Zero model turns are allocated. Do not run this while the current
+November 8, 2026. Follow-up to the successful native connection check. Zero
+model turns are allocated. See the retained
+[attempts](../results/navigation_mcp_development_2026-11-08/SANDBOX_ATTEMPTS.md)
+for failed qualifications and prospective administrative corrections. Do not run this while the current
 64-identity collection has an admitted, unfinished coding episode: changing
 Windows sandbox access rules can affect paths used by other native processes.
 
@@ -17,7 +19,14 @@ SDK runtime, retaining hashes and checking actual imported versions. Keep the
 research checkout and evaluator files outside this root. Do not modify global
 Codex configuration or the active experiment runtime.
 
-Use per-process native permission profiles. The actor can edit its authored
+Use per-process native permission profiles, including managed requirements.
+After the legacy elevated implementation allowed the owned loopback connection,
+the fourth attempt explicitly selects MXC for this process only. The documented
+capability check fails if native support or policy is unavailable; do not fall
+back silently or change the global configuration. Network remains disabled and
+the same concrete access predicates apply. Give Git a process-scoped
+`safe.directory` entry for only this authored source root, using forward slashes.
+The actor can edit its authored
 source fixture but cannot read the journal, research checkout, evaluator canary,
 saved sessions or other actors. The source server can read its fixture/runtime
 and write only its assigned journal directory among the external evidence
@@ -52,6 +61,13 @@ executes at most twelve native RPCs from the zero-inference allowlist. The
 parent launch has a 300-second deadline and stops only its owned process tree.
 
 Then start the portable MCP server through the tested native sandbox command.
+Attempt ten selects the separate blocking stdio loop after the default SDK
+event loop stalls while creating a local socket pair in attempt nine. The
+blocking loop uses the same registered tools and SDK argument/wire models,
+advertises only the supported serial tool protocol, and requires SDK 1.26.0.
+The seven additional protocol/client checks pass before native qualification.
+This is an implementation change retained separately from the earlier failed
+startup, with source policies and access predicates unchanged.
 Repeat native discovery, exact packet/journal matching, a stale-source refusal
 and current-source invalidation without a model turn. Qualify every server
 instance, preserving separate journals and range ledgers. Record parent and

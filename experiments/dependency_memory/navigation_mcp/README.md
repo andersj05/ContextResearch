@@ -32,7 +32,7 @@ For a portable workspace installation, use the separately checked packager:
 python -m experiments.dependency_memory.navigation_mcp.deployment --destination PATH/.context-tool/source-mcp --repository PATH --python SDK_PYTHON
 ```
 
-The destination must be new. The current packager copies eight implementation
+The destination must be new. The current packager copies nine implementation
 modules, empty package initializers and a launcher, with a file-hash manifest.
 It prints a command/arguments/working-directory object for an MCP client; it
 does not register it. The selected Python interpreter must already contain the
@@ -40,8 +40,27 @@ SDK. Python `-I` and trusted module aliases prevent the repository or inherited
 PYTHONPATH from supplying the standalone import names used by the frozen source
 policies. Four [deployment checks](DEPLOYMENT_CHECKS.md), including an actual SDK
 read with conflicting repository modules, pass. This is import-path isolation;
-native process permissions and model exposure are still unqualified. The later
+native process permissions require separate qualification. The later
 journal qualification repeats these deployment checks after adding recording.
+
+For network-disabled Windows MXC use, the server and packager accept
+`--stdio-loop blocking`. This serial entry point uses the same registered tools,
+SDK argument schemas and wire models without creating an asyncio event loop.
+The normal asyncio entry point remains the default. Blocking mode is pinned to
+SDK 1.26.0 and supports initialization, ping, discovery and serial tool calls;
+it does not advertise resources, prompts, progress or background tasks. A
+cancellation notification cannot interrupt a running synchronous call, so the
+supervising client must retain process/time limits. See the
+[retained startup diagnosis](../results/navigation_mcp_development_2026-11-08/SANDBOX_ATTEMPTS.md).
+
+The [concurrent native check](../results/navigation_mcp_development_2026-11-08/sandbox-probe/concurrent-10/result.json)
+passes five actor/server access inspections and four direct source calls with
+MXC network disabled. File and network predicates still hold after native
+startup; packets match their journal. Thirty-six focused SDK/source/protocol
+checks pass. Nine failed preflight attempts and one corrected test assertion
+remain retained. These are concrete local checks, not universal isolation or
+model adoption. The separate [authored model smoke](../navigation_mcp_smoke/README.md)
+is prepared but has no model admission yet.
 
 For an instrumented run, add `--journal ABSOLUTE_PATH_OUTSIDE_SOURCE_ROOT` to
 the packager or server startup. The file must be new and its parent must exist.
@@ -138,3 +157,8 @@ documents FastMCP, direct `CallToolResult` responses and client sessions. The
 [decorator implementation](https://github.com/modelcontextprotocol/python-sdk/blob/v1.26.0/src/mcp/server/fastmcp/server.py)
 confirms tool annotations and `structured_output=False`. Documentation review
 and an SDK client test do not establish behavior of a native agent session.
+
+The blocking transport follows the bounded stdio, initialization and tool-call
+sections of the MCP specification, read November 8
+[@mcp-stdio-spec2025; @mcp-lifecycle-spec2025; @mcp-tools-spec2025]. Its independent
+client tests cover the supported subset; they are not universal conformance.

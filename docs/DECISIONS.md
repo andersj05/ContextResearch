@@ -2796,3 +2796,22 @@ only their 284 unstarted IDs are continued with the correct import path.
 All 266 scientific validation categories, paper assembly and final navigation
 checks pass. The planned MCP Windows preflight can now proceed, with zero model
 turns. Its subsequent one-identity requested-use smoke remains an unfrozen plan.
+
+### November 8: qualify direct delivery before further coding evidence
+
+The [concurrent MCP preflight](../experiments/dependency_memory/results/navigation_mcp_development_2026-11-08/SANDBOX_ATTEMPTS.md)
+retains nine unsuccessful attempts before the tenth passes. Legacy elevated
+network-disabled commands can reach the owned loopback listener in this local
+check. Explicit per-process MXC blocks that connection and preserves concurrent
+actor/server file restrictions. Its network restriction also exposes an
+asyncio socket-pair startup stall. Keep the same permissions and add a limited
+blocking stdio entry point sharing the pinned SDK tool schemas and source
+selector. Do not turn the earlier failed access requests into passing evidence.
+
+The [authored smoke contract](../experiments/dependency_memory/navigation_mcp_smoke/PROTOCOL.md)
+prepares one required-use model identity after local and repository checks.
+Its source, actor test execution, concurrent access, native calls, subscription
+account type and exact model catalog entry qualify without a model turn. Keep
+this connection check separate from fresh-task efficacy and from voluntary
+adoption. Successful prescribed use will not, by itself, justify the quality
+weight or a gain against ordinary native tools.

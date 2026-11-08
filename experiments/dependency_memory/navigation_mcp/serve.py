@@ -86,6 +86,8 @@ def main(argv=None):
     parser.add_argument('--root', required=True)
     parser.add_argument('--mode', choices=MODES, default='bundle')
     parser.add_argument('--enable-state', action='store_true')
+    parser.add_argument('--stdio-loop', choices=('asyncio', 'blocking'), default='asyncio',
+                        help='Blocking uses serial SDK-validated messages without a network-dependent event loop')
     recording = parser.add_mutually_exclusive_group()
     recording.add_argument('--journal', help='Exclusive evidence file outside the source root')
     recording.add_argument('--journal-directory', help='Existing external directory for one exclusive journal per server instance')
@@ -105,9 +107,13 @@ def main(argv=None):
     else:
         context = nullcontext(None)
     with context as journal:
-        create_server(root, args.mode, enable_state=args.enable_state,
-                      journal=journal).run(transport='stdio')
+        server = create_server(root, args.mode, enable_state=args.enable_state, journal=journal)
+        if args.stdio_loop == 'blocking':
+            from .blocking_stdio import run
+            return run(server)
+        server.run(transport='stdio')
+    return 0
 
 
 if __name__ == '__main__':
-    main()
+    raise SystemExit(main())
