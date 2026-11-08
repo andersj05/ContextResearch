@@ -5,9 +5,12 @@ Use [current status](../docs/STATUS.md) for direction and the
 the detailed derivations, findings and interpretations those summaries cite.
 Read by topic rather than loading every dated note.
 
-The active follow-up is the [ordinary-tool transfer design](NATIVE_TOOL_TRANSFER_DESIGN_2026-11-08.md),
-with voluntary helper use and a separate quality-term ablation. Its allocation
-is in qualification and has no native outcome yet.
+The [ordinary-tool transfer study](NATIVE_TOOL_TRANSFER_FINDINGS_2026-11-08.md)
+closed with no recorded helper use and incomplete cost accounting. The active
+follow-up is qualified MCP delivery, a frozen authored smoke awaiting explicit
+egress approval, and the [next comparison plan](MCP_TOOL_COMPARISON_PLAN_2026-11-08.md).
+The separate [offline objective diagnostic](../experiments/dependency_memory/results/quality_objective_diagnostic_2026-11-08/README.md)
+measures changed source choices on old requests, not new repair outcomes.
 
 | Topic | Entry points |
 |---|---|

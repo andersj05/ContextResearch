@@ -21,6 +21,22 @@ Protocol: [experiments/dependency_memory/shared_state/DIAGNOSTIC.md](../dependen
 
 Saved results: [experiments/dependency_memory/results/shared_state_development_2026-11-08](../dependency_memory/results/shared_state_development_2026-11-08).
 
+## quality-objective-diagnostic
+
+**Quality-term sensitivity on saved source requests** — 2026-11-08 · offline-complete
+
+All 32 old C79 reads reconcile across retained first-pass mismatches and a declared 16-request continuation. The quality penalty changes source in 30 requests and raises packet bytes from 146325 to 240338 (64.25%). Independent archive audit checks 64 packets and 5409 source lines. Four authored tests pass; zero model calls.
+
+**Limits:** Old selected requests and static source scores; no counterfactual repair performance, fresh-task transfer or calibrated repair loss.
+
+Read first: [experiments/dependency_memory/decision_tools/QUALITY_ABLATION.md](../dependency_memory/decision_tools/QUALITY_ABLATION.md); [experiments/dependency_memory/results/quality_objective_diagnostic_2026-11-08/README.md](../dependency_memory/results/quality_objective_diagnostic_2026-11-08/README.md).
+
+Implementation: [experiments/dependency_memory/decision_tools/quality_ablation.py](../dependency_memory/decision_tools/quality_ablation.py); [experiments/dependency_memory/decision_tools/test_quality_ablation.py](../dependency_memory/decision_tools/test_quality_ablation.py); [experiments/dependency_memory/decision_tools/quality_audit.py](../dependency_memory/decision_tools/quality_audit.py).
+
+Protocol: [experiments/dependency_memory/decision_tools/QUALITY_ABLATION.md](../dependency_memory/decision_tools/QUALITY_ABLATION.md); [experiments/dependency_memory/decision_tools/QUALITY_ABLATION_CONTINUATION.md](../dependency_memory/decision_tools/QUALITY_ABLATION_CONTINUATION.md).
+
+Saved results: [experiments/dependency_memory/results/quality_objective_diagnostic_2026-11-08](../dependency_memory/results/quality_objective_diagnostic_2026-11-08).
+
 ## navigation-mcp-development
 
 **Direct MCP delivery of existing source-navigation policies** — 2026-11-08 · offline-complete

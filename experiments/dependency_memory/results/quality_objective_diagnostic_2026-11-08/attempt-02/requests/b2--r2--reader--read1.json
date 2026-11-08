@@ -1,0 +1,388 @@
+{
+  "id": "b2--r2--reader--read1",
+  "task_id": "b2",
+  "original_arm": "reader",
+  "historical_index_display_seconds": 1.199173,
+  "measured_index_seconds": 2.0002655000134837,
+  "disposition": "paired",
+  "arguments": {
+    "targets": [
+      "src/jinja2/utils.py:object_type_repr@165"
+    ],
+    "question": "Inspect the module context and singleton implementation near missing.",
+    "detail": "full",
+    "support": "auto",
+    "max_bytes": 20000,
+    "start_line": null
+  },
+  "roots": [
+    "src/jinja2/utils.py:object_type_repr@165"
+  ],
+  "event_index": 11,
+  "original_packet_sha256": "52b8d1749352e2f824857a5c10d4ed94dc3e094b6131765cb7b59261aac38d42",
+  "original_replay_identical": true,
+  "literal_command": "\"C:\\\\Users\\\\jense\\\\.cache\\\\codex-runtimes\\\\codex-primary-runtime\\\\dependencies\\\\native\\\\powershell\\\\pwsh.exe\" -Command \"& 'C:/Users/jense/AppData/Local/Temp/contextresearch-decision-tools-fresh-20261107/runtime/Scripts/python.exe' .context-tool/reader.py read 'src/jinja2/utils.py:object_type_repr@165' --question 'Inspect the module context and singleton implementation near missing.' --detail full --max-bytes 20000\"",
+  "state_before": {
+    "files": {},
+    "version": 1
+  },
+  "evaluation_order": [
+    "bundle",
+    "cost"
+  ],
+  "packets_identical": false,
+  "source_ranges_identical": false,
+  "quality_only_source_lines": 50,
+  "cost_only_source_lines": 0,
+  "selected_views_identical": false,
+  "pair": {
+    "bundle": {
+      "packet": {
+        "version": "decision-bundle-v1",
+        "command": "context",
+        "snapshot_sha256": "e88c63df17395bc5010c72858e1710b04f6e0284fdb3b09b27424b18e0924dfe",
+        "roots": [
+          "src/jinja2/utils.py:object_type_repr@165"
+        ],
+        "views": [
+          {
+            "symbol": "src/jinja2/utils.py:object_type_repr@165",
+            "role": "requested",
+            "view": "full"
+          },
+          {
+            "symbol": "tests/test_utils.py:TestHelpers.test_object_type_repr@107",
+            "role": "public_test",
+            "view": "full"
+          },
+          {
+            "symbol": "src/jinja2/runtime.py:DebugUndefined.__str__@1023",
+            "role": "caller",
+            "view": "full"
+          },
+          {
+            "symbol": "src/jinja2/runtime.py:Undefined._undefined_message@830",
+            "role": "caller",
+            "view": "full"
+          }
+        ],
+        "items": [
+          {
+            "path": "src/jinja2/runtime.py",
+            "start_line": 22,
+            "end_line": 22,
+            "source_sha256": "80393e1af76b8895ea82c19b1e0adc2933f4629eb33d7ce1ceb2290851f78c05",
+            "text": "from .utils import missing\n"
+          },
+          {
+            "path": "src/jinja2/runtime.py",
+            "start_line": 24,
+            "end_line": 24,
+            "source_sha256": "80393e1af76b8895ea82c19b1e0adc2933f4629eb33d7ce1ceb2290851f78c05",
+            "text": "from .utils import object_type_repr\n"
+          },
+          {
+            "path": "src/jinja2/runtime.py",
+            "start_line": 796,
+            "end_line": 796,
+            "source_sha256": "80393e1af76b8895ea82c19b1e0adc2933f4629eb33d7ce1ceb2290851f78c05",
+            "text": "class Undefined:\n"
+          },
+          {
+            "path": "src/jinja2/runtime.py",
+            "start_line": 830,
+            "end_line": 850,
+            "source_sha256": "80393e1af76b8895ea82c19b1e0adc2933f4629eb33d7ce1ceb2290851f78c05",
+            "text": "    @property\n    def _undefined_message(self) -> str:\n        \"\"\"Build a message about the undefined value based on how it was\n        accessed.\n        \"\"\"\n        if self._undefined_hint:\n            return self._undefined_hint\n\n        if self._undefined_obj is missing:\n            return f\"{self._undefined_name!r} is undefined\"\n\n        if not isinstance(self._undefined_name, str):\n            return (\n                f\"{object_type_repr(self._undefined_obj)} has no\"\n                f\" element {self._undefined_name!r}\"\n            )\n\n        return (\n            f\"{object_type_repr(self._undefined_obj)!r} has no\"\n            f\" attribute {self._undefined_name!r}\"\n        )\n"
+          },
+          {
+            "path": "src/jinja2/runtime.py",
+            "start_line": 1007,
+            "end_line": 1007,
+            "source_sha256": "80393e1af76b8895ea82c19b1e0adc2933f4629eb33d7ce1ceb2290851f78c05",
+            "text": "class DebugUndefined(Undefined):\n"
+          },
+          {
+            "path": "src/jinja2/runtime.py",
+            "start_line": 1023,
+            "end_line": 1036,
+            "source_sha256": "80393e1af76b8895ea82c19b1e0adc2933f4629eb33d7ce1ceb2290851f78c05",
+            "text": "    def __str__(self) -> str:\n        if self._undefined_hint:\n            message = f\"undefined value printed: {self._undefined_hint}\"\n\n        elif self._undefined_obj is missing:\n            message = self._undefined_name  # type: ignore\n\n        else:\n            message = (\n                f\"no such element: {object_type_repr(self._undefined_obj)}\"\n                f\"[{self._undefined_name!r}]\"\n            )\n\n        return f\"{{{{ {message} }}}}\"\n"
+          },
+          {
+            "path": "src/jinja2/utils.py",
+            "start_line": 5,
+            "end_line": 5,
+            "source_sha256": "54ac2daaebc819ce08e917890e7c16c1bfb97dfe263be4ac91965c256ee2a359",
+            "text": "import typing as t\n"
+          },
+          {
+            "path": "src/jinja2/utils.py",
+            "start_line": 165,
+            "end_line": 180,
+            "source_sha256": "54ac2daaebc819ce08e917890e7c16c1bfb97dfe263be4ac91965c256ee2a359",
+            "text": "def object_type_repr(obj: t.Any) -> str:\n    \"\"\"Returns the name of the object's type.  For some recognized\n    singletons the name of the object is returned instead. (For\n    example for `None` and `Ellipsis`).\n    \"\"\"\n    if obj is None:\n        return \"None\"\n    elif obj is Ellipsis:\n        return \"Ellipsis\"\n\n    cls = type(obj)\n\n    if cls.__module__ == \"builtins\":\n        return f\"{cls.__name__} object\"\n\n    return f\"{cls.__module__}.{cls.__name__} object\"\n"
+          },
+          {
+            "path": "tests/test_utils.py",
+            "start_line": 13,
+            "end_line": 13,
+            "source_sha256": "e36ace5695b196f5b00c5115924fcfc81576f039c962aa29e2f719252e5a6a19",
+            "text": "from jinja2.utils import object_type_repr\n"
+          },
+          {
+            "path": "tests/test_utils.py",
+            "start_line": 106,
+            "end_line": 115,
+            "source_sha256": "e36ace5695b196f5b00c5115924fcfc81576f039c962aa29e2f719252e5a6a19",
+            "text": "class TestHelpers:\n    def test_object_type_repr(self):\n        class X:\n            pass\n\n        assert object_type_repr(42) == \"int object\"\n        assert object_type_repr([]) == \"list object\"\n        assert object_type_repr(X()) == \"test_utils.X object\"\n        assert object_type_repr(None) == \"None\"\n        assert object_type_repr(Ellipsis) == \"Ellipsis\"\n"
+          }
+        ],
+        "deferred": [],
+        "budget_bytes": 20000,
+        "response_bytes": 4936,
+        "root_complete": true,
+        "support_complete": true,
+        "note": "Requested definitions are complete. Supporting slices may omit gaps. Static links and evidence scores are fallible. Read a deferred symbol directly for its full source.",
+        "unresolved": [
+          {
+            "symbol": "src/jinja2/utils.py:object_type_repr@165",
+            "references": [
+              {
+                "expression": "type",
+                "line": 175,
+                "reason": "not_statically_resolved"
+              }
+            ]
+          }
+        ],
+        "limits": {
+          "candidate_limit_hit": false,
+          "index_limit_hit": false,
+          "skipped_files": 0
+        }
+      },
+      "audit": {
+        "mode": "bundle",
+        "roots": [
+          "src/jinja2/utils.py:object_type_repr@165"
+        ],
+        "detail": "full",
+        "state_invalidated_files": [],
+        "known_source_lines": 0,
+        "snapshot_sha256": "e88c63df17395bc5010c72858e1710b04f6e0284fdb3b09b27424b18e0924dfe",
+        "quality_weight": 1800,
+        "optimizer_states": 63,
+        "support_selected": 3,
+        "root_complete": true,
+        "view": "full_roots_selected_support",
+        "support_selection_enabled": true,
+        "beam_width": 80,
+        "candidates": [
+          {
+            "id": "src/jinja2/utils.py:object_type_repr@165",
+            "role": "requested",
+            "priority": 1.5,
+            "available_views": [
+              "full"
+            ]
+          },
+          {
+            "id": "tests/test_utils.py:TestHelpers.test_object_type_repr@107",
+            "role": "public_test",
+            "priority": 0.8,
+            "available_views": [
+              "deferred",
+              "signature",
+              "full"
+            ]
+          },
+          {
+            "id": "src/jinja2/runtime.py:DebugUndefined.__str__@1023",
+            "role": "caller",
+            "priority": 0.5,
+            "available_views": [
+              "deferred",
+              "signature",
+              "outline",
+              "full"
+            ]
+          },
+          {
+            "id": "src/jinja2/runtime.py:Undefined._undefined_message@830",
+            "role": "caller",
+            "priority": 0.5,
+            "available_views": [
+              "deferred",
+              "signature",
+              "outline",
+              "full"
+            ]
+          }
+        ],
+        "selected_views": [
+          {
+            "symbol": "src/jinja2/utils.py:object_type_repr@165",
+            "role": "requested",
+            "view": "full"
+          },
+          {
+            "symbol": "tests/test_utils.py:TestHelpers.test_object_type_repr@107",
+            "role": "public_test",
+            "view": "full"
+          },
+          {
+            "symbol": "src/jinja2/runtime.py:DebugUndefined.__str__@1023",
+            "role": "caller",
+            "view": "full"
+          },
+          {
+            "symbol": "src/jinja2/runtime.py:Undefined._undefined_message@830",
+            "role": "caller",
+            "view": "full"
+          }
+        ],
+        "selected_public_tests": 1,
+        "objective": 4936.0,
+        "predicted_future_bytes": 0.0,
+        "uncovered_evidence_score": 0.0,
+        "candidate_limit_hit": false
+      },
+      "seconds": 0.04763899999670684,
+      "verified_archive_lines": 67
+    },
+    "cost": {
+      "packet": {
+        "version": "decision-bundle-v1",
+        "command": "context",
+        "snapshot_sha256": "e88c63df17395bc5010c72858e1710b04f6e0284fdb3b09b27424b18e0924dfe",
+        "roots": [
+          "src/jinja2/utils.py:object_type_repr@165"
+        ],
+        "views": [
+          {
+            "symbol": "src/jinja2/utils.py:object_type_repr@165",
+            "role": "requested",
+            "view": "full"
+          }
+        ],
+        "items": [
+          {
+            "path": "src/jinja2/utils.py",
+            "start_line": 5,
+            "end_line": 5,
+            "source_sha256": "54ac2daaebc819ce08e917890e7c16c1bfb97dfe263be4ac91965c256ee2a359",
+            "text": "import typing as t\n"
+          },
+          {
+            "path": "src/jinja2/utils.py",
+            "start_line": 165,
+            "end_line": 180,
+            "source_sha256": "54ac2daaebc819ce08e917890e7c16c1bfb97dfe263be4ac91965c256ee2a359",
+            "text": "def object_type_repr(obj: t.Any) -> str:\n    \"\"\"Returns the name of the object's type.  For some recognized\n    singletons the name of the object is returned instead. (For\n    example for `None` and `Ellipsis`).\n    \"\"\"\n    if obj is None:\n        return \"None\"\n    elif obj is Ellipsis:\n        return \"Ellipsis\"\n\n    cls = type(obj)\n\n    if cls.__module__ == \"builtins\":\n        return f\"{cls.__name__} object\"\n\n    return f\"{cls.__module__}.{cls.__name__} object\"\n"
+          }
+        ],
+        "deferred": [
+          "tests/test_utils.py:TestHelpers.test_object_type_repr@107",
+          "src/jinja2/runtime.py:DebugUndefined.__str__@1023",
+          "src/jinja2/runtime.py:Undefined._undefined_message@830"
+        ],
+        "budget_bytes": 20000,
+        "response_bytes": 1807,
+        "root_complete": true,
+        "support_complete": false,
+        "note": "Requested definitions are complete. Supporting slices may omit gaps. Static links and evidence scores are fallible. Read a deferred symbol directly for its full source.",
+        "unresolved": [
+          {
+            "symbol": "src/jinja2/utils.py:object_type_repr@165",
+            "references": [
+              {
+                "expression": "type",
+                "line": 175,
+                "reason": "not_statically_resolved"
+              }
+            ]
+          }
+        ],
+        "limits": {
+          "candidate_limit_hit": false,
+          "index_limit_hit": false,
+          "skipped_files": 0
+        }
+      },
+      "audit": {
+        "mode": "cost",
+        "roots": [
+          "src/jinja2/utils.py:object_type_repr@165"
+        ],
+        "detail": "full",
+        "state_invalidated_files": [],
+        "known_source_lines": 0,
+        "snapshot_sha256": "e88c63df17395bc5010c72858e1710b04f6e0284fdb3b09b27424b18e0924dfe",
+        "quality_weight": 0,
+        "optimizer_states": 63,
+        "support_selected": 0,
+        "root_complete": true,
+        "view": "full_roots_selected_support",
+        "support_selection_enabled": true,
+        "beam_width": 80,
+        "candidates": [
+          {
+            "id": "src/jinja2/utils.py:object_type_repr@165",
+            "role": "requested",
+            "priority": 1.5,
+            "available_views": [
+              "full"
+            ]
+          },
+          {
+            "id": "tests/test_utils.py:TestHelpers.test_object_type_repr@107",
+            "role": "public_test",
+            "priority": 0.8,
+            "available_views": [
+              "deferred",
+              "signature",
+              "full"
+            ]
+          },
+          {
+            "id": "src/jinja2/runtime.py:DebugUndefined.__str__@1023",
+            "role": "caller",
+            "priority": 0.5,
+            "available_views": [
+              "deferred",
+              "signature",
+              "outline",
+              "full"
+            ]
+          },
+          {
+            "id": "src/jinja2/runtime.py:Undefined._undefined_message@830",
+            "role": "caller",
+            "priority": 0.5,
+            "available_views": [
+              "deferred",
+              "signature",
+              "outline",
+              "full"
+            ]
+          }
+        ],
+        "selected_views": [
+          {
+            "symbol": "src/jinja2/utils.py:object_type_repr@165",
+            "role": "requested",
+            "view": "full"
+          }
+        ],
+        "selected_public_tests": 0,
+        "objective": 2544.7,
+        "predicted_future_bytes": 737.7,
+        "uncovered_evidence_score": 2.34,
+        "candidate_limit_hit": false
+      },
+      "seconds": 0.04894000000786036,
+      "verified_archive_lines": 17
+    }
+  }
+}

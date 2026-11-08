@@ -1,0 +1,366 @@
+{
+  "id": "b4--r1--bundle--read1",
+  "task_id": "b4",
+  "original_arm": "bundle",
+  "disposition": "paired",
+  "arguments": {
+    "targets": [
+      "src/attr/validators.py:disabled@72"
+    ],
+    "question": "How does the disabled context save and restore validator state, especially under nesting and exceptions?",
+    "detail": "full",
+    "support": "auto",
+    "max_bytes": 12000,
+    "start_line": null
+  },
+  "roots": [
+    "src/attr/validators.py:disabled@72"
+  ],
+  "event_index": 9,
+  "original_packet_sha256": "ef94080e94b64a69d1d5f770f57449d14e32a8fb54a6e8edb717324dd2cea621",
+  "original_replay_identical": true,
+  "literal_command": "\"C:\\\\Users\\\\jense\\\\.cache\\\\codex-runtimes\\\\codex-primary-runtime\\\\dependencies\\\\native\\\\powershell\\\\pwsh.exe\" -Command \"& 'C:/Users/jense/AppData/Local/Temp/contextresearch-decision-tools-fresh-20261107/runtime/Scripts/python.exe' .context-tool/reader.py read 'src/attr/validators.py:disabled@72' --question 'How does the disabled context save and restore validator state, especially under nesting and exceptions?' --detail full\"",
+  "state_before": {
+    "files": {},
+    "version": 1
+  },
+  "evaluation_order": [
+    "cost",
+    "bundle"
+  ],
+  "packets_identical": false,
+  "source_ranges_identical": false,
+  "quality_only_source_lines": 41,
+  "cost_only_source_lines": 0,
+  "selected_views_identical": false,
+  "pair": {
+    "cost": {
+      "packet": {
+        "version": "decision-bundle-v1",
+        "command": "context",
+        "snapshot_sha256": "1b3b160108acec1e8589279314f424890443c629f3587f81f1a048f2e250383b",
+        "roots": [
+          "src/attr/validators.py:disabled@72"
+        ],
+        "views": [
+          {
+            "symbol": "src/attr/validators.py:disabled@72",
+            "role": "requested",
+            "view": "full"
+          }
+        ],
+        "items": [
+          {
+            "path": "src/attr/validators.py",
+            "start_line": 10,
+            "end_line": 10,
+            "source_sha256": "d419d8193b98bd2b9c1842388eef913cd26d795cc6d1995f5a92625a84851d0f",
+            "text": "from contextlib import contextmanager\n"
+          },
+          {
+            "path": "src/attr/validators.py",
+            "start_line": 13,
+            "end_line": 13,
+            "source_sha256": "d419d8193b98bd2b9c1842388eef913cd26d795cc6d1995f5a92625a84851d0f",
+            "text": "from ._config import get_run_validators, set_run_validators\n"
+          },
+          {
+            "path": "src/attr/validators.py",
+            "start_line": 72,
+            "end_line": 87,
+            "source_sha256": "d419d8193b98bd2b9c1842388eef913cd26d795cc6d1995f5a92625a84851d0f",
+            "text": "@contextmanager\ndef disabled():\n    \"\"\"\n    Context manager that disables running validators within its context.\n\n    .. warning::\n\n        This context manager is not thread-safe!\n\n    .. versionadded:: 21.3.0\n    \"\"\"\n    set_run_validators(False)\n    try:\n        yield\n    finally:\n        set_run_validators(True)\n"
+          }
+        ],
+        "deferred": [
+          "tests/test_validators.py:TestDisableValidators.test_disabled_ctx@75",
+          "tests/test_validators.py:TestDisableValidators.test_disabled_ctx_with_errors@87",
+          "src/attr/_config.py:set_run_validators@8"
+        ],
+        "budget_bytes": 12000,
+        "response_bytes": 1769,
+        "root_complete": true,
+        "support_complete": false,
+        "note": "Requested definitions are complete. Supporting slices may omit gaps. Static links and evidence scores are fallible. Read a deferred symbol directly for its full source.",
+        "unresolved": [],
+        "limits": {
+          "candidate_limit_hit": false,
+          "index_limit_hit": false,
+          "skipped_files": 0
+        }
+      },
+      "audit": {
+        "mode": "cost",
+        "roots": [
+          "src/attr/validators.py:disabled@72"
+        ],
+        "detail": "full",
+        "state_invalidated_files": [],
+        "known_source_lines": 0,
+        "snapshot_sha256": "1b3b160108acec1e8589279314f424890443c629f3587f81f1a048f2e250383b",
+        "quality_weight": 0,
+        "optimizer_states": 84,
+        "support_selected": 0,
+        "root_complete": true,
+        "view": "full_roots_selected_support",
+        "support_selection_enabled": true,
+        "beam_width": 80,
+        "candidates": [
+          {
+            "id": "src/attr/validators.py:disabled@72",
+            "role": "requested",
+            "priority": 1.5,
+            "available_views": [
+              "full"
+            ]
+          },
+          {
+            "id": "tests/test_validators.py:TestDisableValidators.test_disabled_ctx@75",
+            "role": "public_test",
+            "priority": 1.04,
+            "available_views": [
+              "deferred",
+              "signature",
+              "outline",
+              "full"
+            ]
+          },
+          {
+            "id": "tests/test_validators.py:TestDisableValidators.test_disabled_ctx_with_errors@87",
+            "role": "public_test",
+            "priority": 0.92,
+            "available_views": [
+              "deferred",
+              "signature",
+              "outline",
+              "full"
+            ]
+          },
+          {
+            "id": "src/attr/_config.py:set_run_validators@8",
+            "role": "callee",
+            "priority": 0.77,
+            "available_views": [
+              "deferred",
+              "signature",
+              "outline",
+              "full"
+            ]
+          }
+        ],
+        "selected_views": [
+          {
+            "symbol": "src/attr/validators.py:disabled@72",
+            "role": "requested",
+            "view": "full"
+          }
+        ],
+        "selected_public_tests": 0,
+        "objective": 2780.4300000000003,
+        "predicted_future_bytes": 1011.4300000000001,
+        "uncovered_evidence_score": 3.549,
+        "candidate_limit_hit": false
+      },
+      "seconds": 0.036289100011345,
+      "verified_archive_lines": 18
+    },
+    "bundle": {
+      "packet": {
+        "version": "decision-bundle-v1",
+        "command": "context",
+        "snapshot_sha256": "1b3b160108acec1e8589279314f424890443c629f3587f81f1a048f2e250383b",
+        "roots": [
+          "src/attr/validators.py:disabled@72"
+        ],
+        "views": [
+          {
+            "symbol": "src/attr/validators.py:disabled@72",
+            "role": "requested",
+            "view": "full"
+          },
+          {
+            "symbol": "tests/test_validators.py:TestDisableValidators.test_disabled_ctx@75",
+            "role": "public_test",
+            "view": "full"
+          },
+          {
+            "symbol": "tests/test_validators.py:TestDisableValidators.test_disabled_ctx_with_errors@87",
+            "role": "public_test",
+            "view": "full"
+          },
+          {
+            "symbol": "src/attr/_config.py:set_run_validators@8",
+            "role": "callee",
+            "view": "full"
+          }
+        ],
+        "items": [
+          {
+            "path": "src/attr/_config.py",
+            "start_line": 8,
+            "end_line": 20,
+            "source_sha256": "746ab7c51e9f819105e9406dfcbd13f9e507201e22e37911987d0fdbcb09570f",
+            "text": "def set_run_validators(run):\n    \"\"\"\n    Set whether or not validators are run.  By default, they are run.\n\n    .. deprecated:: 21.3.0 It will not be removed, but it also will not be\n        moved to new ``attrs`` namespace. Use `attrs.validators.set_disabled()`\n        instead.\n    \"\"\"\n    if not isinstance(run, bool):\n        msg = \"'run' must be bool.\"\n        raise TypeError(msg)\n    global _run_validators\n    _run_validators = run\n"
+          },
+          {
+            "path": "src/attr/validators.py",
+            "start_line": 10,
+            "end_line": 10,
+            "source_sha256": "d419d8193b98bd2b9c1842388eef913cd26d795cc6d1995f5a92625a84851d0f",
+            "text": "from contextlib import contextmanager\n"
+          },
+          {
+            "path": "src/attr/validators.py",
+            "start_line": 13,
+            "end_line": 13,
+            "source_sha256": "d419d8193b98bd2b9c1842388eef913cd26d795cc6d1995f5a92625a84851d0f",
+            "text": "from ._config import get_run_validators, set_run_validators\n"
+          },
+          {
+            "path": "src/attr/validators.py",
+            "start_line": 72,
+            "end_line": 87,
+            "source_sha256": "d419d8193b98bd2b9c1842388eef913cd26d795cc6d1995f5a92625a84851d0f",
+            "text": "@contextmanager\ndef disabled():\n    \"\"\"\n    Context manager that disables running validators within its context.\n\n    .. warning::\n\n        This context manager is not thread-safe!\n\n    .. versionadded:: 21.3.0\n    \"\"\"\n    set_run_validators(False)\n    try:\n        yield\n    finally:\n        set_run_validators(True)\n"
+          },
+          {
+            "path": "tests/test_validators.py",
+            "start_line": 9,
+            "end_line": 9,
+            "source_sha256": "38a0acf953517b194d249b07a185a689d7e9db7a92c9a9f759531a0f39bf277c",
+            "text": "import pytest\n"
+          },
+          {
+            "path": "tests/test_validators.py",
+            "start_line": 13,
+            "end_line": 14,
+            "source_sha256": "38a0acf953517b194d249b07a185a689d7e9db7a92c9a9f759531a0f39bf277c",
+            "text": "from attr import _config, fields, has\nfrom attr import validators as validator_module\n"
+          },
+          {
+            "path": "tests/test_validators.py",
+            "start_line": 38,
+            "end_line": 39,
+            "source_sha256": "38a0acf953517b194d249b07a185a689d7e9db7a92c9a9f759531a0f39bf277c",
+            "text": "class TestDisableValidators:\n    @pytest.fixture(autouse=True)\n"
+          },
+          {
+            "path": "tests/test_validators.py",
+            "start_line": 75,
+            "end_line": 85,
+            "source_sha256": "38a0acf953517b194d249b07a185a689d7e9db7a92c9a9f759531a0f39bf277c",
+            "text": "    def test_disabled_ctx(self):\n        \"\"\"\n        The `disabled` context manager disables running validators,\n        but only within its context.\n        \"\"\"\n        assert _config._run_validators is True\n\n        with validator_module.disabled():\n            assert _config._run_validators is False\n\n        assert _config._run_validators is True\n"
+          },
+          {
+            "path": "tests/test_validators.py",
+            "start_line": 87,
+            "end_line": 98,
+            "source_sha256": "38a0acf953517b194d249b07a185a689d7e9db7a92c9a9f759531a0f39bf277c",
+            "text": "    def test_disabled_ctx_with_errors(self):\n        \"\"\"\n        Running validators is re-enabled even if an error is raised.\n        \"\"\"\n        assert _config._run_validators is True\n\n        with pytest.raises(ValueError), validator_module.disabled():\n            assert _config._run_validators is False\n\n            raise ValueError(\"haha!\")\n\n        assert _config._run_validators is True\n"
+          }
+        ],
+        "deferred": [],
+        "budget_bytes": 12000,
+        "response_bytes": 4260,
+        "root_complete": true,
+        "support_complete": true,
+        "note": "Requested definitions are complete. Supporting slices may omit gaps. Static links and evidence scores are fallible. Read a deferred symbol directly for its full source.",
+        "unresolved": [],
+        "limits": {
+          "candidate_limit_hit": false,
+          "index_limit_hit": false,
+          "skipped_files": 0
+        }
+      },
+      "audit": {
+        "mode": "bundle",
+        "roots": [
+          "src/attr/validators.py:disabled@72"
+        ],
+        "detail": "full",
+        "state_invalidated_files": [],
+        "known_source_lines": 0,
+        "snapshot_sha256": "1b3b160108acec1e8589279314f424890443c629f3587f81f1a048f2e250383b",
+        "quality_weight": 1800,
+        "optimizer_states": 84,
+        "support_selected": 3,
+        "root_complete": true,
+        "view": "full_roots_selected_support",
+        "support_selection_enabled": true,
+        "beam_width": 80,
+        "candidates": [
+          {
+            "id": "src/attr/validators.py:disabled@72",
+            "role": "requested",
+            "priority": 1.5,
+            "available_views": [
+              "full"
+            ]
+          },
+          {
+            "id": "tests/test_validators.py:TestDisableValidators.test_disabled_ctx@75",
+            "role": "public_test",
+            "priority": 1.04,
+            "available_views": [
+              "deferred",
+              "signature",
+              "outline",
+              "full"
+            ]
+          },
+          {
+            "id": "tests/test_validators.py:TestDisableValidators.test_disabled_ctx_with_errors@87",
+            "role": "public_test",
+            "priority": 0.92,
+            "available_views": [
+              "deferred",
+              "signature",
+              "outline",
+              "full"
+            ]
+          },
+          {
+            "id": "src/attr/_config.py:set_run_validators@8",
+            "role": "callee",
+            "priority": 0.77,
+            "available_views": [
+              "deferred",
+              "signature",
+              "outline",
+              "full"
+            ]
+          }
+        ],
+        "selected_views": [
+          {
+            "symbol": "src/attr/validators.py:disabled@72",
+            "role": "requested",
+            "view": "full"
+          },
+          {
+            "symbol": "tests/test_validators.py:TestDisableValidators.test_disabled_ctx@75",
+            "role": "public_test",
+            "view": "full"
+          },
+          {
+            "symbol": "tests/test_validators.py:TestDisableValidators.test_disabled_ctx_with_errors@87",
+            "role": "public_test",
+            "view": "full"
+          },
+          {
+            "symbol": "src/attr/_config.py:set_run_validators@8",
+            "role": "callee",
+            "view": "full"
+          }
+        ],
+        "selected_public_tests": 2,
+        "objective": 4260.0,
+        "predicted_future_bytes": 0.0,
+        "uncovered_evidence_score": 0.0,
+        "candidate_limit_hit": false
+      },
+      "seconds": 0.04352780000772327,
+      "verified_archive_lines": 59
+    }
+  }
+}

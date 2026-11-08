@@ -9,9 +9,9 @@ contracts remain authoritative. Summaries describe the dated study scope.
 
 **One authored required-use native MCP repair smoke** — 2026-11-08 · prepared
 
-One authored identity is prepared with concurrent native access checks and base/reference controls. Public base passes 3 cases; augmented base fails 6 of 19; reference passes all 19. No model admission before the frozen executable contract and current verification gates.
+One authored identity is frozen with 2209 bindings and current validation. Automatic approval review rejected the launch before process creation for repository-code egress; exact payload approval is pending. Zero model admissions.
 
-**Limits:** Required use and an authored fixture; no voluntary-adoption, reader/native comparison, isolated quality-term effect or practical-gain estimate. One 300-second native subscription episode is proposed; provider revision, sampling seed and subscription debit remain unknown.
+**Limits:** Required use and an authored fixture; no voluntary-adoption, reader/native comparison, isolated quality-term effect or practical-gain estimate. The 300-second native subscription run awaits explicit egress approval. Provider revision, seed and subscription debit remain unknown.
 
 Read first: [experiments/dependency_memory/navigation_mcp_smoke/README.md](../dependency_memory/navigation_mcp_smoke/README.md); [experiments/dependency_memory/results/navigation_mcp_smoke_2026-11-08/README.md](../dependency_memory/results/navigation_mcp_smoke_2026-11-08/README.md).
 

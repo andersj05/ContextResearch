@@ -1,0 +1,440 @@
+{
+  "id": "b8--r1--reader--read1",
+  "task_id": "b8",
+  "original_arm": "reader",
+  "historical_index_display_seconds": 0.655808,
+  "measured_index_seconds": 1.2701403999817558,
+  "disposition": "paired",
+  "arguments": {
+    "targets": [
+      "tomlkit/container.py:OutOfOrderTableProxy.__setitem__@1248"
+    ],
+    "question": "How does replacing nested out-of-order values update backing container indices and preserve sibling fragments?",
+    "detail": "full",
+    "support": "auto",
+    "max_bytes": 12000,
+    "start_line": null
+  },
+  "roots": [
+    "tomlkit/container.py:OutOfOrderTableProxy.__setitem__@1248"
+  ],
+  "event_index": 11,
+  "original_packet_sha256": "60fd9a218bbd62b2bc88bad83fc363297cf26d086b0a8344c76483b9d42bf477",
+  "original_replay_identical": true,
+  "literal_command": "\"C:\\\\Users\\\\jense\\\\.cache\\\\codex-runtimes\\\\codex-primary-runtime\\\\dependencies\\\\native\\\\powershell\\\\pwsh.exe\" -Command \" & 'C:/Users/jense/AppData/Local/Temp/contextresearch-decision-tools-fresh-20261107/runtime/Scripts/python.exe' .context-tool/reader.py read 'tomlkit/container.py:OutOfOrderTableProxy.__setitem__@1248' --question 'How does replacing nested out-of-order values update backing container indices and preserve sibling fragments?' --detail full\"",
+  "state_before": {
+    "files": {},
+    "version": 1
+  },
+  "evaluation_order": [
+    "bundle",
+    "cost"
+  ],
+  "packets_identical": false,
+  "source_ranges_identical": false,
+  "quality_only_source_lines": 51,
+  "cost_only_source_lines": 0,
+  "selected_views_identical": false,
+  "pair": {
+    "bundle": {
+      "packet": {
+        "version": "decision-bundle-v1",
+        "command": "context",
+        "snapshot_sha256": "4e68751f7d91868d69ca951310478cc04266edbd0096e4619312f0d8f2ed9cdd",
+        "roots": [
+          "tomlkit/container.py:OutOfOrderTableProxy.__setitem__@1248"
+        ],
+        "views": [
+          {
+            "symbol": "tomlkit/container.py:OutOfOrderTableProxy.__setitem__@1248",
+            "role": "requested",
+            "view": "full"
+          },
+          {
+            "symbol": "tomlkit/container.py:OutOfOrderTableProxy._remove_table@1299",
+            "role": "callee",
+            "view": "full"
+          },
+          {
+            "symbol": "tomlkit/items.py:Key@379",
+            "role": "callee",
+            "view": "full"
+          }
+        ],
+        "items": [
+          {
+            "path": "tomlkit/container.py",
+            "start_line": 8,
+            "end_line": 8,
+            "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+            "text": "from typing import Any\n"
+          },
+          {
+            "path": "tomlkit/container.py",
+            "start_line": 20,
+            "end_line": 20,
+            "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+            "text": "from tomlkit.items import AoT\n"
+          },
+          {
+            "path": "tomlkit/container.py",
+            "start_line": 23,
+            "end_line": 23,
+            "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+            "text": "from tomlkit.items import Key\n"
+          },
+          {
+            "path": "tomlkit/container.py",
+            "start_line": 25,
+            "end_line": 26,
+            "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+            "text": "from tomlkit.items import SingleKey\nfrom tomlkit.items import Table\n"
+          },
+          {
+            "path": "tomlkit/container.py",
+            "start_line": 1131,
+            "end_line": 1132,
+            "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+            "text": "class OutOfOrderTableProxy(_CustomDict):  # type: ignore[type-arg]\n    @staticmethod\n"
+          },
+          {
+            "path": "tomlkit/container.py",
+            "start_line": 1248,
+            "end_line": 1297,
+            "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+            "text": "    def __setitem__(self, key: Key | str, value: Any) -> None:\n        from .items import item as _item_fn\n\n        def _is_table_or_aot(it: Any) -> bool:\n            return isinstance(_item_fn(it), (Table, AoT))\n\n        _key: Key = key if isinstance(key, Key) else SingleKey(key)\n\n        if _key in self._tables_map:\n            # Overwrite the first table and remove others\n            map_indices = self._tables_map[_key]\n            while len(map_indices) > 1:\n                table = self._tables[map_indices.pop()]\n                self._remove_table(table)\n            old_value = self._tables[map_indices[0]][key]\n            if _is_table_or_aot(old_value) and not _is_table_or_aot(value):\n                # Remove the entry from the map and set value again.\n                del self._tables[map_indices[0]][key]\n                del self._tables_map[_key]\n                self[key] = value\n                return\n            self._tables[map_indices[0]][key] = value\n        elif self._tables:\n            if not _is_table_or_aot(value):  # if the value is a plain value\n                for table in self._tables:\n                    # find the first table that allows plain values\n                    if any(not _is_table_or_aot(v) for _, v in table.items()):\n                        table[key] = value\n                        break\n                else:\n                    # No part holds a plain value yet, so the chosen part must\n                    # start rendering its own ``[key]`` header. Prefer a part\n                    # that is not a super table (it already renders that header):\n                    # turning a header-less super part concrete here would emit a\n                    # second, duplicate header next to an existing concrete part\n                    # and produce TOML that no longer parses.\n                    for table in self._tables:\n                        if not table.is_super_table():\n                            table[key] = value\n                            break\n                    else:\n                        self._tables[0][key] = value\n            else:\n                self._tables[0][key] = value\n        else:\n            self._container[key] = value\n\n        self._internal_container[key] = value\n        if key is not None:\n            dict.__setitem__(self, key, value)\n"
+          },
+          {
+            "path": "tomlkit/container.py",
+            "start_line": 1299,
+            "end_line": 1305,
+            "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+            "text": "    def _remove_table(self, table: Table) -> None:\n        \"\"\"Remove table from the parent container\"\"\"\n        self._tables.remove(table)\n        for idx, body_item in enumerate(self._container._body):\n            if body_item[1] is table:\n                self._container._remove_at(idx)\n                break\n"
+          },
+          {
+            "path": "tomlkit/items.py",
+            "start_line": 3,
+            "end_line": 3,
+            "source_sha256": "434e1d1cf2ccee906015062e216c268820dea5734c8153e7980dde3cb170a409",
+            "text": "import abc\n"
+          },
+          {
+            "path": "tomlkit/items.py",
+            "start_line": 12,
+            "end_line": 12,
+            "source_sha256": "434e1d1cf2ccee906015062e216c268820dea5734c8153e7980dde3cb170a409",
+            "text": "from collections.abc import Iterator\n"
+          },
+          {
+            "path": "tomlkit/items.py",
+            "start_line": 379,
+            "end_line": 420,
+            "source_sha256": "434e1d1cf2ccee906015062e216c268820dea5734c8153e7980dde3cb170a409",
+            "text": "class Key(abc.ABC):\n    \"\"\"Base class for a key\"\"\"\n\n    sep: str\n    _original: str\n    _keys: list[SingleKey]\n    _dotted: bool\n    key: str\n\n    @abc.abstractmethod\n    def __hash__(self) -> int:\n        pass\n\n    @abc.abstractmethod\n    def __eq__(self, __o: object) -> bool:\n        pass\n\n    def is_dotted(self) -> bool:\n        \"\"\"If the key is followed by other keys\"\"\"\n        return self._dotted\n\n    def __iter__(self) -> Iterator[SingleKey]:\n        return iter(self._keys)\n\n    def concat(self, other: Key) -> DottedKey:\n        \"\"\"Concatenate keys into a dotted key\"\"\"\n        keys = self._keys + other._keys\n        return DottedKey(keys, sep=self.sep)\n\n    def is_multi(self) -> bool:\n        \"\"\"Check if the key contains multiple keys\"\"\"\n        return len(self._keys) > 1\n\n    def as_string(self) -> str:\n        \"\"\"The TOML representation\"\"\"\n        return self._original\n\n    def __str__(self) -> str:\n        return self.as_string()\n\n    def __repr__(self) -> str:\n        return f\"<Key {self.as_string()}>\"\n"
+          }
+        ],
+        "deferred": [
+          "tomlkit/items.py:SingleKey@423"
+        ],
+        "budget_bytes": 12000,
+        "response_bytes": 6941,
+        "root_complete": true,
+        "support_complete": false,
+        "note": "Requested definitions are complete. Supporting slices may omit gaps. Static links and evidence scores are fallible. Read a deferred symbol directly for its full source.",
+        "unresolved": [
+          {
+            "symbol": "tomlkit/container.py:OutOfOrderTableProxy.__setitem__@1248",
+            "references": [
+              {
+                "expression": "isinstance",
+                "line": 1254,
+                "reason": "not_statically_resolved"
+              },
+              {
+                "expression": "len",
+                "line": 1259,
+                "reason": "not_statically_resolved"
+              },
+              {
+                "expression": "map_indices.pop",
+                "line": 1260,
+                "reason": "not_statically_resolved"
+              },
+              {
+                "expression": "any",
+                "line": 1274,
+                "reason": "not_statically_resolved"
+              }
+            ]
+          }
+        ],
+        "limits": {
+          "candidate_limit_hit": false,
+          "index_limit_hit": false,
+          "skipped_files": 0
+        }
+      },
+      "audit": {
+        "mode": "bundle",
+        "roots": [
+          "tomlkit/container.py:OutOfOrderTableProxy.__setitem__@1248"
+        ],
+        "detail": "full",
+        "state_invalidated_files": [],
+        "known_source_lines": 0,
+        "snapshot_sha256": "4e68751f7d91868d69ca951310478cc04266edbd0096e4619312f0d8f2ed9cdd",
+        "quality_weight": 1800,
+        "optimizer_states": 84,
+        "support_selected": 2,
+        "root_complete": true,
+        "view": "full_roots_selected_support",
+        "support_selection_enabled": true,
+        "beam_width": 80,
+        "candidates": [
+          {
+            "id": "tomlkit/container.py:OutOfOrderTableProxy.__setitem__@1248",
+            "role": "requested",
+            "priority": 1.5,
+            "available_views": [
+              "full"
+            ]
+          },
+          {
+            "id": "tomlkit/container.py:OutOfOrderTableProxy._remove_table@1299",
+            "role": "callee",
+            "priority": 1.01,
+            "available_views": [
+              "deferred",
+              "signature",
+              "outline",
+              "full"
+            ]
+          },
+          {
+            "id": "tomlkit/items.py:Key@379",
+            "role": "callee",
+            "priority": 0.65,
+            "available_views": [
+              "deferred",
+              "signature",
+              "outline",
+              "full"
+            ]
+          },
+          {
+            "id": "tomlkit/items.py:SingleKey@423",
+            "role": "callee",
+            "priority": 0.65,
+            "available_views": [
+              "deferred",
+              "signature",
+              "focus",
+              "full"
+            ]
+          }
+        ],
+        "selected_views": [
+          {
+            "symbol": "tomlkit/container.py:OutOfOrderTableProxy.__setitem__@1248",
+            "role": "requested",
+            "view": "full"
+          },
+          {
+            "symbol": "tomlkit/container.py:OutOfOrderTableProxy._remove_table@1299",
+            "role": "callee",
+            "view": "full"
+          },
+          {
+            "symbol": "tomlkit/items.py:Key@379",
+            "role": "callee",
+            "view": "full"
+          }
+        ],
+        "selected_public_tests": 0,
+        "objective": 9027.5,
+        "predicted_future_bytes": 565.5,
+        "uncovered_evidence_score": 0.845,
+        "candidate_limit_hit": false
+      },
+      "seconds": 0.04548120000981726,
+      "verified_archive_lines": 108
+    },
+    "cost": {
+      "packet": {
+        "version": "decision-bundle-v1",
+        "command": "context",
+        "snapshot_sha256": "4e68751f7d91868d69ca951310478cc04266edbd0096e4619312f0d8f2ed9cdd",
+        "roots": [
+          "tomlkit/container.py:OutOfOrderTableProxy.__setitem__@1248"
+        ],
+        "views": [
+          {
+            "symbol": "tomlkit/container.py:OutOfOrderTableProxy.__setitem__@1248",
+            "role": "requested",
+            "view": "full"
+          }
+        ],
+        "items": [
+          {
+            "path": "tomlkit/container.py",
+            "start_line": 8,
+            "end_line": 8,
+            "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+            "text": "from typing import Any\n"
+          },
+          {
+            "path": "tomlkit/container.py",
+            "start_line": 20,
+            "end_line": 20,
+            "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+            "text": "from tomlkit.items import AoT\n"
+          },
+          {
+            "path": "tomlkit/container.py",
+            "start_line": 23,
+            "end_line": 23,
+            "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+            "text": "from tomlkit.items import Key\n"
+          },
+          {
+            "path": "tomlkit/container.py",
+            "start_line": 25,
+            "end_line": 26,
+            "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+            "text": "from tomlkit.items import SingleKey\nfrom tomlkit.items import Table\n"
+          },
+          {
+            "path": "tomlkit/container.py",
+            "start_line": 1131,
+            "end_line": 1132,
+            "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+            "text": "class OutOfOrderTableProxy(_CustomDict):  # type: ignore[type-arg]\n    @staticmethod\n"
+          },
+          {
+            "path": "tomlkit/container.py",
+            "start_line": 1248,
+            "end_line": 1297,
+            "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+            "text": "    def __setitem__(self, key: Key | str, value: Any) -> None:\n        from .items import item as _item_fn\n\n        def _is_table_or_aot(it: Any) -> bool:\n            return isinstance(_item_fn(it), (Table, AoT))\n\n        _key: Key = key if isinstance(key, Key) else SingleKey(key)\n\n        if _key in self._tables_map:\n            # Overwrite the first table and remove others\n            map_indices = self._tables_map[_key]\n            while len(map_indices) > 1:\n                table = self._tables[map_indices.pop()]\n                self._remove_table(table)\n            old_value = self._tables[map_indices[0]][key]\n            if _is_table_or_aot(old_value) and not _is_table_or_aot(value):\n                # Remove the entry from the map and set value again.\n                del self._tables[map_indices[0]][key]\n                del self._tables_map[_key]\n                self[key] = value\n                return\n            self._tables[map_indices[0]][key] = value\n        elif self._tables:\n            if not _is_table_or_aot(value):  # if the value is a plain value\n                for table in self._tables:\n                    # find the first table that allows plain values\n                    if any(not _is_table_or_aot(v) for _, v in table.items()):\n                        table[key] = value\n                        break\n                else:\n                    # No part holds a plain value yet, so the chosen part must\n                    # start rendering its own ``[key]`` header. Prefer a part\n                    # that is not a super table (it already renders that header):\n                    # turning a header-less super part concrete here would emit a\n                    # second, duplicate header next to an existing concrete part\n                    # and produce TOML that no longer parses.\n                    for table in self._tables:\n                        if not table.is_super_table():\n                            table[key] = value\n                            break\n                    else:\n                        self._tables[0][key] = value\n            else:\n                self._tables[0][key] = value\n        else:\n            self._container[key] = value\n\n        self._internal_container[key] = value\n        if key is not None:\n            dict.__setitem__(self, key, value)\n"
+          }
+        ],
+        "deferred": [
+          "tomlkit/container.py:OutOfOrderTableProxy._remove_table@1299",
+          "tomlkit/items.py:Key@379",
+          "tomlkit/items.py:SingleKey@423"
+        ],
+        "budget_bytes": 12000,
+        "response_bytes": 4771,
+        "root_complete": true,
+        "support_complete": false,
+        "note": "Requested definitions are complete. Supporting slices may omit gaps. Static links and evidence scores are fallible. Read a deferred symbol directly for its full source.",
+        "unresolved": [
+          {
+            "symbol": "tomlkit/container.py:OutOfOrderTableProxy.__setitem__@1248",
+            "references": [
+              {
+                "expression": "isinstance",
+                "line": 1254,
+                "reason": "not_statically_resolved"
+              },
+              {
+                "expression": "len",
+                "line": 1259,
+                "reason": "not_statically_resolved"
+              },
+              {
+                "expression": "map_indices.pop",
+                "line": 1260,
+                "reason": "not_statically_resolved"
+              },
+              {
+                "expression": "any",
+                "line": 1274,
+                "reason": "not_statically_resolved"
+              }
+            ]
+          }
+        ],
+        "limits": {
+          "candidate_limit_hit": false,
+          "index_limit_hit": false,
+          "skipped_files": 0
+        }
+      },
+      "audit": {
+        "mode": "cost",
+        "roots": [
+          "tomlkit/container.py:OutOfOrderTableProxy.__setitem__@1248"
+        ],
+        "detail": "full",
+        "state_invalidated_files": [],
+        "known_source_lines": 0,
+        "snapshot_sha256": "4e68751f7d91868d69ca951310478cc04266edbd0096e4619312f0d8f2ed9cdd",
+        "quality_weight": 0,
+        "optimizer_states": 84,
+        "support_selected": 0,
+        "root_complete": true,
+        "view": "full_roots_selected_support",
+        "support_selection_enabled": true,
+        "beam_width": 80,
+        "candidates": [
+          {
+            "id": "tomlkit/container.py:OutOfOrderTableProxy.__setitem__@1248",
+            "role": "requested",
+            "priority": 1.5,
+            "available_views": [
+              "full"
+            ]
+          },
+          {
+            "id": "tomlkit/container.py:OutOfOrderTableProxy._remove_table@1299",
+            "role": "callee",
+            "priority": 1.01,
+            "available_views": [
+              "deferred",
+              "signature",
+              "outline",
+              "full"
+            ]
+          },
+          {
+            "id": "tomlkit/items.py:Key@379",
+            "role": "callee",
+            "priority": 0.65,
+            "available_views": [
+              "deferred",
+              "signature",
+              "outline",
+              "full"
+            ]
+          },
+          {
+            "id": "tomlkit/items.py:SingleKey@423",
+            "role": "callee",
+            "priority": 0.65,
+            "available_views": [
+              "deferred",
+              "signature",
+              "focus",
+              "full"
+            ]
+          }
+        ],
+        "selected_views": [
+          {
+            "symbol": "tomlkit/container.py:OutOfOrderTableProxy.__setitem__@1248",
+            "role": "requested",
+            "view": "full"
+          }
+        ],
+        "selected_public_tests": 0,
+        "objective": 6118.155,
+        "predicted_future_bytes": 1347.155,
+        "uncovered_evidence_score": 3.0029999999999997,
+        "candidate_limit_hit": false
+      },
+      "seconds": 0.04737839999143034,
+      "verified_archive_lines": 57
+    }
+  }
+}

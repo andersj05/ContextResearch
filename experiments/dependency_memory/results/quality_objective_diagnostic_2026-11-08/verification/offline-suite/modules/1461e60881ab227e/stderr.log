@@ -1,0 +1,38 @@
+test_all_manager_requests_invariant_to_final_target (experiments.dependency_memory.test_development_pilot.DevelopmentPilotTests.test_all_manager_requests_invariant_to_final_target) ... ok
+test_budget_reservation_and_failed_attempts_do_not_retry (experiments.dependency_memory.test_development_pilot.DevelopmentPilotTests.test_budget_reservation_and_failed_attempts_do_not_retry) ... ERROR
+test_complete_fake_tranche_and_pairing (experiments.dependency_memory.test_development_pilot.DevelopmentPilotTests.test_complete_fake_tranche_and_pairing) ... ok
+test_deleted_receipts_do_not_reappear_in_actual_second_requests (experiments.dependency_memory.test_development_pilot.DevelopmentPilotTests.test_deleted_receipts_do_not_reappear_in_actual_second_requests) ... ok
+test_failed_attempt_cannot_inherit_previous_usage (experiments.dependency_memory.test_development_pilot.DevelopmentPilotTests.test_failed_attempt_cannot_inherit_previous_usage) ... ok
+test_fixtures_share_payloads_across_paired_revision_conditions (experiments.dependency_memory.test_development_pilot.DevelopmentPilotTests.test_fixtures_share_payloads_across_paired_revision_conditions) ... ok
+test_full_memory_and_answer_visible_controls_all_routes (experiments.dependency_memory.test_development_pilot.DevelopmentPilotTests.test_full_memory_and_answer_visible_controls_all_routes) ... ok
+test_invalid_policy_records_failures_without_corrective_calls (experiments.dependency_memory.test_development_pilot.DevelopmentPilotTests.test_invalid_policy_records_failures_without_corrective_calls) ... ok
+test_live_execution_is_blocked_before_any_dispatch (experiments.dependency_memory.test_development_pilot.DevelopmentPilotTests.test_live_execution_is_blocked_before_any_dispatch) ... ok
+test_verifier_rejects_incorrect_and_stale_payloads (experiments.dependency_memory.test_development_pilot.DevelopmentPilotTests.test_verifier_rejects_incorrect_and_stale_payloads) ... ok
+
+======================================================================
+ERROR: test_budget_reservation_and_failed_attempts_do_not_retry (experiments.dependency_memory.test_development_pilot.DevelopmentPilotTests.test_budget_reservation_and_failed_attempts_do_not_retry)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\jense\Desktop\ContextResearch\experiments\dependency_memory\test_development_pilot.py", line 80, in test_budget_reservation_and_failed_attempts_do_not_retry
+    summary, ledger = execute(FakeClient("optimal"), cap=13, output=Path(folder) / "run")
+                      ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jense\Desktop\ContextResearch\experiments\dependency_memory\run_development_pilot.py", line 241, in execute
+    result = run_model_episode(config, fixture, item["arm"], item["render_mode"], ledger, item["episode_id"])
+  File "C:\Users\jense\Desktop\ContextResearch\experiments\dependency_memory\run_development_pilot.py", line 150, in run_model_episode
+    retained = ledger.complete(request, evaluator_id + f"/retain-{boundary}",
+        lambda response: validate_retention_response(response, request))
+  File "C:\Users\jense\Desktop\ContextResearch\experiments\dependency_memory\run_development_pilot.py", line 119, in complete
+    self._persist()
+    ~~~~~~~~~~~~~^^
+  File "C:\Users\jense\Desktop\ContextResearch\experiments\dependency_memory\run_development_pilot.py", line 81, in _persist
+    temporary.replace(self.path)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "C:\Python314\Lib\pathlib\__init__.py", line 1091, in replace
+    os.replace(self, target)
+    ~~~~~~~~~~^^^^^^^^^^^^^^
+PermissionError: [WinError 5] Access is denied: 'C:\\Users\\jense\\Desktop\\ContextResearch\\build\\quality-objective-suite-20261108\\modules\\1461e60881ab227e\\tmp\\tmp2k7jd3ka\\run\\requests.part' -> 'C:\\Users\\jense\\Desktop\\ContextResearch\\build\\quality-objective-suite-20261108\\modules\\1461e60881ab227e\\tmp\\tmp2k7jd3ka\\run\\requests.jsonl'
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.677s
+
+FAILED (errors=1)

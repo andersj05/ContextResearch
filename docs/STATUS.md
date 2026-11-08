@@ -40,8 +40,17 @@ stdio loop resolves an observed event-loop socket-pair stall; source policies
 remain unchanged. Native model adoption and efficacy remain untested, and this
 work is separate from the closed 64-identity allocation. A single authored
 [required-use smoke](../experiments/dependency_memory/navigation_mcp_smoke/PROTOCOL.md)
-is being prepared before any new model admission. Its success would establish
-connection and fixture behavior only, not a practical-gain estimate.
+is frozen with 2,209 input bindings, 39 passing SDK/fixture checks and all 266
+scientific validation categories passing. Automatic approval review rejected
+the model launch for repository-code egress; explicit approval of the concrete
+one-run payload is pending and no episode has been admitted. Its success would
+establish connection and fixture behavior only. The
+[next comparison plan](../research/MCP_TOOL_COMPARISON_PLAN_2026-11-08.md) separates
+reader, quality-term and ordinary-native contrasts; it is not a new allocation.
+The separate [offline objective diagnostic](../experiments/dependency_memory/results/quality_objective_diagnostic_2026-11-08/README.md)
+changes source on 30 of 32 old requests while spending 64.25% more packet bytes.
+Its additional evidence is mostly full supporting definitions; repair benefit
+from the quality term remains unmeasured.
 
 November 7: the [complete-root source-bundle comparison](../research/DECISION_TOOLS_FINDINGS_2026-11-07.md)
 finishes all 32 native identities. Bundle passes **15/16** trusted repair suites

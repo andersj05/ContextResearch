@@ -1,0 +1,53 @@
+import hashlib
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import time
+
+root=Path(__file__).resolve().parents[1]
+base=root/'experiments/dependency_memory/results/quality_objective_diagnostic_2026-11-08'
+mode=sys.argv[1]
+out=base/'verification'/mode
+out.mkdir(parents=True,exist_ok=False)
+sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+paths=list((root/'experiments/dependency_memory/decision_tools').glob('*.py'))
+paths += [root/'experiments/dependency_memory/context_controller_v2/controller.py',
+          root/'experiments/dependency_memory/code_navigation/nav.py']
+bindings={p.relative_to(root).as_posix():sha(p) for p in paths}
+command=([sys.executable,'scripts/validate_context_repo.py'] if mode=='full' else
+    [sys.executable,'scripts/run_offline_tests_parallel.py','--output','build/quality-objective-suite-20261108',
+     '--workers','4','--top-level-directory','.'])
+assert mode in ('full','suite')
+(out/'driver.py.txt').write_bytes(Path(__file__).read_bytes())
+started=time.perf_counter()
+result=subprocess.run(command,cwd=root,stdin=subprocess.DEVNULL,capture_output=True,timeout=1800,
+    env=dict(os.environ,PYTHONDONTWRITEBYTECODE='1',PYTHONUTF8='1',
+             PYTHONPATH=os.pathsep.join([str(root/'experiments/dependency_memory'),str(root)])),
+    creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
+(out/'stdout.txt').write_bytes(result.stdout)
+(out/'stderr.txt').write_bytes(result.stderr)
+record={'mode':mode,'command':command,'exit_code':result.returncode,'seconds':time.perf_counter()-started,
+        'inputs_sha256':bindings,'changed_inputs':[p for p,digest in bindings.items() if sha(root/p)!=digest],
+        'stdout_sha256':sha(out/'stdout.txt'),'stderr_sha256':sha(out/'stderr.txt'),'model_calls':0}
+(out/'record.json').write_text(json.dumps(record,indent=2)+'\n',encoding='utf-8',newline='\n')
+if mode=='suite':
+    source=root/'build/quality-objective-suite-20261108'
+    destination=base/'verification/offline-suite'
+    destination.mkdir(exist_ok=False)
+    copied=[]
+    for path in sorted(source.rglob('*')):
+        relative=path.relative_to(source)
+        if not path.is_file() or any(part in ('tmp','__pycache__') for part in relative.parts):continue
+        target=destination/relative
+        target.parent.mkdir(parents=True,exist_ok=True)
+        shutil.copyfile(path,target)
+        assert sha(path)==sha(target)
+        copied.append({'source':path.relative_to(root).as_posix(),'retained':target.relative_to(root).as_posix(),'sha256':sha(target)})
+    with (base/'verification/suite-copy-manifest.json').open('x',encoding='utf-8',newline='\n') as stream:
+        json.dump({'count':len(copied),'all_copies_verified':True,'files':copied},stream,indent=2);stream.write('\n')
+print(json.dumps({k:v for k,v in record.items() if k!='inputs_sha256'}))
+if result.returncode:print(result.stderr.decode('utf-8',errors='replace')[-1000:])
+raise SystemExit(result.returncode)

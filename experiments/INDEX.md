@@ -138,11 +138,12 @@ this catalog; see [scope and maintenance](README.md).
 
 ## Shared infrastructure and verification records
 
-[Read all 7 summaries](summaries/infrastructure.md).
+[Read all 8 summaries](summaries/infrastructure.md).
 
 | Study | Evidence date | Status |
 |---|---|---|
 | [Shared instance-state views for code navigation](summaries/infrastructure.md#shared-state-development) | 2026-11-08 | offline-complete |
+| [Quality-term sensitivity on saved source requests](summaries/infrastructure.md#quality-objective-diagnostic) | 2026-11-08 | offline-complete |
 | [Direct MCP delivery of existing source-navigation policies](summaries/infrastructure.md#navigation-mcp-development) | 2026-11-08 | offline-complete |
 | [Paired regression-witness tool development](summaries/infrastructure.md#repair-witness-development) | 2026-11-07 | offline-complete |
 | [Decision-sensitive source bundles and diagnostic planning](summaries/infrastructure.md#decision-tools-development) | 2026-11-06 | checkpoint |

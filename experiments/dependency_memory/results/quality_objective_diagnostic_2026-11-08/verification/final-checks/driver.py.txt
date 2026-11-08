@@ -1,0 +1,67 @@
+from datetime import datetime,timezone
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+import sys
+import time
+
+root=Path(__file__).resolve().parents[1]
+run=root/'experiments/dependency_memory/results/quality_objective_diagnostic_2026-11-08'
+verification=run/'verification'
+read=lambda p:json.loads(p.read_text(encoding='utf-8'))
+sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+for mode in ('suite','full'):
+    record=read(verification/mode/'record.json')
+    assert record['exit_code']==(1 if mode=='suite' else 0) and not record['changed_inputs']
+    assert all(sha(root/p)==d for p,d in record['inputs_sha256'].items())
+    for name in ('stdout','stderr'):assert sha(verification/mode/(name+'.txt'))==record[name+'_sha256']
+full=read(verification/'full/stdout.txt')
+assert full['status']=='PASS' and not full['errors'] and len(full['checks'])==266
+summary=read(verification/'offline-suite/summary.json')
+assert summary['coverage_passed'] and not summary['all_passed'] and summary['outcomes']=={'error':9,'passed':1391,'skipped':43}
+copies=read(verification/'suite-copy-manifest.json')
+assert copies['count']==647 and copies['all_copies_verified']
+assert all(sha(root/x['retained'])==x['sha256'] for x in copies['files'])
+recheck=read(verification/'unchanged-recheck/record.json')
+assert recheck['exit_code']==0 and not recheck['changed_inputs'] and len(recheck['test_ids'])==9
+assert recheck['original_errors_retained'] and not recheck['original_all_passed']
+assert 'Ran 9 tests' in (verification/'unchanged-recheck/stderr.txt').read_text(encoding='utf-8')
+assert all(sha(root/p)==d for p,d in read(verification/'unchanged-recheck/manifest.json')['bindings_sha256'].items())
+assert read(verification/'paper/record.json')['exit_code']==0
+assert '50 cited sources' in (verification/'paper/stdout.txt').read_text(encoding='utf-8')
+audit=read(run/'audit.json')
+assert audit['passed'] and audit['requests']==32 and audit['source_differences']==30
+assert all(sha(root/p)==d for p,d in audit['bindings_sha256'].items())
+representation=read(run/'representation_summary.json')
+assert all(sha(run/p)==d for p,d in representation['bindings_sha256'].items())
+assert sha(run/'representation_driver.py.txt')==representation['generator_sha256']
+out=verification/'final-checks'
+out.mkdir(exist_ok=False)
+(out/'driver.py.txt').write_bytes(Path(__file__).read_bytes())
+checks=[]
+for name,command in (
+    ('index',[sys.executable,'scripts/build_experiment_index.py','--check']),
+    ('navigation',[sys.executable,'scripts/validate_context_repo.py','--navigation-only']),
+    ('whitespace',['git','diff','--cached','--check'])):
+    started=time.perf_counter()
+    result=subprocess.run(command,cwd=root,stdin=subprocess.DEVNULL,capture_output=True,timeout=120)
+    (out/(name+'-stdout.txt')).write_bytes(result.stdout)
+    (out/(name+'-stderr.txt')).write_bytes(result.stderr)
+    checks.append({'name':name,'command':command,'exit_code':result.returncode,'seconds':time.perf_counter()-started})
+    if result.returncode:
+        (out/'record.json').write_text(json.dumps({'passed':False,'checks':checks},indent=2)+'\n',encoding='utf-8',newline='\n')
+        raise RuntimeError('Final check failed: '+name)
+(out/'record.json').write_text(json.dumps({'passed':True,'checks':checks},indent=2)+'\n',encoding='utf-8',newline='\n')
+paths=[p for p in verification.rglob('*') if p.is_file()]
+paths += [run/name for name in ('audit.json','representation_summary.json','representation_driver.py.txt','RECHECK_PLAN.md','VALIDATION.md')]
+record={'created_utc':datetime.now(timezone.utc).isoformat(),'passed':True,'model_calls':0,
+    'original_offline_outcomes':summary['outcomes'],'original_offline_all_passed':False,
+    'reconciled_passing_test_ids':1400,'skipped_test_ids':43,'declared_unchanged_rechecks':9,
+    'full_scientific_categories_passed':266,'manuscript_citations_resolved':50,
+    'all_diagnostic_requests_reconciled':True,'paired_source_requests':32,'source_differences':30,
+    'code_bindings_sha256':read(verification/'full/record.json')['inputs_sha256'],
+    'verification_bindings_sha256':{p.relative_to(root).as_posix():sha(p) for p in paths},
+    'model_smoke_status':'Not admitted; explicit code/data egress approval pending.'}
+with (run/'validation.json').open('x',encoding='utf-8',newline='\n') as f:json.dump(record,f,indent=2);f.write('\n')
+print(json.dumps({k:v for k,v in record.items() if not k.endswith('sha256')}))

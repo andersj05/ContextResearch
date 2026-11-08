@@ -1,0 +1,518 @@
+{
+  "id": "b8--r1--bundle--read1",
+  "task_id": "b8",
+  "original_arm": "bundle",
+  "disposition": "paired",
+  "arguments": {
+    "targets": [
+      "tomlkit/container.py:Container._get_last_index_before_table@227"
+    ],
+    "question": "How does container placement handle replacing nested values and sibling tables?",
+    "detail": "full",
+    "support": "auto",
+    "max_bytes": 12000,
+    "start_line": null
+  },
+  "roots": [
+    "tomlkit/container.py:Container._get_last_index_before_table@227"
+  ],
+  "event_index": 7,
+  "original_packet_sha256": "d15f525ed781649511e01dc88ff5eaaef56025ed7c0bad0b261b9fa693d49e38",
+  "original_replay_identical": true,
+  "literal_command": "\"C:\\\\Users\\\\jense\\\\.cache\\\\codex-runtimes\\\\codex-primary-runtime\\\\dependencies\\\\native\\\\powershell\\\\pwsh.exe\" -Command \"rg -n \\\"def (update|__setitem__|_get_last_index_before_table)|_get_last_index_before_table|remove\\\" tomlkit tests/test* | Select-Object -First 120; & 'C:/Users/jense/AppData/Local/Temp/contextresearch-decision-tools-fresh-20261107/runtime/Scripts/python.exe' .context-tool/reader.py read 'tomlkit/container.py:Container._get_last_index_before_table@227' --question 'How does container placement handle replacing nested values and sibling tables?' --detail full\"",
+  "state_before": {
+    "files": {},
+    "version": 1
+  },
+  "evaluation_order": [
+    "cost",
+    "bundle"
+  ],
+  "packets_identical": false,
+  "source_ranges_identical": false,
+  "quality_only_source_lines": 73,
+  "cost_only_source_lines": 0,
+  "selected_views_identical": false,
+  "pair": {
+    "cost": {
+      "packet": {
+        "version": "decision-bundle-v1",
+        "command": "context",
+        "snapshot_sha256": "4e68751f7d91868d69ca951310478cc04266edbd0096e4619312f0d8f2ed9cdd",
+        "roots": [
+          "tomlkit/container.py:Container._get_last_index_before_table@227"
+        ],
+        "views": [
+          {
+            "symbol": "tomlkit/container.py:Container._get_last_index_before_table@227",
+            "role": "requested",
+            "view": "full"
+          }
+        ],
+        "items": [
+          {
+            "path": "tomlkit/container.py",
+            "start_line": 20,
+            "end_line": 20,
+            "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+            "text": "from tomlkit.items import AoT\n"
+          },
+          {
+            "path": "tomlkit/container.py",
+            "start_line": 24,
+            "end_line": 24,
+            "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+            "text": "from tomlkit.items import Null\n"
+          },
+          {
+            "path": "tomlkit/container.py",
+            "start_line": 26,
+            "end_line": 26,
+            "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+            "text": "from tomlkit.items import Table\n"
+          },
+          {
+            "path": "tomlkit/container.py",
+            "start_line": 28,
+            "end_line": 28,
+            "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+            "text": "from tomlkit.items import Whitespace\n"
+          },
+          {
+            "path": "tomlkit/container.py",
+            "start_line": 105,
+            "end_line": 105,
+            "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+            "text": "class Container(_CustomDict):  # type: ignore[type-arg]\n"
+          },
+          {
+            "path": "tomlkit/container.py",
+            "start_line": 227,
+            "end_line": 251,
+            "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+            "text": "    def _get_last_index_before_table(self) -> int:\n        last_index = -1\n        for i, (k, v) in enumerate(self._body):\n            if isinstance(v, Null):\n                continue  # Null elements are inserted after deletion\n\n            if isinstance(v, Whitespace) and not v.is_fixed():\n                continue\n\n            if isinstance(v, (Table, AoT)) and k is not None and not k.is_dotted():\n                break\n\n            if (\n                isinstance(v, Table)\n                and k is not None\n                and k.is_dotted()\n                and self._renders_table_header(v)\n            ):\n                # A dotted-key super table renders inline (`a.b = 1`) only as\n                # long as none of its children render a `[table]` header; once\n                # one does, anything appended after it would land inside that\n                # table's scope.\n                break\n            last_index = i\n        return last_index + 1\n"
+          }
+        ],
+        "deferred": [
+          "tomlkit/container.py:Container._renders_table_header@253",
+          "tomlkit/items.py:AoT@2327",
+          "tomlkit/items.py:Null@2434",
+          "tomlkit/items.py:Table@1908",
+          "tomlkit/container.py:Container.append@299",
+          "tomlkit/items.py:Whitespace@574"
+        ],
+        "budget_bytes": 12000,
+        "response_bytes": 3441,
+        "root_complete": true,
+        "support_complete": false,
+        "note": "Requested definitions are complete. Supporting slices may omit gaps. Static links and evidence scores are fallible. Read a deferred symbol directly for its full source.",
+        "unresolved": [
+          {
+            "symbol": "tomlkit/container.py:Container._get_last_index_before_table@227",
+            "references": [
+              {
+                "expression": "enumerate",
+                "line": 229,
+                "reason": "not_statically_resolved"
+              },
+              {
+                "expression": "isinstance",
+                "line": 230,
+                "reason": "not_statically_resolved"
+              },
+              {
+                "expression": "isinstance",
+                "line": 233,
+                "reason": "not_statically_resolved"
+              },
+              {
+                "expression": "v.is_fixed",
+                "line": 233,
+                "reason": "not_statically_resolved"
+              }
+            ]
+          }
+        ],
+        "limits": {
+          "candidate_limit_hit": false,
+          "index_limit_hit": false,
+          "skipped_files": 0
+        }
+      },
+      "audit": {
+        "mode": "cost",
+        "roots": [
+          "tomlkit/container.py:Container._get_last_index_before_table@227"
+        ],
+        "detail": "full",
+        "state_invalidated_files": [],
+        "known_source_lines": 0,
+        "snapshot_sha256": "4e68751f7d91868d69ca951310478cc04266edbd0096e4619312f0d8f2ed9cdd",
+        "quality_weight": 0,
+        "optimizer_states": 1178,
+        "support_selected": 0,
+        "root_complete": true,
+        "view": "full_roots_selected_support",
+        "support_selection_enabled": true,
+        "beam_width": 80,
+        "candidates": [
+          {
+            "id": "tomlkit/container.py:Container._get_last_index_before_table@227",
+            "role": "requested",
+            "priority": 1.5,
+            "available_views": [
+              "full"
+            ]
+          },
+          {
+            "id": "tomlkit/container.py:Container._renders_table_header@253",
+            "role": "callee",
+            "priority": 0.77,
+            "available_views": [
+              "deferred",
+              "signature",
+              "full"
+            ]
+          },
+          {
+            "id": "tomlkit/items.py:AoT@2327",
+            "role": "callee",
+            "priority": 0.65,
+            "available_views": [
+              "deferred",
+              "signature",
+              "outline",
+              "focus",
+              "full"
+            ]
+          },
+          {
+            "id": "tomlkit/items.py:Null@2434",
+            "role": "callee",
+            "priority": 0.65,
+            "available_views": [
+              "deferred",
+              "signature",
+              "focus",
+              "full"
+            ]
+          },
+          {
+            "id": "tomlkit/items.py:Table@1908",
+            "role": "callee",
+            "priority": 0.65,
+            "available_views": [
+              "deferred",
+              "signature",
+              "outline",
+              "focus",
+              "full"
+            ]
+          },
+          {
+            "id": "tomlkit/container.py:Container.append@299",
+            "role": "caller",
+            "priority": 0.62,
+            "available_views": [
+              "deferred",
+              "signature",
+              "outline",
+              "focus",
+              "full"
+            ]
+          },
+          {
+            "id": "tomlkit/items.py:Whitespace@574",
+            "role": "callee",
+            "priority": 0.65,
+            "available_views": [
+              "deferred",
+              "signature",
+              "outline",
+              "focus",
+              "full"
+            ]
+          }
+        ],
+        "selected_views": [
+          {
+            "symbol": "tomlkit/container.py:Container._get_last_index_before_table@227",
+            "role": "requested",
+            "view": "full"
+          }
+        ],
+        "selected_public_tests": 0,
+        "objective": 10057.8,
+        "predicted_future_bytes": 6616.8,
+        "uncovered_evidence_score": 5.187,
+        "candidate_limit_hit": false
+      },
+      "seconds": 0.551984599995194,
+      "verified_archive_lines": 30
+    },
+    "bundle": {
+      "packet": {
+        "version": "decision-bundle-v1",
+        "command": "context",
+        "snapshot_sha256": "4e68751f7d91868d69ca951310478cc04266edbd0096e4619312f0d8f2ed9cdd",
+        "roots": [
+          "tomlkit/container.py:Container._get_last_index_before_table@227"
+        ],
+        "views": [
+          {
+            "symbol": "tomlkit/container.py:Container._get_last_index_before_table@227",
+            "role": "requested",
+            "view": "full"
+          },
+          {
+            "symbol": "tomlkit/container.py:Container._renders_table_header@253",
+            "role": "callee",
+            "view": "full"
+          },
+          {
+            "symbol": "tomlkit/items.py:Null@2434",
+            "role": "callee",
+            "view": "full"
+          },
+          {
+            "symbol": "tomlkit/items.py:Whitespace@574",
+            "role": "callee",
+            "view": "full"
+          }
+        ],
+        "items": [
+          {
+            "path": "tomlkit/container.py",
+            "start_line": 20,
+            "end_line": 20,
+            "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+            "text": "from tomlkit.items import AoT\n"
+          },
+          {
+            "path": "tomlkit/container.py",
+            "start_line": 24,
+            "end_line": 24,
+            "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+            "text": "from tomlkit.items import Null\n"
+          },
+          {
+            "path": "tomlkit/container.py",
+            "start_line": 26,
+            "end_line": 26,
+            "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+            "text": "from tomlkit.items import Table\n"
+          },
+          {
+            "path": "tomlkit/container.py",
+            "start_line": 28,
+            "end_line": 28,
+            "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+            "text": "from tomlkit.items import Whitespace\n"
+          },
+          {
+            "path": "tomlkit/container.py",
+            "start_line": 105,
+            "end_line": 105,
+            "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+            "text": "class Container(_CustomDict):  # type: ignore[type-arg]\n"
+          },
+          {
+            "path": "tomlkit/container.py",
+            "start_line": 227,
+            "end_line": 251,
+            "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+            "text": "    def _get_last_index_before_table(self) -> int:\n        last_index = -1\n        for i, (k, v) in enumerate(self._body):\n            if isinstance(v, Null):\n                continue  # Null elements are inserted after deletion\n\n            if isinstance(v, Whitespace) and not v.is_fixed():\n                continue\n\n            if isinstance(v, (Table, AoT)) and k is not None and not k.is_dotted():\n                break\n\n            if (\n                isinstance(v, Table)\n                and k is not None\n                and k.is_dotted()\n                and self._renders_table_header(v)\n            ):\n                # A dotted-key super table renders inline (`a.b = 1`) only as\n                # long as none of its children render a `[table]` header; once\n                # one does, anything appended after it would land inside that\n                # table's scope.\n                break\n            last_index = i\n        return last_index + 1\n"
+          },
+          {
+            "path": "tomlkit/container.py",
+            "start_line": 253,
+            "end_line": 263,
+            "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+            "text": "    def _renders_table_header(self, table: Table) -> bool:\n        for k, v in table.value.body:\n            if isinstance(v, AoT):\n                return True\n            if isinstance(v, Table):\n                if k is not None and k.is_dotted() and v.is_super_table():\n                    if self._renders_table_header(v):\n                        return True\n                else:\n                    return True\n        return False\n"
+          },
+          {
+            "path": "tomlkit/items.py",
+            "start_line": 574,
+            "end_line": 611,
+            "source_sha256": "434e1d1cf2ccee906015062e216c268820dea5734c8153e7980dde3cb170a409",
+            "text": "class Whitespace(Item):\n    \"\"\"\n    A whitespace literal.\n    \"\"\"\n\n    def __init__(self, s: str, fixed: bool = False) -> None:\n        self._s = s\n        self._fixed = fixed\n\n    @property\n    def s(self) -> str:\n        return self._s\n\n    @property\n    def value(self) -> str:\n        \"\"\"The wrapped string of the whitespace\"\"\"\n        return self._s\n\n    @property\n    def trivia(self) -> Trivia:\n        raise RuntimeError(\"Called trivia on a Whitespace variant.\")\n\n    @property\n    def discriminant(self) -> int:\n        return 0\n\n    def is_fixed(self) -> bool:\n        \"\"\"If the whitespace is fixed, it can't be merged or discarded from the output.\"\"\"\n        return self._fixed\n\n    def as_string(self) -> str:\n        return self._s\n\n    def __repr__(self) -> str:\n        return f\"<{self.__class__.__name__} {self._s!r}>\"\n\n    def _getstate(self, protocol: int = 3) -> tuple[str, bool]:\n        return self._s, self._fixed\n"
+          },
+          {
+            "path": "tomlkit/items.py",
+            "start_line": 2434,
+            "end_line": 2457,
+            "source_sha256": "434e1d1cf2ccee906015062e216c268820dea5734c8153e7980dde3cb170a409",
+            "text": "class Null(Item):\n    \"\"\"\n    A null item.\n    \"\"\"\n\n    def __init__(self) -> None:\n        super().__init__(Trivia(trail=\"\"))\n\n    def unwrap(self) -> None:\n        return None\n\n    @property\n    def discriminant(self) -> int:\n        return -1\n\n    @property\n    def value(self) -> None:\n        return None\n\n    def as_string(self) -> str:\n        return \"\"\n\n    def _getstate(self, protocol: int = 3) -> tuple[()]:\n        return ()\n"
+          }
+        ],
+        "deferred": [
+          "tomlkit/items.py:AoT@2327",
+          "tomlkit/items.py:Table@1908",
+          "tomlkit/container.py:Container.append@299"
+        ],
+        "budget_bytes": 12000,
+        "response_bytes": 5944,
+        "root_complete": true,
+        "support_complete": false,
+        "note": "Requested definitions are complete. Supporting slices may omit gaps. Static links and evidence scores are fallible. Read a deferred symbol directly for its full source.",
+        "unresolved": [
+          {
+            "symbol": "tomlkit/container.py:Container._get_last_index_before_table@227",
+            "references": [
+              {
+                "expression": "enumerate",
+                "line": 229,
+                "reason": "not_statically_resolved"
+              },
+              {
+                "expression": "isinstance",
+                "line": 230,
+                "reason": "not_statically_resolved"
+              },
+              {
+                "expression": "isinstance",
+                "line": 233,
+                "reason": "not_statically_resolved"
+              },
+              {
+                "expression": "v.is_fixed",
+                "line": 233,
+                "reason": "not_statically_resolved"
+              }
+            ]
+          }
+        ],
+        "limits": {
+          "candidate_limit_hit": false,
+          "index_limit_hit": false,
+          "skipped_files": 0
+        }
+      },
+      "audit": {
+        "mode": "bundle",
+        "roots": [
+          "tomlkit/container.py:Container._get_last_index_before_table@227"
+        ],
+        "detail": "full",
+        "state_invalidated_files": [],
+        "known_source_lines": 0,
+        "snapshot_sha256": "4e68751f7d91868d69ca951310478cc04266edbd0096e4619312f0d8f2ed9cdd",
+        "quality_weight": 1800,
+        "optimizer_states": 1178,
+        "support_selected": 3,
+        "root_complete": true,
+        "view": "full_roots_selected_support",
+        "support_selection_enabled": true,
+        "beam_width": 80,
+        "candidates": [
+          {
+            "id": "tomlkit/container.py:Container._get_last_index_before_table@227",
+            "role": "requested",
+            "priority": 1.5,
+            "available_views": [
+              "full"
+            ]
+          },
+          {
+            "id": "tomlkit/container.py:Container._renders_table_header@253",
+            "role": "callee",
+            "priority": 0.77,
+            "available_views": [
+              "deferred",
+              "signature",
+              "full"
+            ]
+          },
+          {
+            "id": "tomlkit/items.py:AoT@2327",
+            "role": "callee",
+            "priority": 0.65,
+            "available_views": [
+              "deferred",
+              "signature",
+              "outline",
+              "focus",
+              "full"
+            ]
+          },
+          {
+            "id": "tomlkit/items.py:Null@2434",
+            "role": "callee",
+            "priority": 0.65,
+            "available_views": [
+              "deferred",
+              "signature",
+              "focus",
+              "full"
+            ]
+          },
+          {
+            "id": "tomlkit/items.py:Table@1908",
+            "role": "callee",
+            "priority": 0.65,
+            "available_views": [
+              "deferred",
+              "signature",
+              "outline",
+              "focus",
+              "full"
+            ]
+          },
+          {
+            "id": "tomlkit/container.py:Container.append@299",
+            "role": "caller",
+            "priority": 0.62,
+            "available_views": [
+              "deferred",
+              "signature",
+              "outline",
+              "focus",
+              "full"
+            ]
+          },
+          {
+            "id": "tomlkit/items.py:Whitespace@574",
+            "role": "callee",
+            "priority": 0.65,
+            "available_views": [
+              "deferred",
+              "signature",
+              "outline",
+              "focus",
+              "full"
+            ]
+          }
+        ],
+        "selected_views": [
+          {
+            "symbol": "tomlkit/container.py:Container._get_last_index_before_table@227",
+            "role": "requested",
+            "view": "full"
+          },
+          {
+            "symbol": "tomlkit/container.py:Container._renders_table_header@253",
+            "role": "callee",
+            "view": "full"
+          },
+          {
+            "symbol": "tomlkit/items.py:Null@2434",
+            "role": "callee",
+            "view": "full"
+          },
+          {
+            "symbol": "tomlkit/items.py:Whitespace@574",
+            "role": "callee",
+            "view": "full"
+          }
+        ],
+        "selected_public_tests": 0,
+        "objective": 16076.880000000001,
+        "predicted_future_bytes": 5640.08,
+        "uncovered_evidence_score": 2.496,
+        "candidate_limit_hit": false
+      },
+      "seconds": 0.5785597000212874,
+      "verified_archive_lines": 103
+    }
+  }
+}

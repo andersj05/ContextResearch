@@ -1,0 +1,635 @@
+{
+  "id": "b6--r1--reader--read0",
+  "task_id": "b6",
+  "original_arm": "reader",
+  "historical_index_display_seconds": 1.035547,
+  "measured_index_seconds": 1.4916563000006136,
+  "disposition": "paired",
+  "arguments": {
+    "targets": [
+      "src/marshmallow/schema.py:Schema._do_load"
+    ],
+    "question": "How are dotted partial paths propagated into nested fields, especially with data_key?",
+    "detail": "full",
+    "support": "auto",
+    "max_bytes": 12000,
+    "start_line": null
+  },
+  "roots": [
+    "src/marshmallow/schema.py:Schema._do_load@838"
+  ],
+  "event_index": 7,
+  "original_packet_sha256": "dde1c719fad689696879fa972f950f1b7e6194aed5cdb57fe3f7fb3dfb34a0bd",
+  "original_replay_identical": true,
+  "literal_command": "\"C:\\\\Users\\\\jense\\\\.cache\\\\codex-runtimes\\\\codex-primary-runtime\\\\dependencies\\\\native\\\\powershell\\\\pwsh.exe\" -Command \"& 'C:/Users/jense/AppData/Local/Temp/contextresearch-decision-tools-fresh-20261107/runtime/Scripts/python.exe' .context-tool/reader.py read 'src/marshmallow/schema.py:Schema._do_load' --question 'How are dotted partial paths propagated into nested fields, especially with data_key?' --detail full\"",
+  "state_before": {},
+  "evaluation_order": [
+    "bundle",
+    "cost"
+  ],
+  "packets_identical": false,
+  "source_ranges_identical": false,
+  "quality_only_source_lines": 78,
+  "cost_only_source_lines": 0,
+  "selected_views_identical": false,
+  "pair": {
+    "bundle": {
+      "packet": {
+        "version": "decision-bundle-v1",
+        "command": "context",
+        "snapshot_sha256": "131cf9836f92798cf85d74986793ead655f2a6201a817daeb02898335b9713f4",
+        "roots": [
+          "src/marshmallow/schema.py:Schema._do_load@838"
+        ],
+        "views": [
+          {
+            "symbol": "src/marshmallow/schema.py:Schema._do_load@838",
+            "role": "requested",
+            "view": "full"
+          },
+          {
+            "symbol": "src/marshmallow/exceptions.py:ValidationError@15",
+            "role": "callee",
+            "view": "full"
+          },
+          {
+            "symbol": "src/marshmallow/schema.py:Schema.handle_error@481",
+            "role": "callee",
+            "view": "outline"
+          },
+          {
+            "symbol": "src/marshmallow/schema.py:Schema.load@703",
+            "role": "caller",
+            "view": "outline"
+          },
+          {
+            "symbol": "src/marshmallow/schema.py:Schema.validate@811",
+            "role": "caller",
+            "view": "outline"
+          },
+          {
+            "symbol": "src/marshmallow/error_store.py:ErrorStore@12",
+            "role": "callee",
+            "view": "outline"
+          }
+        ],
+        "items": [
+          {
+            "path": "src/marshmallow/error_store.py",
+            "start_line": 9,
+            "end_line": 9,
+            "source_sha256": "e7eeb67a5f04cb6c39f71f050e1502e5a7cfbbadcd5e3ba62a201a80018bf5b6",
+            "text": "from marshmallow.exceptions import SCHEMA\n"
+          },
+          {
+            "path": "src/marshmallow/error_store.py",
+            "start_line": 12,
+            "end_line": 24,
+            "source_sha256": "e7eeb67a5f04cb6c39f71f050e1502e5a7cfbbadcd5e3ba62a201a80018bf5b6",
+            "text": "class ErrorStore:\n    def __init__(self):\n        #: Dictionary of errors stored during serialization\n        self.errors = {}\n\n    def store_error(self, messages, field_name=SCHEMA, index=None):\n        # field error  -> store/merge error messages under field name key\n        # schema error -> if string or list, store/merge under _schema key\n        #              -> if dict, store/merge with other top-level keys\n        messages = copy_containers(messages)\n        if field_name != SCHEMA or not isinstance(messages, dict):\n            messages = {field_name: messages}\n        if index is not None:\n"
+          },
+          {
+            "path": "src/marshmallow/exceptions.py",
+            "start_line": 5,
+            "end_line": 5,
+            "source_sha256": "d4bdd91f040d7a5594e6e8c83ec38de6d67a5903e4eb8a411963727f0873eb4f",
+            "text": "import typing\n"
+          },
+          {
+            "path": "src/marshmallow/exceptions.py",
+            "start_line": 8,
+            "end_line": 8,
+            "source_sha256": "d4bdd91f040d7a5594e6e8c83ec38de6d67a5903e4eb8a411963727f0873eb4f",
+            "text": "SCHEMA = \"_schema\"\n"
+          },
+          {
+            "path": "src/marshmallow/exceptions.py",
+            "start_line": 15,
+            "end_line": 56,
+            "source_sha256": "d4bdd91f040d7a5594e6e8c83ec38de6d67a5903e4eb8a411963727f0873eb4f",
+            "text": "class ValidationError(MarshmallowError):\n    \"\"\"Raised when validation fails on a field or schema.\n\n    Validators and custom fields should raise this exception.\n\n    :param message: An error message, list of error messages, or dict of\n        error messages. If a dict, the keys are subitems and the values are error messages.\n    :param field_name: Field name to store the error on.\n    :param data: Raw input data.\n    :param valid_data: Valid (de)serialized data.\n    \"\"\"\n\n    def __init__(\n        self,\n        message: str | list | dict,\n        field_name: str = SCHEMA,\n        data: typing.Mapping[str, typing.Any]\n        | typing.Iterable[typing.Mapping[str, typing.Any]]\n        | None = None,\n        valid_data: list[typing.Any] | dict[str, typing.Any] | None = None,\n        **kwargs,\n    ):\n        self.messages = [message] if isinstance(message, (str, bytes)) else message\n        self.field_name = field_name\n        self.data = data\n        self.valid_data = valid_data\n        self.kwargs = kwargs\n        super().__init__(message)\n\n    def normalized_messages(self):\n        if self.field_name == SCHEMA and isinstance(self.messages, dict):\n            return self.messages\n        return {self.field_name: self.messages}\n\n    @property\n    def messages_dict(self) -> dict[str, typing.Any]:\n        if not isinstance(self.messages, dict):\n            raise TypeError(\n                \"cannot access 'messages_dict' when 'messages' is of type \"\n                + type(self.messages).__name__\n            )\n        return self.messages\n"
+          },
+          {
+            "path": "src/marshmallow/schema.py",
+            "start_line": 13,
+            "end_line": 13,
+            "source_sha256": "1a8292f321044e09e7e3e19850bb6e9620a6bbd792396d344acf87b5391a10e7",
+            "text": "import typing\n"
+          },
+          {
+            "path": "src/marshmallow/schema.py",
+            "start_line": 17,
+            "end_line": 17,
+            "source_sha256": "1a8292f321044e09e7e3e19850bb6e9620a6bbd792396d344acf87b5391a10e7",
+            "text": "from collections.abc import Mapping, Sequence\n"
+          },
+          {
+            "path": "src/marshmallow/schema.py",
+            "start_line": 20,
+            "end_line": 20,
+            "source_sha256": "1a8292f321044e09e7e3e19850bb6e9620a6bbd792396d344acf87b5391a10e7",
+            "text": "from marshmallow import class_registry, types\n"
+          },
+          {
+            "path": "src/marshmallow/schema.py",
+            "start_line": 23,
+            "end_line": 32,
+            "source_sha256": "1a8292f321044e09e7e3e19850bb6e9620a6bbd792396d344acf87b5391a10e7",
+            "text": "from marshmallow.decorators import (\n    POST_DUMP,\n    POST_LOAD,\n    PRE_DUMP,\n    PRE_LOAD,\n    VALIDATES,\n    VALIDATES_SCHEMA,\n)\nfrom marshmallow.error_store import ErrorStore\nfrom marshmallow.exceptions import SCHEMA, StringNotCollectionError, ValidationError\n"
+          },
+          {
+            "path": "src/marshmallow/schema.py",
+            "start_line": 224,
+            "end_line": 224,
+            "source_sha256": "1a8292f321044e09e7e3e19850bb6e9620a6bbd792396d344acf87b5391a10e7",
+            "text": "class Schema(metaclass=SchemaMeta):\n"
+          },
+          {
+            "path": "src/marshmallow/schema.py",
+            "start_line": 481,
+            "end_line": 483,
+            "source_sha256": "1a8292f321044e09e7e3e19850bb6e9620a6bbd792396d344acf87b5391a10e7",
+            "text": "    def handle_error(\n        self, error: ValidationError, data: typing.Any, *, many: bool, **kwargs\n    ):\n"
+          },
+          {
+            "path": "src/marshmallow/schema.py",
+            "start_line": 703,
+            "end_line": 710,
+            "source_sha256": "1a8292f321044e09e7e3e19850bb6e9620a6bbd792396d344acf87b5391a10e7",
+            "text": "    def load(\n        self,\n        data: Mapping[str, typing.Any] | Sequence[Mapping[str, typing.Any]],\n        *,\n        many: bool | None = None,\n        partial: bool | types.StrSequenceOrSet | None = None,\n        unknown: types.UnknownOption | None = None,\n    ):\n"
+          },
+          {
+            "path": "src/marshmallow/schema.py",
+            "start_line": 811,
+            "end_line": 817,
+            "source_sha256": "1a8292f321044e09e7e3e19850bb6e9620a6bbd792396d344acf87b5391a10e7",
+            "text": "    def validate(\n        self,\n        data: Mapping[str, typing.Any] | Sequence[Mapping[str, typing.Any]],\n        *,\n        many: bool | None = None,\n        partial: bool | types.StrSequenceOrSet | None = None,\n    ) -> dict[str, list[str]]:\n"
+          },
+          {
+            "path": "src/marshmallow/schema.py",
+            "start_line": 830,
+            "end_line": 834,
+            "source_sha256": "1a8292f321044e09e7e3e19850bb6e9620a6bbd792396d344acf87b5391a10e7",
+            "text": "        try:\n            self._do_load(data, many=many, partial=partial, postprocess=False)\n        except ValidationError as exc:\n            return typing.cast(\"dict[str, list[str]]\", exc.messages)\n        return {}\n"
+          },
+          {
+            "path": "src/marshmallow/schema.py",
+            "start_line": 838,
+            "end_line": 940,
+            "source_sha256": "1a8292f321044e09e7e3e19850bb6e9620a6bbd792396d344acf87b5391a10e7",
+            "text": "    def _do_load(\n        self,\n        data: (Mapping[str, typing.Any] | Sequence[Mapping[str, typing.Any]]),\n        *,\n        many: bool | None = None,\n        partial: bool | types.StrSequenceOrSet | None = None,\n        unknown: types.UnknownOption | None = None,\n        postprocess: bool = True,\n    ):\n        \"\"\"Deserialize `data`, returning the deserialized result.\n        This method is private API.\n\n        :param data: The data to deserialize.\n        :param many: Whether to deserialize `data` as a collection. If `None`, the\n            value for `self.many` is used.\n        :param partial: Whether to validate required fields. If its\n            value is an iterable, only fields listed in that iterable will be\n            ignored will be allowed missing. If `True`, all fields will be allowed missing.\n            If `None`, the value for `self.partial` is used.\n        :param unknown: Whether to exclude, include, or raise an error for unknown\n            fields in the data. Use `EXCLUDE`, `INCLUDE` or `RAISE`.\n            If `None`, the value for `self.unknown` is used.\n        :param postprocess: Whether to run post_load methods..\n        :return: Deserialized data\n        \"\"\"\n        error_store = ErrorStore()\n        errors: dict[str, list[str]] = {}\n        many = self.many if many is None else bool(many)\n        unknown = self.unknown if unknown is None else unknown\n        if partial is None:\n            partial = self.partial\n        # Run preprocessors\n        if self._hooks[PRE_LOAD]:\n            try:\n                processed_data = self._invoke_load_processors(\n                    PRE_LOAD,\n                    data,\n                    many=many,\n                    original_data=data,\n                    partial=partial,\n                    unknown=unknown,\n                )\n            except ValidationError as err:\n                errors = err.normalized_messages()\n                result: list | dict | None = None\n        else:\n            processed_data = data\n        if not errors:\n            # Deserialize data\n            result = self._deserialize(\n                processed_data,\n                error_store=error_store,\n                many=many,\n                partial=partial,\n                unknown=unknown,\n            )\n            # Run field-level validation\n            self._invoke_field_validators(\n                error_store=error_store, data=result, many=many\n            )\n            # Run schema-level validation\n            if self._hooks[VALIDATES_SCHEMA]:\n                field_errors = bool(error_store.errors)\n                self._invoke_schema_validators(\n                    error_store=error_store,\n                    pass_collection=True,\n                    data=result,\n                    original_data=data,\n                    many=many,\n                    partial=partial,\n                    unknown=unknown,\n                    field_errors=field_errors,\n                )\n                self._invoke_schema_validators(\n                    error_store=error_store,\n                    pass_collection=False,\n                    data=result,\n                    original_data=data,\n                    many=many,\n                    partial=partial,\n                    unknown=unknown,\n                    field_errors=field_errors,\n                )\n            errors = error_store.errors\n            # Run post processors\n            if not errors and postprocess and self._hooks[POST_LOAD]:\n                try:\n                    result = self._invoke_load_processors(\n                        POST_LOAD,\n                        result,\n                        many=many,\n                        original_data=data,\n                        partial=partial,\n                        unknown=unknown,\n                    )\n                except ValidationError as err:\n                    errors = err.normalized_messages()\n        if errors:\n            exc = ValidationError(errors, data=data, valid_data=result)\n            self.handle_error(exc, data, many=many, partial=partial)\n            raise exc\n\n        return result\n"
+          }
+        ],
+        "deferred": [
+          "src/marshmallow/schema.py:Schema._deserialize@592",
+          "src/marshmallow/schema.py:Schema._invoke_field_validators@1120",
+          "src/marshmallow/schema.py:Schema._invoke_load_processors@1089"
+        ],
+        "budget_bytes": 12000,
+        "response_bytes": 11982,
+        "root_complete": true,
+        "support_complete": false,
+        "note": "Requested definitions are complete. Supporting slices may omit gaps. Static links and evidence scores are fallible. Read a deferred symbol directly for its full source.",
+        "unresolved": [
+          {
+            "symbol": "src/marshmallow/schema.py:Schema._do_load@838",
+            "references": [
+              {
+                "expression": "bool",
+                "line": 865,
+                "reason": "not_statically_resolved"
+              },
+              {
+                "expression": "err.normalized_messages",
+                "line": 881,
+                "reason": "not_statically_resolved"
+              },
+              {
+                "expression": "bool",
+                "line": 900,
+                "reason": "not_statically_resolved"
+              },
+              {
+                "expression": "err.normalized_messages",
+                "line": 934,
+                "reason": "not_statically_resolved"
+              }
+            ]
+          }
+        ],
+        "limits": {
+          "candidate_limit_hit": true,
+          "index_limit_hit": false,
+          "skipped_files": 0
+        }
+      },
+      "audit": {
+        "mode": "bundle",
+        "roots": [
+          "src/marshmallow/schema.py:Schema._do_load@838"
+        ],
+        "detail": "full",
+        "state_invalidated_files": [],
+        "known_source_lines": 0,
+        "snapshot_sha256": "131cf9836f92798cf85d74986793ead655f2a6201a817daeb02898335b9713f4",
+        "quality_weight": 1800,
+        "optimizer_states": 1454,
+        "support_selected": 5,
+        "root_complete": true,
+        "view": "full_roots_selected_support",
+        "support_selection_enabled": true,
+        "beam_width": 80,
+        "candidates": [
+          {
+            "id": "src/marshmallow/schema.py:Schema._do_load@838",
+            "role": "requested",
+            "priority": 1.5,
+            "available_views": [
+              "full"
+            ]
+          },
+          {
+            "id": "src/marshmallow/exceptions.py:ValidationError@15",
+            "role": "callee",
+            "priority": 1.01,
+            "available_views": [
+              "deferred",
+              "signature",
+              "outline",
+              "focus",
+              "full"
+            ]
+          },
+          {
+            "id": "src/marshmallow/schema.py:Schema._deserialize@592",
+            "role": "callee",
+            "priority": 1.01,
+            "available_views": [
+              "deferred",
+              "signature",
+              "outline",
+              "focus",
+              "full"
+            ]
+          },
+          {
+            "id": "src/marshmallow/schema.py:Schema.handle_error@481",
+            "role": "callee",
+            "priority": 0.89,
+            "available_views": [
+              "deferred",
+              "outline",
+              "full"
+            ]
+          },
+          {
+            "id": "src/marshmallow/schema.py:Schema.load@703",
+            "role": "caller",
+            "priority": 0.86,
+            "available_views": [
+              "deferred",
+              "outline",
+              "full"
+            ]
+          },
+          {
+            "id": "src/marshmallow/schema.py:Schema.validate@811",
+            "role": "caller",
+            "priority": 0.86,
+            "available_views": [
+              "deferred",
+              "signature",
+              "outline",
+              "full"
+            ]
+          },
+          {
+            "id": "src/marshmallow/error_store.py:ErrorStore@12",
+            "role": "callee",
+            "priority": 0.65,
+            "available_views": [
+              "deferred",
+              "signature",
+              "outline",
+              "full"
+            ]
+          },
+          {
+            "id": "src/marshmallow/schema.py:Schema._invoke_field_validators@1120",
+            "role": "callee",
+            "priority": 0.65,
+            "available_views": [
+              "deferred",
+              "signature",
+              "outline",
+              "focus",
+              "full"
+            ]
+          },
+          {
+            "id": "src/marshmallow/schema.py:Schema._invoke_load_processors@1089",
+            "role": "callee",
+            "priority": 0.65,
+            "available_views": [
+              "deferred",
+              "outline",
+              "full"
+            ]
+          }
+        ],
+        "selected_views": [
+          {
+            "symbol": "src/marshmallow/schema.py:Schema._do_load@838",
+            "role": "requested",
+            "view": "full"
+          },
+          {
+            "symbol": "src/marshmallow/exceptions.py:ValidationError@15",
+            "role": "callee",
+            "view": "full"
+          },
+          {
+            "symbol": "src/marshmallow/schema.py:Schema.handle_error@481",
+            "role": "callee",
+            "view": "outline"
+          },
+          {
+            "symbol": "src/marshmallow/schema.py:Schema.load@703",
+            "role": "caller",
+            "view": "outline"
+          },
+          {
+            "symbol": "src/marshmallow/schema.py:Schema.validate@811",
+            "role": "caller",
+            "view": "outline"
+          },
+          {
+            "symbol": "src/marshmallow/error_store.py:ErrorStore@12",
+            "role": "callee",
+            "view": "outline"
+          }
+        ],
+        "selected_public_tests": 0,
+        "objective": 23217.676018734583,
+        "predicted_future_bytes": 4334.715184304716,
+        "uncovered_evidence_score": 3.833867130238815,
+        "candidate_limit_hit": true
+      },
+      "seconds": 0.7078856000152882,
+      "verified_archive_lines": 198
+    },
+    "cost": {
+      "packet": {
+        "version": "decision-bundle-v1",
+        "command": "context",
+        "snapshot_sha256": "131cf9836f92798cf85d74986793ead655f2a6201a817daeb02898335b9713f4",
+        "roots": [
+          "src/marshmallow/schema.py:Schema._do_load@838"
+        ],
+        "views": [
+          {
+            "symbol": "src/marshmallow/schema.py:Schema._do_load@838",
+            "role": "requested",
+            "view": "full"
+          },
+          {
+            "symbol": "src/marshmallow/schema.py:Schema.handle_error@481",
+            "role": "callee",
+            "view": "outline"
+          }
+        ],
+        "items": [
+          {
+            "path": "src/marshmallow/schema.py",
+            "start_line": 13,
+            "end_line": 13,
+            "source_sha256": "1a8292f321044e09e7e3e19850bb6e9620a6bbd792396d344acf87b5391a10e7",
+            "text": "import typing\n"
+          },
+          {
+            "path": "src/marshmallow/schema.py",
+            "start_line": 17,
+            "end_line": 17,
+            "source_sha256": "1a8292f321044e09e7e3e19850bb6e9620a6bbd792396d344acf87b5391a10e7",
+            "text": "from collections.abc import Mapping, Sequence\n"
+          },
+          {
+            "path": "src/marshmallow/schema.py",
+            "start_line": 20,
+            "end_line": 20,
+            "source_sha256": "1a8292f321044e09e7e3e19850bb6e9620a6bbd792396d344acf87b5391a10e7",
+            "text": "from marshmallow import class_registry, types\n"
+          },
+          {
+            "path": "src/marshmallow/schema.py",
+            "start_line": 23,
+            "end_line": 32,
+            "source_sha256": "1a8292f321044e09e7e3e19850bb6e9620a6bbd792396d344acf87b5391a10e7",
+            "text": "from marshmallow.decorators import (\n    POST_DUMP,\n    POST_LOAD,\n    PRE_DUMP,\n    PRE_LOAD,\n    VALIDATES,\n    VALIDATES_SCHEMA,\n)\nfrom marshmallow.error_store import ErrorStore\nfrom marshmallow.exceptions import SCHEMA, StringNotCollectionError, ValidationError\n"
+          },
+          {
+            "path": "src/marshmallow/schema.py",
+            "start_line": 224,
+            "end_line": 224,
+            "source_sha256": "1a8292f321044e09e7e3e19850bb6e9620a6bbd792396d344acf87b5391a10e7",
+            "text": "class Schema(metaclass=SchemaMeta):\n"
+          },
+          {
+            "path": "src/marshmallow/schema.py",
+            "start_line": 481,
+            "end_line": 483,
+            "source_sha256": "1a8292f321044e09e7e3e19850bb6e9620a6bbd792396d344acf87b5391a10e7",
+            "text": "    def handle_error(\n        self, error: ValidationError, data: typing.Any, *, many: bool, **kwargs\n    ):\n"
+          },
+          {
+            "path": "src/marshmallow/schema.py",
+            "start_line": 838,
+            "end_line": 940,
+            "source_sha256": "1a8292f321044e09e7e3e19850bb6e9620a6bbd792396d344acf87b5391a10e7",
+            "text": "    def _do_load(\n        self,\n        data: (Mapping[str, typing.Any] | Sequence[Mapping[str, typing.Any]]),\n        *,\n        many: bool | None = None,\n        partial: bool | types.StrSequenceOrSet | None = None,\n        unknown: types.UnknownOption | None = None,\n        postprocess: bool = True,\n    ):\n        \"\"\"Deserialize `data`, returning the deserialized result.\n        This method is private API.\n\n        :param data: The data to deserialize.\n        :param many: Whether to deserialize `data` as a collection. If `None`, the\n            value for `self.many` is used.\n        :param partial: Whether to validate required fields. If its\n            value is an iterable, only fields listed in that iterable will be\n            ignored will be allowed missing. If `True`, all fields will be allowed missing.\n            If `None`, the value for `self.partial` is used.\n        :param unknown: Whether to exclude, include, or raise an error for unknown\n            fields in the data. Use `EXCLUDE`, `INCLUDE` or `RAISE`.\n            If `None`, the value for `self.unknown` is used.\n        :param postprocess: Whether to run post_load methods..\n        :return: Deserialized data\n        \"\"\"\n        error_store = ErrorStore()\n        errors: dict[str, list[str]] = {}\n        many = self.many if many is None else bool(many)\n        unknown = self.unknown if unknown is None else unknown\n        if partial is None:\n            partial = self.partial\n        # Run preprocessors\n        if self._hooks[PRE_LOAD]:\n            try:\n                processed_data = self._invoke_load_processors(\n                    PRE_LOAD,\n                    data,\n                    many=many,\n                    original_data=data,\n                    partial=partial,\n                    unknown=unknown,\n                )\n            except ValidationError as err:\n                errors = err.normalized_messages()\n                result: list | dict | None = None\n        else:\n            processed_data = data\n        if not errors:\n            # Deserialize data\n            result = self._deserialize(\n                processed_data,\n                error_store=error_store,\n                many=many,\n                partial=partial,\n                unknown=unknown,\n            )\n            # Run field-level validation\n            self._invoke_field_validators(\n                error_store=error_store, data=result, many=many\n            )\n            # Run schema-level validation\n            if self._hooks[VALIDATES_SCHEMA]:\n                field_errors = bool(error_store.errors)\n                self._invoke_schema_validators(\n                    error_store=error_store,\n                    pass_collection=True,\n                    data=result,\n                    original_data=data,\n                    many=many,\n                    partial=partial,\n                    unknown=unknown,\n                    field_errors=field_errors,\n                )\n                self._invoke_schema_validators(\n                    error_store=error_store,\n                    pass_collection=False,\n                    data=result,\n                    original_data=data,\n                    many=many,\n                    partial=partial,\n                    unknown=unknown,\n                    field_errors=field_errors,\n                )\n            errors = error_store.errors\n            # Run post processors\n            if not errors and postprocess and self._hooks[POST_LOAD]:\n                try:\n                    result = self._invoke_load_processors(\n                        POST_LOAD,\n                        result,\n                        many=many,\n                        original_data=data,\n                        partial=partial,\n                        unknown=unknown,\n                    )\n                except ValidationError as err:\n                    errors = err.normalized_messages()\n        if errors:\n            exc = ValidationError(errors, data=data, valid_data=result)\n            self.handle_error(exc, data, many=many, partial=partial)\n            raise exc\n\n        return result\n"
+          }
+        ],
+        "deferred": [
+          "src/marshmallow/exceptions.py:ValidationError@15",
+          "src/marshmallow/schema.py:Schema._deserialize@592",
+          "src/marshmallow/schema.py:Schema.load@703",
+          "src/marshmallow/schema.py:Schema.validate@811",
+          "src/marshmallow/error_store.py:ErrorStore@12",
+          "src/marshmallow/schema.py:Schema._invoke_field_validators@1120",
+          "src/marshmallow/schema.py:Schema._invoke_load_processors@1089"
+        ],
+        "budget_bytes": 12000,
+        "response_bytes": 7442,
+        "root_complete": true,
+        "support_complete": false,
+        "note": "Requested definitions are complete. Supporting slices may omit gaps. Static links and evidence scores are fallible. Read a deferred symbol directly for its full source.",
+        "unresolved": [
+          {
+            "symbol": "src/marshmallow/schema.py:Schema._do_load@838",
+            "references": [
+              {
+                "expression": "bool",
+                "line": 865,
+                "reason": "not_statically_resolved"
+              },
+              {
+                "expression": "err.normalized_messages",
+                "line": 881,
+                "reason": "not_statically_resolved"
+              },
+              {
+                "expression": "bool",
+                "line": 900,
+                "reason": "not_statically_resolved"
+              },
+              {
+                "expression": "err.normalized_messages",
+                "line": 934,
+                "reason": "not_statically_resolved"
+              }
+            ]
+          }
+        ],
+        "limits": {
+          "candidate_limit_hit": true,
+          "index_limit_hit": false,
+          "skipped_files": 0
+        }
+      },
+      "audit": {
+        "mode": "cost",
+        "roots": [
+          "src/marshmallow/schema.py:Schema._do_load@838"
+        ],
+        "detail": "full",
+        "state_invalidated_files": [],
+        "known_source_lines": 0,
+        "snapshot_sha256": "131cf9836f92798cf85d74986793ead655f2a6201a817daeb02898335b9713f4",
+        "quality_weight": 0,
+        "optimizer_states": 1454,
+        "support_selected": 1,
+        "root_complete": true,
+        "view": "full_roots_selected_support",
+        "support_selection_enabled": true,
+        "beam_width": 80,
+        "candidates": [
+          {
+            "id": "src/marshmallow/schema.py:Schema._do_load@838",
+            "role": "requested",
+            "priority": 1.5,
+            "available_views": [
+              "full"
+            ]
+          },
+          {
+            "id": "src/marshmallow/exceptions.py:ValidationError@15",
+            "role": "callee",
+            "priority": 1.01,
+            "available_views": [
+              "deferred",
+              "signature",
+              "outline",
+              "focus",
+              "full"
+            ]
+          },
+          {
+            "id": "src/marshmallow/schema.py:Schema._deserialize@592",
+            "role": "callee",
+            "priority": 1.01,
+            "available_views": [
+              "deferred",
+              "signature",
+              "outline",
+              "focus",
+              "full"
+            ]
+          },
+          {
+            "id": "src/marshmallow/schema.py:Schema.handle_error@481",
+            "role": "callee",
+            "priority": 0.89,
+            "available_views": [
+              "deferred",
+              "outline",
+              "full"
+            ]
+          },
+          {
+            "id": "src/marshmallow/schema.py:Schema.load@703",
+            "role": "caller",
+            "priority": 0.86,
+            "available_views": [
+              "deferred",
+              "outline",
+              "full"
+            ]
+          },
+          {
+            "id": "src/marshmallow/schema.py:Schema.validate@811",
+            "role": "caller",
+            "priority": 0.86,
+            "available_views": [
+              "deferred",
+              "signature",
+              "outline",
+              "full"
+            ]
+          },
+          {
+            "id": "src/marshmallow/error_store.py:ErrorStore@12",
+            "role": "callee",
+            "priority": 0.65,
+            "available_views": [
+              "deferred",
+              "signature",
+              "outline",
+              "full"
+            ]
+          },
+          {
+            "id": "src/marshmallow/schema.py:Schema._invoke_field_validators@1120",
+            "role": "callee",
+            "priority": 0.65,
+            "available_views": [
+              "deferred",
+              "signature",
+              "outline",
+              "focus",
+              "full"
+            ]
+          },
+          {
+            "id": "src/marshmallow/schema.py:Schema._invoke_load_processors@1089",
+            "role": "callee",
+            "priority": 0.65,
+            "available_views": [
+              "deferred",
+              "outline",
+              "full"
+            ]
+          }
+        ],
+        "selected_views": [
+          {
+            "symbol": "src/marshmallow/schema.py:Schema._do_load@838",
+            "role": "requested",
+            "view": "full"
+          },
+          {
+            "symbol": "src/marshmallow/schema.py:Schema.handle_error@481",
+            "role": "callee",
+            "view": "outline"
+          }
+        ],
+        "selected_public_tests": 0,
+        "objective": 13993.203464163822,
+        "predicted_future_bytes": 6551.203464163822,
+        "uncovered_evidence_score": 7.448334470989763,
+        "candidate_limit_hit": true
+      },
+      "seconds": 0.5488797999860253,
+      "verified_archive_lines": 120
+    }
+  }
+}

@@ -1,0 +1,648 @@
+{
+  "id": "b6--r2--reader--read1",
+  "task_id": "b6",
+  "original_arm": "reader",
+  "historical_index_display_seconds": 1.029982,
+  "measured_index_seconds": 1.4916563000006136,
+  "disposition": "paired",
+  "arguments": {
+    "targets": [
+      "src/marshmallow/schema.py:Schema._deserialize@592"
+    ],
+    "question": "How are partial paths converted for nested fields and how is required checked?",
+    "detail": "full",
+    "support": "auto",
+    "max_bytes": 12000,
+    "start_line": null
+  },
+  "roots": [
+    "src/marshmallow/schema.py:Schema._deserialize@592"
+  ],
+  "event_index": 11,
+  "original_packet_sha256": "0ff390596f8b6b4d7c0f15d4d37722d3dbbac4b062967e4b3dd8c7b814ccbcea",
+  "original_replay_identical": true,
+  "literal_command": "\"C:\\\\Users\\\\jense\\\\.cache\\\\codex-runtimes\\\\codex-primary-runtime\\\\dependencies\\\\native\\\\powershell\\\\pwsh.exe\" -Command \"& 'C:/Users/jense/AppData/Local/Temp/contextresearch-decision-tools-fresh-20261107/runtime/Scripts/python.exe' .context-tool/reader.py read 'src/marshmallow/schema.py:Schema._deserialize@592' --question 'How are partial paths converted for nested fields and how is required checked?' --detail full\"",
+  "state_before": {
+    "files": {},
+    "version": 1
+  },
+  "evaluation_order": [
+    "cost",
+    "bundle"
+  ],
+  "packets_identical": false,
+  "source_ranges_identical": false,
+  "quality_only_source_lines": 51,
+  "cost_only_source_lines": 0,
+  "selected_views_identical": false,
+  "pair": {
+    "cost": {
+      "packet": {
+        "version": "decision-bundle-v1",
+        "command": "context",
+        "snapshot_sha256": "131cf9836f92798cf85d74986793ead655f2a6201a817daeb02898335b9713f4",
+        "roots": [
+          "src/marshmallow/schema.py:Schema._deserialize@592"
+        ],
+        "views": [
+          {
+            "symbol": "src/marshmallow/schema.py:Schema._deserialize@592",
+            "role": "requested",
+            "view": "full"
+          }
+        ],
+        "items": [
+          {
+            "path": "src/marshmallow/schema.py",
+            "start_line": 13,
+            "end_line": 13,
+            "source_sha256": "1a8292f321044e09e7e3e19850bb6e9620a6bbd792396d344acf87b5391a10e7",
+            "text": "import typing\n"
+          },
+          {
+            "path": "src/marshmallow/schema.py",
+            "start_line": 17,
+            "end_line": 17,
+            "source_sha256": "1a8292f321044e09e7e3e19850bb6e9620a6bbd792396d344acf87b5391a10e7",
+            "text": "from collections.abc import Mapping, Sequence\n"
+          },
+          {
+            "path": "src/marshmallow/schema.py",
+            "start_line": 20,
+            "end_line": 20,
+            "source_sha256": "1a8292f321044e09e7e3e19850bb6e9620a6bbd792396d344acf87b5391a10e7",
+            "text": "from marshmallow import class_registry, types\n"
+          },
+          {
+            "path": "src/marshmallow/schema.py",
+            "start_line": 22,
+            "end_line": 22,
+            "source_sha256": "1a8292f321044e09e7e3e19850bb6e9620a6bbd792396d344acf87b5391a10e7",
+            "text": "from marshmallow.constants import EXCLUDE, INCLUDE, RAISE, missing\n"
+          },
+          {
+            "path": "src/marshmallow/schema.py",
+            "start_line": 31,
+            "end_line": 31,
+            "source_sha256": "1a8292f321044e09e7e3e19850bb6e9620a6bbd792396d344acf87b5391a10e7",
+            "text": "from marshmallow.error_store import ErrorStore\n"
+          },
+          {
+            "path": "src/marshmallow/schema.py",
+            "start_line": 34,
+            "end_line": 39,
+            "source_sha256": "1a8292f321044e09e7e3e19850bb6e9620a6bbd792396d344acf87b5391a10e7",
+            "text": "from marshmallow.utils import (\n    get_value,\n    is_collection,\n    is_sequence_but_not_string,\n    set_value,\n)\n"
+          },
+          {
+            "path": "src/marshmallow/schema.py",
+            "start_line": 224,
+            "end_line": 224,
+            "source_sha256": "1a8292f321044e09e7e3e19850bb6e9620a6bbd792396d344acf87b5391a10e7",
+            "text": "class Schema(metaclass=SchemaMeta):\n"
+          },
+          {
+            "path": "src/marshmallow/schema.py",
+            "start_line": 592,
+            "end_line": 701,
+            "source_sha256": "1a8292f321044e09e7e3e19850bb6e9620a6bbd792396d344acf87b5391a10e7",
+            "text": "    def _deserialize(\n        self,\n        data: Mapping[str, typing.Any] | Sequence[Mapping[str, typing.Any]],\n        *,\n        error_store: ErrorStore,\n        many: bool = False,\n        partial=None,\n        unknown: types.UnknownOption = RAISE,\n        index=None,\n    ) -> typing.Any | list[typing.Any]:\n        \"\"\"Deserialize ``data``.\n\n        :param data: The data to deserialize.\n        :param error_store: Structure to store errors.\n        :param many: `True` if ``data`` should be deserialized as a collection.\n        :param partial: Whether to ignore missing fields and not require\n            any fields declared. Propagates down to ``Nested`` fields as well. If\n            its value is an iterable, only missing fields listed in that iterable\n            will be ignored. Use dot delimiters to specify nested fields.\n        :param unknown: Whether to exclude, include, or raise an error for unknown\n            fields in the data. Use `EXCLUDE`, `INCLUDE` or `RAISE`.\n        :param index: Index of the item being serialized (for storing errors) if\n            serializing a collection, otherwise `None`.\n        :return: The deserialized data as `dict_class` instance or list of `dict_class`\n        instances if `many` is `True`.\n        \"\"\"\n        index_errors = self.opts.index_errors\n        index = index if index_errors else None\n        if many:\n            if not is_sequence_but_not_string(data):\n                error_store.store_error([self.error_messages[\"type\"]], index=index)\n                ret_l = []\n            else:\n                ret_l = [\n                    self._deserialize(\n                        d,\n                        error_store=error_store,\n                        many=False,\n                        partial=partial,\n                        unknown=unknown,\n                        index=idx,\n                    )\n                    for idx, d in enumerate(data)\n                ]\n            return ret_l\n        ret_d = self.dict_class()\n        # Check data is a dict\n        if not isinstance(data, Mapping):\n            error_store.store_error([self.error_messages[\"type\"]], index=index)\n        else:\n            partial_is_collection = is_collection(partial)\n            for attr_name, field_obj in self.load_fields.items():\n                field_name = (\n                    field_obj.data_key if field_obj.data_key is not None else attr_name\n                )\n                raw_value = data.get(field_name, missing)\n                if raw_value is missing:\n                    # Ignore missing field if we're allowed to.\n                    if partial is True or (\n                        partial_is_collection and attr_name in partial\n                    ):\n                        continue\n                d_kwargs = {}\n                # Allow partial loading of nested schemas.\n                if partial_is_collection:\n                    prefix = field_name + \".\"\n                    len_prefix = len(prefix)\n                    sub_partial = [\n                        f[len_prefix:] for f in partial if f.startswith(prefix)\n                    ]\n                    d_kwargs[\"partial\"] = sub_partial\n                elif partial is not None:\n                    d_kwargs[\"partial\"] = partial\n\n                def getter(\n                    val, field_obj=field_obj, field_name=field_name, d_kwargs=d_kwargs\n                ):\n                    return field_obj.deserialize(\n                        val,\n                        field_name,\n                        data,\n                        **d_kwargs,\n                    )\n\n                value = self._call_and_store(\n                    getter_func=getter,\n                    data=raw_value,\n                    field_name=field_name,\n                    error_store=error_store,\n                    index=index,\n                )\n                if value is not missing:\n                    key = field_obj.attribute or attr_name\n                    set_value(ret_d, key, value)\n            if unknown != EXCLUDE:\n                fields = {\n                    field_obj.data_key if field_obj.data_key is not None else field_name\n                    for field_name, field_obj in self.load_fields.items()\n                }\n                for key in set(data) - fields:\n                    value = data[key]\n                    if unknown == INCLUDE:\n                        ret_d[key] = value\n                    elif unknown == RAISE:\n                        error_store.store_error(\n                            [self.error_messages[\"unknown\"]],\n                            key,\n                            (index if index_errors else None),\n                        )\n        return ret_d\n"
+          }
+        ],
+        "deferred": [
+          "src/marshmallow/schema.py:Schema._do_load@838",
+          "src/marshmallow/error_store.py:ErrorStore@12",
+          "src/marshmallow/schema.py:Schema._call_and_store@505",
+          "src/marshmallow/utils.py:is_collection@28",
+          "src/marshmallow/utils.py:is_sequence_but_not_string@23",
+          "tests/test_context.py:TestContext.test_context_load_dump@31",
+          "tests/test_fields.py:TestField.test_custom_field_receives_attr_and_obj@79",
+          "src/marshmallow/utils.py:set_value@129"
+        ],
+        "budget_bytes": 12000,
+        "response_bytes": 8039,
+        "root_complete": true,
+        "support_complete": false,
+        "note": "Requested definitions are complete. Supporting slices may omit gaps. Static links and evidence scores are fallible. Read a deferred symbol directly for its full source.",
+        "unresolved": [
+          {
+            "symbol": "src/marshmallow/schema.py:Schema._deserialize@592",
+            "references": [
+              {
+                "expression": "error_store.store_error",
+                "line": 622,
+                "reason": "not_statically_resolved"
+              },
+              {
+                "expression": "enumerate",
+                "line": 634,
+                "reason": "not_statically_resolved"
+              },
+              {
+                "expression": "self.dict_class",
+                "line": 637,
+                "reason": "not_statically_resolved"
+              },
+              {
+                "expression": "isinstance",
+                "line": 639,
+                "reason": "not_statically_resolved"
+              }
+            ]
+          }
+        ],
+        "limits": {
+          "candidate_limit_hit": true,
+          "index_limit_hit": false,
+          "skipped_files": 0
+        }
+      },
+      "audit": {
+        "mode": "cost",
+        "roots": [
+          "src/marshmallow/schema.py:Schema._deserialize@592"
+        ],
+        "detail": "full",
+        "state_invalidated_files": [],
+        "known_source_lines": 0,
+        "snapshot_sha256": "131cf9836f92798cf85d74986793ead655f2a6201a817daeb02898335b9713f4",
+        "quality_weight": 0,
+        "optimizer_states": 1397,
+        "support_selected": 0,
+        "root_complete": true,
+        "view": "full_roots_selected_support",
+        "support_selection_enabled": true,
+        "beam_width": 80,
+        "candidates": [
+          {
+            "id": "src/marshmallow/schema.py:Schema._deserialize@592",
+            "role": "requested",
+            "priority": 1.5,
+            "available_views": [
+              "full"
+            ]
+          },
+          {
+            "id": "src/marshmallow/schema.py:Schema._do_load@838",
+            "role": "caller",
+            "priority": 0.86,
+            "available_views": [
+              "deferred",
+              "signature",
+              "outline",
+              "focus",
+              "full"
+            ]
+          },
+          {
+            "id": "src/marshmallow/error_store.py:ErrorStore@12",
+            "role": "callee",
+            "priority": 0.65,
+            "available_views": [
+              "deferred",
+              "signature",
+              "outline",
+              "full"
+            ]
+          },
+          {
+            "id": "src/marshmallow/schema.py:Schema._call_and_store@505",
+            "role": "callee",
+            "priority": 0.65,
+            "available_views": [
+              "deferred",
+              "signature",
+              "outline",
+              "full"
+            ]
+          },
+          {
+            "id": "src/marshmallow/utils.py:is_collection@28",
+            "role": "callee",
+            "priority": 0.65,
+            "available_views": [
+              "deferred",
+              "signature",
+              "full"
+            ]
+          },
+          {
+            "id": "src/marshmallow/utils.py:is_sequence_but_not_string@23",
+            "role": "callee",
+            "priority": 0.65,
+            "available_views": [
+              "deferred",
+              "signature",
+              "full"
+            ]
+          },
+          {
+            "id": "tests/test_context.py:TestContext.test_context_load_dump@31",
+            "role": "public_test",
+            "priority": 0.5,
+            "available_views": [
+              "deferred",
+              "signature",
+              "focus",
+              "full"
+            ]
+          },
+          {
+            "id": "tests/test_fields.py:TestField.test_custom_field_receives_attr_and_obj@79",
+            "role": "public_test",
+            "priority": 0.5,
+            "available_views": [
+              "deferred",
+              "signature",
+              "outline",
+              "full"
+            ]
+          },
+          {
+            "id": "src/marshmallow/utils.py:set_value@129",
+            "role": "callee",
+            "priority": 0.65,
+            "available_views": [
+              "deferred",
+              "signature",
+              "outline",
+              "full"
+            ]
+          }
+        ],
+        "selected_views": [
+          {
+            "symbol": "src/marshmallow/schema.py:Schema._deserialize@592",
+            "role": "requested",
+            "view": "full"
+          }
+        ],
+        "selected_public_tests": 0,
+        "objective": 11970.77,
+        "predicted_future_bytes": 3931.7700000000004,
+        "uncovered_evidence_score": 6.643000000000002,
+        "candidate_limit_hit": true
+      },
+      "seconds": 0.6372885000018869,
+      "verified_archive_lines": 122
+    },
+    "bundle": {
+      "packet": {
+        "version": "decision-bundle-v1",
+        "command": "context",
+        "snapshot_sha256": "131cf9836f92798cf85d74986793ead655f2a6201a817daeb02898335b9713f4",
+        "roots": [
+          "src/marshmallow/schema.py:Schema._deserialize@592"
+        ],
+        "views": [
+          {
+            "symbol": "src/marshmallow/schema.py:Schema._deserialize@592",
+            "role": "requested",
+            "view": "full"
+          },
+          {
+            "symbol": "src/marshmallow/error_store.py:ErrorStore@12",
+            "role": "callee",
+            "view": "outline"
+          },
+          {
+            "symbol": "src/marshmallow/schema.py:Schema._call_and_store@505",
+            "role": "callee",
+            "view": "outline"
+          },
+          {
+            "symbol": "src/marshmallow/utils.py:is_collection@28",
+            "role": "callee",
+            "view": "full"
+          },
+          {
+            "symbol": "src/marshmallow/utils.py:is_sequence_but_not_string@23",
+            "role": "callee",
+            "view": "full"
+          },
+          {
+            "symbol": "src/marshmallow/utils.py:set_value@129",
+            "role": "callee",
+            "view": "full"
+          }
+        ],
+        "items": [
+          {
+            "path": "src/marshmallow/error_store.py",
+            "start_line": 9,
+            "end_line": 9,
+            "source_sha256": "e7eeb67a5f04cb6c39f71f050e1502e5a7cfbbadcd5e3ba62a201a80018bf5b6",
+            "text": "from marshmallow.exceptions import SCHEMA\n"
+          },
+          {
+            "path": "src/marshmallow/error_store.py",
+            "start_line": 12,
+            "end_line": 24,
+            "source_sha256": "e7eeb67a5f04cb6c39f71f050e1502e5a7cfbbadcd5e3ba62a201a80018bf5b6",
+            "text": "class ErrorStore:\n    def __init__(self):\n        #: Dictionary of errors stored during serialization\n        self.errors = {}\n\n    def store_error(self, messages, field_name=SCHEMA, index=None):\n        # field error  -> store/merge error messages under field name key\n        # schema error -> if string or list, store/merge under _schema key\n        #              -> if dict, store/merge with other top-level keys\n        messages = copy_containers(messages)\n        if field_name != SCHEMA or not isinstance(messages, dict):\n            messages = {field_name: messages}\n        if index is not None:\n"
+          },
+          {
+            "path": "src/marshmallow/schema.py",
+            "start_line": 13,
+            "end_line": 13,
+            "source_sha256": "1a8292f321044e09e7e3e19850bb6e9620a6bbd792396d344acf87b5391a10e7",
+            "text": "import typing\n"
+          },
+          {
+            "path": "src/marshmallow/schema.py",
+            "start_line": 17,
+            "end_line": 17,
+            "source_sha256": "1a8292f321044e09e7e3e19850bb6e9620a6bbd792396d344acf87b5391a10e7",
+            "text": "from collections.abc import Mapping, Sequence\n"
+          },
+          {
+            "path": "src/marshmallow/schema.py",
+            "start_line": 20,
+            "end_line": 20,
+            "source_sha256": "1a8292f321044e09e7e3e19850bb6e9620a6bbd792396d344acf87b5391a10e7",
+            "text": "from marshmallow import class_registry, types\n"
+          },
+          {
+            "path": "src/marshmallow/schema.py",
+            "start_line": 22,
+            "end_line": 22,
+            "source_sha256": "1a8292f321044e09e7e3e19850bb6e9620a6bbd792396d344acf87b5391a10e7",
+            "text": "from marshmallow.constants import EXCLUDE, INCLUDE, RAISE, missing\n"
+          },
+          {
+            "path": "src/marshmallow/schema.py",
+            "start_line": 31,
+            "end_line": 32,
+            "source_sha256": "1a8292f321044e09e7e3e19850bb6e9620a6bbd792396d344acf87b5391a10e7",
+            "text": "from marshmallow.error_store import ErrorStore\nfrom marshmallow.exceptions import SCHEMA, StringNotCollectionError, ValidationError\n"
+          },
+          {
+            "path": "src/marshmallow/schema.py",
+            "start_line": 34,
+            "end_line": 39,
+            "source_sha256": "1a8292f321044e09e7e3e19850bb6e9620a6bbd792396d344acf87b5391a10e7",
+            "text": "from marshmallow.utils import (\n    get_value,\n    is_collection,\n    is_sequence_but_not_string,\n    set_value,\n)\n"
+          },
+          {
+            "path": "src/marshmallow/schema.py",
+            "start_line": 224,
+            "end_line": 224,
+            "source_sha256": "1a8292f321044e09e7e3e19850bb6e9620a6bbd792396d344acf87b5391a10e7",
+            "text": "class Schema(metaclass=SchemaMeta):\n"
+          },
+          {
+            "path": "src/marshmallow/schema.py",
+            "start_line": 505,
+            "end_line": 506,
+            "source_sha256": "1a8292f321044e09e7e3e19850bb6e9620a6bbd792396d344acf87b5391a10e7",
+            "text": "    @staticmethod\n    def _call_and_store(getter_func, data, *, field_name, error_store, index=None):\n"
+          },
+          {
+            "path": "src/marshmallow/schema.py",
+            "start_line": 516,
+            "end_line": 518,
+            "source_sha256": "1a8292f321044e09e7e3e19850bb6e9620a6bbd792396d344acf87b5391a10e7",
+            "text": "        try:\n            value = getter_func(data)\n        except ValidationError as error:\n"
+          },
+          {
+            "path": "src/marshmallow/schema.py",
+            "start_line": 522,
+            "end_line": 523,
+            "source_sha256": "1a8292f321044e09e7e3e19850bb6e9620a6bbd792396d344acf87b5391a10e7",
+            "text": "            return error.valid_data or missing\n        return value\n"
+          },
+          {
+            "path": "src/marshmallow/schema.py",
+            "start_line": 592,
+            "end_line": 701,
+            "source_sha256": "1a8292f321044e09e7e3e19850bb6e9620a6bbd792396d344acf87b5391a10e7",
+            "text": "    def _deserialize(\n        self,\n        data: Mapping[str, typing.Any] | Sequence[Mapping[str, typing.Any]],\n        *,\n        error_store: ErrorStore,\n        many: bool = False,\n        partial=None,\n        unknown: types.UnknownOption = RAISE,\n        index=None,\n    ) -> typing.Any | list[typing.Any]:\n        \"\"\"Deserialize ``data``.\n\n        :param data: The data to deserialize.\n        :param error_store: Structure to store errors.\n        :param many: `True` if ``data`` should be deserialized as a collection.\n        :param partial: Whether to ignore missing fields and not require\n            any fields declared. Propagates down to ``Nested`` fields as well. If\n            its value is an iterable, only missing fields listed in that iterable\n            will be ignored. Use dot delimiters to specify nested fields.\n        :param unknown: Whether to exclude, include, or raise an error for unknown\n            fields in the data. Use `EXCLUDE`, `INCLUDE` or `RAISE`.\n        :param index: Index of the item being serialized (for storing errors) if\n            serializing a collection, otherwise `None`.\n        :return: The deserialized data as `dict_class` instance or list of `dict_class`\n        instances if `many` is `True`.\n        \"\"\"\n        index_errors = self.opts.index_errors\n        index = index if index_errors else None\n        if many:\n            if not is_sequence_but_not_string(data):\n                error_store.store_error([self.error_messages[\"type\"]], index=index)\n                ret_l = []\n            else:\n                ret_l = [\n                    self._deserialize(\n                        d,\n                        error_store=error_store,\n                        many=False,\n                        partial=partial,\n                        unknown=unknown,\n                        index=idx,\n                    )\n                    for idx, d in enumerate(data)\n                ]\n            return ret_l\n        ret_d = self.dict_class()\n        # Check data is a dict\n        if not isinstance(data, Mapping):\n            error_store.store_error([self.error_messages[\"type\"]], index=index)\n        else:\n            partial_is_collection = is_collection(partial)\n            for attr_name, field_obj in self.load_fields.items():\n                field_name = (\n                    field_obj.data_key if field_obj.data_key is not None else attr_name\n                )\n                raw_value = data.get(field_name, missing)\n                if raw_value is missing:\n                    # Ignore missing field if we're allowed to.\n                    if partial is True or (\n                        partial_is_collection and attr_name in partial\n                    ):\n                        continue\n                d_kwargs = {}\n                # Allow partial loading of nested schemas.\n                if partial_is_collection:\n                    prefix = field_name + \".\"\n                    len_prefix = len(prefix)\n                    sub_partial = [\n                        f[len_prefix:] for f in partial if f.startswith(prefix)\n                    ]\n                    d_kwargs[\"partial\"] = sub_partial\n                elif partial is not None:\n                    d_kwargs[\"partial\"] = partial\n\n                def getter(\n                    val, field_obj=field_obj, field_name=field_name, d_kwargs=d_kwargs\n                ):\n                    return field_obj.deserialize(\n                        val,\n                        field_name,\n                        data,\n                        **d_kwargs,\n                    )\n\n                value = self._call_and_store(\n                    getter_func=getter,\n                    data=raw_value,\n                    field_name=field_name,\n                    error_store=error_store,\n                    index=index,\n                )\n                if value is not missing:\n                    key = field_obj.attribute or attr_name\n                    set_value(ret_d, key, value)\n            if unknown != EXCLUDE:\n                fields = {\n                    field_obj.data_key if field_obj.data_key is not None else field_name\n                    for field_name, field_obj in self.load_fields.items()\n                }\n                for key in set(data) - fields:\n                    value = data[key]\n                    if unknown == INCLUDE:\n                        ret_d[key] = value\n                    elif unknown == RAISE:\n                        error_store.store_error(\n                            [self.error_messages[\"unknown\"]],\n                            key,\n                            (index if index_errors else None),\n                        )\n        return ret_d\n"
+          },
+          {
+            "path": "src/marshmallow/utils.py",
+            "start_line": 7,
+            "end_line": 8,
+            "source_sha256": "608dfcbd56c8c1af53d643eb9d6f2c17a1e64db8b430565837320d2b0b5bc5ec",
+            "text": "import typing\nfrom collections.abc import Mapping, Sequence\n"
+          },
+          {
+            "path": "src/marshmallow/utils.py",
+            "start_line": 23,
+            "end_line": 25,
+            "source_sha256": "608dfcbd56c8c1af53d643eb9d6f2c17a1e64db8b430565837320d2b0b5bc5ec",
+            "text": "def is_sequence_but_not_string(obj) -> typing.TypeGuard[Sequence]:\n    \"\"\"Return True if ``obj`` is a sequence that isn't a string.\"\"\"\n    return isinstance(obj, Sequence) and not isinstance(obj, (str, bytes))\n"
+          },
+          {
+            "path": "src/marshmallow/utils.py",
+            "start_line": 28,
+            "end_line": 30,
+            "source_sha256": "608dfcbd56c8c1af53d643eb9d6f2c17a1e64db8b430565837320d2b0b5bc5ec",
+            "text": "def is_collection(obj) -> typing.TypeGuard[typing.Iterable]:\n    \"\"\"Return True if ``obj`` is a collection type, e.g list, tuple, queryset.\"\"\"\n    return is_iterable_but_not_string(obj) and not isinstance(obj, Mapping)\n"
+          },
+          {
+            "path": "src/marshmallow/utils.py",
+            "start_line": 129,
+            "end_line": 149,
+            "source_sha256": "608dfcbd56c8c1af53d643eb9d6f2c17a1e64db8b430565837320d2b0b5bc5ec",
+            "text": "def set_value(dct: dict[str, typing.Any], key: str, value: typing.Any):\n    \"\"\"Set a value in a dict. If `key` contains a '.', it is assumed\n    be a path (i.e. dot-delimited string) to the value's location.\n\n    ::\n\n        >>> d = {}\n        >>> set_value(d, 'foo.bar', 42)\n        >>> d\n        {'foo': {'bar': 42}}\n    \"\"\"\n    if \".\" in key:\n        head, rest = key.split(\".\", 1)\n        target = dct.setdefault(head, {})\n        if not isinstance(target, dict):\n            raise ValueError(\n                f\"Cannot set {key} in {head} due to existing value: {target}\"\n            )\n        set_value(target, rest, value)\n    else:\n        dct[key] = value\n"
+          }
+        ],
+        "deferred": [
+          "src/marshmallow/schema.py:Schema._do_load@838",
+          "tests/test_context.py:TestContext.test_context_load_dump@31",
+          "tests/test_fields.py:TestField.test_custom_field_receives_attr_and_obj@79"
+        ],
+        "budget_bytes": 12000,
+        "response_bytes": 11924,
+        "root_complete": true,
+        "support_complete": false,
+        "note": "Requested definitions are complete. Supporting slices may omit gaps. Static links and evidence scores are fallible. Read a deferred symbol directly for its full source.",
+        "unresolved": [
+          {
+            "symbol": "src/marshmallow/schema.py:Schema._deserialize@592",
+            "references": [
+              {
+                "expression": "error_store.store_error",
+                "line": 622,
+                "reason": "not_statically_resolved"
+              },
+              {
+                "expression": "enumerate",
+                "line": 634,
+                "reason": "not_statically_resolved"
+              },
+              {
+                "expression": "self.dict_class",
+                "line": 637,
+                "reason": "not_statically_resolved"
+              },
+              {
+                "expression": "isinstance",
+                "line": 639,
+                "reason": "not_statically_resolved"
+              }
+            ]
+          }
+        ],
+        "limits": {
+          "candidate_limit_hit": true,
+          "index_limit_hit": false,
+          "skipped_files": 0
+        }
+      },
+      "audit": {
+        "mode": "bundle",
+        "roots": [
+          "src/marshmallow/schema.py:Schema._deserialize@592"
+        ],
+        "detail": "full",
+        "state_invalidated_files": [],
+        "known_source_lines": 0,
+        "snapshot_sha256": "131cf9836f92798cf85d74986793ead655f2a6201a817daeb02898335b9713f4",
+        "quality_weight": 1800,
+        "optimizer_states": 1397,
+        "support_selected": 5,
+        "root_complete": true,
+        "view": "full_roots_selected_support",
+        "support_selection_enabled": true,
+        "beam_width": 80,
+        "candidates": [
+          {
+            "id": "src/marshmallow/schema.py:Schema._deserialize@592",
+            "role": "requested",
+            "priority": 1.5,
+            "available_views": [
+              "full"
+            ]
+          },
+          {
+            "id": "src/marshmallow/schema.py:Schema._do_load@838",
+            "role": "caller",
+            "priority": 0.86,
+            "available_views": [
+              "deferred",
+              "signature",
+              "outline",
+              "focus",
+              "full"
+            ]
+          },
+          {
+            "id": "src/marshmallow/error_store.py:ErrorStore@12",
+            "role": "callee",
+            "priority": 0.65,
+            "available_views": [
+              "deferred",
+              "signature",
+              "outline",
+              "full"
+            ]
+          },
+          {
+            "id": "src/marshmallow/schema.py:Schema._call_and_store@505",
+            "role": "callee",
+            "priority": 0.65,
+            "available_views": [
+              "deferred",
+              "signature",
+              "outline",
+              "full"
+            ]
+          },
+          {
+            "id": "src/marshmallow/utils.py:is_collection@28",
+            "role": "callee",
+            "priority": 0.65,
+            "available_views": [
+              "deferred",
+              "signature",
+              "full"
+            ]
+          },
+          {
+            "id": "src/marshmallow/utils.py:is_sequence_but_not_string@23",
+            "role": "callee",
+            "priority": 0.65,
+            "available_views": [
+              "deferred",
+              "signature",
+              "full"
+            ]
+          },
+          {
+            "id": "tests/test_context.py:TestContext.test_context_load_dump@31",
+            "role": "public_test",
+            "priority": 0.5,
+            "available_views": [
+              "deferred",
+              "signature",
+              "focus",
+              "full"
+            ]
+          },
+          {
+            "id": "tests/test_fields.py:TestField.test_custom_field_receives_attr_and_obj@79",
+            "role": "public_test",
+            "priority": 0.5,
+            "available_views": [
+              "deferred",
+              "signature",
+              "outline",
+              "full"
+            ]
+          },
+          {
+            "id": "src/marshmallow/utils.py:set_value@129",
+            "role": "callee",
+            "priority": 0.65,
+            "available_views": [
+              "deferred",
+              "signature",
+              "outline",
+              "full"
+            ]
+          }
+        ],
+        "selected_views": [
+          {
+            "symbol": "src/marshmallow/schema.py:Schema._deserialize@592",
+            "role": "requested",
+            "view": "full"
+          },
+          {
+            "symbol": "src/marshmallow/error_store.py:ErrorStore@12",
+            "role": "callee",
+            "view": "outline"
+          },
+          {
+            "symbol": "src/marshmallow/schema.py:Schema._call_and_store@505",
+            "role": "callee",
+            "view": "outline"
+          },
+          {
+            "symbol": "src/marshmallow/utils.py:is_collection@28",
+            "role": "callee",
+            "view": "full"
+          },
+          {
+            "symbol": "src/marshmallow/utils.py:is_sequence_but_not_string@23",
+            "role": "callee",
+            "view": "full"
+          },
+          {
+            "symbol": "src/marshmallow/utils.py:set_value@129",
+            "role": "callee",
+            "view": "full"
+          }
+        ],
+        "selected_public_tests": 0,
+        "objective": 19193.072853130972,
+        "predicted_future_bytes": 2564.5962517925427,
+        "uncovered_evidence_score": 2.613598111854684,
+        "candidate_limit_hit": true
+      },
+      "seconds": 0.7023431999841705,
+      "verified_archive_lines": 173
+    }
+  }
+}

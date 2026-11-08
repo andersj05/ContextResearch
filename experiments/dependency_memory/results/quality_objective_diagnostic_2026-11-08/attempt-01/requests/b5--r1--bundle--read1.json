@@ -1,0 +1,294 @@
+{
+  "id": "b5--r1--bundle--read1",
+  "task_id": "b5",
+  "original_arm": "bundle",
+  "disposition": "paired",
+  "arguments": {
+    "targets": [
+      "src/marshmallow/fields.py:Pluck._field_data_key@710"
+    ],
+    "question": "How does Pluck choose the child serialized key, and how do single/many paths use it?",
+    "detail": "full",
+    "support": "auto",
+    "max_bytes": 12000,
+    "start_line": null
+  },
+  "roots": [
+    "src/marshmallow/fields.py:Pluck._field_data_key@710"
+  ],
+  "event_index": 9,
+  "original_packet_sha256": "a40bbe7d02588dedadc389d521e3ebc84bab2ecc9806ab1d81468ca41058ec46",
+  "original_replay_identical": true,
+  "literal_command": "\"C:\\\\Users\\\\jense\\\\.cache\\\\codex-runtimes\\\\codex-primary-runtime\\\\dependencies\\\\native\\\\powershell\\\\pwsh.exe\" -Command \"& 'C:/Users/jense/AppData/Local/Temp/contextresearch-decision-tools-fresh-20261107/runtime/Scripts/python.exe' .context-tool/reader.py read 'src/marshmallow/fields.py:Pluck._field_data_key@710' --question 'How does Pluck choose the child serialized key, and how do single/many paths use it?' --detail full\"",
+  "state_before": {
+    "files": {},
+    "version": 1
+  },
+  "evaluation_order": [
+    "cost",
+    "bundle"
+  ],
+  "packets_identical": false,
+  "source_ranges_identical": false,
+  "quality_only_source_lines": 15,
+  "cost_only_source_lines": 0,
+  "selected_views_identical": false,
+  "pair": {
+    "cost": {
+      "packet": {
+        "version": "decision-bundle-v1",
+        "command": "context",
+        "snapshot_sha256": "dd5b5c1823d122caea277ba5a6e165e39686eb12764195cc999d824e277e91df",
+        "roots": [
+          "src/marshmallow/fields.py:Pluck._field_data_key@710"
+        ],
+        "views": [
+          {
+            "symbol": "src/marshmallow/fields.py:Pluck._field_data_key@710",
+            "role": "requested",
+            "view": "full"
+          }
+        ],
+        "items": [
+          {
+            "path": "src/marshmallow/fields.py",
+            "start_line": 670,
+            "end_line": 670,
+            "source_sha256": "f4d22965f9583b803307c3d02e3c1b5210c7e2f81e7b213969df25d1f3e20669",
+            "text": "class Pluck(Nested):\n"
+          },
+          {
+            "path": "src/marshmallow/fields.py",
+            "start_line": 710,
+            "end_line": 713,
+            "source_sha256": "f4d22965f9583b803307c3d02e3c1b5210c7e2f81e7b213969df25d1f3e20669",
+            "text": "    @property\n    def _field_data_key(self) -> str:\n        only_field = self.schema.fields[self.field_name]\n        return only_field.data_key or self.field_name\n"
+          }
+        ],
+        "deferred": [
+          "src/marshmallow/fields.py:Pluck._deserialize@723",
+          "src/marshmallow/fields.py:Pluck._serialize@715"
+        ],
+        "budget_bytes": 12000,
+        "response_bytes": 1310,
+        "root_complete": true,
+        "support_complete": false,
+        "note": "Requested definitions are complete. Supporting slices may omit gaps. Static links and evidence scores are fallible. Read a deferred symbol directly for its full source.",
+        "unresolved": [],
+        "limits": {
+          "candidate_limit_hit": false,
+          "index_limit_hit": false,
+          "skipped_files": 0
+        }
+      },
+      "audit": {
+        "mode": "cost",
+        "roots": [
+          "src/marshmallow/fields.py:Pluck._field_data_key@710"
+        ],
+        "detail": "full",
+        "state_invalidated_files": [],
+        "known_source_lines": 0,
+        "snapshot_sha256": "dd5b5c1823d122caea277ba5a6e165e39686eb12764195cc999d824e277e91df",
+        "quality_weight": 0,
+        "optimizer_states": 12,
+        "support_selected": 0,
+        "root_complete": true,
+        "view": "full_roots_selected_support",
+        "support_selection_enabled": true,
+        "beam_width": 80,
+        "candidates": [
+          {
+            "id": "src/marshmallow/fields.py:Pluck._field_data_key@710",
+            "role": "requested",
+            "priority": 1.5,
+            "available_views": [
+              "full"
+            ]
+          },
+          {
+            "id": "src/marshmallow/fields.py:Pluck._deserialize@723",
+            "role": "caller",
+            "priority": 0.62,
+            "available_views": [
+              "deferred",
+              "signature",
+              "full"
+            ]
+          },
+          {
+            "id": "src/marshmallow/fields.py:Pluck._serialize@715",
+            "role": "caller",
+            "priority": 0.62,
+            "available_views": [
+              "deferred",
+              "signature",
+              "full"
+            ]
+          }
+        ],
+        "selected_views": [
+          {
+            "symbol": "src/marshmallow/fields.py:Pluck._field_data_key@710",
+            "role": "requested",
+            "view": "full"
+          }
+        ],
+        "selected_public_tests": 0,
+        "objective": 1714.55,
+        "predicted_future_bytes": 404.54999999999995,
+        "uncovered_evidence_score": 1.612,
+        "candidate_limit_hit": false
+      },
+      "seconds": 0.030705899989698082,
+      "verified_archive_lines": 5
+    },
+    "bundle": {
+      "packet": {
+        "version": "decision-bundle-v1",
+        "command": "context",
+        "snapshot_sha256": "dd5b5c1823d122caea277ba5a6e165e39686eb12764195cc999d824e277e91df",
+        "roots": [
+          "src/marshmallow/fields.py:Pluck._field_data_key@710"
+        ],
+        "views": [
+          {
+            "symbol": "src/marshmallow/fields.py:Pluck._field_data_key@710",
+            "role": "requested",
+            "view": "full"
+          },
+          {
+            "symbol": "src/marshmallow/fields.py:Pluck._deserialize@723",
+            "role": "caller",
+            "view": "full"
+          },
+          {
+            "symbol": "src/marshmallow/fields.py:Pluck._serialize@715",
+            "role": "caller",
+            "view": "full"
+          }
+        ],
+        "items": [
+          {
+            "path": "src/marshmallow/fields.py",
+            "start_line": 31,
+            "end_line": 31,
+            "source_sha256": "f4d22965f9583b803307c3d02e3c1b5210c7e2f81e7b213969df25d1f3e20669",
+            "text": "from marshmallow import class_registry, types, utils, validate\n"
+          },
+          {
+            "path": "src/marshmallow/fields.py",
+            "start_line": 670,
+            "end_line": 670,
+            "source_sha256": "f4d22965f9583b803307c3d02e3c1b5210c7e2f81e7b213969df25d1f3e20669",
+            "text": "class Pluck(Nested):\n"
+          },
+          {
+            "path": "src/marshmallow/fields.py",
+            "start_line": 710,
+            "end_line": 713,
+            "source_sha256": "f4d22965f9583b803307c3d02e3c1b5210c7e2f81e7b213969df25d1f3e20669",
+            "text": "    @property\n    def _field_data_key(self) -> str:\n        only_field = self.schema.fields[self.field_name]\n        return only_field.data_key or self.field_name\n"
+          },
+          {
+            "path": "src/marshmallow/fields.py",
+            "start_line": 715,
+            "end_line": 721,
+            "source_sha256": "f4d22965f9583b803307c3d02e3c1b5210c7e2f81e7b213969df25d1f3e20669",
+            "text": "    def _serialize(self, nested_obj, attr, obj, **kwargs):\n        ret = super()._serialize(nested_obj, attr, obj, **kwargs)\n        if ret is None:\n            return None\n        if self.many:\n            return utils.pluck(ret, key=self._field_data_key)\n        return ret[self._field_data_key]\n"
+          },
+          {
+            "path": "src/marshmallow/fields.py",
+            "start_line": 723,
+            "end_line": 729,
+            "source_sha256": "f4d22965f9583b803307c3d02e3c1b5210c7e2f81e7b213969df25d1f3e20669",
+            "text": "    def _deserialize(self, value, attr, data, partial=None, **kwargs):\n        self._test_collection(value)\n        if self.many:\n            value = [{self._field_data_key: v} for v in value]\n        else:\n            value = {self._field_data_key: value}\n        return self._load(value, partial=partial)\n"
+          }
+        ],
+        "deferred": [],
+        "budget_bytes": 12000,
+        "response_bytes": 2559,
+        "root_complete": true,
+        "support_complete": true,
+        "note": "Requested definitions are complete. Supporting slices may omit gaps. Static links and evidence scores are fallible. Read a deferred symbol directly for its full source.",
+        "unresolved": [],
+        "limits": {
+          "candidate_limit_hit": false,
+          "index_limit_hit": false,
+          "skipped_files": 0
+        }
+      },
+      "audit": {
+        "mode": "bundle",
+        "roots": [
+          "src/marshmallow/fields.py:Pluck._field_data_key@710"
+        ],
+        "detail": "full",
+        "state_invalidated_files": [],
+        "known_source_lines": 0,
+        "snapshot_sha256": "dd5b5c1823d122caea277ba5a6e165e39686eb12764195cc999d824e277e91df",
+        "quality_weight": 1800,
+        "optimizer_states": 12,
+        "support_selected": 2,
+        "root_complete": true,
+        "view": "full_roots_selected_support",
+        "support_selection_enabled": true,
+        "beam_width": 80,
+        "candidates": [
+          {
+            "id": "src/marshmallow/fields.py:Pluck._field_data_key@710",
+            "role": "requested",
+            "priority": 1.5,
+            "available_views": [
+              "full"
+            ]
+          },
+          {
+            "id": "src/marshmallow/fields.py:Pluck._deserialize@723",
+            "role": "caller",
+            "priority": 0.62,
+            "available_views": [
+              "deferred",
+              "signature",
+              "full"
+            ]
+          },
+          {
+            "id": "src/marshmallow/fields.py:Pluck._serialize@715",
+            "role": "caller",
+            "priority": 0.62,
+            "available_views": [
+              "deferred",
+              "signature",
+              "full"
+            ]
+          }
+        ],
+        "selected_views": [
+          {
+            "symbol": "src/marshmallow/fields.py:Pluck._field_data_key@710",
+            "role": "requested",
+            "view": "full"
+          },
+          {
+            "symbol": "src/marshmallow/fields.py:Pluck._deserialize@723",
+            "role": "caller",
+            "view": "full"
+          },
+          {
+            "symbol": "src/marshmallow/fields.py:Pluck._serialize@715",
+            "role": "caller",
+            "view": "full"
+          }
+        ],
+        "selected_public_tests": 0,
+        "objective": 2559.0,
+        "predicted_future_bytes": 0.0,
+        "uncovered_evidence_score": 0.0,
+        "candidate_limit_hit": false
+      },
+      "seconds": 0.031581099989125505,
+      "verified_archive_lines": 20
+    }
+  }
+}

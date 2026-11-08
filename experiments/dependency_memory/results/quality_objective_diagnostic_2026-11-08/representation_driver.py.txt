@@ -1,0 +1,35 @@
+"""Count source payload and representation bytes in already audited packets."""
+from collections import Counter
+import hashlib
+import json
+from pathlib import Path
+
+root=Path(__file__).resolve().parents[1]
+run=root/'experiments/dependency_memory/results/quality_objective_diagnostic_2026-11-08'
+read=lambda p:json.loads(p.read_text(encoding='utf-8'))
+sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+audit=read(run/'audit.json')
+assert audit['passed']
+totals={m:Counter() for m in ('cost','bundle')}
+support={m:Counter() for m in totals}
+bindings={'audit.json':sha(run/'audit.json')}
+for entry in audit['records']:
+    path=run/entry['attempt']/'requests'/(entry['id']+'.json')
+    bindings[path.relative_to(run).as_posix()]=sha(path)
+    record=read(path)
+    for mode in totals:
+        packet=record['pair'][mode]['packet']
+        source_bytes=sum(len(i.get('text','').encode('utf-8')) for i in packet['items'])
+        totals[mode].update(source_text_utf8_bytes=source_bytes,
+            serialized_packet_utf8_bytes=packet['response_bytes'],
+            metadata_json_and_escaping_bytes=packet['response_bytes']-source_bytes)
+        support[mode].update(v['view'] for v in packet.get('views',[]) if v['role']!='requested')
+result={'model_calls':0,'requests':len(audit['records']),
+    'totals':{k:dict(v) for k,v in totals.items()},
+    'support_view_counts':{k:dict(v) for k,v in support.items()},
+    'bindings_sha256':bindings,'generator_sha256':sha(Path(__file__)),
+    'scope':'Literal source bytes versus full inner JSON; the difference includes metadata, framing and source escaping. No token counts or native cost measurements.'}
+(run/'representation_driver.py.txt').write_bytes(Path(__file__).read_bytes())
+with (run/'representation_summary.json').open('x',encoding='utf-8',newline='\n') as f:
+    json.dump(result,f,indent=2);f.write('\n')
+print(json.dumps({k:v for k,v in result.items() if k!='bindings_sha256'}))

@@ -1,0 +1,631 @@
+{
+  "id": "b1--r1--reader--read1",
+  "task_id": "b1",
+  "original_arm": "reader",
+  "historical_index_display_seconds": 1.286739,
+  "measured_index_seconds": 2.1905061999859754,
+  "disposition": "paired",
+  "arguments": {
+    "targets": [
+      "src/jinja2/environment.py:Environment.overlay@386"
+    ],
+    "question": "How does overlay determine async mode, and which tests cover overlay behavior?",
+    "detail": "auto",
+    "support": "auto",
+    "max_bytes": 12000,
+    "start_line": null
+  },
+  "roots": [
+    "src/jinja2/environment.py:Environment.overlay@386"
+  ],
+  "event_index": 9,
+  "original_packet_sha256": "23222431fa59919c8fd978a226386a64f54dfd81fa3a372242641b27c64dae0f",
+  "original_replay_identical": true,
+  "literal_command": "\"C:\\\\Users\\\\jense\\\\.cache\\\\codex-runtimes\\\\codex-primary-runtime\\\\dependencies\\\\native\\\\powershell\\\\pwsh.exe\" -Command \"& 'C:/Users/jense/AppData/Local/Temp/contextresearch-decision-tools-fresh-20261107/runtime/Scripts/python.exe' .context-tool/reader.py read 'src/jinja2/environment.py:Environment.overlay@386' --question 'How does overlay determine async mode, and which tests cover overlay behavior?'\"",
+  "state_before": {
+    "files": {},
+    "version": 1
+  },
+  "evaluation_order": [
+    "cost",
+    "bundle"
+  ],
+  "packets_identical": false,
+  "source_ranges_identical": false,
+  "quality_only_source_lines": 94,
+  "cost_only_source_lines": 0,
+  "selected_views_identical": false,
+  "pair": {
+    "cost": {
+      "packet": {
+        "version": "decision-bundle-v1",
+        "command": "context",
+        "snapshot_sha256": "43b685bd715f99d9df971853a5dbeac95dab4a835a1f4d25128b72b86ae18fa1",
+        "roots": [
+          "src/jinja2/environment.py:Environment.overlay@386"
+        ],
+        "views": [
+          {
+            "symbol": "src/jinja2/environment.py:Environment.overlay@386",
+            "role": "requested",
+            "view": "full"
+          }
+        ],
+        "items": [
+          {
+            "path": "src/jinja2/environment.py",
+            "start_line": 7,
+            "end_line": 7,
+            "source_sha256": "ab7d56a8c19522b29095cdd95ed6f11d23071a3f45bf5a29b7cb3e18bc6cc4a7",
+            "text": "import typing as t\n"
+          },
+          {
+            "path": "src/jinja2/environment.py",
+            "start_line": 48,
+            "end_line": 48,
+            "source_sha256": "ab7d56a8c19522b29095cdd95ed6f11d23071a3f45bf5a29b7cb3e18bc6cc4a7",
+            "text": "from .runtime import Undefined\n"
+          },
+          {
+            "path": "src/jinja2/environment.py",
+            "start_line": 55,
+            "end_line": 55,
+            "source_sha256": "ab7d56a8c19522b29095cdd95ed6f11d23071a3f45bf5a29b7cb3e18bc6cc4a7",
+            "text": "from .utils import missing\n"
+          },
+          {
+            "path": "src/jinja2/environment.py",
+            "start_line": 144,
+            "end_line": 144,
+            "source_sha256": "ab7d56a8c19522b29095cdd95ed6f11d23071a3f45bf5a29b7cb3e18bc6cc4a7",
+            "text": "class Environment:\n"
+          },
+          {
+            "path": "src/jinja2/environment.py",
+            "start_line": 386,
+            "end_line": 452,
+            "source_sha256": "ab7d56a8c19522b29095cdd95ed6f11d23071a3f45bf5a29b7cb3e18bc6cc4a7",
+            "text": "    def overlay(\n        self,\n        block_start_string: str = missing,\n        block_end_string: str = missing,\n        variable_start_string: str = missing,\n        variable_end_string: str = missing,\n        comment_start_string: str = missing,\n        comment_end_string: str = missing,\n        line_statement_prefix: t.Optional[str] = missing,\n        line_comment_prefix: t.Optional[str] = missing,\n        trim_blocks: bool = missing,\n        lstrip_blocks: bool = missing,\n        newline_sequence: \"te.Literal['\\\\n', '\\\\r\\\\n', '\\\\r']\" = missing,\n        keep_trailing_newline: bool = missing,\n        extensions: t.Sequence[t.Union[str, t.Type[\"Extension\"]]] = missing,\n        optimized: bool = missing,\n        undefined: t.Type[Undefined] = missing,\n        finalize: t.Optional[t.Callable[..., t.Any]] = missing,\n        autoescape: t.Union[bool, t.Callable[[t.Optional[str]], bool]] = missing,\n        loader: t.Optional[\"BaseLoader\"] = missing,\n        cache_size: int = missing,\n        auto_reload: bool = missing,\n        bytecode_cache: t.Optional[\"BytecodeCache\"] = missing,\n        enable_async: bool = False,\n    ) -> \"Environment\":\n        \"\"\"Create a new overlay environment that shares all the data with the\n        current environment except for cache and the overridden attributes.\n        Extensions cannot be removed for an overlayed environment.  An overlayed\n        environment automatically gets all the extensions of the environment it\n        is linked to plus optional extra extensions.\n\n        Creating overlays should happen after the initial environment was set\n        up completely.  Not all attributes are truly linked, some are just\n        copied over so modifications on the original environment may not shine\n        through.\n\n        .. versionchanged:: 3.1.2\n            Added the ``newline_sequence``,, ``keep_trailing_newline``,\n            and ``enable_async`` parameters to match ``__init__``.\n        \"\"\"\n        args = dict(locals())\n        del args[\"self\"], args[\"cache_size\"], args[\"extensions\"], args[\"enable_async\"]\n\n        rv = object.__new__(self.__class__)\n        rv.__dict__.update(self.__dict__)\n        rv.overlayed = True\n        rv.linked_to = self\n\n        for key, value in args.items():\n            if value is not missing:\n                setattr(rv, key, value)\n\n        if cache_size is not missing:\n            rv.cache = create_cache(cache_size)\n        else:\n            rv.cache = copy_cache(self.cache)\n\n        rv.extensions = {}\n        for key, value in self.extensions.items():\n            rv.extensions[key] = value.bind(rv)\n        if extensions is not missing:\n            rv.extensions.update(load_extensions(rv, extensions))\n\n        if enable_async is not missing:\n            rv.is_async = enable_async\n\n        return _environment_config_check(rv)\n"
+          }
+        ],
+        "deferred": [
+          "src/jinja2/environment.py:_environment_config_check@126",
+          "src/jinja2/environment.py:copy_cache@95",
+          "src/jinja2/environment.py:create_cache@82",
+          "src/jinja2/environment.py:load_extensions@108",
+          "tests/test_ext.py:TestAutoEscape.test_overlay_scopes@713",
+          "tests/test_ext.py:TestExtensions.test_rebinding@277",
+          "src/jinja2/runtime.py:Undefined@796",
+          "tests/test_regression.py:TestBug.test_cached_extends@704"
+        ],
+        "budget_bytes": 12000,
+        "response_bytes": 5314,
+        "root_complete": true,
+        "support_complete": false,
+        "note": "Requested definitions are complete. Supporting slices may omit gaps. Static links and evidence scores are fallible. Read a deferred symbol directly for its full source.",
+        "unresolved": [
+          {
+            "symbol": "src/jinja2/environment.py:Environment.overlay@386",
+            "references": [
+              {
+                "expression": "dict",
+                "line": 426,
+                "reason": "not_statically_resolved"
+              },
+              {
+                "expression": "locals",
+                "line": 426,
+                "reason": "not_statically_resolved"
+              },
+              {
+                "expression": "object.__new__",
+                "line": 429,
+                "reason": "not_statically_resolved"
+              },
+              {
+                "expression": "rv.__dict__.update",
+                "line": 430,
+                "reason": "not_statically_resolved"
+              }
+            ]
+          }
+        ],
+        "limits": {
+          "candidate_limit_hit": false,
+          "index_limit_hit": false,
+          "skipped_files": 0
+        }
+      },
+      "audit": {
+        "mode": "cost",
+        "roots": [
+          "src/jinja2/environment.py:Environment.overlay@386"
+        ],
+        "detail": "auto",
+        "state_invalidated_files": [],
+        "known_source_lines": 0,
+        "snapshot_sha256": "43b685bd715f99d9df971853a5dbeac95dab4a835a1f4d25128b72b86ae18fa1",
+        "quality_weight": 0,
+        "optimizer_states": 1636,
+        "support_selected": 0,
+        "root_complete": true,
+        "view": "full_roots_selected_support",
+        "support_selection_enabled": true,
+        "beam_width": 80,
+        "candidates": [
+          {
+            "id": "src/jinja2/environment.py:Environment.overlay@386",
+            "role": "requested",
+            "priority": 1.5,
+            "available_views": [
+              "full"
+            ]
+          },
+          {
+            "id": "src/jinja2/environment.py:_environment_config_check@126",
+            "role": "callee",
+            "priority": 0.65,
+            "available_views": [
+              "deferred",
+              "signature",
+              "outline",
+              "full"
+            ]
+          },
+          {
+            "id": "src/jinja2/environment.py:copy_cache@95",
+            "role": "callee",
+            "priority": 0.65,
+            "available_views": [
+              "deferred",
+              "signature",
+              "full"
+            ]
+          },
+          {
+            "id": "src/jinja2/environment.py:create_cache@82",
+            "role": "callee",
+            "priority": 0.65,
+            "available_views": [
+              "deferred",
+              "signature",
+              "full"
+            ]
+          },
+          {
+            "id": "src/jinja2/environment.py:load_extensions@108",
+            "role": "callee",
+            "priority": 0.65,
+            "available_views": [
+              "deferred",
+              "signature",
+              "outline",
+              "full"
+            ]
+          },
+          {
+            "id": "tests/test_ext.py:TestAutoEscape.test_overlay_scopes@713",
+            "role": "public_test",
+            "priority": 0.62,
+            "available_views": [
+              "deferred",
+              "signature",
+              "outline",
+              "focus",
+              "full"
+            ]
+          },
+          {
+            "id": "tests/test_ext.py:TestExtensions.test_rebinding@277",
+            "role": "public_test",
+            "priority": 0.5,
+            "available_views": [
+              "deferred",
+              "signature",
+              "full"
+            ]
+          },
+          {
+            "id": "src/jinja2/runtime.py:Undefined@796",
+            "role": "callee",
+            "priority": 0.65,
+            "available_views": [
+              "deferred",
+              "signature",
+              "outline",
+              "focus",
+              "full"
+            ]
+          },
+          {
+            "id": "tests/test_regression.py:TestBug.test_cached_extends@704",
+            "role": "public_test",
+            "priority": 0.5,
+            "available_views": [
+              "deferred",
+              "signature",
+              "outline",
+              "focus",
+              "full"
+            ]
+          }
+        ],
+        "selected_views": [
+          {
+            "symbol": "src/jinja2/environment.py:Environment.overlay@386",
+            "role": "requested",
+            "view": "full"
+          }
+        ],
+        "selected_public_tests": 0,
+        "objective": 8528.915,
+        "predicted_future_bytes": 3214.915,
+        "uncovered_evidence_score": 6.331000000000001,
+        "candidate_limit_hit": false
+      },
+      "seconds": 0.587687699997332,
+      "verified_archive_lines": 71
+    },
+    "bundle": {
+      "packet": {
+        "version": "decision-bundle-v1",
+        "command": "context",
+        "snapshot_sha256": "43b685bd715f99d9df971853a5dbeac95dab4a835a1f4d25128b72b86ae18fa1",
+        "roots": [
+          "src/jinja2/environment.py:Environment.overlay@386"
+        ],
+        "views": [
+          {
+            "symbol": "src/jinja2/environment.py:Environment.overlay@386",
+            "role": "requested",
+            "view": "full"
+          },
+          {
+            "symbol": "src/jinja2/environment.py:_environment_config_check@126",
+            "role": "callee",
+            "view": "full"
+          },
+          {
+            "symbol": "src/jinja2/environment.py:copy_cache@95",
+            "role": "callee",
+            "view": "full"
+          },
+          {
+            "symbol": "src/jinja2/environment.py:create_cache@82",
+            "role": "callee",
+            "view": "full"
+          },
+          {
+            "symbol": "src/jinja2/environment.py:load_extensions@108",
+            "role": "callee",
+            "view": "full"
+          },
+          {
+            "symbol": "tests/test_ext.py:TestAutoEscape.test_overlay_scopes@713",
+            "role": "public_test",
+            "view": "full"
+          },
+          {
+            "symbol": "tests/test_ext.py:TestExtensions.test_rebinding@277",
+            "role": "public_test",
+            "view": "full"
+          }
+        ],
+        "items": [
+          {
+            "path": "src/jinja2/environment.py",
+            "start_line": 7,
+            "end_line": 7,
+            "source_sha256": "ab7d56a8c19522b29095cdd95ed6f11d23071a3f45bf5a29b7cb3e18bc6cc4a7",
+            "text": "import typing as t\n"
+          },
+          {
+            "path": "src/jinja2/environment.py",
+            "start_line": 48,
+            "end_line": 48,
+            "source_sha256": "ab7d56a8c19522b29095cdd95ed6f11d23071a3f45bf5a29b7cb3e18bc6cc4a7",
+            "text": "from .runtime import Undefined\n"
+          },
+          {
+            "path": "src/jinja2/environment.py",
+            "start_line": 52,
+            "end_line": 52,
+            "source_sha256": "ab7d56a8c19522b29095cdd95ed6f11d23071a3f45bf5a29b7cb3e18bc6cc4a7",
+            "text": "from .utils import import_string\n"
+          },
+          {
+            "path": "src/jinja2/environment.py",
+            "start_line": 54,
+            "end_line": 55,
+            "source_sha256": "ab7d56a8c19522b29095cdd95ed6f11d23071a3f45bf5a29b7cb3e18bc6cc4a7",
+            "text": "from .utils import LRUCache\nfrom .utils import missing\n"
+          },
+          {
+            "path": "src/jinja2/environment.py",
+            "start_line": 82,
+            "end_line": 92,
+            "source_sha256": "ab7d56a8c19522b29095cdd95ed6f11d23071a3f45bf5a29b7cb3e18bc6cc4a7",
+            "text": "def create_cache(\n    size: int,\n) -> t.Optional[t.MutableMapping[t.Tuple[\"weakref.ref[t.Any]\", str], \"Template\"]]:\n    \"\"\"Return the cache class for the given size.\"\"\"\n    if size == 0:\n        return None\n\n    if size < 0:\n        return {}\n\n    return LRUCache(size)  # type: ignore\n"
+          },
+          {
+            "path": "src/jinja2/environment.py",
+            "start_line": 95,
+            "end_line": 105,
+            "source_sha256": "ab7d56a8c19522b29095cdd95ed6f11d23071a3f45bf5a29b7cb3e18bc6cc4a7",
+            "text": "def copy_cache(\n    cache: t.Optional[t.MutableMapping[t.Any, t.Any]],\n) -> t.Optional[t.MutableMapping[t.Tuple[\"weakref.ref[t.Any]\", str], \"Template\"]]:\n    \"\"\"Create an empty copy of the given cache.\"\"\"\n    if cache is None:\n        return None\n\n    if type(cache) is dict:  # noqa E721\n        return {}\n\n    return LRUCache(cache.capacity)  # type: ignore\n"
+          },
+          {
+            "path": "src/jinja2/environment.py",
+            "start_line": 108,
+            "end_line": 123,
+            "source_sha256": "ab7d56a8c19522b29095cdd95ed6f11d23071a3f45bf5a29b7cb3e18bc6cc4a7",
+            "text": "def load_extensions(\n    environment: \"Environment\",\n    extensions: t.Sequence[t.Union[str, t.Type[\"Extension\"]]],\n) -> t.Dict[str, \"Extension\"]:\n    \"\"\"Load the extensions from the list and bind it to the environment.\n    Returns a dict of instantiated extensions.\n    \"\"\"\n    result = {}\n\n    for extension in extensions:\n        if isinstance(extension, str):\n            extension = t.cast(t.Type[\"Extension\"], import_string(extension))\n\n        result[extension.identifier] = extension(environment)\n\n    return result\n"
+          },
+          {
+            "path": "src/jinja2/environment.py",
+            "start_line": 126,
+            "end_line": 141,
+            "source_sha256": "ab7d56a8c19522b29095cdd95ed6f11d23071a3f45bf5a29b7cb3e18bc6cc4a7",
+            "text": "def _environment_config_check(environment: \"Environment\") -> \"Environment\":\n    \"\"\"Perform a sanity check on the environment.\"\"\"\n    assert issubclass(\n        environment.undefined, Undefined\n    ), \"'undefined' must be a subclass of 'jinja2.Undefined'.\"\n    assert (\n        environment.block_start_string\n        != environment.variable_start_string\n        != environment.comment_start_string\n    ), \"block, variable and comment start strings must be different.\"\n    assert environment.newline_sequence in {\n        \"\\r\",\n        \"\\r\\n\",\n        \"\\n\",\n    }, \"'newline_sequence' must be one of '\\\\n', '\\\\r\\\\n', or '\\\\r'.\"\n    return environment\n"
+          },
+          {
+            "path": "src/jinja2/environment.py",
+            "start_line": 144,
+            "end_line": 144,
+            "source_sha256": "ab7d56a8c19522b29095cdd95ed6f11d23071a3f45bf5a29b7cb3e18bc6cc4a7",
+            "text": "class Environment:\n"
+          },
+          {
+            "path": "src/jinja2/environment.py",
+            "start_line": 386,
+            "end_line": 452,
+            "source_sha256": "ab7d56a8c19522b29095cdd95ed6f11d23071a3f45bf5a29b7cb3e18bc6cc4a7",
+            "text": "    def overlay(\n        self,\n        block_start_string: str = missing,\n        block_end_string: str = missing,\n        variable_start_string: str = missing,\n        variable_end_string: str = missing,\n        comment_start_string: str = missing,\n        comment_end_string: str = missing,\n        line_statement_prefix: t.Optional[str] = missing,\n        line_comment_prefix: t.Optional[str] = missing,\n        trim_blocks: bool = missing,\n        lstrip_blocks: bool = missing,\n        newline_sequence: \"te.Literal['\\\\n', '\\\\r\\\\n', '\\\\r']\" = missing,\n        keep_trailing_newline: bool = missing,\n        extensions: t.Sequence[t.Union[str, t.Type[\"Extension\"]]] = missing,\n        optimized: bool = missing,\n        undefined: t.Type[Undefined] = missing,\n        finalize: t.Optional[t.Callable[..., t.Any]] = missing,\n        autoescape: t.Union[bool, t.Callable[[t.Optional[str]], bool]] = missing,\n        loader: t.Optional[\"BaseLoader\"] = missing,\n        cache_size: int = missing,\n        auto_reload: bool = missing,\n        bytecode_cache: t.Optional[\"BytecodeCache\"] = missing,\n        enable_async: bool = False,\n    ) -> \"Environment\":\n        \"\"\"Create a new overlay environment that shares all the data with the\n        current environment except for cache and the overridden attributes.\n        Extensions cannot be removed for an overlayed environment.  An overlayed\n        environment automatically gets all the extensions of the environment it\n        is linked to plus optional extra extensions.\n\n        Creating overlays should happen after the initial environment was set\n        up completely.  Not all attributes are truly linked, some are just\n        copied over so modifications on the original environment may not shine\n        through.\n\n        .. versionchanged:: 3.1.2\n            Added the ``newline_sequence``,, ``keep_trailing_newline``,\n            and ``enable_async`` parameters to match ``__init__``.\n        \"\"\"\n        args = dict(locals())\n        del args[\"self\"], args[\"cache_size\"], args[\"extensions\"], args[\"enable_async\"]\n\n        rv = object.__new__(self.__class__)\n        rv.__dict__.update(self.__dict__)\n        rv.overlayed = True\n        rv.linked_to = self\n\n        for key, value in args.items():\n            if value is not missing:\n                setattr(rv, key, value)\n\n        if cache_size is not missing:\n            rv.cache = create_cache(cache_size)\n        else:\n            rv.cache = copy_cache(self.cache)\n\n        rv.extensions = {}\n        for key, value in self.extensions.items():\n            rv.extensions[key] = value.bind(rv)\n        if extensions is not missing:\n            rv.extensions.update(load_extensions(rv, extensions))\n\n        if enable_async is not missing:\n            rv.is_async = enable_async\n\n        return _environment_config_check(rv)\n"
+          },
+          {
+            "path": "tests/test_ext.py",
+            "start_line": 7,
+            "end_line": 8,
+            "source_sha256": "798c703cbd88e25f9f834e0e4cf52cb345a97d589ae49b7fde0ac037687fc2ed",
+            "text": "from jinja2 import Environment\nfrom jinja2 import nodes\n"
+          },
+          {
+            "path": "tests/test_ext.py",
+            "start_line": 12,
+            "end_line": 12,
+            "source_sha256": "798c703cbd88e25f9f834e0e4cf52cb345a97d589ae49b7fde0ac037687fc2ed",
+            "text": "from jinja2.ext import Extension\n"
+          },
+          {
+            "path": "tests/test_ext.py",
+            "start_line": 219,
+            "end_line": 219,
+            "source_sha256": "798c703cbd88e25f9f834e0e4cf52cb345a97d589ae49b7fde0ac037687fc2ed",
+            "text": "class TestExtensions:\n"
+          },
+          {
+            "path": "tests/test_ext.py",
+            "start_line": 277,
+            "end_line": 282,
+            "source_sha256": "798c703cbd88e25f9f834e0e4cf52cb345a97d589ae49b7fde0ac037687fc2ed",
+            "text": "    def test_rebinding(self):\n        original = Environment(extensions=[ExampleExtension])\n        overlay = original.overlay()\n        for env in original, overlay:\n            for ext in env.extensions.values():\n                assert ext.environment is env\n"
+          },
+          {
+            "path": "tests/test_ext.py",
+            "start_line": 627,
+            "end_line": 627,
+            "source_sha256": "798c703cbd88e25f9f834e0e4cf52cb345a97d589ae49b7fde0ac037687fc2ed",
+            "text": "class TestAutoEscape:\n"
+          },
+          {
+            "path": "tests/test_ext.py",
+            "start_line": 713,
+            "end_line": 739,
+            "source_sha256": "798c703cbd88e25f9f834e0e4cf52cb345a97d589ae49b7fde0ac037687fc2ed",
+            "text": "    def test_overlay_scopes(self):\n        class MagicScopeExtension(Extension):\n            tags = {\"overlay\"}\n\n            def parse(self, parser):\n                node = nodes.OverlayScope(lineno=next(parser.stream).lineno)\n                node.body = list(\n                    parser.parse_statements((\"name:endoverlay\",), drop_needle=True)\n                )\n                node.context = self.call_method(\"get_scope\")\n                return node\n\n            def get_scope(self):\n                return {\"x\": [1, 2, 3]}\n\n        env = Environment(extensions=[MagicScopeExtension])\n\n        tmpl = env.from_string(\n            \"\"\"\n            {{- x }}|{% set z = 99 %}\n            {%- overlay %}\n                {{- y }}|{{ z }}|{% for item in x %}[{{ item }}]{% endfor %}\n            {%- endoverlay %}|\n            {{- x -}}\n        \"\"\"\n        )\n        assert tmpl.render(x=42, y=23) == \"42|23|99|[1][2][3]|42\"\n"
+          }
+        ],
+        "deferred": [
+          "src/jinja2/runtime.py:Undefined@796",
+          "tests/test_regression.py:TestBug.test_cached_extends@704"
+        ],
+        "budget_bytes": 12000,
+        "response_bytes": 10665,
+        "root_complete": true,
+        "support_complete": false,
+        "note": "Requested definitions are complete. Supporting slices may omit gaps. Static links and evidence scores are fallible. Read a deferred symbol directly for its full source.",
+        "unresolved": [
+          {
+            "symbol": "src/jinja2/environment.py:Environment.overlay@386",
+            "references": [
+              {
+                "expression": "dict",
+                "line": 426,
+                "reason": "not_statically_resolved"
+              },
+              {
+                "expression": "locals",
+                "line": 426,
+                "reason": "not_statically_resolved"
+              },
+              {
+                "expression": "object.__new__",
+                "line": 429,
+                "reason": "not_statically_resolved"
+              },
+              {
+                "expression": "rv.__dict__.update",
+                "line": 430,
+                "reason": "not_statically_resolved"
+              }
+            ]
+          }
+        ],
+        "limits": {
+          "candidate_limit_hit": false,
+          "index_limit_hit": false,
+          "skipped_files": 0
+        }
+      },
+      "audit": {
+        "mode": "bundle",
+        "roots": [
+          "src/jinja2/environment.py:Environment.overlay@386"
+        ],
+        "detail": "auto",
+        "state_invalidated_files": [],
+        "known_source_lines": 0,
+        "snapshot_sha256": "43b685bd715f99d9df971853a5dbeac95dab4a835a1f4d25128b72b86ae18fa1",
+        "quality_weight": 1800,
+        "optimizer_states": 1636,
+        "support_selected": 6,
+        "root_complete": true,
+        "view": "full_roots_selected_support",
+        "support_selection_enabled": true,
+        "beam_width": 80,
+        "candidates": [
+          {
+            "id": "src/jinja2/environment.py:Environment.overlay@386",
+            "role": "requested",
+            "priority": 1.5,
+            "available_views": [
+              "full"
+            ]
+          },
+          {
+            "id": "src/jinja2/environment.py:_environment_config_check@126",
+            "role": "callee",
+            "priority": 0.65,
+            "available_views": [
+              "deferred",
+              "signature",
+              "outline",
+              "full"
+            ]
+          },
+          {
+            "id": "src/jinja2/environment.py:copy_cache@95",
+            "role": "callee",
+            "priority": 0.65,
+            "available_views": [
+              "deferred",
+              "signature",
+              "full"
+            ]
+          },
+          {
+            "id": "src/jinja2/environment.py:create_cache@82",
+            "role": "callee",
+            "priority": 0.65,
+            "available_views": [
+              "deferred",
+              "signature",
+              "full"
+            ]
+          },
+          {
+            "id": "src/jinja2/environment.py:load_extensions@108",
+            "role": "callee",
+            "priority": 0.65,
+            "available_views": [
+              "deferred",
+              "signature",
+              "outline",
+              "full"
+            ]
+          },
+          {
+            "id": "tests/test_ext.py:TestAutoEscape.test_overlay_scopes@713",
+            "role": "public_test",
+            "priority": 0.62,
+            "available_views": [
+              "deferred",
+              "signature",
+              "outline",
+              "focus",
+              "full"
+            ]
+          },
+          {
+            "id": "tests/test_ext.py:TestExtensions.test_rebinding@277",
+            "role": "public_test",
+            "priority": 0.5,
+            "available_views": [
+              "deferred",
+              "signature",
+              "full"
+            ]
+          },
+          {
+            "id": "src/jinja2/runtime.py:Undefined@796",
+            "role": "callee",
+            "priority": 0.65,
+            "available_views": [
+              "deferred",
+              "signature",
+              "outline",
+              "focus",
+              "full"
+            ]
+          },
+          {
+            "id": "tests/test_regression.py:TestBug.test_cached_extends@704",
+            "role": "public_test",
+            "priority": 0.5,
+            "available_views": [
+              "deferred",
+              "signature",
+              "outline",
+              "focus",
+              "full"
+            ]
+          }
+        ],
+        "selected_views": [
+          {
+            "symbol": "src/jinja2/environment.py:Environment.overlay@386",
+            "role": "requested",
+            "view": "full"
+          },
+          {
+            "symbol": "src/jinja2/environment.py:_environment_config_check@126",
+            "role": "callee",
+            "view": "full"
+          },
+          {
+            "symbol": "src/jinja2/environment.py:copy_cache@95",
+            "role": "callee",
+            "view": "full"
+          },
+          {
+            "symbol": "src/jinja2/environment.py:create_cache@82",
+            "role": "callee",
+            "view": "full"
+          },
+          {
+            "symbol": "src/jinja2/environment.py:load_extensions@108",
+            "role": "callee",
+            "view": "full"
+          },
+          {
+            "symbol": "tests/test_ext.py:TestAutoEscape.test_overlay_scopes@713",
+            "role": "public_test",
+            "view": "full"
+          },
+          {
+            "symbol": "tests/test_ext.py:TestExtensions.test_rebinding@277",
+            "role": "public_test",
+            "view": "full"
+          }
+        ],
+        "selected_public_tests": 2,
+        "objective": 14978.6,
+        "predicted_future_bytes": 1622.6000000000001,
+        "uncovered_evidence_score": 1.4949999999999999,
+        "candidate_limit_hit": false
+      },
+      "seconds": 0.7763568999944255,
+      "verified_archive_lines": 165
+    }
+  }
+}

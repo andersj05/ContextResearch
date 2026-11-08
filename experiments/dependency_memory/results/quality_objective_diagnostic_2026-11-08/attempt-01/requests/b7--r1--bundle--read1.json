@@ -1,0 +1,490 @@
+{
+  "id": "b7--r1--bundle--read1",
+  "task_id": "b7",
+  "original_arm": "bundle",
+  "disposition": "paired",
+  "arguments": {
+    "targets": [
+      "tomlkit/container.py:OutOfOrderTableProxy@1131"
+    ],
+    "question": "How are out-of-order table fragments and array-of-tables rendered?",
+    "detail": "full",
+    "support": "auto",
+    "max_bytes": 12000,
+    "start_line": null
+  },
+  "roots": [
+    "tomlkit/container.py:OutOfOrderTableProxy@1131"
+  ],
+  "event_index": 13,
+  "original_packet_sha256": "b7ceb10e904f2d7024147aec61c19194cc4205fc9cba4ca8ac82ccef7746a98b",
+  "original_replay_identical": true,
+  "literal_command": "\"C:\\\\Users\\\\jense\\\\.cache\\\\codex-runtimes\\\\codex-primary-runtime\\\\dependencies\\\\native\\\\powershell\\\\pwsh.exe\" -Command \"& 'C:/Users/jense/AppData/Local/Temp/contextresearch-decision-tools-fresh-20261107/runtime/Scripts/python.exe' .context-tool/reader.py read 'tomlkit/container.py:OutOfOrderTableProxy@1131' --question 'How are out-of-order table fragments and array-of-tables rendered?' --detail full\"",
+  "state_before": {
+    "files": {},
+    "version": 1
+  },
+  "evaluation_order": [
+    "bundle",
+    "cost"
+  ],
+  "packets_identical": true,
+  "source_ranges_identical": true,
+  "quality_only_source_lines": 0,
+  "cost_only_source_lines": 0,
+  "selected_views_identical": true,
+  "pair": {
+    "bundle": {
+      "packet": {
+        "version": "decision-bundle-v1",
+        "command": "context",
+        "snapshot_sha256": "7c0362d0c653b288069bb8453e6161885cb32bf585971cdc645f8e9ba8d9b98a",
+        "roots": [
+          "tomlkit/container.py:OutOfOrderTableProxy@1131"
+        ],
+        "views": [
+          {
+            "symbol": "tomlkit/container.py:OutOfOrderTableProxy@1131",
+            "role": "requested",
+            "view": "full"
+          }
+        ],
+        "items": [
+          {
+            "path": "tomlkit/container.py",
+            "start_line": 3,
+            "end_line": 3,
+            "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+            "text": "import copy\n"
+          },
+          {
+            "path": "tomlkit/container.py",
+            "start_line": 6,
+            "end_line": 6,
+            "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+            "text": "from collections.abc import Iterator\n"
+          },
+          {
+            "path": "tomlkit/container.py",
+            "start_line": 8,
+            "end_line": 8,
+            "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+            "text": "from typing import Any\n"
+          },
+          {
+            "path": "tomlkit/container.py",
+            "start_line": 15,
+            "end_line": 15,
+            "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+            "text": "from tomlkit._types import _CustomDict\n"
+          },
+          {
+            "path": "tomlkit/container.py",
+            "start_line": 18,
+            "end_line": 18,
+            "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+            "text": "from tomlkit.exceptions import NonExistentKey\n"
+          },
+          {
+            "path": "tomlkit/container.py",
+            "start_line": 20,
+            "end_line": 20,
+            "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+            "text": "from tomlkit.items import AoT\n"
+          },
+          {
+            "path": "tomlkit/container.py",
+            "start_line": 22,
+            "end_line": 23,
+            "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+            "text": "from tomlkit.items import Item\nfrom tomlkit.items import Key\n"
+          },
+          {
+            "path": "tomlkit/container.py",
+            "start_line": 25,
+            "end_line": 26,
+            "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+            "text": "from tomlkit.items import SingleKey\nfrom tomlkit.items import Table\n"
+          },
+          {
+            "path": "tomlkit/container.py",
+            "start_line": 29,
+            "end_line": 29,
+            "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+            "text": "from tomlkit.items import item as _item\n"
+          },
+          {
+            "path": "tomlkit/container.py",
+            "start_line": 1131,
+            "end_line": 1332,
+            "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+            "text": "class OutOfOrderTableProxy(_CustomDict):  # type: ignore[type-arg]\n    @staticmethod\n    def validate(\n        container: Container,\n        indices: tuple[int, ...],\n        temp_container: Container | None = None,\n    ) -> Container:\n        \"\"\"Validate out of order tables in the given container\"\"\"\n        # Append all items to a temp container to see if there is any error.\n        # We deep-copy each value before appending: appending a super table\n        # merges it in place into a matching one already in temp_container, and\n        # those values are the live subtables of `container`. Without the copy\n        # the merge would mutate the caller's tables (and corrupt a later\n        # validation pass). The container merge itself is now copy-free for\n        # speed, so this is where the isolation lives.\n        # Passing a previous pass's temp container back in (with the already\n        # validated indices stripped from `indices`) resumes the validation\n        # incrementally.\n        if temp_container is None:\n            temp_container = Container(True)\n        for i in indices:\n            _, item = container._body[i]\n\n            if isinstance(item, Table):\n                for k, v in item.value.body:\n                    temp_container.append(k, copy.deepcopy(v), validate=True)\n\n        temp_container._validate_out_of_order_table()\n        return temp_container\n\n    def __init__(self, container: Container, indices: tuple[int, ...]) -> None:\n        self._container = container\n        self._internal_container = Container(True)\n        self._tables: list[Table] = []\n        self._tables_map: dict[Key, list[int]] = {}\n\n        for i in indices:\n            _, _item = self._container._body[i]\n\n            if isinstance(_item, Table):\n                self._tables.append(_item)\n                table_idx = len(self._tables) - 1\n                for k, v in _item.value.body:\n                    merged = self._merge_aot_fragment(k, v)\n                    if merged is None:\n                        self._internal_container._raw_append(k, v)\n                    else:\n                        v = merged\n                    key_indices = self._tables_map.setdefault(k, [])  # type: ignore[arg-type]\n                    if table_idx not in key_indices:\n                        key_indices.append(table_idx)\n                    if k is not None:\n                        dict.__setitem__(self, k.key, v)\n\n        self._internal_container._validate_out_of_order_table()\n\n    def _merge_aot_fragment(self, key: Key | None, item: Item) -> AoT | None:\n        \"\"\"\n        Merge an array-of-tables fragment from a later out-of-order table part.\n\n        An AoT whose elements are split across out-of-order parts of the same\n        table arrives here once per part; ``_raw_append`` only knows how to\n        chain duplicate ``Table`` parts and would raise ``KeyAlreadyPresent``.\n        The fragments are presented as a new merged ``AoT`` referencing the\n        live element tables, without mutating either fragment (the parts keep\n        rendering their own elements).\n\n        Returns the merged ``AoT``, or ``None`` if this is not such a fragment.\n        \"\"\"\n        internal = self._internal_container\n        if key is None or not isinstance(item, AoT) or key not in internal._map:\n            return None\n        idx = internal._map[key]\n        if isinstance(idx, tuple):\n            # A tuple index means the key already resolved to several body\n            # positions, which here only happens for a degenerate collision\n            # (e.g. a non-AoT part sharing the key). Three or more genuine AoT\n            # fragments do not reach this branch: each later fragment merges\n            # into the single growing AoT below, so ``idx`` stays an int.\n            return None\n        existing = internal._body[idx][1]\n        if not isinstance(existing, AoT):\n            return None\n\n        merged = AoT([*existing.body, *item.body], parsed=True)\n        internal._body[idx] = (internal._body[idx][0], merged)\n        dict.__setitem__(internal, key.key, merged.value)\n        return merged\n\n    def unwrap(self) -> dict[str, Any]:\n        return self._internal_container.unwrap()\n\n    @property\n    def value(self) -> dict[str, Any]:\n        return self._internal_container.value\n\n    def __str__(self) -> str:\n        return str(self.value)\n\n    def __repr__(self) -> str:\n        return repr(self.value)\n\n    def __contains__(self, key: object) -> bool:\n        # Native membership test. The inherited ``MutableMapping.__contains__``\n        # resolves the value via ``__getitem__`` (and builds a ``NonExistentKey``\n        # on every absent key) only to discard it. Probe the internal container\n        # directly -- the same predicate ``__getitem__`` already uses -- which is\n        # itself a native ``_map`` lookup that still rebuilds the proxy for an\n        # out-of-order key so its validation runs exactly as before.\n        return key in self._internal_container\n\n    def __getitem__(self, key: Key | str) -> Any:\n        if key not in self._internal_container:\n            raise NonExistentKey(key)\n\n        return self._internal_container[key]\n\n    def __setitem__(self, key: Key | str, value: Any) -> None:\n        from .items import item as _item_fn\n\n        def _is_table_or_aot(it: Any) -> bool:\n            return isinstance(_item_fn(it), (Table, AoT))\n\n        _key: Key = key if isinstance(key, Key) else SingleKey(key)\n\n        if _key in self._tables_map:\n            # Overwrite the first table and remove others\n            map_indices = self._tables_map[_key]\n            while len(map_indices) > 1:\n                table = self._tables[map_indices.pop()]\n                self._remove_table(table)\n            old_value = self._tables[map_indices[0]][key]\n            if _is_table_or_aot(old_value) and not _is_table_or_aot(value):\n                # Remove the entry from the map and set value again.\n                del self._tables[map_indices[0]][key]\n                del self._tables_map[_key]\n                self[key] = value\n                return\n            self._tables[map_indices[0]][key] = value\n        elif self._tables:\n            if not _is_table_or_aot(value):  # if the value is a plain value\n                for table in self._tables:\n                    # find the first table that allows plain values\n                    if any(not _is_table_or_aot(v) for _, v in table.items()):\n                        table[key] = value\n                        break\n                else:\n                    # No part holds a plain value yet, so the chosen part must\n                    # start rendering its own ``[key]`` header. Prefer a part\n                    # that is not a super table (it already renders that header):\n                    # turning a header-less super part concrete here would emit a\n                    # second, duplicate header next to an existing concrete part\n                    # and produce TOML that no longer parses.\n                    for table in self._tables:\n                        if not table.is_super_table():\n                            table[key] = value\n                            break\n                    else:\n                        self._tables[0][key] = value\n            else:\n                self._tables[0][key] = value\n        else:\n            self._container[key] = value\n\n        self._internal_container[key] = value\n        if key is not None:\n            dict.__setitem__(self, key, value)\n\n    def _remove_table(self, table: Table) -> None:\n        \"\"\"Remove table from the parent container\"\"\"\n        self._tables.remove(table)\n        for idx, body_item in enumerate(self._container._body):\n            if body_item[1] is table:\n                self._container._remove_at(idx)\n                break\n\n    def __delitem__(self, key: Key | str) -> None:\n        _key: Key = key if isinstance(key, Key) else SingleKey(key)\n        if _key not in self._tables_map:\n            raise NonExistentKey(key)\n\n        for i in reversed(self._tables_map[_key]):\n            table = self._tables[i]\n            del table[key]\n            if not table and len(self._tables) > 1:\n                self._remove_table(table)\n\n        del self._tables_map[_key]\n        del self._internal_container[key]\n        if key is not None:\n            dict.__delitem__(self, key)\n\n    def __iter__(self) -> Iterator[str]:\n        return iter(dict.keys(self))\n\n    def __len__(self) -> int:\n        return dict.__len__(self)\n\n    def setdefault(self, key: Key | str, default: Any = None) -> Any:\n        if key not in self:\n            self[key] = default\n        return self[key]\n"
+          }
+        ],
+        "deferred": [
+          "tests/test_items.py:test_out_of_order_table_proxy_membership@1692",
+          "tests/test_items.py:test_out_of_order_table_membership@1678",
+          "tomlkit/_types.py:_CustomDict@56",
+          "tomlkit/items.py:AbstractTable.item@1852",
+          "tomlkit/container.py:Container.__contains__@898",
+          "tomlkit/container.py:Container.item@686",
+          "tomlkit/container.py:Container.unwrap@131"
+        ],
+        "budget_bytes": 12000,
+        "response_bytes": 11859,
+        "root_complete": true,
+        "support_complete": false,
+        "note": "Requested definitions are complete. Supporting slices may omit gaps. Static links and evidence scores are fallible. Read a deferred symbol directly for its full source.",
+        "unresolved": [],
+        "limits": {
+          "candidate_limit_hit": false,
+          "index_limit_hit": false,
+          "skipped_files": 0
+        }
+      },
+      "audit": {
+        "mode": "bundle",
+        "roots": [
+          "tomlkit/container.py:OutOfOrderTableProxy@1131"
+        ],
+        "detail": "full",
+        "state_invalidated_files": [],
+        "known_source_lines": 0,
+        "snapshot_sha256": "7c0362d0c653b288069bb8453e6161885cb32bf585971cdc645f8e9ba8d9b98a",
+        "quality_weight": 1800,
+        "optimizer_states": 27,
+        "support_selected": 0,
+        "root_complete": true,
+        "view": "full_roots_selected_support",
+        "support_selection_enabled": true,
+        "beam_width": 80,
+        "candidates": [
+          {
+            "id": "tomlkit/container.py:OutOfOrderTableProxy@1131",
+            "role": "requested",
+            "priority": 1.5,
+            "available_views": [
+              "full"
+            ]
+          },
+          {
+            "id": "tests/test_items.py:test_out_of_order_table_proxy_membership@1692",
+            "role": "public_test",
+            "priority": 1.1600000000000001,
+            "available_views": [
+              "deferred",
+              "signature",
+              "outline",
+              "full"
+            ]
+          },
+          {
+            "id": "tests/test_items.py:test_out_of_order_table_membership@1678",
+            "role": "public_test",
+            "priority": 0.86,
+            "available_views": [
+              "deferred",
+              "signature",
+              "outline",
+              "focus",
+              "full"
+            ]
+          },
+          {
+            "id": "tomlkit/_types.py:_CustomDict@56",
+            "role": "callee",
+            "priority": 0.65,
+            "available_views": [
+              "deferred",
+              "signature",
+              "full"
+            ]
+          },
+          {
+            "id": "tomlkit/items.py:AbstractTable.item@1852",
+            "role": "caller",
+            "priority": 0.62,
+            "available_views": [
+              "deferred",
+              "signature",
+              "full"
+            ]
+          },
+          {
+            "id": "tomlkit/container.py:Container.__contains__@898",
+            "role": "caller",
+            "priority": 0.5,
+            "available_views": [
+              "deferred",
+              "signature",
+              "full"
+            ]
+          },
+          {
+            "id": "tomlkit/container.py:Container.item@686",
+            "role": "caller",
+            "priority": 0.5,
+            "available_views": [
+              "deferred",
+              "signature",
+              "outline",
+              "full"
+            ]
+          },
+          {
+            "id": "tomlkit/container.py:Container.unwrap@131",
+            "role": "caller",
+            "priority": 0.5,
+            "available_views": [
+              "deferred",
+              "signature",
+              "outline",
+              "focus",
+              "full"
+            ]
+          }
+        ],
+        "selected_views": [
+          {
+            "symbol": "tomlkit/container.py:OutOfOrderTableProxy@1131",
+            "role": "requested",
+            "view": "full"
+          }
+        ],
+        "selected_public_tests": 0,
+        "objective": 25524.965000000004,
+        "predicted_future_bytes": 2457.365,
+        "uncovered_evidence_score": 6.227000000000001,
+        "candidate_limit_hit": false
+      },
+      "seconds": 0.025811900006374344,
+      "verified_archive_lines": 213
+    },
+    "cost": {
+      "packet": {
+        "version": "decision-bundle-v1",
+        "command": "context",
+        "snapshot_sha256": "7c0362d0c653b288069bb8453e6161885cb32bf585971cdc645f8e9ba8d9b98a",
+        "roots": [
+          "tomlkit/container.py:OutOfOrderTableProxy@1131"
+        ],
+        "views": [
+          {
+            "symbol": "tomlkit/container.py:OutOfOrderTableProxy@1131",
+            "role": "requested",
+            "view": "full"
+          }
+        ],
+        "items": [
+          {
+            "path": "tomlkit/container.py",
+            "start_line": 3,
+            "end_line": 3,
+            "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+            "text": "import copy\n"
+          },
+          {
+            "path": "tomlkit/container.py",
+            "start_line": 6,
+            "end_line": 6,
+            "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+            "text": "from collections.abc import Iterator\n"
+          },
+          {
+            "path": "tomlkit/container.py",
+            "start_line": 8,
+            "end_line": 8,
+            "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+            "text": "from typing import Any\n"
+          },
+          {
+            "path": "tomlkit/container.py",
+            "start_line": 15,
+            "end_line": 15,
+            "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+            "text": "from tomlkit._types import _CustomDict\n"
+          },
+          {
+            "path": "tomlkit/container.py",
+            "start_line": 18,
+            "end_line": 18,
+            "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+            "text": "from tomlkit.exceptions import NonExistentKey\n"
+          },
+          {
+            "path": "tomlkit/container.py",
+            "start_line": 20,
+            "end_line": 20,
+            "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+            "text": "from tomlkit.items import AoT\n"
+          },
+          {
+            "path": "tomlkit/container.py",
+            "start_line": 22,
+            "end_line": 23,
+            "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+            "text": "from tomlkit.items import Item\nfrom tomlkit.items import Key\n"
+          },
+          {
+            "path": "tomlkit/container.py",
+            "start_line": 25,
+            "end_line": 26,
+            "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+            "text": "from tomlkit.items import SingleKey\nfrom tomlkit.items import Table\n"
+          },
+          {
+            "path": "tomlkit/container.py",
+            "start_line": 29,
+            "end_line": 29,
+            "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+            "text": "from tomlkit.items import item as _item\n"
+          },
+          {
+            "path": "tomlkit/container.py",
+            "start_line": 1131,
+            "end_line": 1332,
+            "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+            "text": "class OutOfOrderTableProxy(_CustomDict):  # type: ignore[type-arg]\n    @staticmethod\n    def validate(\n        container: Container,\n        indices: tuple[int, ...],\n        temp_container: Container | None = None,\n    ) -> Container:\n        \"\"\"Validate out of order tables in the given container\"\"\"\n        # Append all items to a temp container to see if there is any error.\n        # We deep-copy each value before appending: appending a super table\n        # merges it in place into a matching one already in temp_container, and\n        # those values are the live subtables of `container`. Without the copy\n        # the merge would mutate the caller's tables (and corrupt a later\n        # validation pass). The container merge itself is now copy-free for\n        # speed, so this is where the isolation lives.\n        # Passing a previous pass's temp container back in (with the already\n        # validated indices stripped from `indices`) resumes the validation\n        # incrementally.\n        if temp_container is None:\n            temp_container = Container(True)\n        for i in indices:\n            _, item = container._body[i]\n\n            if isinstance(item, Table):\n                for k, v in item.value.body:\n                    temp_container.append(k, copy.deepcopy(v), validate=True)\n\n        temp_container._validate_out_of_order_table()\n        return temp_container\n\n    def __init__(self, container: Container, indices: tuple[int, ...]) -> None:\n        self._container = container\n        self._internal_container = Container(True)\n        self._tables: list[Table] = []\n        self._tables_map: dict[Key, list[int]] = {}\n\n        for i in indices:\n            _, _item = self._container._body[i]\n\n            if isinstance(_item, Table):\n                self._tables.append(_item)\n                table_idx = len(self._tables) - 1\n                for k, v in _item.value.body:\n                    merged = self._merge_aot_fragment(k, v)\n                    if merged is None:\n                        self._internal_container._raw_append(k, v)\n                    else:\n                        v = merged\n                    key_indices = self._tables_map.setdefault(k, [])  # type: ignore[arg-type]\n                    if table_idx not in key_indices:\n                        key_indices.append(table_idx)\n                    if k is not None:\n                        dict.__setitem__(self, k.key, v)\n\n        self._internal_container._validate_out_of_order_table()\n\n    def _merge_aot_fragment(self, key: Key | None, item: Item) -> AoT | None:\n        \"\"\"\n        Merge an array-of-tables fragment from a later out-of-order table part.\n\n        An AoT whose elements are split across out-of-order parts of the same\n        table arrives here once per part; ``_raw_append`` only knows how to\n        chain duplicate ``Table`` parts and would raise ``KeyAlreadyPresent``.\n        The fragments are presented as a new merged ``AoT`` referencing the\n        live element tables, without mutating either fragment (the parts keep\n        rendering their own elements).\n\n        Returns the merged ``AoT``, or ``None`` if this is not such a fragment.\n        \"\"\"\n        internal = self._internal_container\n        if key is None or not isinstance(item, AoT) or key not in internal._map:\n            return None\n        idx = internal._map[key]\n        if isinstance(idx, tuple):\n            # A tuple index means the key already resolved to several body\n            # positions, which here only happens for a degenerate collision\n            # (e.g. a non-AoT part sharing the key). Three or more genuine AoT\n            # fragments do not reach this branch: each later fragment merges\n            # into the single growing AoT below, so ``idx`` stays an int.\n            return None\n        existing = internal._body[idx][1]\n        if not isinstance(existing, AoT):\n            return None\n\n        merged = AoT([*existing.body, *item.body], parsed=True)\n        internal._body[idx] = (internal._body[idx][0], merged)\n        dict.__setitem__(internal, key.key, merged.value)\n        return merged\n\n    def unwrap(self) -> dict[str, Any]:\n        return self._internal_container.unwrap()\n\n    @property\n    def value(self) -> dict[str, Any]:\n        return self._internal_container.value\n\n    def __str__(self) -> str:\n        return str(self.value)\n\n    def __repr__(self) -> str:\n        return repr(self.value)\n\n    def __contains__(self, key: object) -> bool:\n        # Native membership test. The inherited ``MutableMapping.__contains__``\n        # resolves the value via ``__getitem__`` (and builds a ``NonExistentKey``\n        # on every absent key) only to discard it. Probe the internal container\n        # directly -- the same predicate ``__getitem__`` already uses -- which is\n        # itself a native ``_map`` lookup that still rebuilds the proxy for an\n        # out-of-order key so its validation runs exactly as before.\n        return key in self._internal_container\n\n    def __getitem__(self, key: Key | str) -> Any:\n        if key not in self._internal_container:\n            raise NonExistentKey(key)\n\n        return self._internal_container[key]\n\n    def __setitem__(self, key: Key | str, value: Any) -> None:\n        from .items import item as _item_fn\n\n        def _is_table_or_aot(it: Any) -> bool:\n            return isinstance(_item_fn(it), (Table, AoT))\n\n        _key: Key = key if isinstance(key, Key) else SingleKey(key)\n\n        if _key in self._tables_map:\n            # Overwrite the first table and remove others\n            map_indices = self._tables_map[_key]\n            while len(map_indices) > 1:\n                table = self._tables[map_indices.pop()]\n                self._remove_table(table)\n            old_value = self._tables[map_indices[0]][key]\n            if _is_table_or_aot(old_value) and not _is_table_or_aot(value):\n                # Remove the entry from the map and set value again.\n                del self._tables[map_indices[0]][key]\n                del self._tables_map[_key]\n                self[key] = value\n                return\n            self._tables[map_indices[0]][key] = value\n        elif self._tables:\n            if not _is_table_or_aot(value):  # if the value is a plain value\n                for table in self._tables:\n                    # find the first table that allows plain values\n                    if any(not _is_table_or_aot(v) for _, v in table.items()):\n                        table[key] = value\n                        break\n                else:\n                    # No part holds a plain value yet, so the chosen part must\n                    # start rendering its own ``[key]`` header. Prefer a part\n                    # that is not a super table (it already renders that header):\n                    # turning a header-less super part concrete here would emit a\n                    # second, duplicate header next to an existing concrete part\n                    # and produce TOML that no longer parses.\n                    for table in self._tables:\n                        if not table.is_super_table():\n                            table[key] = value\n                            break\n                    else:\n                        self._tables[0][key] = value\n            else:\n                self._tables[0][key] = value\n        else:\n            self._container[key] = value\n\n        self._internal_container[key] = value\n        if key is not None:\n            dict.__setitem__(self, key, value)\n\n    def _remove_table(self, table: Table) -> None:\n        \"\"\"Remove table from the parent container\"\"\"\n        self._tables.remove(table)\n        for idx, body_item in enumerate(self._container._body):\n            if body_item[1] is table:\n                self._container._remove_at(idx)\n                break\n\n    def __delitem__(self, key: Key | str) -> None:\n        _key: Key = key if isinstance(key, Key) else SingleKey(key)\n        if _key not in self._tables_map:\n            raise NonExistentKey(key)\n\n        for i in reversed(self._tables_map[_key]):\n            table = self._tables[i]\n            del table[key]\n            if not table and len(self._tables) > 1:\n                self._remove_table(table)\n\n        del self._tables_map[_key]\n        del self._internal_container[key]\n        if key is not None:\n            dict.__delitem__(self, key)\n\n    def __iter__(self) -> Iterator[str]:\n        return iter(dict.keys(self))\n\n    def __len__(self) -> int:\n        return dict.__len__(self)\n\n    def setdefault(self, key: Key | str, default: Any = None) -> Any:\n        if key not in self:\n            self[key] = default\n        return self[key]\n"
+          }
+        ],
+        "deferred": [
+          "tests/test_items.py:test_out_of_order_table_proxy_membership@1692",
+          "tests/test_items.py:test_out_of_order_table_membership@1678",
+          "tomlkit/_types.py:_CustomDict@56",
+          "tomlkit/items.py:AbstractTable.item@1852",
+          "tomlkit/container.py:Container.__contains__@898",
+          "tomlkit/container.py:Container.item@686",
+          "tomlkit/container.py:Container.unwrap@131"
+        ],
+        "budget_bytes": 12000,
+        "response_bytes": 11859,
+        "root_complete": true,
+        "support_complete": false,
+        "note": "Requested definitions are complete. Supporting slices may omit gaps. Static links and evidence scores are fallible. Read a deferred symbol directly for its full source.",
+        "unresolved": [],
+        "limits": {
+          "candidate_limit_hit": false,
+          "index_limit_hit": false,
+          "skipped_files": 0
+        }
+      },
+      "audit": {
+        "mode": "cost",
+        "roots": [
+          "tomlkit/container.py:OutOfOrderTableProxy@1131"
+        ],
+        "detail": "full",
+        "state_invalidated_files": [],
+        "known_source_lines": 0,
+        "snapshot_sha256": "7c0362d0c653b288069bb8453e6161885cb32bf585971cdc645f8e9ba8d9b98a",
+        "quality_weight": 0,
+        "optimizer_states": 27,
+        "support_selected": 0,
+        "root_complete": true,
+        "view": "full_roots_selected_support",
+        "support_selection_enabled": true,
+        "beam_width": 80,
+        "candidates": [
+          {
+            "id": "tomlkit/container.py:OutOfOrderTableProxy@1131",
+            "role": "requested",
+            "priority": 1.5,
+            "available_views": [
+              "full"
+            ]
+          },
+          {
+            "id": "tests/test_items.py:test_out_of_order_table_proxy_membership@1692",
+            "role": "public_test",
+            "priority": 1.1600000000000001,
+            "available_views": [
+              "deferred",
+              "signature",
+              "outline",
+              "full"
+            ]
+          },
+          {
+            "id": "tests/test_items.py:test_out_of_order_table_membership@1678",
+            "role": "public_test",
+            "priority": 0.86,
+            "available_views": [
+              "deferred",
+              "signature",
+              "outline",
+              "focus",
+              "full"
+            ]
+          },
+          {
+            "id": "tomlkit/_types.py:_CustomDict@56",
+            "role": "callee",
+            "priority": 0.65,
+            "available_views": [
+              "deferred",
+              "signature",
+              "full"
+            ]
+          },
+          {
+            "id": "tomlkit/items.py:AbstractTable.item@1852",
+            "role": "caller",
+            "priority": 0.62,
+            "available_views": [
+              "deferred",
+              "signature",
+              "full"
+            ]
+          },
+          {
+            "id": "tomlkit/container.py:Container.__contains__@898",
+            "role": "caller",
+            "priority": 0.5,
+            "available_views": [
+              "deferred",
+              "signature",
+              "full"
+            ]
+          },
+          {
+            "id": "tomlkit/container.py:Container.item@686",
+            "role": "caller",
+            "priority": 0.5,
+            "available_views": [
+              "deferred",
+              "signature",
+              "outline",
+              "full"
+            ]
+          },
+          {
+            "id": "tomlkit/container.py:Container.unwrap@131",
+            "role": "caller",
+            "priority": 0.5,
+            "available_views": [
+              "deferred",
+              "signature",
+              "outline",
+              "focus",
+              "full"
+            ]
+          }
+        ],
+        "selected_views": [
+          {
+            "symbol": "tomlkit/container.py:OutOfOrderTableProxy@1131",
+            "role": "requested",
+            "view": "full"
+          }
+        ],
+        "selected_public_tests": 0,
+        "objective": 14316.365,
+        "predicted_future_bytes": 2457.365,
+        "uncovered_evidence_score": 6.227000000000001,
+        "candidate_limit_hit": false
+      },
+      "seconds": 0.031924899987643585,
+      "verified_archive_lines": 213
+    }
+  }
+}

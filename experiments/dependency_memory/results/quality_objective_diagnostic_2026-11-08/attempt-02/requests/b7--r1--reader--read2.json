@@ -1,0 +1,752 @@
+{
+  "id": "b7--r1--reader--read2",
+  "task_id": "b7",
+  "original_arm": "reader",
+  "historical_index_display_seconds": 0.807702,
+  "measured_index_seconds": 1.1734536000003573,
+  "disposition": "paired",
+  "arguments": {
+    "targets": [
+      "tomlkit/container.py:Container._get_last_index_before_table@227",
+      "tomlkit/container.py:Container.append@299",
+      "tomlkit/container.py:Container._render_table@741",
+      "tomlkit/container.py:Container._render_aot@814"
+    ],
+    "question": "How are out-of-order subtables and arrays of tables inserted and rendered?",
+    "detail": "full",
+    "support": "auto",
+    "max_bytes": 12000,
+    "start_line": null
+  },
+  "roots": [
+    "tomlkit/container.py:Container._get_last_index_before_table@227",
+    "tomlkit/container.py:Container.append@299",
+    "tomlkit/container.py:Container._render_table@741",
+    "tomlkit/container.py:Container._render_aot@814"
+  ],
+  "event_index": 13,
+  "original_packet_sha256": "e316f42c2037dd6a0042767e6ebdf9e16da5488f59cf74d8ec728f42fe9fea5c",
+  "original_replay_identical": true,
+  "literal_command": "\"C:\\\\Users\\\\jense\\\\.cache\\\\codex-runtimes\\\\codex-primary-runtime\\\\dependencies\\\\native\\\\powershell\\\\pwsh.exe\" -Command \"& 'C:/Users/jense/AppData/Local/Temp/contextresearch-decision-tools-fresh-20261107/runtime/Scripts/python.exe' .context-tool/reader.py read 'tomlkit/container.py:Container._get_last_index_before_table@227' 'tomlkit/container.py:Container.append@299' 'tomlkit/container.py:Container._render_table@741' 'tomlkit/container.py:Container._render_aot@814' --question 'How are out-of-order subtables and arrays of tables inserted and rendered?' --detail full\"",
+  "state_before": {
+    "files": {},
+    "version": 1
+  },
+  "evaluation_order": [
+    "cost",
+    "bundle"
+  ],
+  "packets_identical": true,
+  "source_ranges_identical": true,
+  "quality_only_source_lines": 0,
+  "cost_only_source_lines": 0,
+  "selected_views_identical": true,
+  "pair": {
+    "cost": {
+      "packet": {
+        "version": "code-navigation-v1",
+        "command": "context",
+        "snapshot_sha256": "7c0362d0c653b288069bb8453e6161885cb32bf585971cdc645f8e9ba8d9b98a",
+        "index": {
+          "python_files": 28,
+          "symbols": 876,
+          "source_bytes": 352807,
+          "seconds": 0.807702,
+          "enumeration": "git tracked and untracked nonignored files",
+          "limit_hit": false,
+          "skipped_count": 0,
+          "skipped": []
+        },
+        "scope": "Python static navigation candidates. Dynamic dispatch, aliases, runtime imports and external packages can be unresolved. Source is not executed.",
+        "items": [
+          {
+            "id": "tomlkit/container.py:Container._get_last_index_before_table@227",
+            "path": "tomlkit/container.py",
+            "name": "Container._get_last_index_before_table",
+            "lines": [
+              227,
+              251
+            ],
+            "signature": "def _get_last_index_before_table(self)",
+            "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+            "warnings": [],
+            "role": "requested",
+            "start_line": 227,
+            "end_line": 251,
+            "text": "    def _get_last_index_before_table(self) -> int:\n        last_index = -1\n        for i, (k, v) in enumerate(self._body):\n            if isinstance(v, Null):\n                continue  # Null elements are inserted after deletion\n\n            if isinstance(v, Whitespace) and not v.is_fixed():\n                continue\n\n            if isinstance(v, (Table, AoT)) and k is not None and not k.is_dotted():\n                break\n\n            if (\n                isinstance(v, Table)\n                and k is not None\n                and k.is_dotted()\n                and self._renders_table_header(v)\n            ):\n                # A dotted-key super table renders inline (`a.b = 1`) only as\n                # long as none of its children render a `[table]` header; once\n                # one does, anything appended after it would land inside that\n                # table's scope.\n                break\n            last_index = i\n        return last_index + 1\n",
+            "next_start_line": null
+          },
+          {
+            "id": "tomlkit/container.py:Container.append@299",
+            "path": "tomlkit/container.py",
+            "name": "Container.append",
+            "lines": [
+              299,
+              492
+            ],
+            "signature": "def append(self, key: Key | str | None, item: Any, validate: bool=True)",
+            "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+            "warnings": [],
+            "role": "requested",
+            "start_line": 299,
+            "end_line": 345,
+            "text": "    def append(\n        self, key: Key | str | None, item: Any, validate: bool = True\n    ) -> Container:\n        \"\"\"Similar to :meth:`add` but both key and value must be given.\"\"\"\n        if not isinstance(key, Key) and key is not None:\n            key = SingleKey(key)\n\n        if not isinstance(item, Item):\n            item = _item(item)\n\n        if key is not None and key.is_multi():\n            self._handle_dotted_key(key, item)\n            return self\n\n        if isinstance(item, (AoT, Table)) and item.name is None:\n            assert isinstance(key, Key)\n            item.name = key.key\n\n        prev = self._previous_item()\n        prev_ws = isinstance(prev, Whitespace) or ends_with_whitespace(prev)\n        if isinstance(item, Table):\n            if not self._parsed:\n                item.invalidate_display_name()\n            if (\n                self._body\n                and not (self._parsed or item.trivia.indent or prev_ws)\n                and key is not None\n                and not key.is_dotted()\n            ):\n                item.trivia.indent = \"\\n\"\n\n        if isinstance(item, AoT) and self._body and not self._parsed:\n            item.invalidate_display_name()\n            if item and not (\"\\n\" in item[0].trivia.indent or prev_ws):\n                item[0].trivia.indent = \"\\n\" + item[0].trivia.indent\n\n        if key is not None and key in self:\n            current_idx = self._map[key]\n            if isinstance(current_idx, tuple):\n                current_body_element = self._body[current_idx[-1]]\n            else:\n                current_body_element = self._body[current_idx]\n\n            current = current_body_element[1]\n\n            if isinstance(item, Table):\n                if not isinstance(current, (Table, AoT)):\n",
+            "next_start_line": 346,
+            "continuation": "Repeat context for this symbol with --start-line set to next_start_line; increase --max-bytes if one line does not fit."
+          },
+          {
+            "id": "tomlkit/container.py:Container._render_table@741",
+            "path": "tomlkit/container.py",
+            "name": "Container._render_table",
+            "lines": [
+              741,
+              812
+            ],
+            "signature": "def _render_table(self, key: Key, table: Table, prefix: str | None=None)",
+            "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+            "warnings": [],
+            "role": "requested",
+            "start_line": 741,
+            "end_line": 788,
+            "text": "    def _render_table(self, key: Key, table: Table, prefix: str | None = None) -> str:\n        cur = \"\"\n\n        if table.display_name is not None:\n            _key = table.display_name\n        else:\n            _key = key.as_string()\n\n            if prefix is not None:\n                _key = prefix + \".\" + _key\n\n        header_emitted = _emits_header(key, table)\n        if header_emitted:\n            open_, close = \"[\", \"]\"\n            if table.is_aot_element():\n                open_, close = \"[[\", \"]]\"\n\n            newline_in_table_trivia = (\n                \"\\n\" if \"\\n\" not in table.trivia.trail and len(table.value) > 0 else \"\"\n            )\n            cur += (\n                f\"{table.trivia.indent}\"\n                f\"{open_}\"\n                f\"{decode(_key)}\"\n                f\"{close}\"\n                f\"{table.trivia.comment_ws}\"\n                f\"{decode(table.trivia.comment)}\"\n                f\"{table.trivia.trail}\"\n                f\"{newline_in_table_trivia}\"\n            )\n        elif table.trivia.indent == \"\\n\":\n            cur += table.trivia.indent\n\n        if header_emitted:\n            # A super table opens no scope, so its fallbacks belong to -- and\n            # were already written by -- the nearest enclosing header instead.\n            for path, aot in _header_less_aots(table.value.body):\n                cur += _render_empty_aot(path, aot)\n        for k, v in table.value.body:\n            if k is not None and _is_empty_aot(v):\n                continue\n            elif isinstance(v, Table):\n                if (\n                    cur.strip(\" \")\n                    and not cur.strip(\" \").endswith(\"\\n\")\n                    and \"\\n\" not in v.trivia.indent\n                ):\n                    cur += \"\\n\"\n",
+            "next_start_line": 789,
+            "continuation": "Repeat context for this symbol with --start-line set to next_start_line; increase --max-bytes if one line does not fit."
+          },
+          {
+            "id": "tomlkit/container.py:Container._render_aot@814",
+            "path": "tomlkit/container.py",
+            "name": "Container._render_aot",
+            "lines": [
+              814,
+              824
+            ],
+            "signature": "def _render_aot(self, key: Key, aot: AoT, prefix: str | None=None)",
+            "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+            "warnings": [],
+            "role": "requested",
+            "start_line": 814,
+            "end_line": 824,
+            "text": "    def _render_aot(self, key: Key, aot: AoT, prefix: str | None = None) -> str:\n        _key = key.as_string()\n        if prefix is not None:\n            _key = prefix + \".\" + _key\n\n        cur = \"\"\n        _key = decode(_key)\n        for table in aot.body:\n            cur += self._render_aot_table(table, prefix=_key)\n\n        return cur\n",
+            "next_start_line": null
+          },
+          {
+            "id": "tomlkit/container.py:import@1",
+            "path": "tomlkit/container.py",
+            "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+            "role": "import",
+            "start_line": 1,
+            "end_line": 1,
+            "text": "from __future__ import annotations\n",
+            "next_start_line": null
+          },
+          {
+            "id": "tomlkit/container.py:import@3",
+            "path": "tomlkit/container.py",
+            "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+            "role": "import",
+            "start_line": 3,
+            "end_line": 3,
+            "text": "import copy\n",
+            "next_start_line": null
+          },
+          {
+            "id": "tomlkit/container.py:import@4",
+            "path": "tomlkit/container.py",
+            "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+            "role": "import",
+            "start_line": 4,
+            "end_line": 4,
+            "text": "import math\n",
+            "next_start_line": null
+          },
+          {
+            "id": "tomlkit/container.py:import@6",
+            "path": "tomlkit/container.py",
+            "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+            "role": "import",
+            "start_line": 6,
+            "end_line": 6,
+            "text": "from collections.abc import Iterator\n",
+            "next_start_line": null
+          },
+          {
+            "id": "tomlkit/container.py:import@7",
+            "path": "tomlkit/container.py",
+            "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+            "role": "import",
+            "start_line": 7,
+            "end_line": 7,
+            "text": "from typing import TYPE_CHECKING\n",
+            "next_start_line": null
+          },
+          {
+            "id": "tomlkit/container.py:import@8",
+            "path": "tomlkit/container.py",
+            "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+            "role": "import",
+            "start_line": 8,
+            "end_line": 8,
+            "text": "from typing import Any\n",
+            "next_start_line": null
+          },
+          {
+            "id": "tomlkit/container.py:import@12",
+            "path": "tomlkit/container.py",
+            "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+            "role": "import",
+            "start_line": 12,
+            "end_line": 12,
+            "text": "    from typing import Self\n",
+            "next_start_line": null
+          },
+          {
+            "id": "tomlkit/container.py:import@14",
+            "path": "tomlkit/container.py",
+            "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+            "role": "import",
+            "start_line": 14,
+            "end_line": 14,
+            "text": "from tomlkit._compat import decode\n",
+            "next_start_line": null
+          }
+        ],
+        "omitted_items": 16,
+        "roots": [
+          "tomlkit/container.py:Container._get_last_index_before_table@227",
+          "tomlkit/container.py:Container.append@299",
+          "tomlkit/container.py:Container._render_table@741",
+          "tomlkit/container.py:Container._render_aot@814"
+        ],
+        "depth": 0,
+        "note": "Reading packet, not executable code. Truncated lines and omitted definitions require follow-up reads.",
+        "unresolved_calls": {
+          "tomlkit/container.py:Container._get_last_index_before_table@227": [
+            {
+              "expression": "enumerate",
+              "line": 229,
+              "reason": "not_statically_resolved"
+            },
+            {
+              "expression": "isinstance",
+              "line": 230,
+              "reason": "not_statically_resolved"
+            },
+            {
+              "expression": "isinstance",
+              "line": 233,
+              "reason": "not_statically_resolved"
+            },
+            {
+              "expression": "v.is_fixed",
+              "line": 233,
+              "reason": "not_statically_resolved"
+            },
+            {
+              "expression": "isinstance",
+              "line": 236,
+              "reason": "not_statically_resolved"
+            },
+            {
+              "expression": "k.is_dotted",
+              "line": 236,
+              "reason": "not_statically_resolved"
+            },
+            {
+              "expression": "isinstance",
+              "line": 240,
+              "reason": "not_statically_resolved"
+            },
+            {
+              "expression": "k.is_dotted",
+              "line": 242,
+              "reason": "not_statically_resolved"
+            }
+          ],
+          "tomlkit/container.py:Container.append@299": [
+            {
+              "expression": "isinstance",
+              "line": 303,
+              "reason": "not_statically_resolved"
+            },
+            {
+              "expression": "isinstance",
+              "line": 306,
+              "reason": "not_statically_resolved"
+            },
+            {
+              "expression": "_item",
+              "line": 307,
+              "reason": "ambiguous"
+            },
+            {
+              "expression": "key.is_multi",
+              "line": 309,
+              "reason": "not_statically_resolved"
+            },
+            {
+              "expression": "isinstance",
+              "line": 313,
+              "reason": "not_statically_resolved"
+            },
+            {
+              "expression": "isinstance",
+              "line": 314,
+              "reason": "not_statically_resolved"
+            },
+            {
+              "expression": "isinstance",
+              "line": 318,
+              "reason": "not_statically_resolved"
+            },
+            {
+              "expression": "isinstance",
+              "line": 319,
+              "reason": "not_statically_resolved"
+            }
+          ],
+          "tomlkit/container.py:Container._render_table@741": [
+            {
+              "expression": "key.as_string",
+              "line": 747,
+              "reason": "not_statically_resolved"
+            },
+            {
+              "expression": "table.is_aot_element",
+              "line": 755,
+              "reason": "not_statically_resolved"
+            },
+            {
+              "expression": "len",
+              "line": 759,
+              "reason": "not_statically_resolved"
+            },
+            {
+              "expression": "isinstance",
+              "line": 782,
+              "reason": "not_statically_resolved"
+            },
+            {
+              "expression": "cur.strip",
+              "line": 784,
+              "reason": "not_statically_resolved"
+            },
+            {
+              "expression": "cur.strip",
+              "line": 785,
+              "reason": "not_statically_resolved"
+            },
+            {
+              "expression": "v.is_super_table",
+              "line": 790,
+              "reason": "not_statically_resolved"
+            },
+            {
+              "expression": "k.is_dotted",
+              "line": 791,
+              "reason": "not_statically_resolved"
+            }
+          ],
+          "tomlkit/container.py:Container._render_aot@814": [
+            {
+              "expression": "key.as_string",
+              "line": 815,
+              "reason": "not_statically_resolved"
+            }
+          ]
+        },
+        "budget_bytes": 12000,
+        "response_bytes": 11949,
+        "truncated": true
+      },
+      "audit": {
+        "mode": "cost",
+        "roots": [
+          "tomlkit/container.py:Container._get_last_index_before_table@227",
+          "tomlkit/container.py:Container.append@299",
+          "tomlkit/container.py:Container._render_table@741",
+          "tomlkit/container.py:Container._render_aot@814"
+        ],
+        "detail": "full",
+        "state_invalidated_files": [],
+        "known_source_lines": 0,
+        "snapshot_sha256": "7c0362d0c653b288069bb8453e6161885cb32bf585971cdc645f8e9ba8d9b98a",
+        "quality_weight": 1800,
+        "optimizer_states": 0,
+        "support_selected": 0,
+        "root_complete": false,
+        "view": "root_budget_fallback",
+        "support_selection_enabled": true,
+        "candidates": [
+          "tomlkit/container.py:Container._get_last_index_before_table@227",
+          "tomlkit/container.py:Container.append@299",
+          "tomlkit/container.py:Container._render_table@741",
+          "tomlkit/container.py:Container._render_aot@814",
+          "tomlkit/container.py:Container._validate_out_of_order_table@265",
+          "tomlkit/container.py:_header_less_aots@66",
+          "tomlkit/container.py:_is_empty_aot@35",
+          "tomlkit/container.py:_render_empty_aot@93",
+          "tomlkit/container.py:Container.as_string@709",
+          "tests/test_api.py:test_key_with_single_element_list_is_a_single_key@448",
+          "tests/test_array_appends.py:test_extend_self_and_append_after_deletion@67",
+          "tomlkit/container.py:Container.__setitem__@921"
+        ],
+        "fallback_reason": "Complete requested roots and their bindings do not fit; continue or increase the budget."
+      },
+      "seconds": 0.0702035000140313,
+      "verified_archive_lines": 139
+    },
+    "bundle": {
+      "packet": {
+        "version": "code-navigation-v1",
+        "command": "context",
+        "snapshot_sha256": "7c0362d0c653b288069bb8453e6161885cb32bf585971cdc645f8e9ba8d9b98a",
+        "index": {
+          "python_files": 28,
+          "symbols": 876,
+          "source_bytes": 352807,
+          "seconds": 0.807702,
+          "enumeration": "git tracked and untracked nonignored files",
+          "limit_hit": false,
+          "skipped_count": 0,
+          "skipped": []
+        },
+        "scope": "Python static navigation candidates. Dynamic dispatch, aliases, runtime imports and external packages can be unresolved. Source is not executed.",
+        "items": [
+          {
+            "id": "tomlkit/container.py:Container._get_last_index_before_table@227",
+            "path": "tomlkit/container.py",
+            "name": "Container._get_last_index_before_table",
+            "lines": [
+              227,
+              251
+            ],
+            "signature": "def _get_last_index_before_table(self)",
+            "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+            "warnings": [],
+            "role": "requested",
+            "start_line": 227,
+            "end_line": 251,
+            "text": "    def _get_last_index_before_table(self) -> int:\n        last_index = -1\n        for i, (k, v) in enumerate(self._body):\n            if isinstance(v, Null):\n                continue  # Null elements are inserted after deletion\n\n            if isinstance(v, Whitespace) and not v.is_fixed():\n                continue\n\n            if isinstance(v, (Table, AoT)) and k is not None and not k.is_dotted():\n                break\n\n            if (\n                isinstance(v, Table)\n                and k is not None\n                and k.is_dotted()\n                and self._renders_table_header(v)\n            ):\n                # A dotted-key super table renders inline (`a.b = 1`) only as\n                # long as none of its children render a `[table]` header; once\n                # one does, anything appended after it would land inside that\n                # table's scope.\n                break\n            last_index = i\n        return last_index + 1\n",
+            "next_start_line": null
+          },
+          {
+            "id": "tomlkit/container.py:Container.append@299",
+            "path": "tomlkit/container.py",
+            "name": "Container.append",
+            "lines": [
+              299,
+              492
+            ],
+            "signature": "def append(self, key: Key | str | None, item: Any, validate: bool=True)",
+            "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+            "warnings": [],
+            "role": "requested",
+            "start_line": 299,
+            "end_line": 345,
+            "text": "    def append(\n        self, key: Key | str | None, item: Any, validate: bool = True\n    ) -> Container:\n        \"\"\"Similar to :meth:`add` but both key and value must be given.\"\"\"\n        if not isinstance(key, Key) and key is not None:\n            key = SingleKey(key)\n\n        if not isinstance(item, Item):\n            item = _item(item)\n\n        if key is not None and key.is_multi():\n            self._handle_dotted_key(key, item)\n            return self\n\n        if isinstance(item, (AoT, Table)) and item.name is None:\n            assert isinstance(key, Key)\n            item.name = key.key\n\n        prev = self._previous_item()\n        prev_ws = isinstance(prev, Whitespace) or ends_with_whitespace(prev)\n        if isinstance(item, Table):\n            if not self._parsed:\n                item.invalidate_display_name()\n            if (\n                self._body\n                and not (self._parsed or item.trivia.indent or prev_ws)\n                and key is not None\n                and not key.is_dotted()\n            ):\n                item.trivia.indent = \"\\n\"\n\n        if isinstance(item, AoT) and self._body and not self._parsed:\n            item.invalidate_display_name()\n            if item and not (\"\\n\" in item[0].trivia.indent or prev_ws):\n                item[0].trivia.indent = \"\\n\" + item[0].trivia.indent\n\n        if key is not None and key in self:\n            current_idx = self._map[key]\n            if isinstance(current_idx, tuple):\n                current_body_element = self._body[current_idx[-1]]\n            else:\n                current_body_element = self._body[current_idx]\n\n            current = current_body_element[1]\n\n            if isinstance(item, Table):\n                if not isinstance(current, (Table, AoT)):\n",
+            "next_start_line": 346,
+            "continuation": "Repeat context for this symbol with --start-line set to next_start_line; increase --max-bytes if one line does not fit."
+          },
+          {
+            "id": "tomlkit/container.py:Container._render_table@741",
+            "path": "tomlkit/container.py",
+            "name": "Container._render_table",
+            "lines": [
+              741,
+              812
+            ],
+            "signature": "def _render_table(self, key: Key, table: Table, prefix: str | None=None)",
+            "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+            "warnings": [],
+            "role": "requested",
+            "start_line": 741,
+            "end_line": 788,
+            "text": "    def _render_table(self, key: Key, table: Table, prefix: str | None = None) -> str:\n        cur = \"\"\n\n        if table.display_name is not None:\n            _key = table.display_name\n        else:\n            _key = key.as_string()\n\n            if prefix is not None:\n                _key = prefix + \".\" + _key\n\n        header_emitted = _emits_header(key, table)\n        if header_emitted:\n            open_, close = \"[\", \"]\"\n            if table.is_aot_element():\n                open_, close = \"[[\", \"]]\"\n\n            newline_in_table_trivia = (\n                \"\\n\" if \"\\n\" not in table.trivia.trail and len(table.value) > 0 else \"\"\n            )\n            cur += (\n                f\"{table.trivia.indent}\"\n                f\"{open_}\"\n                f\"{decode(_key)}\"\n                f\"{close}\"\n                f\"{table.trivia.comment_ws}\"\n                f\"{decode(table.trivia.comment)}\"\n                f\"{table.trivia.trail}\"\n                f\"{newline_in_table_trivia}\"\n            )\n        elif table.trivia.indent == \"\\n\":\n            cur += table.trivia.indent\n\n        if header_emitted:\n            # A super table opens no scope, so its fallbacks belong to -- and\n            # were already written by -- the nearest enclosing header instead.\n            for path, aot in _header_less_aots(table.value.body):\n                cur += _render_empty_aot(path, aot)\n        for k, v in table.value.body:\n            if k is not None and _is_empty_aot(v):\n                continue\n            elif isinstance(v, Table):\n                if (\n                    cur.strip(\" \")\n                    and not cur.strip(\" \").endswith(\"\\n\")\n                    and \"\\n\" not in v.trivia.indent\n                ):\n                    cur += \"\\n\"\n",
+            "next_start_line": 789,
+            "continuation": "Repeat context for this symbol with --start-line set to next_start_line; increase --max-bytes if one line does not fit."
+          },
+          {
+            "id": "tomlkit/container.py:Container._render_aot@814",
+            "path": "tomlkit/container.py",
+            "name": "Container._render_aot",
+            "lines": [
+              814,
+              824
+            ],
+            "signature": "def _render_aot(self, key: Key, aot: AoT, prefix: str | None=None)",
+            "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+            "warnings": [],
+            "role": "requested",
+            "start_line": 814,
+            "end_line": 824,
+            "text": "    def _render_aot(self, key: Key, aot: AoT, prefix: str | None = None) -> str:\n        _key = key.as_string()\n        if prefix is not None:\n            _key = prefix + \".\" + _key\n\n        cur = \"\"\n        _key = decode(_key)\n        for table in aot.body:\n            cur += self._render_aot_table(table, prefix=_key)\n\n        return cur\n",
+            "next_start_line": null
+          },
+          {
+            "id": "tomlkit/container.py:import@1",
+            "path": "tomlkit/container.py",
+            "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+            "role": "import",
+            "start_line": 1,
+            "end_line": 1,
+            "text": "from __future__ import annotations\n",
+            "next_start_line": null
+          },
+          {
+            "id": "tomlkit/container.py:import@3",
+            "path": "tomlkit/container.py",
+            "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+            "role": "import",
+            "start_line": 3,
+            "end_line": 3,
+            "text": "import copy\n",
+            "next_start_line": null
+          },
+          {
+            "id": "tomlkit/container.py:import@4",
+            "path": "tomlkit/container.py",
+            "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+            "role": "import",
+            "start_line": 4,
+            "end_line": 4,
+            "text": "import math\n",
+            "next_start_line": null
+          },
+          {
+            "id": "tomlkit/container.py:import@6",
+            "path": "tomlkit/container.py",
+            "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+            "role": "import",
+            "start_line": 6,
+            "end_line": 6,
+            "text": "from collections.abc import Iterator\n",
+            "next_start_line": null
+          },
+          {
+            "id": "tomlkit/container.py:import@7",
+            "path": "tomlkit/container.py",
+            "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+            "role": "import",
+            "start_line": 7,
+            "end_line": 7,
+            "text": "from typing import TYPE_CHECKING\n",
+            "next_start_line": null
+          },
+          {
+            "id": "tomlkit/container.py:import@8",
+            "path": "tomlkit/container.py",
+            "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+            "role": "import",
+            "start_line": 8,
+            "end_line": 8,
+            "text": "from typing import Any\n",
+            "next_start_line": null
+          },
+          {
+            "id": "tomlkit/container.py:import@12",
+            "path": "tomlkit/container.py",
+            "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+            "role": "import",
+            "start_line": 12,
+            "end_line": 12,
+            "text": "    from typing import Self\n",
+            "next_start_line": null
+          },
+          {
+            "id": "tomlkit/container.py:import@14",
+            "path": "tomlkit/container.py",
+            "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+            "role": "import",
+            "start_line": 14,
+            "end_line": 14,
+            "text": "from tomlkit._compat import decode\n",
+            "next_start_line": null
+          }
+        ],
+        "omitted_items": 16,
+        "roots": [
+          "tomlkit/container.py:Container._get_last_index_before_table@227",
+          "tomlkit/container.py:Container.append@299",
+          "tomlkit/container.py:Container._render_table@741",
+          "tomlkit/container.py:Container._render_aot@814"
+        ],
+        "depth": 0,
+        "note": "Reading packet, not executable code. Truncated lines and omitted definitions require follow-up reads.",
+        "unresolved_calls": {
+          "tomlkit/container.py:Container._get_last_index_before_table@227": [
+            {
+              "expression": "enumerate",
+              "line": 229,
+              "reason": "not_statically_resolved"
+            },
+            {
+              "expression": "isinstance",
+              "line": 230,
+              "reason": "not_statically_resolved"
+            },
+            {
+              "expression": "isinstance",
+              "line": 233,
+              "reason": "not_statically_resolved"
+            },
+            {
+              "expression": "v.is_fixed",
+              "line": 233,
+              "reason": "not_statically_resolved"
+            },
+            {
+              "expression": "isinstance",
+              "line": 236,
+              "reason": "not_statically_resolved"
+            },
+            {
+              "expression": "k.is_dotted",
+              "line": 236,
+              "reason": "not_statically_resolved"
+            },
+            {
+              "expression": "isinstance",
+              "line": 240,
+              "reason": "not_statically_resolved"
+            },
+            {
+              "expression": "k.is_dotted",
+              "line": 242,
+              "reason": "not_statically_resolved"
+            }
+          ],
+          "tomlkit/container.py:Container.append@299": [
+            {
+              "expression": "isinstance",
+              "line": 303,
+              "reason": "not_statically_resolved"
+            },
+            {
+              "expression": "isinstance",
+              "line": 306,
+              "reason": "not_statically_resolved"
+            },
+            {
+              "expression": "_item",
+              "line": 307,
+              "reason": "ambiguous"
+            },
+            {
+              "expression": "key.is_multi",
+              "line": 309,
+              "reason": "not_statically_resolved"
+            },
+            {
+              "expression": "isinstance",
+              "line": 313,
+              "reason": "not_statically_resolved"
+            },
+            {
+              "expression": "isinstance",
+              "line": 314,
+              "reason": "not_statically_resolved"
+            },
+            {
+              "expression": "isinstance",
+              "line": 318,
+              "reason": "not_statically_resolved"
+            },
+            {
+              "expression": "isinstance",
+              "line": 319,
+              "reason": "not_statically_resolved"
+            }
+          ],
+          "tomlkit/container.py:Container._render_table@741": [
+            {
+              "expression": "key.as_string",
+              "line": 747,
+              "reason": "not_statically_resolved"
+            },
+            {
+              "expression": "table.is_aot_element",
+              "line": 755,
+              "reason": "not_statically_resolved"
+            },
+            {
+              "expression": "len",
+              "line": 759,
+              "reason": "not_statically_resolved"
+            },
+            {
+              "expression": "isinstance",
+              "line": 782,
+              "reason": "not_statically_resolved"
+            },
+            {
+              "expression": "cur.strip",
+              "line": 784,
+              "reason": "not_statically_resolved"
+            },
+            {
+              "expression": "cur.strip",
+              "line": 785,
+              "reason": "not_statically_resolved"
+            },
+            {
+              "expression": "v.is_super_table",
+              "line": 790,
+              "reason": "not_statically_resolved"
+            },
+            {
+              "expression": "k.is_dotted",
+              "line": 791,
+              "reason": "not_statically_resolved"
+            }
+          ],
+          "tomlkit/container.py:Container._render_aot@814": [
+            {
+              "expression": "key.as_string",
+              "line": 815,
+              "reason": "not_statically_resolved"
+            }
+          ]
+        },
+        "budget_bytes": 12000,
+        "response_bytes": 11949,
+        "truncated": true
+      },
+      "audit": {
+        "mode": "bundle",
+        "roots": [
+          "tomlkit/container.py:Container._get_last_index_before_table@227",
+          "tomlkit/container.py:Container.append@299",
+          "tomlkit/container.py:Container._render_table@741",
+          "tomlkit/container.py:Container._render_aot@814"
+        ],
+        "detail": "full",
+        "state_invalidated_files": [],
+        "known_source_lines": 0,
+        "snapshot_sha256": "7c0362d0c653b288069bb8453e6161885cb32bf585971cdc645f8e9ba8d9b98a",
+        "quality_weight": 1800,
+        "optimizer_states": 0,
+        "support_selected": 0,
+        "root_complete": false,
+        "view": "root_budget_fallback",
+        "support_selection_enabled": true,
+        "candidates": [
+          "tomlkit/container.py:Container._get_last_index_before_table@227",
+          "tomlkit/container.py:Container.append@299",
+          "tomlkit/container.py:Container._render_table@741",
+          "tomlkit/container.py:Container._render_aot@814",
+          "tomlkit/container.py:Container._validate_out_of_order_table@265",
+          "tomlkit/container.py:_header_less_aots@66",
+          "tomlkit/container.py:_is_empty_aot@35",
+          "tomlkit/container.py:_render_empty_aot@93",
+          "tomlkit/container.py:Container.as_string@709",
+          "tests/test_api.py:test_key_with_single_element_list_is_a_single_key@448",
+          "tests/test_array_appends.py:test_extend_self_and_append_after_deletion@67",
+          "tomlkit/container.py:Container.__setitem__@921"
+        ],
+        "fallback_reason": "Complete requested roots and their bindings do not fit; continue or increase the budget."
+      },
+      "seconds": 0.06727959998534061,
+      "verified_archive_lines": 139
+    }
+  }
+}

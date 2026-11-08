@@ -1,0 +1,49 @@
+from pathlib import Path
+import hashlib
+import json
+import os
+import subprocess
+import sys
+import time
+
+root=Path(__file__).resolve().parents[1]
+base=root/'experiments/dependency_memory/results/quality_objective_diagnostic_2026-11-08'
+suite=root/'build/quality-objective-suite-20261108'
+read=lambda p:json.loads(p.read_text(encoding='utf-8'))
+sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+modules=[suite/'modules'/n for n in ('1461e60881ab227e','b61c186a6a35fb92')]
+identities=sorted(i for folder in modules for i,s in read(folder/'result.json')['covered_test_outcomes'].items() if s=='error')
+summary=read(suite/'summary.json')
+bad=sorted(i for m in summary['modules'] for i,s in m['covered_test_outcomes'].items() if s in ('error','failed','unexpected_success'))
+assert len(identities)==9 and bad==identities and summary['coverage_passed'] and not summary['all_passed']
+assert '[WinError 5]' in (modules[0]/'stderr.log').read_text(encoding='utf-8')
+assert '[WinError 10013]' in (modules[1]/'stderr.log').read_text(encoding='utf-8')
+paths=[suite/'manifest.json',suite/'summary.json',base/'RECHECK_PLAN.md',Path(__file__)]
+paths += [folder/name for folder in modules for name in ('result.json','stderr.log','job.json')]
+paths += [root/'experiments/dependency_memory'/name for name in ('test_development_pilot.py','run_development_pilot.py')]
+paths += list((root/'experiments/dependency_memory/inspectable_repair').glob('*.py'))
+bindings={p.relative_to(root).as_posix():sha(p) for p in paths}
+out=base/'verification/unchanged-recheck'
+out.mkdir(exist_ok=False)
+temp=root/'tmp/quality-objective-verification-recheck'
+temp.mkdir(exist_ok=False)
+command=[sys.executable,'-m','unittest',*identities,'-v']
+with (out/'manifest.json').open('x',encoding='utf-8',newline='\n') as stream:
+    json.dump({'test_ids':identities,'attempts_per_identity':1,'model_calls':0,'command':command,
+        'bindings_sha256':bindings,'scope':'Local fixture HTTP and scripted-file verification only.'},stream,indent=2);stream.write('\n')
+(out/'driver.py.txt').write_bytes(Path(__file__).read_bytes())
+env=dict(os.environ,PYTHONDONTWRITEBYTECODE='1',PYTHONUTF8='1',TEMP=str(temp),TMP=str(temp),TMPDIR=str(temp),
+    PYTHONPATH=os.pathsep.join([str(root/'experiments/dependency_memory'),str(root)]))
+started=time.perf_counter()
+result=subprocess.run(command,cwd=root,env=env,stdin=subprocess.DEVNULL,capture_output=True,timeout=180,
+    creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
+(out/'stdout.txt').write_bytes(result.stdout)
+(out/'stderr.txt').write_bytes(result.stderr)
+record={'exit_code':result.returncode,'seconds':time.perf_counter()-started,'test_ids':identities,
+    'changed_inputs':[p for p,d in bindings.items() if sha(root/p)!=d],
+    'original_errors_retained':True,'original_all_passed':False,'model_calls':0,
+    'stdout_sha256':sha(out/'stdout.txt'),'stderr_sha256':sha(out/'stderr.txt')}
+with (out/'record.json').open('x',encoding='utf-8',newline='\n') as f:json.dump(record,f,indent=2);f.write('\n')
+print(json.dumps(record))
+print(result.stderr.decode('utf-8',errors='replace'))
+raise SystemExit(result.returncode)

@@ -2815,3 +2815,20 @@ account type and exact model catalog entry qualify without a model turn. Keep
 this connection check separate from fresh-task efficacy and from voluntary
 adoption. Successful prescribed use will not, by itself, justify the quality
 weight or a gain against ordinary native tools.
+
+### November 8: separate authorization and offline objective evidence
+
+The required-use MCP smoke is frozen and locally verified, but automatic
+approval review rejects the launch before process creation for code/data egress
+through the native subscription route. Ask for explicit approval of the exact
+authored fixture, prompt and inspectable navigation implementation. Keep the
+identity unadmitted while that request is pending; do not work around the denial.
+
+The separate [quality-term diagnostic](../experiments/dependency_memory/results/quality_objective_diagnostic_2026-11-08/README.md)
+keeps every successful old C79 request and holds its question, state and source
+fixed. Its 32 paired calculations change returned source in 30 cases while
+increasing packet bytes by 64.25%. Preserve the initial reader metadata replay
+failures and declared 16-request continuation. This establishes that the penalty
+can buy substantially more evidence, not that it improves repair decisions.
+The [next comparison plan](../research/MCP_TOOL_COMPARISON_PLAN_2026-11-08.md)
+therefore distinguishes bundle/reader, bundle/cost and bundle/native contrasts.

@@ -1,0 +1,763 @@
+{
+  "id": "b7--r2--reader--read1",
+  "task_id": "b7",
+  "original_arm": "reader",
+  "historical_index_display_seconds": 0.732182,
+  "measured_index_seconds": 1.1734536000003573,
+  "disposition": "paired",
+  "arguments": {
+    "targets": [
+      "tomlkit/container.py:Container._validate_out_of_order_table@265",
+      "tomlkit/container.py:OutOfOrderTableProxy.validate@1132",
+      "tomlkit/container.py:OutOfOrderTableProxy._merge_aot_fragment@1187"
+    ],
+    "question": "How are out-of-order table parts and array-of-tables fragments stored and rendered?",
+    "detail": "full",
+    "support": "auto",
+    "max_bytes": 12000,
+    "start_line": null
+  },
+  "roots": [
+    "tomlkit/container.py:Container._validate_out_of_order_table@265",
+    "tomlkit/container.py:OutOfOrderTableProxy.validate@1132",
+    "tomlkit/container.py:OutOfOrderTableProxy._merge_aot_fragment@1187"
+  ],
+  "event_index": 9,
+  "original_packet_sha256": "96eed88de739a5f782ccd570bc2e751f91996aa368a00ddcb94457dc1e9a2425",
+  "original_replay_identical": true,
+  "literal_command": "\"C:\\\\Users\\\\jense\\\\.cache\\\\codex-runtimes\\\\codex-primary-runtime\\\\dependencies\\\\native\\\\powershell\\\\pwsh.exe\" -Command \"& 'C:/Users/jense/AppData/Local/Temp/contextresearch-decision-tools-fresh-20261107/runtime/Scripts/python.exe' .context-tool/reader.py read 'tomlkit/container.py:Container._validate_out_of_order_table@265' 'tomlkit/container.py:OutOfOrderTableProxy.validate@1132' 'tomlkit/container.py:OutOfOrderTableProxy._merge_aot_fragment@1187' --question 'How are out-of-order table parts and array-of-tables fragments stored and rendered?' --detail full\"",
+  "state_before": {
+    "files": {},
+    "version": 1
+  },
+  "evaluation_order": [
+    "bundle",
+    "cost"
+  ],
+  "packets_identical": false,
+  "source_ranges_identical": false,
+  "quality_only_source_lines": 70,
+  "cost_only_source_lines": 0,
+  "selected_views_identical": false,
+  "pair": {
+    "bundle": {
+      "packet": {
+        "version": "decision-bundle-v1",
+        "command": "context",
+        "snapshot_sha256": "7c0362d0c653b288069bb8453e6161885cb32bf585971cdc645f8e9ba8d9b98a",
+        "roots": [
+          "tomlkit/container.py:Container._validate_out_of_order_table@265",
+          "tomlkit/container.py:OutOfOrderTableProxy.validate@1132",
+          "tomlkit/container.py:OutOfOrderTableProxy._merge_aot_fragment@1187"
+        ],
+        "views": [
+          {
+            "symbol": "tomlkit/container.py:Container._validate_out_of_order_table@265",
+            "role": "requested",
+            "view": "full"
+          },
+          {
+            "symbol": "tomlkit/container.py:OutOfOrderTableProxy.validate@1132",
+            "role": "requested",
+            "view": "full"
+          },
+          {
+            "symbol": "tomlkit/container.py:OutOfOrderTableProxy._merge_aot_fragment@1187",
+            "role": "requested",
+            "view": "full"
+          },
+          {
+            "symbol": "tomlkit/container.py:OutOfOrderTableProxy.__init__@1161",
+            "role": "caller",
+            "view": "full"
+          },
+          {
+            "symbol": "tomlkit/items.py:Key@379",
+            "role": "callee",
+            "view": "full"
+          }
+        ],
+        "items": [
+          {
+            "path": "tomlkit/container.py",
+            "start_line": 3,
+            "end_line": 3,
+            "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+            "text": "import copy\n"
+          },
+          {
+            "path": "tomlkit/container.py",
+            "start_line": 20,
+            "end_line": 20,
+            "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+            "text": "from tomlkit.items import AoT\n"
+          },
+          {
+            "path": "tomlkit/container.py",
+            "start_line": 22,
+            "end_line": 23,
+            "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+            "text": "from tomlkit.items import Item\nfrom tomlkit.items import Key\n"
+          },
+          {
+            "path": "tomlkit/container.py",
+            "start_line": 26,
+            "end_line": 26,
+            "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+            "text": "from tomlkit.items import Table\n"
+          },
+          {
+            "path": "tomlkit/container.py",
+            "start_line": 29,
+            "end_line": 29,
+            "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+            "text": "from tomlkit.items import item as _item\n"
+          },
+          {
+            "path": "tomlkit/container.py",
+            "start_line": 105,
+            "end_line": 105,
+            "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+            "text": "class Container(_CustomDict):  # type: ignore[type-arg]\n"
+          },
+          {
+            "path": "tomlkit/container.py",
+            "start_line": 265,
+            "end_line": 297,
+            "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+            "text": "    def _validate_out_of_order_table(self, key: Key | None = None) -> None:\n        if key is None:\n            for k in list(self._out_of_order_keys):\n                assert k is not None\n                self._validate_out_of_order_table(k)\n            return\n        if key not in self._map:\n            return\n        current_idx = self._map[key]\n        if not isinstance(current_idx, tuple):\n            return\n        if self._parsed:\n            # while parsing, every fragment appended to an out-of-order key\n            # triggers a validation pass; resume from the cached temp\n            # container so each fragment is merged (and deep-copied) once\n            # instead of on every later pass. Fragments are only ever\n            # appended during parsing, so a count prefix stays valid; any\n            # other mutation clears the cache.\n            validated, temp = self._validation_cache.get(key, (0, None))\n            if validated > len(current_idx):\n                validated, temp = 0, None\n            try:\n                temp = OutOfOrderTableProxy.validate(\n                    self, current_idx[validated:], temp\n                )\n            except Exception:\n                # the temp container may be partially mutated; don't let a\n                # caught-and-retried failure resume from a poisoned cache\n                self._validation_cache.pop(key, None)\n                raise\n            self._validation_cache[key] = (len(current_idx), temp)\n            return\n        OutOfOrderTableProxy.validate(self, current_idx)\n"
+          },
+          {
+            "path": "tomlkit/container.py",
+            "start_line": 1131,
+            "end_line": 1159,
+            "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+            "text": "class OutOfOrderTableProxy(_CustomDict):  # type: ignore[type-arg]\n    @staticmethod\n    def validate(\n        container: Container,\n        indices: tuple[int, ...],\n        temp_container: Container | None = None,\n    ) -> Container:\n        \"\"\"Validate out of order tables in the given container\"\"\"\n        # Append all items to a temp container to see if there is any error.\n        # We deep-copy each value before appending: appending a super table\n        # merges it in place into a matching one already in temp_container, and\n        # those values are the live subtables of `container`. Without the copy\n        # the merge would mutate the caller's tables (and corrupt a later\n        # validation pass). The container merge itself is now copy-free for\n        # speed, so this is where the isolation lives.\n        # Passing a previous pass's temp container back in (with the already\n        # validated indices stripped from `indices`) resumes the validation\n        # incrementally.\n        if temp_container is None:\n            temp_container = Container(True)\n        for i in indices:\n            _, item = container._body[i]\n\n            if isinstance(item, Table):\n                for k, v in item.value.body:\n                    temp_container.append(k, copy.deepcopy(v), validate=True)\n\n        temp_container._validate_out_of_order_table()\n        return temp_container\n"
+          },
+          {
+            "path": "tomlkit/container.py",
+            "start_line": 1161,
+            "end_line": 1185,
+            "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+            "text": "    def __init__(self, container: Container, indices: tuple[int, ...]) -> None:\n        self._container = container\n        self._internal_container = Container(True)\n        self._tables: list[Table] = []\n        self._tables_map: dict[Key, list[int]] = {}\n\n        for i in indices:\n            _, _item = self._container._body[i]\n\n            if isinstance(_item, Table):\n                self._tables.append(_item)\n                table_idx = len(self._tables) - 1\n                for k, v in _item.value.body:\n                    merged = self._merge_aot_fragment(k, v)\n                    if merged is None:\n                        self._internal_container._raw_append(k, v)\n                    else:\n                        v = merged\n                    key_indices = self._tables_map.setdefault(k, [])  # type: ignore[arg-type]\n                    if table_idx not in key_indices:\n                        key_indices.append(table_idx)\n                    if k is not None:\n                        dict.__setitem__(self, k.key, v)\n\n        self._internal_container._validate_out_of_order_table()\n"
+          },
+          {
+            "path": "tomlkit/container.py",
+            "start_line": 1187,
+            "end_line": 1218,
+            "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+            "text": "    def _merge_aot_fragment(self, key: Key | None, item: Item) -> AoT | None:\n        \"\"\"\n        Merge an array-of-tables fragment from a later out-of-order table part.\n\n        An AoT whose elements are split across out-of-order parts of the same\n        table arrives here once per part; ``_raw_append`` only knows how to\n        chain duplicate ``Table`` parts and would raise ``KeyAlreadyPresent``.\n        The fragments are presented as a new merged ``AoT`` referencing the\n        live element tables, without mutating either fragment (the parts keep\n        rendering their own elements).\n\n        Returns the merged ``AoT``, or ``None`` if this is not such a fragment.\n        \"\"\"\n        internal = self._internal_container\n        if key is None or not isinstance(item, AoT) or key not in internal._map:\n            return None\n        idx = internal._map[key]\n        if isinstance(idx, tuple):\n            # A tuple index means the key already resolved to several body\n            # positions, which here only happens for a degenerate collision\n            # (e.g. a non-AoT part sharing the key). Three or more genuine AoT\n            # fragments do not reach this branch: each later fragment merges\n            # into the single growing AoT below, so ``idx`` stays an int.\n            return None\n        existing = internal._body[idx][1]\n        if not isinstance(existing, AoT):\n            return None\n\n        merged = AoT([*existing.body, *item.body], parsed=True)\n        internal._body[idx] = (internal._body[idx][0], merged)\n        dict.__setitem__(internal, key.key, merged.value)\n        return merged\n"
+          },
+          {
+            "path": "tomlkit/items.py",
+            "start_line": 3,
+            "end_line": 3,
+            "source_sha256": "a350210851d669f29353bfd8148e9379d5b64b4b45c5269d42b5ee87925ef03b",
+            "text": "import abc\n"
+          },
+          {
+            "path": "tomlkit/items.py",
+            "start_line": 12,
+            "end_line": 12,
+            "source_sha256": "a350210851d669f29353bfd8148e9379d5b64b4b45c5269d42b5ee87925ef03b",
+            "text": "from collections.abc import Iterator\n"
+          },
+          {
+            "path": "tomlkit/items.py",
+            "start_line": 379,
+            "end_line": 420,
+            "source_sha256": "a350210851d669f29353bfd8148e9379d5b64b4b45c5269d42b5ee87925ef03b",
+            "text": "class Key(abc.ABC):\n    \"\"\"Base class for a key\"\"\"\n\n    sep: str\n    _original: str\n    _keys: list[SingleKey]\n    _dotted: bool\n    key: str\n\n    @abc.abstractmethod\n    def __hash__(self) -> int:\n        pass\n\n    @abc.abstractmethod\n    def __eq__(self, __o: object) -> bool:\n        pass\n\n    def is_dotted(self) -> bool:\n        \"\"\"If the key is followed by other keys\"\"\"\n        return self._dotted\n\n    def __iter__(self) -> Iterator[SingleKey]:\n        return iter(self._keys)\n\n    def concat(self, other: Key) -> DottedKey:\n        \"\"\"Concatenate keys into a dotted key\"\"\"\n        keys = self._keys + other._keys\n        return DottedKey(keys, sep=self.sep)\n\n    def is_multi(self) -> bool:\n        \"\"\"Check if the key contains multiple keys\"\"\"\n        return len(self._keys) > 1\n\n    def as_string(self) -> str:\n        \"\"\"The TOML representation\"\"\"\n        return self._original\n\n    def __str__(self) -> str:\n        return self.as_string()\n\n    def __repr__(self) -> str:\n        return f\"<Key {self.as_string()}>\"\n"
+          }
+        ],
+        "deferred": [
+          "tomlkit/items.py:AoT@2333",
+          "tomlkit/items.py:Table@1915",
+          "tomlkit/container.py:Container@105",
+          "tomlkit/container.py:Container.append@299",
+          "tomlkit/items.py:Item@500"
+        ],
+        "budget_bytes": 12000,
+        "response_bytes": 11837,
+        "root_complete": true,
+        "support_complete": false,
+        "note": "Requested definitions are complete. Supporting slices may omit gaps. Static links and evidence scores are fallible. Read a deferred symbol directly for its full source.",
+        "unresolved": [
+          {
+            "symbol": "tomlkit/container.py:Container._validate_out_of_order_table@265",
+            "references": [
+              {
+                "expression": "list",
+                "line": 267,
+                "reason": "not_statically_resolved"
+              },
+              {
+                "expression": "isinstance",
+                "line": 274,
+                "reason": "not_statically_resolved"
+              },
+              {
+                "expression": "self._validation_cache.get",
+                "line": 283,
+                "reason": "not_statically_resolved"
+              },
+              {
+                "expression": "len",
+                "line": 284,
+                "reason": "not_statically_resolved"
+              }
+            ]
+          },
+          {
+            "symbol": "tomlkit/container.py:OutOfOrderTableProxy.validate@1132",
+            "references": [
+              {
+                "expression": "isinstance",
+                "line": 1154,
+                "reason": "not_statically_resolved"
+              },
+              {
+                "expression": "temp_container.append",
+                "line": 1156,
+                "reason": "not_statically_resolved"
+              },
+              {
+                "expression": "copy.deepcopy",
+                "line": 1156,
+                "reason": "not_statically_resolved"
+              },
+              {
+                "expression": "temp_container._validate_out_of_order_table",
+                "line": 1158,
+                "reason": "not_statically_resolved"
+              }
+            ]
+          },
+          {
+            "symbol": "tomlkit/container.py:OutOfOrderTableProxy._merge_aot_fragment@1187",
+            "references": [
+              {
+                "expression": "isinstance",
+                "line": 1201,
+                "reason": "not_statically_resolved"
+              },
+              {
+                "expression": "isinstance",
+                "line": 1204,
+                "reason": "not_statically_resolved"
+              },
+              {
+                "expression": "isinstance",
+                "line": 1212,
+                "reason": "not_statically_resolved"
+              },
+              {
+                "expression": "dict.__setitem__",
+                "line": 1217,
+                "reason": "not_statically_resolved"
+              }
+            ]
+          }
+        ],
+        "limits": {
+          "candidate_limit_hit": false,
+          "index_limit_hit": false,
+          "skipped_files": 0
+        }
+      },
+      "audit": {
+        "mode": "bundle",
+        "roots": [
+          "tomlkit/container.py:Container._validate_out_of_order_table@265",
+          "tomlkit/container.py:OutOfOrderTableProxy.validate@1132",
+          "tomlkit/container.py:OutOfOrderTableProxy._merge_aot_fragment@1187"
+        ],
+        "detail": "full",
+        "state_invalidated_files": [],
+        "known_source_lines": 0,
+        "snapshot_sha256": "7c0362d0c653b288069bb8453e6161885cb32bf585971cdc645f8e9ba8d9b98a",
+        "quality_weight": 1800,
+        "optimizer_states": 1101,
+        "support_selected": 2,
+        "root_complete": true,
+        "view": "full_roots_selected_support",
+        "support_selection_enabled": true,
+        "beam_width": 80,
+        "candidates": [
+          {
+            "id": "tomlkit/container.py:Container._validate_out_of_order_table@265",
+            "role": "requested",
+            "priority": 1.5,
+            "available_views": [
+              "full"
+            ]
+          },
+          {
+            "id": "tomlkit/container.py:OutOfOrderTableProxy.validate@1132",
+            "role": "requested",
+            "priority": 1.5,
+            "available_views": [
+              "full"
+            ]
+          },
+          {
+            "id": "tomlkit/container.py:OutOfOrderTableProxy._merge_aot_fragment@1187",
+            "role": "requested",
+            "priority": 1.5,
+            "available_views": [
+              "full"
+            ]
+          },
+          {
+            "id": "tomlkit/items.py:AoT@2333",
+            "role": "callee",
+            "priority": 0.89,
+            "available_views": [
+              "deferred",
+              "signature",
+              "outline",
+              "focus",
+              "full"
+            ]
+          },
+          {
+            "id": "tomlkit/container.py:OutOfOrderTableProxy.__init__@1161",
+            "role": "caller",
+            "priority": 0.86,
+            "available_views": [
+              "deferred",
+              "signature",
+              "outline",
+              "full"
+            ]
+          },
+          {
+            "id": "tomlkit/items.py:Table@1915",
+            "role": "callee",
+            "priority": 0.77,
+            "available_views": [
+              "deferred",
+              "signature",
+              "outline",
+              "focus",
+              "full"
+            ]
+          },
+          {
+            "id": "tomlkit/items.py:Key@379",
+            "role": "callee",
+            "priority": 0.65,
+            "available_views": [
+              "deferred",
+              "signature",
+              "outline",
+              "full"
+            ]
+          },
+          {
+            "id": "tomlkit/container.py:Container@105",
+            "role": "callee",
+            "priority": 0.65,
+            "available_views": [
+              "deferred",
+              "signature",
+              "outline",
+              "focus",
+              "full"
+            ]
+          },
+          {
+            "id": "tomlkit/container.py:Container.append@299",
+            "role": "caller",
+            "priority": 0.5,
+            "available_views": [
+              "deferred",
+              "signature",
+              "outline",
+              "focus",
+              "full"
+            ]
+          },
+          {
+            "id": "tomlkit/items.py:Item@500",
+            "role": "callee",
+            "priority": 0.65,
+            "available_views": [
+              "deferred",
+              "signature",
+              "focus",
+              "full"
+            ]
+          }
+        ],
+        "selected_views": [
+          {
+            "symbol": "tomlkit/container.py:Container._validate_out_of_order_table@265",
+            "role": "requested",
+            "view": "full"
+          },
+          {
+            "symbol": "tomlkit/container.py:OutOfOrderTableProxy.validate@1132",
+            "role": "requested",
+            "view": "full"
+          },
+          {
+            "symbol": "tomlkit/container.py:OutOfOrderTableProxy._merge_aot_fragment@1187",
+            "role": "requested",
+            "view": "full"
+          },
+          {
+            "symbol": "tomlkit/container.py:OutOfOrderTableProxy.__init__@1161",
+            "role": "caller",
+            "view": "full"
+          },
+          {
+            "symbol": "tomlkit/items.py:Key@379",
+            "role": "callee",
+            "view": "full"
+          }
+        ],
+        "selected_public_tests": 0,
+        "objective": 39483.015,
+        "predicted_future_bytes": 19549.615,
+        "uncovered_evidence_score": 4.498,
+        "candidate_limit_hit": false
+      },
+      "seconds": 0.7774406999815255,
+      "verified_archive_lines": 170
+    },
+    "cost": {
+      "packet": {
+        "version": "decision-bundle-v1",
+        "command": "context",
+        "snapshot_sha256": "7c0362d0c653b288069bb8453e6161885cb32bf585971cdc645f8e9ba8d9b98a",
+        "roots": [
+          "tomlkit/container.py:Container._validate_out_of_order_table@265",
+          "tomlkit/container.py:OutOfOrderTableProxy.validate@1132",
+          "tomlkit/container.py:OutOfOrderTableProxy._merge_aot_fragment@1187"
+        ],
+        "views": [
+          {
+            "symbol": "tomlkit/container.py:Container._validate_out_of_order_table@265",
+            "role": "requested",
+            "view": "full"
+          },
+          {
+            "symbol": "tomlkit/container.py:OutOfOrderTableProxy.validate@1132",
+            "role": "requested",
+            "view": "full"
+          },
+          {
+            "symbol": "tomlkit/container.py:OutOfOrderTableProxy._merge_aot_fragment@1187",
+            "role": "requested",
+            "view": "full"
+          }
+        ],
+        "items": [
+          {
+            "path": "tomlkit/container.py",
+            "start_line": 3,
+            "end_line": 3,
+            "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+            "text": "import copy\n"
+          },
+          {
+            "path": "tomlkit/container.py",
+            "start_line": 20,
+            "end_line": 20,
+            "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+            "text": "from tomlkit.items import AoT\n"
+          },
+          {
+            "path": "tomlkit/container.py",
+            "start_line": 22,
+            "end_line": 23,
+            "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+            "text": "from tomlkit.items import Item\nfrom tomlkit.items import Key\n"
+          },
+          {
+            "path": "tomlkit/container.py",
+            "start_line": 26,
+            "end_line": 26,
+            "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+            "text": "from tomlkit.items import Table\n"
+          },
+          {
+            "path": "tomlkit/container.py",
+            "start_line": 105,
+            "end_line": 105,
+            "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+            "text": "class Container(_CustomDict):  # type: ignore[type-arg]\n"
+          },
+          {
+            "path": "tomlkit/container.py",
+            "start_line": 265,
+            "end_line": 297,
+            "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+            "text": "    def _validate_out_of_order_table(self, key: Key | None = None) -> None:\n        if key is None:\n            for k in list(self._out_of_order_keys):\n                assert k is not None\n                self._validate_out_of_order_table(k)\n            return\n        if key not in self._map:\n            return\n        current_idx = self._map[key]\n        if not isinstance(current_idx, tuple):\n            return\n        if self._parsed:\n            # while parsing, every fragment appended to an out-of-order key\n            # triggers a validation pass; resume from the cached temp\n            # container so each fragment is merged (and deep-copied) once\n            # instead of on every later pass. Fragments are only ever\n            # appended during parsing, so a count prefix stays valid; any\n            # other mutation clears the cache.\n            validated, temp = self._validation_cache.get(key, (0, None))\n            if validated > len(current_idx):\n                validated, temp = 0, None\n            try:\n                temp = OutOfOrderTableProxy.validate(\n                    self, current_idx[validated:], temp\n                )\n            except Exception:\n                # the temp container may be partially mutated; don't let a\n                # caught-and-retried failure resume from a poisoned cache\n                self._validation_cache.pop(key, None)\n                raise\n            self._validation_cache[key] = (len(current_idx), temp)\n            return\n        OutOfOrderTableProxy.validate(self, current_idx)\n"
+          },
+          {
+            "path": "tomlkit/container.py",
+            "start_line": 1131,
+            "end_line": 1159,
+            "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+            "text": "class OutOfOrderTableProxy(_CustomDict):  # type: ignore[type-arg]\n    @staticmethod\n    def validate(\n        container: Container,\n        indices: tuple[int, ...],\n        temp_container: Container | None = None,\n    ) -> Container:\n        \"\"\"Validate out of order tables in the given container\"\"\"\n        # Append all items to a temp container to see if there is any error.\n        # We deep-copy each value before appending: appending a super table\n        # merges it in place into a matching one already in temp_container, and\n        # those values are the live subtables of `container`. Without the copy\n        # the merge would mutate the caller's tables (and corrupt a later\n        # validation pass). The container merge itself is now copy-free for\n        # speed, so this is where the isolation lives.\n        # Passing a previous pass's temp container back in (with the already\n        # validated indices stripped from `indices`) resumes the validation\n        # incrementally.\n        if temp_container is None:\n            temp_container = Container(True)\n        for i in indices:\n            _, item = container._body[i]\n\n            if isinstance(item, Table):\n                for k, v in item.value.body:\n                    temp_container.append(k, copy.deepcopy(v), validate=True)\n\n        temp_container._validate_out_of_order_table()\n        return temp_container\n"
+          },
+          {
+            "path": "tomlkit/container.py",
+            "start_line": 1187,
+            "end_line": 1218,
+            "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+            "text": "    def _merge_aot_fragment(self, key: Key | None, item: Item) -> AoT | None:\n        \"\"\"\n        Merge an array-of-tables fragment from a later out-of-order table part.\n\n        An AoT whose elements are split across out-of-order parts of the same\n        table arrives here once per part; ``_raw_append`` only knows how to\n        chain duplicate ``Table`` parts and would raise ``KeyAlreadyPresent``.\n        The fragments are presented as a new merged ``AoT`` referencing the\n        live element tables, without mutating either fragment (the parts keep\n        rendering their own elements).\n\n        Returns the merged ``AoT``, or ``None`` if this is not such a fragment.\n        \"\"\"\n        internal = self._internal_container\n        if key is None or not isinstance(item, AoT) or key not in internal._map:\n            return None\n        idx = internal._map[key]\n        if isinstance(idx, tuple):\n            # A tuple index means the key already resolved to several body\n            # positions, which here only happens for a degenerate collision\n            # (e.g. a non-AoT part sharing the key). Three or more genuine AoT\n            # fragments do not reach this branch: each later fragment merges\n            # into the single growing AoT below, so ``idx`` stays an int.\n            return None\n        existing = internal._body[idx][1]\n        if not isinstance(existing, AoT):\n            return None\n\n        merged = AoT([*existing.body, *item.body], parsed=True)\n        internal._body[idx] = (internal._body[idx][0], merged)\n        dict.__setitem__(internal, key.key, merged.value)\n        return merged\n"
+          }
+        ],
+        "deferred": [
+          "tomlkit/items.py:AoT@2333",
+          "tomlkit/container.py:OutOfOrderTableProxy.__init__@1161",
+          "tomlkit/items.py:Table@1915",
+          "tomlkit/items.py:Key@379",
+          "tomlkit/container.py:Container@105",
+          "tomlkit/container.py:Container.append@299",
+          "tomlkit/items.py:Item@500"
+        ],
+        "budget_bytes": 12000,
+        "response_bytes": 8666,
+        "root_complete": true,
+        "support_complete": false,
+        "note": "Requested definitions are complete. Supporting slices may omit gaps. Static links and evidence scores are fallible. Read a deferred symbol directly for its full source.",
+        "unresolved": [
+          {
+            "symbol": "tomlkit/container.py:Container._validate_out_of_order_table@265",
+            "references": [
+              {
+                "expression": "list",
+                "line": 267,
+                "reason": "not_statically_resolved"
+              },
+              {
+                "expression": "isinstance",
+                "line": 274,
+                "reason": "not_statically_resolved"
+              },
+              {
+                "expression": "self._validation_cache.get",
+                "line": 283,
+                "reason": "not_statically_resolved"
+              },
+              {
+                "expression": "len",
+                "line": 284,
+                "reason": "not_statically_resolved"
+              }
+            ]
+          },
+          {
+            "symbol": "tomlkit/container.py:OutOfOrderTableProxy.validate@1132",
+            "references": [
+              {
+                "expression": "isinstance",
+                "line": 1154,
+                "reason": "not_statically_resolved"
+              },
+              {
+                "expression": "temp_container.append",
+                "line": 1156,
+                "reason": "not_statically_resolved"
+              },
+              {
+                "expression": "copy.deepcopy",
+                "line": 1156,
+                "reason": "not_statically_resolved"
+              },
+              {
+                "expression": "temp_container._validate_out_of_order_table",
+                "line": 1158,
+                "reason": "not_statically_resolved"
+              }
+            ]
+          },
+          {
+            "symbol": "tomlkit/container.py:OutOfOrderTableProxy._merge_aot_fragment@1187",
+            "references": [
+              {
+                "expression": "isinstance",
+                "line": 1201,
+                "reason": "not_statically_resolved"
+              },
+              {
+                "expression": "isinstance",
+                "line": 1204,
+                "reason": "not_statically_resolved"
+              },
+              {
+                "expression": "isinstance",
+                "line": 1212,
+                "reason": "not_statically_resolved"
+              },
+              {
+                "expression": "dict.__setitem__",
+                "line": 1217,
+                "reason": "not_statically_resolved"
+              }
+            ]
+          }
+        ],
+        "limits": {
+          "candidate_limit_hit": false,
+          "index_limit_hit": false,
+          "skipped_files": 0
+        }
+      },
+      "audit": {
+        "mode": "cost",
+        "roots": [
+          "tomlkit/container.py:Container._validate_out_of_order_table@265",
+          "tomlkit/container.py:OutOfOrderTableProxy.validate@1132",
+          "tomlkit/container.py:OutOfOrderTableProxy._merge_aot_fragment@1187"
+        ],
+        "detail": "full",
+        "state_invalidated_files": [],
+        "known_source_lines": 0,
+        "snapshot_sha256": "7c0362d0c653b288069bb8453e6161885cb32bf585971cdc645f8e9ba8d9b98a",
+        "quality_weight": 0,
+        "optimizer_states": 1101,
+        "support_selected": 0,
+        "root_complete": true,
+        "view": "full_roots_selected_support",
+        "support_selection_enabled": true,
+        "beam_width": 80,
+        "candidates": [
+          {
+            "id": "tomlkit/container.py:Container._validate_out_of_order_table@265",
+            "role": "requested",
+            "priority": 1.5,
+            "available_views": [
+              "full"
+            ]
+          },
+          {
+            "id": "tomlkit/container.py:OutOfOrderTableProxy.validate@1132",
+            "role": "requested",
+            "priority": 1.5,
+            "available_views": [
+              "full"
+            ]
+          },
+          {
+            "id": "tomlkit/container.py:OutOfOrderTableProxy._merge_aot_fragment@1187",
+            "role": "requested",
+            "priority": 1.5,
+            "available_views": [
+              "full"
+            ]
+          },
+          {
+            "id": "tomlkit/items.py:AoT@2333",
+            "role": "callee",
+            "priority": 0.89,
+            "available_views": [
+              "deferred",
+              "signature",
+              "outline",
+              "focus",
+              "full"
+            ]
+          },
+          {
+            "id": "tomlkit/container.py:OutOfOrderTableProxy.__init__@1161",
+            "role": "caller",
+            "priority": 0.86,
+            "available_views": [
+              "deferred",
+              "signature",
+              "outline",
+              "full"
+            ]
+          },
+          {
+            "id": "tomlkit/items.py:Table@1915",
+            "role": "callee",
+            "priority": 0.77,
+            "available_views": [
+              "deferred",
+              "signature",
+              "outline",
+              "focus",
+              "full"
+            ]
+          },
+          {
+            "id": "tomlkit/items.py:Key@379",
+            "role": "callee",
+            "priority": 0.65,
+            "available_views": [
+              "deferred",
+              "signature",
+              "outline",
+              "full"
+            ]
+          },
+          {
+            "id": "tomlkit/container.py:Container@105",
+            "role": "callee",
+            "priority": 0.65,
+            "available_views": [
+              "deferred",
+              "signature",
+              "outline",
+              "focus",
+              "full"
+            ]
+          },
+          {
+            "id": "tomlkit/container.py:Container.append@299",
+            "role": "caller",
+            "priority": 0.5,
+            "available_views": [
+              "deferred",
+              "signature",
+              "outline",
+              "focus",
+              "full"
+            ]
+          },
+          {
+            "id": "tomlkit/items.py:Item@500",
+            "role": "callee",
+            "priority": 0.65,
+            "available_views": [
+              "deferred",
+              "signature",
+              "focus",
+              "full"
+            ]
+          }
+        ],
+        "selected_views": [
+          {
+            "symbol": "tomlkit/container.py:Container._validate_out_of_order_table@265",
+            "role": "requested",
+            "view": "full"
+          },
+          {
+            "symbol": "tomlkit/container.py:OutOfOrderTableProxy.validate@1132",
+            "role": "requested",
+            "view": "full"
+          },
+          {
+            "symbol": "tomlkit/container.py:OutOfOrderTableProxy._merge_aot_fragment@1187",
+            "role": "requested",
+            "view": "full"
+          }
+        ],
+        "selected_public_tests": 0,
+        "objective": 29288.255,
+        "predicted_future_bytes": 20622.255,
+        "uncovered_evidence_score": 6.6560000000000015,
+        "candidate_limit_hit": false
+      },
+      "seconds": 0.8306933999992907,
+      "verified_archive_lines": 100
+    }
+  }
+}

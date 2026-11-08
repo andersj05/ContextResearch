@@ -1,0 +1,459 @@
+{
+  "id": "b3--r2--bundle--read1",
+  "task_id": "b3",
+  "original_arm": "bundle",
+  "disposition": "paired",
+  "arguments": {
+    "targets": [
+      "src/attr/_make.py:_is_class_var@292"
+    ],
+    "question": "How is ClassVar classification implemented and what inputs must it support?",
+    "detail": "full",
+    "support": "auto",
+    "max_bytes": 12000,
+    "start_line": null
+  },
+  "roots": [
+    "src/attr/_make.py:_is_class_var@292"
+  ],
+  "event_index": 9,
+  "original_packet_sha256": "131a5b51137a814359145220f5de9bfdc21b30194569d39626294adda19baf58",
+  "original_replay_identical": true,
+  "literal_command": "\"C:\\\\Users\\\\jense\\\\.cache\\\\codex-runtimes\\\\codex-primary-runtime\\\\dependencies\\\\native\\\\powershell\\\\pwsh.exe\" -Command \"& 'C:/Users/jense/AppData/Local/Temp/contextresearch-decision-tools-fresh-20261107/runtime/Scripts/python.exe' .context-tool/reader.py read 'src/attr/_make.py:_is_class_var@292' --question 'How is ClassVar classification implemented and what inputs must it support?' --detail full\"",
+  "state_before": {
+    "files": {},
+    "version": 1
+  },
+  "evaluation_order": [
+    "cost",
+    "bundle"
+  ],
+  "packets_identical": false,
+  "source_ranges_identical": false,
+  "quality_only_source_lines": 73,
+  "cost_only_source_lines": 0,
+  "selected_views_identical": false,
+  "pair": {
+    "cost": {
+      "packet": {
+        "version": "decision-bundle-v1",
+        "command": "context",
+        "snapshot_sha256": "822b669a4a90c498f7b0187d44aea5d314f5ddc0f077f73a1ed127db49698771",
+        "roots": [
+          "src/attr/_make.py:_is_class_var@292"
+        ],
+        "views": [
+          {
+            "symbol": "src/attr/_make.py:_is_class_var@292",
+            "role": "requested",
+            "view": "full"
+          }
+        ],
+        "items": [
+          {
+            "path": "src/attr/_make.py",
+            "start_line": 41,
+            "end_line": 46,
+            "source_sha256": "bf4e2a0a596816b80218eb436c84330047f45a0f52c8330c1a05ec9e64b0af61",
+            "text": "_CLASSVAR_PREFIXES = (\n    \"typing.ClassVar\",\n    \"t.ClassVar\",\n    \"ClassVar\",\n    \"typing_extensions.ClassVar\",\n)\n"
+          },
+          {
+            "path": "src/attr/_make.py",
+            "start_line": 292,
+            "end_line": 306,
+            "source_sha256": "bf4e2a0a596816b80218eb436c84330047f45a0f52c8330c1a05ec9e64b0af61",
+            "text": "def _is_class_var(annot):\n    \"\"\"\n    Check whether *annot* is a typing.ClassVar.\n\n    The string comparison hack is used to avoid evaluating all string\n    annotations which would put attrs-based classes at a performance\n    disadvantage compared to plain old classes.\n    \"\"\"\n    annot = str(annot)\n\n    # Annotation can be quoted.\n    if annot.startswith((\"'\", '\"')) and annot.endswith((\"'\", '\"')):\n        annot = annot[1:-1]\n\n    return annot.startswith(_CLASSVAR_PREFIXES)\n"
+          }
+        ],
+        "deferred": [
+          "tests/test_annotations.py:test_is_class_var@687",
+          "tests/test_make.py:TestTransformAttrs.test_conflicting_defaults@264",
+          "src/attr/_make.py:_transform_attrs@377",
+          "tests/test_make.py:TestTransformAttrs.test_empty@238"
+        ],
+        "budget_bytes": 12000,
+        "response_bytes": 2191,
+        "root_complete": true,
+        "support_complete": false,
+        "note": "Requested definitions are complete. Supporting slices may omit gaps. Static links and evidence scores are fallible. Read a deferred symbol directly for its full source.",
+        "unresolved": [
+          {
+            "symbol": "src/attr/_make.py:_is_class_var@292",
+            "references": [
+              {
+                "expression": "str",
+                "line": 300,
+                "reason": "not_statically_resolved"
+              },
+              {
+                "expression": "annot.startswith",
+                "line": 303,
+                "reason": "not_statically_resolved"
+              },
+              {
+                "expression": "annot.endswith",
+                "line": 303,
+                "reason": "not_statically_resolved"
+              },
+              {
+                "expression": "annot.startswith",
+                "line": 306,
+                "reason": "not_statically_resolved"
+              }
+            ]
+          }
+        ],
+        "limits": {
+          "candidate_limit_hit": false,
+          "index_limit_hit": false,
+          "skipped_files": 0
+        }
+      },
+      "audit": {
+        "mode": "cost",
+        "roots": [
+          "src/attr/_make.py:_is_class_var@292"
+        ],
+        "detail": "full",
+        "state_invalidated_files": [],
+        "known_source_lines": 0,
+        "snapshot_sha256": "822b669a4a90c498f7b0187d44aea5d314f5ddc0f077f73a1ed127db49698771",
+        "quality_weight": 0,
+        "optimizer_states": 396,
+        "support_selected": 0,
+        "root_complete": true,
+        "view": "full_roots_selected_support",
+        "support_selection_enabled": true,
+        "beam_width": 80,
+        "candidates": [
+          {
+            "id": "src/attr/_make.py:_is_class_var@292",
+            "role": "requested",
+            "priority": 1.5,
+            "available_views": [
+              "full"
+            ]
+          },
+          {
+            "id": "tests/test_annotations.py:test_is_class_var@687",
+            "role": "public_test",
+            "priority": 1.04,
+            "available_views": [
+              "deferred",
+              "signature",
+              "outline",
+              "full"
+            ]
+          },
+          {
+            "id": "tests/test_make.py:TestTransformAttrs.test_conflicting_defaults@264",
+            "role": "public_test",
+            "priority": 0.8,
+            "available_views": [
+              "deferred",
+              "signature",
+              "outline",
+              "full"
+            ]
+          },
+          {
+            "id": "src/attr/_make.py:_transform_attrs@377",
+            "role": "caller",
+            "priority": 0.62,
+            "available_views": [
+              "deferred",
+              "signature",
+              "outline",
+              "focus",
+              "full"
+            ]
+          },
+          {
+            "id": "tests/test_make.py:TestTransformAttrs.test_empty@238",
+            "role": "public_test",
+            "priority": 0.8,
+            "available_views": [
+              "deferred",
+              "signature",
+              "outline",
+              "full"
+            ]
+          }
+        ],
+        "selected_views": [
+          {
+            "symbol": "src/attr/_make.py:_is_class_var@292",
+            "role": "requested",
+            "view": "full"
+          }
+        ],
+        "selected_public_tests": 0,
+        "objective": 4746.9400000000005,
+        "predicted_future_bytes": 2555.94,
+        "uncovered_evidence_score": 4.238,
+        "candidate_limit_hit": false
+      },
+      "seconds": 0.28211180001380853,
+      "verified_archive_lines": 21
+    },
+    "bundle": {
+      "packet": {
+        "version": "decision-bundle-v1",
+        "command": "context",
+        "snapshot_sha256": "822b669a4a90c498f7b0187d44aea5d314f5ddc0f077f73a1ed127db49698771",
+        "roots": [
+          "src/attr/_make.py:_is_class_var@292"
+        ],
+        "views": [
+          {
+            "symbol": "src/attr/_make.py:_is_class_var@292",
+            "role": "requested",
+            "view": "full"
+          },
+          {
+            "symbol": "tests/test_annotations.py:test_is_class_var@687",
+            "role": "public_test",
+            "view": "full"
+          },
+          {
+            "symbol": "tests/test_make.py:TestTransformAttrs.test_conflicting_defaults@264",
+            "role": "public_test",
+            "view": "full"
+          },
+          {
+            "symbol": "tests/test_make.py:TestTransformAttrs.test_empty@238",
+            "role": "public_test",
+            "view": "full"
+          }
+        ],
+        "items": [
+          {
+            "path": "src/attr/_make.py",
+            "start_line": 41,
+            "end_line": 46,
+            "source_sha256": "bf4e2a0a596816b80218eb436c84330047f45a0f52c8330c1a05ec9e64b0af61",
+            "text": "_CLASSVAR_PREFIXES = (\n    \"typing.ClassVar\",\n    \"t.ClassVar\",\n    \"ClassVar\",\n    \"typing_extensions.ClassVar\",\n)\n"
+          },
+          {
+            "path": "src/attr/_make.py",
+            "start_line": 292,
+            "end_line": 306,
+            "source_sha256": "bf4e2a0a596816b80218eb436c84330047f45a0f52c8330c1a05ec9e64b0af61",
+            "text": "def _is_class_var(annot):\n    \"\"\"\n    Check whether *annot* is a typing.ClassVar.\n\n    The string comparison hack is used to avoid evaluating all string\n    annotations which would put attrs-based classes at a performance\n    disadvantage compared to plain old classes.\n    \"\"\"\n    annot = str(annot)\n\n    # Annotation can be quoted.\n    if annot.startswith((\"'\", '\"')) and annot.endswith((\"'\", '\"')):\n        annot = annot[1:-1]\n\n    return annot.startswith(_CLASSVAR_PREFIXES)\n"
+          },
+          {
+            "path": "tests/test_annotations.py",
+            "start_line": 9,
+            "end_line": 9,
+            "source_sha256": "ebb87e5913fc660b223b2184389ad29a6928530dc005a77c317bf579d53056c0",
+            "text": "import typing\n"
+          },
+          {
+            "path": "tests/test_annotations.py",
+            "start_line": 11,
+            "end_line": 11,
+            "source_sha256": "ebb87e5913fc660b223b2184389ad29a6928530dc005a77c317bf579d53056c0",
+            "text": "import pytest\n"
+          },
+          {
+            "path": "tests/test_annotations.py",
+            "start_line": 16,
+            "end_line": 16,
+            "source_sha256": "ebb87e5913fc660b223b2184389ad29a6928530dc005a77c317bf579d53056c0",
+            "text": "from attr._make import _is_class_var\n"
+          },
+          {
+            "path": "tests/test_annotations.py",
+            "start_line": 687,
+            "end_line": 700,
+            "source_sha256": "ebb87e5913fc660b223b2184389ad29a6928530dc005a77c317bf579d53056c0",
+            "text": "@pytest.mark.parametrize(\n    \"annot\",\n    [\n        typing.ClassVar,\n        \"typing.ClassVar\",\n        \"'typing.ClassVar[dict]'\",\n        \"t.ClassVar[int]\",\n    ],\n)\ndef test_is_class_var(annot):\n    \"\"\"\n    ClassVars are detected, even if they're a string or quoted.\n    \"\"\"\n    assert _is_class_var(annot)\n"
+          },
+          {
+            "path": "tests/test_make.py",
+            "start_line": 20,
+            "end_line": 20,
+            "source_sha256": "7b05639670330d34aca1f05d9fc56acbb6842695c5f0740d9150a6b82cac76d5",
+            "text": "import pytest\n"
+          },
+          {
+            "path": "tests/test_make.py",
+            "start_line": 25,
+            "end_line": 25,
+            "source_sha256": "7b05639670330d34aca1f05d9fc56acbb6842695c5f0740d9150a6b82cac76d5",
+            "text": "import attr\n"
+          },
+          {
+            "path": "tests/test_make.py",
+            "start_line": 30,
+            "end_line": 47,
+            "source_sha256": "7b05639670330d34aca1f05d9fc56acbb6842695c5f0740d9150a6b82cac76d5",
+            "text": "from attr._make import (\n    Attribute,\n    ClassProps,\n    Factory,\n    _AndValidator,\n    _Attributes,\n    _ClassBuilder,\n    _CountingAttr,\n    _determine_attrib_eq_order,\n    _determine_attrs_eq_order,\n    _determine_whether_to_implement,\n    _transform_attrs,\n    and_,\n    fields,\n    fields_dict,\n    make_class,\n    validate,\n)\n"
+          },
+          {
+            "path": "tests/test_make.py",
+            "start_line": 213,
+            "end_line": 213,
+            "source_sha256": "7b05639670330d34aca1f05d9fc56acbb6842695c5f0740d9150a6b82cac76d5",
+            "text": "class TestTransformAttrs:\n"
+          },
+          {
+            "path": "tests/test_make.py",
+            "start_line": 238,
+            "end_line": 249,
+            "source_sha256": "7b05639670330d34aca1f05d9fc56acbb6842695c5f0740d9150a6b82cac76d5",
+            "text": "    def test_empty(self):\n        \"\"\"\n        No attributes works as expected.\n        \"\"\"\n\n        @attr.s\n        class C:\n            pass\n\n        assert _Attributes((), [], {}) == _transform_attrs(\n            C, None, False, ClassProps.KeywordOnly.NO, True, None\n        )\n"
+          },
+          {
+            "path": "tests/test_make.py",
+            "start_line": 264,
+            "end_line": 286,
+            "source_sha256": "7b05639670330d34aca1f05d9fc56acbb6842695c5f0740d9150a6b82cac76d5",
+            "text": "    def test_conflicting_defaults(self):\n        \"\"\"\n        Raises `ValueError` if attributes with defaults are followed by\n        mandatory attributes.\n        \"\"\"\n\n        class C:\n            x = attr.ib(default=None)\n            y = attr.ib()\n\n        with pytest.raises(ValueError) as e:\n            _transform_attrs(\n                C, None, False, ClassProps.KeywordOnly.NO, True, None\n            )\n        assert (\n            \"No mandatory attributes allowed after an attribute with a \"\n            \"default value or factory.  Attribute in question: Attribute\"\n            \"(name='y', default=NOTHING, validator=None, repr=True, \"\n            \"eq=True, eq_key=None, order=True, order_key=None, \"\n            \"hash=None, init=True, \"\n            \"metadata=mappingproxy({}), type=None, converter=None, \"\n            \"kw_only=False, inherited=False, on_setattr=None, alias='y')\",\n        ) == e.value.args\n"
+          }
+        ],
+        "deferred": [
+          "src/attr/_make.py:_transform_attrs@377"
+        ],
+        "budget_bytes": 12000,
+        "response_bytes": 5963,
+        "root_complete": true,
+        "support_complete": false,
+        "note": "Requested definitions are complete. Supporting slices may omit gaps. Static links and evidence scores are fallible. Read a deferred symbol directly for its full source.",
+        "unresolved": [
+          {
+            "symbol": "src/attr/_make.py:_is_class_var@292",
+            "references": [
+              {
+                "expression": "str",
+                "line": 300,
+                "reason": "not_statically_resolved"
+              },
+              {
+                "expression": "annot.startswith",
+                "line": 303,
+                "reason": "not_statically_resolved"
+              },
+              {
+                "expression": "annot.endswith",
+                "line": 303,
+                "reason": "not_statically_resolved"
+              },
+              {
+                "expression": "annot.startswith",
+                "line": 306,
+                "reason": "not_statically_resolved"
+              }
+            ]
+          }
+        ],
+        "limits": {
+          "candidate_limit_hit": false,
+          "index_limit_hit": false,
+          "skipped_files": 0
+        }
+      },
+      "audit": {
+        "mode": "bundle",
+        "roots": [
+          "src/attr/_make.py:_is_class_var@292"
+        ],
+        "detail": "full",
+        "state_invalidated_files": [],
+        "known_source_lines": 0,
+        "snapshot_sha256": "822b669a4a90c498f7b0187d44aea5d314f5ddc0f077f73a1ed127db49698771",
+        "quality_weight": 1800,
+        "optimizer_states": 396,
+        "support_selected": 3,
+        "root_complete": true,
+        "view": "full_roots_selected_support",
+        "support_selection_enabled": true,
+        "beam_width": 80,
+        "candidates": [
+          {
+            "id": "src/attr/_make.py:_is_class_var@292",
+            "role": "requested",
+            "priority": 1.5,
+            "available_views": [
+              "full"
+            ]
+          },
+          {
+            "id": "tests/test_annotations.py:test_is_class_var@687",
+            "role": "public_test",
+            "priority": 1.04,
+            "available_views": [
+              "deferred",
+              "signature",
+              "outline",
+              "full"
+            ]
+          },
+          {
+            "id": "tests/test_make.py:TestTransformAttrs.test_conflicting_defaults@264",
+            "role": "public_test",
+            "priority": 0.8,
+            "available_views": [
+              "deferred",
+              "signature",
+              "outline",
+              "full"
+            ]
+          },
+          {
+            "id": "src/attr/_make.py:_transform_attrs@377",
+            "role": "caller",
+            "priority": 0.62,
+            "available_views": [
+              "deferred",
+              "signature",
+              "outline",
+              "focus",
+              "full"
+            ]
+          },
+          {
+            "id": "tests/test_make.py:TestTransformAttrs.test_empty@238",
+            "role": "public_test",
+            "priority": 0.8,
+            "available_views": [
+              "deferred",
+              "signature",
+              "outline",
+              "full"
+            ]
+          }
+        ],
+        "selected_views": [
+          {
+            "symbol": "src/attr/_make.py:_is_class_var@292",
+            "role": "requested",
+            "view": "full"
+          },
+          {
+            "symbol": "tests/test_annotations.py:test_is_class_var@687",
+            "role": "public_test",
+            "view": "full"
+          },
+          {
+            "symbol": "tests/test_make.py:TestTransformAttrs.test_conflicting_defaults@264",
+            "role": "public_test",
+            "view": "full"
+          },
+          {
+            "symbol": "tests/test_make.py:TestTransformAttrs.test_empty@238",
+            "role": "public_test",
+            "view": "full"
+          }
+        ],
+        "selected_public_tests": 3,
+        "objective": 8868.94,
+        "predicted_future_bytes": 1455.14,
+        "uncovered_evidence_score": 0.806,
+        "candidate_limit_hit": false
+      },
+      "seconds": 0.22651480001513846,
+      "verified_archive_lines": 94
+    }
+  }
+}
