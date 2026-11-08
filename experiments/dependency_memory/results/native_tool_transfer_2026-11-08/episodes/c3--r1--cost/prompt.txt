@@ -1,0 +1,11 @@
+Fix the issue below in this repository. Locate the code, implement the repair, add appropriate regression tests and run tests. You may edit multiple functions or files. Preserve unrelated behavior. Use only this workspace and installed tools; no web or other repositories. Do not commit. Finish with a short change and test summary.
+
+Python/test runtime: C:/Users/jense/AppData/Local/Temp/contextresearch-native-tool-transfer-20261108/runtime/Scripts/python.exe. Run tests with & 'C:/Users/jense/AppData/Local/Temp/contextresearch-native-tool-transfer-20261108/runtime/Scripts/python.exe' .context-tool/test.py [pytest arguments]. The guarded wrapper sets source imports, pinned project test configuration and dependencies. Network access is disabled. Do not modify .context-tool.
+
+An optional source reader is available at .context-tool/reader.py. Use it when useful; ordinary file reads and search remain available. No helper call is required.
+Examples: & 'C:/Users/jense/AppData/Local/Temp/contextresearch-native-tool-transfer-20261108/runtime/Scripts/python.exe' .context-tool/reader.py map --query 'function name'
+& 'C:/Users/jense/AppData/Local/Temp/contextresearch-native-tool-transfer-20261108/runtime/Scripts/python.exe' .context-tool/reader.py read 'exact symbol ID from map' --question 'behavior being investigated'
+Multiple symbols may be requested together. Output includes exact source ranges, hashes, view labels and unresolved references. Full detail is available with --detail full. Use --support none for no supporting source. Follow next_start_line with --start-line N, or change --max-bytes. Returned-range state is recorded and invalidated after source changes; ordinary reads are untracked. Inspect gaps and fallback labels before assuming completeness. The configured selection policy is fixed; --mode overrides are unavailable.
+
+Issue:
+An empty-tuple annotation tuple[()] is checked inconsistently. Direct check_type correctly rejects nonempty tuples, but @typechecked and the import hook accept them. Make all checking paths accept () and reject nonempty tuples for tuple[()] (and the equivalent typing.Tuple[()] form). Preserve existing treatment of bare tuples, heterogeneous tuples and annotations containing Any. The TypeCheckError for a nonempty tuple should continue to identify that it is not an empty tuple.

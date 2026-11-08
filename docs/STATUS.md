@@ -1,18 +1,22 @@
 # Current research status
 
-November 8 UTC: the renewed practical-tool goal remains active. A separate
+November 8 UTC: the renewed practical-tool goal remains active. The
 [optional-tool transfer allocation](../experiments/dependency_memory/native_tool_transfer/PROTOCOL.md)
-freezes ordinary native tools, the existing reader, and cost/quality bundle
-variants before new intake. Eight unused fixes across five repositories now
-qualify for a frozen 64-identity allocation: all 16 final native/helper
-preflights and 18 runner/audit checks pass. Collection began at 05:34 UTC on
-November 8. The first 24 identities are graded: 23 pass trusted suites and none
-records a helper call. The fifth export stopped
-on generated mypy cache binaries; a
+stops after 25 of 64 admissions under its frozen accounting rule. The 25th
+repair reaches the 600-second limit without terminal usage and its saved patch
+fails two trusted tests. There are 24 known completions, 23 passing patches,
+two failing patches and 39 unperformed identities. All 19 helper-enabled
+admissions have zero recorded helper calls. The
+[closure and scoped audit](../experiments/dependency_memory/results/native_tool_transfer_2026-11-08/STOP_AND_VERIFICATION.md)
+preserve every identity, all 227 original bindings and the missing usage;
+independent replays of all 25 patches are running. No complete-cost or optimizer
+gain is established. Do not resume or replace the stopped model allocation.
+
+The fifth export previously stopped on generated mypy cache binaries; a
 [reviewed export continuation](../experiments/dependency_memory/results/native_tool_transfer_2026-11-08/artifact_recovery/AMENDMENT.md)
 preserves its original source/accounting and completes its first trusted grade
-without a model retry. Collection continues within the original 64-identity allocation.
-All 227 frozen bindings remain intact. Before admission, full scientific
+without a model retry. That export correction does not repair the later missing
+usage. Before admission, full scientific
 validation passed and all 1,388 offline test IDs were reconciled (1,374 pass,
 14 skip) with one retained Windows temporary-file error and successful continuation.
 The [design note](../research/NATIVE_TOOL_TRANSFER_DESIGN_2026-11-08.md) explains
@@ -27,8 +31,8 @@ Its retained Windows/Git stdin stall is corrected only in the adapter.
 The native client now passes discovery and direct calls without a model turn,
 after retained configuration/catalog failures and a journal lifecycle correction.
 Native adoption, OS-sandbox compatibility and efficacy are untested; it is excluded from the current
-64-identity comparison. Full repository checks for these later additions
-remain deferred until timed collection ends.
+closed 64-identity allocation. Full repository checks for later additions
+follow the independent replays; the separate MCP isolation plan remains unperformed.
 
 November 7: the [complete-root source-bundle comparison](../research/DECISION_TOOLS_FINDINGS_2026-11-07.md)
 finishes all 32 native identities. Bundle passes **15/16** trusted repair suites

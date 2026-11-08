@@ -16,7 +16,7 @@ this catalog; see [scope and maintenance](README.md).
 
 | Study | Evidence date | Status |
 |---|---|---|
-| [Optional source tools against an ordinary native tool baseline](summaries/model-studies.md#native-tool-transfer) | 2026-11-08 | checkpoint |
+| [Optional source tools against an ordinary native tool baseline](summaries/model-studies.md#native-tool-transfer) | 2026-11-08 | closed-with-gaps |
 | [Fresh comparison of complete roots with selected support](summaries/model-studies.md#decision-tools-fresh) | 2026-11-07 | completed |
 | [Fine source views and repair-evidence controller on fresh tasks](summaries/model-studies.md#context-controller-v2-fresh) | 2026-11-06 | closed-with-gaps |
 | [Practical context controller on fresh Codex coding tasks](summaries/model-studies.md#context-controller-fresh) | 2026-11-06 | completed |

@@ -2751,3 +2751,21 @@ do not combine independent range ledgers. All 25 local checks and the fifth
 native connection attempt now pass. Direct native-client delivery is qualified
 on this fixture; model adoption, model receipt and OS isolation remain separate.
 Do not add this MCP treatment to the ongoing 64-identity comparison.
+
+## November 8: close the optional-tool allocation at its accounting stop
+
+At the 25th admission, `c3--r1--cost` reaches the original 600-second limit
+without terminal usage. Its saved patch fails two trusted instrumentation
+checks. Honor the frozen stop: no model retry, no extended deadline and no
+remaining admissions. Preserve 24 known completions, the timeout and all
+39 unperformed identities in a [closure record](../experiments/dependency_memory/results/native_tool_transfer_2026-11-08/closure.json).
+The 25 saved patches have 23 passes and two failures; all 19 helper-enabled
+admissions have zero receipts. A complete-cost gain cannot be established.
+
+Add a separate post-stop verifier for every admitted artifact and fresh-source
+patch replay, keeping the original grader and frozen analysis unchanged. The
+four closure-classification checks pass and the scoped artifact audit passes,
+while explicitly preserving missing usage. Independent replays are running.
+This closes an experiment, not the user's broader practical-tool goal. Continue
+the separately qualified MCP direction after verification, with new isolation
+and model-allocation contracts rather than reopening this failed gate.

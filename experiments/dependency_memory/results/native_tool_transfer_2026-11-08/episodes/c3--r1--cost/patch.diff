@@ -1,0 +1,94 @@
+--- a/src/typeguard/_checkers.py
++++ b/src/typeguard/_checkers.py
+@@ -977,6 +977,9 @@
+     if origin_type is not None:
+         args = get_args(annotation)
+ 
++        if extras == ("empty tuple",):
++            args = ((),)
++
+         # Compatibility hack to distinguish between unparametrized and empty tuple
+         # (tuple[()]), necessary due to https://github.com/python/cpython/issues/91137
+         if origin_type in (tuple, Tuple) and annotation is not Tuple and not args:
+--- a/src/typeguard/_transformer.py
++++ b/src/typeguard/_transformer.py
+@@ -453,6 +453,24 @@
+                 if not hasattr(node, "slice"):
+                     return node.value
+ 
++        # On Python versions where ``tuple[()]`` is normalized while compiling
++        # annotations, the empty tuple argument is otherwise indistinguishable
++        # from a bare ``tuple`` by the time the injected checker sees it.  Keep
++        # the annotation parametrized by wrapping it in Annotated; the checker
++        # unwraps this and retains the empty-tuple marker.
++        if (
++            isinstance(node.slice, Tuple)
++            and len(node.slice.elts) == 1
++            and isinstance(node.slice.elts[0], Tuple)
++            and not node.slice.elts[0].elts
++        ):
++            annotated = self.transformer._get_import("typing", "Annotated")
++            node = Subscript(
++                annotated,
++                Tuple([node, Constant("empty tuple")], ctx=Load()),
++                ctx=Load(),
++            )
++
+         return node
+ 
+     def visit_Name(self, node: Name) -> Any:
+--- a/tests/dummymodule.py
++++ b/tests/dummymodule.py
+@@ -364,3 +364,5 @@
+ 
+ class TypedDictWithForwardRef(TypedDict):
+     x: "ModuleLocalClass"
++
++
+--- a/tests/test_importhook.py
++++ b/tests/test_importhook.py
+@@ -42,6 +42,16 @@
+         del sys.modules["dummymodule"]
+ 
+ 
++def test_empty_tuple_annotation():
++    dummymodule = import_dummymodule()
++    try:
++        assert dummymodule.empty_tuple(()) == ()
++        with pytest.raises(TypeCheckError, match="is not an empty tuple"):
++            dummymodule.empty_tuple((1,))
++    finally:
++        del sys.modules["dummymodule"]
++
++
+ def test_package_name_matching():
+     """
+     The path finder only matches configured (sub)packages.
+--- a/tests/test_typechecked.py
++++ b/tests/test_typechecked.py
+@@ -14,6 +14,7 @@
+     Iterable,
+     Iterator,
+     List,
++    Tuple,
+ )
+ from unittest.mock import Mock
+ 
+@@ -25,6 +26,17 @@
+     from typing import Self
+ else:
+     from typing_extensions import Self
++
++
++@pytest.mark.parametrize("annotation", [tuple[()], Tuple[()]])
++def test_typechecked_empty_tuple(annotation):
++    @typechecked
++    def func(value: annotation):
++        return value
++
++    assert func(()) == ()
++    with pytest.raises(TypeCheckError, match="is not an empty tuple"):
++        func((1,))
+ 
+ 
+ class TestCoroutineFunction:

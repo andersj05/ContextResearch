@@ -1,22 +1,33 @@
 # Optional tools against ordinary native tools
 
-Collection checkpoint, November 8: the first **24 of 64** identities are graded,
-with **23 passing** trusted suites. These are the first repetitions of six
-tasks; all 18 helper-enabled identities have no helper receipts. The
-[case-coverage inspection](diagnostics/six-task-checkpoint.json) preserves every
-qualified reference case. This is an incomplete availability comparison, not
-evidence that the source selector improves repairs. Final audit and independent
-patch replays remain pending. The failed ordinary-tools repair changes valid
-comment line endings and Unicode handling. The three helper-enabled repairs
-for that task pass, but none invokes the source helper; this does not establish
-that source selection caused the difference.
+Stopped November 8 under the frozen accounting rule: **25 of 64 identities
+were admitted**, with **24 known completions**, **23 passing patches**, two
+failing patches and **39 never admitted**. The 25th identity, `c3--r1--cost`,
+reaches the original 600-second deadline without terminal usage. Its final
+saved patch still fails two instrumentation checks. All 19 helper-enabled
+admissions have no recorded helper calls. Do not resume this allocation or
+replace the timed-out identity.
+
+The [stop and verification contract](STOP_AND_VERIFICATION.md),
+[64-identity closure](closure.json), [unchanged frozen analysis](stopped-analysis.json)
+and [scoped artifact audit](stopped-artifact-audit.json) preserve the incomplete
+population and unknown cost. All admitted source/prompt/helper bindings pass;
+the missing usage remains missing. Independent replays of the 25 admitted
+patches are running. No complete-cost or source-optimizer gain is established.
+
+The other failed repair is the ordinary-tools TOMLKit comment repair: it changes
+valid line endings and Unicode handling. That task's three helper-enabled
+repairs pass but never invoke the helper, so the difference does not establish
+a benefit from source selection. Earlier collection checkpoints remain saved,
+including [the first six complete tasks](diagnostics/six-task-checkpoint.json).
 
 The [reviewed export continuation](artifact_recovery/AMENDMENT.md) retains
 generated mypy SQLite caches after the fifth completion triggered the binary
 artifact stop. Its original patch, usage and first trusted grade are preserved;
-no model identity is repeated. Remaining admissions use the unchanged source,
-policy, prompt, order, runtime and test contracts. The separate MCP adapter and
-shared-state view are excluded from this allocation.
+no model identity is repeated. Subsequent admissions used the unchanged source,
+policy, prompt, order, runtime and test contracts, until the later frozen
+accounting stop. The separate MCP adapter and shared-state view are excluded
+from this allocation.
 
 Eight previously unused fixes across five repositories are qualified for a
 separate 64-identity development allocation. The four arms are ordinary native
