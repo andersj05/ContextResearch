@@ -32,6 +32,25 @@ network boundary without contacting an external service. Record actual denials,
 not only requested configuration. Stop on unexpected access or failed runtime
 imports; retain each attempt and any administrative correction.
 
+Keep the actor and server probe processes alive together. Repeat both sets of
+checks after the second profile starts and after native MCP startup. Actor
+journal denial and server journal writes must coexist; server source-write
+denial and actor source writes must also coexist. Checking the profiles only
+one at a time would miss interference from shared Windows sandbox identities
+or filesystem rules. No claim about that interference is made before testing.
+Use harmless existing canaries; missing files do not count as denied reads.
+The owned loopback listener must pass unconfined positive controls before and
+after the sandbox checks, with accepted connections recorded separately.
+
+Implementation qualification starts with three offline positive controls:
+a missing file, a readable canary and a writable canary must never be reported
+as an enforced denial. The persistent probe is copied with the trusted tool
+code. A fixed parent relay captures the sandbox launcher's stderr; it performs
+no source analysis. The actual source server runs as its sandboxed child.
+Each attempt uses a new directory, retains source/plan/runtime hashes and
+executes at most twelve native RPCs from the zero-inference allowlist. The
+parent launch has a 300-second deadline and stops only its owned process tree.
+
 Then start the portable MCP server through the tested native sandbox command.
 Repeat native discovery, exact packet/journal matching, a stale-source refusal
 and current-source invalidation without a model turn. Qualify every server
@@ -42,3 +61,12 @@ These probes establish only the concrete tested boundaries. They do not prove
 universal OS isolation or model adoption. A coding comparison still needs a
 separate frozen task population, model revision, call/episode budget, cost
 accounting, information-access contract and unchanged analysis before admission.
+
+Bounded official reading on November 8: the
+[permission profile documentation](https://learn.chatgpt.com/docs/permissions)
+distinguishes local-command policy from MCP-server control and describes path
+precedence. The [Windows sandbox documentation](https://learn.chatgpt.com/docs/windows/windows-sandbox)
+describes the selected legacy elevated fallback. The
+[CLI reference](https://learn.chatgpt.com/docs/cli/reference) documents the sandbox
+helper. These pages guide the proposed probes; their descriptions do not replace
+observed checks of this pinned local client.

@@ -25,9 +25,9 @@ Saved results: [experiments/dependency_memory/results/shared_state_development_2
 
 **Direct MCP delivery of existing source-navigation policies** — 2026-11-08 · offline-complete
 
-Twenty-five local source/SDK/deployment/journal checks pass. A zero-inference native-client preflight passes discovery and four direct source calls, after retained configuration/catalog failures and a multiple-server journal correction. Native packets match the journal; zero model turns.
+Twenty-five local source/SDK/deployment/journal checks and three later canary controls pass. A zero-inference native-client preflight passes discovery and four direct source calls after retained configuration/catalog failures and a multiple-server journal correction. Native packets match their journal. Concurrent OS-isolation code is implemented but unperformed; zero model turns.
 
-**Limits:** Local Python 3.12.4, MCP SDK 1.26.0 and pinned native client in an unconfined environment. All setup, assertion and connection failures retained. No voluntary model adoption, model-context delivery, OS isolation, repair gain or total-token measurement. Full repository checks deferred during timed collection.
+**Limits:** Local Python 3.12.4 and MCP SDK 1.26.0; native connection ran unconfined. Canary controls ran in main Python, with 101 extra discovery-hook tests, all 104 passing. All earlier failures retained. No model adoption, model-context delivery, OS-isolation result, repair gain or total-token measurement. Full repository verification passes with declared optional-runtime skips; native isolation remains unperformed.
 
 Read first: [experiments/dependency_memory/navigation_mcp/README.md](../dependency_memory/navigation_mcp/README.md); [experiments/dependency_memory/results/navigation_mcp_development_2026-11-08/README.md](../dependency_memory/results/navigation_mcp_development_2026-11-08/README.md).
 

@@ -1,5 +1,18 @@
 # Focused reading guide
 
+November 8 isolation follow-up: read the official
+[permissions page](https://learn.chatgpt.com/docs/permissions) for path precedence
+and the separation of command permissions from MCP control, the
+[Windows sandbox page](https://learn.chatgpt.com/docs/windows/windows-sandbox) for
+the selected elevated legacy fallback, and the
+[CLI reference](https://learn.chatgpt.com/docs/cli/reference) for the sandbox helper.
+Also inspected the pinned client's local help and generated thread-start schema.
+These bounded operational readings guide the
+[concurrent access probes](../experiments/dependency_memory/navigation_mcp/SANDBOX_PREFLIGHT.md).
+Concrete enforcement, model delivery and repair gains require separate evidence.
+Keys: openai-codex-permissions2026, openai-codex-windows-sandbox2026,
+openai-codex-cli-reference2026. No inherited source review is upgraded.
+
 November 8 tool-delivery review: read the official
 [Codex MCP page](https://learn.chatgpt.com/docs/extend/mcp?surface=cli) for local
 stdio startup configuration, and the pinned

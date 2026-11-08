@@ -31,16 +31,20 @@ Load the selected summary and its primary evidence before making a claim. The
 
 ## Current evidence
 
-The scientific checkpoint is November 7, 2026: C79, living draft v0.46. The local
+The scientific checkpoint is November 8, 2026: C80, living draft v0.47. The local
 theory includes the exact four-bit chain optimum **9/32**, the full asymptotic
 rate curve, finite coding constructions and an exact restricted
 [codebase inspection experiment](research/CODEBASE_POLICY_FINDINGS_2026-11-06.md).
-The latest [32-episode native source-bundle comparison](research/DECISION_TOOLS_FINDINGS_2026-11-07.md)
+The [32-episode native source-bundle comparison](research/DECISION_TOOLS_FINDINGS_2026-11-07.md)
 passes its selected-cohort quality gate: **15/16** trusted repairs versus **13/16**,
 with 2.08% more reported tokens and 4.46% less agent time. All patches independently
 replay. The two additional successes are TOMLKit tasks; broader replication and
-the quality objective's separate contribution remain open. Earlier negative
-controller comparisons stay frozen. **Improvement over deployed or native
+the quality objective's separate contribution remain open. A later
+[optional-tool comparison](research/NATIVE_TOOL_TRANSFER_FINDINGS_2026-11-08.md)
+stops at 25 of 64 admissions with one unknown usage record and no helper calls
+in its 19 helper-enabled runs. All 25 saved patches reconcile 52,686 case outcomes,
+with one retained cleanup failure and one declared recheck. It establishes no
+complete-cost or selector gain. Earlier comparisons stay frozen. **Improvement over deployed or native
 compaction remains unestablished.** External proof and priority review also remain
 open. See [status](docs/STATUS.md) for the current scope and the
 [historical handoff](docs/history/STATUS_2026-10-02.md) for earlier milestones.

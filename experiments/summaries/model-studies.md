@@ -12,15 +12,17 @@ production or native-compaction gains. Missing answers remain missing.
 
 **Optional source tools against an ordinary native tool baseline** — 2026-11-08 · closed-with-gaps
 
-Frozen accounting stop after 25 admissions: 24 known completions, one 600-second timeout without usage, 23 passing patches, two failing patches and 39 unperformed identities. All 19 helper-enabled admissions have zero receipts. Closure classification and scoped artifact audit pass; independent replays are running.
+Frozen accounting stop after 25 admissions: 24 known completions, one 600-second timeout without usage, 23 passing patches, two failures and 39 unperformed identities. All 19 helper-enabled admissions have zero receipts. Scoped artifact audit passes. All 25 patches reconcile 52686 case outcomes, with one retained cleanup failure and one declared unchanged recheck.
 
-**Limits:** Incomplete selected development allocation; no complete-cost or optimizer gain claim. One missing usage record remains unknown and 39 identities are unperformed. Export recovery followed an earlier completion. Independent patch replays and full repository verification are pending.
+**Limits:** Incomplete selected development allocation; no complete-cost or optimizer gain claim. Missing usage remains unknown; unadmitted identities are not observations. Zero helper adoption leaves the quality term unassessed. Earlier export recovery and later pytest cleanup error remain retained. Full post-stop scientific validation and paper build pass; 1428 offline IDs reconcile to 1392 passes and 36 optional-runtime skips after retained import failures.
 
-Read first: [research/NATIVE_TOOL_TRANSFER_DESIGN_2026-11-08.md](../../research/NATIVE_TOOL_TRANSFER_DESIGN_2026-11-08.md); [experiments/dependency_memory/native_tool_transfer/README.md](../dependency_memory/native_tool_transfer/README.md); [experiments/dependency_memory/results/native_tool_transfer_2026-11-08/README.md](../dependency_memory/results/native_tool_transfer_2026-11-08/README.md).
+Claims: [C80](../../paper/claims.csv).
+
+Read first: [research/NATIVE_TOOL_TRANSFER_FINDINGS_2026-11-08.md](../../research/NATIVE_TOOL_TRANSFER_FINDINGS_2026-11-08.md); [research/NATIVE_TOOL_TRANSFER_DESIGN_2026-11-08.md](../../research/NATIVE_TOOL_TRANSFER_DESIGN_2026-11-08.md); [experiments/dependency_memory/native_tool_transfer/README.md](../dependency_memory/native_tool_transfer/README.md); [experiments/dependency_memory/results/native_tool_transfer_2026-11-08/README.md](../dependency_memory/results/native_tool_transfer_2026-11-08/README.md).
 
 Implementation: [experiments/dependency_memory/native_tool_transfer](../dependency_memory/native_tool_transfer).
 
-Protocol: [experiments/dependency_memory/native_tool_transfer/PROTOCOL.md](../dependency_memory/native_tool_transfer/PROTOCOL.md); [experiments/dependency_memory/results/native_tool_transfer_2026-11-08/artifact_recovery/AMENDMENT.md](../dependency_memory/results/native_tool_transfer_2026-11-08/artifact_recovery/AMENDMENT.md); [experiments/dependency_memory/results/native_tool_transfer_2026-11-08/STOP_AND_VERIFICATION.md](../dependency_memory/results/native_tool_transfer_2026-11-08/STOP_AND_VERIFICATION.md).
+Protocol: [experiments/dependency_memory/native_tool_transfer/PROTOCOL.md](../dependency_memory/native_tool_transfer/PROTOCOL.md); [experiments/dependency_memory/results/native_tool_transfer_2026-11-08/artifact_recovery/AMENDMENT.md](../dependency_memory/results/native_tool_transfer_2026-11-08/artifact_recovery/AMENDMENT.md); [experiments/dependency_memory/results/native_tool_transfer_2026-11-08/STOP_AND_VERIFICATION.md](../dependency_memory/results/native_tool_transfer_2026-11-08/STOP_AND_VERIFICATION.md); [experiments/dependency_memory/results/native_tool_transfer_2026-11-08/REPLAY_CONTINUATION.md](../dependency_memory/results/native_tool_transfer_2026-11-08/REPLAY_CONTINUATION.md); [experiments/dependency_memory/results/native_tool_transfer_2026-11-08/POST_STOP_VALIDATION.md](../dependency_memory/results/native_tool_transfer_2026-11-08/POST_STOP_VALIDATION.md).
 
 Saved results: [experiments/dependency_memory/results/native_tool_transfer_2026-11-08](../dependency_memory/results/native_tool_transfer_2026-11-08).
 

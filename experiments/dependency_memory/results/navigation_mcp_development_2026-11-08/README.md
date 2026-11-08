@@ -137,3 +137,20 @@ without further transformation remains untested. The server was unconfined,
 with fixed root and Python import isolation. Server filesystem/network limits,
 actor denial of the external journal, adoption and complete repair cost need
 their own qualification. No efficacy conclusion follows from compatibility.
+
+## Canary controls for the planned sandbox preflight
+
+Three additional checks ensure that missing, readable and writable files do
+not falsely count as access denials. The
+[qualification receipt](boundary-probe-qualification.json) binds the probe and
+test source. The focused unittest discovery also invokes six packages' custom
+discovery hooks, adding 101 existing checks. All
+[104 discovered IDs pass](boundary-probe-checks/summary.json), with no skips or
+retries; the three target controls are identified separately in that receipt.
+This brings the component's distinct checked IDs to 28 across the recorded
+environments. It is not an SDK requalification or an OS isolation result.
+
+The [concurrent Windows preflight](../../navigation_mcp/SANDBOX_PREFLIGHT.md)
+is implemented but unperformed. It will retain simultaneous actor/server
+probes and native MCP calls with zero model turns, after the closed repair
+allocation's verification finishes.

@@ -8,9 +8,16 @@ fails two trusted tests. There are 24 known completions, 23 passing patches,
 two failing patches and 39 unperformed identities. All 19 helper-enabled
 admissions have zero recorded helper calls. The
 [closure and scoped audit](../experiments/dependency_memory/results/native_tool_transfer_2026-11-08/STOP_AND_VERIFICATION.md)
-preserve every identity, all 227 original bindings and the missing usage;
-independent replays of all 25 patches are running. No complete-cost or optimizer
-gain is established. Do not resume or replace the stopped model allocation.
+preserve every identity, all 227 original bindings and the missing usage.
+Independent replays reconcile all 25 patches and 52,686 named case outcomes,
+including both failed repairs. One pytest cache-cleanup error remains retained:
+its 536 case outcomes matched, and the sole declared unchanged recheck passed.
+The [bounded replay continuation](../experiments/dependency_memory/results/native_tool_transfer_2026-11-08/REPLAY_CONTINUATION.md)
+retains both executions. No complete-cost or optimizer
+gain is established. C80 and living draft v0.47 record this stopped result.
+Do not resume or replace the stopped model allocation. Full post-stop scientific
+validation and paper assembly pass. All 1,428 offline IDs are accounted for:
+1,392 pass and 36 skip; discovery/import environment errors remain retained.
 
 The fifth export previously stopped on generated mypy cache binaries; a
 [reviewed export continuation](../experiments/dependency_memory/results/native_tool_transfer_2026-11-08/artifact_recovery/AMENDMENT.md)
@@ -31,8 +38,9 @@ Its retained Windows/Git stdin stall is corrected only in the adapter.
 The native client now passes discovery and direct calls without a model turn,
 after retained configuration/catalog failures and a journal lifecycle correction.
 Native adoption, OS-sandbox compatibility and efficacy are untested; it is excluded from the current
-closed 64-identity allocation. Full repository checks for later additions
-follow the independent replays; the separate MCP isolation plan remains unperformed.
+closed 64-identity allocation. Full repository checks for later additions pass
+with their declared optional-runtime skips. The separate MCP isolation probe is implemented;
+its three canary controls pass, but native Windows execution remains unperformed.
 
 November 7: the [complete-root source-bundle comparison](../research/DECISION_TOOLS_FINDINGS_2026-11-07.md)
 finishes all 32 native identities. Bundle passes **15/16** trusted repair suites

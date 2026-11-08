@@ -1,6 +1,22 @@
 # Before an agent forgets: inspect, retain, or recover?
 
-Living findings draft v0.46 — November 7, 2026. This is a short research summary, not a submission-ready paper. The [manuscript](manuscript.md) is the main paper entry point; the [claim register](claims.csv) links substantive statements to their evidence.
+Living findings draft v0.47 — November 8, 2026. This is a short research summary, not a submission-ready paper. The [manuscript](manuscript.md) is the main paper entry point; the [claim register](claims.csv) links substantive statements to their evidence.
+
+## Optional availability produces no observed helper use
+
+The [ordinary-tool transfer comparison](../research/NATIVE_TOOL_TRANSFER_FINDINGS_2026-11-08.md)
+closes at its frozen accounting stop: 25 admitted identities, 24 known native
+completions, 23 passing saved patches and 39 unperformed identities. One
+600-second timeout has no terminal usage. All 19 helper-enabled admissions
+have zero recorded calls. No complete-cost or source-optimizer gain is established,
+and this stopped allocation cannot isolate the repair-evidence penalty. [C80]
+
+All 25 saved patches reconcile 52,686 case outcomes under fresh-source replay.
+One replay retains a pytest cleanup error despite matching every case; its
+single declared unchanged recheck passes. The artifact audit preserves missing
+usage, all original bindings and an earlier cache-export correction without
+repeating a model. The prescribed-use candidate below remains a separate result.
+Direct tool delivery is a next hypothesis, not a demonstrated repair gain. [C80]
 
 ## A source bundle passes the selected-cohort quality gate
 

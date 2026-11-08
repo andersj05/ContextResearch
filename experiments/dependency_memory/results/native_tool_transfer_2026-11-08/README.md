@@ -13,7 +13,14 @@ The [stop and verification contract](STOP_AND_VERIFICATION.md),
 and [scoped artifact audit](stopped-artifact-audit.json) preserve the incomplete
 population and unknown cost. All admitted source/prompt/helper bindings pass;
 the missing usage remains missing. Independent replays of the 25 admitted
-patches are running. No complete-cost or source-optimizer gain is established.
+patches reconcile [52,686 case outcomes](stopped-replay-reconciliation.json).
+A [bounded replay continuation](REPLAY_CONTINUATION.md)
+retains a pytest cache-cleanup error after 536 matching case outcomes and one
+successful unchanged recheck. It does not replace the failed replay record.
+No complete-cost or source-optimizer gain is established. The
+[findings](../../../../research/NATIVE_TOOL_TRANSFER_FINDINGS_2026-11-08.md)
+and [post-stop verification](POST_STOP_VALIDATION.md) keep model observations,
+local replays and repository checks separate.
 
 The other failed repair is the ordinary-tools TOMLKit comment repair: it changes
 valid line endings and Unicode handling. That task's three helper-enabled

@@ -105,9 +105,14 @@ one stale-source request correctly fails. Multiple server instances are
 retained separately. This establishes the tested native connection, while
 model adoption, model receipt and OS-sandbox behavior remain untested.
 
-The [next isolation preflight](SANDBOX_PREFLIGHT.md) is planned but unperformed.
-It must wait until the current coding collection finishes before changing
-native Windows access profiles. It adds no coding-model allocation.
+The [next isolation preflight](SANDBOX_PREFLIGHT.md) is implemented but its
+Windows execution remains unperformed. Three additional canary controls pass;
+the focused discovery command also included 101 existing checks through package
+hooks, and all 104 passed. These controls establish neither OS enforcement nor
+concurrent profile compatibility. The probe keeps actor/server processes alive
+together and repeats their checks after native MCP calls. It waits for the
+closed allocation's replays and repository verification before changing native
+Windows access profiles. It adds no coding-model allocation.
 
 A future delivery comparison should hold source policies, tool descriptions,
 source budgets, ordinary tools and tasks fixed as closely as the interfaces

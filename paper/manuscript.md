@@ -1611,6 +1611,46 @@ Native outcomes and costs are unchanged. See the
 and [final gate record](../experiments/dependency_memory/results/decision_tools_fresh_2026-11-06/final_gate.json).
 [C79]
 
+### 8.30 Optional tool availability and a frozen accounting stop
+
+A further four-arm allocation retains ordinary native tools in every arm and
+adds either an optional reader, cost-only source bundle, or bundle with the same
+static repair-evidence penalty. It plans eight new historical fixes from five
+repositories, two trajectories per arm and task: 64 identities. Collection
+stops at admission 25 when the cost arm of an empty-tuple Typeguard task reaches
+its frozen 600-second limit without terminal usage. The closure preserves 24
+known completions, one timeout and 39 unperformed identities. [C80]
+
+The 25 saved patches contain 23 passing repairs and two failures. All 19
+helper-enabled admissions have zero recorded helper calls. The admitted
+population covers seven tasks in four repositories; six tasks finish their
+first four-arm repetition. No second repetition starts. These dispositions
+are not a completed arm comparison, and unadmitted identities are not zero-cost
+observations. The original complete-accounting and practical-gain gates remain
+false. The unused selector's quality term cannot be evaluated from this study.
+[C80]
+
+The artifact audit preserves all 227 original bindings and independently
+checks available terminal usage. Fresh-source production-only patch replays
+reconcile 52686 individual case outcomes, including both failed repairs. One
+first replay matches every case but fails during pytest cache cleanup with a
+Windows permission error. Its failed execution remains intact; a separately
+declared single unchanged recheck passes all its cases. The first replay set
+is therefore not described as a clean all-pass execution. An earlier export
+correction for generated mypy caches likewise preserves the same completed
+model identity and its first trusted grade. Neither correction repairs the
+later missing model usage. [C80]
+
+Optional availability asks a different question from the prescribed-use C79
+comparison. No adopted source evidence or complete-cost comparison here confirms
+that candidate gain. Delivery through a directly listed tool interface is a
+separate development hypothesis; compatibility checks alone do not establish
+model adoption or repair utility. See the
+[findings](../research/NATIVE_TOOL_TRANSFER_FINDINGS_2026-11-08.md),
+[frozen protocol](../experiments/dependency_memory/native_tool_transfer/PROTOCOL.md)
+and [closure](../experiments/dependency_memory/results/native_tool_transfer_2026-11-08/closure.json).
+[C80]
+
 ## 9. Limitations and open results
 
 The bit-model source values are independent; real tasks have semantic structure, correlated observations, and adaptive actions. The record diagnostics are constructed examples, not independent task samples. The recovery reference assumes reliable access, opaque record selection, a known routing distribution, and a public revision schedule. It excludes archive storage costs and does not optimize natural-language summaries. Source-only model inference has been evaluated only on one inspected classifier; the static control covers three inspected programs and one constructed family without universal certification; a broad, replicated native-compaction benchmark remains unperformed. The one-block exact optimum is a local exhaustive computational result; external review and novelty assessment of the mathematical results, exact finite optima and codes with useful finite convergence near the characterized curves, rate-distortion characterizations beyond the uniform four-bit source and stated two-class source-independent query priors, and the prevalence of the mechanism in real agents remain open. A novelty claim also requires deeper reductions to functional compression and causal coding [@kaspi2013; @functionalcoloring2010; @causalrefinement2019]. The [external review packet](../research/EXTERNAL_REVIEW_PACKET_2026-09-19.md) distinguishes asymptotic graph-coloring results and source-aware refinement encoders from this source-inaccessible updater; no theorem-transfer or priority conclusion is established.

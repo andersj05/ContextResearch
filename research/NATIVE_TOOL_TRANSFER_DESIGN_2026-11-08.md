@@ -198,10 +198,12 @@ multiple server instances need separate journals and range ledgers. Twenty-five
 local checks pass after that correction. This makes a future treatment concrete;
 it does not add repair evidence to the frozen CLI comparison.
 
-The first five tasks of that comparison have 20 completed repairs, 19 passing,
-and no helper use in the 15 helper-enabled identities. Keep this checkpoint
-distinct from the final allocation. It supplies no observations of the optimizer
-choosing useful source. A native-versus-helper difference could include changed
+The comparison later closes under its frozen accounting rule: 25 admitted
+repairs, 24 known completions, 23 passing saved patches and 39 never admitted.
+All 19 helper-enabled identities have zero recorded calls. Its
+[closure](../experiments/dependency_memory/results/native_tool_transfer_2026-11-08/closure.json)
+retains the incomplete population and missing usage. It supplies no observations
+of the optimizer choosing useful source. A native-versus-helper difference could include changed
 instructions and stochastic trajectories; it cannot by itself credit a view
 that was never returned. Likewise, nonuser outcomes do not tell us how to fit
 the evidence penalty conditional on a read decision.

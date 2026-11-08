@@ -1,0 +1,118 @@
+"""Continue only IDs that never started because isolated imports failed."""
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from pathlib import Path
+import hashlib
+import json
+import os
+import subprocess
+import sys
+import time
+
+ROOT = Path(__file__).resolve().parents[1]
+FIRST = ROOT / 'build/post-stop-qualified-20261108'
+OUTPUT = ROOT / 'build/post-stop-imports-20261108'
+RUNNER = ROOT / 'scripts/run_offline_tests_parallel.py'
+
+
+def read(path):
+    return json.loads(Path(path).read_text(encoding='utf-8'))
+
+
+def sha(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def write(path, value):
+    with Path(path).open('x', encoding='utf-8', newline='\n') as stream:
+        json.dump(value, stream, indent=2)
+        stream.write('\n')
+
+
+def main():
+    manifest, report = read(FIRST / 'manifest.json'), read(FIRST / 'summary.json')
+    if sha(RUNNER) != manifest['runner_sha256']:
+        raise ValueError('The original runner changed')
+    originals = {row['module']: row for row in report['modules']}
+    completed, failed = {}, []
+    for job in manifest['jobs']:
+        outcome = originals[job['module']]
+        detail = read(job['result_path'])
+        if outcome['successful']:
+            if not detail.get('coverage_passed'):
+                raise ValueError('Purported completed module lacks coverage')
+            for identity, disposition in detail['covered_test_outcomes'].items():
+                if identity in completed:
+                    raise ValueError('Duplicate completed test')
+                completed[identity] = disposition
+        else:
+            errors = detail.get('collection_errors', [])
+            if (not errors or detail.get('started_test_ids') or detail.get('tests_run')
+                    or detail.get('covered_test_outcomes') or any(
+                        'ModuleNotFoundError: No module named' not in error for error in errors)):
+                raise ValueError('An actual test failure or different launch failure needs separate inspection: ' + job['module'])
+            failed.append(job)
+    proposed = [identity for job in failed for identity in job['test_ids']]
+    if (set(proposed) & set(completed) or len(proposed) != len(set(proposed))
+            or set(proposed) | set(completed) != set(manifest['test_ids'])):
+        raise ValueError('Continuation must cover only and exactly the unstarted IDs')
+    OUTPUT.mkdir(exist_ok=False)
+    jobs = []
+    for original in failed:
+        slug = hashlib.sha256(original['module'].encode()).hexdigest()[:16]
+        folder = OUTPUT / 'modules' / slug
+        temporary = folder / 'tmp'
+        temporary.mkdir(parents=True)
+        job = dict(original, temporary_directory=str(temporary), result_path=str(folder / 'result.json'),
+                   stdout_path=str(folder / 'stdout.log'), stderr_path=str(folder / 'stderr.log'),
+                   job_path=str(folder / 'job.json'))
+        write(job['job_path'], job)
+        jobs.append(job)
+    write(OUTPUT / 'manifest.json', {'original_manifest_sha256': sha(FIRST / 'manifest.json'),
+        'original_summary_sha256': sha(FIRST / 'summary.json'), 'driver_sha256': sha(__file__),
+        'runner_sha256': sha(RUNNER), 'jobs': jobs, 'already_completed_ids': sorted(completed),
+        'unstarted_test_ids': proposed, 'repeated_completed_ids': [],
+        'pythonpath': [str(ROOT / 'experiments/dependency_memory'), str(ROOT)], 'workers': 4})
+
+    def execute(job):
+        env = os.environ.copy()
+        env['PYTHONPATH'] = os.pathsep.join((str(ROOT / 'experiments/dependency_memory'), str(ROOT)))
+        env.update({name: job['temporary_directory'] for name in ('TMP', 'TEMP', 'TMPDIR')})
+        start = time.monotonic()
+        with Path(job['stdout_path']).open('x', encoding='utf-8') as stdout, \
+                Path(job['stderr_path']).open('x', encoding='utf-8') as stderr:
+            process = subprocess.run([sys.executable, str(RUNNER), '--child', job['job_path']],
+                cwd=ROOT, env=env, stdout=stdout, stderr=stderr,
+                creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
+        result = read(job['result_path'])
+        ok = (process.returncode == 0 and result.get('successful') and result.get('coverage_passed')
+              and result.get('loaded_test_ids') == job['test_ids']
+              and result.get('planned_test_ids') == job['test_ids']
+              and set(result.get('covered_test_outcomes', {})) == set(job['test_ids']))
+        return {'module': job['module'], 'passed': bool(ok), 'exit_code': process.returncode,
+                'result_sha256': sha(job['result_path']), 'seconds': time.monotonic() - start,
+                'outcomes': result.get('covered_test_outcomes', {})}
+
+    results = []
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        for future in as_completed([pool.submit(execute, job) for job in jobs]):
+            row = future.result()
+            results.append(row)
+            print(json.dumps({k: row[k] for k in ('module', 'passed', 'exit_code')}), flush=True)
+    merged = dict(completed)
+    for row in results:
+        if set(row['outcomes']) & set(merged):
+            raise ValueError('A previously completed test was repeated')
+        merged.update(row['outcomes'])
+    counts = {value: list(merged.values()).count(value) for value in sorted(set(merged.values()))}
+    reconciled = all(row['passed'] for row in results) and set(merged) == set(manifest['test_ids'])
+    final = {'reconciled': reconciled, 'first_allocation_clean': False, 'total_ids': len(manifest['test_ids']),
+        'original_completed': len(completed), 'continued_unstarted': len(proposed),
+        'repeated_completed': 0, 'outcomes': counts, 'modules': results,
+        'missing_ids': sorted(set(manifest['test_ids']) - set(merged))}
+    write(OUTPUT / 'reconciliation.json', final)
+    print(json.dumps({k: v for k, v in final.items() if k != 'modules'}), flush=True)
+    return 0 if reconciled else 1
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

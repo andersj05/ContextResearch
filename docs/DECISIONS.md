@@ -2769,3 +2769,30 @@ while explicitly preserving missing usage. Independent replays are running.
 This closes an experiment, not the user's broader practical-tool goal. Continue
 the separately qualified MCP direction after verification, with new isolation
 and model-allocation contracts rather than reopening this failed gate.
+
+The seventh independent patch replay reproduces all 536 individual case
+outcomes but exits unsuccessfully in pytest cache cleanup (`WinError 5`). Keep
+that failed execution and its receipt. A separately bound
+[replay continuation](../experiments/dependency_memory/results/native_tool_transfer_2026-11-08/REPLAY_CONTINUATION.md)
+allows one unchanged fresh-source recheck, which passes, then the remaining
+18 first replays. The original replay summary cannot become an all-pass result;
+supplemental reconciliation remains distinct from initial execution success.
+The Windows denial's cause is not established, and no model run is repeated.
+
+The next zero-model MCP preflight must test actor/server permissions while
+both processes remain alive, including after native MCP startup. Separate
+one-process checks cannot establish that actor journal denial and server
+journal writes coexist. Use actual canaries and an owned network listener;
+do not interpret missing paths as denied access. Prepare code while the old
+patch replays run, but wait until they and repository verification finish
+before exercising new Windows sandbox profiles.
+
+All 25 admitted patches now reconcile 52,686 case outcomes, retaining the one
+cleanup failure and single declared recheck. C80 and living draft v0.47 record
+the stopped result without a complete-cost gain claim. The post-stop offline
+allocation accounts for all 1,428 IDs: 1,392 pass and 36 optional-runtime skips.
+An initial discovery error and 26 modules' child import failures remain retained;
+only their 284 unstarted IDs are continued with the correct import path.
+All 266 scientific validation categories, paper assembly and final navigation
+checks pass. The planned MCP Windows preflight can now proceed, with zero model
+turns. Its subsequent one-identity requested-use smoke remains an unfrozen plan.

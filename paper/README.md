@@ -22,6 +22,14 @@ Generated files are under ignored `build/paper/`. No external typesetting softwa
 
 ## Current draft and update discipline
 
+Living draft v0.47 adds the [stopped optional-tool comparison](../research/NATIVE_TOOL_TRANSFER_FINDINGS_2026-11-08.md),
+claim C80. Of 64 planned identities, 25 are admitted, 24 have known completions,
+23 saved patches pass and 39 remain unperformed. All 19 helper-enabled admissions
+have zero recorded calls. A timeout preserves missing usage and prevents a
+complete-cost gain claim. All 25 patches reconcile 52,686 case outcomes, with
+one retained cleanup failure and one declared unchanged recheck. The earlier
+prescribed-use candidate does not establish voluntary adoption or deployment.
+
 Living draft v0.46 adds the [complete-root source-bundle comparison](../research/DECISION_TOOLS_FINDINGS_2026-11-07.md),
 claim C79. All 32 native identities complete; bundle passes 15/16 trusted suites
 versus reader 13/16, with 2.08% more reported tokens and 4.46% less agent time.
