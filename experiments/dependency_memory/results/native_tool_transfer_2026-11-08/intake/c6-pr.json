@@ -1,0 +1,151 @@
+{
+  "args": {
+    "repo_full_name": "python-poetry/tomlkit",
+    "pr_number": 631
+  },
+  "response": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "pull_request": {
+        "url": "https://github.com/python-poetry/tomlkit/pull/631",
+        "number": 631,
+        "state": "closed",
+        "merged": true,
+        "mergeable": false,
+        "draft": false,
+        "body": "## Summary\n\nReplacing or inserting a slice of an array of tables currently converts the entire replacement list to an ordinary `Array`, turning replacement dictionaries and `Table` objects into inline tables. Replacing the first table with `doc[\"a\"][:1] = [{\"x\": 3}]` can therefore render `x = 3[[a]]` without a newline, producing invalid TOML.\n\nAssignments also update only the AoT's `_body`, leaving its inherited list storage stale. List equality and JSON serialization consequently return old values; after a length-changing slice assignment, a later deletion can raise `IndexError`.\n\nConvert each slice replacement independently using the AoT as its parent, then update both representations with the converted value. Integer assignment uses the same storage synchronization. Python's slice insertion, deletion, and extended-slice length checks remain intact.\n\nThe 12 regression cases cover dictionaries, existing tables, insertion, negative bounds, positive and negative extended slices, empty replacement, mismatched extended lengths without mutation, integer replacement, and deletion after insertion. They check TOML round trips, list equality, and JSON serialization. On unchanged upstream source, **10 fail and 2 pass**; all 12 pass with the fix.\n\nValidation on Python 3.10, 3.13, and 3.14 / Windows:\n- Full suite, including the initialized `toml-test` submodule: **1,080 passed on each version**.\n- All pinned pre-commit hooks passed for both changed files.\n- Mypy reports the same **29 errors in four files** reproduced on an unchanged upstream checkout (five existing source errors and 24 in the vendored `tests/toml-test/gen.py`); no new errors.\n\n## Agent Drafting Metadata\n\n- Agent: OpenAI Codex\n- Model: GPT-6\n- Notes: AI assistance was used to investigate the defect, implement the patch, write regression tests, and draft this PR. The patch received a separate review, and the regression failures and validation results above were executed locally. Submitted by kokotatan with authorization.\r\n",
+        "title": "Fix array-of-tables assignment serialization and list storage",
+        "base": "master",
+        "base_sha": "0518af253901e57872c03835db6fe9bacab40ee7",
+        "head": "fix-aot-slice-assignment",
+        "head_sha": "79031bb37260f851f9489bf3f0d9bd48557c8601",
+        "head_repo_id": 1403099856,
+        "head_repo_full_name": "kokotatan/tomlkit",
+        "merge_commit_sha": "d41d237103c368c28a760bf57ed5b3d5e6b0c504",
+        "user": {
+          "login": "kokotatan",
+          "name": "kokotatan",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/199421981?v=4",
+          "id": 199421981
+        },
+        "requested_reviewers": null,
+        "requested_team_reviewers": null,
+        "diff": "@@ -2,6 +2,7 @@\n \n import copy\n import ctypes\n+import json\n import math\n import pickle\n import sys\n@@ -179,6 +180,75 @@ def test_aot_set_item() -> None:\n     assert d[0][1] == \"C\"\n \n \n+@pytest.mark.parametrize(\n+    (\"index\", \"replacement\", \"expected\"),\n+    [\n+        (slice(0, 1), [{\"x\": 4}, {\"x\": 5}], [4, 5, 2, 3]),\n+        (slice(1, 1), [{\"x\": 4}], [1, 4, 2, 3]),\n+        (slice(-1, None), [{\"x\": 4}], [1, 2, 4]),\n+        (slice(None, None, 2), [{\"x\": 4}, {\"x\": 5}], [4, 2, 5]),\n+        (slice(None, None, -2), [{\"x\": 4}, {\"x\": 5}], [5, 2, 4]),\n+        (slice(1, 2), [], [1, 3]),\n+        (slice(1, 1), [], [1, 2, 3]),\n+    ],\n+)\n+def test_aot_slice_assignment_renders_tables(\n+    index: slice, replacement: list[dict[str, int]], expected: list[int]\n+) -> None:\n+    doc = parse(\"[[a]]\\nx = 1\\n[[a]]\\nx = 2\\n[[a]]\\nx = 3\\n\")\n+    a = doc[\"a\"]\n+    a[index] = replacement\n+    expected_tables = [{\"x\": value} for value in expected]\n+    assert a.unwrap() == expected_tables\n+    assert a == expected_tables\n+    assert json.loads(json.dumps(doc)) == {\"a\": expected_tables}\n+    assert all(isinstance(table, Table) for table in a)\n+    assert parse(doc.as_string()).unwrap() == doc.unwrap()\n+\n+\n+def test_aot_slice_assignment_accepts_tables() -> None:\n+    doc = parse(\"[[a]]\\nx = 1\\n[[a]]\\nx = 2\\n\")\n+    replacement = item({\"x\": 3})\n+    doc[\"a\"][:1] = [replacement]\n+    assert doc[\"a\"][0] is replacement\n+    assert parse(doc.as_string()).unwrap() == {\"a\": [{\"x\": 3}, {\"x\": 2}]}\n+\n+\n+def test_aot_slice_assignment_invalid_length_does_not_mutate() -> None:\n+    source = \"[[a]]\\nx = 1\\n[[a]]\\nx = 2\\n[[a]]\\nx = 3\\n\"\n+    doc = parse(source)\n+    with pytest.raises(ValueError, match=\"extended slice\"):\n+        doc[\"a\"][::2] = [{\"x\": 4}]\n+    assert doc.as_string() == source\n+    assert doc.unwrap() == {\"a\": [{\"x\": 1}, {\"x\": 2}, {\"x\": 3}]}\n+\n+\n+def test_aot_slice_assignment_empty() -> None:\n+    doc = parse(\"[[a]]\\nx = 1\\n\")\n+    doc[\"a\"][:] = []\n+    assert len(doc[\"a\"]) == 0\n+    assert doc[\"a\"].unwrap() == []\n+    assert doc[\"a\"] == []\n+    assert json.loads(json.dumps(doc)) == {\"a\": []}\n+\n+\n+def test_aot_integer_assignment_updates_list_storage() -> None:\n+    doc = parse(\"[[a]]\\nx = 1\\n[[a]]\\nx = 2\\n\")\n+    doc[\"a\"][0] = {\"x\": 3}\n+    assert doc[\"a\"] == [{\"x\": 3}, {\"x\": 2}]\n+    assert json.loads(json.dumps(doc)) == doc.unwrap()\n+    assert parse(doc.as_string()).unwrap() == doc.unwrap()\n+\n+\n+def test_aot_delete_after_slice_insertion() -> None:\n+    doc = parse(\"[[a]]\\nx = 1\\n\")\n+    doc[\"a\"][1:1] = [{\"x\": 2}]\n+    del doc[\"a\"][1]\n+    assert doc[\"a\"] == [{\"x\": 1}]\n+    assert json.loads(json.dumps(doc)) == doc.unwrap()\n+    assert parse(doc.as_string()).unwrap() == doc.unwrap()\n+\n+\n def test_time_unwrap() -> None:\n     t = time(3, 8, 14)\n     elementary_test(item(t), time)\n@@ -2335,7 +2335,12 @@ def __getitem__(self, key: int | slice) -> Table | list[Table]:\n         return self._body[key]\n \n     def __setitem__(self, key: slice | int, value: Any) -> None:  # type: ignore[override]\n-        self._body[key] = item(value, _parent=self)\n+        if isinstance(key, slice):\n+            value = [item(v, _parent=self) for v in value]\n+        else:\n+            value = item(value, _parent=self)\n+        self._body[key] = value\n+        list.__setitem__(self, key, value)\n \n     def __delitem__(self, key: slice | int) -> None:  # type: ignore[override]\n         del self._body[key]",
+        "comments": [
+          {
+            "url": "https://github.com/python-poetry/tomlkit/pull/631#pullrequestreview-5509298411",
+            "body": "I ran 80 slice-assignment cases against a Python list model, including negative bounds, insertion, empty replacements, positive/negative extended slices and both dictionary and Table replacements. AoT.unwrap(), inherited list equality and json.dumps(doc) agreed after each valid mutation. Nonempty serialized TOML also decoded to the expected tables with stdlib tomllib.\n\nI then deleted an item after each nonempty assignment to check that the two stores stayed synchronized. Invalid extended-slice lengths raised ValueError without changing the original document bytes. Completely empty AoTs were checked through their list/JSON representations rather than assuming an empty AoT has a TOML representation.\n\nI used Python 3.12.14 against commit 79031bb37260. These were focused checks, not a full-suite run.",
+            "user": {
+              "login": "Wkhanex",
+              "name": "Wkhanex",
+              "email": null,
+              "avatar_url": "https://avatars.githubusercontent.com/u/97769615?v=4",
+              "id": 97769615
+            },
+            "id": 5509298411,
+            "pull_request_review_id": null,
+            "in_reply_to_id": null,
+            "created_at": "2026-10-13T20:06:33Z",
+            "updated_at": null,
+            "review": "COMMENTED",
+            "side": null,
+            "line": null,
+            "start_line": null,
+            "path": null,
+            "body_html": "<p dir=\"auto\">I ran 80 slice-assignment cases against a Python list model, including negative bounds, insertion, empty replacements, positive/negative extended slices and both dictionary and Table replacements. AoT.unwrap(), inherited list equality and json.dumps(doc) agreed after each valid mutation. Nonempty serialized TOML also decoded to the expected tables with stdlib tomllib.</p>\n<p dir=\"auto\">I then deleted an item after each nonempty assignment to check that the two stores stayed synchronized. Invalid extended-slice lengths raised ValueError without changing the original document bytes. Completely empty AoTs were checked through their list/JSON representations rather than assuming an empty AoT has a TOML representation.</p>\n<p dir=\"auto\">I used Python 3.12.14 against commit <a class=\"commit-link\" data-hovercard-type=\"commit\" data-hovercard-url=\"https://github.com/python-poetry/tomlkit/commit/79031bb37260f851f9489bf3f0d9bd48557c8601/hovercard\" href=\"https://github.com/python-poetry/tomlkit/commit/79031bb37260f851f9489bf3f0d9bd48557c8601\"><tt>79031bb</tt></a>. These were focused checks, not a full-suite run.</p>"
+          },
+          {
+            "url": "https://github.com/python-poetry/tomlkit/pull/631#pullrequestreview-5809220201",
+            "body": "",
+            "user": {
+              "login": "frostming",
+              "name": "frostming",
+              "email": null,
+              "avatar_url": "https://avatars.githubusercontent.com/u/16336606?u=a7b978637f9d4058fe4008bc50c9af8969311720&v=4",
+              "id": 16336606
+            },
+            "id": 5809220201,
+            "pull_request_review_id": null,
+            "in_reply_to_id": null,
+            "created_at": "2026-11-07T01:32:59Z",
+            "updated_at": null,
+            "review": "APPROVED",
+            "side": null,
+            "line": null,
+            "start_line": null,
+            "path": null,
+            "body_html": ""
+          }
+        ],
+        "created_at": "2026-10-03T11:54:59Z",
+        "updated_at": "2026-11-07T01:36:59Z",
+        "closed_at": "2026-11-07T01:36:59Z",
+        "merged_at": "2026-11-07T01:36:59Z",
+        "commits": 1,
+        "changed_files": 2,
+        "additions": 76,
+        "deletions": 1,
+        "display_url": "https://github.com/python-poetry/tomlkit/pull/631",
+        "display_title": "Fix array-of-tables assignment serialization and list storage"
+      },
+      "url": "https://github.com/python-poetry/tomlkit/pull/631",
+      "title": "Fix array-of-tables assignment serialization and list storage",
+      "diff": "@@ -2,6 +2,7 @@\n \n import copy\n import ctypes\n+import json\n import math\n import pickle\n import sys\n@@ -179,6 +180,75 @@ def test_aot_set_item() -> None:\n     assert d[0][1] == \"C\"\n \n \n+@pytest.mark.parametrize(\n+    (\"index\", \"replacement\", \"expected\"),\n+    [\n+        (slice(0, 1), [{\"x\": 4}, {\"x\": 5}], [4, 5, 2, 3]),\n+        (slice(1, 1), [{\"x\": 4}], [1, 4, 2, 3]),\n+        (slice(-1, None), [{\"x\": 4}], [1, 2, 4]),\n+        (slice(None, None, 2), [{\"x\": 4}, {\"x\": 5}], [4, 2, 5]),\n+        (slice(None, None, -2), [{\"x\": 4}, {\"x\": 5}], [5, 2, 4]),\n+        (slice(1, 2), [], [1, 3]),\n+        (slice(1, 1), [], [1, 2, 3]),\n+    ],\n+)\n+def test_aot_slice_assignment_renders_tables(\n+    index: slice, replacement: list[dict[str, int]], expected: list[int]\n+) -> None:\n+    doc = parse(\"[[a]]\\nx = 1\\n[[a]]\\nx = 2\\n[[a]]\\nx = 3\\n\")\n+    a = doc[\"a\"]\n+    a[index] = replacement\n+    expected_tables = [{\"x\": value} for value in expected]\n+    assert a.unwrap() == expected_tables\n+    assert a == expected_tables\n+    assert json.loads(json.dumps(doc)) == {\"a\": expected_tables}\n+    assert all(isinstance(table, Table) for table in a)\n+    assert parse(doc.as_string()).unwrap() == doc.unwrap()\n+\n+\n+def test_aot_slice_assignment_accepts_tables() -> None:\n+    doc = parse(\"[[a]]\\nx = 1\\n[[a]]\\nx = 2\\n\")\n+    replacement = item({\"x\": 3})\n+    doc[\"a\"][:1] = [replacement]\n+    assert doc[\"a\"][0] is replacement\n+    assert parse(doc.as_string()).unwrap() == {\"a\": [{\"x\": 3}, {\"x\": 2}]}\n+\n+\n+def test_aot_slice_assignment_invalid_length_does_not_mutate() -> None:\n+    source = \"[[a]]\\nx = 1\\n[[a]]\\nx = 2\\n[[a]]\\nx = 3\\n\"\n+    doc = parse(source)\n+    with pytest.raises(ValueError, match=\"extended slice\"):\n+        doc[\"a\"][::2] = [{\"x\": 4}]\n+    assert doc.as_string() == source\n+    assert doc.unwrap() == {\"a\": [{\"x\": 1}, {\"x\": 2}, {\"x\": 3}]}\n+\n+\n+def test_aot_slice_assignment_empty() -> None:\n+    doc = parse(\"[[a]]\\nx = 1\\n\")\n+    doc[\"a\"][:] = []\n+    assert len(doc[\"a\"]) == 0\n+    assert doc[\"a\"].unwrap() == []\n+    assert doc[\"a\"] == []\n+    assert json.loads(json.dumps(doc)) == {\"a\": []}\n+\n+\n+def test_aot_integer_assignment_updates_list_storage() -> None:\n+    doc = parse(\"[[a]]\\nx = 1\\n[[a]]\\nx = 2\\n\")\n+    doc[\"a\"][0] = {\"x\": 3}\n+    assert doc[\"a\"] == [{\"x\": 3}, {\"x\": 2}]\n+    assert json.loads(json.dumps(doc)) == doc.unwrap()\n+    assert parse(doc.as_string()).unwrap() == doc.unwrap()\n+\n+\n+def test_aot_delete_after_slice_insertion() -> None:\n+    doc = parse(\"[[a]]\\nx = 1\\n\")\n+    doc[\"a\"][1:1] = [{\"x\": 2}]\n+    del doc[\"a\"][1]\n+    assert doc[\"a\"] == [{\"x\": 1}]\n+    assert json.loads(json.dumps(doc)) == doc.unwrap()\n+    assert parse(doc.as_string()).unwrap() == doc.unwrap()\n+\n+\n def test_time_unwrap() -> None:\n     t = time(3, 8, 14)\n     elementary_test(item(t), time)\n@@ -2335,7 +2335,12 @@ def __getitem__(self, key: int | slice) -> Table | list[Table]:\n         return self._body[key]\n \n     def __setitem__(self, key: slice | int, value: Any) -> None:  # type: ignore[override]\n-        self._body[key] = item(value, _parent=self)\n+        if isinstance(key, slice):\n+            value = [item(v, _parent=self) for v in value]\n+        else:\n+            value = item(value, _parent=self)\n+        self._body[key] = value\n+        list.__setitem__(self, key, value)\n \n     def __delitem__(self, key: slice | int) -> None:  # type: ignore[override]\n         del self._body[key]",
+      "comments": [
+        {
+          "url": "https://github.com/python-poetry/tomlkit/pull/631#pullrequestreview-5509298411",
+          "body": "I ran 80 slice-assignment cases against a Python list model, including negative bounds, insertion, empty replacements, positive/negative extended slices and both dictionary and Table replacements. AoT.unwrap(), inherited list equality and json.dumps(doc) agreed after each valid mutation. Nonempty serialized TOML also decoded to the expected tables with stdlib tomllib.\n\nI then deleted an item after each nonempty assignment to check that the two stores stayed synchronized. Invalid extended-slice lengths raised ValueError without changing the original document bytes. Completely empty AoTs were checked through their list/JSON representations rather than assuming an empty AoT has a TOML representation.\n\nI used Python 3.12.14 against commit 79031bb37260. These were focused checks, not a full-suite run.",
+          "user": {
+            "login": "Wkhanex",
+            "name": "Wkhanex",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/97769615?v=4",
+            "id": 97769615
+          },
+          "id": 5509298411,
+          "pull_request_review_id": null,
+          "in_reply_to_id": null,
+          "created_at": "2026-10-13T20:06:33Z",
+          "updated_at": null,
+          "review": "COMMENTED",
+          "side": null,
+          "line": null,
+          "start_line": null,
+          "path": null,
+          "body_html": "<p dir=\"auto\">I ran 80 slice-assignment cases against a Python list model, including negative bounds, insertion, empty replacements, positive/negative extended slices and both dictionary and Table replacements. AoT.unwrap(), inherited list equality and json.dumps(doc) agreed after each valid mutation. Nonempty serialized TOML also decoded to the expected tables with stdlib tomllib.</p>\n<p dir=\"auto\">I then deleted an item after each nonempty assignment to check that the two stores stayed synchronized. Invalid extended-slice lengths raised ValueError without changing the original document bytes. Completely empty AoTs were checked through their list/JSON representations rather than assuming an empty AoT has a TOML representation.</p>\n<p dir=\"auto\">I used Python 3.12.14 against commit <a class=\"commit-link\" data-hovercard-type=\"commit\" data-hovercard-url=\"https://github.com/python-poetry/tomlkit/commit/79031bb37260f851f9489bf3f0d9bd48557c8601/hovercard\" href=\"https://github.com/python-poetry/tomlkit/commit/79031bb37260f851f9489bf3f0d9bd48557c8601\"><tt>79031bb</tt></a>. These were focused checks, not a full-suite run.</p>"
+        },
+        {
+          "url": "https://github.com/python-poetry/tomlkit/pull/631#pullrequestreview-5809220201",
+          "body": "",
+          "user": {
+            "login": "frostming",
+            "name": "frostming",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/16336606?u=a7b978637f9d4058fe4008bc50c9af8969311720&v=4",
+            "id": 16336606
+          },
+          "id": 5809220201,
+          "pull_request_review_id": null,
+          "in_reply_to_id": null,
+          "created_at": "2026-11-07T01:32:59Z",
+          "updated_at": null,
+          "review": "APPROVED",
+          "side": null,
+          "line": null,
+          "start_line": null,
+          "path": null,
+          "body_html": ""
+        }
+      ],
+      "display_url": "https://github.com/python-poetry/tomlkit/pull/631",
+      "display_title": "Fix array-of-tables assignment serialization and list storage"
+    },
+    "isError": false
+  }
+}

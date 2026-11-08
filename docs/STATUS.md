@@ -1,5 +1,15 @@
 # Current research status
 
+November 8 UTC: the renewed practical-tool goal remains active. A separate
+[optional-tool transfer allocation](../experiments/dependency_memory/native_tool_transfer/PROTOCOL.md)
+freezes ordinary native tools, the existing reader, and cost/quality bundle
+variants before new intake. Eight unused fixes across five repositories now
+qualify for a frozen 64-identity allocation: all 16 final native/helper
+preflights and 18 runner/audit checks pass. No coding episode has been admitted.
+The [design note](../research/NATIVE_TOOL_TRANSFER_DESIGN_2026-11-08.md) explains
+the ordinary-tool control, voluntary adoption and isolated quality-term contrast.
+C79 remains a candidate result and does not complete the broader objective.
+
 November 7: the [complete-root source-bundle comparison](../research/DECISION_TOOLS_FINDINGS_2026-11-07.md)
 finishes all 32 native identities. Bundle passes **15/16** trusted repair suites
 versus reader **13/16**, with **2.08% more reported tokens** and **4.46% less agent

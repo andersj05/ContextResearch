@@ -1,0 +1,607 @@
+{
+  "id": "b7--r2--reader--read1--root0",
+  "task_id": "b7",
+  "root": "tomlkit/container.py:Container._validate_out_of_order_table@265",
+  "disposition": "view",
+  "response_bytes": 11867,
+  "related_methods": 9,
+  "methods_without_direct_call": 9,
+  "verified_source_lines": 50,
+  "truncated": true,
+  "packet": {
+    "version": "shared-state-v1",
+    "command": "state_map",
+    "snapshot_sha256": "7c0362d0c653b288069bb8453e6161885cb32bf585971cdc645f8e9ba8d9b98a",
+    "index": {
+      "python_files": 28,
+      "symbols": 876,
+      "source_bytes": 352807,
+      "seconds": 1.142799,
+      "enumeration": "filesystem defaults (Git ignore rules unavailable)",
+      "limit_hit": false,
+      "skipped_count": 0,
+      "skipped": []
+    },
+    "scope": "Direct instance-field references within one lexical class. No alias, subclass, inheritance, descriptor, concurrency or runtime reachability proof. Mutation names are heuristic candidates. Exact access lines are not complete method bodies.",
+    "items": [
+      {
+        "field": "_map",
+        "symbol": {
+          "id": "tomlkit/container.py:Container.__init__@112",
+          "path": "tomlkit/container.py",
+          "name": "Container.__init__",
+          "lines": [
+            112,
+            125
+          ],
+          "signature": "def __init__(self, parsed: bool=False)",
+          "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+          "warnings": []
+        },
+        "accesses": [
+          {
+            "field": "_map",
+            "kind": "assign",
+            "line": 113,
+            "operation": null,
+            "text": "        self._map: dict[Key, int | tuple[int, ...]] = {}\n"
+          }
+        ],
+        "omitted_accesses": 0,
+        "relationship": "same_class_direct_field_reference_candidate",
+        "warnings": []
+      },
+      {
+        "field": "_map",
+        "symbol": {
+          "id": "tomlkit/container.py:Container.unwrap@131",
+          "path": "tomlkit/container.py",
+          "name": "Container.unwrap",
+          "lines": [
+            131,
+            153
+          ],
+          "signature": "def unwrap(self)",
+          "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+          "warnings": []
+        },
+        "accesses": [
+          {
+            "field": "_map",
+            "kind": "read",
+            "line": 144,
+            "operation": null,
+            "text": "            self._map.items(),\n"
+          },
+          {
+            "field": "_map",
+            "kind": "receiver_call_unresolved",
+            "line": 144,
+            "operation": "items",
+            "text": "            self._map.items(),\n"
+          }
+        ],
+        "omitted_accesses": 0,
+        "relationship": "same_class_direct_field_reference_candidate",
+        "warnings": []
+      },
+      {
+        "field": "_map",
+        "symbol": {
+          "id": "tomlkit/container.py:Container.append@299",
+          "path": "tomlkit/container.py",
+          "name": "Container.append",
+          "lines": [
+            299,
+            492
+          ],
+          "signature": "def append(self, key: Key | str | None, item: Any, validate: bool=True)",
+          "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+          "warnings": []
+        },
+        "accesses": [
+          {
+            "field": "_map",
+            "kind": "read",
+            "line": 336,
+            "operation": null,
+            "text": "            current_idx = self._map[key]\n"
+          }
+        ],
+        "omitted_accesses": 0,
+        "relationship": "same_class_direct_field_reference_candidate",
+        "warnings": [
+          "field_alias_or_escape_unresolved"
+        ]
+      },
+      {
+        "field": "_map",
+        "symbol": {
+          "id": "tomlkit/container.py:Container._raw_append@530",
+          "path": "tomlkit/container.py",
+          "name": "Container._raw_append",
+          "lines": [
+            530,
+            550
+          ],
+          "signature": "def _raw_append(self, key: Key | None, item: Item)",
+          "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+          "warnings": []
+        },
+        "accesses": [
+          {
+            "field": "_map",
+            "kind": "read",
+            "line": 531,
+            "operation": null,
+            "text": "        if key is not None and key in self._map:\n"
+          },
+          {
+            "field": "_map",
+            "kind": "read",
+            "line": 532,
+            "operation": null,
+            "text": "            current_idx = self._map[key]\n"
+          },
+          {
+            "field": "_map",
+            "kind": "contained_state_write_candidate",
+            "line": 540,
+            "operation": null,
+            "text": "            self._map[key] = (*current_idx, len(self._body))\n"
+          },
+          {
+            "field": "_map",
+            "kind": "read",
+            "line": 540,
+            "operation": null,
+            "text": "            self._map[key] = (*current_idx, len(self._body))\n"
+          },
+          {
+            "field": "_map",
+            "kind": "contained_state_write_candidate",
+            "line": 543,
+            "operation": null,
+            "text": "            self._map[key] = len(self._body)\n"
+          },
+          {
+            "field": "_map",
+            "kind": "read",
+            "line": 543,
+            "operation": null,
+            "text": "            self._map[key] = len(self._body)\n"
+          }
+        ],
+        "omitted_accesses": 0,
+        "relationship": "same_class_direct_field_reference_candidate",
+        "warnings": [
+          "field_alias_or_escape_unresolved"
+        ]
+      },
+      {
+        "field": "_map",
+        "symbol": {
+          "id": "tomlkit/container.py:Container._remove_at@552",
+          "path": "tomlkit/container.py",
+          "name": "Container._remove_at",
+          "lines": [
+            552,
+            570
+          ],
+          "signature": "def _remove_at(self, idx: int)",
+          "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+          "warnings": []
+        },
+        "accesses": [
+          {
+            "field": "_map",
+            "kind": "read",
+            "line": 555,
+            "operation": null,
+            "text": "        index = self._map.get(key)\n"
+          },
+          {
+            "field": "_map",
+            "kind": "receiver_call_unresolved",
+            "line": 555,
+            "operation": "get",
+            "text": "        index = self._map.get(key)\n"
+          },
+          {
+            "field": "_map",
+            "kind": "contained_state_write_candidate",
+            "line": 565,
+            "operation": null,
+            "text": "                self._map[key] = index_list.pop()\n"
+          },
+          {
+            "field": "_map",
+            "kind": "read",
+            "line": 565,
+            "operation": null,
+            "text": "                self._map[key] = index_list.pop()\n"
+          },
+          {
+            "field": "_map",
+            "kind": "contained_state_write_candidate",
+            "line": 567,
+            "operation": null,
+            "text": "                self._map[key] = tuple(index_list)\n"
+          },
+          {
+            "field": "_map",
+            "kind": "read",
+            "line": 567,
+            "operation": null,
+            "text": "                self._map[key] = tuple(index_list)\n"
+          },
+          {
+            "field": "_map",
+            "kind": "mutation_call_candidate",
+            "line": 570,
+            "operation": "pop",
+            "text": "            self._map.pop(key)\n"
+          },
+          {
+            "field": "_map",
+            "kind": "read",
+            "line": 570,
+            "operation": null,
+            "text": "            self._map.pop(key)\n"
+          }
+        ],
+        "omitted_accesses": 0,
+        "relationship": "same_class_direct_field_reference_candidate",
+        "warnings": []
+      },
+      {
+        "field": "_map",
+        "symbol": {
+          "id": "tomlkit/container.py:Container.remove@572",
+          "path": "tomlkit/container.py",
+          "name": "Container.remove",
+          "lines": [
+            572,
+            590
+          ],
+          "signature": "def remove(self, key: Key | str)",
+          "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+          "warnings": []
+        },
+        "accesses": [
+          {
+            "field": "_map",
+            "kind": "mutation_call_candidate",
+            "line": 577,
+            "operation": "pop",
+            "text": "        idx = self._map.pop(key, None)\n"
+          },
+          {
+            "field": "_map",
+            "kind": "read",
+            "line": 577,
+            "operation": null,
+            "text": "        idx = self._map.pop(key, None)\n"
+          }
+        ],
+        "omitted_accesses": 0,
+        "relationship": "same_class_direct_field_reference_candidate",
+        "warnings": []
+      },
+      {
+        "field": "_map",
+        "symbol": {
+          "id": "tomlkit/container.py:Container._insert_after@592",
+          "path": "tomlkit/container.py",
+          "name": "Container._insert_after",
+          "lines": [
+            592,
+            637
+          ],
+          "signature": "def _insert_after(self, key: Key | str, other_key: Key | str, item: Any)",
+          "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+          "warnings": []
+        },
+        "accesses": [
+          {
+            "field": "_map",
+            "kind": "read",
+            "line": 609,
+            "operation": null,
+            "text": "        idx = self._map[key]\n"
+          },
+          {
+            "field": "_map",
+            "kind": "read",
+            "line": 618,
+            "operation": null,
+            "text": "        for k, v in self._map.items():\n"
+          },
+          {
+            "field": "_map",
+            "kind": "receiver_call_unresolved",
+            "line": 618,
+            "operation": "items",
+            "text": "        for k, v in self._map.items():\n"
+          },
+          {
+            "field": "_map",
+            "kind": "contained_state_write_candidate",
+            "line": 627,
+            "operation": null,
+            "text": "                self._map[k] = tuple(new_indices)\n"
+          },
+          {
+            "field": "_map",
+            "kind": "read",
+            "line": 627,
+            "operation": null,
+            "text": "                self._map[k] = tuple(new_indices)\n"
+          },
+          {
+            "field": "_map",
+            "kind": "contained_state_write_candidate",
+            "line": 629,
+            "operation": null,
+            "text": "                self._map[k] = v + 1\n"
+          },
+          {
+            "field": "_map",
+            "kind": "read",
+            "line": 629,
+            "operation": null,
+            "text": "                self._map[k] = v + 1\n"
+          },
+          {
+            "field": "_map",
+            "kind": "contained_state_write_candidate",
+            "line": 631,
+            "operation": null,
+            "text": "        self._map[other_key] = idx + 1\n"
+          }
+        ],
+        "omitted_accesses": 1,
+        "relationship": "same_class_direct_field_reference_candidate",
+        "warnings": []
+      },
+      {
+        "field": "_map",
+        "symbol": {
+          "id": "tomlkit/container.py:Container._insert_at@639",
+          "path": "tomlkit/container.py",
+          "name": "Container._insert_at",
+          "lines": [
+            639,
+            684
+          ],
+          "signature": "def _insert_at(self, idx: int, key: Key | str, item: Any)",
+          "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+          "warnings": []
+        },
+        "accesses": [
+          {
+            "field": "_map",
+            "kind": "read",
+            "line": 659,
+            "operation": null,
+            "text": "        for k, v in self._map.items():\n"
+          },
+          {
+            "field": "_map",
+            "kind": "receiver_call_unresolved",
+            "line": 659,
+            "operation": "items",
+            "text": "        for k, v in self._map.items():\n"
+          },
+          {
+            "field": "_map",
+            "kind": "contained_state_write_candidate",
+            "line": 668,
+            "operation": null,
+            "text": "                self._map[k] = tuple(new_indices)\n"
+          },
+          {
+            "field": "_map",
+            "kind": "read",
+            "line": 668,
+            "operation": null,
+            "text": "                self._map[k] = tuple(new_indices)\n"
+          },
+          {
+            "field": "_map",
+            "kind": "contained_state_write_candidate",
+            "line": 670,
+            "operation": null,
+            "text": "                self._map[k] = v + 1\n"
+          },
+          {
+            "field": "_map",
+            "kind": "read",
+            "line": 670,
+            "operation": null,
+            "text": "                self._map[k] = v + 1\n"
+          },
+          {
+            "field": "_map",
+            "kind": "read",
+            "line": 672,
+            "operation": null,
+            "text": "        if key in self._map:\n"
+          },
+          {
+            "field": "_map",
+            "kind": "read",
+            "line": 673,
+            "operation": null,
+            "text": "            current_idx = self._map[key]\n"
+          }
+        ],
+        "omitted_accesses": 4,
+        "relationship": "same_class_direct_field_reference_candidate",
+        "warnings": [
+          "field_alias_or_escape_unresolved"
+        ]
+      },
+      {
+        "field": "_map",
+        "symbol": {
+          "id": "tomlkit/container.py:Container.item@686",
+          "path": "tomlkit/container.py",
+          "name": "Container.item",
+          "lines": [
+            686,
+            701
+          ],
+          "signature": "def item(self, key: Key | str)",
+          "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+          "warnings": []
+        },
+        "accesses": [
+          {
+            "field": "_map",
+            "kind": "read",
+            "line": 691,
+            "operation": null,
+            "text": "        idx = self._map.get(key)\n"
+          },
+          {
+            "field": "_map",
+            "kind": "receiver_call_unresolved",
+            "line": 691,
+            "operation": "get",
+            "text": "        idx = self._map.get(key)\n"
+          }
+        ],
+        "omitted_accesses": 0,
+        "relationship": "same_class_direct_field_reference_candidate",
+        "warnings": []
+      }
+    ],
+    "omitted_items": 26,
+    "target": {
+      "id": "tomlkit/container.py:Container._validate_out_of_order_table@265",
+      "path": "tomlkit/container.py",
+      "name": "Container._validate_out_of_order_table",
+      "lines": [
+        265,
+        297
+      ],
+      "signature": "def _validate_out_of_order_table(self, key: Key | None=None)",
+      "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+      "warnings": []
+    },
+    "owner": {
+      "id": "tomlkit/container.py:Container@105",
+      "signature": "class Container(_CustomDict)",
+      "bases": [
+        "_CustomDict"
+      ]
+    },
+    "target_accesses": [
+      {
+        "field": "_out_of_order_keys",
+        "kind": "read",
+        "line": 267,
+        "operation": null,
+        "text": "            for k in list(self._out_of_order_keys):\n"
+      },
+      {
+        "field": "_map",
+        "kind": "read",
+        "line": 271,
+        "operation": null,
+        "text": "        if key not in self._map:\n"
+      },
+      {
+        "field": "_map",
+        "kind": "read",
+        "line": 273,
+        "operation": null,
+        "text": "        current_idx = self._map[key]\n"
+      },
+      {
+        "field": "_parsed",
+        "kind": "read",
+        "line": 276,
+        "operation": null,
+        "text": "        if self._parsed:\n"
+      },
+      {
+        "field": "_validation_cache",
+        "kind": "read",
+        "line": 283,
+        "operation": null,
+        "text": "            validated, temp = self._validation_cache.get(key, (0, None))\n"
+      },
+      {
+        "field": "_validation_cache",
+        "kind": "receiver_call_unresolved",
+        "line": 283,
+        "operation": "get",
+        "text": "            validated, temp = self._validation_cache.get(key, (0, None))\n"
+      },
+      {
+        "field": "_validation_cache",
+        "kind": "mutation_call_candidate",
+        "line": 293,
+        "operation": "pop",
+        "text": "                self._validation_cache.pop(key, None)\n"
+      },
+      {
+        "field": "_validation_cache",
+        "kind": "read",
+        "line": 293,
+        "operation": null,
+        "text": "                self._validation_cache.pop(key, None)\n"
+      },
+      {
+        "field": "_validation_cache",
+        "kind": "contained_state_write_candidate",
+        "line": 295,
+        "operation": null,
+        "text": "            self._validation_cache[key] = (len(current_idx), temp)\n"
+      },
+      {
+        "field": "_validation_cache",
+        "kind": "read",
+        "line": 295,
+        "operation": null,
+        "text": "            self._validation_cache[key] = (len(current_idx), temp)\n"
+      }
+    ],
+    "omitted_target_accesses": 0,
+    "inherited_operations": [
+      {
+        "line": 287,
+        "expression": "OutOfOrderTableProxy.validate",
+        "text": "                temp = OutOfOrderTableProxy.validate(\n",
+        "status": "unresolved_base_or_external_operation"
+      },
+      {
+        "line": 297,
+        "expression": "OutOfOrderTableProxy.validate",
+        "text": "        OutOfOrderTableProxy.validate(self, current_idx)\n",
+        "status": "unresolved_base_or_external_operation"
+      }
+    ],
+    "omitted_inherited_operations": 0,
+    "warnings": [
+      "field_alias_or_escape_unresolved"
+    ],
+    "fields": [
+      "_map",
+      "_out_of_order_keys",
+      "_parsed",
+      "_validation_cache"
+    ],
+    "omitted_fields": 0,
+    "total_relationships": 35,
+    "offset": 0,
+    "next_offset": 9,
+    "follow_up": "Read the exact symbol with the ordinary source reader for its full definition. Re-run this view after edits; source hashes identify the revision.",
+    "budget_bytes": 12000,
+    "response_bytes": 11867,
+    "truncated": true
+  },
+  "seconds": 0.033727800007909536
+}

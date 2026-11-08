@@ -1,0 +1,239 @@
+{
+  "args": {
+    "repo_full_name": "agronholm/typeguard",
+    "pr_number": 565
+  },
+  "response": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "pull_request": {
+        "url": "https://github.com/agronholm/typeguard/pull/565",
+        "number": 565,
+        "state": "closed",
+        "merged": true,
+        "mergeable": false,
+        "draft": false,
+        "body": "## Summary\n\nThe empty-tuple annotation `tuple[()]` is silently erased to bare `tuple` by the AST transformer, so the **import hook** and **`@typechecked`** (which share the transformer) wrongly accept *any* tuple for a `tuple[()]` parameter. `check_type` — which does not go through the transformer — correctly rejects it. Two of typeguard's three checking paths disagree with the third, and the third is the correct one.\n\n```python\nfrom typeguard import typechecked, check_type\n\ncheck_type((1,), tuple[()])          # correctly raises \"tuple is not an empty tuple\"\n\n@typechecked\ndef f(x: tuple[()]): ...\nf((1,))                              # BUG: accepted (should raise); same via install_import_hook\n```\n\n| path | before | after |\n|---|---|---|\n| `check_type` | reject (correct) | reject |\n| `@typechecked` (source annotation) | **accept — wrong** | reject |\n| import hook | **accept — wrong** | reject |\n\n## Root cause\n\n`src/typeguard/_transformer.py`, `AnnotationTransformer.visit_Subscript`:\n\n```python\n# If all items in the subscript were Any, erase the subscript entirely\nif all(item is None for item in items):\n    return node.value\n```\n\nFor `tuple[()]` the AST slice is `Tuple(elts=[])`, so `items == []` and `all([])` is vacuously `True` — the transformer rewrites `tuple[()]` to `tuple`, dropping the constraint. (The instrumented source confirms it: the annotation is emitted as `{'x': (x, tuple)}` with the `[()]` gone.) typeguard's checker itself has explicit empty-tuple support (`_checkers.py`, \"is not an empty tuple\"), so the intended verdict is unambiguous.\n\n## Fix\n\nGuard the erasure so it only fires for a *non-empty* all-`Any` subscript:\n\n```python\n# If all items in the subscript were Any, erase the subscript entirely\n# (but not for an empty subscript like tuple[()], which is meaningful)\nif items and all(item is None for item in items):\n    return node.value\n```\n\nGenuine all-`Any` erasure (e.g. `dict[Any, Any]`) is unchanged.\n\n## Verification\n\n- New `test_empty_tuple` / `test_empty_tuple_fail` in `tests/test_instrumentation.py` run under **both** the `typechecked` and `importhook` parametrizations. On the unfixed tree `test_empty_tuple_fail` fails for both (a non-empty tuple is wrongly accepted); with the fix all 4 pass.\n- `test_transformer.py test_instrumentation.py test_checkers.py test_typechecked.py`: **495 passed, 7 skipped, 9 xfailed**, no failures. Full `tests/`: 523 passed (the only 2 failures are `tests/mypy/` `FileNotFoundError: 'mypy'` — mypy not installed in my env, unrelated).\n- Changelog entry added in `docs/versionhistory.rst`.\n\n---\n\n*This PR was authored by an AI coding agent (Claude Code) running on this account: the AI found the bug, ran the repro, wrote the tests, and wrote this description. The human account holder reviews every change and is accountable for it. The verification above is real and re-runnable from the diff. If this isn't the kind of contribution you want, say so and I'll close it.*\n",
+        "title": "Do not erase a meaningful empty tuple[()] subscript in the transformer",
+        "base": "master",
+        "base_sha": "dd7fa67076c4dd7faaac5f7610ea743435ace858",
+        "head": "empty-tuple-erasure",
+        "head_sha": "dcb5e104ca0ae4004a923aff1dfdd671731fdddf",
+        "head_repo_id": 1306069532,
+        "head_repo_full_name": "chuenchen309/typeguard",
+        "merge_commit_sha": "a319de1d03bd9df95b34609f7d09f8f6d14c9147",
+        "user": {
+          "login": "chuenchen309",
+          "name": "chuenchen309",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/48723787?v=4",
+          "id": 48723787
+        },
+        "requested_reviewers": null,
+        "requested_team_reviewers": null,
+        "diff": "@@ -24,6 +24,10 @@ This library adheres to\n   would not match if an ``==`` equal ``int`` came first (``Literal[1, True]`` rejected\n   ``True``, but ``Literal[True, 1]`` accepted it)\n   (`#566 <https://github.com/agronholm/typeguard/pull/566>`_; PR by @uttam12331)\n+- Fixed the import hook/instrumenter erasing the subscript of an empty tuple annotation\n+  (``tuple[()]``) down to a bare ``tuple``, causing any tuple (including non-empty ones)\n+  to pass the check\n+  (`#565 <https://github.com/agronholm/typeguard/pull/565>`_; PR by @chuenchen309)\n - Dropped support for Python 3.9\n \n **4.5.2** (2026-05-14)\n@@ -431,7 +431,8 @@ def visit_Subscript(self, node: Subscript) -> Any:\n                     return None\n \n                 # If all items in the subscript were Any, erase the subscript entirely\n-                if all(item is None for item in items):\n+                # (but not for an empty subscript like tuple[()], which is meaningful)\n+                if items and all(item is None for item in items):\n                     return node.value\n \n                 for index, item in enumerate(items):\n@@ -205,6 +205,11 @@ def builtin_generic_collections(x: \"list[set[int]]\") -> Any:\n     return x\n \n \n+@typechecked\n+def empty_tuple(x: \"tuple[()]\") -> Any:\n+    return x\n+\n+\n @typechecked\n def paramspec_function(func: P, args: P.args, kwargs: P.kwargs) -> None:\n     pass\n@@ -239,6 +239,16 @@ def test_builtin_generic_collections(dummymodule):\n     )\n \n \n+def test_empty_tuple(dummymodule):\n+    assert dummymodule.empty_tuple(()) == ()\n+\n+\n+def test_empty_tuple_fail(dummymodule):\n+    pytest.raises(TypeCheckError, dummymodule.empty_tuple, (1,)).match(\n+        r'argument \"x\" \\(tuple\\) is not an empty tuple'\n+    )\n+\n+\n def test_paramspec(dummymodule):\n     def foo(a: int, b: str, *, c: bytes) -> None:\n         pass",
+        "comments": [
+          {
+            "url": "https://github.com/agronholm/typeguard/pull/565#issuecomment-5017780305",
+            "body": "\n[![Coverage Status](https://coveralls.io/builds/80758567/badge)](https://coveralls.io/builds/80758567)\n\ncoverage: 94.652%. remained the same — **chuenchen309:empty-tuple-erasure** into **agronholm:master**\n",
+            "user": {
+              "login": "coveralls",
+              "name": "coveralls",
+              "email": null,
+              "avatar_url": "https://avatars.githubusercontent.com/u/2354108?v=4",
+              "id": 2354108
+            },
+            "id": 5017780305,
+            "pull_request_review_id": null,
+            "in_reply_to_id": null,
+            "created_at": "2026-07-19T23:28:32Z",
+            "updated_at": "2026-07-23T19:31:18Z",
+            "review": null,
+            "side": null,
+            "line": null,
+            "start_line": null,
+            "path": null,
+            "body_html": "<p dir=\"auto\"><a href=\"https://coveralls.io/builds/80758567\" rel=\"nofollow\"><img src=\"https://camo.githubusercontent.com/442f6745e75cabe88444eb3ab64f873e135ce072f40ec7a737c30f64aaf4ff6d/68747470733a2f2f636f766572616c6c732e696f2f6275696c64732f38303735383536372f6261646765\" alt=\"Coverage Status\" data-canonical-src=\"https://coveralls.io/builds/80758567/badge\" style=\"max-width: 100%;\"></a></p>\n<p dir=\"auto\">coverage: 94.652%. remained the same — <strong>chuenchen309:empty-tuple-erasure</strong> into <strong>agronholm:master</strong></p>"
+          },
+          {
+            "url": "https://github.com/agronholm/typeguard/pull/565#discussion_r3615902913",
+            "body": "The changelog entry is missing the required pull request link.",
+            "user": {
+              "login": "agronholm",
+              "name": "agronholm",
+              "email": null,
+              "avatar_url": "https://avatars.githubusercontent.com/u/130003?v=4",
+              "id": 130003
+            },
+            "id": 3615902913,
+            "pull_request_review_id": 4736919489,
+            "in_reply_to_id": null,
+            "created_at": "2026-07-20T16:37:40Z",
+            "updated_at": "2026-07-20T16:37:40Z",
+            "review": null,
+            "side": "RIGHT",
+            "line": 29,
+            "start_line": null,
+            "path": "docs/versionhistory.rst",
+            "body_html": "<p dir=\"auto\">The changelog entry is missing the required pull request link.</p>"
+          },
+          {
+            "url": "https://github.com/agronholm/typeguard/pull/565#pullrequestreview-4736919489",
+            "body": "",
+            "user": {
+              "login": "agronholm",
+              "name": "agronholm",
+              "email": null,
+              "avatar_url": "https://avatars.githubusercontent.com/u/130003?v=4",
+              "id": 130003
+            },
+            "id": 4736919489,
+            "pull_request_review_id": null,
+            "in_reply_to_id": null,
+            "created_at": "2026-07-20T16:37:40Z",
+            "updated_at": null,
+            "review": "COMMENTED",
+            "side": null,
+            "line": null,
+            "start_line": null,
+            "path": null,
+            "body_html": ""
+          },
+          {
+            "url": "https://github.com/agronholm/typeguard/pull/565#pullrequestreview-4767959677",
+            "body": "LGTM!",
+            "user": {
+              "login": "agronholm",
+              "name": "agronholm",
+              "email": null,
+              "avatar_url": "https://avatars.githubusercontent.com/u/130003?v=4",
+              "id": 130003
+            },
+            "id": 4767959677,
+            "pull_request_review_id": null,
+            "in_reply_to_id": null,
+            "created_at": "2026-07-23T20:32:36Z",
+            "updated_at": null,
+            "review": "APPROVED",
+            "side": null,
+            "line": null,
+            "start_line": null,
+            "path": null,
+            "body_html": "<p dir=\"auto\">LGTM!</p>"
+          }
+        ],
+        "created_at": "2026-07-19T23:26:22Z",
+        "updated_at": "2026-07-23T20:32:59Z",
+        "closed_at": "2026-07-23T20:32:59Z",
+        "merged_at": "2026-07-23T20:32:59Z",
+        "commits": 3,
+        "changed_files": 4,
+        "additions": 21,
+        "deletions": 1,
+        "display_url": "https://github.com/agronholm/typeguard/pull/565",
+        "display_title": "Do not erase a meaningful empty tuple[()] subscript in the transformer"
+      },
+      "url": "https://github.com/agronholm/typeguard/pull/565",
+      "title": "Do not erase a meaningful empty tuple[()] subscript in the transformer",
+      "diff": "@@ -24,6 +24,10 @@ This library adheres to\n   would not match if an ``==`` equal ``int`` came first (``Literal[1, True]`` rejected\n   ``True``, but ``Literal[True, 1]`` accepted it)\n   (`#566 <https://github.com/agronholm/typeguard/pull/566>`_; PR by @uttam12331)\n+- Fixed the import hook/instrumenter erasing the subscript of an empty tuple annotation\n+  (``tuple[()]``) down to a bare ``tuple``, causing any tuple (including non-empty ones)\n+  to pass the check\n+  (`#565 <https://github.com/agronholm/typeguard/pull/565>`_; PR by @chuenchen309)\n - Dropped support for Python 3.9\n \n **4.5.2** (2026-05-14)\n@@ -431,7 +431,8 @@ def visit_Subscript(self, node: Subscript) -> Any:\n                     return None\n \n                 # If all items in the subscript were Any, erase the subscript entirely\n-                if all(item is None for item in items):\n+                # (but not for an empty subscript like tuple[()], which is meaningful)\n+                if items and all(item is None for item in items):\n                     return node.value\n \n                 for index, item in enumerate(items):\n@@ -205,6 +205,11 @@ def builtin_generic_collections(x: \"list[set[int]]\") -> Any:\n     return x\n \n \n+@typechecked\n+def empty_tuple(x: \"tuple[()]\") -> Any:\n+    return x\n+\n+\n @typechecked\n def paramspec_function(func: P, args: P.args, kwargs: P.kwargs) -> None:\n     pass\n@@ -239,6 +239,16 @@ def test_builtin_generic_collections(dummymodule):\n     )\n \n \n+def test_empty_tuple(dummymodule):\n+    assert dummymodule.empty_tuple(()) == ()\n+\n+\n+def test_empty_tuple_fail(dummymodule):\n+    pytest.raises(TypeCheckError, dummymodule.empty_tuple, (1,)).match(\n+        r'argument \"x\" \\(tuple\\) is not an empty tuple'\n+    )\n+\n+\n def test_paramspec(dummymodule):\n     def foo(a: int, b: str, *, c: bytes) -> None:\n         pass",
+      "comments": [
+        {
+          "url": "https://github.com/agronholm/typeguard/pull/565#issuecomment-5017780305",
+          "body": "\n[![Coverage Status](https://coveralls.io/builds/80758567/badge)](https://coveralls.io/builds/80758567)\n\ncoverage: 94.652%. remained the same — **chuenchen309:empty-tuple-erasure** into **agronholm:master**\n",
+          "user": {
+            "login": "coveralls",
+            "name": "coveralls",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/2354108?v=4",
+            "id": 2354108
+          },
+          "id": 5017780305,
+          "pull_request_review_id": null,
+          "in_reply_to_id": null,
+          "created_at": "2026-07-19T23:28:32Z",
+          "updated_at": "2026-07-23T19:31:18Z",
+          "review": null,
+          "side": null,
+          "line": null,
+          "start_line": null,
+          "path": null,
+          "body_html": "<p dir=\"auto\"><a href=\"https://coveralls.io/builds/80758567\" rel=\"nofollow\"><img src=\"https://camo.githubusercontent.com/442f6745e75cabe88444eb3ab64f873e135ce072f40ec7a737c30f64aaf4ff6d/68747470733a2f2f636f766572616c6c732e696f2f6275696c64732f38303735383536372f6261646765\" alt=\"Coverage Status\" data-canonical-src=\"https://coveralls.io/builds/80758567/badge\" style=\"max-width: 100%;\"></a></p>\n<p dir=\"auto\">coverage: 94.652%. remained the same — <strong>chuenchen309:empty-tuple-erasure</strong> into <strong>agronholm:master</strong></p>"
+        },
+        {
+          "url": "https://github.com/agronholm/typeguard/pull/565#discussion_r3615902913",
+          "body": "The changelog entry is missing the required pull request link.",
+          "user": {
+            "login": "agronholm",
+            "name": "agronholm",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/130003?v=4",
+            "id": 130003
+          },
+          "id": 3615902913,
+          "pull_request_review_id": 4736919489,
+          "in_reply_to_id": null,
+          "created_at": "2026-07-20T16:37:40Z",
+          "updated_at": "2026-07-20T16:37:40Z",
+          "review": null,
+          "side": "RIGHT",
+          "line": 29,
+          "start_line": null,
+          "path": "docs/versionhistory.rst",
+          "body_html": "<p dir=\"auto\">The changelog entry is missing the required pull request link.</p>"
+        },
+        {
+          "url": "https://github.com/agronholm/typeguard/pull/565#pullrequestreview-4736919489",
+          "body": "",
+          "user": {
+            "login": "agronholm",
+            "name": "agronholm",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/130003?v=4",
+            "id": 130003
+          },
+          "id": 4736919489,
+          "pull_request_review_id": null,
+          "in_reply_to_id": null,
+          "created_at": "2026-07-20T16:37:40Z",
+          "updated_at": null,
+          "review": "COMMENTED",
+          "side": null,
+          "line": null,
+          "start_line": null,
+          "path": null,
+          "body_html": ""
+        },
+        {
+          "url": "https://github.com/agronholm/typeguard/pull/565#pullrequestreview-4767959677",
+          "body": "LGTM!",
+          "user": {
+            "login": "agronholm",
+            "name": "agronholm",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/130003?v=4",
+            "id": 130003
+          },
+          "id": 4767959677,
+          "pull_request_review_id": null,
+          "in_reply_to_id": null,
+          "created_at": "2026-07-23T20:32:36Z",
+          "updated_at": null,
+          "review": "APPROVED",
+          "side": null,
+          "line": null,
+          "start_line": null,
+          "path": null,
+          "body_html": "<p dir=\"auto\">LGTM!</p>"
+        }
+      ],
+      "display_url": "https://github.com/agronholm/typeguard/pull/565",
+      "display_title": "Do not erase a meaningful empty tuple[()] subscript in the transformer"
+    },
+    "isError": false
+  }
+}

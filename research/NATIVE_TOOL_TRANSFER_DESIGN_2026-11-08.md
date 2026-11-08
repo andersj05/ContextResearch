@@ -1,0 +1,143 @@
+# From a promising helper comparison to a practical tool test
+
+November 8 UTC, 2026. Research design and bounded literature reading. The
+[four-arm transfer allocation](../experiments/dependency_memory/native_tool_transfer/PROTOCOL.md)
+is frozen after qualification; it has no native coding results yet. C79 remains a
+selected development result against a prescribed-use reader.
+
+The useful claim would be that a tool helps an agent finish real repairs with
+better quality or lower complete cost than its ordinary tools. Giving the
+agent a more sophisticated menu is not sufficient evidence. We need to measure
+whether it uses that menu, whether the returned evidence changes the repair,
+and whether the resulting benefit pays for reading and choosing the tool.
+
+## What information is actually new?
+
+When both agents can read the same repository, our static reader does not
+create new facts about that repository. Its potential contribution is reducing
+the work required to locate, combine and interpret facts. The relevant resource
+constraints include model attention, serial tool calls, source interpretation,
+indexing and testing. A lossless or more informative response need not be easier
+for a bounded agent to use.
+
+An elementary observation makes the distinction precise. If an ideal policy
+can ignore a newly available tool, and merely offering it has zero overhead,
+the old policy remains feasible: the optimal attainable cost cannot increase.
+This does **not** say the policy implemented by a particular model improves.
+Additional instructions, choice errors, misleading rankings and tool latency
+can all make its measured performance worse. The experiment studies that
+implemented behavior, including voluntary nonuse.
+
+## Decision loss, uncertainty and the controller
+
+The [existing theoretical note](DECISION_THEORY_FOR_CODEBASE_TOOLS_2026-11-06.md)
+uses expected decision loss plus observation cost. A query has value when its
+possible answers improve the eventual repair decision enough to pay for it.
+Entropy reduction about an irrelevant property need not have that value.
+Complementary observations can require a joint query or lookahead. These are
+established decision-theoretic ideas, not novelty claims for our tools.
+
+The current source bundle approximates this ideal with source length,
+estimated later reading and an uncovered-evidence score. That score is not a
+calibrated probability or expected repair loss. We therefore freeze the same
+view menu and remove only its evidence penalty in the cost arm. If quality
+differs, that comparison can inform the penalty's practical value under this
+allocation. It cannot validate the heuristic as a general Bayesian model.
+
+The analysis also avoids hiding preferences in one arbitrary scalar. It reports
+repair quality, tokens and time separately. As a sensitivity diagnostic, let
+`delta_tokens` be treatment minus baseline tokens and `delta_failures` the same
+difference in failed episodes. The treatment is preferred under the illustrative
+token-valued loss exactly when
+
+```text
+delta_tokens + lambda * delta_failures <= 0, with lambda >= 0.
+```
+
+The implementation reports the corresponding interval for lambda. This is
+arithmetic on measured outcomes, not an estimate of the real cost of a defect.
+Unmeasured human review, severity, maintenance and deployment failures remain
+outside this experiment.
+
+## What would justify a learned objective?
+
+[Callaway et al., version 3](https://arxiv.org/abs/1711.06892v3), Sections 2-3,
+learns a compact approximation to computation value from decision-relevant
+information features and cost. Its model separates deciding from acquiring
+evidence and includes a stop action. This is a useful precedent for replacing
+our hand-set penalty with calibrated selection. Its assumptions about beliefs,
+utilities and observation transitions do not automatically hold for a coding
+model; we have not reproduced its experiments or transferred its guarantees.
+
+Our next calibration experiment would require outcomes under alternative views
+at comparable decision states. Final successful trajectories alone cannot tell
+us whether an omitted view would have helped. A prospective design should assign
+views before continuation, preserve the same task/source state, charge all
+selection overhead and evaluate full repairs. It should split by repository or
+task family before fitting weights and keep evaluation tasks out of fitting.
+This is an unperformed design, not additional evidence from the 64-run study.
+
+The target would be **expected reduction in eventual repair loss per acquisition
+cost**, with stopping or an ordinary read retained as explicit alternatives.
+Reduction in uncertainty is useful only to the extent it predicts a better
+decision. For example, a detailed account of unrelated logging can be highly
+informative and still fail to distinguish two competing serialization fixes.
+Conversely, two short observations of shared storage can jointly distinguish
+the repairs even when each is insufficient alone. This motivates candidate
+bundles and the separate shared-state view without claiming optimality.
+
+Recoverable source also differs from information already in the current context.
+The static tool adds no new repository fact relative to the complete checkout,
+but it can reveal an unknown fact to the agent cheaply. A decision model must
+therefore condition on the declared observation history and access costs, not
+silently assume the agent has already read and understood every source file.
+Opaque provider state is still an unmeasured part of the implemented agent;
+our returned-range ledger is not a complete record of what the model knows.
+
+## Existing evidence changes the research question
+
+[SWE-agent, version 3](https://arxiv.org/html/2405.15793v3), Sections 4-5.1,
+already studies agent interfaces against a shell baseline and ablates search,
+editing and source-view sizes. Its iterative search variant performs worse
+than its no-search variant. The lesson for our design is that a plausible
+extra operation can induce costly behavior. Those historical models and
+interfaces do not establish gains against this study's native baseline.
+
+[Agentless, version 2](https://arxiv.org/html/2407.01489v2), Sections 3.1,
+3.3 and 5.2, combines staged localization, source skeletons, patch candidates
+and testing. It separately examines representation and validation choices.
+Its generated reproduction tests are filtered by actual execution, yet its
+test-quality analysis still finds limitations. This supports treating our
+regression witness as evidence about a test, not a correctness oracle.
+
+These bounded readings establish prior art for tool interfaces, structured
+source representations and executed reproduction tests. We have not reproduced
+their results, audited their complete implementations or established priority
+for our combination. Current leaderboard or product superiority is not claimed.
+
+## The next measurements
+
+The frozen allocation has eight new tasks and two trajectories per arm:
+ordinary native tools, optional existing reader, optional cost-only bundle,
+and optional bundle with the evidence penalty. It separates three questions:
+
+1. Does optional tool availability improve the whole episode over ordinary tools?
+2. Does the complete-root interface improve over the existing reader?
+3. Within the new interface, does the quality term improve over cost selection?
+
+The first is the primary question. The frozen named contrasts include both
+helper controls against native, and bundle against cost. Comparing bundle
+against reader is an explicitly secondary descriptive inspection; it must not
+replace the primary contrast after seeing outcomes. Nonusers remain in their
+assigned arm. All failures count, and missing usage prevents a gain claim.
+
+The separate tool-development candidate is a **shared-state view**: show methods
+that read or modify the same instance fields, plus references to inherited
+storage operations. Call graphs alone can miss these relationships. This is a
+hypothesis motivated by the earlier TOMLKit state-consistency repairs, not by
+new native outcomes. Its [implemented prototype](../experiments/dependency_memory/shared_state/README.md)
+passes ten authored checks. Applying it to all 42 earlier C79 requested roots
+returns 30 supported views; 25 expose candidate methods absent from direct call
+links. Independent archive inspection verifies 699 returned lines. These are
+offline exposure and fidelity observations, not repair gains. It is excluded
+from the frozen transfer allocation and needs its own subsequent efficacy test.

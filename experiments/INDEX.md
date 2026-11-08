@@ -125,10 +125,11 @@ this catalog; see [scope and maintenance](README.md).
 
 ## Prepared studies and unperformed evaluations
 
-[Read all 4 summaries](summaries/planned-studies.md).
+[Read all 5 summaries](summaries/planned-studies.md).
 
 | Study | Evidence date | Status |
 |---|---|---|
+| [Optional source tools against an ordinary native tool baseline](summaries/planned-studies.md#native-tool-transfer) | 2026-11-08 | prepared |
 | [Luna rollback experiment design and review](summaries/planned-studies.md#rollback-pilot) | 2026-10-08 | prepared |
 | [Prospective workflow method v1](summaries/planned-studies.md#prospective-method) | 2026-10-01 | prepared |
 | [Observed-workflow evaluation packet](summaries/planned-studies.md#workflow-evaluation-plan) | 2026-09-29 | prepared |
@@ -136,10 +137,11 @@ this catalog; see [scope and maintenance](README.md).
 
 ## Shared infrastructure and verification records
 
-[Read all 5 summaries](summaries/infrastructure.md).
+[Read all 6 summaries](summaries/infrastructure.md).
 
 | Study | Evidence date | Status |
 |---|---|---|
+| [Shared instance-state views for code navigation](summaries/infrastructure.md#shared-state-development) | 2026-11-08 | offline-complete |
 | [Paired regression-witness tool development](summaries/infrastructure.md#repair-witness-development) | 2026-11-07 | offline-complete |
 | [Decision-sensitive source bundles and diagnostic planning](summaries/infrastructure.md#decision-tools-development) | 2026-11-06 | checkpoint |
 | [Five Python code navigation prototypes](summaries/infrastructure.md#code-navigation-prototypes) | 2026-11-05 | offline-complete |

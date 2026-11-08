@@ -1,0 +1,371 @@
+{
+  "args": {
+    "repo_full_name": "python-poetry/tomlkit",
+    "pr_number": 705
+  },
+  "response": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "pull_request": {
+        "url": "https://github.com/python-poetry/tomlkit/pull/705",
+        "number": 705,
+        "state": "closed",
+        "merged": true,
+        "mergeable": false,
+        "draft": false,
+        "body": "## Summary\n\nThe comment-writing APIs currently accept control characters that TOML forbids. For example, copying ANSI-colored log text into a comment emits ESC into the document; both `tomlkit.parse()` and Python's `tomllib.loads()` then reject the saved output:\n\n```python\nimport tomlkit\n\ndoc = tomlkit.document()\ndoc.add(tomlkit.comment(\"copied \\x1b[31mlog text\"))\ntomlkit.parse(doc.as_string())  # InvalidControlChar\n```\n\nValidate comment characters before changing an item or array. `comment()`, `Item.comment()`, and `Array.add_line(comment=...)` now raise `ValueError` for forbidden controls. Tabs and Unicode text remain valid, and standalone multiline comments retain LF/CRLF endings. Bare carriage returns in the input are rejected. This follows the [TOML comment rules](https://toml.io/en/v1.1.0#comment).\n\nThe tests cover every forbidden ASCII control other than the separately handled line endings, all three public entry points, preservation of existing data after rejection, and valid Unicode/line-ending controls. On unmodified master, 93 of the new cases fail and 3 pass.\n\nValidation on Windows / CPython 3.13.5:\n- `python -m pytest -q tests`: 1,421 passed, including the initialized `toml-test` corpus.\n- Pinned pre-commit hooks on all four changed files: passed.\n- `git diff --check`: passed.\n- `mypy tomlkit tests/test_api.py` with mypy 1.19.1 reports the same 7 existing errors on this patch and an unchanged checkout of `55d0768`; no new diagnostics.\n\n## Duplicate Check\n\n- [x] I searched the open PRs and found none that already fixes this issue.\n- Searched open and closed issues/PRs for comment controls, invalid comments, NUL, bare carriage returns, and `validate_comment`, and inspected the open PR list. #511 adds multiline comment rendering; this patch validates the characters passed to the comment-writing APIs.\n\n## Agent Drafting Metadata\n\n- Agent: OpenAI Codex\n- Model: GPT-6\n- Notes: AI assistance was used for investigation, implementation, tests, and this description under the account owner's authorization. All reported local checks were executed.\r\n",
+        "title": "Reject forbidden control characters in generated comments",
+        "base": "master",
+        "base_sha": "55d07680cabf023885d511d2bf2000963e4e3dc7",
+        "head": "fix/reject-invalid-comment-controls",
+        "head_sha": "7e0016217ea2dbc369fc721acfd8ace52a899a99",
+        "head_repo_id": 1448753904,
+        "head_repo_full_name": "Jinyong-Li/tomlkit",
+        "merge_commit_sha": "669d4d625168998312f733a34bcb93d870a39d5a",
+        "user": {
+          "login": "Jinyong-Li",
+          "name": "Jinyong-Li",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/209943074?v=4",
+          "id": 209943074
+        },
+        "requested_reviewers": null,
+        "requested_team_reviewers": null,
+        "diff": "@@ -292,6 +292,54 @@ def test_comment_multiline_is_valid_toml() -> None:\n     assert parse(rendered).as_string() == rendered\n \n \n+@pytest.mark.parametrize(\n+    \"character\", [chr(code) for code in range(32) if code not in (9, 10, 13)] + [\"\\x7f\"]\n+)\n+@pytest.mark.parametrize(\"kind\", [\"standalone\", \"item\", \"array\"])\n+def test_comments_reject_control_characters(character: str, kind: str) -> None:\n+    doc = parse(\"value = 1 # original\\nvalues = [1]\\n\")\n+    original = doc.as_string()\n+    text = f\"before{character}after\"\n+\n+    with pytest.raises(ValueError, match=\"Comment cannot contain\"):\n+        if kind == \"standalone\":\n+            doc.add(tomlkit.comment(text))\n+        elif kind == \"item\":\n+            doc[\"value\"].comment(text)\n+        else:\n+            doc[\"values\"].add_line(2, comment=text)\n+\n+    assert doc.as_string() == original\n+    assert doc.unwrap() == {\"value\": 1, \"values\": [1]}\n+\n+\n+@pytest.mark.parametrize(\"text\", [\"before\\rafter\", \"before\\r\", \"before\\r\\r\\nafter\"])\n+def test_comment_rejects_bare_carriage_return(text: str) -> None:\n+    with pytest.raises(ValueError, match=\"Comment cannot contain\"):\n+        tomlkit.comment(text)\n+\n+\n+@pytest.mark.parametrize(\"newline\", [\"\\n\", \"\\r\\n\"])\n+def test_comment_preserves_valid_line_endings(newline: str) -> None:\n+    doc = tomlkit.document()\n+    doc.add(tomlkit.comment(f\"one{newline}two{newline}\"))\n+    rendered = f\"# one{newline}# two{newline}#\\n\"\n+    assert doc.as_string() == rendered\n+    assert parse(rendered).as_string() == rendered\n+\n+\n+def test_comment_apis_preserve_tabs_and_unicode() -> None:\n+    text = \"tab\\tunicode \\u00e9 \\u0085 \\u2028\"\n+    doc = parse(\"value = 1\\nvalues = []\\n\")\n+    doc.add(tomlkit.comment(text))\n+    doc[\"value\"].comment(text)\n+    doc[\"values\"].add_line(2, comment=text)\n+    rendered = doc.as_string()\n+    assert rendered.count(text) == 3\n+    assert parse(rendered).as_string() == rendered\n+    assert parse(rendered).unwrap() == {\"value\": 1, \"values\": [2]}\n+\n+\n def test_array() -> None:\n     a = tomlkit.array()\n \n@@ -123,6 +123,15 @@ def parse_rfc3339(string: str) -> datetime | date | time:\n _basic_escapes = CONTROL_CHARS | {'\"', \"\\\\\"}\n \n \n+def validate_comment(comment: str, *, multiline: bool = False) -> None:\n+    \"\"\"Reject forbidden controls, optionally allowing LF and CRLF line endings.\"\"\"\n+    if not multiline and (\"\\n\" in comment or \"\\r\" in comment):\n+        raise ValueError(\"Comment cannot contain line breaks\")\n+    for char in comment.replace(\"\\r\\n\", \"\\n\"):\n+        if char in CONTROL_CHARS and char not in \"\\t\\n\":\n+            raise ValueError(f\"Comment cannot contain control character {char!r}\")\n+\n+\n def _unicode_escape(seq: str) -> str:\n     return \"\".join(f\"\\\\u{ord(c):04x}\" for c in seq)\n \n@@ -12,6 +12,7 @@\n from typing import TypeVar\n \n from tomlkit._utils import parse_rfc3339\n+from tomlkit._utils import validate_comment\n from tomlkit.container import Container\n from tomlkit.exceptions import UnexpectedCharError\n from tomlkit.items import CUSTOM_ENCODERS\n@@ -349,6 +350,7 @@ def comment(string: str) -> Comment:\n     A multiline string produces one ``#``-prefixed line per line so that the\n     result is still valid TOML.\n     \"\"\"\n+    validate_comment(string, multiline=True)\n     lines = string.split(\"\\n\")\n     rendered = \"\\n\".join(f\"# {line}\" if line else \"#\" for line in lines)\n     return Comment(Trivia(comment_ws=\"  \", comment=rendered))\n@@ -31,6 +31,7 @@\n from tomlkit._types import _CustomList\n from tomlkit._utils import CONTROL_CHARS\n from tomlkit._utils import escape_string\n+from tomlkit._utils import validate_comment\n from tomlkit.exceptions import ConvertError\n from tomlkit.exceptions import InvalidStringError\n \n@@ -575,8 +576,7 @@ def unwrap(self) -> Any:\n \n     def comment(self, comment: str) -> Item:\n         \"\"\"Attach a comment to this item\"\"\"\n-        if \"\\n\" in comment or \"\\r\" in comment:\n-            raise ValueError(\"Comment cannot contain line breaks\")\n+        validate_comment(comment)\n         if not comment.strip().startswith(\"#\"):\n             comment = \"# \" + comment\n \n@@ -1618,8 +1618,8 @@ def add_line(\n             4, 5, 6,\n         ]\n         \"\"\"\n-        if comment and (\"\\n\" in comment or \"\\r\" in comment):\n-            raise ValueError(\"Comment cannot contain line breaks\")\n+        if comment:\n+            validate_comment(comment)\n         new_values: list[Item] = []\n         first_indent = f\"\\n{indent}\" if newline else indent\n         if first_indent:",
+        "comments": [
+          {
+            "url": "https://github.com/python-poetry/tomlkit/pull/705#issuecomment-6695768218",
+            "body": "<!-- ai-guard -->\n<!-- ai-guard:attestation {\"login\":\"Jinyong-Li\",\"sha\":\"769982d89bf066c0407d238f87e7609faf9bb7e4\",\"statement\":\"I have read and understood all agent-written code in this PR. / 我已阅读并理解此 PR 中 Agent 编写的全部代码。\",\"at\":\"2026-11-06T21:22:48.884Z\"} -->\n✅ **Human Attestation:** @Jinyong-Li attested this PR at commit `769982d` (2026-11-06T21:22:48.884Z).\n\n> I have read and understood all agent-written code in this PR. / 我已阅读并理解此 PR 中 Agent 编写的全部代码。\n\nLater pushes to this PR stay attested. [Attestation page](https://ai-guard.frostming.workers.dev/attest/python-poetry/tomlkit/705)",
+            "user": {
+              "login": "human-attestation[bot]",
+              "name": "human-attestation[bot]",
+              "email": null,
+              "avatar_url": "https://avatars.githubusercontent.com/in/5607869?v=4",
+              "id": 352319294
+            },
+            "id": 6695768218,
+            "pull_request_review_id": null,
+            "in_reply_to_id": null,
+            "created_at": "2026-11-06T21:14:36Z",
+            "updated_at": "2026-11-06T21:22:49Z",
+            "review": null,
+            "side": null,
+            "line": null,
+            "start_line": null,
+            "path": null,
+            "body_html": "\n\n<p dir=\"auto\">✅ <strong>Human Attestation:</strong> <a class=\"user-mention notranslate\" data-hovercard-type=\"user\" data-hovercard-url=\"/users/Jinyong-Li/hovercard\" data-octo-click=\"hovercard-link-click\" data-octo-dimensions=\"link_type:self\" href=\"https://github.com/Jinyong-Li\">@Jinyong-Li</a> attested this PR at commit <code class=\"notranslate\">769982d</code> (2026-11-06T21:22:48.884Z).</p>\n<blockquote>\n<p dir=\"auto\">I have read and understood all agent-written code in this PR. / 我已阅读并理解此 PR 中 Agent 编写的全部代码。</p>\n</blockquote>\n<p dir=\"auto\">Later pushes to this PR stay attested. <a href=\"https://ai-guard.frostming.workers.dev/attest/python-poetry/tomlkit/705\" rel=\"nofollow\">Attestation page</a></p>"
+          },
+          {
+            "url": "https://github.com/python-poetry/tomlkit/pull/705#pullrequestreview-5807070588",
+            "body": "Copilot was unable to review this pull request because the user who requested the review has insufficient remaining quota. Try requesting a review at a lower effort level.\n\nAn organization owner can choose the repository organization as the billing source for reviews requested by members with a paid Copilot license. [Learn about Copilot code review billing](https://docs.github.com/en/copilot/concepts/agents/code-review#code-review-usage).",
+            "user": {
+              "login": "copilot-pull-request-reviewer[bot]",
+              "name": "copilot-pull-request-reviewer[bot]",
+              "email": null,
+              "avatar_url": "https://avatars.githubusercontent.com/in/946600?v=4",
+              "id": 175728472
+            },
+            "id": 5807070588,
+            "pull_request_review_id": null,
+            "in_reply_to_id": null,
+            "created_at": "2026-11-06T21:14:42Z",
+            "updated_at": null,
+            "review": "COMMENTED",
+            "side": null,
+            "line": null,
+            "start_line": null,
+            "path": null,
+            "body_html": "<p dir=\"auto\">Copilot was unable to review this pull request because the user who requested the review has insufficient remaining quota. Try requesting a review at a lower effort level.</p>\n<p dir=\"auto\">An organization owner can choose the repository organization as the billing source for reviews requested by members with a paid Copilot license. <a href=\"https://docs.github.com/en/copilot/concepts/agents/code-review#code-review-usage\">Learn about Copilot code review billing</a>.</p>"
+          },
+          {
+            "url": "https://github.com/python-poetry/tomlkit/pull/705#pullrequestreview-5808604473",
+            "body": "",
+            "user": {
+              "login": "frostming",
+              "name": "frostming",
+              "email": null,
+              "avatar_url": "https://avatars.githubusercontent.com/u/16336606?u=a7b978637f9d4058fe4008bc50c9af8969311720&v=4",
+              "id": 16336606
+            },
+            "id": 5808604473,
+            "pull_request_review_id": null,
+            "in_reply_to_id": null,
+            "created_at": "2026-11-06T23:53:57Z",
+            "updated_at": null,
+            "review": "COMMENTED",
+            "side": null,
+            "line": null,
+            "start_line": null,
+            "path": null,
+            "body_html": ""
+          },
+          {
+            "url": "https://github.com/python-poetry/tomlkit/pull/705#discussion_r4498861900",
+            "body": "Why not move these two lines into the validation function as well?",
+            "user": {
+              "login": "frostming",
+              "name": "frostming",
+              "email": null,
+              "avatar_url": "https://avatars.githubusercontent.com/u/16336606?v=4",
+              "id": 16336606
+            },
+            "id": 4498861900,
+            "pull_request_review_id": 5808604473,
+            "in_reply_to_id": null,
+            "created_at": "2026-11-06T23:53:58Z",
+            "updated_at": "2026-11-06T23:53:58Z",
+            "review": null,
+            "side": "RIGHT",
+            "line": null,
+            "start_line": null,
+            "path": "tomlkit/items.py",
+            "body_html": "<p dir=\"auto\">Why not move these two lines into the validation function as well?</p>"
+          },
+          {
+            "url": "https://github.com/python-poetry/tomlkit/pull/705#discussion_r4498933137",
+            "body": " Thanks for the suggestion! I‘ve moved those checks into validate_comment().",
+            "user": {
+              "login": "Jinyong-Li",
+              "name": "Jinyong-Li",
+              "email": null,
+              "avatar_url": "https://avatars.githubusercontent.com/u/209943074?v=4",
+              "id": 209943074
+            },
+            "id": 4498933137,
+            "pull_request_review_id": 5808690192,
+            "in_reply_to_id": 4498861900,
+            "created_at": "2026-11-07T00:05:04Z",
+            "updated_at": "2026-11-07T00:09:21Z",
+            "review": null,
+            "side": "RIGHT",
+            "line": null,
+            "start_line": null,
+            "path": "tomlkit/items.py",
+            "body_html": "<p dir=\"auto\">Thanks for the suggestion! I‘ve moved those checks into validate_comment().</p>"
+          },
+          {
+            "url": "https://github.com/python-poetry/tomlkit/pull/705#pullrequestreview-5808690192",
+            "body": "",
+            "user": {
+              "login": "Jinyong-Li",
+              "name": "Jinyong-Li",
+              "email": null,
+              "avatar_url": "https://avatars.githubusercontent.com/u/209943074?u=39b745e751b9dd3ccdd48a48da8e507fcdd66188&v=4",
+              "id": 209943074
+            },
+            "id": 5808690192,
+            "pull_request_review_id": null,
+            "in_reply_to_id": null,
+            "created_at": "2026-11-07T00:05:05Z",
+            "updated_at": null,
+            "review": "COMMENTED",
+            "side": null,
+            "line": null,
+            "start_line": null,
+            "path": null,
+            "body_html": ""
+          },
+          {
+            "url": "https://github.com/python-poetry/tomlkit/pull/705#pullrequestreview-5808771089",
+            "body": "",
+            "user": {
+              "login": "frostming",
+              "name": "frostming",
+              "email": null,
+              "avatar_url": "https://avatars.githubusercontent.com/u/16336606?u=a7b978637f9d4058fe4008bc50c9af8969311720&v=4",
+              "id": 16336606
+            },
+            "id": 5808771089,
+            "pull_request_review_id": null,
+            "in_reply_to_id": null,
+            "created_at": "2026-11-07T00:15:56Z",
+            "updated_at": null,
+            "review": "APPROVED",
+            "side": null,
+            "line": null,
+            "start_line": null,
+            "path": null,
+            "body_html": ""
+          }
+        ],
+        "created_at": "2026-11-06T21:14:32Z",
+        "updated_at": "2026-11-07T00:16:07Z",
+        "closed_at": "2026-11-07T00:16:07Z",
+        "merged_at": "2026-11-07T00:16:07Z",
+        "commits": 2,
+        "changed_files": 4,
+        "additions": 63,
+        "deletions": 4,
+        "display_url": "https://github.com/python-poetry/tomlkit/pull/705",
+        "display_title": "Reject forbidden control characters in generated comments"
+      },
+      "url": "https://github.com/python-poetry/tomlkit/pull/705",
+      "title": "Reject forbidden control characters in generated comments",
+      "diff": "@@ -292,6 +292,54 @@ def test_comment_multiline_is_valid_toml() -> None:\n     assert parse(rendered).as_string() == rendered\n \n \n+@pytest.mark.parametrize(\n+    \"character\", [chr(code) for code in range(32) if code not in (9, 10, 13)] + [\"\\x7f\"]\n+)\n+@pytest.mark.parametrize(\"kind\", [\"standalone\", \"item\", \"array\"])\n+def test_comments_reject_control_characters(character: str, kind: str) -> None:\n+    doc = parse(\"value = 1 # original\\nvalues = [1]\\n\")\n+    original = doc.as_string()\n+    text = f\"before{character}after\"\n+\n+    with pytest.raises(ValueError, match=\"Comment cannot contain\"):\n+        if kind == \"standalone\":\n+            doc.add(tomlkit.comment(text))\n+        elif kind == \"item\":\n+            doc[\"value\"].comment(text)\n+        else:\n+            doc[\"values\"].add_line(2, comment=text)\n+\n+    assert doc.as_string() == original\n+    assert doc.unwrap() == {\"value\": 1, \"values\": [1]}\n+\n+\n+@pytest.mark.parametrize(\"text\", [\"before\\rafter\", \"before\\r\", \"before\\r\\r\\nafter\"])\n+def test_comment_rejects_bare_carriage_return(text: str) -> None:\n+    with pytest.raises(ValueError, match=\"Comment cannot contain\"):\n+        tomlkit.comment(text)\n+\n+\n+@pytest.mark.parametrize(\"newline\", [\"\\n\", \"\\r\\n\"])\n+def test_comment_preserves_valid_line_endings(newline: str) -> None:\n+    doc = tomlkit.document()\n+    doc.add(tomlkit.comment(f\"one{newline}two{newline}\"))\n+    rendered = f\"# one{newline}# two{newline}#\\n\"\n+    assert doc.as_string() == rendered\n+    assert parse(rendered).as_string() == rendered\n+\n+\n+def test_comment_apis_preserve_tabs_and_unicode() -> None:\n+    text = \"tab\\tunicode \\u00e9 \\u0085 \\u2028\"\n+    doc = parse(\"value = 1\\nvalues = []\\n\")\n+    doc.add(tomlkit.comment(text))\n+    doc[\"value\"].comment(text)\n+    doc[\"values\"].add_line(2, comment=text)\n+    rendered = doc.as_string()\n+    assert rendered.count(text) == 3\n+    assert parse(rendered).as_string() == rendered\n+    assert parse(rendered).unwrap() == {\"value\": 1, \"values\": [2]}\n+\n+\n def test_array() -> None:\n     a = tomlkit.array()\n \n@@ -123,6 +123,15 @@ def parse_rfc3339(string: str) -> datetime | date | time:\n _basic_escapes = CONTROL_CHARS | {'\"', \"\\\\\"}\n \n \n+def validate_comment(comment: str, *, multiline: bool = False) -> None:\n+    \"\"\"Reject forbidden controls, optionally allowing LF and CRLF line endings.\"\"\"\n+    if not multiline and (\"\\n\" in comment or \"\\r\" in comment):\n+        raise ValueError(\"Comment cannot contain line breaks\")\n+    for char in comment.replace(\"\\r\\n\", \"\\n\"):\n+        if char in CONTROL_CHARS and char not in \"\\t\\n\":\n+            raise ValueError(f\"Comment cannot contain control character {char!r}\")\n+\n+\n def _unicode_escape(seq: str) -> str:\n     return \"\".join(f\"\\\\u{ord(c):04x}\" for c in seq)\n \n@@ -12,6 +12,7 @@\n from typing import TypeVar\n \n from tomlkit._utils import parse_rfc3339\n+from tomlkit._utils import validate_comment\n from tomlkit.container import Container\n from tomlkit.exceptions import UnexpectedCharError\n from tomlkit.items import CUSTOM_ENCODERS\n@@ -349,6 +350,7 @@ def comment(string: str) -> Comment:\n     A multiline string produces one ``#``-prefixed line per line so that the\n     result is still valid TOML.\n     \"\"\"\n+    validate_comment(string, multiline=True)\n     lines = string.split(\"\\n\")\n     rendered = \"\\n\".join(f\"# {line}\" if line else \"#\" for line in lines)\n     return Comment(Trivia(comment_ws=\"  \", comment=rendered))\n@@ -31,6 +31,7 @@\n from tomlkit._types import _CustomList\n from tomlkit._utils import CONTROL_CHARS\n from tomlkit._utils import escape_string\n+from tomlkit._utils import validate_comment\n from tomlkit.exceptions import ConvertError\n from tomlkit.exceptions import InvalidStringError\n \n@@ -575,8 +576,7 @@ def unwrap(self) -> Any:\n \n     def comment(self, comment: str) -> Item:\n         \"\"\"Attach a comment to this item\"\"\"\n-        if \"\\n\" in comment or \"\\r\" in comment:\n-            raise ValueError(\"Comment cannot contain line breaks\")\n+        validate_comment(comment)\n         if not comment.strip().startswith(\"#\"):\n             comment = \"# \" + comment\n \n@@ -1618,8 +1618,8 @@ def add_line(\n             4, 5, 6,\n         ]\n         \"\"\"\n-        if comment and (\"\\n\" in comment or \"\\r\" in comment):\n-            raise ValueError(\"Comment cannot contain line breaks\")\n+        if comment:\n+            validate_comment(comment)\n         new_values: list[Item] = []\n         first_indent = f\"\\n{indent}\" if newline else indent\n         if first_indent:",
+      "comments": [
+        {
+          "url": "https://github.com/python-poetry/tomlkit/pull/705#issuecomment-6695768218",
+          "body": "<!-- ai-guard -->\n<!-- ai-guard:attestation {\"login\":\"Jinyong-Li\",\"sha\":\"769982d89bf066c0407d238f87e7609faf9bb7e4\",\"statement\":\"I have read and understood all agent-written code in this PR. / 我已阅读并理解此 PR 中 Agent 编写的全部代码。\",\"at\":\"2026-11-06T21:22:48.884Z\"} -->\n✅ **Human Attestation:** @Jinyong-Li attested this PR at commit `769982d` (2026-11-06T21:22:48.884Z).\n\n> I have read and understood all agent-written code in this PR. / 我已阅读并理解此 PR 中 Agent 编写的全部代码。\n\nLater pushes to this PR stay attested. [Attestation page](https://ai-guard.frostming.workers.dev/attest/python-poetry/tomlkit/705)",
+          "user": {
+            "login": "human-attestation[bot]",
+            "name": "human-attestation[bot]",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/in/5607869?v=4",
+            "id": 352319294
+          },
+          "id": 6695768218,
+          "pull_request_review_id": null,
+          "in_reply_to_id": null,
+          "created_at": "2026-11-06T21:14:36Z",
+          "updated_at": "2026-11-06T21:22:49Z",
+          "review": null,
+          "side": null,
+          "line": null,
+          "start_line": null,
+          "path": null,
+          "body_html": "\n\n<p dir=\"auto\">✅ <strong>Human Attestation:</strong> <a class=\"user-mention notranslate\" data-hovercard-type=\"user\" data-hovercard-url=\"/users/Jinyong-Li/hovercard\" data-octo-click=\"hovercard-link-click\" data-octo-dimensions=\"link_type:self\" href=\"https://github.com/Jinyong-Li\">@Jinyong-Li</a> attested this PR at commit <code class=\"notranslate\">769982d</code> (2026-11-06T21:22:48.884Z).</p>\n<blockquote>\n<p dir=\"auto\">I have read and understood all agent-written code in this PR. / 我已阅读并理解此 PR 中 Agent 编写的全部代码。</p>\n</blockquote>\n<p dir=\"auto\">Later pushes to this PR stay attested. <a href=\"https://ai-guard.frostming.workers.dev/attest/python-poetry/tomlkit/705\" rel=\"nofollow\">Attestation page</a></p>"
+        },
+        {
+          "url": "https://github.com/python-poetry/tomlkit/pull/705#pullrequestreview-5807070588",
+          "body": "Copilot was unable to review this pull request because the user who requested the review has insufficient remaining quota. Try requesting a review at a lower effort level.\n\nAn organization owner can choose the repository organization as the billing source for reviews requested by members with a paid Copilot license. [Learn about Copilot code review billing](https://docs.github.com/en/copilot/concepts/agents/code-review#code-review-usage).",
+          "user": {
+            "login": "copilot-pull-request-reviewer[bot]",
+            "name": "copilot-pull-request-reviewer[bot]",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/in/946600?v=4",
+            "id": 175728472
+          },
+          "id": 5807070588,
+          "pull_request_review_id": null,
+          "in_reply_to_id": null,
+          "created_at": "2026-11-06T21:14:42Z",
+          "updated_at": null,
+          "review": "COMMENTED",
+          "side": null,
+          "line": null,
+          "start_line": null,
+          "path": null,
+          "body_html": "<p dir=\"auto\">Copilot was unable to review this pull request because the user who requested the review has insufficient remaining quota. Try requesting a review at a lower effort level.</p>\n<p dir=\"auto\">An organization owner can choose the repository organization as the billing source for reviews requested by members with a paid Copilot license. <a href=\"https://docs.github.com/en/copilot/concepts/agents/code-review#code-review-usage\">Learn about Copilot code review billing</a>.</p>"
+        },
+        {
+          "url": "https://github.com/python-poetry/tomlkit/pull/705#pullrequestreview-5808604473",
+          "body": "",
+          "user": {
+            "login": "frostming",
+            "name": "frostming",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/16336606?u=a7b978637f9d4058fe4008bc50c9af8969311720&v=4",
+            "id": 16336606
+          },
+          "id": 5808604473,
+          "pull_request_review_id": null,
+          "in_reply_to_id": null,
+          "created_at": "2026-11-06T23:53:57Z",
+          "updated_at": null,
+          "review": "COMMENTED",
+          "side": null,
+          "line": null,
+          "start_line": null,
+          "path": null,
+          "body_html": ""
+        },
+        {
+          "url": "https://github.com/python-poetry/tomlkit/pull/705#discussion_r4498861900",
+          "body": "Why not move these two lines into the validation function as well?",
+          "user": {
+            "login": "frostming",
+            "name": "frostming",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/16336606?v=4",
+            "id": 16336606
+          },
+          "id": 4498861900,
+          "pull_request_review_id": 5808604473,
+          "in_reply_to_id": null,
+          "created_at": "2026-11-06T23:53:58Z",
+          "updated_at": "2026-11-06T23:53:58Z",
+          "review": null,
+          "side": "RIGHT",
+          "line": null,
+          "start_line": null,
+          "path": "tomlkit/items.py",
+          "body_html": "<p dir=\"auto\">Why not move these two lines into the validation function as well?</p>"
+        },
+        {
+          "url": "https://github.com/python-poetry/tomlkit/pull/705#discussion_r4498933137",
+          "body": " Thanks for the suggestion! I‘ve moved those checks into validate_comment().",
+          "user": {
+            "login": "Jinyong-Li",
+            "name": "Jinyong-Li",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/209943074?v=4",
+            "id": 209943074
+          },
+          "id": 4498933137,
+          "pull_request_review_id": 5808690192,
+          "in_reply_to_id": 4498861900,
+          "created_at": "2026-11-07T00:05:04Z",
+          "updated_at": "2026-11-07T00:09:21Z",
+          "review": null,
+          "side": "RIGHT",
+          "line": null,
+          "start_line": null,
+          "path": "tomlkit/items.py",
+          "body_html": "<p dir=\"auto\">Thanks for the suggestion! I‘ve moved those checks into validate_comment().</p>"
+        },
+        {
+          "url": "https://github.com/python-poetry/tomlkit/pull/705#pullrequestreview-5808690192",
+          "body": "",
+          "user": {
+            "login": "Jinyong-Li",
+            "name": "Jinyong-Li",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/209943074?u=39b745e751b9dd3ccdd48a48da8e507fcdd66188&v=4",
+            "id": 209943074
+          },
+          "id": 5808690192,
+          "pull_request_review_id": null,
+          "in_reply_to_id": null,
+          "created_at": "2026-11-07T00:05:05Z",
+          "updated_at": null,
+          "review": "COMMENTED",
+          "side": null,
+          "line": null,
+          "start_line": null,
+          "path": null,
+          "body_html": ""
+        },
+        {
+          "url": "https://github.com/python-poetry/tomlkit/pull/705#pullrequestreview-5808771089",
+          "body": "",
+          "user": {
+            "login": "frostming",
+            "name": "frostming",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/16336606?u=a7b978637f9d4058fe4008bc50c9af8969311720&v=4",
+            "id": 16336606
+          },
+          "id": 5808771089,
+          "pull_request_review_id": null,
+          "in_reply_to_id": null,
+          "created_at": "2026-11-07T00:15:56Z",
+          "updated_at": null,
+          "review": "APPROVED",
+          "side": null,
+          "line": null,
+          "start_line": null,
+          "path": null,
+          "body_html": ""
+        }
+      ],
+      "display_url": "https://github.com/python-poetry/tomlkit/pull/705",
+      "display_title": "Reject forbidden control characters in generated comments"
+    },
+    "isError": false
+  }
+}

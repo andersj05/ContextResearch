@@ -5,6 +5,10 @@ Use [current status](../docs/STATUS.md) for direction and the
 the detailed derivations, findings and interpretations those summaries cite.
 Read by topic rather than loading every dated note.
 
+The active follow-up is the [ordinary-tool transfer design](NATIVE_TOOL_TRANSFER_DESIGN_2026-11-08.md),
+with voluntary helper use and a separate quality-term ablation. Its allocation
+is in qualification and has no native outcome yet.
+
 | Topic | Entry points |
 |---|---|
 | Question and intuition | [Plain-language guide](PLAIN_LANGUAGE_GUIDE_2026-09-19.md), [formal proposal](LIVE_DEPENDENCY_RESEARCH_PROPOSAL_2026-09-16.md) |

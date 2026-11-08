@@ -2681,3 +2681,34 @@ The new witness tool also retains its first source-copy failure before any paire
 tests: Git archive changed line endings. A separate raw-blob version and frozen
 all-identity continuation preserve the original attempt and require exact bytes.
 A failure-to-pass test witness remains weaker than complete contract coverage.
+
+## November 8: continue beyond the prescribed-reader comparison
+
+The user explicitly renews the broader goal of creating and testing tools
+against ordinary harnesses and investigating their decision theory. C79 alone
+does not satisfy that goal. Freeze a separate
+[four-arm optional-tool study](../experiments/dependency_memory/native_tool_transfer/PROTOCOL.md)
+before new task intake: ordinary native tools, existing reader, cost-only
+complete-root bundle and quality-penalized bundle. No initial helper use is
+required. The bundle/native contrast is primary; the bundle/cost contrast
+holds the source menu fixed to examine the quality term. All assigned
+nonusers and failures remain in accounting. The 64-identity development
+allocation has no confirmation, deployed-harness or calibrated-loss claim.
+
+Retain the archive-link extraction failure and the initial 240-second grading
+version. Increase subsequent trusted grading headroom to 360 seconds after
+observing the first full public suite take 228 seconds; the native 600-second
+allowance stays fixed. Resolve every task and runtime issue before admission.
+Develop shared-state views separately using authored and old-task evidence;
+do not add them to this frozen comparison.
+
+## 2026-11-08: qualify source-only runtime before admission
+
+All eight selected public suites pass; augmented suites fail their original
+source and pass upstream production repairs while retaining public case IDs.
+All 16 final native/helper sandbox preflights and 18 runner/audit checks pass.
+The [runtime note](../experiments/dependency_memory/results/native_tool_transfer_2026-11-08/ENVIRONMENT.md)
+retains failed metadata, plugin-startup, root-fixture and timeout attempts and
+explicitly identifies reused unaffected checks. No model smoke allocation or
+post-outcome replacement was used. The manifest now freezes all 64 identities,
+prompts, runtime, source/test contracts, analysis and independent audit code.

@@ -1,0 +1,335 @@
+{
+  "id": "b8--r2--reader--read2--root2",
+  "task_id": "b8",
+  "root": "tomlkit/container.py:OutOfOrderTableProxy._remove_table@1299",
+  "disposition": "view",
+  "response_bytes": 6879,
+  "related_methods": 3,
+  "methods_without_direct_call": 3,
+  "verified_source_lines": 23,
+  "truncated": true,
+  "packet": {
+    "version": "shared-state-v1",
+    "command": "state_map",
+    "snapshot_sha256": "4e68751f7d91868d69ca951310478cc04266edbd0096e4619312f0d8f2ed9cdd",
+    "index": {
+      "python_files": 27,
+      "symbols": 869,
+      "source_bytes": 348279,
+      "seconds": 1.325505,
+      "enumeration": "filesystem defaults (Git ignore rules unavailable)",
+      "limit_hit": false,
+      "skipped_count": 0,
+      "skipped": []
+    },
+    "scope": "Direct instance-field references within one lexical class. No alias, subclass, inheritance, descriptor, concurrency or runtime reachability proof. Mutation names are heuristic candidates. Exact access lines are not complete method bodies.",
+    "items": [
+      {
+        "field": "_container",
+        "symbol": {
+          "id": "tomlkit/container.py:OutOfOrderTableProxy.__init__@1161",
+          "path": "tomlkit/container.py",
+          "name": "OutOfOrderTableProxy.__init__",
+          "lines": [
+            1161,
+            1185
+          ],
+          "signature": "def __init__(self, container: Container, indices: tuple[int, ...])",
+          "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+          "warnings": []
+        },
+        "accesses": [
+          {
+            "field": "_container",
+            "kind": "assign",
+            "line": 1162,
+            "operation": null,
+            "text": "        self._container = container\n"
+          },
+          {
+            "field": "_container",
+            "kind": "read",
+            "line": 1168,
+            "operation": null,
+            "text": "            _, _item = self._container._body[i]\n"
+          }
+        ],
+        "omitted_accesses": 0,
+        "relationship": "same_class_direct_field_reference_candidate",
+        "warnings": [
+          "field_alias_or_escape_unresolved"
+        ]
+      },
+      {
+        "field": "_container",
+        "symbol": {
+          "id": "tomlkit/container.py:OutOfOrderTableProxy.__setitem__@1248",
+          "path": "tomlkit/container.py",
+          "name": "OutOfOrderTableProxy.__setitem__",
+          "lines": [
+            1248,
+            1297
+          ],
+          "signature": "def __setitem__(self, key: Key | str, value: Any)",
+          "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+          "warnings": []
+        },
+        "accesses": [
+          {
+            "field": "_container",
+            "kind": "contained_state_write_candidate",
+            "line": 1293,
+            "operation": null,
+            "text": "            self._container[key] = value\n"
+          },
+          {
+            "field": "_container",
+            "kind": "read",
+            "line": 1293,
+            "operation": null,
+            "text": "            self._container[key] = value\n"
+          }
+        ],
+        "omitted_accesses": 0,
+        "relationship": "same_class_direct_field_reference_candidate",
+        "warnings": []
+      },
+      {
+        "field": "_tables",
+        "symbol": {
+          "id": "tomlkit/container.py:OutOfOrderTableProxy.__init__@1161",
+          "path": "tomlkit/container.py",
+          "name": "OutOfOrderTableProxy.__init__",
+          "lines": [
+            1161,
+            1185
+          ],
+          "signature": "def __init__(self, container: Container, indices: tuple[int, ...])",
+          "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+          "warnings": []
+        },
+        "accesses": [
+          {
+            "field": "_tables",
+            "kind": "assign",
+            "line": 1164,
+            "operation": null,
+            "text": "        self._tables: list[Table] = []\n"
+          },
+          {
+            "field": "_tables",
+            "kind": "mutation_call_candidate",
+            "line": 1171,
+            "operation": "append",
+            "text": "                self._tables.append(_item)\n"
+          },
+          {
+            "field": "_tables",
+            "kind": "read",
+            "line": 1171,
+            "operation": null,
+            "text": "                self._tables.append(_item)\n"
+          },
+          {
+            "field": "_tables",
+            "kind": "read",
+            "line": 1172,
+            "operation": null,
+            "text": "                table_idx = len(self._tables) - 1\n"
+          }
+        ],
+        "omitted_accesses": 0,
+        "relationship": "same_class_direct_field_reference_candidate",
+        "warnings": [
+          "field_alias_or_escape_unresolved"
+        ]
+      },
+      {
+        "field": "_tables",
+        "symbol": {
+          "id": "tomlkit/container.py:OutOfOrderTableProxy.__setitem__@1248",
+          "path": "tomlkit/container.py",
+          "name": "OutOfOrderTableProxy.__setitem__",
+          "lines": [
+            1248,
+            1297
+          ],
+          "signature": "def __setitem__(self, key: Key | str, value: Any)",
+          "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+          "warnings": []
+        },
+        "accesses": [
+          {
+            "field": "_tables",
+            "kind": "read",
+            "line": 1260,
+            "operation": null,
+            "text": "                table = self._tables[map_indices.pop()]\n"
+          },
+          {
+            "field": "_tables",
+            "kind": "read",
+            "line": 1262,
+            "operation": null,
+            "text": "            old_value = self._tables[map_indices[0]][key]\n"
+          },
+          {
+            "field": "_tables",
+            "kind": "contained_state_write_candidate",
+            "line": 1265,
+            "operation": null,
+            "text": "                del self._tables[map_indices[0]][key]\n"
+          },
+          {
+            "field": "_tables",
+            "kind": "read",
+            "line": 1265,
+            "operation": null,
+            "text": "                del self._tables[map_indices[0]][key]\n"
+          },
+          {
+            "field": "_tables",
+            "kind": "contained_state_write_candidate",
+            "line": 1269,
+            "operation": null,
+            "text": "            self._tables[map_indices[0]][key] = value\n"
+          },
+          {
+            "field": "_tables",
+            "kind": "read",
+            "line": 1269,
+            "operation": null,
+            "text": "            self._tables[map_indices[0]][key] = value\n"
+          },
+          {
+            "field": "_tables",
+            "kind": "read",
+            "line": 1270,
+            "operation": null,
+            "text": "        elif self._tables:\n"
+          },
+          {
+            "field": "_tables",
+            "kind": "read",
+            "line": 1272,
+            "operation": null,
+            "text": "                for table in self._tables:\n"
+          }
+        ],
+        "omitted_accesses": 5,
+        "relationship": "same_class_direct_field_reference_candidate",
+        "warnings": []
+      },
+      {
+        "field": "_tables",
+        "symbol": {
+          "id": "tomlkit/container.py:OutOfOrderTableProxy.__delitem__@1307",
+          "path": "tomlkit/container.py",
+          "name": "OutOfOrderTableProxy.__delitem__",
+          "lines": [
+            1307,
+            1321
+          ],
+          "signature": "def __delitem__(self, key: Key | str)",
+          "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+          "warnings": []
+        },
+        "accesses": [
+          {
+            "field": "_tables",
+            "kind": "read",
+            "line": 1313,
+            "operation": null,
+            "text": "            table = self._tables[i]\n"
+          },
+          {
+            "field": "_tables",
+            "kind": "read",
+            "line": 1315,
+            "operation": null,
+            "text": "            if not table and len(self._tables) > 1:\n"
+          }
+        ],
+        "omitted_accesses": 0,
+        "relationship": "same_class_direct_field_reference_candidate",
+        "warnings": [
+          "field_alias_or_escape_unresolved"
+        ]
+      }
+    ],
+    "omitted_items": 0,
+    "target": {
+      "id": "tomlkit/container.py:OutOfOrderTableProxy._remove_table@1299",
+      "path": "tomlkit/container.py",
+      "name": "OutOfOrderTableProxy._remove_table",
+      "lines": [
+        1299,
+        1305
+      ],
+      "signature": "def _remove_table(self, table: Table)",
+      "source_sha256": "8d4315ba9d10e7fbc5b5460d124cf27cb73ff66a31b4b4dfdb8a66cebe93fcb6",
+      "warnings": []
+    },
+    "owner": {
+      "id": "tomlkit/container.py:OutOfOrderTableProxy@1131",
+      "signature": "class OutOfOrderTableProxy(_CustomDict)",
+      "bases": [
+        "_CustomDict"
+      ]
+    },
+    "target_accesses": [
+      {
+        "field": "_tables",
+        "kind": "mutation_call_candidate",
+        "line": 1301,
+        "operation": "remove",
+        "text": "        self._tables.remove(table)\n"
+      },
+      {
+        "field": "_tables",
+        "kind": "read",
+        "line": 1301,
+        "operation": null,
+        "text": "        self._tables.remove(table)\n"
+      },
+      {
+        "field": "_container",
+        "kind": "read",
+        "line": 1302,
+        "operation": null,
+        "text": "        for idx, body_item in enumerate(self._container._body):\n"
+      },
+      {
+        "field": "_container",
+        "kind": "read",
+        "line": 1304,
+        "operation": null,
+        "text": "                self._container._remove_at(idx)\n"
+      },
+      {
+        "field": "_container",
+        "kind": "receiver_call_unresolved",
+        "line": 1304,
+        "operation": "_remove_at",
+        "text": "                self._container._remove_at(idx)\n"
+      }
+    ],
+    "omitted_target_accesses": 0,
+    "inherited_operations": [],
+    "omitted_inherited_operations": 0,
+    "warnings": [],
+    "fields": [
+      "_container",
+      "_tables"
+    ],
+    "omitted_fields": 0,
+    "total_relationships": 5,
+    "offset": 0,
+    "next_offset": null,
+    "follow_up": "Read the exact symbol with the ordinary source reader for its full definition. Re-run this view after edits; source hashes identify the revision.",
+    "budget_bytes": 12000,
+    "response_bytes": 6879,
+    "truncated": true
+  },
+  "seconds": 0.004842299997108057
+}

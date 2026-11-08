@@ -1,5 +1,23 @@
 # Focused reading guide
 
+November 8 objective-calibration review: read Sections 2-3 of Callaway et al.'s
+[Learning to select computations, v3](https://cocosci.princeton.edu/papers/callawayLearningToSelect.pdf)
+and verified [version/author metadata](https://arxiv.org/abs/1711.06892v3).
+This informs the unperformed calibration design in the
+[transfer note](../research/NATIVE_TOOL_TRANSFER_DESIGN_2026-11-08.md): decision-value
+features, stopping and selector overhead. No proof audit, experimental replication,
+LLM guarantee or inherited archive-review upgrade is claimed. Key:
+callaway2018computations-v3.
+
+November 8 native-tool transfer review: read [SWE-agent v3](https://arxiv.org/html/2405.15793v3),
+Sections 4-5.1 and Tables 1 and 3, and [Agentless v2](https://arxiv.org/html/2407.01489v2),
+Sections 3.1, 3.3, 5.1.3 and 5.2. These bounded readings inform the
+[transfer design](../research/NATIVE_TOOL_TRANSFER_DESIGN_2026-11-08.md): ordinary-tool
+controls, representation ablations and limits of reproduction tests. They are
+historical published author results, not our replications or current product
+comparisons. No inherited archive review status is upgraded. Keys:
+yang2024sweagent-v3 and xia2024agentless-v2.
+
 November 6 tool-design extension: read Tishby, Pereira and Bialek's
 [information bottleneck manuscript](https://arxiv.org/html/physics/0004057v1),
 Introduction and Section 3.1 (including the known joint-distribution assumption);

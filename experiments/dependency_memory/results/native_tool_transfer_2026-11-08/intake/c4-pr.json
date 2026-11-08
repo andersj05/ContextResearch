@@ -1,0 +1,195 @@
+{
+  "args": {
+    "repo_full_name": "agronholm/typeguard",
+    "pr_number": 562
+  },
+  "response": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "pull_request": {
+        "url": "https://github.com/agronholm/typeguard/pull/562",
+        "number": 562,
+        "state": "closed",
+        "merged": true,
+        "mergeable": false,
+        "draft": false,
+        "body": "Fixes #499\n\nChecking a class (not an instance) against `type[SomeProtocol]` raised a false-positive `TypeCheckError` when the protocol declared a non-`ClassVar` attribute that the class sets in `__init__`:\n\n```python\nclass Proto(Protocol):\n    foo: str\n\nclass Foo:\n    def __init__(self) -> None:\n        self.foo = \"bar\"\n\ncheck_type(Foo, type[Proto])   # raised, though mypy/pyright accept it\n```\n\nPer PEP 544, an attribute annotation without `ClassVar` describes an *instance* attribute, so a class object is not expected to carry it. This implements the approach you outlined in the issue: when the subject is a class, `check_protocol` now ignores non-`ClassVar` attribute annotations and only requires the `ClassVar` ones to be present on the class. Instance checks are unchanged, and method/callable checks are untouched.\n\nAdded two regression tests: a class satisfying a protocol via an instance attribute no longer raises, and a class missing a required `ClassVar` member still does. The full `tests/test_checkers.py` suite passes.\n",
+        "title": "Fix false positive checking a class against type[Protocol] with instance attributes",
+        "base": "master",
+        "base_sha": "32e7c85f74d12be72acd5856869e5110a7d4549e",
+        "head": "fix-protocol-class-instance-attrs",
+        "head_sha": "b3231583260fa21893ab60e7ee67946e106bc02e",
+        "head_repo_id": 1294152693,
+        "head_repo_full_name": "AnayGarodia/typeguard",
+        "merge_commit_sha": "f1007ef36a10b5fed8268f5620d03fd19300a7b6",
+        "user": {
+          "login": "AnayGarodia",
+          "name": "AnayGarodia",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/76836303?v=4",
+          "id": 76836303
+        },
+        "requested_reviewers": null,
+        "requested_team_reviewers": null,
+        "diff": "@@ -13,6 +13,10 @@ This library adheres to\n   ``TypeError`` for a non-iterable value and silently replaced an iterable value with\n   ``list(value)``\n   (`#557 <https://github.com/agronholm/typeguard/issues/557>`_)\n+- Fixed false positive when checking a class against ``type[SomeProtocol]`` where the\n+  protocol declares non-``ClassVar`` (instance) attributes; only ``ClassVar`` members\n+  are now required on the class itself\n+  (`#499 <https://github.com/agronholm/typeguard/issues/499>`_)\n - Dropped support for Python 3.9\n \n **4.5.2** (2026-05-14)\n@@ -835,8 +835,15 @@ def check_protocol(\n     memo: TypeCheckMemo,\n ) -> None:\n     origin_annotations = typing.get_type_hints(origin_type)\n+    checking_class = isclass(value)\n     for attrname in sorted(typing_extensions.get_protocol_members(origin_type)):\n         if (annotation := origin_annotations.get(attrname)) is not None:\n+            if checking_class and typing.get_origin(annotation) is not typing.ClassVar:\n+                # a non-ClassVar annotation is an instance attribute (PEP 544) —\n+                # a class object isn't expected to have it set, and type\n+                # checkers accept that, so don't flag it as missing.\n+                continue\n+\n             try:\n                 subject_member = getattr(value, attrname)\n             except AttributeError:\n@@ -14,6 +14,7 @@\n     AnyStr,\n     BinaryIO,\n     Callable,\n+    ClassVar,\n     Collection,\n     Concatenate,\n     ContextManager,\n@@ -1342,6 +1343,36 @@ def __init__(self, member: int):\n                 f\"'member'\"\n             )\n \n+    def test_class_against_protocol_ignores_instance_attributes(self) -> None:\n+        # Checking a class (not an instance) against type[Protocol] must not\n+        # flag instance attributes as missing; only ClassVar members are\n+        # required on the class itself. See issue #499.\n+        class MyProtocol(Protocol):\n+            foo: str\n+\n+        class Foo:\n+            def __init__(self) -> None:\n+                self.foo = \"bar\"\n+\n+        check_type(Foo, type[MyProtocol])\n+\n+    def test_class_against_protocol_requires_classvar(self) -> None:\n+        class MyProtocol(Protocol):\n+            bar: ClassVar[int]\n+\n+        class Missing:\n+            pass\n+\n+        pytest.raises(TypeCheckError, check_type, Missing, type[MyProtocol]).match(\n+            f\"is not compatible with the {MyProtocol.__qualname__} protocol \"\n+            f\"because it has no attribute named 'bar'\"\n+        )\n+\n+        class Present:\n+            bar = 3\n+\n+        check_type(Present, type[MyProtocol])\n+\n     def test_missing_method(self) -> None:\n         class MyProtocol(Protocol):\n             def meth(self) -> None:",
+        "comments": [
+          {
+            "url": "https://github.com/agronholm/typeguard/pull/562#pullrequestreview-4657489002",
+            "body": "Copilot was unable to review this pull request because the user who requested the review has reached their quota limit.",
+            "user": {
+              "login": "copilot-pull-request-reviewer[bot]",
+              "name": "copilot-pull-request-reviewer[bot]",
+              "email": null,
+              "avatar_url": "https://avatars.githubusercontent.com/in/946600?v=4",
+              "id": 175728472
+            },
+            "id": 4657489002,
+            "pull_request_review_id": null,
+            "in_reply_to_id": null,
+            "created_at": "2026-07-08T19:55:03Z",
+            "updated_at": null,
+            "review": "COMMENTED",
+            "side": null,
+            "line": null,
+            "start_line": null,
+            "path": null,
+            "body_html": "<p dir=\"auto\">Copilot was unable to review this pull request because the user who requested the review has reached their quota limit.</p>"
+          },
+          {
+            "url": "https://github.com/agronholm/typeguard/pull/562#issuecomment-4918693208",
+            "body": "\n[![Coverage Status](https://coveralls.io/builds/80667302/badge)](https://coveralls.io/builds/80667302)\n\ncoverage: 94.855% (+0.008%) from 94.847% — **AnayGarodia:fix-protocol-class-instance-attrs** into **agronholm:master**\n",
+            "user": {
+              "login": "coveralls",
+              "name": "coveralls",
+              "email": null,
+              "avatar_url": "https://avatars.githubusercontent.com/u/2354108?v=4",
+              "id": 2354108
+            },
+            "id": 4918693208,
+            "pull_request_review_id": null,
+            "in_reply_to_id": null,
+            "created_at": "2026-07-08T19:57:09Z",
+            "updated_at": "2026-07-19T09:26:16Z",
+            "review": null,
+            "side": null,
+            "line": null,
+            "start_line": null,
+            "path": null,
+            "body_html": "<p dir=\"auto\"><a href=\"https://coveralls.io/builds/80667302\" rel=\"nofollow\"><img src=\"https://camo.githubusercontent.com/e35fd24937f00cd0122f5334088c8473a9c0f36a16ded676097a456b0b8c8c16/68747470733a2f2f636f766572616c6c732e696f2f6275696c64732f38303636373330322f6261646765\" alt=\"Coverage Status\" data-canonical-src=\"https://coveralls.io/builds/80667302/badge\" style=\"max-width: 100%;\"></a></p>\n<p dir=\"auto\">coverage: 94.855% (+0.008%) from 94.847% — <strong>AnayGarodia:fix-protocol-class-instance-attrs</strong> into <strong>agronholm:master</strong></p>"
+          },
+          {
+            "url": "https://github.com/agronholm/typeguard/pull/562#issuecomment-5015201969",
+            "body": "Thanks!",
+            "user": {
+              "login": "agronholm",
+              "name": "agronholm",
+              "email": null,
+              "avatar_url": "https://avatars.githubusercontent.com/u/130003?v=4",
+              "id": 130003
+            },
+            "id": 5015201969,
+            "pull_request_review_id": null,
+            "in_reply_to_id": null,
+            "created_at": "2026-07-19T09:28:00Z",
+            "updated_at": "2026-07-19T09:28:00Z",
+            "review": null,
+            "side": null,
+            "line": null,
+            "start_line": null,
+            "path": null,
+            "body_html": "<p dir=\"auto\">Thanks!</p>"
+          }
+        ],
+        "created_at": "2026-07-08T19:54:57Z",
+        "updated_at": "2026-07-19T09:28:00Z",
+        "closed_at": "2026-07-19T09:27:55Z",
+        "merged_at": "2026-07-19T09:27:55Z",
+        "commits": 4,
+        "changed_files": 3,
+        "additions": 42,
+        "deletions": 0,
+        "display_url": "https://github.com/agronholm/typeguard/pull/562",
+        "display_title": "Fix false positive checking a class against type[Protocol] with instance attributes"
+      },
+      "url": "https://github.com/agronholm/typeguard/pull/562",
+      "title": "Fix false positive checking a class against type[Protocol] with instance attributes",
+      "diff": "@@ -13,6 +13,10 @@ This library adheres to\n   ``TypeError`` for a non-iterable value and silently replaced an iterable value with\n   ``list(value)``\n   (`#557 <https://github.com/agronholm/typeguard/issues/557>`_)\n+- Fixed false positive when checking a class against ``type[SomeProtocol]`` where the\n+  protocol declares non-``ClassVar`` (instance) attributes; only ``ClassVar`` members\n+  are now required on the class itself\n+  (`#499 <https://github.com/agronholm/typeguard/issues/499>`_)\n - Dropped support for Python 3.9\n \n **4.5.2** (2026-05-14)\n@@ -835,8 +835,15 @@ def check_protocol(\n     memo: TypeCheckMemo,\n ) -> None:\n     origin_annotations = typing.get_type_hints(origin_type)\n+    checking_class = isclass(value)\n     for attrname in sorted(typing_extensions.get_protocol_members(origin_type)):\n         if (annotation := origin_annotations.get(attrname)) is not None:\n+            if checking_class and typing.get_origin(annotation) is not typing.ClassVar:\n+                # a non-ClassVar annotation is an instance attribute (PEP 544) —\n+                # a class object isn't expected to have it set, and type\n+                # checkers accept that, so don't flag it as missing.\n+                continue\n+\n             try:\n                 subject_member = getattr(value, attrname)\n             except AttributeError:\n@@ -14,6 +14,7 @@\n     AnyStr,\n     BinaryIO,\n     Callable,\n+    ClassVar,\n     Collection,\n     Concatenate,\n     ContextManager,\n@@ -1342,6 +1343,36 @@ def __init__(self, member: int):\n                 f\"'member'\"\n             )\n \n+    def test_class_against_protocol_ignores_instance_attributes(self) -> None:\n+        # Checking a class (not an instance) against type[Protocol] must not\n+        # flag instance attributes as missing; only ClassVar members are\n+        # required on the class itself. See issue #499.\n+        class MyProtocol(Protocol):\n+            foo: str\n+\n+        class Foo:\n+            def __init__(self) -> None:\n+                self.foo = \"bar\"\n+\n+        check_type(Foo, type[MyProtocol])\n+\n+    def test_class_against_protocol_requires_classvar(self) -> None:\n+        class MyProtocol(Protocol):\n+            bar: ClassVar[int]\n+\n+        class Missing:\n+            pass\n+\n+        pytest.raises(TypeCheckError, check_type, Missing, type[MyProtocol]).match(\n+            f\"is not compatible with the {MyProtocol.__qualname__} protocol \"\n+            f\"because it has no attribute named 'bar'\"\n+        )\n+\n+        class Present:\n+            bar = 3\n+\n+        check_type(Present, type[MyProtocol])\n+\n     def test_missing_method(self) -> None:\n         class MyProtocol(Protocol):\n             def meth(self) -> None:",
+      "comments": [
+        {
+          "url": "https://github.com/agronholm/typeguard/pull/562#pullrequestreview-4657489002",
+          "body": "Copilot was unable to review this pull request because the user who requested the review has reached their quota limit.",
+          "user": {
+            "login": "copilot-pull-request-reviewer[bot]",
+            "name": "copilot-pull-request-reviewer[bot]",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/in/946600?v=4",
+            "id": 175728472
+          },
+          "id": 4657489002,
+          "pull_request_review_id": null,
+          "in_reply_to_id": null,
+          "created_at": "2026-07-08T19:55:03Z",
+          "updated_at": null,
+          "review": "COMMENTED",
+          "side": null,
+          "line": null,
+          "start_line": null,
+          "path": null,
+          "body_html": "<p dir=\"auto\">Copilot was unable to review this pull request because the user who requested the review has reached their quota limit.</p>"
+        },
+        {
+          "url": "https://github.com/agronholm/typeguard/pull/562#issuecomment-4918693208",
+          "body": "\n[![Coverage Status](https://coveralls.io/builds/80667302/badge)](https://coveralls.io/builds/80667302)\n\ncoverage: 94.855% (+0.008%) from 94.847% — **AnayGarodia:fix-protocol-class-instance-attrs** into **agronholm:master**\n",
+          "user": {
+            "login": "coveralls",
+            "name": "coveralls",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/2354108?v=4",
+            "id": 2354108
+          },
+          "id": 4918693208,
+          "pull_request_review_id": null,
+          "in_reply_to_id": null,
+          "created_at": "2026-07-08T19:57:09Z",
+          "updated_at": "2026-07-19T09:26:16Z",
+          "review": null,
+          "side": null,
+          "line": null,
+          "start_line": null,
+          "path": null,
+          "body_html": "<p dir=\"auto\"><a href=\"https://coveralls.io/builds/80667302\" rel=\"nofollow\"><img src=\"https://camo.githubusercontent.com/e35fd24937f00cd0122f5334088c8473a9c0f36a16ded676097a456b0b8c8c16/68747470733a2f2f636f766572616c6c732e696f2f6275696c64732f38303636373330322f6261646765\" alt=\"Coverage Status\" data-canonical-src=\"https://coveralls.io/builds/80667302/badge\" style=\"max-width: 100%;\"></a></p>\n<p dir=\"auto\">coverage: 94.855% (+0.008%) from 94.847% — <strong>AnayGarodia:fix-protocol-class-instance-attrs</strong> into <strong>agronholm:master</strong></p>"
+        },
+        {
+          "url": "https://github.com/agronholm/typeguard/pull/562#issuecomment-5015201969",
+          "body": "Thanks!",
+          "user": {
+            "login": "agronholm",
+            "name": "agronholm",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/130003?v=4",
+            "id": 130003
+          },
+          "id": 5015201969,
+          "pull_request_review_id": null,
+          "in_reply_to_id": null,
+          "created_at": "2026-07-19T09:28:00Z",
+          "updated_at": "2026-07-19T09:28:00Z",
+          "review": null,
+          "side": null,
+          "line": null,
+          "start_line": null,
+          "path": null,
+          "body_html": "<p dir=\"auto\">Thanks!</p>"
+        }
+      ],
+      "display_url": "https://github.com/agronholm/typeguard/pull/562",
+      "display_title": "Fix false positive checking a class against type[Protocol] with instance attributes"
+    },
+    "isError": false
+  }
+}

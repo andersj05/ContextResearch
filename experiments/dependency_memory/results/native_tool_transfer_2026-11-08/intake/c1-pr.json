@@ -1,0 +1,195 @@
+{
+  "args": {
+    "repo_full_name": "python-attrs/cattrs",
+    "pr_number": 819
+  },
+  "response": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "pull_request": {
+        "url": "https://github.com/python-attrs/cattrs/pull/819",
+        "number": 819,
+        "state": "closed",
+        "merged": true,
+        "mergeable": false,
+        "draft": false,
+        "body": "The msgspec converter treats typed deques as passthrough sequences when their elements need no conversion. Msgspec cannot encode deques, so `dumps()` raises `TypeError`, including for deque fields inside attrs classes and dataclasses.\n\nFor example, a `Queue` dataclass with `pending: deque[int]` and value `deque([1, 2])` currently fails to serialize. This change produces `b'{\"pending\":[1,2]}'`, which loads back into the same queue.\n\nGenerate the normal iterable hook for deques, and resolve class field annotations before checking passthrough eligibility so postponed dataclass annotations work too. Add regressions for bare and typed deques, empty values, attrs/dataclass fields, dump hooks, and custom element hooks.\n\nCloses #818\n",
+        "title": "Fix typed deque serialization in the msgspec converter",
+        "base": "main",
+        "base_sha": "8a23a3163061936caafbe9c8f564b5a49b664a71",
+        "head": "fix/msgspec-typed-deques",
+        "head_sha": "bd43263797e09f58150afb4f7530ef28034a6d8c",
+        "head_repo_id": 1441566040,
+        "head_repo_full_name": "HocVoNgThai/cattrs",
+        "merge_commit_sha": "e9239b7082206f18e3cec873b11451aff35beb9c",
+        "user": {
+          "login": "HocVoNgThai",
+          "name": "HocVoNgThai",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/161827816?v=4",
+          "id": 161827816
+        },
+        "requested_reviewers": null,
+        "requested_team_reviewers": null,
+        "diff": "@@ -13,6 +13,9 @@ Our backwards-compatibility policy can be found [here](https://github.com/python\n \n ## NEXT\n \n+- Fix the msgspec converter passing typed deques directly to the encoder, which cannot serialize them. Deques are now unstructured into lists, including when nested in attrs classes or dataclasses.\n+  ([#818](https://github.com/python-attrs/cattrs/issues/818) [#819](https://github.com/python-attrs/cattrs/pull/819))\n+\n - The msgspec converter now applies the same unstructuring hook to nested instances of recursive _attrs_ classes, so registered hooks and private attributes are no longer skipped below the top level.\n   ([#803](https://github.com/python-attrs/cattrs/pull/803))\n - Dict unstructuring hook factories now inherit the converter's `omit_if_default` setting when `_cattrs_omit_if_default` is omitted. Explicit `True` or `False` values and per-attribute overrides retain their precedence.\n@@ -12,17 +12,17 @@\n from typing import Any, TypeVar, Union, get_type_hints\n \n from attrs import has as attrs_has\n-from attrs import resolve_types\n from msgspec import Struct, convert, to_builtins\n from msgspec.json import Encoder, decode\n from typing_extensions import TypeForm\n \n from .._compat import (\n-    fields,\n+    adapted_fields,\n     frozendict,\n     get_args,\n     get_origin,\n     is_bare,\n+    is_deque,\n     is_mapping,\n     is_sequence,\n     is_subclass,\n@@ -144,6 +144,9 @@ def configure_passthroughs(converter: Converter) -> None:\n \n def seq_unstructure_factory(type, converter: Converter) -> UnstructureHook:\n     \"\"\"The msgspec unstructure hook factory for sequences.\"\"\"\n+    if is_deque(type):\n+        # msgspec cannot serialize deques directly.\n+        return converter.gen_unstructure_iterable(type)\n     if is_bare(type):\n         type_arg = Any\n     else:\n@@ -195,10 +198,7 @@ def msgspec_attrs_unstructure_factory(\n     \"\"\"\n     origin = get_origin(type)\n     base = origin or type\n-    attribs = fields(base)\n-    if attrs_has(type) and any(isinstance(a.type, str) for a in attribs):\n-        resolve_types(type)\n-        attribs = fields(base)\n+    attribs = adapted_fields(base)\n \n     if msgspec_skips_private and any(attr.name.startswith(\"_\") for attr in attribs):\n         # Private attributes we have to do ourselves.\n@@ -2,12 +2,14 @@\n \n from __future__ import annotations\n \n+from collections import deque\n from dataclasses import dataclass\n from datetime import datetime, timezone\n from enum import Enum\n from typing import (\n     Any,\n     Callable,\n+    Deque,\n     Dict,\n     List,\n     Literal,\n@@ -21,7 +23,7 @@\n from attrs import define\n from hypothesis import given\n from msgspec import Struct, to_builtins\n-from pytest import fixture\n+from pytest import fixture, mark\n \n from cattrs.fns import identity\n from cattrs.preconf.json import make_converter as make_json_converter\n@@ -232,3 +234,35 @@ def test_unstructure_private_in_namedtuple(converter: Conv):\n     \"\"\"A private class reached through a namedtuple during a probe gets a working hook.\"\"\"\n     assert converter.unstructure(WithNC(NC(C(1)))) == {\"n\": ({\"_a\": 1},)}\n     assert converter.unstructure(C(2)) == {\"_a\": 2}\n+\n+\n+@mark.parametrize(\"deque_type\", [deque, Deque, deque[int], Deque[int]])\n+@mark.parametrize(\"values\", [[], [1, 2]])\n+def test_deque_roundtrip(converter: Conv, deque_type, values):\n+    \"\"\"Deques must be converted before reaching the msgspec encoder.\"\"\"\n+    value = deque(values)\n+    expected = b\"[]\" if not values else b\"[1,2]\"\n+    assert converter.dumps(value, unstructure_as=deque_type) == expected\n+    assert converter.get_dumps_hook(deque_type)(value) == expected\n+    assert converter.loads(expected, deque_type) == value\n+\n+\n+@mark.parametrize(\"class_decorator\", [define, dataclass])\n+def test_deque_field_roundtrip(converter: Conv, class_decorator):\n+    \"\"\"A deque field prevents its enclosing class from being passed through.\"\"\"\n+\n+    @class_decorator\n+    class Queue:\n+        pending: deque[int]\n+\n+    value = Queue(deque([1, 2]))\n+    expected = b'{\"pending\":[1,2]}'\n+    assert converter.dumps(value) == expected\n+    assert converter.get_dumps_hook(Queue)(value) == expected\n+    assert converter.loads(expected, Queue) == value\n+\n+\n+def test_deque_custom_hook(converter: Conv):\n+    \"\"\"Deque elements still use registered unstructuring hooks.\"\"\"\n+    converter.register_unstructure_hook(int, lambda value: str(value))\n+    assert converter.dumps(deque([1, 2]), unstructure_as=deque[int]) == b'[\"1\",\"2\"]'",
+        "comments": [
+          {
+            "url": "https://github.com/python-attrs/cattrs/pull/819#issuecomment-6575648796",
+            "body": "<!-- __CODSPEED_PERFORMANCE_REPORT_COMMENT__ -->\n## Merging this PR will **not alter performance**\n\n<details>\n<summary><b>1 note</b></summary>\n\n> :information_source: **64 benchmarks have no flamegraph**\n>\n> The flamegraph wasn't generated: the symbols of the profiling trace could not be resolved, because no information about the language frames was collected.\n>\n> [See affected benchmarks](https://app.codspeed.io/python-attrs/cattrs/branches/HocVoNgThai%3Afix%2Fmsgspec-typed-deques?q=has%3Acallgraph_generation_failure&utm_source=github&utm_medium=comment-v2&utm_content=affected_benchmarks)\n\n</details>\n\n\n`✅ 64` untouched benchmarks  \n\n\n\n\n\n---\n\n<sub>Comparing <code>HocVoNgThai:fix/msgspec-typed-deques</code> (bd43263) with <code>main</code> (d043dbd)[^unexpected-base]</sub>\n\n<a href=\"https://app.codspeed.io/python-attrs/cattrs/branches/HocVoNgThai%3Afix%2Fmsgspec-typed-deques?utm_source=github&utm_medium=comment-v2&utm_content=button\">\n  <picture>\n    <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://codspeed.io/pr-report/open-in-codspeed-dark.svg\">\n    <source media=\"(prefers-color-scheme: light)\" srcset=\"https://codspeed.io/pr-report/open-in-codspeed-light.svg\">\n    <img alt=\"Open in CodSpeed\" src=\"https://codspeed.io/pr-report/open-in-codspeed-light.svg\" width=\"169\" height=\"32\">\n  </picture>\n</a>\n\n[^unexpected-base]: No successful run was found on <code>main</code> (8a23a31) during the generation of this report, so d043dbd was used instead as the comparison base. There might be some changes unrelated to this pull request in this report.\n",
+            "user": {
+              "login": "codspeed[bot]",
+              "name": "codspeed[bot]",
+              "email": null,
+              "avatar_url": "https://avatars.githubusercontent.com/in/257293?v=4",
+              "id": 117304815
+            },
+            "id": 6575648796,
+            "pull_request_review_id": null,
+            "in_reply_to_id": null,
+            "created_at": "2026-11-02T11:09:53Z",
+            "updated_at": "2026-11-02T19:04:43Z",
+            "review": null,
+            "side": null,
+            "line": null,
+            "start_line": null,
+            "path": null,
+            "body_html": "\n<h2 dir=\"auto\">Merging this PR will <strong>not alter performance</strong></h2>\n<details>\n<summary><b>1 note</b></summary>\n<blockquote>\n<p dir=\"auto\">ℹ️ <strong>64 benchmarks have no flamegraph</strong></p>\n<p dir=\"auto\">The flamegraph wasn't generated: the symbols of the profiling trace could not be resolved, because no information about the language frames was collected.</p>\n<p dir=\"auto\"><a href=\"https://app.codspeed.io/python-attrs/cattrs/branches/HocVoNgThai%3Afix%2Fmsgspec-typed-deques?q=has%3Acallgraph_generation_failure&amp;utm_source=github&amp;utm_medium=comment-v2&amp;utm_content=affected_benchmarks\" rel=\"nofollow\">See affected benchmarks</a></p>\n</blockquote>\n</details>\n<p dir=\"auto\"><code class=\"notranslate\">✅ 64</code> untouched benchmarks</p>\n<hr>\n<p dir=\"auto\"><sub>Comparing <code class=\"notranslate\">HocVoNgThai:fix/msgspec-typed-deques</code> (<a class=\"commit-link\" data-hovercard-type=\"commit\" data-hovercard-url=\"https://github.com/python-attrs/cattrs/commit/bd43263797e09f58150afb4f7530ef28034a6d8c/hovercard\" href=\"https://github.com/python-attrs/cattrs/commit/bd43263797e09f58150afb4f7530ef28034a6d8c\"><tt>bd43263</tt></a>) with <code class=\"notranslate\">main</code> (<a class=\"commit-link\" data-hovercard-type=\"commit\" data-hovercard-url=\"https://github.com/python-attrs/cattrs/commit/d043dbdf0de697ca129e0fde9112113446f4fa47/hovercard\" href=\"https://github.com/python-attrs/cattrs/commit/d043dbdf0de697ca129e0fde9112113446f4fa47\"><tt>d043dbd</tt></a>)<sup><a href=\"#user-content-fn-unexpected-base-38605df75cc2fa87f7d1045ef5f43a8c\" id=\"user-content-fnref-unexpected-base-38605df75cc2fa87f7d1045ef5f43a8c\" data-footnote-ref=\"\" aria-describedby=\"footnote-label\">1</a></sup></sub></p>\n<a href=\"https://app.codspeed.io/python-attrs/cattrs/branches/HocVoNgThai%3Afix%2Fmsgspec-typed-deques?utm_source=github&amp;utm_medium=comment-v2&amp;utm_content=button\" rel=\"nofollow\">\n  <themed-picture data-catalyst-inline=\"true\"><picture>\n    <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://camo.githubusercontent.com/66830c830b488aed84a2fca66f0df1c16a3cbb6f20441ecedd5ab4d7aedbbc96/68747470733a2f2f636f6473706565642e696f2f70722d7265706f72742f6f70656e2d696e2d636f6473706565642d6461726b2e737667\" data-canonical-src=\"https://codspeed.io/pr-report/open-in-codspeed-dark.svg\">\n    <source media=\"(prefers-color-scheme: light)\" srcset=\"https://camo.githubusercontent.com/37ec631e3e98c9a0e8ed01a340059281ec37e84dd0e0315c80b4a48df69dfdc2/68747470733a2f2f636f6473706565642e696f2f70722d7265706f72742f6f70656e2d696e2d636f6473706565642d6c696768742e737667\" data-canonical-src=\"https://codspeed.io/pr-report/open-in-codspeed-light.svg\">\n    <img alt=\"Open in CodSpeed\" src=\"https://camo.githubusercontent.com/37ec631e3e98c9a0e8ed01a340059281ec37e84dd0e0315c80b4a48df69dfdc2/68747470733a2f2f636f6473706565642e696f2f70722d7265706f72742f6f70656e2d696e2d636f6473706565642d6c696768742e737667\" width=\"169\" height=\"32\" data-canonical-src=\"https://codspeed.io/pr-report/open-in-codspeed-light.svg\">\n  </picture></themed-picture>\n</a>\n<section data-footnotes=\"\" class=\"footnotes\"><h2 id=\"footnote-label\" class=\"sr-only\" dir=\"auto\">Footnotes</h2>\n<ol dir=\"auto\">\n<li id=\"user-content-fn-unexpected-base-38605df75cc2fa87f7d1045ef5f43a8c\">\n<p dir=\"auto\">No successful run was found on <code class=\"notranslate\">main</code> (<a class=\"commit-link\" data-hovercard-type=\"commit\" data-hovercard-url=\"https://github.com/python-attrs/cattrs/commit/8a23a3163061936caafbe9c8f564b5a49b664a71/hovercard\" href=\"https://github.com/python-attrs/cattrs/commit/8a23a3163061936caafbe9c8f564b5a49b664a71\"><tt>8a23a31</tt></a>) during the generation of this report, so <a class=\"commit-link\" data-hovercard-type=\"commit\" data-hovercard-url=\"https://github.com/python-attrs/cattrs/commit/d043dbdf0de697ca129e0fde9112113446f4fa47/hovercard\" href=\"https://github.com/python-attrs/cattrs/commit/d043dbdf0de697ca129e0fde9112113446f4fa47\"><tt>d043dbd</tt></a> was used instead as the comparison base. There might be some changes unrelated to this pull request in this report. <a href=\"#user-content-fnref-unexpected-base-38605df75cc2fa87f7d1045ef5f43a8c\" data-footnote-backref=\"\" aria-label=\"Back to reference 1\" class=\"data-footnote-backref\">↩</a></p>\n</li>\n</ol>\n</section>"
+          },
+          {
+            "url": "https://github.com/python-attrs/cattrs/pull/819#issuecomment-6575861604",
+            "body": "LGTM. Please add a link to the PR and issue. Would be good to ensure all preconf converters can handle deques but that may be an issue for a different PR.",
+            "user": {
+              "login": "Tinche",
+              "name": "Tinche",
+              "email": null,
+              "avatar_url": "https://avatars.githubusercontent.com/u/1909233?v=4",
+              "id": 1909233
+            },
+            "id": 6575861604,
+            "pull_request_review_id": null,
+            "in_reply_to_id": null,
+            "created_at": "2026-11-02T11:20:57Z",
+            "updated_at": "2026-11-02T11:20:57Z",
+            "review": null,
+            "side": null,
+            "line": null,
+            "start_line": null,
+            "path": null,
+            "body_html": "<p dir=\"auto\">LGTM. Please add a link to the PR and issue. Would be good to ensure all preconf converters can handle deques but that may be an issue for a different PR.</p>"
+          },
+          {
+            "url": "https://github.com/python-attrs/cattrs/pull/819#issuecomment-6585948547",
+            "body": "Thanks!",
+            "user": {
+              "login": "Tinche",
+              "name": "Tinche",
+              "email": null,
+              "avatar_url": "https://avatars.githubusercontent.com/u/1909233?v=4",
+              "id": 1909233
+            },
+            "id": 6585948547,
+            "pull_request_review_id": null,
+            "in_reply_to_id": null,
+            "created_at": "2026-11-02T19:07:43Z",
+            "updated_at": "2026-11-02T19:07:43Z",
+            "review": null,
+            "side": null,
+            "line": null,
+            "start_line": null,
+            "path": null,
+            "body_html": "<p dir=\"auto\">Thanks!</p>"
+          }
+        ],
+        "created_at": "2026-11-01T06:58:29Z",
+        "updated_at": "2026-11-02T19:07:50Z",
+        "closed_at": "2026-11-02T19:07:50Z",
+        "merged_at": "2026-11-02T19:07:50Z",
+        "commits": 3,
+        "changed_files": 3,
+        "additions": 44,
+        "deletions": 7,
+        "display_url": "https://github.com/python-attrs/cattrs/pull/819",
+        "display_title": "Fix typed deque serialization in the msgspec converter"
+      },
+      "url": "https://github.com/python-attrs/cattrs/pull/819",
+      "title": "Fix typed deque serialization in the msgspec converter",
+      "diff": "@@ -13,6 +13,9 @@ Our backwards-compatibility policy can be found [here](https://github.com/python\n \n ## NEXT\n \n+- Fix the msgspec converter passing typed deques directly to the encoder, which cannot serialize them. Deques are now unstructured into lists, including when nested in attrs classes or dataclasses.\n+  ([#818](https://github.com/python-attrs/cattrs/issues/818) [#819](https://github.com/python-attrs/cattrs/pull/819))\n+\n - The msgspec converter now applies the same unstructuring hook to nested instances of recursive _attrs_ classes, so registered hooks and private attributes are no longer skipped below the top level.\n   ([#803](https://github.com/python-attrs/cattrs/pull/803))\n - Dict unstructuring hook factories now inherit the converter's `omit_if_default` setting when `_cattrs_omit_if_default` is omitted. Explicit `True` or `False` values and per-attribute overrides retain their precedence.\n@@ -12,17 +12,17 @@\n from typing import Any, TypeVar, Union, get_type_hints\n \n from attrs import has as attrs_has\n-from attrs import resolve_types\n from msgspec import Struct, convert, to_builtins\n from msgspec.json import Encoder, decode\n from typing_extensions import TypeForm\n \n from .._compat import (\n-    fields,\n+    adapted_fields,\n     frozendict,\n     get_args,\n     get_origin,\n     is_bare,\n+    is_deque,\n     is_mapping,\n     is_sequence,\n     is_subclass,\n@@ -144,6 +144,9 @@ def configure_passthroughs(converter: Converter) -> None:\n \n def seq_unstructure_factory(type, converter: Converter) -> UnstructureHook:\n     \"\"\"The msgspec unstructure hook factory for sequences.\"\"\"\n+    if is_deque(type):\n+        # msgspec cannot serialize deques directly.\n+        return converter.gen_unstructure_iterable(type)\n     if is_bare(type):\n         type_arg = Any\n     else:\n@@ -195,10 +198,7 @@ def msgspec_attrs_unstructure_factory(\n     \"\"\"\n     origin = get_origin(type)\n     base = origin or type\n-    attribs = fields(base)\n-    if attrs_has(type) and any(isinstance(a.type, str) for a in attribs):\n-        resolve_types(type)\n-        attribs = fields(base)\n+    attribs = adapted_fields(base)\n \n     if msgspec_skips_private and any(attr.name.startswith(\"_\") for attr in attribs):\n         # Private attributes we have to do ourselves.\n@@ -2,12 +2,14 @@\n \n from __future__ import annotations\n \n+from collections import deque\n from dataclasses import dataclass\n from datetime import datetime, timezone\n from enum import Enum\n from typing import (\n     Any,\n     Callable,\n+    Deque,\n     Dict,\n     List,\n     Literal,\n@@ -21,7 +23,7 @@\n from attrs import define\n from hypothesis import given\n from msgspec import Struct, to_builtins\n-from pytest import fixture\n+from pytest import fixture, mark\n \n from cattrs.fns import identity\n from cattrs.preconf.json import make_converter as make_json_converter\n@@ -232,3 +234,35 @@ def test_unstructure_private_in_namedtuple(converter: Conv):\n     \"\"\"A private class reached through a namedtuple during a probe gets a working hook.\"\"\"\n     assert converter.unstructure(WithNC(NC(C(1)))) == {\"n\": ({\"_a\": 1},)}\n     assert converter.unstructure(C(2)) == {\"_a\": 2}\n+\n+\n+@mark.parametrize(\"deque_type\", [deque, Deque, deque[int], Deque[int]])\n+@mark.parametrize(\"values\", [[], [1, 2]])\n+def test_deque_roundtrip(converter: Conv, deque_type, values):\n+    \"\"\"Deques must be converted before reaching the msgspec encoder.\"\"\"\n+    value = deque(values)\n+    expected = b\"[]\" if not values else b\"[1,2]\"\n+    assert converter.dumps(value, unstructure_as=deque_type) == expected\n+    assert converter.get_dumps_hook(deque_type)(value) == expected\n+    assert converter.loads(expected, deque_type) == value\n+\n+\n+@mark.parametrize(\"class_decorator\", [define, dataclass])\n+def test_deque_field_roundtrip(converter: Conv, class_decorator):\n+    \"\"\"A deque field prevents its enclosing class from being passed through.\"\"\"\n+\n+    @class_decorator\n+    class Queue:\n+        pending: deque[int]\n+\n+    value = Queue(deque([1, 2]))\n+    expected = b'{\"pending\":[1,2]}'\n+    assert converter.dumps(value) == expected\n+    assert converter.get_dumps_hook(Queue)(value) == expected\n+    assert converter.loads(expected, Queue) == value\n+\n+\n+def test_deque_custom_hook(converter: Conv):\n+    \"\"\"Deque elements still use registered unstructuring hooks.\"\"\"\n+    converter.register_unstructure_hook(int, lambda value: str(value))\n+    assert converter.dumps(deque([1, 2]), unstructure_as=deque[int]) == b'[\"1\",\"2\"]'",
+      "comments": [
+        {
+          "url": "https://github.com/python-attrs/cattrs/pull/819#issuecomment-6575648796",
+          "body": "<!-- __CODSPEED_PERFORMANCE_REPORT_COMMENT__ -->\n## Merging this PR will **not alter performance**\n\n<details>\n<summary><b>1 note</b></summary>\n\n> :information_source: **64 benchmarks have no flamegraph**\n>\n> The flamegraph wasn't generated: the symbols of the profiling trace could not be resolved, because no information about the language frames was collected.\n>\n> [See affected benchmarks](https://app.codspeed.io/python-attrs/cattrs/branches/HocVoNgThai%3Afix%2Fmsgspec-typed-deques?q=has%3Acallgraph_generation_failure&utm_source=github&utm_medium=comment-v2&utm_content=affected_benchmarks)\n\n</details>\n\n\n`✅ 64` untouched benchmarks  \n\n\n\n\n\n---\n\n<sub>Comparing <code>HocVoNgThai:fix/msgspec-typed-deques</code> (bd43263) with <code>main</code> (d043dbd)[^unexpected-base]</sub>\n\n<a href=\"https://app.codspeed.io/python-attrs/cattrs/branches/HocVoNgThai%3Afix%2Fmsgspec-typed-deques?utm_source=github&utm_medium=comment-v2&utm_content=button\">\n  <picture>\n    <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://codspeed.io/pr-report/open-in-codspeed-dark.svg\">\n    <source media=\"(prefers-color-scheme: light)\" srcset=\"https://codspeed.io/pr-report/open-in-codspeed-light.svg\">\n    <img alt=\"Open in CodSpeed\" src=\"https://codspeed.io/pr-report/open-in-codspeed-light.svg\" width=\"169\" height=\"32\">\n  </picture>\n</a>\n\n[^unexpected-base]: No successful run was found on <code>main</code> (8a23a31) during the generation of this report, so d043dbd was used instead as the comparison base. There might be some changes unrelated to this pull request in this report.\n",
+          "user": {
+            "login": "codspeed[bot]",
+            "name": "codspeed[bot]",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/in/257293?v=4",
+            "id": 117304815
+          },
+          "id": 6575648796,
+          "pull_request_review_id": null,
+          "in_reply_to_id": null,
+          "created_at": "2026-11-02T11:09:53Z",
+          "updated_at": "2026-11-02T19:04:43Z",
+          "review": null,
+          "side": null,
+          "line": null,
+          "start_line": null,
+          "path": null,
+          "body_html": "\n<h2 dir=\"auto\">Merging this PR will <strong>not alter performance</strong></h2>\n<details>\n<summary><b>1 note</b></summary>\n<blockquote>\n<p dir=\"auto\">ℹ️ <strong>64 benchmarks have no flamegraph</strong></p>\n<p dir=\"auto\">The flamegraph wasn't generated: the symbols of the profiling trace could not be resolved, because no information about the language frames was collected.</p>\n<p dir=\"auto\"><a href=\"https://app.codspeed.io/python-attrs/cattrs/branches/HocVoNgThai%3Afix%2Fmsgspec-typed-deques?q=has%3Acallgraph_generation_failure&amp;utm_source=github&amp;utm_medium=comment-v2&amp;utm_content=affected_benchmarks\" rel=\"nofollow\">See affected benchmarks</a></p>\n</blockquote>\n</details>\n<p dir=\"auto\"><code class=\"notranslate\">✅ 64</code> untouched benchmarks</p>\n<hr>\n<p dir=\"auto\"><sub>Comparing <code class=\"notranslate\">HocVoNgThai:fix/msgspec-typed-deques</code> (<a class=\"commit-link\" data-hovercard-type=\"commit\" data-hovercard-url=\"https://github.com/python-attrs/cattrs/commit/bd43263797e09f58150afb4f7530ef28034a6d8c/hovercard\" href=\"https://github.com/python-attrs/cattrs/commit/bd43263797e09f58150afb4f7530ef28034a6d8c\"><tt>bd43263</tt></a>) with <code class=\"notranslate\">main</code> (<a class=\"commit-link\" data-hovercard-type=\"commit\" data-hovercard-url=\"https://github.com/python-attrs/cattrs/commit/d043dbdf0de697ca129e0fde9112113446f4fa47/hovercard\" href=\"https://github.com/python-attrs/cattrs/commit/d043dbdf0de697ca129e0fde9112113446f4fa47\"><tt>d043dbd</tt></a>)<sup><a href=\"#user-content-fn-unexpected-base-38605df75cc2fa87f7d1045ef5f43a8c\" id=\"user-content-fnref-unexpected-base-38605df75cc2fa87f7d1045ef5f43a8c\" data-footnote-ref=\"\" aria-describedby=\"footnote-label\">1</a></sup></sub></p>\n<a href=\"https://app.codspeed.io/python-attrs/cattrs/branches/HocVoNgThai%3Afix%2Fmsgspec-typed-deques?utm_source=github&amp;utm_medium=comment-v2&amp;utm_content=button\" rel=\"nofollow\">\n  <themed-picture data-catalyst-inline=\"true\"><picture>\n    <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://camo.githubusercontent.com/66830c830b488aed84a2fca66f0df1c16a3cbb6f20441ecedd5ab4d7aedbbc96/68747470733a2f2f636f6473706565642e696f2f70722d7265706f72742f6f70656e2d696e2d636f6473706565642d6461726b2e737667\" data-canonical-src=\"https://codspeed.io/pr-report/open-in-codspeed-dark.svg\">\n    <source media=\"(prefers-color-scheme: light)\" srcset=\"https://camo.githubusercontent.com/37ec631e3e98c9a0e8ed01a340059281ec37e84dd0e0315c80b4a48df69dfdc2/68747470733a2f2f636f6473706565642e696f2f70722d7265706f72742f6f70656e2d696e2d636f6473706565642d6c696768742e737667\" data-canonical-src=\"https://codspeed.io/pr-report/open-in-codspeed-light.svg\">\n    <img alt=\"Open in CodSpeed\" src=\"https://camo.githubusercontent.com/37ec631e3e98c9a0e8ed01a340059281ec37e84dd0e0315c80b4a48df69dfdc2/68747470733a2f2f636f6473706565642e696f2f70722d7265706f72742f6f70656e2d696e2d636f6473706565642d6c696768742e737667\" width=\"169\" height=\"32\" data-canonical-src=\"https://codspeed.io/pr-report/open-in-codspeed-light.svg\">\n  </picture></themed-picture>\n</a>\n<section data-footnotes=\"\" class=\"footnotes\"><h2 id=\"footnote-label\" class=\"sr-only\" dir=\"auto\">Footnotes</h2>\n<ol dir=\"auto\">\n<li id=\"user-content-fn-unexpected-base-38605df75cc2fa87f7d1045ef5f43a8c\">\n<p dir=\"auto\">No successful run was found on <code class=\"notranslate\">main</code> (<a class=\"commit-link\" data-hovercard-type=\"commit\" data-hovercard-url=\"https://github.com/python-attrs/cattrs/commit/8a23a3163061936caafbe9c8f564b5a49b664a71/hovercard\" href=\"https://github.com/python-attrs/cattrs/commit/8a23a3163061936caafbe9c8f564b5a49b664a71\"><tt>8a23a31</tt></a>) during the generation of this report, so <a class=\"commit-link\" data-hovercard-type=\"commit\" data-hovercard-url=\"https://github.com/python-attrs/cattrs/commit/d043dbdf0de697ca129e0fde9112113446f4fa47/hovercard\" href=\"https://github.com/python-attrs/cattrs/commit/d043dbdf0de697ca129e0fde9112113446f4fa47\"><tt>d043dbd</tt></a> was used instead as the comparison base. There might be some changes unrelated to this pull request in this report. <a href=\"#user-content-fnref-unexpected-base-38605df75cc2fa87f7d1045ef5f43a8c\" data-footnote-backref=\"\" aria-label=\"Back to reference 1\" class=\"data-footnote-backref\">↩</a></p>\n</li>\n</ol>\n</section>"
+        },
+        {
+          "url": "https://github.com/python-attrs/cattrs/pull/819#issuecomment-6575861604",
+          "body": "LGTM. Please add a link to the PR and issue. Would be good to ensure all preconf converters can handle deques but that may be an issue for a different PR.",
+          "user": {
+            "login": "Tinche",
+            "name": "Tinche",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/1909233?v=4",
+            "id": 1909233
+          },
+          "id": 6575861604,
+          "pull_request_review_id": null,
+          "in_reply_to_id": null,
+          "created_at": "2026-11-02T11:20:57Z",
+          "updated_at": "2026-11-02T11:20:57Z",
+          "review": null,
+          "side": null,
+          "line": null,
+          "start_line": null,
+          "path": null,
+          "body_html": "<p dir=\"auto\">LGTM. Please add a link to the PR and issue. Would be good to ensure all preconf converters can handle deques but that may be an issue for a different PR.</p>"
+        },
+        {
+          "url": "https://github.com/python-attrs/cattrs/pull/819#issuecomment-6585948547",
+          "body": "Thanks!",
+          "user": {
+            "login": "Tinche",
+            "name": "Tinche",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/1909233?v=4",
+            "id": 1909233
+          },
+          "id": 6585948547,
+          "pull_request_review_id": null,
+          "in_reply_to_id": null,
+          "created_at": "2026-11-02T19:07:43Z",
+          "updated_at": "2026-11-02T19:07:43Z",
+          "review": null,
+          "side": null,
+          "line": null,
+          "start_line": null,
+          "path": null,
+          "body_html": "<p dir=\"auto\">Thanks!</p>"
+        }
+      ],
+      "display_url": "https://github.com/python-attrs/cattrs/pull/819",
+      "display_title": "Fix typed deque serialization in the msgspec converter"
+    },
+    "isError": false
+  }
+}

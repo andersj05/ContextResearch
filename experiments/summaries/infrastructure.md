@@ -5,6 +5,22 @@
 Generated from [registry.csv](../registry.csv); original reports and frozen
 contracts remain authoritative. Summaries describe the dated study scope.
 
+## shared-state-development
+
+**Shared instance-state views for code navigation** — 2026-11-08 · offline-complete
+
+Ten authored checks pass. Applying state views to all 42 old C79 requested roots gives 30 supported views and 12 unsupported scopes; 25 views expose candidate methods outside direct call links. Independent archive inspection verifies 699 literal source lines. Zero model calls.
+
+**Limits:** Syntactic same-class relationships, incomplete aliases and inheritance, repeated old requests and per-root budgets. Exposed relationships do not establish relevance or native repair benefit. Excluded from the frozen optional-tool transfer study.
+
+Read first: [experiments/dependency_memory/shared_state/README.md](../dependency_memory/shared_state/README.md); [experiments/dependency_memory/results/shared_state_development_2026-11-08/README.md](../dependency_memory/results/shared_state_development_2026-11-08/README.md).
+
+Implementation: [experiments/dependency_memory/shared_state](../dependency_memory/shared_state); [scripts/inspect_shared_state.py](../../scripts/inspect_shared_state.py).
+
+Protocol: [experiments/dependency_memory/shared_state/DIAGNOSTIC.md](../dependency_memory/shared_state/DIAGNOSTIC.md).
+
+Saved results: [experiments/dependency_memory/results/shared_state_development_2026-11-08](../dependency_memory/results/shared_state_development_2026-11-08).
+
 ## repair-witness-development
 
 **Paired regression-witness tool development** — 2026-11-07 · offline-complete
