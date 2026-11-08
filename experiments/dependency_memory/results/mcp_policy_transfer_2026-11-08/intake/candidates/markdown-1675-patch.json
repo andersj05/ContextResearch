@@ -1,0 +1,42 @@
+{
+  "pr": 1675,
+  "kind": "patch",
+  "args": {
+    "repo_full_name": "Python-Markdown/markdown",
+    "pr_number": 1675
+  },
+  "tool": "mcp__codex_apps__github_fetch_pr_patch",
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "patches": [
+        {
+          "filename": "docs/changelog.md",
+          "patch": "@@ -16,6 +16,8 @@ See the [Contributing Guide](contributing.md) for details.\n \n ### Fixed\n \n+* Support automatic links with URL schemes other than HTTP and FTP, such as\n+  `<ssh://example.org>` (#1244).\n * Fix quadratic-time id generation in the `toc` extension when many headers\n   share the same text.\n * Strip complete HTML tags with quoted `>` characters from `toc` labels and"
+        },
+        {
+          "filename": "docs/index.md",
+          "patch": "@@ -118,6 +118,13 @@ are summarized below:\n     foreseeable future. That said, the [Sane List Extension](extensions/sane_lists.md)\n     is available to provide a less surprising behavior.\n \n+* __Automatic Links__\n+\n+    Automatic links recognize URL schemes followed by `://`, including schemes\n+    other than HTTP and FTP, such as `<ssh://example.org>` and\n+    `<git+ssh://example.org/repo>`. URI forms without `://`, such as\n+    `<urn:foo>`, continue to be treated as raw HTML.\n+\n Support\n -------\n "
+        },
+        {
+          "filename": "markdown/inlinepatterns.py",
+          "patch": "@@ -119,7 +119,7 @@ def build_inlinepatterns(md: Markdown, **kwargs: Any) -> util.Registry[InlinePro\n IMAGE_REFERENCE_RE = IMAGE_LINK_RE\n \"\"\" Match start of image reference (`![alt text][2]`). \"\"\"\n \n-AUTOLINK_RE = r'<((?:[Ff]|[Hh][Tt])[Tt][Pp][Ss]?://[^<>]*)>'\n+AUTOLINK_RE = r'<([A-Za-z][A-Za-z0-9+.-]*://[^<>]*)>'\n \"\"\" Match an automatic link (`<http://www.example.com>`). \"\"\"\n \n AUTOMAIL_RE = r'<([^<> !]+@[^@<> ]+)>'"
+        },
+        {
+          "filename": "tests/test_syntax/inline/test_autolinks.py",
+          "patch": "@@ -24,6 +24,72 @@\n \n class TestAutomaticLinks(TestCase):\n \n+    def test_url_schemes(self):\n+        for url in (\n+            'http://example.org',\n+            'https://example.org',\n+            'ftp://example.org',\n+            'ftps://example.org',\n+            'HtTpS://example.org',\n+            'ssh://example.org',\n+            'git://example.org/repo',\n+            's3://bucket/key',\n+            'git+ssh://example.org/repo',\n+            'x.y-z://example.org',\n+        ):\n+            with self.subTest(url=url):\n+                self.assertMarkdownRenders(\n+                    f'<{url}>',\n+                    f'<p><a href=\"{url}\">{url}</a></p>'\n+                )\n+\n+    def test_url_schemes_with_userinfo(self):\n+        for url in (\n+            'ssh://user@example.org/path',\n+            'git+ssh://git@example.org/repo.git',\n+        ):\n+            with self.subTest(url=url):\n+                self.assertMarkdownRenders(\n+                    f'<{url}>',\n+                    f'<p><a href=\"{url}\">{url}</a></p>'\n+                )\n+\n+    def test_url_scheme_with_query(self):\n+        self.assertMarkdownRenders(\n+            '<ssh://example.org/path?q=one&x=two>',\n+            '<p><a href=\"ssh://example.org/path?q=one&amp;x=two\">'\n+            'ssh://example.org/path?q=one&amp;x=two</a></p>'\n+        )\n+\n+    def test_adjacent_url_schemes(self):\n+        self.assertMarkdownRenders(\n+            'Before <ssh://one><git://two> after',\n+            '<p>Before <a href=\"ssh://one\">ssh://one</a>'\n+            '<a href=\"git://two\">git://two</a> after</p>'\n+        )\n+\n+    def test_url_scheme_without_closing_bracket(self):\n+        self.assertMarkdownRenders(\n+            '<ssh://example.org',\n+            '<p>&lt;ssh://example.org</p>'\n+        )\n+\n+    def test_url_scheme_in_code_span(self):\n+        self.assertMarkdownRenders(\n+            '`<ssh://example.org>`',\n+            '<p><code>&lt;ssh://example.org&gt;</code></p>'\n+        )\n+\n+    def test_invalid_url_schemes(self):\n+        for source, expected in (\n+            ('<1http://example.org>', '<p>&lt;1http://example.org&gt;</p>'),\n+            ('<git_ssh://example.org>', '<p><git_ssh://example.org></p>'),\n+            ('<urn:foo>', '<p><urn:foo></p>'),\n+            ('<em>boo!</em>', '<p><em>boo!</em></p>'),\n+        ):\n+            with self.subTest(source=source):\n+                self.assertMarkdownRenders(source, expected)\n+\n     def test_email_address(self):\n         self.assertMarkdownRenders(\n             'asdfasdfadsfasd <yuri@freewisdom.org> or you can say ',"
+        }
+      ],
+      "url": "https://github.com/Python-Markdown/markdown/pull/1675",
+      "title": "Python-Markdown/markdown#1675 (patch)",
+      "display_url": "https://github.com/Python-Markdown/markdown/pull/1675",
+      "display_title": "Python-Markdown/markdown#1675 (patch)"
+    },
+    "isError": false
+  }
+}

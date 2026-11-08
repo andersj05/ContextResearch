@@ -1,0 +1,56 @@
+{
+  "pr": 354,
+  "kind": "info",
+  "args": {
+    "repository_full_name": "python-humanize/humanize",
+    "pr_number": 354
+  },
+  "tool": "mcp__codex_apps__github_get_pr_info",
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "url": "https://github.com/python-humanize/humanize/pull/354",
+      "number": 354,
+      "state": "closed",
+      "merged": true,
+      "mergeable": false,
+      "draft": false,
+      "body": "Noticed while probing edge cases: `fractional()` emits degenerate output when the fractional part rounds to a whole number.\n\n```pycon\n>>> import humanize\n>>> humanize.fractional(2.9999999)\n'2 1/1'        # expected '3'\n>>> humanize.fractional(0.9999999)\n'1/1'          # expected '1'\n>>> humanize.fractional(0)\n'0/1'          # expected '0'\n```\n\n### Cause\n\nAfter `frac = Fraction(number - whole_number).limit_denominator(1000)`, when the fractional part reduces to a whole number the denominator is `1` (numerator ∈ {-1, 0, 1}). The existing special case only handled `numerator == 0` (a plain integer input like `1.0`), so:\n\n* `numerator == 1` (the fraction rounded up to `1/1`) fell through to the mixed-fraction branch → `\"2 1/1\"`;\n* `fractional(0)` produced `\"0/1\"`.\n\nChanges proposed in this pull request:\n\n* Fold any whole-valued fractional part (`denominator == 1`) into the integer part, so the result reads as a normal integer.\n* Add regression tests for `0`, `0.0`, `2.9999999`, `0.9999999`, `-2.9999999`.\n\nAll existing tests pass (`705 passed`); `ruff` and `black` clean.",
+      "title": "Fix `fractional()` emitting degenerate output when the fraction rounds to a whole",
+      "base": "main",
+      "base_sha": "e1a5c7c9efe9f82edc89a2df8c2b599516a87dcb",
+      "head": "fix-fractional-whole-rounding",
+      "head_sha": "828dd244b867f3a97fa2435e88ab765c78b47f07",
+      "head_repo_id": 1306567250,
+      "head_repo_full_name": "semx/humanize",
+      "merge_commit_sha": "08cf2c3026cfd7c553e397e1d91ea069eb2a4978",
+      "user": {
+        "login": "semx",
+        "name": "semx",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/7532921?v=4",
+        "id": 7532921
+      },
+      "requested_reviewers": null,
+      "requested_team_reviewers": null,
+      "diff": null,
+      "comments": null,
+      "created_at": "2026-07-20T12:08:31Z",
+      "updated_at": "2026-09-16T15:47:10Z",
+      "closed_at": "2026-08-29T17:12:24Z",
+      "merged_at": "2026-08-29T17:12:24Z",
+      "commits": 1,
+      "changed_files": 2,
+      "additions": 11,
+      "deletions": 4,
+      "display_url": "https://github.com/python-humanize/humanize/pull/354",
+      "display_title": "Fix `fractional()` emitting degenerate output when the fraction rounds to a whole"
+    },
+    "isError": false
+  }
+}

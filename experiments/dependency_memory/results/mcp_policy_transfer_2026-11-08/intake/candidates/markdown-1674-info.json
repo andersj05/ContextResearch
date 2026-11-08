@@ -1,0 +1,56 @@
+{
+  "pr": 1674,
+  "kind": "info",
+  "args": {
+    "repository_full_name": "Python-Markdown/markdown",
+    "pr_number": 1674
+  },
+  "tool": "mcp__codex_apps__github_get_pr_info",
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "url": "https://github.com/Python-Markdown/markdown/pull/1674",
+      "number": 1674,
+      "state": "closed",
+      "merged": true,
+      "mergeable": false,
+      "draft": false,
+      "body": "#### Description\nFixes #1501.\n\nCurrently a valueless attribute in an attribute list is stored as `key=\"key\"`, which makes the same source render differently — with different *meaning* — depending on the output format:\n\n```py\n>>> markdown.markdown('[download](file.txt){download}', extensions=['attr_list'])\n'<p><a download=\"download\" href=\"file.txt\">download</a></p>'\n>>> markdown.markdown('[download](file.txt){download}', extensions=['attr_list'], output_format='html')\n'<p><a download href=\"file.txt\">download</a></p>'\n```\n\n`download=\"download\"` gives the downloaded file a default name of `download`; bare `download` does not. The reverse problem also existed: an explicit `{download=\"download\"}` was collapsed to bare `download` under `html`.\n\nThis implements the approach sketched by @waylan in https://github.com/Python-Markdown/markdown/issues/1501#issuecomment-2718263348:\n\n- A list of known boolean attributes is incorporated (`markdown/serializers.py: BOOLEAN_ATTRIBUTES`), differing per output format — the XHTML list is the one from the XHTML 1.0 spec, the HTML list is from the HTML spec — and `download` is on neither list.\n- At parse time (`markdown/extensions/attr_list.py`), a valueless attribute is represented internally as `key=None`. When the attribute is assigned to an element, the historic `key=\"key\"` behaviour is maintained *only* for known boolean attributes of the active output format; any other valueless attribute keeps the value `None`, preserving what the user provided.\n- The serializer (`markdown/serializers.py`) renders a `None` value as the bare attribute name in both formats, and renders `key=\"key\"` in the minimized form under `html` only for known boolean attributes — so explicit values are now preserved as provided for non-boolean attributes.\n- Knock-on fixes: `UnescapeTreeprocessor` skips `None` attribute values, and `fenced_code`'s `handle_attrs` (which shares the parser) keeps its historic treatment of a valueless config word as a flag using the key as its own value.\n\nResult:\n\n```py\n>>> markdown.markdown('[download](file.txt){download}', extensions=['attr_list'])\n'<p><a download href=\"file.txt\">download</a></p>'\n>>> markdown.markdown('[download](file.txt){download}', extensions=['attr_list'], output_format='html')\n'<p><a download href=\"file.txt\">download</a></p>'\n>>> markdown.markdown('[download](file.txt){download=\"download\"}', extensions=['attr_list'], output_format='html')\n'<p><a download=\"download\" href=\"file.txt\">download</a></p>'\n>>> markdown.markdown('[x](y){checked}', extensions=['attr_list'])\n'<p><a checked=\"checked\" href=\"y\">x</a></p>'   # known boolean: historic behaviour\n```\n\nBackward compatibility: known boolean attributes render exactly as before in both formats. Three cases in the legacy `attr_list` fixture had expectations which changed, each being an instance of the bug (a valueless non-boolean attribute such as `foo` now renders as bare `foo` instead of `foo=\"foo\"`); at the reviewer's request, those cases were moved out of the legacy fixture and into the new-style tests in `tests/test_syntax/extensions/test_attr_list.py`.\n\nTests: 17 new tests in `tests/test_syntax/extensions/test_attr_list.py` covering valueless non-boolean attributes in both formats, cross-format consistency, explicit `download=\"download\"` preservation, known booleans (shared, XHTML-only `compact`, HTML-only `open`), the `key=None` parse representation, serializer-level rendering of `None` values, and the fenced-code config-word regression. Full suite (`python -m unittest discover tests`, the runner from tox.ini): 1154 tests OK (baseline 1137 OK, same 111 skips) — zero regressions. Note: this change was developed with AI assistance.\n\n#### AI Assistance Disclosure\n- [ ] **No AI tools were used** in preparing this PR.\n- [x] **AI tools were used** and I have disclosed which ones, and have fully reviewed and verified their output.\n\n    AI tools were use to assist with the following:\n\n    - [x] Code\n    - [x] Code Comments\n    - [ ] Documentation\n    - [x] Changelog Entry\n    - [x] Commit Message\n    - [x] The Description Above\n    - [ ] Other: ______________\n\n    Tool used: Muse, Anthropic's coding assistant. It generated the code changes, the new tests, the commit message, and the description above. I ran the full test suite locally to verify the results (1154 tests OK, zero regressions against the 1137-test baseline).\n\n#### Checklist\n- [x] This PR follows the [contribution guidelines](https://python-markdown.github.io/contributing/).\n- [x] The code follows the [Code Style Guide](https://python-markdown.github.io/contributing/#code-style-guide).\n- [x] The commit message follows the [Commit Message Style Guide](https://python-markdown.github.io/contributing/#commit-message-style-guide).\n- [x] I have added or updated relevant docs, including release notes if applicable which follow the [Documentation Style Guide](https://python-markdown.github.io/contributing/#documentation-style-guide).\n- [x] I have added or updated relevant tests.\n- [x] I have not requested, and will not request, an automated AI review for this PR.\n",
+      "title": "attr_list: preserve valueless attributes as provided",
+      "base": "master",
+      "base_sha": "0f0a8604181d982e5e60bfdd6ab39d74ebe51432",
+      "head": "fix/attr-list-valueless-attributes-1501",
+      "head_sha": "7d60264b9ee0d359b35ccc849c0feacd8fb3fafc",
+      "head_repo_id": 1431728495,
+      "head_repo_full_name": "smoltafet/markdown",
+      "merge_commit_sha": "b97b56cb3d65b46eb976ef69c8718fc8de431b69",
+      "user": {
+        "login": "smoltafet",
+        "name": "smoltafet",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/109406581?v=4",
+        "id": 109406581
+      },
+      "requested_reviewers": null,
+      "requested_team_reviewers": null,
+      "diff": null,
+      "comments": null,
+      "created_at": "2026-10-24T02:05:59Z",
+      "updated_at": "2026-10-26T19:35:21Z",
+      "closed_at": "2026-10-26T19:29:50Z",
+      "merged_at": "2026-10-26T19:29:50Z",
+      "commits": 2,
+      "changed_files": 8,
+      "additions": 236,
+      "deletions": 20,
+      "display_url": "https://github.com/Python-Markdown/markdown/pull/1674",
+      "display_title": "attr_list: preserve valueless attributes as provided"
+    },
+    "isError": false
+  }
+}

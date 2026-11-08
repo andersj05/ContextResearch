@@ -1,0 +1,38 @@
+{
+  "pr": 458,
+  "kind": "patch",
+  "args": {
+    "repo_full_name": "mahmoud/boltons",
+    "pr_number": 458
+  },
+  "tool": "mcp__codex_apps__github_fetch_pr_patch",
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "patches": [
+        {
+          "filename": "boltons/dictutils.py",
+          "patch": "@@ -225,6 +225,9 @@ def addlist(self, k, v):\n         Called ``addlist`` for consistency with :meth:`getlist`, but\n         tuples and other sequences and iterables work.\n         \"\"\"\n+        # materialize first: the values are traversed twice below, and a\n+        # one-shot iterator would be empty by the second pass\n+        v = list(v)\n         if not v:\n             return\n         self_insert = self._insert"
+        },
+        {
+          "filename": "boltons/urlutils.py",
+          "patch": "@@ -1123,6 +1123,9 @@ def addlist(self, k, v):\n         Called ``addlist`` for consistency with :meth:`getlist`, but\n         tuples and other sequences and iterables work.\n         \"\"\"\n+        # materialize first: the values are traversed twice below, and a\n+        # one-shot iterator would be empty by the second pass\n+        v = list(v)\n         if not v:\n             return\n         self_insert = self._insert"
+        },
+        {
+          "filename": "tests/test_dictutils.py",
+          "patch": "@@ -270,6 +270,26 @@ def test_addlist():\n     assert len(list(e_omd.iteritems(multi=True))) == 0\n \n \n+def test_addlist_iterator():\n+    # the docstring promises \"tuples and other sequences and iterables work\",\n+    # and a one-shot iterator used to leave the OMD internally inconsistent\n+    omd = OMD()\n+    omd.addlist('a', iter([1, 2, 3]))\n+    omd.addlist('b', (x for x in [4, 5]))\n+\n+    assert omd.keys() == ['a', 'b']\n+    assert omd.getlist('a') == [1, 2, 3]\n+    assert omd.getlist('b') == [4, 5]\n+    assert omd.get('a') == 3\n+    assert len(list(omd.iteritems(multi=True))) == 5\n+\n+    e_omd = OMD()\n+    e_omd.addlist('a', (x for x in []))\n+    assert len(e_omd) == 0\n+    assert e_omd.keys() == []\n+    assert e_omd.get('a') is None\n+\n+\n def test_pop_all():\n     omd = OMD()\n     omd.add('even', 0)"
+        }
+      ],
+      "url": "https://github.com/mahmoud/boltons/pull/458",
+      "title": "mahmoud/boltons#458 (patch)",
+      "display_url": "https://github.com/mahmoud/boltons/pull/458",
+      "display_title": "mahmoud/boltons#458 (patch)"
+    },
+    "isError": false
+  }
+}

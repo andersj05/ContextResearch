@@ -1,0 +1,38 @@
+{
+  "pr": 475,
+  "kind": "patch",
+  "args": {
+    "repo_full_name": "mahmoud/boltons",
+    "pr_number": 475
+  },
+  "tool": "mcp__codex_apps__github_fetch_pr_patch",
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "patches": [
+        {
+          "filename": "CHANGELOG.md",
+          "patch": "@@ -9,6 +9,7 @@ scheme (`YY.MINOR.MICRO`).\n \n _(unreleased)_\n \n+- Fixed [`strutils.iter_splitlines`][strutils.iter_splitlines] and [`strutils.indent`][strutils.indent] recognizing Unicode line separators instead of splitting on spaces followed by `28` or `29`\n - Added [`strutils.ellipsize`][strutils.ellipsize] for word-boundary-aware text truncation with an ellipsis\n - Fixed [`funcutils.wraps`][funcutils.wraps] passing arguments positionally to wrappers that only accept them as keywords ([#261](https://github.com/mahmoud/boltons/issues/261))\n - Fixed [`tableutils.Table.to_text`][tableutils.Table] crashes on empty tables, `None` headers, and short header rows; empty headers now render no header row, matching `to_html`"
+        },
+        {
+          "filename": "boltons/strutils.py",
+          "patch": "@@ -662,7 +662,7 @@ def gzip_bytes(bytestring, level=6):\n \n \n \n-_line_ending_re = re.compile(r'(\\r\\n|\\n|\\x0b|\\f|\\r|\\x85|\\x2028|\\x2029)',\n+_line_ending_re = re.compile(r'(\\r\\n|\\n|\\x0b|\\f|\\r|\\x85|\\u2028|\\u2029)',\n                              re.UNICODE)\n \n "
+        },
+        {
+          "filename": "tests/test_strutils.py",
+          "patch": "@@ -52,6 +52,26 @@ def test_indent():\n     assert strutils.indent(to_indent, '  ') == ref\n \n \n+@pytest.mark.parametrize('line_ending', ['\\u2028', '\\u2029'])\n+def test_iter_splitlines_unicode_line_endings(line_ending):\n+    text = line_ending + 'first' + line_ending + 'second' + line_ending\n+\n+    assert list(strutils.iter_splitlines(text)) == ['', 'first', 'second', '']\n+\n+\n+def test_iter_splitlines_preserves_numbers_after_spaces():\n+    text = 'February 28, or February 29 in a leap year'\n+\n+    assert list(strutils.iter_splitlines(text)) == [text]\n+\n+\n+def test_indent_unicode_line_endings():\n+    text = 'February 28\\u2028February 29\\u2029March 1\\r\\nMarch 2'\n+\n+    assert strutils.indent(text, '  ') == (\n+        '  February 28\\n  February 29\\n  March 1\\n  March 2')\n+\n+\n def test_is_uuid():\n     assert strutils.is_uuid(uuid.uuid4()) == True\n     assert strutils.is_uuid(uuid.uuid4(), version=1) == False"
+        }
+      ],
+      "url": "https://github.com/mahmoud/boltons/pull/475",
+      "title": "mahmoud/boltons#475 (patch)",
+      "display_url": "https://github.com/mahmoud/boltons/pull/475",
+      "display_title": "mahmoud/boltons#475 (patch)"
+    },
+    "isError": false
+  }
+}

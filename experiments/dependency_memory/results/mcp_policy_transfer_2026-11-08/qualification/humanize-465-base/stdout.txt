@@ -1,0 +1,249 @@
+........................................................................ [  8%]
+...................ss......F.....FF..................................... [ 16%]
+........................................................................ [ 24%]
+........................................................................ [ 32%]
+........................................................................ [ 40%]
+........................................................................ [ 48%]
+........................................................................ [ 56%]
+........................................................................ [ 64%]
+........................................................................ [ 72%]
+........................................................................ [ 80%]
+........................................................................ [ 88%]
+........................................................................ [ 96%]
+.............................                                            [100%]
+================================== FAILURES ===================================
+________________________________ test_intcomma ________________________________
+
+    def test_intcomma() -> None:
+        number = 10_000_000
+    
+        assert humanize.intcomma(number) == "10,000,000"
+    
+        try:
+            humanize.i18n.activate("de_DE")
+            assert humanize.intcomma(number) == "10.000.000"
+            assert humanize.intcomma(1_234_567.8901) == "1.234.567,8901"
+            assert humanize.intcomma(1_234_567.89) == "1.234.567,89"
+            assert humanize.intcomma("1234567,89") == "1.234.567,89"
+            assert humanize.intcomma("1.234.567,89") == "1.234.567,89"
+            assert humanize.intcomma("1.234.567,8") == "1.234.567,8"
+    
+            humanize.i18n.activate("fr_FR")
+            assert humanize.intcomma(number) == "10 000 000"
+            assert humanize.intcomma(1_234_567.89) == "1 234 567,89"
+            assert humanize.intcomma("1 234 567,89") == "1 234 567,89"
+    
+            humanize.i18n.activate("pt_BR")
+            assert humanize.intcomma(number) == "10.000.000"
+    
+            humanize.i18n.activate("tr_TR")
+>           assert humanize.intcomma(number) == "10.000.000"
+E           AssertionError: assert '10,000,000' == '10.000.000'
+E             
+E             - 10.000.000
+E             ?   ^   ^
+E             + 10,000,000
+E             ?   ^   ^
+
+tests\test_i18n.py:153: AssertionError
+_________________ test_intword_i18n[tr_TR-1000000-1,0 milyon] _________________
+
+locale = 'tr_TR', number = 1000000, expected_result = '1,0 milyon'
+
+    @pytest.mark.parametrize(
+        "locale, number, expected_result",
+        [
+            # Italian uses comma as decimal separator
+            ("it_IT", 1_000_000, "1,0 milione"),
+            ("it_IT", 1_200_000, "1,2 milioni"),
+            ("it_IT", 1_000_000_000, "1,0 miliardo"),
+            ("it_IT", 3_500_000_000, "3,5 miliardi"),
+            # Turkish uses comma as decimal separator
+            ("tr_TR", 1_000_000, "1,0 milyon"),
+            ("tr_TR", 1_200_000, "1,2 milyon"),
+            # Sinhala uses borrowed scale words with a dot decimal separator
+            ("si_LK", 1_000_000, "1.0 මිලියන"),
+            ("si_LK", 1_200_000, "1.2 මිලියන"),
+            ("si_LK", 3_500_000_000, "3.5 බිලියන"),
+            # Spanish uses dot as decimal separator
+            ("es_ES", 1_000_000, "1.0 millón"),
+            ("es_ES", 3_500_000, "3.5 millones"),
+            ("es_ES", 1_000_000_000, "1.0 mil millones"),
+            ("es_ES", 1_200_000_000, "1.2 miles de millones"),
+            ("es_ES", 1_000_000_000_000, "1.0 billón"),
+            ("es_ES", 6_700_000_000_000, "6.7 billones"),
+            # Latvian uses comma as decimal separator
+            ("lv", 1_000, "1,0 tūkstotis"),
+            ("lv", 1_200, "1,2 tūkstoši"),
+            ("lv", 2_000, "2,0 tūkstoši"),
+            ("lv", 11_000, "11,0 tūkstoši"),
+            ("lv", 21_000, "21,0 tūkstotis"),
+            ("lv", 1_000_000, "1,0 miljons"),
+            ("lv", 2_000_000, "2,0 miljoni"),
+            ("lv", 11_000_000, "11,0 miljoni"),
+            ("lv", 21_000_000, "21,0 miljons"),
+            ("bn_BD", 2_000_000, "2.0 মিলিয়ন"),
+            ("bn_BD", 1_000_000_000_000_000_000_000_000_000_000, "1.0 ননিলিয়ন"),
+            ("bn_BD", 1_000_000_000_000_000_000_000_000_000_000_000, "1.0 ডেসিলিয়ন"),
+            ("bn_BD", 10**100, "1.0 গুগল"),
+            ("fr_FR", "1_000", "1,0 mille"),
+            ("fr_FR", "12_400", "12,4 milles"),
+            ("fr_FR", "12_490", "12,5 milles"),
+            ("fr_FR", "1_000_000", "1,0 million"),
+            ("fr_FR", "-1_000_000", "-1,0 million"),
+            ("fr_FR", "1_200_000", "1,2 millions"),
+            ("fr_FR", "1_290_000", "1,3 millions"),
+            ("fr_FR", "999_999_999", "1,0 milliard"),
+            ("fr_FR", "1_000_000_000", "1,0 milliard"),
+            ("fr_FR", "-1_000_000_000", "-1,0 milliard"),
+            ("fr_FR", "2_000_000_000", "2,0 milliards"),
+            ("fr_FR", "999_999_999_999", "1,0 billion"),
+            ("fr_FR", "1_000_000_000_000", "1,0 billion"),
+            ("fr_FR", "6_000_000_000_000", "6,0 billions"),
+            ("fr_FR", "-6_000_000_000_000", "-6,0 billions"),
+            ("fr_FR", "999_999_999_999_999", "1,0 billiard"),
+            ("fr_FR", "1_000_000_000_000_000", "1,0 billiard"),
+            ("fr_FR", "1_300_000_000_000_000", "1,3 billiards"),
+            ("fr_FR", "-1_300_000_000_000_000", "-1,3 billiards"),
+            ("fr_FR", "3_500_000_000_000_000_000_000", "3,5 trilliards"),
+            ("fr_FR", "8_100_000_000_000_000_000_000_000_000_000_000", "8,1 quintilliards"),
+            (
+                "fr_FR",
+                "-8_100_000_000_000_000_000_000_000_000_000_000",
+                "-8,1 quintilliards",
+            ),
+            (
+                "fr_FR",
+                1_000_000_000_000_000_000_000_000_000_000_000_000,
+                "1000,0 quintilliards",
+            ),
+            (
+                "fr_FR",
+                1_100_000_000_000_000_000_000_000_000_000_000_000,
+                "1100,0 quintilliards",
+            ),
+            (
+                "fr_FR",
+                2_100_000_000_000_000_000_000_000_000_000_000_000,
+                "2100,0 quintilliards",
+            ),
+        ],
+    )
+    def test_intword_i18n(locale: str, number: int, expected_result: str) -> None:
+        try:
+            humanize.i18n.activate(locale)
+        except FileNotFoundError:
+            pytest.skip("Generate .mo with scripts/generate-translation-binaries.sh")
+        else:
+>           assert humanize.intword(number) == expected_result
+E           AssertionError: assert '1.0 milyon' == '1,0 milyon'
+E             
+E             - 1,0 milyon
+E             ?  ^
+E             + 1.0 milyon
+E             ?  ^
+
+tests\test_i18n.py:270: AssertionError
+_________________ test_intword_i18n[tr_TR-1200000-1,2 milyon] _________________
+
+locale = 'tr_TR', number = 1200000, expected_result = '1,2 milyon'
+
+    @pytest.mark.parametrize(
+        "locale, number, expected_result",
+        [
+            # Italian uses comma as decimal separator
+            ("it_IT", 1_000_000, "1,0 milione"),
+            ("it_IT", 1_200_000, "1,2 milioni"),
+            ("it_IT", 1_000_000_000, "1,0 miliardo"),
+            ("it_IT", 3_500_000_000, "3,5 miliardi"),
+            # Turkish uses comma as decimal separator
+            ("tr_TR", 1_000_000, "1,0 milyon"),
+            ("tr_TR", 1_200_000, "1,2 milyon"),
+            # Sinhala uses borrowed scale words with a dot decimal separator
+            ("si_LK", 1_000_000, "1.0 මිලියන"),
+            ("si_LK", 1_200_000, "1.2 මිලියන"),
+            ("si_LK", 3_500_000_000, "3.5 බිලියන"),
+            # Spanish uses dot as decimal separator
+            ("es_ES", 1_000_000, "1.0 millón"),
+            ("es_ES", 3_500_000, "3.5 millones"),
+            ("es_ES", 1_000_000_000, "1.0 mil millones"),
+            ("es_ES", 1_200_000_000, "1.2 miles de millones"),
+            ("es_ES", 1_000_000_000_000, "1.0 billón"),
+            ("es_ES", 6_700_000_000_000, "6.7 billones"),
+            # Latvian uses comma as decimal separator
+            ("lv", 1_000, "1,0 tūkstotis"),
+            ("lv", 1_200, "1,2 tūkstoši"),
+            ("lv", 2_000, "2,0 tūkstoši"),
+            ("lv", 11_000, "11,0 tūkstoši"),
+            ("lv", 21_000, "21,0 tūkstotis"),
+            ("lv", 1_000_000, "1,0 miljons"),
+            ("lv", 2_000_000, "2,0 miljoni"),
+            ("lv", 11_000_000, "11,0 miljoni"),
+            ("lv", 21_000_000, "21,0 miljons"),
+            ("bn_BD", 2_000_000, "2.0 মিলিয়ন"),
+            ("bn_BD", 1_000_000_000_000_000_000_000_000_000_000, "1.0 ননিলিয়ন"),
+            ("bn_BD", 1_000_000_000_000_000_000_000_000_000_000_000, "1.0 ডেসিলিয়ন"),
+            ("bn_BD", 10**100, "1.0 গুগল"),
+            ("fr_FR", "1_000", "1,0 mille"),
+            ("fr_FR", "12_400", "12,4 milles"),
+            ("fr_FR", "12_490", "12,5 milles"),
+            ("fr_FR", "1_000_000", "1,0 million"),
+            ("fr_FR", "-1_000_000", "-1,0 million"),
+            ("fr_FR", "1_200_000", "1,2 millions"),
+            ("fr_FR", "1_290_000", "1,3 millions"),
+            ("fr_FR", "999_999_999", "1,0 milliard"),
+            ("fr_FR", "1_000_000_000", "1,0 milliard"),
+            ("fr_FR", "-1_000_000_000", "-1,0 milliard"),
+            ("fr_FR", "2_000_000_000", "2,0 milliards"),
+            ("fr_FR", "999_999_999_999", "1,0 billion"),
+            ("fr_FR", "1_000_000_000_000", "1,0 billion"),
+            ("fr_FR", "6_000_000_000_000", "6,0 billions"),
+            ("fr_FR", "-6_000_000_000_000", "-6,0 billions"),
+            ("fr_FR", "999_999_999_999_999", "1,0 billiard"),
+            ("fr_FR", "1_000_000_000_000_000", "1,0 billiard"),
+            ("fr_FR", "1_300_000_000_000_000", "1,3 billiards"),
+            ("fr_FR", "-1_300_000_000_000_000", "-1,3 billiards"),
+            ("fr_FR", "3_500_000_000_000_000_000_000", "3,5 trilliards"),
+            ("fr_FR", "8_100_000_000_000_000_000_000_000_000_000_000", "8,1 quintilliards"),
+            (
+                "fr_FR",
+                "-8_100_000_000_000_000_000_000_000_000_000_000",
+                "-8,1 quintilliards",
+            ),
+            (
+                "fr_FR",
+                1_000_000_000_000_000_000_000_000_000_000_000_000,
+                "1000,0 quintilliards",
+            ),
+            (
+                "fr_FR",
+                1_100_000_000_000_000_000_000_000_000_000_000_000,
+                "1100,0 quintilliards",
+            ),
+            (
+                "fr_FR",
+                2_100_000_000_000_000_000_000_000_000_000_000_000,
+                "2100,0 quintilliards",
+            ),
+        ],
+    )
+    def test_intword_i18n(locale: str, number: int, expected_result: str) -> None:
+        try:
+            humanize.i18n.activate(locale)
+        except FileNotFoundError:
+            pytest.skip("Generate .mo with scripts/generate-translation-binaries.sh")
+        else:
+>           assert humanize.intword(number) == expected_result
+E           AssertionError: assert '1.2 milyon' == '1,2 milyon'
+E             
+E             - 1,2 milyon
+E             ?  ^
+E             + 1.2 milyon
+E             ?  ^
+
+tests\test_i18n.py:270: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_i18n.py::test_intcomma - AssertionError: assert '10,000,000...
+FAILED tests/test_i18n.py::test_intword_i18n[tr_TR-1000000-1,0 milyon] - Asse...
+FAILED tests/test_i18n.py::test_intword_i18n[tr_TR-1200000-1,2 milyon] - Asse...
+3 failed, 888 passed, 2 skipped in 5.73s

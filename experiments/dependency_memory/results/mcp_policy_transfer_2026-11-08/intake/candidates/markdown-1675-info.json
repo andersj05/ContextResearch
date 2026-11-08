@@ -1,0 +1,56 @@
+{
+  "pr": 1675,
+  "kind": "info",
+  "args": {
+    "repository_full_name": "Python-Markdown/markdown",
+    "pr_number": 1675
+  },
+  "tool": "mcp__codex_apps__github_get_pr_info",
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "url": "https://github.com/Python-Markdown/markdown/pull/1675",
+      "number": 1675,
+      "state": "closed",
+      "merged": true,
+      "mergeable": false,
+      "draft": false,
+      "body": "#### Description\n\nAutomatic links currently recognize only HTTP and FTP schemes. Other schemes\nare emitted as raw markup, or incorrectly matched as email addresses when the\nURL contains user information. For example:\n\n```html\n<!-- Before -->\n<p><ssh://example.org></p>\n<p><a href=\"mailto:ssh://user@example.org/path\">ssh://user@example.org/path</a></p>\n<!-- After -->\n<p><a href=\"ssh://example.org\">ssh://example.org</a></p>\n<p><a href=\"ssh://user@example.org/path\">ssh://user@example.org/path</a></p>\n```\n\nThe before example above decodes the HTML entities used to obfuscate email\naddresses for readability.\n\nReplace the hard-coded scheme alternatives with a letter-led scheme pattern,\nallowing letters, digits, `+`, `.` and `-` after the first character. Keep the\nexisting `://` delimiter, destination matching and link renderer. This follows\nthe URL expansion discussed in #1244; raw HTML handling and URI forms without\n`://`, such as `<urn:foo>`, remain unchanged.\n\nAdd tests for SSH and Git URLs with user information, scheme variants,\nquery-string escaping, link boundaries and code spans. Update the syntax\ndocumentation and add an unreleased changelog entry under Added.\n\nFixes #1244.\n\nValidation on Windows, CPython 3.12.14:\n\n- Focused autolink, link and raw HTML tests: 57 passed. The new user-information\n  regression fails for both cases when run with the upstream pattern.\n- Full suite: 1,144 tests run, 111 skipped, no failures or errors. The optional\n  HTML Tidy and pinned Pygments environments were not exercised.\n- Changed Python files pass Flake8. Repository-wide Flake8 7.2.0 reports four\n  pre-existing E201/E202 errors in the untouched `markdown/postprocessors.py:90`.\n\nOther Python versions and documentation/link/spelling builds were not run.\n\n#### AI Assistance Disclosure\n<!-- Please select exactly ONE of the following: -->\n- [ ] **No AI tools were used** in preparing this PR.\n- [x] **AI tools were used** and I have disclosed which ones, and have fully reviewed and verified their output.\n\n    OpenAI Codex assisted with issue research, reproduction, implementation,\n    tests, documentation, changelog, commit message and this PR description.\n    A Codex sub-agent reviewed the local patch; no automated AI review has\n    been requested on this upstream PR.\n\n    AI tools were used to assist with the following:\n\n    - [x] Code\n    - [ ] Code Comments\n    - [x] Documentation\n    - [x] Changelog Entry\n    - [x] Commit Message\n    - [x] The Description Above\n    - [x] Other: regression tests and local patch review\n\n#### Checklist\n- [x] This PR follows the [contribution guidelines](https://python-markdown.github.io/contributing/).\n- [x] The code follows the [Code Style Guide](https://python-markdown.github.io/contributing/#code-style-guide).\n- [x] The commit message follows the [Commit Message Style Guide](https://python-markdown.github.io/contributing/#commit-message-style-guide).\n- [x] I have added or updated relevant docs, including release notes if applicable which follow the [Documentation Style Guide](https://python-markdown.github.io/contributing/#documentation-style-guide).\n- [x] I have added or updated relevant tests.\n- [x] I have not requested, and will not request, an automated AI review for this PR. <!-- You are welcome to do so in your own fork. -->",
+      "title": "Recognize additional URL schemes in automatic links",
+      "base": "master",
+      "base_sha": "b97b56cb3d65b46eb976ef69c8718fc8de431b69",
+      "head": "fix/autolinks-url-schemes",
+      "head_sha": "7299311dd87292d9610dc41a93ade605bb7ed424",
+      "head_repo_id": 1432040267,
+      "head_repo_full_name": "girinataraj/markdown",
+      "merge_commit_sha": "527b81ee8add2782e97db5c27e35ba46c1779b71",
+      "user": {
+        "login": "girinataraj",
+        "name": "girinataraj",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/53966448?v=4",
+        "id": 53966448
+      },
+      "requested_reviewers": null,
+      "requested_team_reviewers": null,
+      "diff": null,
+      "comments": null,
+      "created_at": "2026-10-24T10:36:31Z",
+      "updated_at": "2026-10-26T19:40:55Z",
+      "closed_at": "2026-10-26T19:40:55Z",
+      "merged_at": "2026-10-26T19:40:55Z",
+      "commits": 4,
+      "changed_files": 4,
+      "additions": 76,
+      "deletions": 1,
+      "display_url": "https://github.com/Python-Markdown/markdown/pull/1675",
+      "display_title": "Recognize additional URL schemes in automatic links"
+    },
+    "isError": false
+  }
+}

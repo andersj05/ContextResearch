@@ -1,0 +1,55 @@
+{
+  "pr": 445,
+  "kind": "info",
+  "args": {
+    "repository_full_name": "tkem/cachetools",
+    "pr_number": 445
+  },
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "url": "https://github.com/tkem/cachetools/pull/445",
+      "number": 445,
+      "state": "closed",
+      "merged": true,
+      "mergeable": false,
+      "draft": false,
+      "body": "# Description\n\nOn class access, `@cachedmethod` methods now return a small callable object\ninstead of a plain function. Calling through the class, as in\n`Cached.get(obj, 1)`, still works as before.\n\n## Motivation and Context\n\nSince v7.2.2, calling a `@cachedmethod` method on an autospec mock raises\n`TypeError: missing a required argument`. See #443 for a reproduction.\n\n`create_autospec()` drops `self` only from plain functions in the class\n`__dict__`. Here that entry is the descriptor, so mock takes whatever class\naccess returns as the instance-call signature. Since v7.2.2 that is a function\nwith signature `(self, key)`, so the first argument is bound to `self`.\n\nThe fix returns a callable object instead, so mock checks calls against its\n`__call__(self, /, *args, **kwargs)`. `functools.update_wrapper()` keeps\n`__wrapped__`, `__name__` and `__qualname__`, so `inspect.signature(Cached.get)`\nis unchanged.\n\nBehavior notes:\n\n- Autospec mocks accept any arguments for these methods, as they did in v7.2.1.\n  Exact parity with undecorated methods isn't possible while the class\n  attribute is a descriptor.\n- In v7.2.1, autospec mocks also had `cache_clear`, `cache_info` and the other\n  wrapper attributes. Since v7.2.2 they don't, and this PR does not bring them\n  back.\n- Calling through the class without an instance still raises `TypeError`, with\n  a different message.\n\n## Related Issue\n\nhttps://github.com/tkem/cachetools/issues/443\n\n## Has this been tested and documented?\n\n`tox` passes (py, docs, doctest, pyright, ruff, ruff-format).\n\n`test_autospec_call` makes positional and keyword calls on an\n`instance=True` autospec mock. It fails without the fix. The existing\n`test_autospec_no_warnings` only built the mock, which is why it missed this\nregression.\n\nCommits:\n\n- Fix #443: Restore autospec calls to @cachedmethod methods.\n- Tests for #443: Call @cachedmethod methods on autospec mocks.\n\nNo documentation changes; this restores earlier behavior.",
+      "title": "Restore autospec calls to @cachedmethod decorated methods",
+      "base": "dev/v7.2.x",
+      "base_sha": "eba200635273fe45b67e669b84cb45f995b27c24",
+      "head": "cachedmethod_autospec",
+      "head_sha": "cf7a9bd0528c071d3ec4b48f2b90555ec01d1a28",
+      "head_repo_id": 1173536076,
+      "head_repo_full_name": "mdecuir/cachetools",
+      "merge_commit_sha": "95e6addbd82afd75f81cb5650f32f6d74af2f1f9",
+      "user": {
+        "login": "mdecuir",
+        "name": "mdecuir",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/2982120?v=4",
+        "id": 2982120
+      },
+      "requested_reviewers": null,
+      "requested_team_reviewers": null,
+      "diff": null,
+      "comments": null,
+      "created_at": "2026-10-19T15:51:46Z",
+      "updated_at": "2026-10-19T17:13:58Z",
+      "closed_at": "2026-10-19T17:13:58Z",
+      "merged_at": "2026-10-19T17:13:58Z",
+      "commits": 3,
+      "changed_files": 2,
+      "additions": 36,
+      "deletions": 7,
+      "display_url": "https://github.com/tkem/cachetools/pull/445",
+      "display_title": "Restore autospec calls to @cachedmethod decorated methods"
+    },
+    "isError": false
+  }
+}

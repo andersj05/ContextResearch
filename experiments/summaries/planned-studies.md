@@ -25,9 +25,9 @@ Saved results: [experiments/dependency_memory/results/navigation_mcp_smoke_2026-
 
 **Fresh optional source policies through native MCP** — 2026-11-08 · prepared
 
-Pre-intake source-policy, population and prompt-template freeze. Public task qualification may proceed without model calls. The proposed eight-task four-arm two-repeat allocation has no admitted identities.
+Ordered intake selects eight unused public repairs from 13 qualified candidates across four repositories, two novel to prior cohorts and five dependency-bearing. All selected original suites pass and target regressions fail base/pass reference. Sixty local controls and every failed attempt are retained; no model or selector screening calls. The 64 proposed identities remain unadmitted.
 
-**Limits:** Model smoke, real-project isolation/runtime qualification, exact task and analysis freeze, and explicit payload/destination approval remain gates. No efficacy, adoption or quality-term benefit measured.
+**Limits:** Public historical tasks and overlapping repair families; declared optional test coverage and Windows compatibility setup. Separate smoke approval, real-project actor/runtime qualification and final prompts/access/analysis freeze remain gates. No efficacy, adoption or quality-term benefit measured.
 
 Read first: [experiments/dependency_memory/mcp_policy_transfer/README.md](../dependency_memory/mcp_policy_transfer/README.md); [experiments/dependency_memory/results/mcp_policy_transfer_2026-11-08/README.md](../dependency_memory/results/mcp_policy_transfer_2026-11-08/README.md).
 

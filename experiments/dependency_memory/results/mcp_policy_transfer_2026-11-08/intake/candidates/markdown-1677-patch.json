@@ -1,0 +1,38 @@
+{
+  "pr": 1677,
+  "kind": "patch",
+  "args": {
+    "repo_full_name": "Python-Markdown/markdown",
+    "pr_number": 1677
+  },
+  "tool": "mcp__codex_apps__github_fetch_pr_patch",
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "patches": [
+        {
+          "filename": "docs/changelog.md",
+          "patch": "@@ -18,6 +18,8 @@ See the [Contributing Guide](contributing.md) for details.\n \n * Fix quadratic-time id generation in the `toc` extension when many headers\n   share the same text.\n+* Ignore glossary abbreviations with empty definitions after inline elements,\n+  consistently with abbreviations before inline elements.\n * Strip complete HTML tags with quoted `>` characters from `toc` labels and\n   generated heading IDs.\n * Fix quadratic-time regex backtracking in `attr_list` when a block ends with an"
+        },
+        {
+          "filename": "markdown/extensions/abbr.py",
+          "patch": "@@ -119,9 +119,10 @@ def iter_element(self, el: etree.Element, parent: etree.Element | None = None) -\n             index = list(parent).index(el) + 1\n             if not isinstance(tail, AtomicString):\n                 for m in reversed(list(self.RE.finditer(tail))):\n-                    abbr = self.create_element(self.abbrs[m.group(0)], m.group(0), tail[m.end():])\n-                    parent.insert(index, abbr)\n-                    tail = tail[:m.start()]\n+                    if self.abbrs[m.group(0)]:\n+                        abbr = self.create_element(self.abbrs[m.group(0)], m.group(0), tail[m.end():])\n+                        parent.insert(index, abbr)\n+                        tail = tail[:m.start()]\n                 el.tail = tail\n \n     def run(self, root: etree.Element) -> etree.Element | None:"
+        },
+        {
+          "filename": "tests/test_syntax/extensions/test_abbr.py",
+          "patch": "@@ -178,6 +178,14 @@ def test_abbr_glossary(self):\n             extensions=[AbbrExtension(glossary=glossary)]\n         )\n \n+    def test_abbr_glossary_empty_definition(self):\n+        self.assertMarkdownRenders(\n+            'HTML W3C HTML *word* HTML W3C HTML',\n+            '<p>HTML <abbr title=\"World Wide Web Consortium\">W3C</abbr> HTML '\n+            '<em>word</em> HTML <abbr title=\"World Wide Web Consortium\">W3C</abbr> HTML</p>',\n+            extensions=[AbbrExtension(glossary={'HTML': '', 'W3C': 'World Wide Web Consortium'})]\n+        )\n+\n     def test_abbr_glossary_2(self):\n \n         glossary = {"
+        }
+      ],
+      "url": "https://github.com/Python-Markdown/markdown/pull/1677",
+      "title": "Python-Markdown/markdown#1677 (patch)",
+      "display_url": "https://github.com/Python-Markdown/markdown/pull/1677",
+      "display_title": "Python-Markdown/markdown#1677 (patch)"
+    },
+    "isError": false
+  }
+}

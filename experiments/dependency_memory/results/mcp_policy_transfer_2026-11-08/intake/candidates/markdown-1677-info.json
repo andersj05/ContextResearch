@@ -1,0 +1,56 @@
+{
+  "pr": 1677,
+  "kind": "info",
+  "args": {
+    "repository_full_name": "Python-Markdown/markdown",
+    "pr_number": 1677
+  },
+  "tool": "mcp__codex_apps__github_get_pr_info",
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "url": "https://github.com/Python-Markdown/markdown/pull/1677",
+      "number": 1677,
+      "state": "closed",
+      "merged": true,
+      "mergeable": false,
+      "draft": false,
+      "body": "#### Description\n\nAn empty glossary definition is already ignored when an abbreviation occurs\nin an element's text. After an inline element, the same abbreviation is\nincorrectly wrapped in an empty-title `<abbr>` element.\n\nFor example:\n\n```python\nimport markdown\nfrom markdown.extensions.abbr import AbbrExtension\n\nmarkdown.markdown('*word* HTML', extensions=[AbbrExtension(glossary={'HTML': ''})])\n```\n\nActual output:\n\n```html\n<p><em>word</em> <abbr title=\"\">HTML</abbr></p>\n```\n\nExpected output:\n\n```html\n<p><em>word</em> HTML</p>\n```\n\nApply the existing nonempty-definition check to element tails as well. Add a\nregression with empty and nonempty glossary definitions before and after an\nemphasis element, and an unreleased changelog entry.\n\nThe new regression failed before the fix. All 31 abbreviation tests pass\nafterward. `python -m unittest discover tests` reports 1,138 tests run, OK,\nwith 52 skipped on Windows / CPython 3.14.0. Optional Pygments and Tidy\ndependencies were not installed. Changed-file Flake8 passes. Full Flake8\nreports four unchanged E201/E202 findings in `postprocessors.py:90`, also\nreproduced from the base source.\n\n#### AI Assistance Disclosure\n\n- [ ] **No AI tools were used** in preparing this PR.\n- [x] **AI tools were used** and I have disclosed which ones, and have fully reviewed and verified their output.\n\n    OpenAI Codex generated the proposed fix, regression test, changelog entry,\n    proposed commit message and this draft description. The submitter must\n    personally review and\n    understand the changes before checking the declaration above.\n\n    AI tools were used to assist with the following:\n\n    - [x] Code\n    - [ ] Code Comments\n    - [x] Documentation\n    - [x] Changelog Entry\n    - [x] Commit Message\n    - [x] The Description Above\n    - [ ] Other: ______________\n\n#### Checklist\n\n- [x] This PR follows the [contribution guidelines](https://python-markdown.github.io/contributing/).\n- [x] The code follows the [Code Style Guide](https://python-markdown.github.io/contributing/#code-style-guide).\n- [x] The commit message follows the [Commit Message Style Guide](https://python-markdown.github.io/contributing/#commit-message-style-guide).\n- [x] I have added or updated relevant docs, including release notes if applicable which follow the [Documentation Style Guide](https://python-markdown.github.io/contributing/#documentation-style-guide).\n- [x] I have added or updated relevant tests.\n- [x] I have not requested, and will not request, an automated AI review for this PR.\n",
+      "title": "Ignore empty abbreviation definitions in element tails",
+      "base": "master",
+      "base_sha": "e76f0b739b5c081f5b6da56a0a5b647c07e4252c",
+      "head": "fix/abbr-empty-tail-definitions",
+      "head_sha": "391f898bc78703c9fc9b8c3cf90a5fdfbeadf1f0",
+      "head_repo_id": 1432610255,
+      "head_repo_full_name": "Nikhil-4404/markdown",
+      "merge_commit_sha": "8bfb9aaa49399b3c5104bc85402097f6cd11b67d",
+      "user": {
+        "login": "Nikhil-4404",
+        "name": "Nikhil-4404",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/202888894?v=4",
+        "id": 202888894
+      },
+      "requested_reviewers": null,
+      "requested_team_reviewers": null,
+      "diff": null,
+      "comments": null,
+      "created_at": "2026-10-24T21:33:38Z",
+      "updated_at": "2026-10-26T19:50:20Z",
+      "closed_at": "2026-10-26T19:50:20Z",
+      "merged_at": "2026-10-26T19:50:20Z",
+      "commits": 2,
+      "changed_files": 3,
+      "additions": 14,
+      "deletions": 3,
+      "display_url": "https://github.com/Python-Markdown/markdown/pull/1677",
+      "display_title": "Ignore empty abbreviation definitions in element tails"
+    },
+    "isError": false
+  }
+}

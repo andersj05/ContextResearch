@@ -1,0 +1,121 @@
+................................................................................................................................s................................................................................ssssssssssssssssssssssssssssssssssssssssssssss............................................................................ss......................................................................................................................................................................................................................ss...............................................sssssssssssssssssssssssssssssssssssssssss............................sssssssssssssssssss......................................................................................................................................................................................................................................................................................F.FF....................................................FFFFFF......................................................................................................................
+======================================================================
+FAIL: testCustomLabelAttributeWithAngleBracket (test_syntax.extensions.test_toc.TestTOC.testCustomLabelAttributeWithAngleBracket)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\jense\Desktop\ContextResearch\build\mcp-policy-transfer\20261108\qualification\markdown-1671-base\tests\test_syntax\extensions\test_toc.py", line 184, in testCustomLabelAttributeWithAngleBracket
+    self.assertMarkdownRenders(
+  File "C:\Users\jense\Desktop\ContextResearch\build\mcp-policy-transfer\20261108\qualification\markdown-1671-base\markdown\test_tools.py", line 79, in assertMarkdownRenders
+    self.assertEqual(getattr(md, key), value)
+AssertionError: '<div[41 chars]-support">3"&gt;Python &amp; support</a></li>\n</ul>\n</div>\n' != '<div[41 chars]-support">Python &amp; support</a></li>\n</ul>\n</div>\n'
+  <div class="toc">
+  <ul>
+- <li><a href="#python-support">3"&gt;Python &amp; support</a></li>
+?                               ------
++ <li><a href="#python-support">Python &amp; support</a></li>
+  </ul>
+  </div>
+
+
+======================================================================
+FAIL: testHTMLAttributeWithAngleBracket (test_syntax.extensions.test_toc.TestTOC.testHTMLAttributeWithAngleBracket) (quote='"')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\jense\Desktop\ContextResearch\build\mcp-policy-transfer\20261108\qualification\markdown-1671-base\tests\test_syntax\extensions\test_toc.py", line 162, in testHTMLAttributeWithAngleBracket
+    self.assertMarkdownRenders(
+  File "C:\Users\jense\Desktop\ContextResearch\build\mcp-policy-transfer\20261108\qualification\markdown-1671-base\markdown\test_tools.py", line 77, in assertMarkdownRenders
+    self.assertMultiLineEqual(output, expected)
+AssertionError: '<h1 id="3python-support"><abbr title="Python > 3">Python</abbr> support</h1>' != '<h1 id="python-support"><abbr title="Python > 3">Python</abbr> support</h1>'
+- <h1 id="3python-support"><abbr title="Python > 3">Python</abbr> support</h1>
+?         -
++ <h1 id="python-support"><abbr title="Python > 3">Python</abbr> support</h1>
+
+
+======================================================================
+FAIL: testHTMLAttributeWithAngleBracket (test_syntax.extensions.test_toc.TestTOC.testHTMLAttributeWithAngleBracket) (quote="'")
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\jense\Desktop\ContextResearch\build\mcp-policy-transfer\20261108\qualification\markdown-1671-base\tests\test_syntax\extensions\test_toc.py", line 162, in testHTMLAttributeWithAngleBracket
+    self.assertMarkdownRenders(
+  File "C:\Users\jense\Desktop\ContextResearch\build\mcp-policy-transfer\20261108\qualification\markdown-1671-base\markdown\test_tools.py", line 77, in assertMarkdownRenders
+    self.assertMultiLineEqual(output, expected)
+AssertionError: '<h1 id="3python-support"><abbr title=\'Python > 3\'>Python</abbr> support</h1>' != '<h1 id="python-support"><abbr title=\'Python > 3\'>Python</abbr> support</h1>'
+- <h1 id="3python-support"><abbr title='Python > 3'>Python</abbr> support</h1>
+?         -
++ <h1 id="python-support"><abbr title='Python > 3'>Python</abbr> support</h1>
+
+
+======================================================================
+FAIL: testStripElementWithQuotedBrackets (test_syntax.extensions.test_toc.testStripTags.testStripElementWithQuotedBrackets) (tag='<abbr title="Python > 3">')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\jense\Desktop\ContextResearch\build\mcp-policy-transfer\20261108\qualification\markdown-1671-base\tests\test_syntax\extensions\test_toc.py", line 1514, in testStripElementWithQuotedBrackets
+    self.assertEqual(strip_tags(f'foo {tag}bar</abbr>'), 'foo bar')
+AssertionError: 'foo 3">bar' != 'foo bar'
+- foo 3">bar
+?     ---
++ foo bar
+
+
+======================================================================
+FAIL: testStripElementWithQuotedBrackets (test_syntax.extensions.test_toc.testStripTags.testStripElementWithQuotedBrackets) (tag="<abbr title='Python > 3'>")
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\jense\Desktop\ContextResearch\build\mcp-policy-transfer\20261108\qualification\markdown-1671-base\tests\test_syntax\extensions\test_toc.py", line 1514, in testStripElementWithQuotedBrackets
+    self.assertEqual(strip_tags(f'foo {tag}bar</abbr>'), 'foo bar')
+AssertionError: "foo 3'>bar" != 'foo bar'
+- foo 3'>bar
+?     ---
++ foo bar
+
+
+======================================================================
+FAIL: testStripElementWithQuotedBrackets (test_syntax.extensions.test_toc.testStripTags.testStripElementWithQuotedBrackets) (tag='<abbr title="3 < Python > 2">')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\jense\Desktop\ContextResearch\build\mcp-policy-transfer\20261108\qualification\markdown-1671-base\tests\test_syntax\extensions\test_toc.py", line 1514, in testStripElementWithQuotedBrackets
+    self.assertEqual(strip_tags(f'foo {tag}bar</abbr>'), 'foo bar')
+AssertionError: 'foo 2">bar' != 'foo bar'
+- foo 2">bar
+?     ---
++ foo bar
+
+
+======================================================================
+FAIL: testStripElementWithQuotedBrackets (test_syntax.extensions.test_toc.testStripTags.testStripElementWithQuotedBrackets) (tag='<abbr title="Python\n> 3">')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\jense\Desktop\ContextResearch\build\mcp-policy-transfer\20261108\qualification\markdown-1671-base\tests\test_syntax\extensions\test_toc.py", line 1514, in testStripElementWithQuotedBrackets
+    self.assertEqual(strip_tags(f'foo {tag}bar</abbr>'), 'foo bar')
+AssertionError: 'foo 3">bar' != 'foo bar'
+- foo 3">bar
+?     ---
++ foo bar
+
+
+======================================================================
+FAIL: testStripElementWithQuotedBrackets (test_syntax.extensions.test_toc.testStripTags.testStripElementWithQuotedBrackets) (tag='<abbr title="Python\'s > operator">')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\jense\Desktop\ContextResearch\build\mcp-policy-transfer\20261108\qualification\markdown-1671-base\tests\test_syntax\extensions\test_toc.py", line 1514, in testStripElementWithQuotedBrackets
+    self.assertEqual(strip_tags(f'foo {tag}bar</abbr>'), 'foo bar')
+AssertionError: 'foo operator">bar' != 'foo bar'
+- foo operator">bar
++ foo bar
+
+
+======================================================================
+FAIL: testStripElementWithQuotedBrackets (test_syntax.extensions.test_toc.testStripTags.testStripElementWithQuotedBrackets) (tag='<abbr title=\'The "greater than" > operator\'>')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\jense\Desktop\ContextResearch\build\mcp-policy-transfer\20261108\qualification\markdown-1671-base\tests\test_syntax\extensions\test_toc.py", line 1514, in testStripElementWithQuotedBrackets
+    self.assertEqual(strip_tags(f'foo {tag}bar</abbr>'), 'foo bar')
+AssertionError: "foo operator'>bar" != 'foo bar'
+- foo operator'>bar
++ foo bar
+
+
+----------------------------------------------------------------------
+Ran 1136 tests in 1.753s
+
+FAILED (failures=9, skipped=111)

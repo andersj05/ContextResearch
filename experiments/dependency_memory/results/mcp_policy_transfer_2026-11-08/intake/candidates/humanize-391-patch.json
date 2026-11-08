@@ -1,0 +1,46 @@
+{
+  "pr": 391,
+  "kind": "patch",
+  "args": {
+    "repo_full_name": "python-humanize/humanize",
+    "pr_number": 391
+  },
+  "tool": "mcp__codex_apps__github_fetch_pr_patch",
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "patches": [
+        {
+          "filename": "README.md",
+          "patch": "@@ -233,10 +233,12 @@ FileNotFoundError: [Errno 2] No translation file found for domain: 'humanize'\n How to add new phrases to existing locale files:\n \n ```sh\n-xgettext --from-code=UTF-8 -o humanize.pot -k'_' -k'N_' -k'P_:1c,2' -k'NS_:1,2' -k'_ngettext:1,2' -l python src/humanize/*.py  # extract new phrases\n-msgmerge -U src/humanize/locale/ru_RU/LC_MESSAGES/humanize.po humanize.pot # add them to locale files\n+scripts/update-translations.sh\n ```\n \n+This extracts new phrases from the source code into `humanize.pot`, merges them into\n+each locale's `.po` file and compiles the binary `.mo` catalogs.\n+\n How to add a new locale:\n \n ```sh"
+        },
+        {
+          "filename": "scripts/update-translations.sh",
+          "patch": "@@ -1,7 +1,17 @@\n set -e\n \n # extract new phrases\n-xgettext --from-code=UTF-8 -o humanize.pot -k'_' -k'N_' -k'P_:1c,2' -k'NS_:1,2' -k'_ngettext:1,2' -l python src/humanize/*.py\n+xgettext \\\n+    --from-code=UTF-8 \\\n+    -o humanize.pot \\\n+    -k'_' \\\n+    -k'N_' \\\n+    -k'P_:1c,2' \\\n+    -k'PS_:1c,2' \\\n+    -k'NS_:1,2' \\\n+    -k'_ngettext:1,2' \\\n+    -l python \\\n+    src/humanize/*.py\n \n for d in src/humanize/locale/*/; do\n     locale=\"$(basename $d)\""
+        },
+        {
+          "filename": "src/humanize/i18n.py",
+          "patch": "@@ -179,6 +179,19 @@ def num_name(n):\n     return singular, plural\n \n \n+def _pgettext_noop(msgctxt: str, message: str) -> tuple[str, str]:\n+    \"\"\"Mark a contextual translation without translating it.\n+\n+    Args:\n+        msgctxt (str): Context of the translation.\n+        message (str): Text to translate in the future.\n+\n+    Returns:\n+        tuple: Original context and text, unchanged.\n+    \"\"\"\n+    return msgctxt, message\n+\n+\n def thousands_separator() -> str:\n     \"\"\"Return the thousands separator for a locale, default to comma.\n "
+        },
+        {
+          "filename": "src/humanize/number.py",
+          "patch": "@@ -7,9 +7,11 @@\n import bisect\n \n from .i18n import _gettext as _\n+from .i18n import _gettext_noop as N_\n from .i18n import _ngettext, decimal_separator, thousands_separator\n from .i18n import _ngettext_noop as NS_\n from .i18n import _pgettext as P_\n+from .i18n import _pgettext_noop as PS_\n \n TYPE_CHECKING = False\n if TYPE_CHECKING:\n@@ -35,18 +37,43 @@\n }\n _SUPERSCRIPT_TRANS = str.maketrans(_SUPERSCRIPT_MAP)\n \n-_ORDINAL_SUFFIXES = (\"th\", \"st\", \"nd\", \"rd\", \"th\", \"th\", \"th\", \"th\", \"th\", \"th\")\n+_ORDINAL_SUFFIXES = {\n+    \"male\": (\n+        PS_(\"0 (male)\", \"th\"),\n+        PS_(\"1 (male)\", \"st\"),\n+        PS_(\"2 (male)\", \"nd\"),\n+        PS_(\"3 (male)\", \"rd\"),\n+        PS_(\"4 (male)\", \"th\"),\n+        PS_(\"5 (male)\", \"th\"),\n+        PS_(\"6 (male)\", \"th\"),\n+        PS_(\"7 (male)\", \"th\"),\n+        PS_(\"8 (male)\", \"th\"),\n+        PS_(\"9 (male)\", \"th\"),\n+    ),\n+    \"female\": (\n+        PS_(\"0 (female)\", \"th\"),\n+        PS_(\"1 (female)\", \"st\"),\n+        PS_(\"2 (female)\", \"nd\"),\n+        PS_(\"3 (female)\", \"rd\"),\n+        PS_(\"4 (female)\", \"th\"),\n+        PS_(\"5 (female)\", \"th\"),\n+        PS_(\"6 (female)\", \"th\"),\n+        PS_(\"7 (female)\", \"th\"),\n+        PS_(\"8 (female)\", \"th\"),\n+        PS_(\"9 (female)\", \"th\"),\n+    ),\n+}\n _APNUMBER_WORDS = (\n-    \"zero\",\n-    \"one\",\n-    \"two\",\n-    \"three\",\n-    \"four\",\n-    \"five\",\n-    \"six\",\n-    \"seven\",\n-    \"eight\",\n-    \"nine\",\n+    N_(\"zero\"),\n+    N_(\"one\"),\n+    N_(\"two\"),\n+    N_(\"three\"),\n+    N_(\"four\"),\n+    N_(\"five\"),\n+    N_(\"six\"),\n+    N_(\"seven\"),\n+    N_(\"eight\"),\n+    N_(\"nine\"),\n )\n \n \n@@ -110,7 +137,7 @@ def ordinal(value: NumberOrString, gender: str = \"male\") -> str:\n         return str(value)\n     gender = \"male\" if gender == \"male\" else \"female\"\n     digit = 0 if value % 100 in (11, 12, 13) else value % 10\n-    return f\"{value}{P_(f'{digit} ({gender})', _ORDINAL_SUFFIXES[digit])}\"\n+    return f\"{value}{P_(*_ORDINAL_SUFFIXES[gender][digit])}\"\n \n \n def intcomma(value: NumberOrString, ndigits: int | None = None) -> str:"
+        },
+        {
+          "filename": "tests/test_i18n.py",
+          "patch": "@@ -3,20 +3,72 @@\n from __future__ import annotations\n \n import datetime as dt\n+import gettext\n import importlib\n-import pathlib\n+import shutil\n+import subprocess\n+from pathlib import Path\n \n import pytest\n from freezegun import freeze_time\n \n import humanize\n \n-LOCALE_DIR = pathlib.Path(humanize.i18n.__file__).parent / \"locale\"\n+LOCALE_DIR = Path(humanize.i18n.__file__).parent / \"locale\"\n \n with freeze_time(\"2020-02-02\"):\n     NOW = dt.datetime.now(tz=dt.timezone.utc)\n \n \n+@pytest.mark.parametrize(\"locale, one\", [(\"de_DE\", \"eins\"), (\"fr_FR\", \"un\")])\n+def test_update_translations(\n+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, locale: str, one: str\n+) -> None:\n+    for command in (\"bash\", \"xgettext\", \"msgmerge\", \"msgfmt\"):\n+        if shutil.which(command) is None:\n+            pytest.skip(f\"Translation updates require {command}\")\n+\n+    root = Path(__file__).resolve().parents[1]\n+    source = root / \"src\" / \"humanize\"\n+    destination = tmp_path / \"src\" / \"humanize\"\n+    messages = destination / \"locale\" / locale / \"LC_MESSAGES\"\n+    messages.mkdir(parents=True)\n+    for path in source.glob(\"*.py\"):\n+        shutil.copy2(path, destination)\n+    catalog = messages / \"humanize.po\"\n+    shutil.copy2(source / \"locale\" / locale / \"LC_MESSAGES\" / \"humanize.po\", catalog)\n+    binary = catalog.with_suffix(\".mo\")\n+    subprocess.run([\"msgfmt\", \"--check\", \"-o\", str(binary), str(catalog)], check=True)\n+\n+    results = []\n+    try:\n+        for updated in (False, True):\n+            if updated:\n+                subprocess.run(\n+                    [\"bash\", str(root / \"scripts\" / \"update-translations.sh\")],\n+                    cwd=tmp_path,\n+                    check=True,\n+                )\n+            with binary.open(\"rb\") as stream:\n+                translation = gettext.GNUTranslations(stream)\n+            # Replace the cached catalog so the second pass uses the updated one.\n+            monkeypatch.setitem(humanize.i18n._TRANSLATIONS, locale, translation)\n+            humanize.activate(locale)\n+            results.append(\n+                [humanize.apnumber(value) for value in range(10)]\n+                + [\n+                    humanize.ordinal(value, gender=gender)\n+                    for gender in (\"male\", \"female\")\n+                    for value in range(10)\n+                ]\n+            )\n+    finally:\n+        humanize.deactivate()\n+\n+    assert results[0][1] == one\n+    assert results[1] == results[0]\n+\n+\n @freeze_time(\"2020-02-02\")\n def test_i18n() -> None:\n     three_seconds = NOW - dt.timedelta(seconds=3)"
+        }
+      ],
+      "url": "https://github.com/python-humanize/humanize/pull/391",
+      "title": "python-humanize/humanize#391 (patch)",
+      "display_url": "https://github.com/python-humanize/humanize/pull/391",
+      "display_title": "python-humanize/humanize#391 (patch)"
+    },
+    "isError": false
+  }
+}

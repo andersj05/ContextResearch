@@ -1,0 +1,158 @@
+........................................................................ [ 11%]
+........................................................................ [ 22%]
+...................................................F.................... [ 34%]
+....................................................FFFFFF.............. [ 45%]
+........................................................................ [ 56%]
+..............................................F......................... [ 68%]
+........................................................................ [ 79%]
+........................................................................ [ 90%]
+...........................................................              [100%]
+================================== FAILURES ===================================
+____________________________ test_addlist_iterator ____________________________
+
+    def test_addlist_iterator():
+        # the docstring promises "tuples and other sequences and iterables work",
+        # and a one-shot iterator used to leave the OMD internally inconsistent
+        omd = OMD()
+        omd.addlist('a', iter([1, 2, 3]))
+        omd.addlist('b', (x for x in [4, 5]))
+    
+        assert omd.keys() == ['a', 'b']
+>       assert omd.getlist('a') == [1, 2, 3]
+E       assert [] == [1, 2, 3]
+E         
+E         Right contains 3 more items, first extra item: 1
+E         Use -v to get more diff
+
+tests\test_dictutils.py:281: AssertionError
+__ test_iterator_addition_keeps_views_consistent[values1-boltons.dictutils] ___
+
+module_name = 'boltons.dictutils', values = [1]
+
+    @pytest.mark.parametrize('module_name', ['boltons.dictutils', 'boltons.urlutils'])
+    @pytest.mark.parametrize('values', [[], [1], [1, 2, 3]])
+    def test_iterator_addition_keeps_views_consistent(module_name, values):
+        cls = importlib.import_module(module_name).OrderedMultiDict
+        mapping = cls([('old', 0), ('a', -1)])
+        mapping.addlist('a', (v for v in values))
+>       assert mapping.getlist('a') == [-1] + values
+E       assert [-1] == [-1, 1]
+E         
+E         Right contains one more item: 1
+E         Use -v to get more diff
+
+tests\test_intake_addlist.py:12: AssertionError
+___ test_iterator_addition_keeps_views_consistent[values1-boltons.urlutils] ___
+
+module_name = 'boltons.urlutils', values = [1]
+
+    @pytest.mark.parametrize('module_name', ['boltons.dictutils', 'boltons.urlutils'])
+    @pytest.mark.parametrize('values', [[], [1], [1, 2, 3]])
+    def test_iterator_addition_keeps_views_consistent(module_name, values):
+        cls = importlib.import_module(module_name).OrderedMultiDict
+        mapping = cls([('old', 0), ('a', -1)])
+        mapping.addlist('a', (v for v in values))
+>       assert mapping.getlist('a') == [-1] + values
+E       assert [-1] == [-1, 1]
+E         
+E         Right contains one more item: 1
+E         Use -v to get more diff
+
+tests\test_intake_addlist.py:12: AssertionError
+__ test_iterator_addition_keeps_views_consistent[values2-boltons.dictutils] ___
+
+module_name = 'boltons.dictutils', values = [1, 2, 3]
+
+    @pytest.mark.parametrize('module_name', ['boltons.dictutils', 'boltons.urlutils'])
+    @pytest.mark.parametrize('values', [[], [1], [1, 2, 3]])
+    def test_iterator_addition_keeps_views_consistent(module_name, values):
+        cls = importlib.import_module(module_name).OrderedMultiDict
+        mapping = cls([('old', 0), ('a', -1)])
+        mapping.addlist('a', (v for v in values))
+>       assert mapping.getlist('a') == [-1] + values
+E       assert [-1] == [-1, 1, 2, 3]
+E         
+E         Right contains 3 more items, first extra item: 1
+E         Use -v to get more diff
+
+tests\test_intake_addlist.py:12: AssertionError
+___ test_iterator_addition_keeps_views_consistent[values2-boltons.urlutils] ___
+
+module_name = 'boltons.urlutils', values = [1, 2, 3]
+
+    @pytest.mark.parametrize('module_name', ['boltons.dictutils', 'boltons.urlutils'])
+    @pytest.mark.parametrize('values', [[], [1], [1, 2, 3]])
+    def test_iterator_addition_keeps_views_consistent(module_name, values):
+        cls = importlib.import_module(module_name).OrderedMultiDict
+        mapping = cls([('old', 0), ('a', -1)])
+        mapping.addlist('a', (v for v in values))
+>       assert mapping.getlist('a') == [-1] + values
+E       assert [-1] == [-1, 1, 2, 3]
+E         
+E         Right contains 3 more items, first extra item: 1
+E         Use -v to get more diff
+
+tests\test_intake_addlist.py:12: AssertionError
+_____ test_empty_iterator_cannot_create_a_phantom_key[boltons.dictutils] ______
+
+module_name = 'boltons.dictutils'
+
+    @pytest.mark.parametrize('module_name', ['boltons.dictutils', 'boltons.urlutils'])
+    def test_empty_iterator_cannot_create_a_phantom_key(module_name):
+        cls = importlib.import_module(module_name).OrderedMultiDict
+        mapping = cls()
+        mapping.addlist('missing', iter([]))
+>       assert len(mapping) == 0
+E       assert 1 == 0
+E        +  where 1 = len(OrderedMultiDict([]))
+
+tests\test_intake_addlist.py:22: AssertionError
+______ test_empty_iterator_cannot_create_a_phantom_key[boltons.urlutils] ______
+
+module_name = 'boltons.urlutils'
+
+    @pytest.mark.parametrize('module_name', ['boltons.dictutils', 'boltons.urlutils'])
+    def test_empty_iterator_cannot_create_a_phantom_key(module_name):
+        cls = importlib.import_module(module_name).OrderedMultiDict
+        mapping = cls()
+        mapping.addlist('missing', iter([]))
+>       assert len(mapping) == 0
+E       assert 1 == 0
+E        +  where 1 = len(OrderedMultiDict([]))
+
+tests\test_intake_addlist.py:22: AssertionError
+___________________________ test_reverse_iter_lines ___________________________
+
+    def test_reverse_iter_lines():
+        for blocksize in (2, 4, 16, 4096):
+            _test_reverse_iter_lines(NEWLINES_DATA_PATH, blocksize)
+>           _test_reverse_iter_lines_bytes(NEWLINES_DATA_PATH, blocksize)
+
+tests\test_jsonutils.py:32: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+filename = 'C:\\Users\\jense\\Desktop\\ContextResearch\\build\\mcp-policy-transfer\\20261108\\qualification\\boltons-458-base\\tests/newlines_test_data.txt'
+blocksize = 2
+
+    def _test_reverse_iter_lines_bytes(filename, blocksize=DEFAULT_BLOCKSIZE):
+        fo = open(filename, 'rb')
+        reference = fo.read()
+        fo.seek(0, os.SEEK_SET)
+        rev_lines = list(reverse_iter_lines(fo, blocksize))
+>       assert os.linesep.encode('ascii').join(rev_lines[::-1]) == reference
+E       AssertionError: assert b'a\r\nb\r\nc...v\r\nwxyz\r\n' == b'a\nb\nc\nd\...rstuv\nwxyz\n'
+E         
+E         At index 1 diff: b'\r' != b'\n'
+E         Use -v to get more diff
+
+tests\test_jsonutils.py:25: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_dictutils.py::test_addlist_iterator - assert [] == [1, 2, 3]
+FAILED tests/test_intake_addlist.py::test_iterator_addition_keeps_views_consistent[values1-boltons.dictutils]
+FAILED tests/test_intake_addlist.py::test_iterator_addition_keeps_views_consistent[values1-boltons.urlutils]
+FAILED tests/test_intake_addlist.py::test_iterator_addition_keeps_views_consistent[values2-boltons.dictutils]
+FAILED tests/test_intake_addlist.py::test_iterator_addition_keeps_views_consistent[values2-boltons.urlutils]
+FAILED tests/test_intake_addlist.py::test_empty_iterator_cannot_create_a_phantom_key[boltons.dictutils]
+FAILED tests/test_intake_addlist.py::test_empty_iterator_cannot_create_a_phantom_key[boltons.urlutils]
+FAILED tests/test_jsonutils.py::test_reverse_iter_lines - AssertionError: ass...
+8 failed, 627 passed in 6.90s

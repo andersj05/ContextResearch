@@ -1,0 +1,56 @@
+{
+  "pr": 1678,
+  "kind": "info",
+  "args": {
+    "repository_full_name": "Python-Markdown/markdown",
+    "pr_number": 1678
+  },
+  "tool": "mcp__codex_apps__github_get_pr_info",
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "url": "https://github.com/Python-Markdown/markdown/pull/1678",
+      "number": 1678,
+      "state": "closed",
+      "merged": true,
+      "mergeable": false,
+      "draft": false,
+      "body": "#### Description\n`ReferenceProcessor.run` records one reference definition, puts the rest of the block back at the front of `blocks` and returns. The next pass runs every block processor's `test` over the remainder again, and `BlockQuoteProcessor`, `HashHeaderProcessor` and `HRProcessor` search the whole block, so a block of n consecutive definitions costs O(n²). On CPython 3.12, 8000 definitions (247 KiB) take 18 s to convert with no extensions. `FootnoteBlockProcessor.run` in the `footnotes` extension has the same one-definition-per-pass shape, and 8000 footnote definitions (177 KiB) take 14 s.\n\nBoth processors now record a run of definitions in one pass. Only a definition that is directly followed by another definition is taken early. The last one, and any definition that is indented or spans lines, is left for the next pass as before, because the block starting at it can belong to another processor: an indented code block when `tab_length` is below 4, or a setext header such as `[b]: /url` followed by `===` (covered by a new test). The same inputs now take 0.01 s and 0.23 s.\n\nOutput is identical to master over about 1.2 million randomly generated documents rendered with no extensions, `extra`, `footnotes`, `tables`, `def_list`, `admonition`, and `tab_length` of 2 and 3. Definitions separated by other text are still handled one per pass, since what follows a definition can change how the earlier processors treat the block.\n\nTiming script used:\n\n```python\nimport time, markdown\nfor n in (2000, 4000, 8000):\n    s = ''.join(f'[{i}]: http://example.com/{i}\\n' for i in range(n))\n    t = time.perf_counter(); markdown.markdown(s); print('references', n, round(time.perf_counter() - t, 2))\nmd = markdown.Markdown(extensions=['footnotes'])\nfor n in (2000, 4000, 8000):\n    s = ''.join(f'[^{i}]: Footnote {i}\\n' for i in range(n))\n    md.reset(); t = time.perf_counter(); md.convert(s); print('footnotes', n, round(time.perf_counter() - t, 2))\n```\n\n#### AI Assistance Disclosure\n<!-- Please select exactly ONE of the following: -->\n- [ ] **No AI tools were used** in preparing this PR.\n- [x] **AI tools were used** and I have disclosed which ones, and have fully reviewed and verified their output.\n\n    AI tools were use to assist with the following:\n\n    - [x] Code\n    - [x] Code Comments\n    - [ ] Documentation\n    - [x] Changelog Entry\n    - [x] Commit Message\n    - [x] The Description Above\n    - [x] Other: tests and the randomized output comparison against master\n\n  \n\n#### Checklist\n- [x] This PR follows the [contribution guidelines](https://python-markdown.github.io/contributing/).\n- [x] The code follows the [Code Style Guide](https://python-markdown.github.io/contributing/#code-style-guide).\n- [x] The commit message follows the [Commit Message Style Guide](https://python-markdown.github.io/contributing/#commit-message-style-guide).\n- [x] I have added or updated relevant docs, including release notes if applicable which follow the [Documentation Style Guide](https://python-markdown.github.io/contributing/#documentation-style-guide).\n- [x] I have added or updated relevant tests.\n- [x] I have not requested, and will not request, an automated AI review for this PR. <!-- You are welcome to do so in your own fork. -->\n",
+      "title": "Fix quadratic-time parsing of consecutive reference definitions",
+      "base": "master",
+      "base_sha": "8bfb9aaa49399b3c5104bc85402097f6cd11b67d",
+      "head": "reference-defs-single-pass",
+      "head_sha": "2e8e7bc3e93a4240b7930f378aeda6d95c86abc0",
+      "head_repo_id": 1419157225,
+      "head_repo_full_name": "naaz234/markdown",
+      "merge_commit_sha": "0bfd8c3efb728fd47e910a7564d80503f6dac9b8",
+      "user": {
+        "login": "naaz234",
+        "name": "naaz234",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/331518053?v=4",
+        "id": 331518053
+      },
+      "requested_reviewers": null,
+      "requested_team_reviewers": null,
+      "diff": null,
+      "comments": null,
+      "created_at": "2026-10-27T08:50:17Z",
+      "updated_at": "2026-10-29T14:22:20Z",
+      "closed_at": "2026-10-29T14:22:20Z",
+      "merged_at": "2026-10-29T14:22:20Z",
+      "commits": 3,
+      "changed_files": 5,
+      "additions": 333,
+      "deletions": 10,
+      "display_url": "https://github.com/Python-Markdown/markdown/pull/1678",
+      "display_title": "Fix quadratic-time parsing of consecutive reference definitions"
+    },
+    "isError": false
+  }
+}

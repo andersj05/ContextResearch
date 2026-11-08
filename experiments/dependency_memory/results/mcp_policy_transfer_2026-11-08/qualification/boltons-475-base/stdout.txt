@@ -1,0 +1,107 @@
+........................................................................ [ 10%]
+........................................................................ [ 21%]
+........................................................................ [ 32%]
+........................................................................ [ 43%]
+........................................................................ [ 54%]
+........................................F............................... [ 65%]
+...................................................FFFF................. [ 76%]
+........................................................................ [ 86%]
+........................................................................ [ 97%]
+...............                                                          [100%]
+================================== FAILURES ===================================
+___________________________ test_reverse_iter_lines ___________________________
+
+    def test_reverse_iter_lines():
+        for blocksize in (2, 4, 16, 4096):
+            _test_reverse_iter_lines(NEWLINES_DATA_PATH, blocksize)
+>           _test_reverse_iter_lines_bytes(NEWLINES_DATA_PATH, blocksize)
+
+tests\test_jsonutils.py:32: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+filename = 'C:\\Users\\jense\\Desktop\\ContextResearch\\build\\mcp-policy-transfer\\20261108\\qualification\\boltons-475-base\\tests/newlines_test_data.txt'
+blocksize = 2
+
+    def _test_reverse_iter_lines_bytes(filename, blocksize=DEFAULT_BLOCKSIZE):
+        fo = open(filename, 'rb')
+        reference = fo.read()
+        fo.seek(0, os.SEEK_SET)
+        rev_lines = list(reverse_iter_lines(fo, blocksize))
+>       assert os.linesep.encode('ascii').join(rev_lines[::-1]) == reference
+E       AssertionError: assert b'a\r\nb\r\nc...v\r\nwxyz\r\n' == b'a\nb\nc\nd\...rstuv\nwxyz\n'
+E         
+E         At index 1 diff: b'\r' != b'\n'
+E         Use -v to get more diff
+
+tests\test_jsonutils.py:25: AssertionError
+______________ test_iter_splitlines_unicode_line_endings[\u2028] ______________
+
+line_ending = '\u2028'
+
+    @pytest.mark.parametrize('line_ending', ['\u2028', '\u2029'])
+    def test_iter_splitlines_unicode_line_endings(line_ending):
+        text = line_ending + 'first' + line_ending + 'second' + line_ending
+    
+>       assert list(strutils.iter_splitlines(text)) == ['', 'first', 'second', '']
+E       AssertionError: assert ['\u2028first...second\u2028'] == ['', 'first', 'second', '']
+E         
+E         At index 0 diff: '\u2028first\u2028second\u2028' != ''
+E         Right contains 3 more items, first extra item: 'first'
+E         Use -v to get more diff
+
+tests\test_strutils.py:59: AssertionError
+______________ test_iter_splitlines_unicode_line_endings[\u2029] ______________
+
+line_ending = '\u2029'
+
+    @pytest.mark.parametrize('line_ending', ['\u2028', '\u2029'])
+    def test_iter_splitlines_unicode_line_endings(line_ending):
+        text = line_ending + 'first' + line_ending + 'second' + line_ending
+    
+>       assert list(strutils.iter_splitlines(text)) == ['', 'first', 'second', '']
+E       AssertionError: assert ['\u2029first...second\u2029'] == ['', 'first', 'second', '']
+E         
+E         At index 0 diff: '\u2029first\u2029second\u2029' != ''
+E         Right contains 3 more items, first extra item: 'first'
+E         Use -v to get more diff
+
+tests\test_strutils.py:59: AssertionError
+_____________ test_iter_splitlines_preserves_numbers_after_spaces _____________
+
+    def test_iter_splitlines_preserves_numbers_after_spaces():
+        text = 'February 28, or February 29 in a leap year'
+    
+>       assert list(strutils.iter_splitlines(text)) == [text]
+E       AssertionError: assert ['February', ... a leap year'] == ['February 28... a leap year']
+E         
+E         At index 0 diff: 'February' != 'February 28, or February 29 in a leap year'
+E         Left contains 2 more items, first extra item: ', or February'
+E         Use -v to get more diff
+
+tests\test_strutils.py:65: AssertionError
+______________________ test_indent_unicode_line_endings _______________________
+
+    def test_indent_unicode_line_endings():
+        text = 'February 28\u2028February 29\u2029March 1\r\nMarch 2'
+    
+>       assert strutils.indent(text, '  ') == (
+            '  February 28\n  February 29\n  March 1\n  March 2')
+E       AssertionError: assert '  February\n... 1\n  March 2' == '  February 2... 1\n  March 2'
+E         
+E         -   February 28
+E         ?           ---
+E         +   February
+E         +   
+E         
+E         -   February 29...
+E         
+E         ...Full output truncated (8 lines hidden), use '-vv' to show
+
+tests\test_strutils.py:71: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_jsonutils.py::test_reverse_iter_lines - AssertionError: ass...
+FAILED tests/test_strutils.py::test_iter_splitlines_unicode_line_endings[\u2028]
+FAILED tests/test_strutils.py::test_iter_splitlines_unicode_line_endings[\u2029]
+FAILED tests/test_strutils.py::test_iter_splitlines_preserves_numbers_after_spaces
+FAILED tests/test_strutils.py::test_indent_unicode_line_endings - AssertionEr...
+5 failed, 658 passed in 7.13s

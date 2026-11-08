@@ -1,0 +1,34 @@
+{
+  "pr": 471,
+  "kind": "patch",
+  "args": {
+    "repo_full_name": "python-humanize/humanize",
+    "pr_number": 471
+  },
+  "tool": "mcp__codex_apps__github_fetch_pr_patch",
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "patches": [
+        {
+          "filename": "src/humanize/locale/bn_BD/LC_MESSAGES/humanize.po",
+          "patch": "@@ -125,7 +125,6 @@ msgstr[0] \"হাজার\"\n msgstr[1] \"হাজার\"\n \n #: src/humanize/number.py:179\n-#, fuzzy\n msgid \"million\"\n msgid_plural \"million\"\n msgstr[0] \"মিলিয়ন\"\n@@ -176,25 +175,24 @@ msgstr[1] \"ওকটিলিয়ন\"\n #: src/humanize/number.py:187\n msgid \"nonillion\"\n msgid_plural \"nonillion\"\n-msgstr[0] \"\"\n-msgstr[1] \"\"\n+msgstr[0] \"ননিলিয়ন\"\n+msgstr[1] \"ননিলিয়ন\"\n \n #: src/humanize/number.py:188\n-#, fuzzy\n msgid \"decillion\"\n msgid_plural \"decillion\"\n-msgstr[0] \"\"\n-msgstr[1] \"\"\n+msgstr[0] \"ডেসিলিয়ন\"\n+msgstr[1] \"ডেসিলিয়ন\"\n \n #: src/humanize/number.py:189\n msgid \"googol\"\n msgid_plural \"googol\"\n-msgstr[0] \"\"\n-msgstr[1] \"\"\n+msgstr[0] \"গুগল\"\n+msgstr[1] \"গুগল\"\n \n #: src/humanize/number.py:301\n msgid \"zero\"\n-msgstr \"শুন্য\"\n+msgstr \"শূন্য\"\n \n #: src/humanize/number.py:302\n msgid \"one\"\n@@ -248,7 +246,7 @@ msgstr[1] \"%d মিলিসেকেন্ড\"\n \n #: src/humanize/time.py:164 src/humanize/time.py:259\n msgid \"a moment\"\n-msgstr \"এক মুহুর্ত\"\n+msgstr \"এক মুহূর্ত\"\n \n #: src/humanize/time.py:167\n msgid \"a second\"\n@@ -274,14 +272,14 @@ msgstr[1] \"%d মিনিট\"\n \n #: src/humanize/time.py:180\n msgid \"an hour\"\n-msgstr \"এক ঘন্টা\"\n+msgstr \"এক ঘণ্টা\"\n \n #: src/humanize/time.py:184\n #, python-format\n msgid \"%d hour\"\n msgid_plural \"%d hours\"\n-msgstr[0] \"%d ঘন্টা\"\n-msgstr[1] \"%d ঘন্টা\"\n+msgstr[0] \"%d ঘণ্টা\"\n+msgstr[1] \"%d ঘণ্টা\"\n \n #: src/humanize/time.py:188\n msgid \"a day\"\n@@ -313,19 +311,19 @@ msgstr \"এক বছর\"\n #, python-format\n msgid \"1 year, %d day\"\n msgid_plural \"1 year, %d days\"\n-msgstr[0] \"%d বছর\"\n-msgstr[1] \"%d বছর\"\n+msgstr[0] \"1 বছর, %d দিন\"\n+msgstr[1] \"1 বছর, %d দিন\"\n \n #: src/humanize/time.py:210\n msgid \"1 year, 1 month\"\n-msgstr \"১ বছর, ১ মাস\"\n+msgstr \"1 বছর, 1 মাস\"\n \n #: src/humanize/time.py:213\n #, python-format\n msgid \"1 year, %d month\"\n msgid_plural \"1 year, %d months\"\n-msgstr[0] \"১ বছর, %d মাস\"\n-msgstr[1] \"১ বছর, %d মাস\"\n+msgstr[0] \"1 বছর, %d মাস\"\n+msgstr[1] \"1 বছর, %d মাস\"\n \n #: src/humanize/time.py:219\n #, python-format\n@@ -363,4 +361,13 @@ msgstr \"গতকাল\"\n #: src/humanize/time.py:600\n #, python-format\n msgid \"%s and %s\"\n-msgstr \"%s আর  %s\"\n+msgstr \"%s আর %s\"\n+\n+# --- filesize units (naturalsize) ---\n+#, python-format\n+msgid \"%d Byte\"\n+msgstr \"%d বাইট\"\n+\n+#, python-format\n+msgid \"%d Bytes\"\n+msgstr \"%d বাইট\""
+        },
+        {
+          "filename": "tests/test_i18n.py",
+          "patch": "@@ -92,6 +92,10 @@ def test_i18n() -> None:\n         assert humanize.naturaltime(three_seconds) == \"තත්පර 3කට පෙර\"\n         assert humanize.precisedelta(one_min_three_seconds) == \"විනාඩි 1යි තත්පර 7ක්\"\n \n+        humanize.i18n.activate(\"bn_BD\")\n+        assert humanize.naturaltime(three_seconds) == \"3 সেকেন্ড সময় আগে\"\n+        assert humanize.precisedelta(one_min_three_seconds) == \"1 মিনিট আর 7 সেকেন্ড\"\n+\n     except FileNotFoundError:\n         pytest.skip(\"Generate .mo with scripts/generate-translation-binaries.sh\")\n \n@@ -180,6 +184,10 @@ def test_naturaldelta() -> None:\n         (\"lv\", 2_000_000, \"2,0 miljoni\"),\n         (\"lv\", 11_000_000, \"11,0 miljoni\"),\n         (\"lv\", 21_000_000, \"21,0 miljons\"),\n+        (\"bn_BD\", 2_000_000, \"2.0 মিলিয়ন\"),\n+        (\"bn_BD\", 1_000_000_000_000_000_000_000_000_000_000, \"1.0 ননিলিয়ন\"),\n+        (\"bn_BD\", 1_000_000_000_000_000_000_000_000_000_000_000, \"1.0 ডেসিলিয়ন\"),\n+        (\"bn_BD\", 10**100, \"1.0 গুগল\"),\n         (\"fr_FR\", \"1_000\", \"1,0 mille\"),\n         (\"fr_FR\", \"12_400\", \"12,4 milles\"),\n         (\"fr_FR\", \"12_490\", \"12,5 milles\"),\n@@ -241,6 +249,8 @@ def test_intword_i18n(locale: str, number: int, expected_result: str) -> None:\n         (\"fr_FR\", 42, \"42 octets\"),\n         (\"si_LK\", 1, \"බයිට් 1\"),\n         (\"si_LK\", 42, \"බයිට් 42\"),\n+        (\"bn_BD\", 1, \"1 বাইট\"),\n+        (\"bn_BD\", 42, \"42 বাইট\"),\n         (\"fr_FR\", 42_000, \"42.0 Ko\"),\n         (\"fr_FR\", 42_000_000, \"42.0 Mo\"),\n         (\"fr_FR\", 42_000_000_000, \"42.0 Go\"),\n@@ -269,6 +279,28 @@ def test_naturalsize_i18n_binary() -> None:\n         humanize.i18n.deactivate()\n \n \n+@pytest.mark.parametrize(\n+    \"locale, days, expected_result\",\n+    [\n+        (\"bn_BD\", 365, \"এক বছর\"),\n+        (\"bn_BD\", 370, \"1 বছর, 5 দিন\"),\n+        (\"bn_BD\", 396, \"1 বছর, 1 মাস\"),\n+        (\"bn_BD\", 425, \"1 বছর, 2 মাস\"),\n+    ],\n+)\n+def test_naturaldelta_one_year_i18n(\n+    locale: str, days: int, expected_result: str\n+) -> None:\n+    try:\n+        humanize.i18n.activate(locale)\n+    except FileNotFoundError:\n+        pytest.skip(\"Generate .mo with scripts/generate-translation-binaries.sh\")\n+    else:\n+        assert humanize.naturaldelta(dt.timedelta(days=days)) == expected_result\n+    finally:\n+        humanize.i18n.deactivate()\n+\n+\n @pytest.mark.parametrize(\n     \"locale, expected_result\",\n     ["
+        }
+      ],
+      "url": "https://github.com/python-humanize/humanize/pull/471",
+      "title": "python-humanize/humanize#471 (patch)",
+      "display_url": "https://github.com/python-humanize/humanize/pull/471",
+      "display_title": "python-humanize/humanize#471 (patch)"
+    },
+    "isError": false
+  }
+}

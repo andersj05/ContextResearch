@@ -1,0 +1,56 @@
+{
+  "pr": 1656,
+  "kind": "info",
+  "args": {
+    "repository_full_name": "Python-Markdown/markdown",
+    "pr_number": 1656
+  },
+  "tool": "mcp__codex_apps__github_get_pr_info",
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "url": "https://github.com/Python-Markdown/markdown/pull/1656",
+      "number": 1656,
+      "state": "closed",
+      "merged": true,
+      "mergeable": false,
+      "draft": false,
+      "body": "#### Description\n\n`AttrListTreeprocessor.BASE_RE` in the `attr_list` extension is `\\{\\:?[ ]*([^\\}\\n ][^\\n]*)[ ]*\\}`. The capture group `[^\\n]*` already eats spaces, and the `[ ]*` after it eats spaces too, so a run of trailing spaces can be split between the two pieces in n+1 ways. That's harmless when a `}` is found, but when a block ends with an unclosed `{` followed by lots of spaces there is no `}`, and the engine tries every split before giving up. The time grows quadratically with the number of spaces.\n\nI noticed this while reading the regex, and confirmed it with a timing run against `markdown.markdown(text, extensions=['attr_list'])` on `'text\\n{a' + ' ' * n`:\n\n| trailing spaces | before | after |\n| --- | --- | --- |\n| 25,000 | 300 ms | 3 ms |\n| 50,000 | 1,213 ms | 6 ms |\n| 100,000 | 3,565 ms | 11 ms |\n| 200,000 | 10,680 ms | 22 ms |\n\nDoubling the spaces roughly quadruples the time before the change, and roughly doubles it after.\n\nThe fix is to drop the trailing `[ ]*`. It can never match anything in a successful match anyway: the greedy `[^\\n]*` already consumes the trailing spaces and only gives back what `\\}` needs, so the `[ ]*` is always empty. Removing it leaves every match and capture group the same (I checked old vs new patterns against the existing attr_list test cases, valid attribute lists, and a few thousand random brace/space/tab strings) and takes away the ambiguity, so the failing case is now linear. This affects `HEADER_RE`, `BLOCK_RE` and `INLINE_RE`, which are all built from `BASE_RE`.\n\nIt's the same sort of problem as the `ReferenceProcessor` fix in #798. Added a regression test with a 50k-space input and a changelog entry.\n\n#### AI Assistance Disclosure\n<!-- Please select exactly ONE of the following: -->\n- [ ] **No AI tools were used** in preparing this PR.\n- [x] **If AI tools were used**, I have disclosed which ones, and fully reviewed and verified their output.\n\nClaude (via Claude Code) was used to help draft this PR description and to make the follow-up docstring change. I reviewed the change and can explain it.\n\n#### Checklist\n- [x] This PR follows the [contribution guidelines](https://python-markdown.github.io/contributing/).\n- [x] The code follows the [Code Style Guide](https://python-markdown.github.io/contributing/#code-style-guide).\n- [x] The commit message follows the [Commit Message Style Guide](https://python-markdown.github.io/contributing/#commit-message-style-guide).\n- [x] I have added or updated relevant docs, including release notes if applicable which follow the [Documentation Style Guide](https://python-markdown.github.io/contributing/#documentation-style-guide).\n- [x] I have added or updated relevant tests.\n- [x] I have not requested, and will not request, an automated AI review for this PR. <!-- You are welcome to do so in your own fork. -->\n\n",
+      "title": "Fix quadratic-time backtracking in attr_list attribute regex",
+      "base": "master",
+      "base_sha": "59f6dbc53bf4688c66ca832abb66c6a424f0626f",
+      "head": "attr-list-quadratic-backtracking",
+      "head_sha": "e991452f8bd7551bc25327c0d583da2ee30f0ed0",
+      "head_repo_id": 1419157225,
+      "head_repo_full_name": "naaz234/markdown",
+      "merge_commit_sha": "b29a5b6de169b8f331c37c392f58b5183f728e0e",
+      "user": {
+        "login": "naaz234",
+        "name": "naaz234",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/331518053?v=4",
+        "id": 331518053
+      },
+      "requested_reviewers": null,
+      "requested_team_reviewers": null,
+      "diff": null,
+      "comments": null,
+      "created_at": "2026-10-14T14:38:37Z",
+      "updated_at": "2026-10-21T14:00:51Z",
+      "closed_at": "2026-10-21T14:00:51Z",
+      "merged_at": "2026-10-21T14:00:51Z",
+      "commits": 5,
+      "changed_files": 3,
+      "additions": 16,
+      "deletions": 1,
+      "display_url": "https://github.com/Python-Markdown/markdown/pull/1656",
+      "display_title": "Fix quadratic-time backtracking in attr_list attribute regex"
+    },
+    "isError": false
+  }
+}

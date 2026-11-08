@@ -1,0 +1,56 @@
+{
+  "pr": 1672,
+  "kind": "info",
+  "args": {
+    "repository_full_name": "Python-Markdown/markdown",
+    "pr_number": 1672
+  },
+  "tool": "mcp__codex_apps__github_get_pr_info",
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "url": "https://github.com/Python-Markdown/markdown/pull/1672",
+      "number": 1672,
+      "state": "closed",
+      "merged": true,
+      "mergeable": false,
+      "draft": false,
+      "body": "#### Description\n\n`HashHeaderProcessor.RE` grows the header text one character at a time and after each step tries `#*(?:\\n|$)` to see if only closing hashes are left. When that step lands inside a run of `#` that is followed by more text, the check scans to the end of the run and fails, so a run of n hashes costs O(n^2). With no extensions loaded, `'# ' + '#' * 8000 + 'x'` takes about 13 seconds in `markdown.markdown()` on CPython 3.11, and profiling puts all of it in `re.search` for this pattern. `'#' * n + '\\\\'` goes through the same path (over 9 s per search at n=8000).\n\nThis is not the same as #1545. There the time went to inline escape handling, while here it is spent inside the block regex.\n\nThe header now takes a whole run of hashes in one step when something other than a newline or the end of the block follows it (`#+(?=[^#\\n])`), and `#` is removed from the single-character branch, so the lazy match can only stop at the start of a hash run. I compared the old and new patterns on every string of up to 8 characters over `#`, `\\`, `a` and `\\n`, plus about 470k random longer strings, and the span and groups matched in every case. The 8000-hash input now converts in about 1 ms and 100k hashes in about 0.3 s. The new test takes about 70 s against the old pattern and is instant with the fix. The full test suite and flake8 pass.\n\n#### AI Assistance Disclosure\n<!-- Please select exactly ONE of the following: -->\n- [ ] **No AI tools were used** in preparing this PR.\n- [x] **AI tools were used** and I have disclosed which ones, and have fully reviewed and verified their output.\n\n    AI tools were use to assist with the following:\n\n    - [x] Code\n    - [x] Code Comments\n    - [ ] Documentation\n    - [x] Changelog Entry\n    - [x] Commit Message\n    - [x] The Description Above\n    - [x] Other: finding the issue, the benchmarks and the equivalence check between the old and new regex\n\n \n\n#### Checklist\n- [x] This PR follows the [contribution guidelines](https://python-markdown.github.io/contributing/).\n- [x] The code follows the [Code Style Guide](https://python-markdown.github.io/contributing/#code-style-guide).\n- [x] The commit message follows the [Commit Message Style Guide](https://python-markdown.github.io/contributing/#commit-message-style-guide).\n- [x] I have added or updated relevant docs, including release notes if applicable which follow the [Documentation Style Guide](https://python-markdown.github.io/contributing/#documentation-style-guide).\n- [x] I have added or updated relevant tests.\n- [x] I have not requested, and will not request, an automated AI review for this PR. <!-- You are welcome to do so in your own fork. -->\n",
+      "title": "Fix quadratic-time backtracking in hash header regex",
+      "base": "master",
+      "base_sha": "5e335ef7e7be8ff6692363c56d1352e71b8ef279",
+      "head": "hash-header-trailing-hashes",
+      "head_sha": "9957658b0b7d5789c292a1295aac35a5d202419b",
+      "head_repo_id": 1419157225,
+      "head_repo_full_name": "naaz234/markdown",
+      "merge_commit_sha": "0f0a8604181d982e5e60bfdd6ab39d74ebe51432",
+      "user": {
+        "login": "naaz234",
+        "name": "naaz234",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/331518053?v=4",
+        "id": 331518053
+      },
+      "requested_reviewers": null,
+      "requested_team_reviewers": null,
+      "diff": null,
+      "comments": null,
+      "created_at": "2026-10-23T07:48:36Z",
+      "updated_at": "2026-10-23T13:18:11Z",
+      "closed_at": "2026-10-23T13:18:11Z",
+      "merged_at": "2026-10-23T13:18:11Z",
+      "commits": 1,
+      "changed_files": 3,
+      "additions": 15,
+      "deletions": 1,
+      "display_url": "https://github.com/Python-Markdown/markdown/pull/1672",
+      "display_title": "Fix quadratic-time backtracking in hash header regex"
+    },
+    "isError": false
+  }
+}

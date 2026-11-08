@@ -2832,3 +2832,29 @@ failures and declared 16-request continuation. This establishes that the penalty
 can buy substantially more evidence, not that it improves repair decisions.
 The [next comparison plan](../research/MCP_TOOL_COMPARISON_PLAN_2026-11-08.md)
 therefore distinguishes bundle/reader, bundle/cost and bundle/native contrasts.
+
+
+## November 8, 2026 — Fresh MCP task intake without model screening
+
+Apply the prospectively frozen repository/query order and stop once the first
+feasible eight-task set exists. The selected pool uses Markdown, Humanize,
+Boltons and Cachetools; Tomli/Mistune are not searched. Thirteen candidates
+qualify locally, and the lexicographically earliest feasible eight include five
+dependency-bearing tasks and two repositories absent from earlier cohorts.
+No coding model or source selector is used to choose tasks. Preserve catalog-only
+and local fixes even where Python dependency context may have limited utility.
+
+Use accepted executable behavior, preserve original assertions, and retain
+contradictions and exclusions. Markdown #1678 changes three outputs despite its
+PR's output-preservation prose. Humanize candidates with unrelated source-doctest
+failures are excluded without editing those examples. Boltons' Windows fixture
+newline conversion is declared before one complete set of replacement controls;
+the twelve failed originals remain saved. Trusted unconfined loopback controls
+do not qualify future restricted-actor access. Cachetools #445 shares a repair
+family with prior #436 and cannot establish wholly unseen-family transfer.
+
+The [preparation record](../experiments/dependency_memory/results/mcp_policy_transfer_2026-11-08/README.md)
+keeps raw public metadata, archive provenance, all controls and independent
+case/source audits. Task qualification is not an agent benefit. The separate
+authored MCP smoke still needs its pending explicit egress approval; this public
+intake neither retries that rejection nor authorizes the future 64 identities.

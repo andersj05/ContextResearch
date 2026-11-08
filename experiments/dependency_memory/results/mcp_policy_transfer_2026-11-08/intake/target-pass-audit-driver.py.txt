@@ -1,0 +1,27 @@
+"""Check that all target failures become executed passes, with unchanged skips."""
+from pathlib import Path
+from datetime import datetime, timezone
+import hashlib, json
+root = Path.cwd()
+run = root / 'experiments/dependency_memory/results/mcp_policy_transfer_2026-11-08'
+read = lambda p: json.loads(p.read_text(encoding='utf-8'))
+sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
+records = []
+for task in read(run / 'intake/qualified-pool.json'):
+    paths = {k: run / 'qualification' / (task['control_prefix'] + '-' + k) / 'cases.json'
+             for k in ('public', 'base', 'reference')}
+    cases = {k: read(p) for k, p in paths.items()}
+    statuses = {k: {x['name']: x['status'] for x in d['cases']} for k, d in cases.items()}
+    targets = [n for n, s in statuses['base'].items() if s not in ('passed', 'skipped')]
+    assert targets and all(statuses['reference'][n] == 'passed' for n in targets), task['identity']
+    assert {n for n, s in statuses['base'].items() if s == 'skipped'} == {
+        n for n, s in statuses['reference'].items() if s == 'skipped'}, task['identity']
+    records.append({'identity': task['identity'], 'target_names': targets,
+                    'all_targets_pass_reference': True, 'skip_set_unchanged': True,
+                    'inputs_sha256': {k: sha(p) for k, p in paths.items()}})
+report = {'created_utc': datetime.now(timezone.utc).isoformat(), 'driver_sha256': sha(Path(__file__)),
+          'tasks': records, 'target_count': sum(len(r['target_names']) for r in records),
+          'model_calls': 0}
+with (run / 'intake/target-pass-audit.json').open('x', encoding='utf-8', newline='\n') as f:
+    json.dump(report, f, indent=2); f.write('\n')
+print(json.dumps({'tasks': len(records), 'target_failures_become_passes': report['target_count']}))

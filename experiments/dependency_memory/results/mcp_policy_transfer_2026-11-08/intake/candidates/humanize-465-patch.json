@@ -1,0 +1,38 @@
+{
+  "pr": 465,
+  "kind": "patch",
+  "args": {
+    "repo_full_name": "python-humanize/humanize",
+    "pr_number": 465
+  },
+  "tool": "mcp__codex_apps__github_fetch_pr_patch",
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "patches": [
+        {
+          "filename": "README.md",
+          "patch": "@@ -216,6 +216,17 @@ How to change locale at runtime:\n '3 seconds ago'\n ```\n \n+Number formatting also uses the locale's configured numeric separators:\n+\n+```pycon\n+>>> _t = humanize.i18n.activate(\"tr_TR\")\n+>>> humanize.intcomma(1_234_567.89)\n+'1.234.567,89'\n+>>> humanize.intword(1_200_000)\n+'1,2 milyon'\n+>>> humanize.i18n.deactivate()\n+```\n+\n You can pass additional parameter `path` to `activate` to specify a path to search\n locales in.\n "
+        },
+        {
+          "filename": "src/humanize/i18n.py",
+          "patch": "@@ -26,6 +26,7 @@\n     \"pt_BR\": \".\",\n     \"hu_HU\": \" \",\n     \"lv\": \" \",\n+    \"tr_TR\": \".\",\n }\n \n # Mapping of locale to decimal separator\n@@ -36,6 +37,7 @@\n     \"pt_BR\": \",\",\n     \"hu_HU\": \",\",\n     \"lv\": \",\",\n+    \"tr_TR\": \",\",\n }\n \n "
+        },
+        {
+          "filename": "tests/test_i18n.py",
+          "patch": "@@ -124,6 +124,12 @@ def test_intcomma() -> None:\n         humanize.i18n.activate(\"pt_BR\")\n         assert humanize.intcomma(number) == \"10.000.000\"\n \n+        humanize.i18n.activate(\"tr_TR\")\n+        assert humanize.intcomma(number) == \"10.000.000\"\n+        assert humanize.intcomma(1_234_567.89) == \"1.234.567,89\"\n+        assert humanize.intcomma(\"1234567,89\") == \"1.234.567,89\"\n+        assert humanize.intcomma(\"1.234.567,89\") == \"1.234.567,89\"\n+\n     except FileNotFoundError:\n         pytest.skip(\"Generate .mo with scripts/generate-translation-binaries.sh\")\n \n@@ -159,6 +165,9 @@ def test_naturaldelta() -> None:\n         (\"it_IT\", 1_200_000, \"1,2 milioni\"),\n         (\"it_IT\", 1_000_000_000, \"1,0 miliardo\"),\n         (\"it_IT\", 3_500_000_000, \"3,5 miliardi\"),\n+        # Turkish uses comma as decimal separator\n+        (\"tr_TR\", 1_000_000, \"1,0 milyon\"),\n+        (\"tr_TR\", 1_200_000, \"1,2 milyon\"),\n         # Sinhala uses borrowed scale words with a dot decimal separator\n         (\"si_LK\", 1_000_000, \"1.0 මිලියන\"),\n         (\"si_LK\", 1_200_000, \"1.2 මිලියන\"),"
+        }
+      ],
+      "url": "https://github.com/python-humanize/humanize/pull/465",
+      "title": "python-humanize/humanize#465 (patch)",
+      "display_url": "https://github.com/python-humanize/humanize/pull/465",
+      "display_title": "python-humanize/humanize#465 (patch)"
+    },
+    "isError": false
+  }
+}

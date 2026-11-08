@@ -1,0 +1,33 @@
+{
+  "pr": 424,
+  "kind": "patch",
+  "args": {
+    "repo_full_name": "tkem/cachetools",
+    "pr_number": 424
+  },
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "patches": [
+        {
+          "filename": "src/cachetools/__init__.py",
+          "patch": "@@ -358,12 +358,11 @@ def __delitem__(self, key, cache_delitem=Cache.__delitem__):\n \n     def popitem(self):\n         \"\"\"Remove and return a random `(key, value)` pair.\"\"\"\n-        try:\n-            key = self.__choice(self.__keys)\n-        except IndexError:\n+        keys = self.__keys\n+        if not keys:\n             raise KeyError(\"%s is empty\" % type(self).__name__) from None\n-        else:\n-            return (key, self.pop(key))\n+        key = self.__choice(keys)\n+        return (key, self.pop(key))\n \n     def clear(self):\n         Cache.clear(self)"
+        },
+        {
+          "filename": "tests/test_rr.py",
+          "patch": "@@ -86,3 +86,18 @@ def bad_choice(seq):\n     def test_rr_default_choice(self):\n         cache = RRCache[int, int](maxsize=2)\n         self.assertIs(cache.choice, random.choice)\n+\n+    def test_rr_popitem_empty_custom_choice(self):\n+        # a custom `choice` function only has to handle non-empty\n+        # sequences, so an empty cache has to be detected beforehand\n+        for choice in (min, max, lambda seq: next(iter(seq))):\n+            cache = RRCache[int, int](maxsize=2, choice=choice)\n+\n+            with self.assertRaises(KeyError):\n+                cache.popitem()\n+\n+            cache[1] = 1\n+            self.assertEqual((1, 1), cache.popitem())\n+\n+            with self.assertRaises(KeyError):\n+                cache.popitem()"
+        }
+      ],
+      "url": "https://github.com/tkem/cachetools/pull/424",
+      "title": "tkem/cachetools#424 (patch)",
+      "display_url": "https://github.com/tkem/cachetools/pull/424",
+      "display_title": "tkem/cachetools#424 (patch)"
+    },
+    "isError": false
+  }
+}

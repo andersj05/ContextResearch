@@ -1,0 +1,38 @@
+{
+  "pr": 1656,
+  "kind": "patch",
+  "args": {
+    "repo_full_name": "Python-Markdown/markdown",
+    "pr_number": 1656
+  },
+  "tool": "mcp__codex_apps__github_fetch_pr_patch",
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "patches": [
+        {
+          "filename": "docs/changelog.md",
+          "patch": "@@ -16,6 +16,9 @@ See the [Contributing Guide](contributing.md) for details.\n \n ### Fixed\n \n+* Fix quadratic-time regex backtracking in `attr_list` when a block ends with an\n+  unclosed attribute list followed by a long run of spaces, e.g. a line\n+  consisting only of `{` and some text with many trailing spaces (#1656).\n * Fix regression in `BacktickInlineProcessor` where text could be lost when opening\n   and closing backticks did not match (#1668).\n * Escape the language name in the `codehilite` extension's non-Pygments output to"
+        },
+        {
+          "filename": "markdown/extensions/attr_list.py",
+          "patch": "@@ -105,7 +105,7 @@ def sanitize_name(name: str) -> str:\n \n class AttrListTreeprocessor(Treeprocessor):\n \n-    BASE_RE = r'\\{\\:?[ ]*([^\\}\\n ][^\\n]*)[ ]*\\}'\n+    BASE_RE = r'\\{\\:?[ ]*([^\\}\\n ][^\\n]*)\\}'\n     HEADER_RE = re.compile(r'[ ]+{}[ ]*$'.format(BASE_RE))\n     BLOCK_RE = re.compile(r'\\n[ ]*{}[ ]*$'.format(BASE_RE))\n     INLINE_RE = re.compile(r'^{}'.format(BASE_RE))"
+        },
+        {
+          "filename": "tests/test_syntax/extensions/test_attr_list.py",
+          "patch": "@@ -78,6 +78,18 @@ def test_backslash_escape_value(self):\n             '<h1 id=\"*Foo*\"><code>*Foo*</code></h1>'\n         )\n \n+    def test_unclosed_curly_with_long_run_of_spaces(self):\n+        \"\"\"\n+        An unclosed attribute list followed by a long run of spaces should be\n+        left as plain text, no matter how many trailing spaces there are.\n+\n+        The content and the trailing spaces both match the same part of the\n+        pattern, so without care the regex backtracks over every way of\n+        splitting the spaces while failing to find the closing brace.\n+        \"\"\"\n+        text = 'foo\\n{a' + (' ' * 50000)\n+        self.assertMarkdownRenders(text, f'<p>{text}</p>')\n+\n     def test_table_td(self):\n         self.assertMarkdownRenders(\n             self.dedent("
+        }
+      ],
+      "url": "https://github.com/Python-Markdown/markdown/pull/1656",
+      "title": "Python-Markdown/markdown#1656 (patch)",
+      "display_url": "https://github.com/Python-Markdown/markdown/pull/1656",
+      "display_title": "Python-Markdown/markdown#1656 (patch)"
+    },
+    "isError": false
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "pr": 378,
+  "kind": "info",
+  "args": {
+    "repository_full_name": "python-humanize/humanize",
+    "pr_number": 378
+  },
+  "tool": "mcp__codex_apps__github_get_pr_info",
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "url": "https://github.com/python-humanize/humanize/pull/378",
+      "number": 378,
+      "state": "closed",
+      "merged": true,
+      "mergeable": false,
+      "draft": false,
+      "body": "`fr_FR` is the only entry in `_DECIMAL_SEPARATOR` with a dot. Every other locale there pairs a group separator with a comma, including `hu_HU` and `lv`, which group with a space exactly like French does.\n\n```python\nhumanize.i18n.activate(\"fr_FR\")\nhumanize.intcomma(1_234_567.89)   # \"1 234 567.89\", want \"1 234 567,89\"\nhumanize.intword(1_000)           # \"1.0 mille\",    want \"1,0 mille\"\n```\n\nYou already worked this out in #357: the dot came from #248, and merwok said French needs the comma. That PR was closed by its author before it landed. So the value is still there.\n\nOne line of data. Plus the 26 fr_FR expectations that encoded the old output.\n\n`naturalsize` is deliberately untouched, and it is the one loose end. `filesize.py` never reads the separator, so it still prints `42.0 Ko` while `intcomma` now prints a comma. #357 tried to fix both together and picked up a 10% performance report on the bundle, so this leaves that half alone. Happy to send it separately if you want it, and it's a fair reason to hold this one.\n\nTests are 789 passing before and after, same set. Reverting just the `i18n.py` line fails exactly the 26 updated expectations and nothing else, so the tests are pinned to the change, not to the diff.\n",
+      "title": "Use a comma as the fr_FR decimal separator",
+      "base": "main",
+      "base_sha": "2ad3641f824e80cc9db4dec87de16e04b8d75ada",
+      "head": "fix-fr-decimal-separator",
+      "head_sha": "9b579cd0188478c6ac294ff3734f253fc777cf54",
+      "head_repo_id": 1337190548,
+      "head_repo_full_name": "ckarnell/humanize",
+      "merge_commit_sha": "57fbacc7c3b08d81456d41f8009b3f707ec6aab7",
+      "user": {
+        "login": "ckarnell",
+        "name": "ckarnell",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/7363269?v=4",
+        "id": 7363269
+      },
+      "requested_reviewers": null,
+      "requested_team_reviewers": null,
+      "diff": null,
+      "comments": null,
+      "created_at": "2026-08-17T13:16:19Z",
+      "updated_at": "2026-09-16T15:27:53Z",
+      "closed_at": "2026-09-16T15:26:31Z",
+      "merged_at": "2026-09-16T15:26:31Z",
+      "commits": 1,
+      "changed_files": 2,
+      "additions": 28,
+      "deletions": 28,
+      "display_url": "https://github.com/python-humanize/humanize/pull/378",
+      "display_title": "Use a comma as the fr_FR decimal separator"
+    },
+    "isError": false
+  }
+}

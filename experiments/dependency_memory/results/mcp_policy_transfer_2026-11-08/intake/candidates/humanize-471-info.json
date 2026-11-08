@@ -1,0 +1,56 @@
+{
+  "pr": 471,
+  "kind": "info",
+  "args": {
+    "repository_full_name": "python-humanize/humanize",
+    "pr_number": 471
+  },
+  "tool": "mcp__codex_apps__github_get_pr_info",
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "url": "https://github.com/python-humanize/humanize/pull/471",
+      "number": 471,
+      "state": "closed",
+      "merged": true,
+      "mergeable": false,
+      "draft": false,
+      "body": "Fixes #470\n\nThe bn_BD catalog hadn't been updated since 2023, and a few entries were producing wrong or English output.\n\nChanges proposed in this pull request:\n\n* Fix `1 year, %d day`, which was translated as `%d বছর`. `naturaldelta(timedelta(days=370))` returned \"5 বছর\" (5 years) instead of \"1 বছর, 5 দিন\".\n* Remove the fuzzy flag from `million` and translate `nonillion`, `decillion` and `googol`. Fuzzy and empty entries are skipped at runtime, so `intword(2_000_000)` returned \"2.0 million\" in English.\n* Translate the `%d Byte` / `%d Bytes` filesize labels (`%d বাইট`), following the fa_IR and si_LK catalogs, which keep the unit symbols (kB, MB, KiB...) as they are.\n* Use Latin digits in `1 year, 1 month` and `1 year, %d month`. They mixed Bengali and Latin digits, e.g. \"১ বছর, 2 মাস\".\n* Fix spellings: শুন্য → শূন্য, মুহুর্ত → মুহূর্ত, ঘন্টা → ঘণ্টা.\n* Remove a double space in `%s and %s`.\n* Add bn_BD tests for `naturaltime`, `precisedelta`, `intword`, `naturalsize` and the one-year `naturaldelta` cases.\n\nI'm a native Bengali speaker.",
+      "title": "Complete and fix the Bengali (bn_BD) translation",
+      "base": "main",
+      "base_sha": "785e5dcc0d0308ad0dff3f6cc0faa7085ad0375b",
+      "head": "bn-bd-translation",
+      "head_sha": "eaabd315c963060f0122703c9006f0a75aec8852",
+      "head_repo_id": 1429615266,
+      "head_repo_full_name": "Drakunal/humanize",
+      "merge_commit_sha": "65c499722bbceaa13aa31cf9b87f2a485615605b",
+      "user": {
+        "login": "Drakunal",
+        "name": "Drakunal",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/73748191?v=4",
+        "id": 73748191
+      },
+      "requested_reviewers": null,
+      "requested_team_reviewers": null,
+      "diff": null,
+      "comments": null,
+      "created_at": "2026-10-22T11:35:16Z",
+      "updated_at": "2026-10-22T12:24:14Z",
+      "closed_at": "2026-10-22T12:24:10Z",
+      "merged_at": "2026-10-22T12:24:10Z",
+      "commits": 1,
+      "changed_files": 2,
+      "additions": 58,
+      "deletions": 19,
+      "display_url": "https://github.com/python-humanize/humanize/pull/471",
+      "display_title": "Complete and fix the Bengali (bn_BD) translation"
+    },
+    "isError": false
+  }
+}

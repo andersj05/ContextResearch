@@ -1,0 +1,173 @@
+........................................................................ [  8%]
+........................................................................ [ 16%]
+........................................................................ [ 25%]
+...................................................FF................... [ 33%]
+........................................................................ [ 42%]
+........................................................................ [ 50%]
+........................................................................ [ 59%]
+........................................................................ [ 67%]
+........................................................................ [ 76%]
+........................................................................ [ 84%]
+........................................................................ [ 93%]
+.........................................................F.              [100%]
+================================== FAILURES ===================================
+_______________________ test_intcomma_large_integer[1] ________________________
+
+sign = 1
+
+    @pytest.mark.parametrize("sign", [1, -1])
+    def test_intcomma_large_integer(sign: int) -> None:
+        value = sign * (10**400 + 123)
+        expected = ("-" if sign < 0 else "") + "10" + ",000" * 132 + ",123"
+>       assert humanize.intcomma(value) == expected
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_number.py:90: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+value = 100000000000000000...0000000000000000123, ndigits = None
+
+    def intcomma(value: NumberOrString, ndigits: int | None = None) -> str:
+        """Converts an integer to a string containing commas every three digits.
+    
+        For example, 3000 becomes "3,000" and 45000 becomes "45,000". To maintain some
+        compatibility with Django's `intcomma`, this function also accepts floats.
+    
+        Examples:
+            ```pycon
+            >>> intcomma(100)
+            '100'
+            >>> intcomma("1000")
+            '1,000'
+            >>> intcomma(1_000_000)
+            '1,000,000'
+            >>> intcomma(1_234_567.25)
+            '1,234,567.25'
+            >>> intcomma(1234.5454545, 2)
+            '1,234.55'
+            >>> intcomma(14308.40, 1)
+            '14,308.4'
+            >>> intcomma("14308.40", 1)
+            '14,308.4'
+            >>> intcomma(None)
+            'None'
+    
+            ```
+    
+        Args:
+            value (int, float, str): Integer or float to convert.
+            ndigits (int, None): Digits of precision for rounding after the decimal point.
+    
+        Returns:
+            str: String containing commas every three digits.
+        """
+        import math
+    
+        thousands_sep = thousands_separator()
+        decimal_sep = decimal_separator()
+        try:
+            if isinstance(value, str):
+                value = value.replace(thousands_sep, "").replace(decimal_sep, ".")
+                if not math.isfinite(float(value)):
+                    return _format_not_finite(float(value))
+                if "." in value:
+                    value = float(value)
+                else:
+                    value = int(value)
+            else:
+>               if not math.isfinite(float(value)):
+                                     ^^^^^^^^^^^^
+E               OverflowError: int too large to convert to float
+
+src\humanize\number.py:164: OverflowError
+_______________________ test_intcomma_large_integer[-1] _______________________
+
+sign = -1
+
+    @pytest.mark.parametrize("sign", [1, -1])
+    def test_intcomma_large_integer(sign: int) -> None:
+        value = sign * (10**400 + 123)
+        expected = ("-" if sign < 0 else "") + "10" + ",000" * 132 + ",123"
+>       assert humanize.intcomma(value) == expected
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_number.py:90: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+value = -10000000000000000...0000000000000000123, ndigits = None
+
+    def intcomma(value: NumberOrString, ndigits: int | None = None) -> str:
+        """Converts an integer to a string containing commas every three digits.
+    
+        For example, 3000 becomes "3,000" and 45000 becomes "45,000". To maintain some
+        compatibility with Django's `intcomma`, this function also accepts floats.
+    
+        Examples:
+            ```pycon
+            >>> intcomma(100)
+            '100'
+            >>> intcomma("1000")
+            '1,000'
+            >>> intcomma(1_000_000)
+            '1,000,000'
+            >>> intcomma(1_234_567.25)
+            '1,234,567.25'
+            >>> intcomma(1234.5454545, 2)
+            '1,234.55'
+            >>> intcomma(14308.40, 1)
+            '14,308.4'
+            >>> intcomma("14308.40", 1)
+            '14,308.4'
+            >>> intcomma(None)
+            'None'
+    
+            ```
+    
+        Args:
+            value (int, float, str): Integer or float to convert.
+            ndigits (int, None): Digits of precision for rounding after the decimal point.
+    
+        Returns:
+            str: String containing commas every three digits.
+        """
+        import math
+    
+        thousands_sep = thousands_separator()
+        decimal_sep = decimal_separator()
+        try:
+            if isinstance(value, str):
+                value = value.replace(thousands_sep, "").replace(decimal_sep, ".")
+                if not math.isfinite(float(value)):
+                    return _format_not_finite(float(value))
+                if "." in value:
+                    value = float(value)
+                else:
+                    value = int(value)
+            else:
+>               if not math.isfinite(float(value)):
+                                     ^^^^^^^^^^^^
+E               OverflowError: int too large to convert to float
+
+src\humanize\number.py:164: OverflowError
+____________________ [doctest] humanize.time.naturaldelta _____________________
+125 
+126         ```pycon
+127         >>> import datetime as dt
+128         >>> from dateutil.tz import gettz
+129 
+130         >>> berlin = gettz("Europe/Berlin")
+131         >>> now = dt.datetime.now(tz=berlin)
+132         >>> later = now + dt.timedelta(minutes=30)
+133 
+134         >>> assert naturaldelta(later - now) == "30 minutes"
+Expected:
+    True
+    ```
+Got nothing
+
+C:\Users\jense\Desktop\ContextResearch\build\mcp-policy-transfer\20261108\qualification\humanize-392-base\src\humanize\time.py:134: DocTestFailure
+=========================== short test summary info ===========================
+FAILED tests/test_number.py::test_intcomma_large_integer[1] - OverflowError: ...
+FAILED tests/test_number.py::test_intcomma_large_integer[-1] - OverflowError:...
+FAILED src/humanize/time.py::humanize.time.naturaldelta
+3 failed, 848 passed in 4.96s

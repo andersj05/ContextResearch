@@ -1,0 +1,40 @@
+........................................................................ [ 20%]
+............................................... [ 34%]
+........................................................................ [ 55%]
+........................................................................ [ 75%]
+.................................................................... [ 95%]
+..........F.....                                                         [100%]
+================================== FAILURES ===================================
+__________________ TTLCacheTest.test_ttl_expiration_overflow __________________
+
+self = <tests.test_ttl.TTLCacheTest testMethod=test_ttl_expiration_overflow>
+
+    def test_ttl_expiration_overflow(self):
+        cache = TTLCache[str, int, datetime](
+            maxsize=1, ttl=timedelta(days=1), timer=lambda: datetime.max
+        )
+    
+        with self.assertRaises(OverflowError):
+            cache["overflow"] = 1
+    
+>       self.assertNotIn("overflow", cache)
+
+tests\test_ttl.py:110: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = TTLCache({'overflow': 1}, maxsize=1, currsize=1), key = 'overflow'
+
+    def __contains__(self, key):
+        try:
+            link = self.__links[key]  # no reordering
+        except KeyError:
+            return False
+        else:
+>           return self.timer() < link.expires
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           TypeError: '<' not supported between instances of 'datetime.datetime' and 'NoneType'
+
+src\cachetools\__init__.py:482: TypeError
+=========================== short test summary info ===========================
+FAILED tests/test_ttl.py::TTLCacheTest::test_ttl_expiration_overflow - TypeEr...
+1 failed, 346 passed, 29 subtests passed in 5.82s

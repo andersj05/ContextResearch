@@ -1,0 +1,38 @@
+{
+  "pr": 1672,
+  "kind": "patch",
+  "args": {
+    "repo_full_name": "Python-Markdown/markdown",
+    "pr_number": 1672
+  },
+  "tool": "mcp__codex_apps__github_fetch_pr_patch",
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "patches": [
+        {
+          "filename": "docs/changelog.md",
+          "patch": "@@ -21,6 +21,8 @@ See the [Contributing Guide](contributing.md) for details.\n * Fix quadratic-time regex backtracking in `attr_list` when a block ends with an\n   unclosed attribute list followed by a long run of spaces, e.g. a line\n   consisting only of `{` and some text with many trailing spaces (#1656).\n+* Fix quadratic-time regex backtracking in hash headers when a long run of `#`\n+  characters is followed by more text on the same line.\n * Fix regression in `BacktickInlineProcessor` where text could be lost when opening\n   and closing backticks did not match (#1668).\n * Escape the language name in the `codehilite` extension's non-Pygments output to"
+        },
+        {
+          "filename": "markdown/blockprocessors.py",
+          "patch": "@@ -458,7 +458,7 @@ class HashHeaderProcessor(BlockProcessor):\n     \"\"\" Process Hash Headers. \"\"\"\n \n     # Detect a header at start of any line in block\n-    RE = re.compile(r'(?:^|\\n)(?P<level>#{1,6})(?P<header>(?:\\\\.|[^\\\\])*?)#*(?:\\n|$)')\n+    RE = re.compile(r'(?:^|\\n)(?P<level>#{1,6})(?P<header>(?:\\\\.|[^\\\\#]|#+(?=[^#\\n]))*?)#*(?:\\n|$)')\n \n     def test(self, parent: etree.Element, block: str) -> bool:\n         return bool(self.RE.search(block))"
+        },
+        {
+          "filename": "tests/test_syntax/blocks/test_headers.py",
+          "patch": "@@ -779,3 +779,15 @@ def test_unescaped_hash(self):\n                 \"\"\"\n             )\n         )\n+\n+    def test_long_run_of_hashes_not_at_end(self):\n+        \"\"\"\n+        A long run of hashes followed by more text on the same line is part of\n+        the header text and should not be scanned once per hash when looking\n+        for the closing hashes.\n+        \"\"\"\n+        hashes = '#' * 20000\n+        self.assertMarkdownRenders(\n+            '# ' + hashes + 'x',\n+            '<h1>' + hashes + 'x</h1>'\n+        )"
+        }
+      ],
+      "url": "https://github.com/Python-Markdown/markdown/pull/1672",
+      "title": "Python-Markdown/markdown#1672 (patch)",
+      "display_url": "https://github.com/Python-Markdown/markdown/pull/1672",
+      "display_title": "Python-Markdown/markdown#1672 (patch)"
+    },
+    "isError": false
+  }
+}

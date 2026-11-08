@@ -1,0 +1,56 @@
+{
+  "pr": 474,
+  "kind": "info",
+  "args": {
+    "repository_full_name": "mahmoud/boltons",
+    "pr_number": 474
+  },
+  "tool": "mcp__codex_apps__github_get_pr_info",
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "url": "https://github.com/mahmoud/boltons/pull/474",
+      "number": 474,
+      "state": "closed",
+      "merged": true,
+      "mergeable": false,
+      "draft": false,
+      "body": "`IndexedSet.update()` documents support for one or more iterables, but the multiple-argument branch adds the iterables themselves. For example, `IndexedSet([1]).update([2], [3])` raises `TypeError`, while tuple and iterator arguments silently become set members.\r\n\r\nFlatten the arguments by one level with `chain.from_iterable`, preserving insertion order and duplicate removal. Add regression coverage for lists, tuples, one-shot iterators, empty arguments, and tuple-valued elements.\r\n\r\nValidation: all four new cases failed on the original code; `python -m pytest --doctest-modules boltons tests -q` passes with **629 tests** on Python 3.13.14. `git diff --check` passes.\r\n\r\nChecked related open and closed IndexedSet/update PRs before implementation; #440 and #443 do not cover this multiple-argument path.\r\n\r\nPrepared with Codex assistance and independently reviewed.",
+      "title": "Fix IndexedSet.update with multiple iterables",
+      "base": "master",
+      "base_sha": "967864f89791509f9eb36b22b4579d36b72a6df2",
+      "head": "fix/indexedset-update-iterables",
+      "head_sha": "adce5659b0b4a23ad5839d5aa2c88063b5b6f76b",
+      "head_repo_id": 1359738974,
+      "head_repo_full_name": "Jerry-val/boltons",
+      "merge_commit_sha": "a180020c760b532e8889f161d97d05647adfee8c",
+      "user": {
+        "login": "Jerry-val",
+        "name": "Jerry-val",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/190999594?v=4",
+        "id": 190999594
+      },
+      "requested_reviewers": null,
+      "requested_team_reviewers": null,
+      "diff": null,
+      "comments": null,
+      "created_at": "2026-09-07T04:17:34Z",
+      "updated_at": "2026-09-07T09:01:26Z",
+      "closed_at": "2026-09-07T09:01:26Z",
+      "merged_at": "2026-09-07T09:01:26Z",
+      "commits": 3,
+      "changed_files": 3,
+      "additions": 22,
+      "deletions": 2,
+      "display_url": "https://github.com/mahmoud/boltons/pull/474",
+      "display_title": "Fix IndexedSet.update with multiple iterables"
+    },
+    "isError": false
+  }
+}

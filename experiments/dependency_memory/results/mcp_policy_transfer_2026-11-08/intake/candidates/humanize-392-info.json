@@ -1,0 +1,56 @@
+{
+  "pr": 392,
+  "kind": "info",
+  "args": {
+    "repository_full_name": "python-humanize/humanize",
+    "pr_number": 392
+  },
+  "tool": "mcp__codex_apps__github_get_pr_info",
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "url": "https://github.com/python-humanize/humanize/pull/392",
+      "number": 392,
+      "state": "closed",
+      "merged": true,
+      "mergeable": false,
+      "draft": false,
+      "body": "Calling intcomma(10**400 + 123) with the default ndigits=None raises OverflowError because the non-finite check converts the integer to float. Python can format this integer directly with thousands separators, so the conversion imposes an unnecessary floating-point range limit.\r\n\r\nChanges proposed in this pull request:\r\n\r\n* Skip the float validation for values that are already Python integers. Integers are finite, and the existing integer formatting path preserves all digits.\r\n* Add regression cases for positive and negative integers beyond the float range, checking the complete grouped output including the final 123.\r\n\r\nValidation on Python 3.12:\r\n\r\n* Both regression cases fail with OverflowError before the fix and pass after it.\r\n* Compiled the translation catalogs with scripts/generate-translation-binaries.sh, then ran python -m pytest -q --benchmark-disable: 800 passed, no skips.\r\n* Ruff, Black, and git diff --check passed for the changed files.\r\n\r\nThis patch is scoped to integer inputs with default precision. It does not change numeric-string parsing or explicit decimal-place formatting.\r\n\r\n",
+      "title": "Fix intcomma overflow for large Python integers",
+      "base": "main",
+      "base_sha": "3201e702ed7eae506f793fad0aec204f387aeb4c",
+      "head": "fix/intcomma-large-integers",
+      "head_sha": "244ac0ed6baeb3d1789be61e1a0f8ef962e716f4",
+      "head_repo_id": 1358748901,
+      "head_repo_full_name": "Yananix/humanize",
+      "merge_commit_sha": "984526c02448110a8392dde3f5e26096dfd7c729",
+      "user": {
+        "login": "Yananix",
+        "name": "Yananix",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/268919701?v=4",
+        "id": 268919701
+      },
+      "requested_reviewers": null,
+      "requested_team_reviewers": null,
+      "diff": null,
+      "comments": null,
+      "created_at": "2026-09-06T12:49:29Z",
+      "updated_at": "2026-09-16T15:46:34Z",
+      "closed_at": "2026-09-16T15:46:34Z",
+      "merged_at": "2026-09-16T15:46:34Z",
+      "commits": 1,
+      "changed_files": 2,
+      "additions": 8,
+      "deletions": 1,
+      "display_url": "https://github.com/python-humanize/humanize/pull/392",
+      "display_title": "Fix intcomma overflow for large Python integers"
+    },
+    "isError": false
+  }
+}

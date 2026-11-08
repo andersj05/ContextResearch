@@ -1,0 +1,39 @@
+........................................................................ [ 11%]
+........................................................................ [ 22%]
+........................................................................ [ 33%]
+........................................................................ [ 44%]
+........................................................................ [ 55%]
+........................................F............................... [ 66%]
+........................................................................ [ 77%]
+........................................................................ [ 88%]
+........................................................................ [ 99%]
+.                                                                        [100%]
+================================== FAILURES ===================================
+___________________________ test_reverse_iter_lines ___________________________
+
+    def test_reverse_iter_lines():
+        for blocksize in (2, 4, 16, 4096):
+            _test_reverse_iter_lines(NEWLINES_DATA_PATH, blocksize)
+>           _test_reverse_iter_lines_bytes(NEWLINES_DATA_PATH, blocksize)
+
+tests\test_jsonutils.py:32: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+filename = 'C:\\Users\\jense\\Desktop\\ContextResearch\\build\\mcp-policy-transfer\\20261108\\qualification\\boltons-474-public\\tests/newlines_test_data.txt'
+blocksize = 2
+
+    def _test_reverse_iter_lines_bytes(filename, blocksize=DEFAULT_BLOCKSIZE):
+        fo = open(filename, 'rb')
+        reference = fo.read()
+        fo.seek(0, os.SEEK_SET)
+        rev_lines = list(reverse_iter_lines(fo, blocksize))
+>       assert os.linesep.encode('ascii').join(rev_lines[::-1]) == reference
+E       AssertionError: assert b'a\r\nb\r\nc...v\r\nwxyz\r\n' == b'a\nb\nc\nd\...rstuv\nwxyz\n'
+E         
+E         At index 1 diff: b'\r' != b'\n'
+E         Use -v to get more diff
+
+tests\test_jsonutils.py:25: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_jsonutils.py::test_reverse_iter_lines - AssertionError: ass...
+1 failed, 648 passed in 7.03s

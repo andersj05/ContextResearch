@@ -1,0 +1,56 @@
+{
+  "pr": 1671,
+  "kind": "info",
+  "args": {
+    "repository_full_name": "Python-Markdown/markdown",
+    "pr_number": 1671
+  },
+  "tool": "mcp__codex_apps__github_get_pr_info",
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "url": "https://github.com/Python-Markdown/markdown/pull/1671",
+      "number": 1671,
+      "state": "closed",
+      "merged": true,
+      "mergeable": false,
+      "draft": false,
+      "body": "#### Description\r\n\r\nWith `toc` enabled, `# <abbr title=\"Python > 3\">Python</abbr> support`\r\nproduces the TOC label `3\">Python support` and heading ID `3python-support`.\r\nThe tag stripper treats the `>` inside the quoted attribute as the end of\r\nthe tag. The same problem affects HTML in `data-toc-label`.\r\n\r\nReuse the inline parser's HTML pattern in `strip_tags` so complete tags are\r\nremoved. The heading ID and label become `python-support` and `Python\r\nsupport`. Raw heading HTML and HTML entities are preserved.\r\n\r\nRegression tests cover single and double quotes, embedded quotes, multiline\r\nattributes, heading IDs, rendered TOC, TOC tokens, and custom labels. All\r\nnine new regression subcases fail on unchanged master and pass with the fix.\r\n\r\nValidation on Windows:\r\n\r\n- Python 3.11.16, with tox's Pygments 2.7.1: 1,085 passed, 51 skipped.\r\n- Python 3.15.0: 1,025 passed, 111 skipped (including Pygments cases).\r\n- All 65 TOC tests, full Flake8 on Python 3.11, wheel/sdist build, and strict\r\n  Zensical documentation build pass.\r\n- Compared 214 existing documents and fixtures using `extra` and `toc`:\r\n  rendered output, TOC, and tokens are unchanged.\r\n\r\nHTML Tidy checks and documentation spellchecking were not run. Other operating systems and the full\r\nupstream CI matrix were not run locally.\r\n\r\n#### AI Assistance Disclosure\r\n<!-- Please select exactly ONE of the following: -->\r\n- [ ] **No AI tools were used** in preparing this PR.\r\n- [x] **AI tools were used** and I have disclosed which ones, and have fully reviewed and verified their output.\r\n\r\n    AI tools were use to assist with the following:\r\n\r\n    - [x] Code\r\n    - [x] Code Comments\r\n    - [ ] Documentation\r\n    - [x] Changelog Entry\r\n    - [x] Commit Message\r\n    - [x] The Description Above\r\n    - [x] Other: investigation, tests, and validation\r\n    \r\nAssisted by Codex\r\n\r\n\r\n#### Checklist\r\n- [x] This PR follows the [contribution guidelines](https://python-markdown.github.io/contributing/).\r\n- [x] The code follows the [Code Style Guide](https://python-markdown.github.io/contributing/#code-style-guide).\r\n- [x] The commit message follows the [Commit Message Style Guide](https://python-markdown.github.io/contributing/#commit-message-style-guide).\r\n- [x] I have added or updated relevant docs, including release notes if applicable which follow the [Documentation Style Guide](https://python-markdown.github.io/contributing/#documentation-style-guide).\r\n- [x] I have added or updated relevant tests.\r\n- [x] I have not requested, and will not request, an automated AI review for this PR. <!-- You are welcome to do so in your own fork. -->\r\n",
+      "title": "Fix TOC labels for quoted HTML angle brackets",
+      "base": "master",
+      "base_sha": "b29a5b6de169b8f331c37c392f58b5183f728e0e",
+      "head": "fix/toc-quoted-html-attributes",
+      "head_sha": "7f5ac2d202d0cbda22907b5b362f027d0074ca49",
+      "head_repo_id": 1428794366,
+      "head_repo_full_name": "repzakske/markdown",
+      "merge_commit_sha": "5e335ef7e7be8ff6692363c56d1352e71b8ef279",
+      "user": {
+        "login": "repzakske",
+        "name": "repzakske",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/31244169?v=4",
+        "id": 31244169
+      },
+      "requested_reviewers": null,
+      "requested_team_reviewers": null,
+      "diff": null,
+      "comments": null,
+      "created_at": "2026-10-22T07:34:08Z",
+      "updated_at": "2026-10-22T18:47:44Z",
+      "closed_at": "2026-10-22T18:47:38Z",
+      "merged_at": "2026-10-22T18:47:38Z",
+      "commits": 1,
+      "changed_files": 3,
+      "additions": 64,
+      "deletions": 2,
+      "display_url": "https://github.com/Python-Markdown/markdown/pull/1671",
+      "display_title": "Fix TOC labels for quoted HTML angle brackets"
+    },
+    "isError": false
+  }
+}

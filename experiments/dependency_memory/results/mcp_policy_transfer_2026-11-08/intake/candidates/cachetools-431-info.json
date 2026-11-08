@@ -1,0 +1,55 @@
+{
+  "pr": 431,
+  "kind": "info",
+  "args": {
+    "repository_full_name": "tkem/cachetools",
+    "pr_number": 431
+  },
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "url": "https://github.com/tkem/cachetools/pull/431",
+      "number": 431,
+      "state": "closed",
+      "merged": true,
+      "mergeable": false,
+      "draft": false,
+      "body": "# Description\n\nKeep a provided `getsizeof` callable even when its boolean value is False. Use an explicit None check in the shared Cache constructor.\n\n## Motivation and Context\n\nA callable defining `__bool__` as False or `__len__` as zero is currently ignored. The default size function then changes `currsize` and eviction behavior. The shared regression exercises both forms across all seven public cache types, while preserving their eviction policies.\n\n## Related Issue\n\nFixes #430.\n\n## Has this been tested and documented?\n\n- Complete local tox passed: 344 tests, 58 doctests, strict docs, Pyright, Ruff lint and formatting.\n- Exact old source: all seven new cache regressions failed; final source passes.\n- Original [11-job CI](https://github.com/MbappeWU/cachetools/actions/runs/37134705627) passed at this exact commit, including Python 3.10–3.15, free-threaded variants and PyPy. Each job ran the full original tox checks.\n- Codecov uploads in the fork were rejected because no valid token is available. The original action is nonblocking; upload failures are recorded separately from the passing jobs. No workflow step was removed or weakened.\n- Fresh wheel/sdist integrity and nine tracked runtime files checked against the commit; source and installed wheel agree in 22 native cache scenarios.\n\nThe existing callable documentation covers this behavior. CHANGELOG.rst is left for the maintainer, as requested.\n\nAI-assisted implementation and validation with Codex.\n",
+      "title": "Honor falsey getsizeof callables",
+      "base": "develop",
+      "base_sha": "11153c947675edae9da06a5295bfa4a54b8a4f53",
+      "head": "fix/falsey-getsizeof",
+      "head_sha": "8ac2770ac50b70994446c23100c24cb106c155fc",
+      "head_repo_id": 1403364399,
+      "head_repo_full_name": "MbappeWU/cachetools",
+      "merge_commit_sha": "ffe21c44d3f7de9c7a89870c8cf1fd7aa583a2ae",
+      "user": {
+        "login": "MbappeWU",
+        "name": "MbappeWU",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/41976297?v=4",
+        "id": 41976297
+      },
+      "requested_reviewers": null,
+      "requested_team_reviewers": null,
+      "diff": null,
+      "comments": null,
+      "created_at": "2026-10-03T16:15:28Z",
+      "updated_at": "2026-10-05T13:46:54Z",
+      "closed_at": "2026-10-05T13:46:17Z",
+      "merged_at": "2026-10-05T13:46:16Z",
+      "commits": 2,
+      "changed_files": 1,
+      "additions": 1,
+      "deletions": 1,
+      "display_url": "https://github.com/tkem/cachetools/pull/431",
+      "display_title": "Honor falsey getsizeof callables"
+    },
+    "isError": false
+  }
+}

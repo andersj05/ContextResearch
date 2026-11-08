@@ -1,5 +1,15 @@
 # Current research status
 
+November 8 UTC preparation: a [new MCP comparison cohort](../experiments/dependency_memory/results/mcp_policy_transfer_2026-11-08/README.md)
+now contains eight qualified historical repairs from four repositories, including
+two new repositories and five dependency-bearing tasks. Ordered discovery and
+the source policies were frozen before search; no model or selector screened the
+tasks. Original suites pass, target regressions fail base and upstream repairs
+pass. All failed controls and Windows compatibility corrections remain retained.
+The proposed 64 model identities are unadmitted. The separate authored smoke
+still awaits the explicit egress approval below; actor-boundary qualification and
+final launch freeze also remain open. This preparation is not an efficacy result.
+
 November 8 UTC: the renewed practical-tool goal remains active. The
 [optional-tool transfer allocation](../experiments/dependency_memory/native_tool_transfer/PROTOCOL.md)
 stops after 25 of 64 admissions under its frozen accounting rule. The 25th

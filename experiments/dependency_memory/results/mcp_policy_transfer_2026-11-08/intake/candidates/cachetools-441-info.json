@@ -1,0 +1,55 @@
+{
+  "pr": 441,
+  "kind": "info",
+  "args": {
+    "repository_full_name": "tkem/cachetools",
+    "pr_number": 441
+  },
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "url": "https://github.com/tkem/cachetools/pull/441",
+      "number": 441,
+      "state": "closed",
+      "merged": true,
+      "mergeable": false,
+      "draft": false,
+      "body": "# Description\n\nCompute a TTL item's expiration before changing the cache or its expiration links. When `timer() + ttl` raises (for example, datetime overflow), the rejected entry no longer remains with an unset expiration that makes later membership checks fail.\n\n## Motivation and Context\n\nThe documented datetime/timedelta timer combination can overflow at insertion time. The cache should propagate that arithmetic error while retaining usable state.\n\n## Related Issue\n\nFixes https://github.com/tkem/cachetools/issues/440\n\n## Has this been tested and documented?\n\nThe regression fails before the fix with `TypeError` when checking the rejected key. Full `tox` passes: unit tests with coverage, documentation build, 58 doctests, pyright, ruff, and ruff formatting. This changes failure handling for the existing API and needs no new API documentation.\n",
+      "title": "Fix #440: Compute TTL expiration before changing cache state",
+      "base": "develop",
+      "base_sha": "f4f288579dc3c8f82f62d0eaca7774303d9d3768",
+      "head": "fix-ttl-expiration-overflow",
+      "head_sha": "2417c0d63b286772169c0eab4ccf141213e1ca45",
+      "head_repo_id": 1414487138,
+      "head_repo_full_name": "muneikh/cachetools",
+      "merge_commit_sha": "39f9dd234aabc0859c703e7d9747fbefe7133f4c",
+      "user": {
+        "login": "muneikh",
+        "name": "muneikh",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/14274448?v=4",
+        "id": 14274448
+      },
+      "requested_reviewers": null,
+      "requested_team_reviewers": null,
+      "diff": null,
+      "comments": null,
+      "created_at": "2026-10-11T15:32:05Z",
+      "updated_at": "2026-10-12T14:51:50Z",
+      "closed_at": "2026-10-12T14:51:50Z",
+      "merged_at": "2026-10-12T14:51:49Z",
+      "commits": 1,
+      "changed_files": 2,
+      "additions": 17,
+      "deletions": 1,
+      "display_url": "https://github.com/tkem/cachetools/pull/441",
+      "display_title": "Fix #440: Compute TTL expiration before changing cache state"
+    },
+    "isError": false
+  }
+}

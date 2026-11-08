@@ -1,0 +1,98 @@
+"""Pristine/base/reference controls for reviewed pytest project configurations."""
+import argparse
+import json
+import os
+from pathlib import Path
+import subprocess
+import time
+from datetime import datetime, timezone
+from .acquire import RUN, WORK
+from .qualify_markdown import PYTHON, digest
+from ..native_tool_transfer.source import extract_source
+
+
+def grade(identity, condition, module, source_root, arguments, environment):
+    saved = RUN / 'qualification' / (identity + '-' + condition)
+    saved.mkdir(parents=True, exist_ok=False)
+    root = WORK / 'qualification' / (identity + '-' + condition)
+    extract_source(RUN / 'source_archives' / (identity + '-base.tar.gz'), root)
+    ref = WORK / 'sources' / (identity + '-reference')
+    changed = []
+    for path in sorted(ref.rglob('*')):
+        if not path.is_file():
+            continue
+        relative = path.relative_to(ref)
+        target = root / relative
+        if not target.is_file() or target.read_bytes() != path.read_bytes():
+            changed.append(relative.as_posix())
+            if ((condition in ('base', 'reference') and relative.parts[0] == 'tests') or
+                (condition == 'reference' and relative.parts[0] == source_root)):
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(path.read_bytes())
+    removed = [p.relative_to(root).as_posix() for p in root.rglob('*') if p.is_file()
+               and not (ref / p.relative_to(root)).exists()]
+    if removed:
+        raise ValueError('Removed source requires explicit review: ' + repr(removed))
+    supplemental = []
+    if condition != 'public':
+        extra = RUN / 'supplemental_tests' / identity
+        for path in sorted(extra.rglob('*')):
+            if not path.is_file():
+                continue
+            relative = path.relative_to(extra)
+            if relative.parts[0] != 'tests':
+                raise ValueError('Supplement must remain in tests')
+            target = root / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            with target.open('xb') as stream:
+                stream.write(path.read_bytes())
+            supplemental.append({'path': relative.as_posix(), 'sha256': digest(path)})
+    driver = Path(__file__).with_name('pytest_runner.py')
+    output = saved / 'cases.json'
+    command = [str(PYTHON), '-B', str(driver), '--root', str(root), '--module', module,
+               '--output', str(output), '--', '-q', '--color=no', '-p', 'no:cacheprovider',
+               '--basetemp', str(root / '.qualification-temp'), '--junitxml', str(saved / 'junit.xml')] + arguments
+    env = dict(os.environ, PYTHONDONTWRITEBYTECODE='1', PYTEST_DISABLE_PLUGIN_AUTOLOAD='1',
+               PYTHONHASHSEED='0', PYTHONPATH='', PYTHONUTF8='1')
+    started = time.perf_counter()
+    record = {'identity': identity, 'condition': condition, 'command': command, 'cwd': str(root),
+              'started_utc': datetime.now(timezone.utc).isoformat(), 'changed_paths': changed,
+              'driver_sha256': digest(driver), 'grade_driver_sha256': digest(__file__),
+              'python_sha256': digest(PYTHON), 'supplemental_tests': supplemental,
+              'execution_environment': environment,
+              'archive_sha256': digest(RUN / 'source_archives' / (identity + '-base.tar.gz'))}
+    try:
+        result = subprocess.run(command, cwd=root, env=env, stdin=subprocess.DEVNULL,
+                                capture_output=True, timeout=240)
+        record.update(exit_code=result.returncode, timed_out=False)
+        stdout, stderr = result.stdout, result.stderr
+    except subprocess.TimeoutExpired as error:
+        record.update(exit_code=None, timed_out=True)
+        stdout, stderr = error.stdout or b'', error.stderr or b''
+    record['seconds'] = time.perf_counter() - started
+    (saved / 'stdout.txt').write_bytes(stdout)
+    (saved / 'stderr.txt').write_bytes(stderr)
+    if output.exists():
+        cases = json.loads(output.read_text(encoding='utf-8'))
+        record.update(success=cases['success'] and record['exit_code'] == 0, counts=cases['counts'],
+                      cases_sha256=digest(output), collected=len(cases['collected']))
+    else:
+        record.update(success=False, counts=None, collected=None)
+    (saved / 'grade.json').write_text(json.dumps(record, indent=2) + '\n', encoding='utf-8')
+    print(json.dumps({k: record[k] for k in ('identity', 'condition', 'counts', 'success', 'seconds')}), flush=True)
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('identity')
+    parser.add_argument('--module', required=True)
+    parser.add_argument('--source-root', required=True)
+    parser.add_argument('--environment', required=True)
+    parser.add_argument('--conditions', nargs='+', default=['public', 'base', 'reference'])
+    parser.add_argument('arguments', nargs=argparse.REMAINDER)
+    args = parser.parse_args()
+    if any(c not in ('public', 'base', 'reference') for c in args.conditions):
+        raise ValueError('Unknown control')
+    arguments = args.arguments[1:] if args.arguments[:1] == ['--'] else args.arguments
+    for condition in args.conditions:
+        grade(args.identity, condition, args.module, args.source_root, arguments, args.environment)

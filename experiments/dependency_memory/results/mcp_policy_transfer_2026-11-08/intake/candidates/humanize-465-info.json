@@ -1,0 +1,56 @@
+{
+  "pr": 465,
+  "kind": "info",
+  "args": {
+    "repository_full_name": "python-humanize/humanize",
+    "pr_number": 465
+  },
+  "tool": "mcp__codex_apps__github_get_pr_info",
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "url": "https://github.com/python-humanize/humanize/pull/465",
+      "number": 465,
+      "state": "closed",
+      "merged": true,
+      "mergeable": false,
+      "draft": false,
+      "body": "Activating `tr_TR` translates words but leaves English numeric separators. `intcomma(1_234_567.89)` returns `1,234,567.89`, and the Turkish string `\"1234567,89\"` is read as `123,456,789`.\n\nChanges proposed in this pull request:\n\n* Register `tr_TR` with a dot for grouping and a comma for decimals, following [Unicode CLDR](https://github.com/unicode-org/cldr-json/blob/main/cldr-json/cldr-numbers-full/main/tr/numbers.json).\n* Extend the existing `intcomma` and `intword` locale tests, and add a README example.\n\nFound through code inspection and reproduced locally. Three regression checks fail before the fix. No matching issue or PR was found.\n\nValidation on Windows with Python 3.14:\n\n* `python -m pytest tests src/humanize --doctest-modules --benchmark-disable --cov=humanize`: 873 passed, 99% coverage.\n* `python -m mypy .`: passed for all 14 source files.\n* `prek run --all-files --show-diff-on-failure`: passed.\n* The README example passed all four doctest checks. `git diff --check` passed.\n\nTranslation catalogs were compiled before testing. Local hook setup required reinstalling `validate-pyproject==0.26` to restore missing schema files. Benchmark timings and other platforms were not tested.\n\nDoes this handle Turkish numeric inputs as intended, including strings passed to `intcomma`?\n",
+      "title": "Use Turkish numeric separators",
+      "base": "main",
+      "base_sha": "785e5dcc0d0308ad0dff3f6cc0faa7085ad0375b",
+      "head": "fix/turkish-number-separators",
+      "head_sha": "3abaf89d733af0d33f2475729b0c75951c1d7058",
+      "head_repo_id": 1428705247,
+      "head_repo_full_name": "emrehangorgec/humanize",
+      "merge_commit_sha": "a2006eabf832081cc60d8579d9d53789ed8d8d0b",
+      "user": {
+        "login": "emrehangorgec",
+        "name": "emrehangorgec",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/54534150?v=4",
+        "id": 54534150
+      },
+      "requested_reviewers": null,
+      "requested_team_reviewers": null,
+      "diff": null,
+      "comments": null,
+      "created_at": "2026-10-21T17:22:52Z",
+      "updated_at": "2026-10-22T12:42:08Z",
+      "closed_at": "2026-10-22T12:37:27Z",
+      "merged_at": "2026-10-22T12:37:27Z",
+      "commits": 1,
+      "changed_files": 3,
+      "additions": 22,
+      "deletions": 0,
+      "display_url": "https://github.com/python-humanize/humanize/pull/465",
+      "display_title": "Use Turkish numeric separators"
+    },
+    "isError": false
+  }
+}

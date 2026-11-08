@@ -1,0 +1,38 @@
+{
+  "pr": 1669,
+  "kind": "patch",
+  "args": {
+    "repo_full_name": "Python-Markdown/markdown",
+    "pr_number": 1669
+  },
+  "tool": "mcp__codex_apps__github_fetch_pr_patch",
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "patches": [
+        {
+          "filename": "docs/changelog.md",
+          "patch": "@@ -16,6 +16,8 @@ See the [Contributing Guide](contributing.md) for details.\n \n ### Fixed\n \n+* Fix regression in `BacktickInlineProcessor` where text could be lost when opening\n+  and closing backticks did not match (#1668).\n * Escape the language name in the `codehilite` extension's non-Pygments output to\n   maintain consistency with Pygments output.\n "
+        },
+        {
+          "filename": "markdown/inlinepatterns.py",
+          "patch": "@@ -413,7 +413,7 @@ def __init__(self, pattern: str):\n         self.tag = 'code'\n         \"\"\" The tag of the rendered element. \"\"\"\n \n-    def find_code_spans(self, start: int, text: str) -> tuple[int, int] | None:\n+    def find_code_spans(self, start: int, text: str) -> tuple[int, int | None]:\n         \"\"\"Find code spans.\"\"\"\n \n         last = len(text)\n@@ -424,10 +424,6 @@ def find_code_spans(self, start: int, text: str) -> tuple[int, int] | None:\n             max_ticks += 1\n             start += 1\n \n-        if not max_ticks:  # pragma: no cover\n-            # This is not ever expected to happen.\n-            return None\n-\n         longest_span = 0\n         end = 0\n \n@@ -453,11 +449,11 @@ def find_code_spans(self, start: int, text: str) -> tuple[int, int] | None:\n \n         # Since we didn't find an exact matching start and end,\n         # adjust start to match the largest end we could calculate.\n-        if longest_span:\n+        if 0 < longest_span < max_ticks:\n             return start - (max_ticks - longest_span), end - longest_span\n \n         # We could not find a suitable pairing\n-        return None\n+        return start + max_ticks, None\n \n     def handleMatch(self, m: re.Match[str], data: str) -> tuple[etree.Element | str | None, int | None, int | None]:\n         \"\"\"\n@@ -472,13 +468,13 @@ def handleMatch(self, m: re.Match[str], data: str) -> tuple[etree.Element | str\n             return m.group(1).replace('\\\\\\\\', self.ESCAPED_BSLASH), m.start(0), m.end(0)\n \n         begin = m.start(0)\n-        result = self.find_code_spans(begin, data)\n-        if result is not None:\n-            start, end = result\n+        start, end = self.find_code_spans(begin, data)\n+        if end is not None:\n             el = etree.Element(self.tag)\n             el.text = util.AtomicString(util.code_escape(data[start:end].strip()))\n-            return el, begin, result[1] + (start - begin)\n-        return None, None, None\n+            return el, begin, end + (start - begin)\n+        # Skip over backtick group as we could find no match\n+        return None, begin, start\n \n \n class DoubleTagPattern(SimpleTagPattern):  # pragma: no cover"
+        },
+        {
+          "filename": "tests/test_syntax/inline/test_code.py",
+          "patch": "@@ -79,3 +79,18 @@ def test_noname_tag(self):\n                 \"\"\"\n             )\n         )\n+\n+    def test_bigger_end(self):\n+\n+        # https://github.com/Python-Markdown/markdown/issues/1668\n+        self.assertMarkdownRenders(\n+            'a ``` b ````` c',\n+            '<p>a ``` b ````` c</p>'\n+        )\n+\n+    def test_smaller_end(self):\n+\n+        self.assertMarkdownRenders(\n+            'a ``` b `` c',\n+            '<p>a <code>` b</code> c</p>'\n+        )"
+        }
+      ],
+      "url": "https://github.com/Python-Markdown/markdown/pull/1669",
+      "title": "Python-Markdown/markdown#1669 (patch)",
+      "display_url": "https://github.com/Python-Markdown/markdown/pull/1669",
+      "display_title": "Python-Markdown/markdown#1669 (patch)"
+    },
+    "isError": false
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "pr": 462,
+  "kind": "info",
+  "args": {
+    "repository_full_name": "mahmoud/boltons",
+    "pr_number": 462
+  },
+  "tool": "mcp__codex_apps__github_get_pr_info",
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "url": "https://github.com/mahmoud/boltons/pull/462",
+      "number": 462,
+      "state": "closed",
+      "merged": true,
+      "mergeable": false,
+      "draft": false,
+      "body": "The validation loop in `namedtuple` and `namedlist` checks names with:\n\n```python\nif not all(c.isalnum() or c == \"_\" for c in name):\n```\n\n`all()` returns `True` for an empty iterable, so an empty name passes this check. It then passes `_iskeyword(\"\")` as well, and reaches `name[0].isdigit()` — which raises `IndexError` instead of the intended `ValueError`:\n\n```\n=== boltons.namedutils.namedtuple ===\n  empty field name [\"x\", \"\"]     -> IndexError: string index out of range\n  empty typename \"\"              -> IndexError: string index out of range\n  control: invalid char [\"x-y\"]  -> ValueError: Type names and field names can only contain\n                                    alphanumeric characters and underscores: \"x-y\"\n  control: valid [\"x\", \"y\"]      -> accepted\n=== boltons.namedutils.namedlist ===\n  empty field name [\"x\", \"\"]     -> IndexError: string index out of range\n  empty typename \"\"              -> IndexError: string index out of range\n```\n\nBoth factories are affected, and both an empty field name and an empty typename trigger it.\n\n### Why this looks like an oversight rather than a decision\n\nThe `rename` branch seven lines above the validation loop already guards for this exact case:\n\n```python\nif (not all(c.isalnum() or c == \"_\" for c in name)\n    or _iskeyword(name)\n    or not name                     # <-- here\n    or name[0].isdigit()\n    ...\n```\n\nSo the guard exists in the same function; it is just missing from the loop that raises. `CPython`s `collections.namedtuple`, which this module is a variant of, rejects the same input properly:\n\n```\n=== CPython collections.namedtuple ===\n  empty field name [\"x\", \"\"]     -> ValueError: Type names and field names must be valid identifiers: \"\"\n  empty typename \"\"              -> ValueError: Type names and field names must be valid identifiers: \"\"\n```\n\n### The change\n\nAdds `or not name` to the validation loop in both functions, matching the form the rename branch already uses.\n\nI also extended the message. The existing wording — \"can only contain alphanumeric characters and underscores\" — is vacuously true of the empty string: it states a rule the empty string does not actually break, so it would not explain the failure. The new wording is \"must be non-empty and can only contain alphanumeric characters and underscores\". No test asserted on the old text. Happy to drop that part and keep the one-word condition change if you would rather leave the message alone.\n\nThe `rename=True` branches are untouched.\n\n### Tests\n\nAdded to `tests/test_namedutils.py`, parametrized over both factories: empty field name, empty typename, an invalid character (still `ValueError`), and a valid pair (still accepted).\n\nVerified the tests pin the behaviour rather than just passing — against an unmodified `namedutils.py` the four empty-name cases fail with the `IndexError` above:\n\n```\nFAILED tests/test_namedutils.py::test_empty_field_name_raises_value_error[namedtuple]\nFAILED tests/test_namedutils.py::test_empty_field_name_raises_value_error[namedlist]\nFAILED tests/test_namedutils.py::test_empty_type_name_raises_value_error[namedtuple]\nFAILED tests/test_namedutils.py::test_empty_type_name_raises_value_error[namedlist]\n4 failed, 7 passed\n```\n\nWith the fix, and using the command from `tox.ini`:\n\n```\npytest --doctest-modules boltons/namedutils.py tests/test_namedutils.py\n13 passed\n\npytest tests\n480 passed\n```\n\n### Conflicts\n\n#382 also touches `boltons/namedutils.py`, but its hunks are at lines 45, 120-122 and 279-281, while this change is at 163 and 322 — no overlap.",
+      "title": "Reject empty type and field names in namedutils",
+      "base": "master",
+      "base_sha": "967864f89791509f9eb36b22b4579d36b72a6df2",
+      "head": "fix/namedutils-empty-name-validation",
+      "head_sha": "254e0236f1ba870a348ec1575696aae297639c2f",
+      "head_repo_id": 1352263256,
+      "head_repo_full_name": "avalyset/boltons",
+      "merge_commit_sha": "970051b66474ac37383c5d990c169c794e20eb88",
+      "user": {
+        "login": "avalyset",
+        "name": "avalyset",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/207479962?v=4",
+        "id": 207479962
+      },
+      "requested_reviewers": null,
+      "requested_team_reviewers": null,
+      "diff": null,
+      "comments": null,
+      "created_at": "2026-08-31T10:06:08Z",
+      "updated_at": "2026-09-07T08:42:27Z",
+      "closed_at": "2026-09-07T08:42:27Z",
+      "merged_at": "2026-09-07T08:42:27Z",
+      "commits": 1,
+      "changed_files": 2,
+      "additions": 36,
+      "deletions": 8,
+      "display_url": "https://github.com/mahmoud/boltons/pull/462",
+      "display_title": "Reject empty type and field names in namedutils"
+    },
+    "isError": false
+  }
+}

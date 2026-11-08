@@ -1,0 +1,38 @@
+{
+  "pr": 474,
+  "kind": "patch",
+  "args": {
+    "repo_full_name": "mahmoud/boltons",
+    "pr_number": 474
+  },
+  "tool": "mcp__codex_apps__github_fetch_pr_patch",
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "patches": [
+        {
+          "filename": "CHANGELOG.md",
+          "patch": "@@ -9,6 +9,7 @@ scheme (`YY.MINOR.MICRO`).\n \n _(unreleased)_\n \n+- Fixed [`setutils.IndexedSet`][setutils.IndexedSet] updating from multiple iterables to add their elements instead of the iterables themselves\n - Added [`strutils.ellipsize`][strutils.ellipsize] for word-boundary-aware text truncation with an ellipsis\n - Fixed [`funcutils.wraps`][funcutils.wraps] passing arguments positionally to wrappers that only accept them as keywords ([#261](https://github.com/mahmoud/boltons/issues/261))\n - Fixed [`tableutils.Table.to_text`][tableutils.Table] crashes on empty tables, `None` headers, and short header rows; empty headers now render no header row, matching `to_html`"
+        },
+        {
+          "filename": "boltons/setutils.py",
+          "patch": "@@ -349,7 +349,7 @@ def update(self, *others):\n         elif len(others) == 1:\n             other = others[0]\n         else:\n-            other = chain(others)\n+            other = chain.from_iterable(others)\n         for o in other:\n             self.add(o)\n "
+        },
+        {
+          "filename": "tests/test_setutils.py",
+          "patch": "@@ -1,4 +1,4 @@\n-from pytest import raises\n+from pytest import mark, raises\n \n from boltons.setutils import IndexedSet, _MISSING, complement\n \n@@ -28,6 +28,25 @@ def test_indexed_set_rsub():\n     assert (frozenset('abc') - IndexedSet('bcd')) == frozenset(['a'])\n \n \n+@mark.parametrize('iterable_type', [list, tuple, iter])\n+def test_indexed_set_update_multiple_iterables(iterable_type):\n+    items = IndexedSet([1])\n+\n+    result = items.update(iterable_type([2, 1, 3]), iterable_type([]),\n+                          iterable_type([3, 4, 2]))\n+\n+    assert result is None\n+    assert list(items) == [1, 2, 3, 4]\n+\n+\n+def test_indexed_set_update_multiple_iterables_with_tuple_items():\n+    items = IndexedSet()\n+\n+    items.update([(1, 2)], [(3, 4), (1, 2)])\n+\n+    assert list(items) == [(1, 2), (3, 4)]\n+\n+\n def test_indexed_set_mutate():\n     thou = IndexedSet(range(1000))\n     assert (thou.pop(), thou.pop()) == (999, 998)"
+        }
+      ],
+      "url": "https://github.com/mahmoud/boltons/pull/474",
+      "title": "mahmoud/boltons#474 (patch)",
+      "display_url": "https://github.com/mahmoud/boltons/pull/474",
+      "display_title": "mahmoud/boltons#474 (patch)"
+    },
+    "isError": false
+  }
+}

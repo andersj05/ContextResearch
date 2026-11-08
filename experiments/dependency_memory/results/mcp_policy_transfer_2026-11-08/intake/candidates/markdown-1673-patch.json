@@ -1,0 +1,38 @@
+{
+  "pr": 1673,
+  "kind": "patch",
+  "args": {
+    "repo_full_name": "Python-Markdown/markdown",
+    "pr_number": 1673
+  },
+  "tool": "mcp__codex_apps__github_fetch_pr_patch",
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "patches": [
+        {
+          "filename": "docs/changelog.md",
+          "patch": "@@ -16,6 +16,8 @@ See the [Contributing Guide](contributing.md) for details.\n \n ### Fixed\n \n+* Fix quadratic-time id generation in the `toc` extension when many headers\n+  share the same text.\n * Strip complete HTML tags with quoted `>` characters from `toc` labels and\n   generated heading IDs.\n * Fix quadratic-time regex backtracking in `attr_list` when a block ends with an"
+        },
+        {
+          "filename": "markdown/extensions/toc.py",
+          "patch": "@@ -54,14 +54,35 @@ def slugify_unicode(value: str, separator: str) -> str:\n IDCOUNT_RE = re.compile(r'^(.*)_([0-9]+)$')\n \n \n-def unique(id: str, ids: MutableSet[str]) -> str:\n-    \"\"\" Ensure id is unique in set of ids. Append '_1', '_2'... if not \"\"\"\n-    while id in ids or not id:\n+def unique(id: str, ids: MutableSet[str], counters: dict[str, int] | None = None) -> str:\n+    \"\"\" Ensure id is unique in set of ids. Append '_1', '_2'... if not\n+\n+    `counters` is an optional cache which maps a base id to the highest `n` for which\n+    `base_1` through `base_n` are all known to be in `ids`. When the same cache is passed\n+    along with the same `ids` on every call, a repeated id skips past the suffixes which\n+    earlier calls already found to be taken rather than checking each of them again.\n+    \"\"\"\n+    if id in ids or not id:\n         m = IDCOUNT_RE.match(id)\n         if m:\n-            id = '%s_%d' % (m.group(1), int(m.group(2))+1)\n+            base, count = m.group(1), int(m.group(2))\n         else:\n-            id = '%s_%d' % (id, 1)\n+            base, count = id, 0\n+        skip = False\n+        if counters is not None:\n+            known = counters.get(base, 0)\n+            # Only skip ahead when this id falls within the run of suffixes known to be\n+            # taken, or is the next one after it, as any later suffix may still be free.\n+            if count <= known or id == f'{base}_{known + 1}':\n+                skip = True\n+                count = max(count, known)\n+        count += 1\n+        while f'{base}_{count}' in ids:\n+            count += 1\n+        id = f'{base}_{count}'\n+        if skip:\n+            # Every suffix from `base_1` through the new id is now known to be taken.\n+            counters[base] = count\n     ids.add(id)\n     return id\n \n@@ -369,6 +390,7 @@ def run(self, doc: etree.Element) -> None:\n         for el in doc.iter():\n             if \"id\" in el.attrib:\n                 used_ids.add(el.attrib[\"id\"])\n+        id_counters: dict[str, int] = {}\n \n         toc_tokens = []\n         for el in doc.iter():\n@@ -379,7 +401,7 @@ def run(self, doc: etree.Element) -> None:\n \n                 # Do not override pre-existing ids\n                 if \"id\" not in el.attrib:\n-                    el.attrib[\"id\"] = unique(self.slugify(html.unescape(name), self.sep), used_ids)\n+                    el.attrib[\"id\"] = unique(self.slugify(html.unescape(name), self.sep), used_ids, id_counters)\n \n                 data_toc_label = ''\n                 if 'data-toc-label' in el.attrib:"
+        },
+        {
+          "filename": "tests/test_syntax/extensions/test_toc.py",
+          "patch": "@@ -445,6 +445,44 @@ def testTOCUniqueFunc(self):\n         self.assertEqual(unique('foo', ids), 'foo_1')\n         self.assertEqual(ids, {'foo', 'foo_1'})\n \n+    def testTOCUniqueFuncCounters(self):\n+        \"\"\"\n+        With a cache of counters, `unique` must return the same ids it does\n+        without one, including when ids with gaps or leading zeros exist.\n+        \"\"\"\n+        ids = {'foo', 'foo_1', 'foo_3'}\n+        counters = {}\n+        self.assertEqual(unique('foo', ids, counters), 'foo_2')\n+        self.assertEqual(unique('foo', ids, counters), 'foo_4')\n+        self.assertEqual(unique('foo_1', ids, counters), 'foo_5')\n+        self.assertEqual(unique('foo_8', ids, counters), 'foo_8')\n+        self.assertEqual(unique('foo_8', ids, counters), 'foo_9')\n+        self.assertEqual(unique('foo', ids, counters), 'foo_6')\n+        # `foo_07` is taken but `foo_7` is still free.\n+        self.assertEqual(unique('foo_07', ids, counters), 'foo_07')\n+        self.assertEqual(unique('foo_07', ids, counters), 'foo_10')\n+        self.assertEqual(unique('foo', ids, counters), 'foo_7')\n+        self.assertEqual(unique('foo', ids, counters), 'foo_11')\n+        self.assertEqual(counters, {'foo': 11})\n+        self.assertEqual(\n+            ids,\n+            {'foo', 'foo_07'} | {f'foo_{i}' for i in range(1, 12)}\n+        )\n+\n+    def testManyHeadersWithSameText(self):\n+        \"\"\"\n+        Each header with the same text as earlier headers gets the next free id\n+        without checking every id already given to those headers again.\n+        \"\"\"\n+        count = 10000\n+        self.assertMarkdownRenders(\n+            '# Header\\n' * count,\n+            '\\n'.join(\n+                ['<h1 id=\"header\">Header</h1>'] +\n+                [f'<h1 id=\"header_{i}\">Header</h1>' for i in range(1, count)]\n+            )\n+        )\n+\n     def testTocInHeaders(self):\n         self.assertMarkdownRenders(\n             self.dedent("
+        }
+      ],
+      "url": "https://github.com/Python-Markdown/markdown/pull/1673",
+      "title": "Python-Markdown/markdown#1673 (patch)",
+      "display_url": "https://github.com/Python-Markdown/markdown/pull/1673",
+      "display_title": "Python-Markdown/markdown#1673 (patch)"
+    },
+    "isError": false
+  }
+}

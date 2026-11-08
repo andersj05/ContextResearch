@@ -1,0 +1,56 @@
+{
+  "pr": 359,
+  "kind": "info",
+  "args": {
+    "repository_full_name": "python-humanize/humanize",
+    "pr_number": 359
+  },
+  "tool": "mcp__codex_apps__github_get_pr_info",
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "url": "https://github.com/python-humanize/humanize/pull/359",
+      "number": 359,
+      "state": "closed",
+      "merged": true,
+      "mergeable": false,
+      "draft": false,
+      "body": "### Summary\n\n`metric()` can show one significant figure too many when rounding carries the mantissa up a power of ten.\n\n```pycon\n>>> import humanize\n>>> humanize.metric(9999)\n'10.00 k'      # 4 significant figures at the default precision=3\n>>> humanize.metric(99999)\n'100.0 k'      # 4 significant figures\n>>> humanize.metric(9.99999)\n'10.00'\n```\n\nThe neighbours prove the inconsistency — same magnitude, correct 3 significant figures:\n\n```pycon\n>>> humanize.metric(10000)\n'10.0 k'\n>>> humanize.metric(100000)\n'100 k'\n```\n\n### Cause\n\nThe number of decimal places is derived from the mantissa's position in its SI bucket (`digits = precision - exponent % 3 - 1`), which assumes the mantissa keeps its integer-digit count. When rounding to `digits` places carries the mantissa up a power of ten (`9.999 → 10.0`, `99.99 → 100`), it gains an integer digit and therefore shows an extra significant figure.\n\nThe existing guard only handled the mantissa rounding all the way to `1000` (a full bucket crossing, e.g. `999.9 → 1.00 k`); it never handled the `→ 10` and `→ 100` crossings inside a bucket.\n\n### Fix\n\nCompare the rounded mantissa against the next power of ten (`10 ** (exponent % 3 + 1)`) rather than the hard-coded `1000`, and bump the exponent by one to absorb the carry. When the mantissa reaches `1000` this still crosses into the next SI bucket exactly as before, so all existing outputs (including `metric(999.9, \"V\") == \"1.00 kV\"`) are unchanged.\n\nThis matches the documented contract that the prefix is chosen \"so that non-significant zero digits are required\" and that `precision` is \"the number of digits the output should contain.\"\n\nTest cases for the within-bucket carry are added to `test_metric`; the full suite passes.\n",
+      "title": "Fix `metric()` showing an extra significant digit on rounding carry",
+      "base": "main",
+      "base_sha": "984526c02448110a8392dde3f5e26096dfd7c729",
+      "head": "fix-metric-significant-digits",
+      "head_sha": "408f28b2817b98351604caee48aa845aa7d3cd51",
+      "head_repo_id": 1311816179,
+      "head_repo_full_name": "vidigoat/humanize",
+      "merge_commit_sha": "e46732ed235019682b7bfc6c44443e247b332e95",
+      "user": {
+        "login": "vidigoat",
+        "name": "vidigoat",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/219086731?v=4",
+        "id": 219086731
+      },
+      "requested_reviewers": null,
+      "requested_team_reviewers": null,
+      "diff": null,
+      "comments": null,
+      "created_at": "2026-07-25T08:34:11Z",
+      "updated_at": "2026-09-16T16:06:17Z",
+      "closed_at": "2026-09-16T15:55:13Z",
+      "merged_at": "2026-09-16T15:55:13Z",
+      "commits": 2,
+      "changed_files": 2,
+      "additions": 12,
+      "deletions": 2,
+      "display_url": "https://github.com/python-humanize/humanize/pull/359",
+      "display_title": "Fix `metric()` showing an extra significant digit on rounding carry"
+    },
+    "isError": false
+  }
+}

@@ -1,0 +1,310 @@
+........................................................................ [ 11%]
+........................................................................ [ 22%]
+........................................................................ [ 33%]
+........................................................................ [ 45%]
+........................................................................ [ 56%]
+........................................F......................FFFF..... [ 67%]
+........................................................................ [ 79%]
+........................................................................ [ 90%]
+.............................................................            [100%]
+================================== FAILURES ===================================
+___________________________ test_reverse_iter_lines ___________________________
+
+    def test_reverse_iter_lines():
+        for blocksize in (2, 4, 16, 4096):
+            _test_reverse_iter_lines(NEWLINES_DATA_PATH, blocksize)
+>           _test_reverse_iter_lines_bytes(NEWLINES_DATA_PATH, blocksize)
+
+tests\test_jsonutils.py:32: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+filename = 'C:\\Users\\jense\\Desktop\\ContextResearch\\build\\mcp-policy-transfer\\20261108\\qualification\\boltons-462-base\\tests/newlines_test_data.txt'
+blocksize = 2
+
+    def _test_reverse_iter_lines_bytes(filename, blocksize=DEFAULT_BLOCKSIZE):
+        fo = open(filename, 'rb')
+        reference = fo.read()
+        fo.seek(0, os.SEEK_SET)
+        rev_lines = list(reverse_iter_lines(fo, blocksize))
+>       assert os.linesep.encode('ascii').join(rev_lines[::-1]) == reference
+E       AssertionError: assert b'a\r\nb\r\nc...v\r\nwxyz\r\n' == b'a\nb\nc\nd\...rstuv\nwxyz\n'
+E         
+E         At index 1 diff: b'\r' != b'\n'
+E         Use -v to get more diff
+
+tests\test_jsonutils.py:25: AssertionError
+____________ test_empty_field_name_raises_value_error[namedtuple] _____________
+
+factory = <function namedtuple at 0x000001D85AE97560>
+
+    @pytest.mark.parametrize("factory", [namedtuple, namedlist])
+    def test_empty_field_name_raises_value_error(factory):
+        # `all()` is True for the empty string, so an empty name used to pass both
+        # ValueError checks and reach `name[0].isdigit()`, raising IndexError.
+        with pytest.raises(ValueError):
+>           factory('Point', ['x', ''])
+
+tests\test_namedutils.py:36: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+typename = 'Point', field_names = ['x', ''], verbose = False, rename = False
+
+    def namedtuple(typename, field_names, verbose=False, rename=False):
+        """Returns a new subclass of tuple with named fields.
+    
+        >>> Point = namedtuple('Point', ['x', 'y'])
+        >>> Point.__doc__                   # docstring for the new class
+        'Point(x, y)'
+        >>> p = Point(11, y=22)             # instantiate with pos args or keywords
+        >>> p[0] + p[1]                     # indexable like a plain tuple
+        33
+        >>> x, y = p                        # unpack like a regular tuple
+        >>> x, y
+        (11, 22)
+        >>> p.x + p.y                       # fields also accessible by name
+        33
+        >>> d = p._asdict()                 # convert to a dictionary
+        >>> d['x']
+        11
+        >>> Point(**d)                      # convert from a dictionary
+        Point(x=11, y=22)
+        >>> p._replace(x=100)               # _replace() is like str.replace() but targets named fields
+        Point(x=100, y=22)
+        """
+    
+        # Validate the field names.  At the user's option, either generate an error
+        # message or automatically replace the field name with a valid name.
+        if isinstance(field_names, str):
+            field_names = field_names.replace(',', ' ').split()
+        field_names = [str(x) for x in field_names]
+        if rename:
+            seen = set()
+            for index, name in enumerate(field_names):
+                if (not all(c.isalnum() or c == '_' for c in name)
+                    or _iskeyword(name)
+                    or not name
+                    or name[0].isdigit()
+                    or name.startswith('_')
+                    or name in seen):
+                    field_names[index] = '_%d' % index
+                seen.add(name)
+        for name in [typename] + field_names:
+            if not all(c.isalnum() or c == '_' for c in name):
+                raise ValueError('Type names and field names can only contain '
+                                 'alphanumeric characters and underscores: %r'
+                                 % name)
+            if _iskeyword(name):
+                raise ValueError('Type names and field names cannot be a '
+                                 'keyword: %r' % name)
+>           if name[0].isdigit():
+               ^^^^^^^
+E           IndexError: string index out of range
+
+boltons\namedutils.py:170: IndexError
+_____________ test_empty_field_name_raises_value_error[namedlist] _____________
+
+factory = <function namedlist at 0x000001D85AE976A0>
+
+    @pytest.mark.parametrize("factory", [namedtuple, namedlist])
+    def test_empty_field_name_raises_value_error(factory):
+        # `all()` is True for the empty string, so an empty name used to pass both
+        # ValueError checks and reach `name[0].isdigit()`, raising IndexError.
+        with pytest.raises(ValueError):
+>           factory('Point', ['x', ''])
+
+tests\test_namedutils.py:36: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+typename = 'Point', field_names = ['x', ''], verbose = False, rename = False
+
+    def namedlist(typename, field_names, verbose=False, rename=False):
+        """Returns a new subclass of list with named fields.
+    
+        >>> Point = namedlist('Point', ['x', 'y'])
+        >>> Point.__doc__                   # docstring for the new class
+        'Point(x, y)'
+        >>> p = Point(11, y=22)             # instantiate with pos args or keywords
+        >>> p[0] + p[1]                     # indexable like a plain list
+        33
+        >>> x, y = p                        # unpack like a regular list
+        >>> x, y
+        (11, 22)
+        >>> p.x + p.y                       # fields also accessible by name
+        33
+        >>> d = p._asdict()                 # convert to a dictionary
+        >>> d['x']
+        11
+        >>> Point(**d)                      # convert from a dictionary
+        Point(x=11, y=22)
+        >>> p._replace(x=100)               # _replace() is like str.replace() but targets named fields
+        Point(x=100, y=22)
+        """
+    
+        # Validate the field names.  At the user's option, either generate an error
+        # message or automatically replace the field name with a valid name.
+        if isinstance(field_names, str):
+            field_names = field_names.replace(',', ' ').split()
+        field_names = [str(x) for x in field_names]
+        if rename:
+            seen = set()
+            for index, name in enumerate(field_names):
+                if (not all(c.isalnum() or c == '_' for c in name)
+                    or _iskeyword(name)
+                    or not name
+                    or name[0].isdigit()
+                    or name.startswith('_')
+                    or name in seen):
+                    field_names[index] = '_%d' % index
+                seen.add(name)
+        for name in [typename] + field_names:
+            if not all(c.isalnum() or c == '_' for c in name):
+                raise ValueError('Type names and field names can only contain '
+                                 'alphanumeric characters and underscores: %r'
+                                 % name)
+            if _iskeyword(name):
+                raise ValueError('Type names and field names cannot be a '
+                                 'keyword: %r' % name)
+>           if name[0].isdigit():
+               ^^^^^^^
+E           IndexError: string index out of range
+
+boltons\namedutils.py:329: IndexError
+_____________ test_empty_type_name_raises_value_error[namedtuple] _____________
+
+factory = <function namedtuple at 0x000001D85AE97560>
+
+    @pytest.mark.parametrize("factory", [namedtuple, namedlist])
+    def test_empty_type_name_raises_value_error(factory):
+        with pytest.raises(ValueError):
+>           factory('', ['x', 'y'])
+
+tests\test_namedutils.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+typename = '', field_names = ['x', 'y'], verbose = False, rename = False
+
+    def namedtuple(typename, field_names, verbose=False, rename=False):
+        """Returns a new subclass of tuple with named fields.
+    
+        >>> Point = namedtuple('Point', ['x', 'y'])
+        >>> Point.__doc__                   # docstring for the new class
+        'Point(x, y)'
+        >>> p = Point(11, y=22)             # instantiate with pos args or keywords
+        >>> p[0] + p[1]                     # indexable like a plain tuple
+        33
+        >>> x, y = p                        # unpack like a regular tuple
+        >>> x, y
+        (11, 22)
+        >>> p.x + p.y                       # fields also accessible by name
+        33
+        >>> d = p._asdict()                 # convert to a dictionary
+        >>> d['x']
+        11
+        >>> Point(**d)                      # convert from a dictionary
+        Point(x=11, y=22)
+        >>> p._replace(x=100)               # _replace() is like str.replace() but targets named fields
+        Point(x=100, y=22)
+        """
+    
+        # Validate the field names.  At the user's option, either generate an error
+        # message or automatically replace the field name with a valid name.
+        if isinstance(field_names, str):
+            field_names = field_names.replace(',', ' ').split()
+        field_names = [str(x) for x in field_names]
+        if rename:
+            seen = set()
+            for index, name in enumerate(field_names):
+                if (not all(c.isalnum() or c == '_' for c in name)
+                    or _iskeyword(name)
+                    or not name
+                    or name[0].isdigit()
+                    or name.startswith('_')
+                    or name in seen):
+                    field_names[index] = '_%d' % index
+                seen.add(name)
+        for name in [typename] + field_names:
+            if not all(c.isalnum() or c == '_' for c in name):
+                raise ValueError('Type names and field names can only contain '
+                                 'alphanumeric characters and underscores: %r'
+                                 % name)
+            if _iskeyword(name):
+                raise ValueError('Type names and field names cannot be a '
+                                 'keyword: %r' % name)
+>           if name[0].isdigit():
+               ^^^^^^^
+E           IndexError: string index out of range
+
+boltons\namedutils.py:170: IndexError
+_____________ test_empty_type_name_raises_value_error[namedlist] ______________
+
+factory = <function namedlist at 0x000001D85AE976A0>
+
+    @pytest.mark.parametrize("factory", [namedtuple, namedlist])
+    def test_empty_type_name_raises_value_error(factory):
+        with pytest.raises(ValueError):
+>           factory('', ['x', 'y'])
+
+tests\test_namedutils.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+typename = '', field_names = ['x', 'y'], verbose = False, rename = False
+
+    def namedlist(typename, field_names, verbose=False, rename=False):
+        """Returns a new subclass of list with named fields.
+    
+        >>> Point = namedlist('Point', ['x', 'y'])
+        >>> Point.__doc__                   # docstring for the new class
+        'Point(x, y)'
+        >>> p = Point(11, y=22)             # instantiate with pos args or keywords
+        >>> p[0] + p[1]                     # indexable like a plain list
+        33
+        >>> x, y = p                        # unpack like a regular list
+        >>> x, y
+        (11, 22)
+        >>> p.x + p.y                       # fields also accessible by name
+        33
+        >>> d = p._asdict()                 # convert to a dictionary
+        >>> d['x']
+        11
+        >>> Point(**d)                      # convert from a dictionary
+        Point(x=11, y=22)
+        >>> p._replace(x=100)               # _replace() is like str.replace() but targets named fields
+        Point(x=100, y=22)
+        """
+    
+        # Validate the field names.  At the user's option, either generate an error
+        # message or automatically replace the field name with a valid name.
+        if isinstance(field_names, str):
+            field_names = field_names.replace(',', ' ').split()
+        field_names = [str(x) for x in field_names]
+        if rename:
+            seen = set()
+            for index, name in enumerate(field_names):
+                if (not all(c.isalnum() or c == '_' for c in name)
+                    or _iskeyword(name)
+                    or not name
+                    or name[0].isdigit()
+                    or name.startswith('_')
+                    or name in seen):
+                    field_names[index] = '_%d' % index
+                seen.add(name)
+        for name in [typename] + field_names:
+            if not all(c.isalnum() or c == '_' for c in name):
+                raise ValueError('Type names and field names can only contain '
+                                 'alphanumeric characters and underscores: %r'
+                                 % name)
+            if _iskeyword(name):
+                raise ValueError('Type names and field names cannot be a '
+                                 'keyword: %r' % name)
+>           if name[0].isdigit():
+               ^^^^^^^
+E           IndexError: string index out of range
+
+boltons\namedutils.py:329: IndexError
+=========================== short test summary info ===========================
+FAILED tests/test_jsonutils.py::test_reverse_iter_lines - AssertionError: ass...
+FAILED tests/test_namedutils.py::test_empty_field_name_raises_value_error[namedtuple]
+FAILED tests/test_namedutils.py::test_empty_field_name_raises_value_error[namedlist]
+FAILED tests/test_namedutils.py::test_empty_type_name_raises_value_error[namedtuple]
+FAILED tests/test_namedutils.py::test_empty_type_name_raises_value_error[namedlist]
+5 failed, 632 passed in 6.89s

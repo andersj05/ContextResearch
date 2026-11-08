@@ -1,0 +1,42 @@
+{
+  "pr": 1652,
+  "kind": "patch",
+  "args": {
+    "repo_full_name": "Python-Markdown/markdown",
+    "pr_number": 1652
+  },
+  "tool": "mcp__codex_apps__github_fetch_pr_patch",
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "patches": [
+        {
+          "filename": ".spell-dict",
+          "patch": "@@ -159,6 +159,7 @@ unescaping\n unittest\n unordered\n unsanitized\n+unterminated\n untrusted\n UTF\n uTidylib"
+        },
+        {
+          "filename": "docs/changelog.md",
+          "patch": "@@ -17,6 +17,7 @@ See the [Contributing Guide](contributing.md) for details.\n * Update serializer to be non-recursive (#1644).\n * Improve ancestor handling in the inline `Treeprocessor` (#1646).\n * Fix issue where inline HTML attributes were rejected if they had `<` or `>` in the attribute (#1647).\n+* Fix issue where an unterminated end tag (`</foo`) could cause all remaining content to be dropped (#1651).\n \n ## [3.11.0] - 2026-09-25\n "
+        },
+        {
+          "filename": "markdown/htmlparser.py",
+          "patch": "@@ -99,10 +99,12 @@ class _HTMLParser(htmlparser.HTMLParser):\n     def parse_endtag(self, i):\n         start = self.rawdata[i:i+3]\n         c = ord(start[-1])\n-        if len(start) < 3 or not (65 <= c <= 90 or 97 <= c <= 122):\n+        is_data = len(start) < 3 or not (65 <= c <= 90 or 97 <= c <= 122)\n+        pos = super().parse_endtag(i) if not is_data else -1\n+        if pos == -1:\n             self.handle_data(self.rawdata[i:i + 2])\n             return i + 2\n-        return super().parse_endtag(i)\n+        return pos\n \n     def parse_starttag(self, i: int) -> int:  # pragma: no cover\n         # Treat `</>` as normal data as it is not a real tag."
+        },
+        {
+          "filename": "tests/test_syntax/blocks/test_html_blocks.py",
+          "patch": "@@ -1787,3 +1787,60 @@ def test_unclosed_endtag(self):\n                 '''\n             )\n         )\n+\n+    def test_unterminated_endtag_in_code_span(self):\n+        \"\"\"Ensure an unterminated end tag does not swallow the remaining content.\"\"\"\n+\n+        # https://github.com/Python-Markdown/markdown/issues/1651\n+        self.assertMarkdownRenders(\n+            'Run `cmd 2</dev/null` here.\\n\\nThis paragraph should not disappear.',\n+            self.dedent(\n+                '''\n+                <p>Run <code>cmd 2&lt;/dev/null</code> here.</p>\n+                <p>This paragraph should not disappear.</p>\n+                '''\n+            )\n+        )\n+\n+    def test_additional_tail_cases(self):\n+        \"\"\"Ensure various tail cases survive.\"\"\"\n+\n+        # https://github.com/Python-Markdown/markdown/issues/1651\n+        self.assertMarkdownRenders(\n+            self.dedent(\n+                \"\"\"\n+                `</dev` z > q\n+\n+                `</ab c` z\n+\n+                `</dev/` > q\n+\n+                `</dev/null` z > q\n+\n+                `</ab c>` z\n+                \"\"\"\n+            ),\n+            self.dedent(\n+                \"\"\"\n+                <p><code>&lt;/dev</code> z &gt; q</p>\n+                <p><code>&lt;/ab c</code> z</p>\n+                <p><code>&lt;/dev/</code> &gt; q</p>\n+                <p><code>&lt;/dev/null</code> z &gt; q</p>\n+                <p><code>&lt;/ab c&gt;</code> z</p>\n+                \"\"\"\n+            )\n+        )\n+\n+    def test_unterminated_endtag(self):\n+        \"\"\"Ensure an unterminated end tag is treated as text.\"\"\"\n+\n+        # https://github.com/Python-Markdown/markdown/issues/1651\n+        self.assertMarkdownRenders(\n+            'foo </bar\\n\\nbaz',\n+            self.dedent(\n+                '''\n+                <p>foo &lt;/bar</p>\n+                <p>baz</p>\n+                '''\n+            )\n+        )"
+        }
+      ],
+      "url": "https://github.com/Python-Markdown/markdown/pull/1652",
+      "title": "Python-Markdown/markdown#1652 (patch)",
+      "display_url": "https://github.com/Python-Markdown/markdown/pull/1652",
+      "display_title": "Python-Markdown/markdown#1652 (patch)"
+    },
+    "isError": false
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "pr": 441,
+  "kind": "patch",
+  "args": {
+    "repo_full_name": "tkem/cachetools",
+    "pr_number": 441
+  },
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "patches": [
+        {
+          "filename": "src/cachetools/__init__.py",
+          "patch": "@@ -495,6 +495,7 @@ def __getitem__(self, key, cache_getitem=Cache.__getitem__):\n \n     def __setitem__(self, key, value, cache_setitem=Cache.__setitem__):\n         with self.timer as time:\n+            expires = time + self.__ttl\n             self.expire(time)\n             cache_setitem(self, key, value)\n         try:\n@@ -503,7 +504,7 @@ def __setitem__(self, key, value, cache_setitem=Cache.__setitem__):\n             self.__links[key] = link = TTLCache._Link(key)\n         else:\n             link.unlink()\n-        link.expires = time + self.__ttl\n+        link.expires = expires\n         link.next = root = self.__root\n         link.prev = prev = root.prev\n         prev.next = root.prev = link"
+        },
+        {
+          "filename": "tests/test_ttl.py",
+          "patch": "@@ -1,5 +1,6 @@\n import math\n import unittest\n+from datetime import datetime, timedelta\n \n from cachetools import TTLCache\n \n@@ -98,6 +99,20 @@ def test_ttl_timer(self):\n         self.assertEqual(cache.timer.time, 2)\n         self.assertNotIn(1, cache)\n \n+    def test_ttl_expiration_overflow(self):\n+        cache = TTLCache[str, int, datetime](\n+            maxsize=1, ttl=timedelta(days=1), timer=lambda: datetime.max\n+        )\n+\n+        with self.assertRaises(OverflowError):\n+            cache[\"overflow\"] = 1\n+\n+        self.assertNotIn(\"overflow\", cache)\n+        self.assertEqual(0, len(cache))\n+        self.assertEqual(0, cache.currsize)\n+        self.assertEqual([], list(cache))\n+        self.assertEqual([], cache.expire())\n+\n     def test_ttl_lru(self):\n         cache = TTLCache[int, int, int](maxsize=2, ttl=1, timer=Timer())\n "
+        }
+      ],
+      "url": "https://github.com/tkem/cachetools/pull/441",
+      "title": "tkem/cachetools#441 (patch)",
+      "display_url": "https://github.com/tkem/cachetools/pull/441",
+      "display_title": "tkem/cachetools#441 (patch)"
+    },
+    "isError": false
+  }
+}
