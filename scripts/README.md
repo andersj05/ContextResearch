@@ -1,5 +1,12 @@
 # Repository tools
 
+For the [working agent-tool list](../docs/AGENT_TOOLS.md), edit
+`docs/agent_tools.json` and run `python scripts/build_agent_tools.py`.
+`--check` verifies its generated Markdown/HTML views and implementation links.
+`python scripts/setup_agent_tools.py --prepare` checks a project-local MCP
+candidate; `--install` registers the three source tools and `--check` verifies
+the installed connection. See the [setup guide](../docs/AGENT_TOOLS_SETUP.md).
+
 Run from the repository root. Most research work needs only these entry points:
 
 | Command | Purpose | Writes |

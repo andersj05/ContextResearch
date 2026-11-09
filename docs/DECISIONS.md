@@ -2858,3 +2858,22 @@ keeps raw public metadata, archive provenance, all controls and independent
 case/source audits. Task qualification is not an agent benefit. The separate
 authored MCP smoke still needs its pending explicit egress approval; this public
 intake neither retries that rejection nor authorizes the future 64 identities.
+
+## November 8, 2026 — Maintain the tool inventory and install ordinary-use access
+
+At the user's request, keep one editable tool catalog in `docs/agent_tools.json`
+and generate the working Markdown list and HTML view from it. Count capabilities,
+interfaces, source-selection policies and historical variants separately. Link
+primary evidence before promoting readiness into a practical-benefit claim.
+
+Provide project-local MCP setup for the unchanged `code_map`, `code_read` and
+optional `code_state` tools. Ordinary development uses bundle selection with
+shared-state inspection enabled. Copy the existing implementation into ignored,
+versioned deployment directories; retain source hashes and pin MCP SDK 1.26.0.
+Keep machine-specific registration out of Git and preserve unrelated settings.
+The CLI-only tools remain available through their existing scripts.
+
+This local installation is not an experimental treatment or model launch. Keep
+all frozen allocations and source policies unchanged. A future evaluator must
+disable inherited development servers unless its access contract includes them.
+Connection checks and the catalog do not establish model adoption or efficacy.

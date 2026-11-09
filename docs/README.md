@@ -4,6 +4,7 @@
 |---|---|
 | A visual overview of the research so far | [Research overview (HTML)](research-overview.html) |
 | An honest assessment of the coding-tool controller and workflow gains | [Coding-tools findings (HTML, November 8)](coding-tools-findings-2026-11-08.html) |
+| Which tools agents can actually use | [Working tool list](AGENT_TOOLS.md), [HTML catalog](agent-tools.html), [local setup](AGENT_TOOLS_SETUP.md) |
 | Current checkpoint and next work | [Status](STATUS.md) |
 | Choose evidence for a research task | [Research map](RESEARCH_MAP.md) |
 | Find experiment outcomes | [Experiment catalog](../experiments/INDEX.md) |

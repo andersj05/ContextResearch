@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Working agent-tool list · Context Research</title><style>
+:root{color-scheme:light;--ink:#203331;--muted:#59665f;--line:#d7dcd3;--green:#17645a;--paper:#f5f3ed}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.65 "Segoe UI",Arial,sans-serif}main{width:min(1120px,calc(100% - 40px));margin:auto}header{padding:48px 0 30px;border-bottom:1px solid var(--line)}.eyebrow,.interface{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--green);font-weight:650}h1{font:400 clamp(37px,5vw,59px)/1.1 Georgia,serif;letter-spacing:-.035em;margin:18px 0}h2{font:400 28px/1.2 Georgia,serif;margin:12px 0}p{margin:12px 0}a{color:var(--green);text-underline-offset:3px}a:focus-visible{outline:3px solid #b57625;outline-offset:4px}.lead{max-width:850px;font-size:19px}.summary{display:flex;gap:45px;flex-wrap:wrap;padding:22px 0}.summary strong{font:400 34px/1.1 Georgia,serif;display:block}.summary span{font-size:13px;color:var(--muted)}nav{display:flex;gap:18px;flex-wrap:wrap;font-size:14px}.notice{padding:20px 24px;margin:28px 0;background:#e6efe7}.notice p{margin:0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}article{padding:28px;background:#fffefa;border:1px solid var(--line);min-width:0}.question{font-weight:600}.interface{font-size:11px}dl{font-size:14px}dt{font-weight:650;margin-top:14px}dd{margin:3px 0 0;color:var(--muted)}pre{font-size:12px;background:#f0f2eb;padding:15px;white-space:pre-wrap;overflow-wrap:anywhere}code{font-family:Consolas,monospace}.links{font-size:13px}section{padding:32px 0;border-bottom:1px solid var(--line)}li+li{margin-top:12px}.fine{font-size:13px;color:var(--muted)}footer{padding:25px 0 40px;font-size:13px}details summary{cursor:pointer;font-weight:600}details[open] summary{margin-bottom:20px}@media(max-width:720px){.grid{grid-template-columns:1fr}article{padding:22px}.summary{gap:26px}.summary strong{font-size:30px}.lead{font-size:17px}header{padding-top:32px}}@media print{body{background:white;font-size:10pt}.grid{display:block}article{break-inside:avoid;margin-bottom:16px}header{padding-top:0}h1{font-size:30pt}nav{display:none}}
+</style></head><body><main><header><div class="eyebrow">Context Research · Working inventory · 2026-11-08</div>
+<h1>What can our agents actually use?</h1><p class="lead">8 implemented capabilities, with their interfaces, purpose and evidence limits. This catalog covers tools built in this repository; normal shell, editing and testing capabilities still come from the host agent.</p>
+<div class="summary"><div><strong>8</strong><span>Current capabilities</span></div><div><strong>3</strong><span>MCP tools in project setup</span></div><div><strong>5</strong><span>Additional CLI capabilities</span></div></div>
+<nav aria-label="Related documents"><a href="AGENT_TOOLS_SETUP.md">Setup &amp; usage</a><a href="AGENT_TOOLS.md">Markdown list</a><a href="agent_tools.json">Editable catalog</a><a href="coding-tools-findings-2026-11-08.html">Findings report</a></nav></header>
+<div class="notice"><p><strong>MCP tools:</strong> <code>code_map</code>, <code>code_read</code>, <code>code_state</code>. The reader’s <code>reader</code>, <code>cost</code> and <code>bundle</code> modes are policies, not separate tools. Project setup uses <code>bundle</code> plus the shared-state view; frozen studies keep their own contracts.</p></div>
+<div class="grid"><article id="map"><span class="interface">MCP: code_map + CLI</span>
+<h2>Repository map</h2><p class="question">Where should I start looking?</p>
+<p>Ranks Python definitions by lexical matches in names, paths, docstrings and bodies; returns exact symbol identifiers and snapshot hashes.</p><dl>
+<dt>Readiness</dt><dd>Implemented; CLI and MCP interface checks exist.</dd>
+<dt>Evidence</dt><dd>No isolated practical-gain result for mapping.</dd>
+<dt>Limit</dt><dd>Python only. Lexical ranking and a bounded index can miss relevant code; follow pagination and inspect skipped-file limits.</dd>
+<dt>Behavior</dt><dd>Reads and parses source; does not import or execute the target repository.</dd></dl>
+<pre><code>python scripts/decision_context.py --root ROOT map --query &quot;behavior or symbol&quot;</code></pre>
+<p class="links"><a href="../experiments/dependency_memory/code_navigation/README.md">Guide</a> · <a href="../experiments/dependency_memory/code_navigation/nav.py">Implementation</a></p></article>
+<article id="read"><span class="interface">MCP: code_read + CLI</span>
+<h2>Context reader / source bundle</h2><p class="question">What code and supporting evidence should I read?</p>
+<p>Keeps requested definitions complete when they fit and chooses supporting callers, callees and public tests using bounded source views.</p><dl>
+<dt>Readiness</dt><dd>Implemented; bundle is the ordinary-use setup policy. Reader and cost-only policies remain comparison options.</dd>
+<dt>Evidence</dt><dd>Candidate result against our custom reader: 15/16 versus 13/16 repairs, with 2.08% more total tokens. Prescribed use; not a proven normal-workflow gain.</dd>
+<dt>Limit</dt><dd>Hand-set repair-evidence proxy; static dependencies are incomplete. An 80-state beam is not a global optimum. Follow explicit fallback/continuation markers.</dd>
+<dt>Behavior</dt><dd>Reads source only. CLI is normally stateless; MCP retains helper-returned ranges in process memory, not agent knowledge.</dd></dl>
+<pre><code>python scripts/decision_context.py --root ROOT --mode bundle read SYMBOL --question &quot;behavior being repaired&quot; --detail full</code></pre>
+<p class="links"><a href="../experiments/dependency_memory/decision_tools/README.md">Guide</a> · <a href="../experiments/dependency_memory/decision_tools/bundle.py">Implementation</a></p></article>
+<article id="impact"><span class="interface">CLI tool</span>
+<h2>Impact tracer</h2><p class="question">What calls or references this code, and what does it depend on?</p>
+<p>Returns incoming and outgoing static candidate relationships, including useful import and same-class references.</p><dl>
+<dt>Readiness</dt><dd>Implemented CLI prototype with offline checks and demonstrations.</dd>
+<dt>Evidence</dt><dd>No measured agent efficacy for this individual tool.</dd>
+<dt>Limit</dt><dd>Dynamic dispatch, aliases and runtime reachability may be unresolved. Missing links are not proof of independence.</dd>
+<dt>Behavior</dt><dd>Parses source without executing it.</dd></dl>
+<pre><code>python scripts/code_nav.py --root ROOT impact SYMBOL</code></pre>
+<p class="links"><a href="../experiments/dependency_memory/code_navigation/README.md">Guide</a> · <a href="../experiments/dependency_memory/code_navigation/nav.py">Implementation</a></p></article>
+<article id="tests"><span class="interface">CLI tool</span>
+<h2>Test finder</h2><p class="question">Which existing tests are likely to exercise this code?</p>
+<p>Suggests existing tests using static reference paths and separately labeled text matches.</p><dl>
+<dt>Readiness</dt><dd>Implemented CLI prototype with offline checks and demonstrations.</dd>
+<dt>Evidence</dt><dd>No measured agent efficacy for this individual tool.</dd>
+<dt>Limit</dt><dd>Suggested test identifiers are not verified pytest collection or runtime coverage. Confirm them and retain the ordinary regression suite.</dd>
+<dt>Behavior</dt><dd>Does not collect or execute tests.</dd></dl>
+<pre><code>python scripts/code_nav.py --root ROOT tests SYMBOL</code></pre>
+<p class="links"><a href="../experiments/dependency_memory/code_navigation/README.md">Guide</a> · <a href="../experiments/dependency_memory/code_navigation/nav.py">Implementation</a></p></article>
+<article id="batch"><span class="interface">CLI tool</span>
+<h2>Change batch planner</h2><p class="question">Which requested edits need coordination and can share context?</p>
+<p>Groups requested symbols using known graph connections and source overlap.</p><dl>
+<dt>Readiness</dt><dd>Implemented CLI prototype with offline checks and demonstrations.</dd>
+<dt>Evidence</dt><dd>Grouping and overlap are engineering outputs, not measured token savings.</dd>
+<dt>Limit</dt><dd>Advisory groups only; not a scheduler, safe-parallelism proof or complete dependency analysis.</dd>
+<dt>Behavior</dt><dd>Does not edit code or dispatch agents.</dd></dl>
+<pre><code>python scripts/code_nav.py --root ROOT batch SYMBOL_A SYMBOL_B</code></pre>
+<p class="links"><a href="../experiments/dependency_memory/code_navigation/README.md">Guide</a> · <a href="../experiments/dependency_memory/code_navigation/nav.py">Implementation</a></p></article>
+<article id="state"><span class="interface">MCP: code_state + CLI</span>
+<h2>Shared-state inspector</h2><p class="question">Which methods touch the same instance fields without calling one another?</p>
+<p>Finds same-class methods with direct references to shared fields, with literal access lines and method identifiers for follow-up reads.</p><dl>
+<dt>Readiness</dt><dd>Implemented CLI and optional MCP tool; enabled in this ordinary-use setup.</dd>
+<dt>Evidence</dt><dd>Authored checks and retrospective source inspection exist. No native repair benefit measured.</dd>
+<dt>Limit</dt><dd>Syntactic analysis within one lexical class. Does not establish writes, aliases, inheritance, concurrency or complete side effects.</dd>
+<dt>Behavior</dt><dd>Reads source only. This separate tool is not part of the earlier frozen efficacy comparisons.</dd></dl>
+<pre><code>python scripts/inspect_shared_state.py --root ROOT SYMBOL</code></pre>
+<p class="links"><a href="../experiments/dependency_memory/shared_state/README.md">Guide</a> · <a href="../experiments/dependency_memory/shared_state/inspect.py">Implementation</a></p></article>
+<article id="probes"><span class="interface">CLI tool</span>
+<h2>Decision-sensitive probe planner</h2><p class="question">Which observation is worth making before choosing a repair?</p>
+<p>Minimizes expected decision loss plus observation cost under supplied hypotheses, priors, repair losses and deterministic predicted outcomes. Reports entropy separately.</p><dl>
+<dt>Readiness</dt><dd>Implemented finite-model solver; exact within its declared model, horizon and limits.</dd>
+<dt>Evidence</dt><dd>Independent finite checks and authored native interface exposure; no practical coding efficacy result.</dd>
+<dt>Limit</dt><dd>Does not infer or calibrate priors, outcomes or repair costs. Model-building work and actual observations must also be charged.</dd>
+<dt>Behavior</dt><dd>Reads JSON and computes a plan; executes zero probes and calls no model.</dd></dl>
+<pre><code>python scripts/plan_code_probes.py MODEL.json --depth 2</code></pre>
+<p class="links"><a href="../experiments/dependency_memory/decision_tools/README.md">Guide</a> · <a href="../experiments/dependency_memory/decision_tools/probes.py">Implementation</a></p></article>
+<article id="witness"><span class="interface">CLI tool</span>
+<h2>Regression witness checker</h2><p class="question">Does this test actually detect the original bug?</p>
+<p>Runs identical selected tests on isolated original and repaired source copies, comparing named case outcomes and retaining logs.</p><dl>
+<dt>Readiness</dt><dd>Implemented raw-Git-source CLI. Requires Git and a target-compatible Python runtime with pytest and project dependencies.</dd>
+<dt>Evidence</dt><dd>21 raw-source checks and a 32-identity retrospective diagnostic; native usefulness remains unmeasured.</dd>
+<dt>Limit</dt><dd>A failure-to-pass witness can accompany an incorrect repair. Does not replace trusted grading or broader validation.</dd>
+<dt>Behavior</dt><dd>Executes supplied tests in two copies and writes result artifacts. Does not reset, commit or edit the original working tree.</dd></dl>
+<pre><code>python scripts/check_regression_witness_raw.py --root ROOT --base BASE_COMMIT --source src/package --module package --python TEST_PYTHON -- tests/test_regression.py -q</code></pre>
+<p class="links"><a href="../experiments/dependency_memory/repair_witness/README.md">Guide</a> · <a href="../experiments/dependency_memory/repair_witness/raw_witness.py">Implementation</a></p></article></div>
+<section><h2>How to use the list</h2><p>Start with a map, read the relevant definition, then ask for relationships, shared state or likely tests when needed. Use the batch planner for coordinated edits. The probe planner needs an explicit decision model; the witness checker needs real tests and a matching test runtime.</p><p class="fine">Replace ROOT, SYMBOL, MODEL.json, BASE_COMMIT and TEST_PYTHON in the examples with real values. Refresh symbol IDs after edits. Source budgets are UTF-8 bytes, not model tokens. Static source tools do not execute target code; the witness checker does execute supplied tests.</p></section>
+<section><details><summary>Historical entry points preserved for reproduction</summary><ul><li><a href="../scripts/code_nav.py">Original five-tool context reader</a> — The context subcommand remains available. The current setup uses the later source-bundle reader instead.</li><li><a href="../scripts/context_reader.py">Whole-definition controller</a> — Reader, batch and adaptive policies are retained for reproduction of C77.</li><li><a href="../scripts/quality_context_reader.py">Fine-view v2 controller</a> — Retained for C78; full detail bypasses its optimizer. Do not substitute it for the current bundle.</li><li><a href="../experiments/dependency_memory/codex_workflow/context_tool.py">Earlier compact-context helper</a> — Historical workflow helper; not registered by this setup.</li><li><a href="../scripts/check_regression_witness.py">Original archive-based witness</a> — Preserved historical implementation. Use the raw-source continuation for new development checks.</li></ul></details></section>
+<footer>Update <a href="agent_tools.json">docs/agent_tools.json</a> when tools or evidence change, then run <code>python scripts/build_agent_tools.py</code>. Both views are generated from this one catalog. No practical gain over ordinary coding has yet been established.</footer>
+</main></body></html>

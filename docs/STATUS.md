@@ -1,5 +1,12 @@
 # Current research status
 
+The [working agent-tool list](AGENT_TOOLS.md) now separates eight implemented
+capabilities from their delivery and evidence: three MCP interfaces and five
+additional CLI capabilities. [Local setup](AGENT_TOOLS_SETUP.md) is ordinary
+development integration, with no model experiment launched. The
+[HTML findings report](coding-tools-findings-2026-11-08.html) gives the current
+practical-gain assessment. No gain over an ordinary coding workflow is established.
+
 November 8 UTC preparation: a [new MCP comparison cohort](../experiments/dependency_memory/results/mcp_policy_transfer_2026-11-08/README.md)
 now contains eight qualified historical repairs from four repositories, including
 two new repositories and five dependency-bearing tasks. Ordered discovery and
@@ -13,7 +20,7 @@ Its [verification](../experiments/dependency_memory/results/mcp_policy_transfer_
 passes 266 scientific check categories and reconciles 1,455 offline IDs: 1,412
 pass (eight after a retained environment recheck) and 43 declared skips.
 
-November 8 UTC: the renewed practical-tool goal remains active. The
+November 8 UTC: the
 [optional-tool transfer allocation](../experiments/dependency_memory/native_tool_transfer/PROTOCOL.md)
 stops after 25 of 64 admissions under its frozen accounting rule. The 25th
 repair reaches the 600-second limit without terminal usage and its saved patch

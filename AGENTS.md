@@ -6,6 +6,8 @@ Read `README.md`, `docs/STATUS.md`, and `docs/RESEARCH_MAP.md` before substantiv
 
 Use `experiments/INDEX.md` to locate study summaries, then read the selected primary finding, frozen protocol and saved result. `experiments/registry.csv` is the editable catalog; regenerate its views with `python scripts/build_experiment_index.py`. Keep model observations, offline replays, mathematical checks and unperformed plans distinct. Register new packages and result paths before committing evidence. Follow `docs/REPOSITORY_STRUCTURE.md` for file placement; keep frozen evidence paths stable. `docs/history/` is optional dated context, not a startup requirement.
 
+For agent-tool work, read `docs/AGENT_TOOLS.md` and `docs/AGENT_TOOLS_SETUP.md`. Keep `docs/agent_tools.json` current when a tool's interface, availability or evidence changes; regenerate its Markdown/HTML views with `python scripts/build_agent_tools.py` and verify with `--check`. Ordinary development may use the local `contextresearch_sources` MCP server. Experiment actors must disable inherited development servers unless their frozen information-access contract explicitly includes them; registration is not model-launch authorization.
+
 This repository studies repeated context compression with gradually revealed dependencies. The active direction is the September 16 proposal plus the September 18 protocol refinements. Earlier documents advocating self-improving harnesses or reverse engineering are historical, not current instructions.
 
 ## Scientific standards
