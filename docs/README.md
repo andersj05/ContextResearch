@@ -3,6 +3,7 @@
 | Need | Read |
 |---|---|
 | A visual overview of the research so far | [Research overview (HTML)](research-overview.html) |
+| An honest assessment of the coding-tool controller and workflow gains | [Coding-tools findings (HTML, November 8)](coding-tools-findings-2026-11-08.html) |
 | Current checkpoint and next work | [Status](STATUS.md) |
 | Choose evidence for a research task | [Research map](RESEARCH_MAP.md) |
 | Find experiment outcomes | [Experiment catalog](../experiments/INDEX.md) |
@@ -18,6 +19,12 @@ Its study library is generated from the registry with
 evidence links without writing. The dated narrative lives in
 [the HTML template](../scripts/templates/research_overview.html) and needs review
 when research conclusions change. This builder does not run experiments.
+
+The dated [coding-tools report](coding-tools-findings-2026-11-08.html) separates
+the prescribed-use result against our custom reader from the incomplete test
+against ordinary coding tools. Rebuild its saved-result tables with
+`python scripts/build_coding_tools_findings.py`; `--check` verifies freshness,
+evidence links and the saved gate bindings without running experiments.
 
 ## Shared experiment design
 
