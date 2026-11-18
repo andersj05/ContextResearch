@@ -98,10 +98,11 @@ this catalog; see [scope and maintenance](README.md).
 
 ## Offline diagnostics and evidence replays
 
-[Read all 21 summaries](summaries/offline-diagnostics.md).
+[Read all 22 summaries](summaries/offline-diagnostics.md).
 
 | Study | Evidence date | Status |
 |---|---|---|
+| [Reusing exact execution evidence across coding handoffs](summaries/offline-diagnostics.md#handoff-reuse) | 2026-11-18 | prepared |
 | [Exact inspection policies on small codebases](summaries/offline-diagnostics.md#codebase-policy) | 2026-11-06 | offline-complete |
 | [Unused literal constants: offline context refinement](summaries/offline-diagnostics.md#literal-context-refinement) | 2026-10-23 | completed |
 | [Complete inspectable results and model-access audit](summaries/offline-diagnostics.md#inspectable-complete-review) | 2026-10-19 | offline-complete |

@@ -5,6 +5,22 @@
 Generated from [registry.csv](../registry.csv); original reports and frozen
 contracts remain authoritative. Summaries describe the dated study scope.
 
+## handoff-reuse
+
+**Reusing exact execution evidence across coding handoffs** — 2026-11-18 · prepared
+
+Prospective comparison of direct execution, an indexed plain command log and a frozen two-millisecond selective retention rule on three held-out repositories.
+
+**Limits:** Authored handoffs, two real releases per repository and local process latency. No deployment-frequency estimate.
+
+Read first: [experiments/dependency_memory/handoff_reuse/PROTOCOL.md](../dependency_memory/handoff_reuse/PROTOCOL.md).
+
+Implementation: [experiments/dependency_memory/handoff_reuse](../dependency_memory/handoff_reuse).
+
+Protocol: [experiments/dependency_memory/handoff_reuse/PROTOCOL.md](../dependency_memory/handoff_reuse/PROTOCOL.md).
+
+Saved results: [experiments/dependency_memory/results/handoff_reuse_2026-11-18](../dependency_memory/results/handoff_reuse_2026-11-18).
+
 ## codebase-policy
 
 **Exact inspection policies on small codebases** — 2026-11-06 · offline-complete
