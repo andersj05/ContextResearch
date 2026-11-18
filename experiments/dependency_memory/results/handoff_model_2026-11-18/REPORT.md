@@ -52,4 +52,4 @@ The [frozen manifest](freeze.json), [profile check](preflight.json),
 [bounded replies and usage](observations/) and [recomputed totals](summary.json)
 are sufficient to audit this selected, controlled decision pilot offline.
 The live launch is complete. The independent validator also checks the
-scoped matching baseline, both memory boundaries and reported token buckets.
+scoped matching baseline, both memory boundaries and reported token buckets. The [verification record](../handoff_reuse_2026-11-18/VALIDATION.md) gives the clean-export and integration results.

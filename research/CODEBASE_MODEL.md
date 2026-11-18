@@ -131,7 +131,9 @@ receiver had to return a bounded observation for a named deterministic public
 API invocation, including expected application exceptions. The cheap channel
 held prior command-and-result records bound to arguments, source, runtime and
 configuration. Missing or stale evidence triggered an actual local rerun.
-A separate process executed every gold request. A changed-source control
+A separate process executed every gold request with the same command
+implementation. This measures agreement with a fresh execution. A shared
+error in the command definition could pass both sides. A changed-source control
 retained the displayed version while altering the source bytes. [C84]
 
 We froze the rule, seven workloads, six order-balanced timing blocks per

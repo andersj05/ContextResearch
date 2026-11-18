@@ -58,6 +58,10 @@ combined, direct execution took 32.738 seconds, the plain log 37.511 and the
 rule 34.584. This subtotal reuses the frozen receipts with the three
 exact-repeat regimes omitted. The registered decision uses all seven regimes.
 
+The gold process used the same invocation and output reduction code as the
+receiver. Its exact answers establish reproducibility with fresh execution.
+A shared mistake in the command definition is outside that check.
+
 The operation families, input sizes and seven handoff types are authored.
 Real library code, observations and machine times were measured. Deployment
 frequencies, issue-to-checklist discovery, agent repair and native compaction
@@ -69,4 +73,4 @@ and nondeterministic commands would require additional validation.
 
 The [protocol](../../handoff_reuse/PROTOCOL.md), [release provenance](sources.json),
 [machine and schedule freeze](freeze.json), [126 block journals](sessions/),
-and [reconstructed analysis](summary.json) contain the underlying evidence.
+and [reconstructed analysis](summary.json) contain the underlying evidence. The [verification record](VALIDATION.md) covers both studies and their repository checks.
