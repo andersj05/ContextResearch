@@ -2,7 +2,7 @@
 
 November 14, 2026. Local design and mathematical review, not external proof
 certification. This retained review concerns [draft 0.3](CODEBASE_MODEL_DRAFT_0_3_2026-11-14.md).
-The [maintained model](CODEBASE_MODEL.md) now contains draft 0.4. This review tests whether its definitions can guide tool design
+The subsequent [draft 0.4](CODEBASE_MODEL_DRAFT_0_4_2026-11-14.md) focuses on recovery. This review tests whether its definitions can guide tool design
 without silently assuming a complete program analyzer or a helpful task graph.
 
 ## What the model now fixes

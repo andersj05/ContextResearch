@@ -2,7 +2,7 @@
 
 November 14, 2026. The [frozen protocol](../../codebase_recovery_model/PROTOCOL.md)
 and [implementation](../../codebase_recovery_model/README.md) check the exact
-restricted result in [draft 0.4](../../../../research/CODEBASE_MODEL.md), C83.
+restricted result in [draft 0.4](../../../../research/CODEBASE_MODEL_DRAFT_0_4_2026-11-14.md), C83.
 
 The [saved rational report](verification.json) passes:
 

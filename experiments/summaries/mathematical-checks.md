@@ -19,7 +19,7 @@ Draft 0.4 gives an exact recovery-cost threshold using the classical series-test
 
 Claims: [C83](../../paper/claims.csv).
 
-Read first: [research/CODEBASE_MODEL.md](../../research/CODEBASE_MODEL.md); [experiments/dependency_memory/codebase_recovery_model/README.md](../dependency_memory/codebase_recovery_model/README.md); [experiments/dependency_memory/results/codebase_recovery_model_2026-11-14/README.md](../dependency_memory/results/codebase_recovery_model_2026-11-14/README.md).
+Read first: [research/CODEBASE_MODEL_DRAFT_0_4_2026-11-14.md](../../research/CODEBASE_MODEL_DRAFT_0_4_2026-11-14.md); [experiments/dependency_memory/codebase_recovery_model/README.md](../dependency_memory/codebase_recovery_model/README.md); [experiments/dependency_memory/results/codebase_recovery_model_2026-11-14/README.md](../dependency_memory/results/codebase_recovery_model_2026-11-14/README.md).
 
 Implementation: [experiments/dependency_memory/codebase_recovery_model](../dependency_memory/codebase_recovery_model).
 
@@ -37,7 +37,7 @@ Typed ground facts, incidence encoding, positive queries, Boolean lineage, finit
 
 Claims: [C82](../../paper/claims.csv).
 
-Read first: [research/CODEBASE_MODEL.md](../../research/CODEBASE_MODEL.md); [experiments/dependency_memory/codebase_graph_model/README.md](../dependency_memory/codebase_graph_model/README.md); [experiments/dependency_memory/results/codebase_graph_model_2026-11-14/README.md](../dependency_memory/results/codebase_graph_model_2026-11-14/README.md).
+Read first: [research/CODEBASE_MODEL_DRAFT_0_3_2026-11-14.md](../../research/CODEBASE_MODEL_DRAFT_0_3_2026-11-14.md); [experiments/dependency_memory/codebase_graph_model/README.md](../dependency_memory/codebase_graph_model/README.md); [experiments/dependency_memory/results/codebase_graph_model_2026-11-14/README.md](../dependency_memory/results/codebase_graph_model_2026-11-14/README.md).
 
 Implementation: [experiments/dependency_memory/codebase_graph_model](../dependency_memory/codebase_graph_model).
 

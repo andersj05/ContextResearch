@@ -1,7 +1,7 @@
 # Finite codebase graph model
 
 This is an offline reference semantics for the
-[central codebase model](../../../research/CODEBASE_MODEL.md). It covers typed
+[central codebase model](../../../research/CODEBASE_MODEL_DRAFT_0_3_2026-11-14.md). It covers typed
 ground facts, n-ary incidence encoding, positive conjunctive queries with
 Boolean lineage, finite possible-world answers and witnessed path projection.
 It does not extract code, run repository code or expose new agent tools.

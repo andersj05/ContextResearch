@@ -22,7 +22,7 @@ records bounded primary readings of Green, Karvounarakis and Tannen on query
 provenance and Libkin on incomplete-information answers. It also binds attrs
 and TOMLKit source inspections to historical commits and verified archive
 hashes. Keys: green2007provenance, libkin2014certain. The
-[central model](../research/CODEBASE_MODEL.md) and
+[relational draft 0.3](../research/CODEBASE_MODEL_DRAFT_0_3_2026-11-14.md) and
 [walkthroughs](../research/CODEBASE_MODEL_WALKTHROUGHS.md) distinguish established
 ingredients, authored finite checks and unperformed extractor/agent evaluations.
 

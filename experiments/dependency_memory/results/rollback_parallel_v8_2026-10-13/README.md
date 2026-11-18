@@ -112,7 +112,7 @@ in 547.92 seconds. The scientific validator passes all 259 checks, and paper
 assembly checks 48 cited sources. The unchanged-source scientific tests are
 distinct from the later information-audit script and navigation checks.
 
-Read [test coverage](full_tests/summary.json), [scientific validation](scientific_validation.log),
+Read [test coverage](full_tests/summary.json), [scientific validation summary](validation.json),
 [scripted rehearsal audit](rehearsal_audit.json), [probe audit](live_throughput_audit.json)
 and [pilot audit](live_pilot_audit.json). Every audit itself makes zero model calls.
 The [source bundle](prepared/bundle.json) binds the source snapshot with SHA-256

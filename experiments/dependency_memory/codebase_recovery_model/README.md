@@ -1,7 +1,7 @@
 # Exact evidence probing with complete recovery
 
 Offline implementation of Proposition 9 in
-[codebase model draft 0.4](../../../research/CODEBASE_MODEL.md).
+[codebase model draft 0.4](../../../research/CODEBASE_MODEL_DRAFT_0_4_2026-11-14.md).
 The [protocol](PROTOCOL.md) declares a known all-required parity task,
 independent exact-or-erased probes, positive synthetic costs and reliable
 complete recovery at a fixed incremental price. No source extraction, actor,

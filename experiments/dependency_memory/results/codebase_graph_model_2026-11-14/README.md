@@ -2,7 +2,7 @@
 
 November 14, 2026. The [fixed protocol](../../codebase_graph_model/PROTOCOL.md)
 and [reference implementation](../../codebase_graph_model/README.md) check a
-restricted executable part of the [central model](../../../../research/CODEBASE_MODEL.md).
+restricted executable part of the [central model](../../../../research/CODEBASE_MODEL_DRAFT_0_3_2026-11-14.md).
 
 The [saved verification](verification.json) passes:
 
