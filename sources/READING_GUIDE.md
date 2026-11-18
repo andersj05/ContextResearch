@@ -1,5 +1,12 @@
 # Focused reading guide
 
+For draft 0.5, Mündler, Müller, He and Vechev study issue-derived tests
+and filtering candidate patches. Sections 3.1, 3.3, 5.3 and 6 of the
+conference paper were reviewed on November 18, 2026. The handoff study
+supplies the requested command and measures exact reuse or rerun. The
+proposed issue-discovery comparison would start further upstream. Key
+`mundler2024swtbench`. [SWT-Bench paper](https://proceedings.neurips.cc/paper_files/paper/2024/file/94f093b41fc2666376fb1f667fe282f3-Paper-Conference.pdf)
+
 Draft 0.4: the [recovery source review](CODEBASE_RECOVERY_SOURCES_2026-11-14.md)
 adds the classical series-testing cost/order precedent and close code-navigation
 systems: LocAgent, CodexGraph, GraphCoder and CodePlan, plus CPGs, demand analysis

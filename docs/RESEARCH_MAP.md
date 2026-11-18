@@ -7,6 +7,7 @@ summary and linked evidence; expand to source code or literature only as needed.
 
 | Task | First stop | Then inspect |
 |---|---|---|
+| Compare retaining commands with targeted reruns | [Codebase draft 0.5](../research/CODEBASE_MODEL.md) | [Held-out timing study](../experiments/dependency_memory/results/handoff_reuse_2026-11-18/REPORT.md) and [bounded model handoffs](../experiments/dependency_memory/results/handoff_model_2026-11-18/REPORT.md) |
 | Find what experiments ran and what happened | [Experiment catalog](../experiments/INDEX.md) | Its study summary, original report and frozen protocol |
 | Browse results visually or replay a short task | [Local experiment dashboard](../experiments/dependency_memory/inspectable_repair/README.md) | Recorded outputs and exact actor requests for the inspectable format; all registered studies have searchable report views |
 | Review model behavior or cost | [Model studies](../experiments/summaries/model-studies.md) | Per-launch ledgers, missing-answer dispositions and cost units |

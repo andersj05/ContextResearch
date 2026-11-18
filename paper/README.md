@@ -22,7 +22,13 @@ Generated files are under ignored `build/paper/`. No external typesetting softwa
 
 ## Current draft and update discipline
 
-Living draft v0.50 adds [codebase model draft 0.4](../research/CODEBASE_MODEL.md),
+Living draft v0.51 records the [codebase model draft 0.5](../research/CODEBASE_MODEL.md)
+and claims C84–C86. A plain command log won the held-out timing comparison
+overall, and exact-key matching reproduced all 72 observed model decisions.
+The paper distinguishes these scoped results from discovering checks in an
+ordinary issue and changing a repair.
+
+Living draft v0.50 added [codebase model draft 0.4](../research/CODEBASE_MODEL_DRAFT_0_4_2026-11-14.md),
 claim C83: an exact expected-cost optimum for known all-required evidence,
 independent erasures and reliable complete recovery. The ordering is classical
 sequential testing; the recovery specialization is elementary. Twelve tests,

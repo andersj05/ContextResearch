@@ -52,6 +52,12 @@ share one validation. The timing evidence does not isolate each component
 experimentally. The lower workload-specific time on long repeats is a
 descriptive subgroup and leaves the registered primary decision intact.
 
+A post-hoc subtotal illustrates how strongly the decision depends on the mix.
+Across partial overlap, new arguments, new release and new configuration
+combined, direct execution took 32.738 seconds, the plain log 37.511 and the
+rule 34.584. This subtotal reuses the frozen receipts with the three
+exact-repeat regimes omitted. The registered decision uses all seven regimes.
+
 The operation families, input sizes and seven handoff types are authored.
 Real library code, observations and machine times were measured. Deployment
 frequencies, issue-to-checklist discovery, agent repair and native compaction

@@ -1,363 +1,247 @@
-# Codebase evidence acquisition with incomplete retrieval and recovery
+# When should a coding agent recover evidence or rerun a check?
 
-Draft 0.4, November 14, 2026. This is the canonical codebase-model entry point.
-It now centers one exact result: **when should an investigator try incomplete,
-cheap evidence probes before paying for reliable complete recovery?** Claim C83
-records the result and its limits. The [draft 0.3 snapshot](CODEBASE_MODEL_DRAFT_0_3_2026-11-14.md)
-preserves the broader relation/evidence framework and P6-P8. The
-[foundation](CODEBASE_EVIDENCE_MODEL_2026-11-13.md) preserves P1-P5 and C81.
+Codebase model draft 0.5, November 18, 2026.
 
-The result is a restricted decision problem with an exact solution, derived
-below and checked with rational arithmetic. It specializes established
-sequential-testing ideas; no new general ordering principle, program analyzer,
-calibrated extraction model or agent speedup is claimed. The
-[source comparison](../sources/CODEBASE_RECOVERY_SOURCES_2026-11-14.md) makes the
-closest mathematical and code-navigation precedents explicit.
+A coding handoff often says that a behavior was checked. The next engineer
+needs to know which invocation ran, against which source and configuration,
+and what it returned. We studied a narrow, verifiable version of that decision.
+Once those inputs are named, is it cheaper to recover an exact previous
+observation, keep only expensive observations, or execute the check again?
 
-## 1 The question and the limit of the answer
+**On three held-out repositories, the plain command log was fastest overall.**
+All methods produced 648/648 correct answers. The frozen rule that kept
+checks taking at least two milliseconds was 3.37% slower than the plain log
+and 1.96% faster than rerunning. The rule missed its prospective superiority
+criteria. In a separate 72-decision model pilot with smaller handoffs, the
+plain log allowed twice as many verified reuses as the selective rule.
+An exact-key matcher reproduced every model decision. [C84, C85]
 
-A graph-backed tool can cheaply return some required source evidence while
-missing other items. An investigator can instead use a reliable, more expensive
-recovery operation. Cheap retrieval is useful only if its expected avoided
-recovery cost exceeds its own total cost. The order of probes matters because
-a detected failure can make subsequent cheap probes pointless.
+## 1. What information changes a repair decision?
 
-We make the sufficient-evidence condition operational by supplying the required
-item list in the task. We use parity of freely varying source bits
-as an authored task in which every listed item is necessary. This prevents a
-partial packet from already solving the task. The model does not discover that
-list from an issue description or infer that a real repair needs every item.
-A real integration must justify those premises separately.
+We compared each of 64 saved November 16 candidate patches with the production
+paths changed by the corresponding upstream fix. All 64 touched an upstream
+path. All 51 passing patches and 10 of the 13 failing ones touched every
+upstream-changed production path. Seven of the eight upstream fixes changed
+one production file. Path overlap at submission has a ceiling on this cohort.
+Time to localize the file, useful supporting context and comprehension can
+still vary. This is a retrospective check across eight issues. [C86]
 
-The main result gives the optimum over all adaptive, zero-error policies under
-a specified probe/recovery interface, including immediate recovery. Its useful
-prediction is a regime change as retrieval reliability, setup cost and recovery
-cost vary. It can recommend bypassing the cheap interface entirely.
+One Cachetools episode supplies a concrete distinction. A proposed descriptor
+repair passed an autospec check on an existing instance. The next command
+constructed the mock from the class with the instance option enabled and
+raised a TypeError. The class-based check passed after further edits. The same
+file contained both behaviors. A record of the exact invocation preserves
+which claim the run supports. A status message saying “autospec passed”
+leaves that question open. An executable counterexample to a required
+behavior can justify continuing a repair. A successful invocation supplies
+positive evidence for that invocation and environment.
 
-## 2 A finite evidence profile
+Two requirements already stated in the authored Markdown prompt accounted
+for at least one trusted failure on seven of eight attempts. Reading that
+prompt as a natural report would give a discovery method information derived
+from the accepted behavior. The grading budget is concentrated too. A free
+perfect filter of all 13 failing submissions could have avoided at most
+509.103 of 825.435 recorded trusted-grading seconds. Eight attempts on the
+same Markdown issue account for 494.026 of those seconds. The remaining
+56 submissions leave 15.076 seconds of such opportunity combined. Earlier
+feedback might change subsequent edits, a different outcome. The
+[derived per-patch evidence](../experiments/dependency_memory/results/handoff_reuse_2026-11-18/prior-repairs.json)
+and [extraction program](../experiments/dependency_memory/handoff_reuse/prior_audit.py)
+preserve the scope of this calculation. [C86]
 
-Fix n >= 1 public evidence identifiers and payloads
-\(x=(x_1,\ldots,x_n)\in\{0,1\}^n\). Every payload assignment is admissible.
-The task is to return \(y(x)=x_1\oplus\cdots\oplus x_n\), with zero-one loss.
-The same arguments apply to returning the entire tuple. Neither formulation
-is a claim that ordinary repair is parity or requires a unique patch.
+## 2. An exact reference price, and the effect of ordinary reads
 
-For each item, an availability indicator \(E_i\) is drawn once, with known
-\(\Pr(E_i=1)=p_i\). The indicators are mutually independent and independent
-of all payloads. Availability is a property of the attempted evidence channel,
-not a probability that a returned assertion is true.
-For a deterministic index on one fixed revision, availability is fixed. An
-intermediate p_i would have to describe a declared distribution of tasks or
-revisions, tool randomness, or uncertainty over availability; this draft does
-not estimate such a distribution.
+Suppose the task gives the investigator an all-required list of binary
+payloads. To force every item to matter, the answer can be their complete tuple
+or their parity with every assignment admissible. The public identifiers give
+no payload information. Opening a cheap channel costs \(b\). Probing item \(i\)
+costs \(c_i>0\) and returns its exact value or an explicit erasure. Its
+availability is drawn once, independently across items and independently of
+payloads, with probability \(p_i\). A reliable alternative returns every
+payload at incremental price \(F>0\) after any history. These are prices in
+one synthetic unit. An ideal investigator retains the transcript and must be
+correct on every admissible input.
 
-| Operation or resource | Exact contract |
-|---|---|
-| Initial information | The item list, n, costs, probabilities and task rule; no payload-dependent metadata |
-| Open cheap interface | Pay b >= 0 once before any cheap probe; direct recovery avoids this cost |
-| Probe i | Pay c_i > 0; receive exact x_i if E_i=1, otherwise the explicit erasure symbol \(\bot\) |
-| Complete recovery | Pay F > 0 and receive all payloads exactly; available initially and after every history, at the same incremental price |
-| Terminal action | Return a bit using only the accessible observations; correctness is required on every admissible payload and every positive-probability mask |
-| State and reasoning | Full retained transcript and ideal computation; no edits, deadlines, hidden archives or additional source operations |
-
-A probe may be used once; repeating it would reveal the same outcome. There is
-no silent corruption, ambiguous binding, stale packet or unmarked omission in
-this profile. Costs are in one declared synthetic scalar unit. Any lookup,
-validation, delivery or reasoning costs claimed to be covered must be included
-in b, c_i or F; the reference program does not measure bytes, tokens or dollars.
-
-The fixed recovery price is a substantive restriction. Complete recovery does
-not become cheaper after successful probes. Individual source reads, alternative
-certificates, retries that change availability, and incremental reuse during
-recovery change the access contract; Section 6 gives a concrete control.
-
-### Information accounting and the completeness gate
-
-Let K be the set of exact payloads observed so far. All worlds agreeing with
-those values remain possible. An erasure constrains availability but leaves
-both payload values possible. If any required bit is unobserved, flipping it
-preserves every observation and flips the correct answer. Hence foundation P1
-permits a zero-error terminal action exactly when all n bits have been obtained,
-either through successful probes or complete recovery.
-
-The gate is the explicit check that every required identifier has an exact
-payload. It is executable because the task supplies the checklist and the
-channel guarantees returned values. Checking identifiers alone cannot establish
-the latter guarantee. A negative or empty candidate-graph query is not
-implicitly an erasure certificate for an arbitrary behavioral assertion.
-
-All public identifiers and version labels are identical across payload worlds.
-No content hash, source body, world number or timing channel identifies the
-hidden assignment. This ideal observation contract deliberately excludes a
-finite lookup table from revision hashes to answers. A real transport must
-account for every visible field; revision binding remains an engineering
-requirement under the [general tool contracts](CODEBASE_MODEL_TOOL_CONTRACTS.md).
-
-## 3 Exact optimal task cost
-
-For a permutation \(\pi\) of the required items, define
-
+**Proposition 9 from draft 0.4.** For \(P=\prod_i p_i\) and
+\(G(\pi)=\sum_j c_{\pi_j}\prod_{\ell<j}p_{\pi_\ell}\), the minimum
+worst-payload expected cost is
 \[
-P=\prod_{i=1}^n p_i,\qquad
-G(\pi)=\sum_{j=1}^n c_{\pi(j)}\prod_{\ell<j}p_{\pi(\ell)}.
+\min\{F,\ b+G(\pi_*)+(1-P)F\}.
 \]
+The order \(\pi_*\) sorts \(c_i/(1-p_i)\) in ascending order, placing
+always-available items last. Probing wins exactly when \(b+G(\pi_*)<PF\).
+This order and its adjacent-exchange proof come from classical series-system
+testing [@catay2008sequential]. The flat recovery price gives the bypass
+comparison. An unobserved bit leaves two possible answers, and an erasure makes
+recovery inevitable. The [preserved proof and finite checks](CODEBASE_MODEL_DRAFT_0_4_2026-11-14.md)
+cover randomized and history-dependent policies under this contract. [C83]
 
-P is the probability that the entire cheap certificate is obtainable.
-G is the expected probe cost when probing in that order and stopping at the
-first erasure. Neither quantity is average edge accuracy.
+The operation menu has a larger effect than the apparent saving in the
+worked example. With success probabilities \(0.9,0.5,0.8\), probe prices
+\(1,2,1\) and setup \(0.5\), the cheapest whole-certificate order is B, C, A.
 
-Formally, minimize worst-case-over-payload expected cost:
-\(C^*=\inf_{\pi\text{ zero-error}}\sup_x\mathbb E_E[C_\pi(x,E)]\).
-Expectation is over the availability mask and any independent policy coins.
-The exhibited optimum has the same expected cost on every payload assignment.
+| Available action or strategy | Expected synthetic cost |
+|---|---:|
+| Direct bulk recovery | 12.00 |
+| Ordered probing with bulk recovery on the first miss | 11.08 |
+| Three individual exact reads at price 3 each | 9.00 |
+| Best mixture of cheap probes and individual reads | 6.40 |
 
-**Proposition 9 (complete-recovery threshold).** Sort items in nondecreasing
-order of \(c_i/(1-p_i)\), with p_i=1 placed last; ties are arbitrary. Call this
-order \(\pi_*\). Under Section 2's contract, the minimum expected total cost
-of any zero-error adaptive policy is
+For individual reads, decide for each item between \(r_i\) and
+\(c_i+(1-p_i)r_i\), charging setup if the interface is opened. In this
+example the three direct reads also dominate bulk recovery priced at 12
+at every remaining subset. A practical comparator must include a targeted
+rerun when the team can actually make one. [C83]
 
+## 3. Predict the value of a check before obtaining its answer
+
+For a **fixed** order under correlated availability, define \(q_0=1\) and
+\(q_j=\Pr(E_{\pi_1}=\cdots=E_{\pi_j}=1)\). With the same exact erasures and
+flat recovery price, expected cost is
 \[
-\boxed{C^*=\min\{F,\ b+G(\pi_*)+(1-P)F\}.}
+ b+\sum_{j=1}^n c_{\pi_j}q_{j-1}+(1-q_n)F .
 \]
+The investigator pays for probe \(j\) precisely on the successful prefix of
+length \(j-1\). This counting argument uses no product assumption. Every
+\(q_j\) for the executed order can be estimated from complete attempts,
+including attempts stopped at the first miss. A different order needs its
+own data or an observation design that reveals the necessary joint events.
+The classical sorted order has its original independence assumptions. [C84]
 
-One optimal policy recovers immediately if the first term is no larger.
-Otherwise it opens the cheap interface, probes in order \(\pi_*\), recovers
-immediately on the first erasure, and decodes after all probes succeed.
-Source-independent randomization cannot improve this value.
-
-Cheap probing is strictly advantageous exactly when
-
+For task \(t\), let \(D_t\) be the cost of direct execution, \(A_t\) the
+cost of attempting and validating reuse, and \(R_t\) the incremental cost
+of completing the answer after an abstention. At equal verified outcomes,
+the paired saving from trying reuse is
 \[
-\boxed{b+G(\pi_*)<PF.}
+D_t-A_t-\mathbf{1}_{\mathrm{abstain}}R_t .
 \]
+Successful partial work can reduce \(R_t\), and a failed lookup can add work.
+Hits on tasks already cheap to execute have little value. Record an incorrect
+claim of verification as an error. A silent wrong answer violates the
+exact-reuse promise regardless of its latency. Charge the recording cost at
+the sender even on a receipt never requested. These accounting identities
+price a specified policy. Fixing its input before observing held-out answers
+makes its performance a falsifiable prediction.
 
-If P>0 the break-even recovery price is \((b+G(\pi_*))/P\). If P=0 there is
-no strict gain; if P=1 the comparison becomes b plus the sum of probe costs
-versus F. Setup b is avoidable activation cost. An already-built index has
-b=0 for a marginal warm-index comparison, with its earlier costs reported
-separately. A homogeneous J-task workload comparing build-and-use on all J
-tasks with recovery on all J tasks may allocate b=(B+U)/J for construction B
-and total maintenance U. That allocation does not solve selective activation
-on a heterogeneous workload or justify omitting unsuccessful tasks.
+## 4. Held-out local handoffs
 
-The ratio order and the expression G are classical series-system testing
-results. The recovery term and bypass option are elementary consequences of
-the declared access contract. This proposition is a checked specialization,
-not a claim of mathematical priority. [@catay2008sequential]
+The unit was a handoff within an upstream repository. We bound two public
+source releases each of more-itertools, toolz and sortedcontainers. The
+receiver had to return a bounded observation for a named deterministic public
+API invocation, including expected application exceptions. The cheap channel
+held prior command-and-result records bound to arguments, source, runtime and
+configuration. Missing or stale evidence triggered an actual local rerun.
+A separate process executed every gold request. A changed-source control
+retained the displayed version while altering the source bytes. [C84]
 
-## 4 Proof, including arbitrary adaptive policies
+We froze the rule, seven workloads, six order-balanced timing blocks per
+repository/workload, metric and decision at commit **3fe14fa7**. We bound the
+implementations, input hashes and schedule at **d065b84f**, before executing
+the held-out workload. Each receiver ran in a fresh interpreter. At the sender
+the candidate used its observed warm execution time to retain only checks
+taking at least two milliseconds. The plain log retained every result, indexed
+by exact command, and used the same validation and bypass shortcuts. All
+strategies could run the requested command directly. [C84]
 
-**Necessity of complete evidence.** The bit-flip argument in Section 2 shows
-that a policy cannot answer after any strict subset of exact payloads. This
-holds for every payload assignment, without choosing a payload distribution.
-
-**Recovery after a miss.** Once a probe erases an item, that payload cannot be
-obtained by any remaining cheap operation. Recovery is unavoidable. Since its
-incremental cost remains F, every further positive-cost cheap probe can be
-removed without harming correctness and while decreasing cost.
-
-**Reduction to the remaining item set.** Before any erasure, observed payload
-values do not change future availability probabilities, probe prices or the
-need for every remaining bit. To make the minimax lower bound explicit, put a
-uniform distribution on the payloads as a proof device. Worst-case expected
-cost is at least this average cost. The unobserved payloads remain independent
-uniform bits after each accessible history, so induction on the number of
-untried items gives an optimal average continuation value depending only on
-the remaining set S:
-
-\[
-V(\varnothing)=0,\qquad
-V(S)=\min\left\{F,\min_{i\in S}
- [c_i+(1-p_i)F+p_iV(S\setminus\{i\})]\right\}.
-\]
-
-This is a decision argument, not an assumption that real task relevance is
-independent of source values. It is true for this parity profile. At each
-state a deterministic minimizing action exists, so independent randomization
-cannot improve its average cost. The resulting policy ignores payload values
-when choosing operations and attains the same cost for every payload. It
-therefore attains the average lower bound also in the worst-case objective.
-No empirical distribution of source values is being assumed.
-
-**No useful successful prefix ending in voluntary recovery.** Choose such a
-deterministic policy. If its all-success branch voluntarily recovers before
-obtaining all items, it recovers on every branch: either at an earlier erasure
-or after that prefix. Its total expected cost is F plus positive probe costs.
-Immediate recovery dominates it. Thus an optimal policy either recovers
-initially, or follows a complete permutation on its all-success branch and
-recovers at the first miss. Histories along this branch need not be enumerated
-by payload because the preceding induction already removed their influence.
-
-**Cost and order.** A probe at position j is reached precisely when all earlier
-probes succeeded, giving G. Recovery occurs precisely when at least one item
-erases, with probability 1-P, independent of the order. Swapping adjacent i,j
-changes their conditional expected probe cost by
-
-\[
-c_i+p_i c_j-(c_j+p_j c_i)=c_i(1-p_j)-c_j(1-p_i).
-\]
-
-The probability of reaching the suffix and its remaining cost are unchanged.
-Repeated exchanges give the ratio order; p_i=1 items can be placed last by
-the same inequality. Add b for opening the interface and compare with direct
-recovery. This proves the formula and its threshold.
-
-## 5 Worked example and a negative regime
-
-Take the following authored requirements. Item labels do not reveal payloads.
-
-| Item | Exact-return probability p_i | Probe cost c_i | c_i/(1-p_i) |
+| Primary elapsed seconds | Direct | Plain log | Frozen rule |
 |---|---:|---:|---:|
-| A | 9/10 | 1 | 10 |
-| B | 1/2 | 2 | 4 |
-| C | 4/5 | 1 | 5 |
+| more-itertools | 18.021 | **15.359** | 16.868 |
+| toolz | **20.644** | 22.300 | 21.452 |
+| sortedcontainers | 17.146 | **15.275** | 16.396 |
+| All three | 55.811 | **52.934** | 54.715 |
+| Verified reuses out of 648 requests | 0 | 270 | 108 |
 
-The optimal order is B, C, A. It first tries the relatively inexpensive way
-to discover that the cheap route cannot finish, rather than ranking only by
-probability of success. Here P=9/25 and G=29/10. With b=1/2, the recovery
-threshold is 85/9, approximately 9.444 synthetic cost units.
+The rule wrote 72,180 serialized bytes against the log's 91,542, then made
+162 additional reruns. On exact repeats of short commands the plain log
+served all 54 requests from memory in 5.156 seconds. The selective rule
+reran every one and took 7.579 seconds. Warm execution time at capture
+does not include a future receiver's import cost. Several hits can also share
+one source validation. On toolz, rerunning directly won overall. For this
+interface the plain keyed log is the measured reuse baseline. Direct
+execution remains worth measuring on each new workload. The rule beat both comparators in zero
+repositories. Its target was at least 10% against each overall and faster
+than both in at least two. [C84]
 
-| Recovery price | Probe-then-recover cost | Optimal choice and cost |
-|---|---:|---|
-| F=12 | 277/25 = 11.08 | Probe B,C,A, with immediate recovery on a miss |
-| F=6 | 181/25 = 7.24 | Recover directly, cost 6 |
-| F=85/9 | 85/9 | Tie; direct recovery avoids unnecessary operations |
+The [protocol](../experiments/dependency_memory/handoff_reuse/PROTOCOL.md)
+and [results](../experiments/dependency_memory/results/handoff_reuse_2026-11-18/REPORT.md)
+document cold receiver startup, warm sender timings, storage bytes, common
+capture, separate evaluation costs and all misses. Adding the shared 56.202
+sender seconds per arm gives 109.135 seconds for the log, 110.917 for the rule
+and 112.013 for direct execution. As a descriptive check on workload mix,
+restrict the same receipts to partial overlap or a change of arguments,
+release or configuration. Direct execution then took 32.738 seconds, the
+rule 34.584 and the plain log 37.511. A team whose handoffs seldom request
+exact repeats could reach a different choice. The seven handoff regimes
+and their frequencies were authored. The experiment measures executed library
+behavior, scoped exactness and latency on one installation. Issue frequency,
+task-level semantic completeness, native compaction and a production saving
+remain open.
 
-Both strategies are correct under the contract. The improvement concerns
-expected cost over availability masks, not a change in task accuracy.
+## 5. Model decisions after a bounded handoff
 
-For n equal-cost items with probability p in (0,1),
-\(G=c(1-p^n)/(1-p)\) and P=p^n. The break-even F is
-\([b+c(1-p^n)/(1-p)]/p^n\). As the number of indispensable items grows,
-whole-certificate availability can decay rapidly even though each item has
-the same favorable marginal probability. This is an elementary consequence
-of the independence model, not an empirical repository-scaling law.
+A separate [online protocol](../experiments/dependency_memory/handoff_reuse/ONLINE_PROTOCOL.md)
+froze 72 one-turn identities before generation at **9629c4bb**. The harness
+coded prior observations as equal-length rows of snapshot, configuration,
+command and result token. It reduced a notebook to four rows, then two.
+The encoder received the requested key either before the first cut or after the second.
+Both arms could pin a known exact target among their eligible rows. Each
+model received the final notebook and key in a fresh ephemeral native
+gpt-5.6-luna thread. It could copy a supported token or request a real rerun.
+The comparison has 18 matched scenarios across the three repositories. [C85]
 
-## 6 What breaks or changes the result
+| Verified reuses out of 18 | Early cue | Late cue |
+|---|---:|---:|
+| Plain log | 12 | 6 |
+| Two-millisecond rule | 6 | 3 |
 
-**Correlated extraction failures.** With two unit-cost probes, marginal
-p_1=p_2=1/2, b=0 and F=4, independent availability gives C*=4. If both items
-are available together with probability 1/2 and both missing otherwise, trying
-the probes costs 1+1/2+(1/2)4=7/2, below direct recovery. Mutually exclusive
-availability gives no complete cheap certificate and direct recovery is
-optimal. The marginals are identical in all three cases. Products of edge
-confidence scores cannot replace an actual joint availability model.
+All 72 final answers were correct. Every one of the 45 requested reruns
+executed, and the model's 27 reuses matched exact records. An exact-key
+matcher using the same notebook would have taken the same action 72 times.
+The policy determined which evidence survived. The model added no observed
+decision advantage over that matcher. The plain log also used fewer total
+reported tokens (93,564 against 93,658) and slightly less summed episode time
+(144.486 against 146.323 seconds). These timings include setup and actual
+recoveries. Up to two episodes overlapped. [C85]
 
-**Silently wrong evidence.** The two-item source (0,1) has parity 1. A packet
-that incorrectly returns (1,1) passes a presence-only gate and gives parity 0.
-The theorem requires exact returns or detectable erasures; a heuristic resolver
-with unmarked false positives does not satisfy it. There is no claimed generic
-method here for recognizing that a real repair has enough evidence.
+There was no new observation between the two cuts, and both used the same
+priority order. In every case one direct cut to two rows gives the same final
+notebook. The observed timing effect concerns when the encoder learned the
+requested key. This design cannot isolate an additional loss from successive
+compression. The [report, usage and receipts](../experiments/dependency_memory/results/handoff_model_2026-11-18/REPORT.md)
+also distinguish model decisions, deterministic retention and execution costs.
 
-**Individual recovery instead of complete recovery.** Replace the full action
-with separate exact reads of cost r_i, available initially or after a miss.
-Each item can independently use an exact read or try its cheap probe first.
-Under the same independence and all-required task assumptions, the optimum is
+## 6. From named commands to an ordinary issue
 
-\[
-\min\left\{\sum_i r_i,\ b+\sum_i\min[r_i,c_i+(1-p_i)r_i]\right\}.
-\]
+The supplied checklist is an experimental input. Here its discovery cost
+was zero by design. A team receiving a symptom must identify the relevant
+invocation, its expected behavior and the conditions under which an apparent
+counterexample is valid. SWT-Bench already evaluates issue-derived regression
+tests and their use in filtering proposed fixes [@mundler2024swtbench]. Earlier
+local [witness checks](../experiments/dependency_memory/results/repair_witness_development_2026-11-07/README.md)
+also found an incomplete repair with a valid before/after witness.
 
-Each item's read is unavoidable unless its probe succeeds; no other item's
-observations alter that choice, proving the separable expression. The ordering
-benefit disappears. For the example with every r_i=3, the optimum is 32/5=6.4,
-compared with 11.08 under the full-recovery-only interface. This is a different
-operation menu, not a counterexample to Proposition 9. Providing both menus
-at once creates a further optimization problem not solved by either formula.
+The next comparison should start from an original pre-fix issue and checkout.
+Keep the accepted patch and its later tests with the evaluator. Freeze issue
+selection before seeing which attempts yield a runnable reproducer. Within
+each issue, give one repair agent the ordinary issue, a plain command log and
+targeted reruns. Give a matched agent the same facilities plus a concrete
+candidate check derived by a separate reader from that same public information.
+Charge that reader's discovery time and calls, including failures to find a
+check. Keep a third, supplied-checklist condition as a diagnostic for how
+much the discovery step costs.
 
-**Unknown requirements or alternative certificates.** Search for the item list,
-multiple acceptable repairs, early decisive values, alias uncertainty and task
-interpretation can all invalidate the all-required reduction. The broader
-framework permits those cases; this result does not solve them. Fixed batch
-calls, shared overhead, deadlines, changing source and bounded agent memory
-also need their own policy models.
+The primary outcome should be whether the final patch passes an independent
+behavioral grade within the same total work allowance. Record false rejections
+of working patches, missed failures and time to the first counterexample that
+changes the next edit. Compare differences within issues and report how much
+any one issue contributes. A result that disappears when a single slow issue
+is removed would change the practical conclusion.
 
-## 7 Connection to code relations and repeated compression
-
-The versioned typed relations, warranted assertions, possible-world semantics,
-compatible path witnesses and positive-query bounds of
-[draft 0.3](CODEBASE_MODEL_DRAFT_0_3_2026-11-14.md) remain the background model.
-A practical evidence item might be a source-bound registration tuple, a
-particular assignment or a trace fact. Relation queries can propose where to
-look; they do not establish the task's required checklist or exact-return law.
-
-Proposition 9 is representation-agnostic: two interfaces with the same
-checklist, availability law and prices have the same optimum, whether they
-use a graph, a symbol index or direct source lookup. A graph-specific benefit
-would require evidence that its structure changes those costs, availability
-or the requirements-discovery problem. The theorem supplies a comparison
-criterion; it does not supply that empirical premise.
-
-The [tool contracts](CODEBASE_MODEL_TOOL_CONTRACTS.md) continue to distinguish
-analysis coverage, output truncation, provenance and behavioral scope. The
-[walkthroughs](CODEBASE_MODEL_WALKTHROUGHS.md) motivate candidate requirements,
-not calibrated p_i values or proofs that each listed source item is necessary.
-No new agent tool is introduced by this draft.
-
-The concrete result concerns recoverable information. If compression removes a
-payload from agent state while its source remains accessible, it can increase
-future acquisition cost without permanently destroying the information.
-Transient observations with no recovery channel require a different contract.
-The manuscript's irreversible bit-bottleneck results do not automatically
-apply to source retrieval.
-
-Any extension across compaction must describe the retained state, remembered
-availability outcomes, pointer/revision metadata and permitted recovery
-channels. Previously observed erasures are not fresh independent coin flips;
-known successful availability can also change the conditional law of a reread.
-Information-state theory supplies relevant foundations for history compression
-and future decision value. Only its abstract-level connection is used here;
-no bound from that work is imported. [@subramanian2022information]
-
-## 8 Literature comparison and contribution boundary
-
-| Prior work | What is established there | Consequence for this draft |
-|---|---|---|
-| Sequential series testing [@catay2008sequential] | Expected prefix-weighted testing cost and the c/(1-p) interchange rule | Attribute the ordering; present Proposition 9 as a recovery specialization |
-| Decision-tree complexity [@buhrman2002decisiontrees] | Query/certificate complexity and adaptivity | The indistinguishability proof uses established reasoning |
-| CPGs [@yamaguchi2014cpg] and demand analysis [@horwitz1995demand] | Typed program representations, traversal and selective analysis | Graph structure and task-directed analysis are prior art |
-| Provenance and certain answers [@green2007provenance; @libkin2014certain] | Conjunctive/alternative evidence and incomplete-information semantics | The general knowledge framework has established foundations |
-| RepoGraph and CodexGraph [@ouyang2025repograph; @liu2025codexgraph] | Repository graphs, agent retrieval and structured graph queries | A shared graph schema and agent interface are not a contribution by themselves |
-| LocAgent [@chen2025locagent] | Entity search, typed directional traversal and detailed source retrieval | Strong search/indexing plus graph tools are required comparison baselines |
-| GraphCoder [@liu2024graphcoder] | Dependency context graphs, slicing and coarse-to-fine retrieval | Selective structural context has direct precedent |
-| CodePlan [@bairi2023codeplan] | Dependency-guided edits, impact analysis and incremental maintenance | Revision-aware graph-guided editing is an existing systems direction |
-
-The bounded [reading record](../sources/CODEBASE_RECOVERY_SOURCES_2026-11-14.md)
-identifies sections, versions and metadata sources. No external benchmarks were
-replicated. The scientific deliverable here is an explicitly scoped,
-reproducible cost result with adverse controls. Neither its general mechanism
-nor the classical ingredients are claimed novel. Realistic requirement discovery,
-probability estimation and benefit from evidence contracts remain open.
-
-## 9 Executable checks and remaining gates
-
-The [reference package](../experiments/dependency_memory/codebase_recovery_model/README.md)
-and [frozen protocol](../experiments/dependency_memory/codebase_recovery_model/PROTOCOL.md)
-use rational arithmetic and separate formulations. The
-[saved report](../experiments/dependency_memory/results/codebase_recovery_model_2026-11-14/verification.json)
-checks 1,554 parameter vectors, 9,324 recovery/setup configurations and 336
-full-world decision problems. The latter solver permits arbitrary probe choices,
-value-dependent histories, recovery at every step and probes after erasure;
-it does not assume the theorem's state reduction or ordering. The exhibited
-three-item policy is correct on all 64 payload/mask combinations. Twelve focused
-tests include missing evidence, correlation, silent corruption and a changed
-recovery interface. These are authored finite objects, not independent trials.
-
-Section 4's general argument covers arbitrary finite n under the contract;
-finite enumeration does not certify a real extractor or the general proof
-externally. The earlier relation-query package and its saved checks are
-unchanged. Its exhaustive lineage/path enumeration remains a reference
-semantics, not a scalable production query engine.
-
-The next implementation gate is one source profile with an explicit required
-checklist, literal revision-bound evidence, detectable failure and a measured
-recovery alternative. Evaluate unknown seed discovery separately rather than
-hiding it inside supplied identifiers. Estimate whole-certificate availability,
-include correlated/unsupported cases, and compare full local reads and strong
-indexed search under the same operation menu. An end-to-end agent study still
-needs its own frozen task, model, budget, access and accounting contract.
-
-The current revision adds no provider calls, model outcomes, production
-performance claim or reopened historical allocation. See the
-[verification record](../experiments/dependency_memory/results/codebase_recovery_model_2026-11-14/VALIDATION.md)
-for completed repository checks and any retained failures.
+A separate compression experiment needs an intermediate event that can change
+what is worth retaining. For example, disclose the relevant module only after
+the four-row cut, add a fresh check, then reveal the required invocation at the
+two-row cut. Match final capacity, observations, cue timing and decoder access
+against an encoder that retained the full prefix until the last cut. Verify
+before launch that the two histories can produce different final records on
+some feasible inputs. That comparison would put successive forgetting itself
+at risk of falsification.

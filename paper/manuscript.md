@@ -1,6 +1,6 @@
 # Repeated Context Compression with Delayed Task Dependencies
 
-Working draft — November 14, 2026. Authorship and venue are not set. For a short overview, read the [living findings draft](findings-draft.md). This manuscript reports an exact finite-chain optimum, scaling bounds, a joint-coding extension with an exact parametric unrestricted asymptotic curve and a tightly certified rate-two error, a two-class query-prior and timing extension, implemented polynomial hard-cap entropy codes with coordinated tied answers and finite bounds, a deterministic polynomial family reaching the rate-two limit with slow finite convergence, loss-weighted finite overflow bounds and public allocation search, exact-priced larger-group codes with explicit resource tradeoffs, an exact restricted recovery reference, two small Luna development tranches, a completed 1,536-request matched retention study, an exploratory historical workflow replay, 141 GPT-6 Luna medium calls in a controlled memory-writing study, a 72-call annotated-schema transfer test, a 126-call prospective new-schema test, a cross-record stress test with one permanent transport gap and a separately frozen continuation, a post-hoc offline decoder-compatibility correction, two workflow development comparisons, and a retrospective retained-evidence audit. External mathematical review, novelty assessment, realistic production-workflow evaluation and production benefit remain open.
+Working draft — November 18, 2026. Authorship and venue are not set. For a short overview, read the [living findings draft](findings-draft.md). This manuscript reports an exact finite-chain optimum, scaling bounds, a joint-coding extension with an exact parametric unrestricted asymptotic curve and a tightly certified rate-two error, a two-class query-prior and timing extension, implemented polynomial hard-cap entropy codes with coordinated tied answers and finite bounds, a deterministic polynomial family reaching the rate-two limit with slow finite convergence, loss-weighted finite overflow bounds and public allocation search, exact-priced larger-group codes with explicit resource tradeoffs, an exact restricted recovery reference, two small Luna development tranches, a completed 1,536-request matched retention study, an exploratory historical workflow replay, 141 GPT-6 Luna medium calls in a controlled memory-writing study, a 72-call annotated-schema transfer test, a 126-call prospective new-schema test, a cross-record stress test with one permanent transport gap and a separately frozen continuation, a post-hoc offline decoder-compatibility correction, two workflow development comparisons, a retrospective retained-evidence audit, a three-repository comparison of command logs and reruns, and a 72-decision model study of scoped evidence reuse. External mathematical review, novelty assessment, realistic production-workflow evaluation and production benefit remain open.
 
 ## Abstract
 
@@ -1653,7 +1653,7 @@ and [closure](../experiments/dependency_memory/results/native_tool_transfer_2026
 
 ### 8.31 Incomplete evidence with reliable complete recovery
 
-The [codebase model draft 0.4](../research/CODEBASE_MODEL.md) supplies a separate,
+The [codebase model draft 0.4](../research/CODEBASE_MODEL_DRAFT_0_4_2026-11-14.md) supplies a separate,
 restricted inspection result. There are n known required binary payloads, all
 assignments are admissible, and the terminal task is their parity. A cheap
 probe i costs c_i and returns the exact payload with probability p_i or an
@@ -1700,6 +1700,48 @@ systems [@yamaguchi2014cpg; @horwitz1995demand; @ouyang2025repograph;
 The [source review](../sources/CODEBASE_RECOVERY_SOURCES_2026-11-14.md) bounds
 these readings. No extractor calibration, real-agent gain or new model trial
 is established by this result. [C83]
+
+### 8.32 When a plain command log is enough
+
+[Codebase model draft 0.5](../research/CODEBASE_MODEL.md) asks what evidence
+a receiver can reuse when the requested invocation, source and execution
+environment are known. A free perfect filter on 64 earlier submissions could
+have saved at most 509.103 seconds of trusted grading at fixed patches.
+One Markdown issue accounted for 494.026 seconds of that opportunity.
+Ten of 13 failing patches already touched every upstream-changed production
+path. These retrospective counts motivate testing whether a handoff preserves
+which particular behavior was exercised. They measure neither discovery cost
+nor the effect of an earlier counterexample on the next edit. [C86]
+
+We froze the rule, comparison arms, workloads and practical threshold before
+acquiring the held-out releases. A plain indexed log kept every command and
+outcome. The selective rule kept checks costing at least two milliseconds at
+the sender. Both validated scope and reran a missing check. Direct execution
+reran the exact request. Six releases from three upstreams supported 126 paired
+timing blocks. Every arm answered 648/648 requests correctly. The plain log
+took 52.934 seconds, the selective rule 54.715 and direct execution 55.811.
+The log won on more-itertools and sortedcontainers. Direct execution won on
+toolz. The selective rule missed its prospective threshold against both
+comparators and omitted 162 hits that the log served. One physical reason
+to test such a proxy is that a warm sender timing excludes later receiver
+startup and import costs. The workload mix was authored and all measured
+timings came from one installation. [C84]
+[Offline report](../experiments/dependency_memory/results/handoff_reuse_2026-11-18/REPORT.md)
+
+A second freeze bound 18 scenarios, two cue timings and two retention policies
+before 72 fresh one-turn model calls. With a two-row final notebook the log
+allowed 12 early-cue and six late-cue reuses. The selective rule allowed six
+and three. All 45 requested reruns executed. An exact-key matcher chose the
+same action as the model in every case and all final answers were correct.
+The four-row and two-row cuts shared a priority order with no intervening
+evidence. Direct reduction to two rows reproduced all 72 notebooks. These
+observations isolate when the encoder learns the key within this design.
+Identifying a dependency from an ordinary issue, testing successive
+compression with genuinely different intermediate demands, and measuring
+a change in final repair success remain separate empirical questions.
+SWT-Bench supplies a precedent for evaluating issue-derived regression tests
+and filtering fixes [@mundler2024swtbench]. [C85]
+[Model report](../experiments/dependency_memory/results/handoff_model_2026-11-18/REPORT.md)
 
 ## 9. Limitations and open results
 

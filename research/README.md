@@ -1,5 +1,10 @@
 # Research document index
 
+[Codebase draft 0.5](CODEBASE_MODEL.md) compares a plain command log, selective
+retention and direct reruns on three held-out repositories, then reports
+72 model decisions with bounded records. The [draft 0.4 snapshot](CODEBASE_MODEL_DRAFT_0_4_2026-11-14.md)
+preserves the exact recovery theorem and assumptions.
+
 Use [current status](../docs/STATUS.md) for direction and the
 [experiment catalog](../experiments/INDEX.md) for outcomes. This directory holds
 the detailed derivations, findings and interpretations those summaries cite.

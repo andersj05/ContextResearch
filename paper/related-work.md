@@ -2,7 +2,13 @@
 
 These are distinctions to verify and explain, not declarations of novelty. The detailed review is in the September 16 proposal and survey. The focused bibliography records verified titles and authors; outstanding final publication metadata are identified in its notes.
 
-Draft 0.4's [recovery result](../research/CODEBASE_MODEL.md) reduces its probe
+SWT-Bench uses issue descriptions to generate regression tests and evaluates
+their capacity to filter candidate fixes [@mundler2024swtbench]. Draft 0.5
+supplies the requested invocation and measures scoped reuse, abstention and
+actual rerun costs. A future issue-to-checklist experiment would need to
+charge discovery and evaluate its effect on independently graded repairs.
+
+Draft 0.4's [recovery result](../research/CODEBASE_MODEL_DRAFT_0_4_2026-11-14.md) reduces its probe
 ordering to classical independent series-system testing: the prefix-weighted
 expected cost and c/(1-p) order are explicitly prior work
 [@catay2008sequential]. Adding a fixed-price exact recovery option yields an

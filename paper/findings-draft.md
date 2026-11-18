@@ -1,10 +1,29 @@
 # Before an agent forgets: inspect, retain, or recover?
 
-Living findings draft v0.50 — November 14, 2026. This is a short research summary, not a submission-ready paper. The [manuscript](manuscript.md) is the main paper entry point; the [claim register](claims.csv) links substantive statements to their evidence.
+Living findings draft v0.51 — November 18, 2026. This is a short research summary, not a submission-ready paper. The [manuscript](manuscript.md) is the main paper entry point; the [claim register](claims.csv) links substantive statements to their evidence.
+
+## A plain command log beat selective retention on three held-out repositories in aggregate
+
+In [codebase draft 0.5](../research/CODEBASE_MODEL.md), the frozen rule kept
+only checks that took at least two milliseconds at capture. Every arm answered
+648/648 named requests correctly. Across 126 paired blocks the plain log took
+52.934 seconds, the rule 54.715 and direct execution 55.811. Direct execution
+won on toolz. A cheap warm check can still avoid an expensive cold receiver
+operation. These are three selected upstreams and seven authored handoff
+workloads. [Offline results](../experiments/dependency_memory/results/handoff_reuse_2026-11-18/REPORT.md)
+
+In 72 separately frozen online decisions the model reused 27 exact records
+and requested 45 actual reruns. A simple exact-key matcher made the same
+decision every time. The plain log supplied twice as many usable answers as
+the rule. A direct two-row cut reproduced every final notebook, so the data
+cannot isolate an effect of successive compression. The next proposed test
+starts from the original issue and measures whether finding an executable
+counterexample changes an independently graded repair.
+[Model results](../experiments/dependency_memory/results/handoff_model_2026-11-18/REPORT.md)
 
 ## When incomplete evidence probing is worth its cost
 
-[Codebase model draft 0.4](../research/CODEBASE_MODEL.md) specifies a known
+[Codebase model draft 0.4](../research/CODEBASE_MODEL_DRAFT_0_4_2026-11-14.md) specifies a known
 all-required parity task, independent exact-or-erased probes and fixed-price
 reliable complete recovery. Its exact optimum is `min(F, b + G + (1-P)F)`.
 The classical order sorts probe cost divided by failure probability; probing

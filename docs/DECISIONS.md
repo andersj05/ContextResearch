@@ -2877,3 +2877,15 @@ This local installation is not an experimental treatment or model launch. Keep
 all frozen allocations and source policies unchanged. A future evaluator must
 disable inherited development servers unless its access contract includes them.
 Connection checks and the catalog do not establish model adoption or efficacy.
+
+## November 18, 2026 — Retain the plain command log as the handoff baseline
+
+The same-scope log saved 2.877 seconds relative to direct execution across
+three upstreams. Filtering by the sender's two-millisecond runtime lost
+1.781 seconds relative to that log and missed the prespecified decision rule.
+A separate one-turn model study yielded 72/72 actions reproducible by exact
+lookup and 45 actual reruns. Future experiments should charge both discovery
+of the required check and targeted execution, and measure whether a
+counterexample leads to a better independently graded patch. The one-cut
+equivalence leaves the separate repeated-compression question open.
+[Codebase draft 0.5](../research/CODEBASE_MODEL.md)

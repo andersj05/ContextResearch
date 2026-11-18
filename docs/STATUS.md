@@ -1,5 +1,18 @@
 # Current research status
 
+November 18, 2026. [Codebase draft 0.5](../research/CODEBASE_MODEL.md)
+records the frozen command-handoff comparison. Across 126 paired blocks on
+three held-out upstreams, all arms answered 648/648 scoped requests correctly.
+The plain log took 52.934 seconds, the selective rule 54.715 and direct
+execution 55.811. Direct execution won on toolz. The selective rule failed
+its practical threshold. [Offline study](../experiments/dependency_memory/results/handoff_reuse_2026-11-18/REPORT.md)
+
+In the separate online pilot all 72 decisions matched deterministic lookup.
+The plain log supported 18 reuses in 36 decisions and the selective rule
+nine. One cut reproduces both scripted cuts. The next research question
+is whether finding an executable counterexample from an original issue
+changes an independently graded repair. [Online study](../experiments/dependency_memory/results/handoff_model_2026-11-18/REPORT.md)
+
 The [working agent-tool list](AGENT_TOOLS.md) now separates eight implemented
 capabilities from their delivery and evidence: three MCP interfaces and five
 additional CLI capabilities. [Local setup](AGENT_TOOLS_SETUP.md) is ordinary

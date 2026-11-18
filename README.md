@@ -36,6 +36,14 @@ Load the selected summary and its primary evidence before making a claim. The
 
 ## Current evidence
 
+[Codebase model draft 0.5](research/CODEBASE_MODEL.md) reports a frozen
+comparison of two command logs and targeted reruns. Across three held-out
+upstreams the plain log was fastest overall at 52.934 seconds, and direct
+execution won on toolz. An independent matcher reproduced every decision
+in a 72-call online pilot. [Offline evidence](experiments/dependency_memory/results/handoff_reuse_2026-11-18/REPORT.md)
+and [model evidence](experiments/dependency_memory/results/handoff_model_2026-11-18/REPORT.md)
+give the comparisons and their scope.
+
 The scientific checkpoint is November 8, 2026: C80, living draft v0.47. The local
 theory includes the exact four-bit chain optimum **9/32**, the full asymptotic
 rate curve, finite coding constructions and an exact restricted
