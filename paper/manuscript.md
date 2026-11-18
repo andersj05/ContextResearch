@@ -1778,8 +1778,12 @@ Against the optimal encoding that discards all overflow details, two true
 failures cost at most one extra bit. The price was zero on nine of the 24
 issue dictionaries and one on fifteen. For 1,000 tests the exact widths
 are 19 bits for zero or one guaranteed failure on overflow, 20 bits for
-two and 28 bits for three. This optimum permits any two true failures.
-The prefix replays below always select the first two. [C92]
+two and 28 bits for three. A ranked first-two list with an extra flag
+already establishes the one-bit upper bound. Requiring the first two IDs
+specifically has sharp message count \(1+n+\binom n2+\binom{n-1}2\).
+Against this optimal prefix code, freedom to pick any two failures saved
+one bit on eight dictionaries and tied on sixteen. The prefix replays
+below always select the first two. [C92]
 
 The objective changes the empirical answer. In 32 second-round repair patches
 from eight issues, an exact training-optimal one-bit message tied the flag

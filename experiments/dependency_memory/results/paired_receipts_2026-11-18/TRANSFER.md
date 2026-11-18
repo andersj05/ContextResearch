@@ -134,3 +134,9 @@ and the shared name dictionaries. The minimizing code is free to choose a
 different pair of failures. The earlier prefix tables keep their original
 choice and counts. [Proof, §5](../../../../research/PAIRED_RECEIPT_LIMITS_2026-11-18.md)
 and [per-dictionary arithmetic](witness-capacity.json).
+
+A ranked first-two prefix with a truncation flag already gives the
+one-extra-bit upper bound. Ranking its complete and truncated messages
+together gives its own exact minimum. At the 24 recorded sizes, allowing
+the encoder to pick any two failures saved one bit over that optimal
+first-two code on eight dictionaries. They tied on the other sixteen.

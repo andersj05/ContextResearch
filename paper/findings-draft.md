@@ -26,7 +26,10 @@ size of at least three. Split the IDs into two balanced groups. Any three
 failures put two in the same group, so those within-group pairs suffice.
 A classical graph bound shows that no smaller family of pairs will do.
 Nine of the 24 archived issue dictionaries needed zero extra bits and
-fifteen needed one. For 1,000 tests, guaranteeing one, two or three
+fifteen needed one. A rank for the first two failures plus a truncation
+flag already achieves the one-bit upper bound. Compared with an optimally
+packed first-two list, choosing any two saved one bit on eight dictionaries
+and tied on sixteen. For 1,000 tests, guaranteeing one, two or three
 failures costs exactly 19, 20 or 28 total bits respectively.
 [Exact widths](../experiments/dependency_memory/results/paired_receipts_2026-11-18/witness-capacity.json)
 

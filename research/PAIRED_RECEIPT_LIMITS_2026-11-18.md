@@ -308,9 +308,11 @@ standard pair rank implement this optimum without transmitting a codebook.
 [Definition of a Turán system](https://arxiv.org/html/2501.15457v2) and
 [Mantel's theorem, §2.1](https://yufeizhao.com/gtac/fa17/gtac17.pdf).
 
-The optimal two-witness code uses fewer than twice as many messages as the
-optimal sparse-or-overflow code. Indeed \(T(n,3,2)\le\binom n2<K\). The
-extra fixed-width cost is therefore always **zero or one bit**. It was
+The one-bit upper bound itself has a simple implementation for every \(k\).
+Rank the first \(\min(k,|F|)\) failures of the true failure set \(F\) and
+add one truncation flag. There are only \(K\) ranks. Equivalently
+\(T(n,k+1,k)\le\binom nk<K\). Thus the extra minimum fixed-width cost over
+complete-or-overflow is always **zero or one bit**. For \(k=2\) it was
 zero on nine and one on fifteen of the 24 archived issue dictionaries.
 Compared with two ordinary ID fields the optimum saved two bits on eight
 dictionaries, one on eleven and zero on five. These are costs of a
@@ -320,6 +322,19 @@ The prefix's empirical lookup totals describe the prefix only. Enumerating
 33,864 possible pair families for three through six tests and round-tripping
 all 2,040 vectors for three through ten tests verified the construction.
 [Machine-checked costs](../experiments/dependency_memory/results/paired_receipts_2026-11-18/witness-capacity.json)
+
+Prescribing the specific *first* \(k\) IDs gives another strong control.
+Its exact message count is \(K+\binom{n-1}{k}\). Every \(k\)-subset of
+the first \(n-1\) IDs occurs as a different required dense prefix by adding
+ID \(n\), and no other dense prefix is possible. A rank for each such
+prefix attains the count. At \(n=1{,}000,k=2\) this requires 999,002
+messages and also fits in 20 bits. Across the same 24 dictionary sizes
+the optimum for any two failures matched this optimal first-two code in
+16, and saved one bit in eight. The simple sparse rank with an explicit
+flag matched the any-pair optimum in fifteen. This isolates the possible
+payload value of choosing which failures to return. The original
+first-two completeness and lookup guarantees can be retained wherever
+the two sharp widths tie. [C92]
 
 ## Scope and prior work
 
