@@ -443,6 +443,14 @@ def main() -> int:
                           "scientific_results_checked": False, "checks": counts, "errors": errors}, indent=2))
         return bool(errors)
 
+    from experiments.dependency_memory.handoff_reuse.verification import verify as verify_handoff
+    try:
+        handoff = verify_handoff()
+        counts.update({"handoff_" + key: value for key, value in handoff.items() if key != "prior_audit"})
+        counts["handoff_prior_episodes"] = handoff["prior_audit"]["episodes"]
+    except (ValueError, OSError, KeyError, TypeError) as exc:
+        errors.append(f"Handoff evidence validation failed: {exc}")
+
     from experiments.dependency_memory.codebase_recovery_model.checks import verify_saved as verify_codebase_recovery
     try:
         checked_recovery = verify_codebase_recovery()

@@ -10,13 +10,15 @@ production or native-compaction gains. Missing answers remain missing.
 
 ## handoff-model
 
-**Model decisions after two bounded coding handoffs** — 2026-11-18 · prepared
+**Model decisions after two bounded coding handoffs** — 2026-11-18 · completed
 
-Frozen 72-identity matched comparison of cue timing and two retention policies with a real local recovery action.
+All 72 metered decisions across 18 matched scenarios were correct after recovery. The plain log supported 18 reuses and the selective rule nine. Exact-key matching reproduced all 72 actions.
 
-**Limits:** Eighteen authored decision scenarios. Exact-key recovery and model interpretation are separate from open-ended repair.
+**Limits:** Three upstreams, authored scenarios and scripted retention. Direct truncation to two rows reproduces every final notebook. Natural issue discovery and terminal repairs were unmeasured.
 
-Read first: [experiments/dependency_memory/handoff_reuse/ONLINE_PROTOCOL.md](../dependency_memory/handoff_reuse/ONLINE_PROTOCOL.md).
+Claims: [C85](../../paper/claims.csv).
+
+Read first: [experiments/dependency_memory/results/handoff_model_2026-11-18/REPORT.md](../dependency_memory/results/handoff_model_2026-11-18/REPORT.md).
 
 Implementation: [experiments/dependency_memory/handoff_reuse](../dependency_memory/handoff_reuse).
 

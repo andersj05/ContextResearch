@@ -13,7 +13,7 @@ The frozen rule took 54.715 seconds against 52.934 for the plain log and 55.811 
 
 **Limits:** Seven authored workload regimes on six real releases from three held-out repositories and a single local installation.
 
-Claims: [C84](../../paper/claims.csv).
+Claims: [C84, C86](../../paper/claims.csv).
 
 Read first: [experiments/dependency_memory/results/handoff_reuse_2026-11-18/REPORT.md](../dependency_memory/results/handoff_reuse_2026-11-18/REPORT.md).
 
