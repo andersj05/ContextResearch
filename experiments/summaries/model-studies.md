@@ -8,6 +8,22 @@ contracts remain authoritative. Summaries describe the dated study scope.
 Reported costs and counts are study-specific. These studies do not establish
 production or native-compaction gains. Missing answers remain missing.
 
+## handoff-model
+
+**Model decisions after two bounded coding handoffs** — 2026-11-18 · prepared
+
+Frozen 72-identity matched comparison of cue timing and two retention policies with a real local recovery action.
+
+**Limits:** Eighteen authored decision scenarios. Exact-key recovery and model interpretation are separate from open-ended repair.
+
+Read first: [experiments/dependency_memory/handoff_reuse/ONLINE_PROTOCOL.md](../dependency_memory/handoff_reuse/ONLINE_PROTOCOL.md).
+
+Implementation: [experiments/dependency_memory/handoff_reuse](../dependency_memory/handoff_reuse).
+
+Protocol: [experiments/dependency_memory/handoff_reuse/ONLINE_PROTOCOL.md](../dependency_memory/handoff_reuse/ONLINE_PROTOCOL.md).
+
+Saved results: [experiments/dependency_memory/results/handoff_model_2026-11-18](../dependency_memory/results/handoff_model_2026-11-18).
+
 ## native-tool-transfer
 
 **Optional source tools against an ordinary native tool baseline** — 2026-11-08 · closed-with-gaps

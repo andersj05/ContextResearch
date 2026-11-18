@@ -7,13 +7,15 @@ contracts remain authoritative. Summaries describe the dated study scope.
 
 ## handoff-reuse
 
-**Reusing exact execution evidence across coding handoffs** — 2026-11-18 · prepared
+**Reusing exact execution evidence across coding handoffs** — 2026-11-18 · offline-complete
 
-Prospective comparison of direct execution, an indexed plain command log and a frozen two-millisecond selective retention rule on three held-out repositories.
+The frozen rule took 54.715 seconds against 52.934 for the plain log and 55.811 for direct execution. All three arms answered 648/648 scoped commands correctly. The practical superiority gate failed.
 
-**Limits:** Authored handoffs, two real releases per repository and local process latency. No deployment-frequency estimate.
+**Limits:** Seven authored workload regimes on six real releases from three held-out repositories and a single local installation.
 
-Read first: [experiments/dependency_memory/handoff_reuse/PROTOCOL.md](../dependency_memory/handoff_reuse/PROTOCOL.md).
+Claims: [C84](../../paper/claims.csv).
+
+Read first: [experiments/dependency_memory/results/handoff_reuse_2026-11-18/REPORT.md](../dependency_memory/results/handoff_reuse_2026-11-18/REPORT.md).
 
 Implementation: [experiments/dependency_memory/handoff_reuse](../dependency_memory/handoff_reuse).
 

@@ -12,10 +12,11 @@ this catalog; see [scope and maintenance](README.md).
 
 ## Model studies
 
-[Read all 50 summaries](summaries/model-studies.md).
+[Read all 51 summaries](summaries/model-studies.md).
 
 | Study | Evidence date | Status |
 |---|---|---|
+| [Model decisions after two bounded coding handoffs](summaries/model-studies.md#handoff-model) | 2026-11-18 | prepared |
 | [Optional source tools against an ordinary native tool baseline](summaries/model-studies.md#native-tool-transfer) | 2026-11-08 | closed-with-gaps |
 | [Fresh comparison of complete roots with selected support](summaries/model-studies.md#decision-tools-fresh) | 2026-11-07 | completed |
 | [Fine source views and repair-evidence controller on fresh tasks](summaries/model-studies.md#context-controller-v2-fresh) | 2026-11-06 | closed-with-gaps |
@@ -104,7 +105,7 @@ this catalog; see [scope and maintenance](README.md).
 
 | Study | Evidence date | Status |
 |---|---|---|
-| [Reusing exact execution evidence across coding handoffs](summaries/offline-diagnostics.md#handoff-reuse) | 2026-11-18 | prepared |
+| [Reusing exact execution evidence across coding handoffs](summaries/offline-diagnostics.md#handoff-reuse) | 2026-11-18 | offline-complete |
 | [Exact inspection policies on small codebases](summaries/offline-diagnostics.md#codebase-policy) | 2026-11-06 | offline-complete |
 | [Unused literal constants: offline context refinement](summaries/offline-diagnostics.md#literal-context-refinement) | 2026-10-23 | completed |
 | [Complete inspectable results and model-access audit](summaries/offline-diagnostics.md#inspectable-complete-review) | 2026-10-19 | offline-complete |
