@@ -20,6 +20,16 @@ runs. For 1,000 tests, two 10-bit slots allow about one million messages.
 Distinguishing the necessary failure sets for a third guarantee would
 require over 166 million. [Proof](../research/PAIRED_RECEIPT_LIMITS_2026-11-18.md)
 
+If the two reported failures can be any pair, the minimum price over a code
+that discards all overflow details is **at most one bit**, for any suite
+size of at least three. Split the IDs into two balanced groups. Any three
+failures put two in the same group, so those within-group pairs suffice.
+A classical graph bound shows that no smaller family of pairs will do.
+Nine of the 24 archived issue dictionaries needed zero extra bits and
+fifteen needed one. For 1,000 tests, guaranteeing one, two or three
+failures costs exactly 19, 20 or 28 total bits respectively.
+[Exact widths](../experiments/dependency_memory/results/paired_receipts_2026-11-18/witness-capacity.json)
+
 Against an ordinary first-two prefix, both methods retained 9/9, 7/37 and
 4/5 failures. Encoding completeness added 1,329, zero and 223 known verdicts
 in the three cohorts after giving the plain prefix every inference its

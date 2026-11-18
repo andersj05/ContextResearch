@@ -19,6 +19,7 @@ python -m experiments.dependency_memory.paired_receipts.transfer check
 python -m experiments.dependency_memory.paired_receipts.reference_replay check
 python -m experiments.dependency_memory.paired_receipts.truncation check
 python -m experiments.dependency_memory.paired_receipts.prefix_inference check
+python -m experiments.dependency_memory.paired_receipts.witness_capacity check
 python -m unittest experiments.dependency_memory.paired_receipts.test_receipts -v
 ```
 
@@ -31,3 +32,7 @@ document the first comparison. The [cross-repository transfer](TRANSFER_PROTOCOL
 [pre-fix comparison](BASELINE_PROTOCOL.md), [failure-prefix contract](TRUNCATION.md)
 and [stronger decoder](PREFIX_DECODING.md) record the information available
 when each follow-up was fixed.
+
+The final [capacity calculation](../results/paired_receipts_2026-11-18/witness-capacity.json)
+uses only dictionary sizes. It tests the exact minimum count of messages for
+two guaranteed failures against all witness families through six tests.

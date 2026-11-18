@@ -13,13 +13,13 @@ earlier bounds without changing the earlier certificates.
 
 **What bounded handoffs can guarantee about a test run** — 2026-11-18 · offline-complete
 
-Proves the priced pair optimum, the best one-bit partial certifier and a sharp worst-case guarantee for failure IDs. Two ID fields can also encode either of two public radius-two reference neighborhoods in a separate code.
+Proves the priced pair optimum, the best one-bit partial certifier, and the exact minimum message count for preserving failing IDs on overflow. The two-failure guarantee costs at most one bit over the minimum sparse-or-overflow code.
 
 **Limits:** Universally correct fixed-size messages for an immutable run, public dictionaries, specific acquisition and side-information contracts. Finite proofs and exhaustive checks. External review and priority remain open.
 
-Claims: [C87, C88, C90](../../paper/claims.csv).
+Claims: [C87, C88, C90, C92](../../paper/claims.csv).
 
-Read first: [research/PAIRED_RECEIPT_LIMITS_2026-11-18.md](../../research/PAIRED_RECEIPT_LIMITS_2026-11-18.md); [experiments/dependency_memory/paired_receipts/README.md](../dependency_memory/paired_receipts/README.md).
+Read first: [research/PAIRED_RECEIPT_LIMITS_2026-11-18.md](../../research/PAIRED_RECEIPT_LIMITS_2026-11-18.md); [experiments/dependency_memory/paired_receipts/README.md](../dependency_memory/paired_receipts/README.md); [experiments/dependency_memory/results/paired_receipts_2026-11-18/witness-capacity.json](../dependency_memory/results/paired_receipts_2026-11-18/witness-capacity.json).
 
 Implementation: [experiments/dependency_memory/paired_receipts](../dependency_memory/paired_receipts).
 

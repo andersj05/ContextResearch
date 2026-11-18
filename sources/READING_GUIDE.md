@@ -579,3 +579,10 @@ records these scopes and requires binding the installed client before launch.
   rank of a fixed-weight set supplies the sparse-list coding precedent.
   The paper is cited for enumeration, with a separate elementary counting
   argument for the present overflow requirement. [Original article](https://isl.stanford.edu/~cover/papers/transIT/0073cove.pdf)
+- Liu and Pikhurko (2025), v2 abstract and opening of Section 1. A family
+  of small sets contained in every larger set defines the finite Turán
+  parameter used in the overflow reduction. We reviewed the definition
+  and complement identity. [Authors' paper](https://arxiv.org/html/2501.15457v2)
+- Zhao's Fall 2017 MIT course, Lecture 2 notes by Chen, §2.1. Reviewed
+  Mantel's finite bound, the degree-sum proof and the extremal balanced
+  bipartite graph used for two failing IDs. [Course notes](https://yufeizhao.com/gtac/fa17/gtac17.pdf)

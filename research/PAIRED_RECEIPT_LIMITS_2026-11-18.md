@@ -8,7 +8,10 @@ report every verdict on runs with up to two failures and still identify two
 true failures on every larger run.** Field order carries the completeness
 signal. At the sizes of all 24 issue dictionaries studied here, no encoder
 with the same bit budget can guarantee a third failing ID while retaining
-the sparse-run guarantee. Section 4 gives the counting proof. [C90]
+the sparse-run guarantee. The minimum width for the two-failure guarantee
+costs at most one bit more than the best code that discards everything on
+overflow. Nine of the 24 dictionaries require zero extra bits. Sections 4
+and 5 give the proofs and the exact price of a third guarantee. [C90, C92]
 
 The distinction mattered in archived grades. A one-bit answer covered 96.17%
 of eligible test queries in one cohort, including zero of its nine failures.
@@ -256,6 +259,67 @@ The partial-list code uses descending words for failing IDs and can also
 reserve a repeated word for a single exact pre-fix match. Each decoder
 requires its specified public interpretation and, where used, the measured
 pre-fix mask. [C90]
+
+## 5. The exact price of keeping real failures on overflow
+
+Let \(n\ge k+1\), \(K=\sum_{j=0}^k\binom nj\), and require \(r\) named
+true failures on *every* denser run, where \(1\le r\le k+1\). The message
+can use any representation. In particular, the encoder may choose useful
+IDs other than the first failures in dictionary order.
+
+**Theorem 4.** The minimum number of distinct messages is
+\(K+T(n,k+1,r)\), where \(T(n,s,r)\) is the minimum number of \(r\)-subsets
+such that each \(s\)-subset contains at least one. This is the classical
+Turán-system parameter. At the boundary \(r=s\) it equals \(\binom ns\).
+The minimum width is the ceiling of the base-two logarithm of the message
+count. [C92]
+
+**Proof.** The sparse vectors consume \(K\) messages that no dense source
+can use. From every message used on dense sources select any \(r\) failures
+the decoder guarantees. Those IDs must occur in all sources producing that
+message. Applied to every source with exactly \(k+1\) failures, the selected
+sets form a Turán system. Conversely, publish a smallest such family and
+its order. Every dense failure set contains a \((k+1)\)-set, hence a family
+member. Sending its index certifies its \(r\) failure IDs. Separate labels
+for the \(K\) sparse sources complete the code. \(\square\)
+
+**Exact costs at \(k=2\).** With \(K=1+n+\binom n2\), the possible
+guarantees have the following sharp costs. The case of a single guaranteed
+ID uses a set of \(n-2\) named tests. Its complement can contain no triple.
+
+| Failures guaranteed when at least three fail | Minimum messages | At 1,000 tests | Minimum bits |
+|---:|---|---:|---:|
+| 0 | \(K+1\) | 500,502 | 19 |
+| 1 | \(K+n-2\) | 501,499 | 19 |
+| 2 | \(1+n^2-\lfloor n^2/4\rfloor\) | 750,001 | 20 |
+| 3 | \(K+\binom n3\) | 166,667,501 | 28 |
+
+For two guarantees, take any family of pairs covering every triple. The
+graph formed by the pairs *outside* the family contains no triangle.
+Mantel's theorem bounds its edges by \(\lfloor n^2/4\rfloor\). To see the
+bound, let \(e\) be its number of edges. For an adjacent pair \(u,v\),
+\(d(u)+d(v)\le n\) because the endpoints have no common neighbor. Summing
+over edges and applying Cauchy–Schwarz gives
+\(4e^2\le n\sum_v d(v)^2\le n^2e\). A complete bipartite graph with parts
+as nearly equal as possible attains the bound. Thus the optimal family
+consists of all pairs *within* a part. Any three failures include two in
+the same part. A public split at the midpoint of the dictionary and a
+standard pair rank implement this optimum without transmitting a codebook.
+[Definition of a Turán system](https://arxiv.org/html/2501.15457v2) and
+[Mantel's theorem, §2.1](https://yufeizhao.com/gtac/fa17/gtac17.pdf).
+
+The optimal two-witness code uses fewer than twice as many messages as the
+optimal sparse-or-overflow code. Indeed \(T(n,3,2)\le\binom n2<K\). The
+extra fixed-width cost is therefore always **zero or one bit**. It was
+zero on nine and one on fifteen of the 24 archived issue dictionaries.
+Compared with two ordinary ID fields the optimum saved two bits on eight
+dictionaries, one on eleven and zero on five. These are costs of a
+worst-case guarantee, independent of how often any particular test fails.
+The balanced split can return different two IDs from the prefix decoder.
+The prefix's empirical lookup totals describe the prefix only. Enumerating
+33,864 possible pair families for three through six tests and round-tripping
+all 2,040 vectors for three through ten tests verified the construction.
+[Machine-checked costs](../experiments/dependency_memory/results/paired_receipts_2026-11-18/witness-capacity.json)
 
 ## Scope and prior work
 

@@ -120,3 +120,17 @@ answers. Direct enumeration of 4,188 small message preimages confirmed
 that the strengthened decoder returned every logically implied individual
 verdict. All graded comparisons returned zero wrong verdicts.
 [Decoder contract](../../paired_receipts/PREFIX_DECODING.md) and [counts](prefix-inference.json).
+
+## Minimum payload if any two true failures suffice
+
+The optimum can be calculated from each public dictionary size alone.
+Among all fixed-width encodings that recover every run with at most two
+failures, the extra payload to retain two true failing IDs on every denser
+run was **zero bits on nine of 24 issue dictionaries and one bit on fifteen**.
+This charges each against its own minimum-width sparse-or-overflow code.
+The sharp widths were 17–20 bits on the November 16 dictionaries, 20–21 on
+November 7 and 18–26 on November 8. Those budgets exclude run validation
+and the shared name dictionaries. The minimizing code is free to choose a
+different pair of failures. The earlier prefix tables keep their original
+choice and counts. [Proof, §5](../../../../research/PAIRED_RECEIPT_LIMITS_2026-11-18.md)
+and [per-dictionary arithmetic](witness-capacity.json).

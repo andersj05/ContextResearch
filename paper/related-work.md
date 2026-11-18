@@ -194,3 +194,11 @@ outside the fully decodable sparse family. Its finite lower bound counts
 distinct required failure sets. No priority or theorem-transfer claim is
 made for using field order to encode a flag.
 [Proof and assumptions](../research/PAIRED_RECEIPT_LIMITS_2026-11-18.md)
+
+Requiring a fixed number of true failing IDs outside the sparse family
+reduces the minimum number of additional messages to a Turán system. Liu
+and Pikhurko define this finite parameter and its complementary extremal
+hypergraph [@liupikhurko2025turan]. The two-failure formula applies
+Mantel's classical triangle bound and its balanced bipartite construction
+[@zhao2017mantel]. The reduction specifies which established extremal
+problem a universally safe handoff has to solve.

@@ -1765,6 +1765,22 @@ distinct message to identify all its members. This bound was strict for
 complete-list code is classical enumerative encoding [@cover1973enumerative].
 [C88, C90] [Proof and decoding example](../research/PAIRED_RECEIPT_LIMITS_2026-11-18.md)
 
+Allowing the encoder to choose which two failures to report yields an exact
+optimum. Each possible triple of failing IDs must contain a pair the
+receiver can name. The complement of the allowed pairs is therefore a
+triangle-free graph. Mantel's theorem gives the minimum message count
+\(1+n^2-\lfloor n^2/4\rfloor\). Divide the ordered dictionary into two
+balanced parts and name a failing pair within one part. This always works
+when at least three tests fail. In general the extra message count for
+\(r\) witnesses after overflow is the classical Turán-system parameter
+\(T(n,k+1,r)\) [@liupikhurko2025turan; @zhao2017mantel].
+Against the optimal encoding that discards all overflow details, two true
+failures cost at most one extra bit. The price was zero on nine of the 24
+issue dictionaries and one on fifteen. For 1,000 tests the exact widths
+are 19 bits for zero or one guaranteed failure on overflow, 20 bits for
+two and 28 bits for three. This optimum permits any two true failures.
+The prefix replays below always select the first two. [C92]
+
 The objective changes the empirical answer. In 32 second-round repair patches
 from eight issues, an exact training-optimal one-bit message tied the flag
 for the tests that always passed in training. Both answered 22,789 of 23,696

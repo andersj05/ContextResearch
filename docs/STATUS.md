@@ -5,7 +5,9 @@ at most two failures and still identify two true failures on every overflow.
 The counting bound is sharp for every issue dictionary studied. Across three
 archived cohorts an ordinary prefix kept the same failing IDs. Encoding
 completeness in the field order added 1,329, zero and 223 certified verdicts
-over the strongest prefix decoder at the same width. The reference-mask
+over the strongest prefix decoder at the same width. Allowing any two failing IDs costs at most one bit over
+the minimum code that discards all overflow detail. Nine of the 24 issue
+dictionaries needed zero extra bits and fifteen needed one. The reference-mask
 extension added zero complete recoveries on its separate 25-patch transfer.
 [Proof](../research/PAIRED_RECEIPT_LIMITS_2026-11-18.md) and [transfer comparisons](../experiments/dependency_memory/results/paired_receipts_2026-11-18/TRANSFER.md).
 
