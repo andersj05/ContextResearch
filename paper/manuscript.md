@@ -6,6 +6,16 @@ Working draft — November 18, 2026. Authorship and venue are not set. For a sho
 
 Long-running language-model agents must preserve information whose relevance may only become clear later. We study a finite model that separates memory capacity from the timing of task information. In a four-bit example, exhaustive computation gives optimal two-bit-then-one-bit chain error 9/32, while the isolated later bottleneck achieves 1/4. Three initial bits are necessary and sufficient to attain that later optimum. A locally audited independent-block extension gives a uniform positive error gap. Joint coding achieves two-block error 283/1024. Complementary completion and exact polynomial comparisons characterize the unrestricted asymptotic curve at every parent rate in this model. An exhaustive decoder certificate places the limiting error at two bits per block between 0.2618989799 and 0.2618989801; approaching the child optimum requires about 2.5488 bits per block, compared with three for exact finite attainment. A deterministic polynomial code family converges to the rate-two optimum, while small-code losses and conservative input-size bounds leave useful finite convergence open. Separately, an exact atomic-record reference shows that cheap recovery can dominate early inspection, and that improved retention need not lower completion cost. Initial Luna diagnostics motivated a fixed 1,536-request study of record retention under known future refresh rules. Of 1,533 valid responses, 1,422 attain the exact reference. In the 128 primary matched comparisons, prospective guidance yields 118 optimal selections versus 114 with generic guidance; mean normalized regret benefit is 0.02090, with descriptive 95% block-bootstrap interval [-0.02031, 0.06055]. This does not establish an improvement. The study measures isolated retention potential with an optimal later selector, not native compaction or full-agent performance. Mathematical novelty remains unresolved.
 
+For a handoff after a test run, the minimum fixed-width cost of retaining
+two true failing test identities on every overflow, while reconstructing
+every run with at most two failures, is at most one bit above the optimum
+that discards all overflow details. Reducing the problem to a classical
+extremal graph bound gives the exact minimum. Nine of 24 archived issue
+dictionaries required zero extra bits and fifteen required one. In a
+separate round-split replay a learned single bit answered 96.17% of queries
+and missed every failing verdict. These comparisons assume a shared test
+dictionary and concern later access to a previously measured run.
+
 ## 1. Introduction
 
 An agent's transcript grows with its activity, but the amount of information needed for its next decisions need not grow at the same rate. A long sequence of completed independent subtasks may leave only a small number of unresolved facts. Conversely, a short history can contain many values that a later instruction may distinguish. The relevant resource is therefore not transcript length alone, but the information required to support possible continuations.

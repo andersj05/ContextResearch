@@ -117,3 +117,6 @@ all 65,536 one-bit maps on four binary checks at four other laws, and 4,080
 small round trips of sparse receipts. These are finite configurations.
 [Exact results](verification.json), [compact grade inputs](grade-inputs.json),
 [protocol](../../paired_receipts/PROTOCOL.md) and [sparse follow-up](../../paired_receipts/SPARSE_PROTOCOL.md).
+
+The [verification record](VALIDATION.md) covers the final proofs, the
+independent replay from committed Git objects and the full repository checks.
