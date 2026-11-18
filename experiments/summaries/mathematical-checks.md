@@ -9,6 +9,24 @@ These are local derivations and finite computational checks, not model trials.
 External proof and priority review remain open. Later constructions can improve
 earlier bounds without changing the earlier certificates.
 
+## paired-receipt-theory
+
+**What bounded handoffs can guarantee about a test run** — 2026-11-18 · offline-complete
+
+Proves the priced pair optimum, the best one-bit partial certifier and a sharp worst-case guarantee for failure IDs. Two ID fields can also encode either of two public radius-two reference neighborhoods in a separate code.
+
+**Limits:** Universally correct fixed-size messages for an immutable run, public dictionaries, specific acquisition and side-information contracts. Finite proofs and exhaustive checks. External review and priority remain open.
+
+Claims: [C87, C88, C90](../../paper/claims.csv).
+
+Read first: [research/PAIRED_RECEIPT_LIMITS_2026-11-18.md](../../research/PAIRED_RECEIPT_LIMITS_2026-11-18.md); [experiments/dependency_memory/paired_receipts/README.md](../dependency_memory/paired_receipts/README.md).
+
+Implementation: [experiments/dependency_memory/paired_receipts](../dependency_memory/paired_receipts).
+
+Protocol: [experiments/dependency_memory/paired_receipts/PROTOCOL.md](../dependency_memory/paired_receipts/PROTOCOL.md); [experiments/dependency_memory/paired_receipts/SPARSE_PROTOCOL.md](../dependency_memory/paired_receipts/SPARSE_PROTOCOL.md); [experiments/dependency_memory/paired_receipts/TRANSFER_PROTOCOL.md](../dependency_memory/paired_receipts/TRANSFER_PROTOCOL.md); [experiments/dependency_memory/paired_receipts/BASELINE_PROTOCOL.md](../dependency_memory/paired_receipts/BASELINE_PROTOCOL.md); [experiments/dependency_memory/paired_receipts/TRUNCATION.md](../dependency_memory/paired_receipts/TRUNCATION.md); [experiments/dependency_memory/paired_receipts/PREFIX_DECODING.md](../dependency_memory/paired_receipts/PREFIX_DECODING.md).
+
+Saved results: [experiments/dependency_memory/results/paired_receipts_2026-11-18](../dependency_memory/results/paired_receipts_2026-11-18).
+
 ## codebase-recovery-model
 
 **Exact cost of incomplete evidence probing with reliable recovery** — 2026-11-14 · offline-complete

@@ -5,6 +5,24 @@
 Generated from [registry.csv](../registry.csv); original reports and frozen
 contracts remain authoritative. Summaries describe the dated study scope.
 
+## paired-receipt-grade-replay
+
+**How many recorded test results survive a short receipt?** — 2026-11-18 · offline-complete
+
+A broad one-bit record answered 22,789 of 23,696 queries and missed all nine failures. Across 32, 32 and 25 archived patches, both two-ID prefixes retained 9/9, 7/37 and 4/5 failures. Signaling completeness added 1,329, zero and 223 exact verdicts over the strongest plain prefix at the same width.
+
+**Limits:** The complete-vector rule was frozen before transfer. Pre-fix and partial-list follow-ups have different exposure. The prefix comparison was post hoc. Shared dictionary, previously paid grades and simulated queries. Repair changes and elapsed-time savings unmeasured.
+
+Claims: [C89, C91](../../paper/claims.csv).
+
+Read first: [experiments/dependency_memory/results/paired_receipts_2026-11-18/REPORT.md](../dependency_memory/results/paired_receipts_2026-11-18/REPORT.md); [experiments/dependency_memory/results/paired_receipts_2026-11-18/TRANSFER.md](../dependency_memory/results/paired_receipts_2026-11-18/TRANSFER.md).
+
+Implementation: [experiments/dependency_memory/paired_receipts](../dependency_memory/paired_receipts).
+
+Protocol: [experiments/dependency_memory/paired_receipts/PROTOCOL.md](../dependency_memory/paired_receipts/PROTOCOL.md); [experiments/dependency_memory/paired_receipts/SPARSE_PROTOCOL.md](../dependency_memory/paired_receipts/SPARSE_PROTOCOL.md); [experiments/dependency_memory/paired_receipts/TRANSFER_PROTOCOL.md](../dependency_memory/paired_receipts/TRANSFER_PROTOCOL.md); [experiments/dependency_memory/paired_receipts/BASELINE_PROTOCOL.md](../dependency_memory/paired_receipts/BASELINE_PROTOCOL.md); [experiments/dependency_memory/paired_receipts/TRUNCATION.md](../dependency_memory/paired_receipts/TRUNCATION.md); [experiments/dependency_memory/paired_receipts/PREFIX_DECODING.md](../dependency_memory/paired_receipts/PREFIX_DECODING.md).
+
+Saved results: [experiments/dependency_memory/results/paired_receipts_2026-11-18](../dependency_memory/results/paired_receipts_2026-11-18).
+
 ## handoff-reuse
 
 **Reusing exact execution evidence across coding handoffs** — 2026-11-18 · offline-complete

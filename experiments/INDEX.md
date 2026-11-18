@@ -70,10 +70,11 @@ this catalog; see [scope and maintenance](README.md).
 
 ## Mathematical checks and coding constructions
 
-[Read all 24 summaries](summaries/mathematical-checks.md).
+[Read all 25 summaries](summaries/mathematical-checks.md).
 
 | Study | Evidence date | Status |
 |---|---|---|
+| [What bounded handoffs can guarantee about a test run](summaries/mathematical-checks.md#paired-receipt-theory) | 2026-11-18 | offline-complete |
 | [Exact cost of incomplete evidence probing with reliable recovery](summaries/mathematical-checks.md#codebase-recovery-model) | 2026-11-14 | offline-complete |
 | [Finite semantics for a general codebase graph model](summaries/mathematical-checks.md#codebase-graph-model) | 2026-11-14 | offline-complete |
 | [Conservative exact paired-test completion bound](summaries/mathematical-checks.md#rollback-missingness-bound) | 2026-10-09 | offline-complete |
@@ -101,10 +102,11 @@ this catalog; see [scope and maintenance](README.md).
 
 ## Offline diagnostics and evidence replays
 
-[Read all 22 summaries](summaries/offline-diagnostics.md).
+[Read all 23 summaries](summaries/offline-diagnostics.md).
 
 | Study | Evidence date | Status |
 |---|---|---|
+| [How many recorded test results survive a short receipt?](summaries/offline-diagnostics.md#paired-receipt-grade-replay) | 2026-11-18 | offline-complete |
 | [Reusing exact execution evidence across coding handoffs](summaries/offline-diagnostics.md#handoff-reuse) | 2026-11-18 | offline-complete |
 | [Exact inspection policies on small codebases](summaries/offline-diagnostics.md#codebase-policy) | 2026-11-06 | offline-complete |
 | [Unused literal constants: offline context refinement](summaries/offline-diagnostics.md#literal-context-refinement) | 2026-10-23 | completed |
