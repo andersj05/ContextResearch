@@ -443,6 +443,13 @@ def main() -> int:
                           "scientific_results_checked": False, "checks": counts, "errors": errors}, indent=2))
         return bool(errors)
 
+    from experiments.dependency_memory.codebase_recovery_model.checks import verify_saved as verify_codebase_recovery
+    try:
+        checked_recovery = verify_codebase_recovery()
+        counts.update({"codebase_recovery_" + key: value for key, value in checked_recovery.items()})
+    except (ValueError, OSError, KeyError, TypeError) as exc:
+        errors.append(f"Codebase recovery evidence validation failed: {exc}")
+
     rollback_e0_path = ROOT / "experiments/dependency_memory/results/rollback_e0_2026-10-08"
     if (rollback_e0_path / "summary.json").is_file():
         from verify_rollback_e0 import verify as verify_rollback_e0

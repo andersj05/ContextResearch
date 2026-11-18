@@ -1,5 +1,47 @@
 # Focused reading guide
 
+Draft 0.4: the [recovery source review](CODEBASE_RECOVERY_SOURCES_2026-11-14.md)
+adds the classical series-testing cost/order precedent and close code-navigation
+systems: LocAgent, CodexGraph, GraphCoder and CodePlan, plus CPGs, demand analysis
+and an abstract-level information-state connection. Every review is bounded;
+no benchmark was replicated. Keys: catay2008sequential, chen2025locagent,
+liu2025codexgraph, liu2024graphcoder, bairi2023codeplan, yamaguchi2014cpg,
+horwitz1995demand, subramanian2022information. The exact recovery formula is an
+elementary specialization under supplied assumptions, not a novelty claim.
+
+November 14 central-model iteration: the
+[relational source addendum](CODEBASE_RELATIONAL_MODEL_SOURCES_2026-11-14.md)
+records bounded primary readings of Green, Karvounarakis and Tannen on query
+provenance and Libkin on incomplete-information answers. It also binds attrs
+and TOMLKit source inspections to historical commits and verified archive
+hashes. Keys: green2007provenance, libkin2014certain. The
+[central model](../research/CODEBASE_MODEL.md) and
+[walkthroughs](../research/CODEBASE_MODEL_WALKTHROUGHS.md) distinguish established
+ingredients, authored finite checks and unperformed extractor/agent evaluations.
+
+November 14 graph/navigation iteration: the [source addendum](CODEBASE_GRAPH_SOURCES_2026-11-14.md)
+records bounded readings of Joern CPG specification 1.1, CodeQL's Python
+control-flow guide, RepoGraph's construction/agent interface and Aider's map
+guide, with pinned CodeGraph and Jinja source reads. The
+[graph specification](../research/CODEBASE_GRAPH_CONTRACT_2026-11-14.md) supplies
+authored illustrations; the [navigation audit](../research/CODEBASE_NAVIGATION_MODEL_AUDIT_2026-11-14.md)
+connects relationships to agent questions. No extractor was executed or
+certified, and no benchmark replicated. Keys: joern-cpg-spec11,
+codeql-python-control-flow, ouyang2025repograph, aider-repomap2026,
+codegraph-f72c9d2. The source note bounds each review.
+
+November 13 codebase-model foundation: the [bounded source review](CODEBASE_MODEL_SOURCES_2026-11-13.md)
+records decision-tree and certificate definitions (Buhrman and de Wolf), the
+local-computation model (Rubinfeld et al.), external-memory accounting (Vitter),
+the authors' abstract-interpretation summary (Cousot and Cousot), and the IFDS
+abstract (Reps et al.). It also maps inspected CodeGraph ranges at commit
+`f72c9d2efb14454ff4f9fd7b8460abd82f19a287` to the proposed
+[foundation](../research/CODEBASE_EVIDENCE_MODEL_2026-11-13.md). Review scopes,
+upstream blob IDs and unverified transfers are explicit. Keys:
+buhrman2002decisiontrees, rubinfeld2011local, vitter2006external,
+cousot1977abstract, reps1995reachability, codegraph-f72c9d2. These are bounded
+readings, not full proof audits or an upgrade of inherited archive reviews.
+
 November 8 blocking-transport follow-up: read the MCP 2025-11-25 stdio transport,
 initialization/version-negotiation and tool discovery/call sections
 [@mcp-stdio-spec2025; @mcp-lifecycle-spec2025; @mcp-tools-spec2025]. Inspect the

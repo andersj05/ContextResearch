@@ -1,6 +1,53 @@
 # Before an agent forgets: inspect, retain, or recover?
 
-Living findings draft v0.47 — November 8, 2026. This is a short research summary, not a submission-ready paper. The [manuscript](manuscript.md) is the main paper entry point; the [claim register](claims.csv) links substantive statements to their evidence.
+Living findings draft v0.50 — November 14, 2026. This is a short research summary, not a submission-ready paper. The [manuscript](manuscript.md) is the main paper entry point; the [claim register](claims.csv) links substantive statements to their evidence.
+
+## When incomplete evidence probing is worth its cost
+
+[Codebase model draft 0.4](../research/CODEBASE_MODEL.md) specifies a known
+all-required parity task, independent exact-or-erased probes and fixed-price
+reliable complete recovery. Its exact optimum is `min(F, b + G + (1-P)F)`.
+The classical order sorts probe cost divided by failure probability; probing
+helps precisely when `b + G < PF`. In one authored example, cost falls from
+12 to 11.08; at recovery price 6, bypassing probes is optimal. [C83]
+
+Rational checks cover 1,554 parameter vectors, 9,324 recovery/setup cases,
+97,434 permutation costs, 336 full-world decision problems and 64 concrete
+payload/mask executions. Twelve focused tests include correlation, silent
+wrong evidence and individual recovery. These are synthetic mathematical
+objects. Known requirements, independent detectable erasures, ideal decoding
+and fixed recovery cost are assumptions, not measured repository properties.
+The [source review](../sources/CODEBASE_RECOVERY_SOURCES_2026-11-14.md) attributes
+sequential testing and expands the code-navigation comparison. No new ordering
+principle, extractor calibration or practical-agent gain is claimed. [C83]
+
+## A common model for relationships and navigation tools
+
+The [retained model draft 0.3](../research/CODEBASE_MODEL_DRAFT_0_3_2026-11-14.md) specifies versioned
+typed relations, assertion evidence, compatible graph views, agent observations
+and costs. It derives concrete tool contracts and three source-grounded
+navigation questions plus a local countercase. Elementary written arguments
+cover incidence reconstruction, monotone positive queries and path lifting.
+The finite reference core passes 15 focused tests, with exhaustive authored
+checks over 30 incidence cases, 256 relation triples, 768 query bounds, 2,304
+independent assignment comparisons and 32,768 lifting configurations. [C82]
+
+These counts describe deterministic finite objects, not independent trials.
+Established relational, provenance and incomplete-information ideas supply
+the foundations; no novelty, general extractor soundness or practical speedup
+is claimed. The [review](../research/CODEBASE_MODEL_REVIEW_2026-11-14.md) records
+unsupported features and separates source examples from runtime evidence.
+The work adds no model calls and does not upgrade C81's proof status. [C82]
+
+## A foundation for codebase evidence acquisition
+
+The [version 0.1 model](../research/CODEBASE_EVIDENCE_MODEL_2026-11-13.md) separates
+program semantics, extracted graphs, permitted observations, memory and costs.
+Its elementary written proofs cover sufficient decisions, certificate discovery,
+adaptive routing, ideal tool simulation and restart ranking under a stipulated
+task law. It consolidates established ideas and the earlier finite models;
+independent proof review, imperfect-graph extensions and real-code validation
+remain open. This mathematical draft adds no empirical tool-benefit result. [C81]
 
 ## Optional availability produces no observed helper use
 

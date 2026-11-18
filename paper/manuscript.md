@@ -1,6 +1,6 @@
 # Repeated Context Compression with Delayed Task Dependencies
 
-Working draft — October 2, 2026. Authorship and venue are not set. For a short overview, read the [living findings draft](findings-draft.md). This manuscript reports an exact finite-chain optimum, scaling bounds, a joint-coding extension with an exact parametric unrestricted asymptotic curve and a tightly certified rate-two error, a two-class query-prior and timing extension, implemented polynomial hard-cap entropy codes with coordinated tied answers and finite bounds, a deterministic polynomial family reaching the rate-two limit with slow finite convergence, loss-weighted finite overflow bounds and public allocation search, exact-priced larger-group codes with explicit resource tradeoffs, an exact restricted recovery reference, two small Luna development tranches, a completed 1,536-request matched retention study, an exploratory historical workflow replay, 141 GPT-6 Luna medium calls in a controlled memory-writing study, a 72-call annotated-schema transfer test, a 126-call prospective new-schema test, a cross-record stress test with one permanent transport gap and a separately frozen continuation, a post-hoc offline decoder-compatibility correction, two workflow development comparisons, and a retrospective retained-evidence audit. External mathematical review, novelty assessment, realistic production-workflow evaluation and production benefit remain open.
+Working draft — November 14, 2026. Authorship and venue are not set. For a short overview, read the [living findings draft](findings-draft.md). This manuscript reports an exact finite-chain optimum, scaling bounds, a joint-coding extension with an exact parametric unrestricted asymptotic curve and a tightly certified rate-two error, a two-class query-prior and timing extension, implemented polynomial hard-cap entropy codes with coordinated tied answers and finite bounds, a deterministic polynomial family reaching the rate-two limit with slow finite convergence, loss-weighted finite overflow bounds and public allocation search, exact-priced larger-group codes with explicit resource tradeoffs, an exact restricted recovery reference, two small Luna development tranches, a completed 1,536-request matched retention study, an exploratory historical workflow replay, 141 GPT-6 Luna medium calls in a controlled memory-writing study, a 72-call annotated-schema transfer test, a 126-call prospective new-schema test, a cross-record stress test with one permanent transport gap and a separately frozen continuation, a post-hoc offline decoder-compatibility correction, two workflow development comparisons, and a retrospective retained-evidence audit. External mathematical review, novelty assessment, realistic production-workflow evaluation and production benefit remain open.
 
 ## Abstract
 
@@ -1650,6 +1650,56 @@ model adoption or repair utility. See the
 [frozen protocol](../experiments/dependency_memory/native_tool_transfer/PROTOCOL.md)
 and [closure](../experiments/dependency_memory/results/native_tool_transfer_2026-11-08/closure.json).
 [C80]
+
+### 8.31 Incomplete evidence with reliable complete recovery
+
+The [codebase model draft 0.4](../research/CODEBASE_MODEL.md) supplies a separate,
+restricted inspection result. There are n known required binary payloads, all
+assignments are admissible, and the terminal task is their parity. A cheap
+probe i costs c_i and returns the exact payload with probability p_i or an
+explicit erasure. Availability is independent across items and independent
+of payload values. Complete recovery costs F at any history and returns all
+payloads exactly. Opening the cheap interface costs b; direct recovery avoids
+that charge. Costs are synthetic scalar units, and the policy has ideal
+reasoning and complete retained observations. [C83]
+
+With P equal to the product of the p_i and
+G(pi) equal to the sum over j of c_pi(j) times the product of earlier success
+probabilities, the exact minimum worst-case-over-payload expected cost is
+`min(F, b + G(pi*) + (1-P)*F)`. Here pi* sorts c_i/(1-p_i) in increasing order,
+placing p_i=1 last. The ordering and prefix-weighted testing cost are classical
+series-system results [@catay2008sequential]. The complete-recovery term and
+initial bypass choice are elementary consequences of this access contract.
+No novel general ordering or stopping principle is claimed. [C83]
+
+Any missing payload leaves both parities possible, so complete evidence is
+necessary. After an erasure, complete recovery is unavoidable and further
+positive-cost probes are dominated. Before an erasure, the remaining item set
+determines the optimal continuation value. A policy that voluntarily recovers
+after an incomplete all-success prefix always pays F and is dominated by
+immediate recovery. Thus it suffices to compare full orders stopped at their
+first miss with immediate recovery. An adjacent exchange gives the ratio rule.
+Cheap probing wins precisely when `b + G(pi*) < P*F`. [C83]
+
+For p=(9/10,1/2,4/5), c=(1,2,1) and b=1/2, the optimal order is item 2, then
+3, then 1. P=9/25, G=29/10 and the break-even recovery price is 85/9. At F=12,
+expected cost is 277/25=11.08; at F=6, direct recovery is optimal. A rational
+checker compares 9,324 setup/recovery configurations with a Bellman solver,
+97,434 permutation costs with explicit mask execution, and 336 full-world
+decision problems with a separate observation-history solver. Twelve focused
+tests and 64 concrete payload/mask executions include adverse controls. [C83]
+
+This models a known all-required evidence checklist, not automatic discovery
+of repair requirements. Correlation, silently wrong evidence, alternative
+certificates or individually priced source recovery change the result. Source
+retrieval is recoverable information and is distinct from the irreversible
+memory bottlenecks in the main theorem. The wider vocabulary has direct
+precedents in code property graphs, demand analysis and repository-agent
+systems [@yamaguchi2014cpg; @horwitz1995demand; @ouyang2025repograph;
+@liu2025codexgraph; @chen2025locagent; @liu2024graphcoder; @bairi2023codeplan].
+The [source review](../sources/CODEBASE_RECOVERY_SOURCES_2026-11-14.md) bounds
+these readings. No extractor calibration, real-agent gain or new model trial
+is established by this result. [C83]
 
 ## 9. Limitations and open results
 

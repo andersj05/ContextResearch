@@ -2,6 +2,25 @@
 
 These are distinctions to verify and explain, not declarations of novelty. The detailed review is in the September 16 proposal and survey. The focused bibliography records verified titles and authors; outstanding final publication metadata are identified in its notes.
 
+Draft 0.4's [recovery result](../research/CODEBASE_MODEL.md) reduces its probe
+ordering to classical independent series-system testing: the prefix-weighted
+expected cost and c/(1-p) order are explicitly prior work
+[@catay2008sequential]. Adding a fixed-price exact recovery option yields an
+elementary cost threshold under a declared evidence contract, not a new general
+sequential-testing method. Correlation and individually priced recovery are
+separate controls. The [bounded source review](../sources/CODEBASE_RECOVERY_SOURCES_2026-11-14.md)
+records the readings and does not claim a complete priority search.
+
+The codebase-tool comparison now includes CPGs and demand analysis
+[@yamaguchi2014cpg; @horwitz1995demand], shared graph schemas and agent queries
+in CodexGraph [@liu2025codexgraph], entity search/traversal/source retrieval in
+LocAgent [@chen2025locagent], structural retrieval in GraphCoder
+[@liu2024graphcoder], and incremental dependency-guided editing in CodePlan
+[@bairi2023codeplan]. These precedents narrow any systems contribution to a
+specific tested evidence/recovery mechanism. History compression has a further
+information-state connection [@subramanian2022information]; only that source's
+abstract was read, and no approximation theorem is imported.
+
 The [exact-priced group note](../research/EXACT_PRICED_GROUP_CODE_2026-10-02.md)
 instantiates the same established ECVQ precedent [@chou1989entropy].
 Its contribution is a specific independently checked finite construction

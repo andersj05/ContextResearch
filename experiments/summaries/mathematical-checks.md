@@ -9,6 +9,42 @@ These are local derivations and finite computational checks, not model trials.
 External proof and priority review remain open. Later constructions can improve
 earlier bounds without changing the earlier certificates.
 
+## codebase-recovery-model
+
+**Exact cost of incomplete evidence probing with reliable recovery** — 2026-11-14 · offline-complete
+
+Draft 0.4 gives an exact recovery-cost threshold using the classical series-testing order. Twelve tests pass; rational verification covers 1554 parameter vectors, 9324 recovery/setup configurations, 97434 permutation costs, 336 full-world decision problems and 64 concrete task executions.
+
+**Limits:** Known all-required evidence, independent detectable erasures, exact fixed-price complete recovery and ideal reasoning. Supplied probabilities and synthetic costs; no source extraction, agent trial, new ordering principle or practical speedup. Correlated failures and individual recovery change the contract.
+
+Claims: [C83](../../paper/claims.csv).
+
+Read first: [research/CODEBASE_MODEL.md](../../research/CODEBASE_MODEL.md); [experiments/dependency_memory/codebase_recovery_model/README.md](../dependency_memory/codebase_recovery_model/README.md); [experiments/dependency_memory/results/codebase_recovery_model_2026-11-14/README.md](../dependency_memory/results/codebase_recovery_model_2026-11-14/README.md).
+
+Implementation: [experiments/dependency_memory/codebase_recovery_model](../dependency_memory/codebase_recovery_model).
+
+Protocol: [experiments/dependency_memory/codebase_recovery_model/PROTOCOL.md](../dependency_memory/codebase_recovery_model/PROTOCOL.md).
+
+Saved results: [experiments/dependency_memory/results/codebase_recovery_model_2026-11-14](../dependency_memory/results/codebase_recovery_model_2026-11-14).
+
+## codebase-graph-model
+
+**Finite semantics for a general codebase graph model** — 2026-11-14 · offline-complete
+
+Typed ground facts, incidence encoding, positive queries, Boolean lineage, finite possible worlds and witnessed projection. Fifteen focused tests pass. Exhaustive checks cover 30 incidence tuples, 256 nested relation triples, 768 query bounds, 2304 independent assignment comparisons and 32768 path configurations.
+
+**Limits:** Authored finite objects, not extracted code or independent agent trials. Independent finite formulations within the project, not external proof certification. No general recursion, negation, source-extractor guarantee, runtime completeness, model calls or practical speedup.
+
+Claims: [C82](../../paper/claims.csv).
+
+Read first: [research/CODEBASE_MODEL.md](../../research/CODEBASE_MODEL.md); [experiments/dependency_memory/codebase_graph_model/README.md](../dependency_memory/codebase_graph_model/README.md); [experiments/dependency_memory/results/codebase_graph_model_2026-11-14/README.md](../dependency_memory/results/codebase_graph_model_2026-11-14/README.md).
+
+Implementation: [experiments/dependency_memory/codebase_graph_model](../dependency_memory/codebase_graph_model).
+
+Protocol: [experiments/dependency_memory/codebase_graph_model/PROTOCOL.md](../dependency_memory/codebase_graph_model/PROTOCOL.md).
+
+Saved results: [experiments/dependency_memory/results/codebase_graph_model_2026-11-14](../dependency_memory/results/codebase_graph_model_2026-11-14).
+
 ## rollback-missingness-bound
 
 **Conservative exact paired-test completion bound** — 2026-10-09 · offline-complete

@@ -22,6 +22,35 @@ Generated files are under ignored `build/paper/`. No external typesetting softwa
 
 ## Current draft and update discipline
 
+Living draft v0.50 adds [codebase model draft 0.4](../research/CODEBASE_MODEL.md),
+claim C83: an exact expected-cost optimum for known all-required evidence,
+independent erasures and reliable complete recovery. The ordering is classical
+sequential testing; the recovery specialization is elementary. Twelve tests,
+9,324 cost configurations and 336 full-world decision problems support the
+restricted result. The literature now includes LocAgent, CodexGraph, GraphCoder,
+CodePlan, CPGs, demand analysis and the relevant testing precedent. No calibrated
+extractor or new agent result is claimed. See the [verification record](../experiments/dependency_memory/results/codebase_recovery_model_2026-11-14/VALIDATION.md).
+
+Living draft v0.49 added the [codebase model 0.3](../research/CODEBASE_MODEL_DRAFT_0_3_2026-11-14.md),
+claim C82: typed relations, evidence, graph views, concrete operation contracts,
+source walkthroughs and finite query-semantics checks. The reference core has
+15 focused passing tests and independently formulated finite comparisons.
+This is a foundational draft, not external proof certification, a complete
+extractor or a new agent-efficacy result. Its [review](../research/CODEBASE_MODEL_REVIEW_2026-11-14.md)
+records the remaining boundaries. The manuscript's empirical conclusions stay unchanged.
+
+Living draft v0.48 adds the [codebase evidence foundation](../research/CODEBASE_EVIDENCE_MODEL_2026-11-13.md),
+claim C81. This is a draft mathematical framework with elementary written proofs,
+bounded source review and explicit iteration criteria. It adds no model outcomes,
+independent proof certification or novelty claim; the manuscript's empirical
+conclusions remain unchanged.
+
+The November 14 [graph specification companion](../research/CODEBASE_GRAPH_CONTRACT_2026-11-14.md)
+refines entity, relation and projection definitions using authored illustrations.
+It is design work, not an upgrade of C81's proof status or a new empirical result.
+The subsequent [navigation audit](../research/CODEBASE_NAVIGATION_MODEL_AUDIT_2026-11-14.md)
+clarifies the intended agent-facing use and records a bounded source walkthrough.
+
 Living draft v0.47 adds the [stopped optional-tool comparison](../research/NATIVE_TOOL_TRANSFER_FINDINGS_2026-11-08.md),
 claim C80. Of 64 planned identities, 25 are admitted, 24 have known completions,
 23 saved patches pass and 39 remain unperformed. All 19 helper-enabled admissions
