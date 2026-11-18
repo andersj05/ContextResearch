@@ -1,5 +1,11 @@
 # Research document index
 
+[Bounded handoffs for test results](PAIRED_RECEIPT_LIMITS_2026-11-18.md)
+proves how many failing IDs two fields can guarantee, when a related later
+observation can make successive cuts costly, and what one bit can certify.
+[Grade replays](../experiments/dependency_memory/results/paired_receipts_2026-11-18/TRANSFER.md)
+compare the resulting policies with plain failure lists and pre-fix masks.
+
 [Codebase draft 0.5](CODEBASE_MODEL.md) compares a plain command log, selective
 retention and direct reruns on three held-out repositories, then reports
 72 model decisions with bounded records. The [draft 0.4 snapshot](CODEBASE_MODEL_DRAFT_0_4_2026-11-14.md)

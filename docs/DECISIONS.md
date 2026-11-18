@@ -2889,3 +2889,16 @@ of the required check and targeted execution, and measure whether a
 counterexample leads to a better independently graded patch. The one-cut
 equivalence leaves the separate repeated-compression question open.
 [Codebase draft 0.5](../research/CODEBASE_MODEL.md)
+
+## November 18, 2026 — Measure which failures a handoff preserves
+
+Count known failing test identities and fully recovered runs alongside
+average query coverage. A fitted one-bit summary answered 96.17% of broad
+queries and missed every failing verdict on its evaluation round. A cap
+chosen on that cohort lost 36 of 37 failure occurrences under complete-or-
+overflow transfer. Give the plain first-k prefix every inference permitted
+by its public ordering, and charge a conventional truncation flag its one
+bit. A pre-fix reference needs its own acquisition and distribution costs.
+The next repair comparison should measure whether receiving the failing
+IDs changes the next edit or the independently graded patch.
+[Proof](../research/PAIRED_RECEIPT_LIMITS_2026-11-18.md) and [transfer evidence](../experiments/dependency_memory/results/paired_receipts_2026-11-18/TRANSFER.md).

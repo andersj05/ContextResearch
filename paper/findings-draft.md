@@ -1,6 +1,33 @@
 # Before an agent forgets: inspect, retain, or recover?
 
-Living findings draft v0.51 — November 18, 2026. This is a short research summary, not a submission-ready paper. The [manuscript](manuscript.md) is the main paper entry point; the [claim register](claims.csv) links substantive statements to their evidence.
+Living findings draft v0.52 — November 18, 2026. The [manuscript](manuscript.md) gives the complete argument. The [claim register](claims.csv) links each substantive statement to its evidence.
+
+## Two failing test IDs can survive every overflow
+
+A one-bit summary answered 96.17% of 23,696 possible questions about an
+earlier test run and missed all nine failures. We tried the ordinary fix
+of keeping up to two failing test IDs per patch. It recovered all nine.
+On 32 patches from four different upstreams, the same frozen capacity
+recovered only one of 37 failures. Three patches on one TOMLKit issue
+each had 12 failing tests. [Round-split replay](../experiments/dependency_memory/results/paired_receipts_2026-11-18/REPORT.md)
+
+There is a sharp guarantee at this budget. Send up to two failures in
+ascending ID order. When more fail, send the first two in descending order.
+The first form certifies every verdict. The second always identifies two
+true failures. On every dictionary studied, no code using those same bits
+can guarantee a third failure on every overflow and still certify all sparse
+runs. For 1,000 tests, two 10-bit slots allow about one million messages.
+Distinguishing the necessary failure sets for a third guarantee would
+require over 166 million. [Proof](../research/PAIRED_RECEIPT_LIMITS_2026-11-18.md)
+
+Against an ordinary first-two prefix, both methods retained 9/9, 7/37 and
+4/5 failures. Encoding completeness added 1,329, zero and 223 known verdicts
+in the three cohorts after giving the plain prefix every inference its
+ordering permits. An explicit flag tied at one extra bit. On the 25-patch
+cohort, a separate pre-fix reference added zero complete recoveries. All
+of this reuses archived grades and a shared test dictionary. The next useful
+endpoint is whether supplying two failing IDs changes the next edit or the
+independently graded patch. [Transfer and controls](../experiments/dependency_memory/results/paired_receipts_2026-11-18/TRANSFER.md)
 
 ## A plain command log beat selective retention on three held-out repositories in aggregate
 

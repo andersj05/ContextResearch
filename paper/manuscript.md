@@ -1743,6 +1743,73 @@ SWT-Bench supplies a precedent for evaluating issue-derived regression tests
 and filtering fixes [@mundler2024swtbench]. [C85]
 [Model report](../experiments/dependency_memory/results/handoff_model_2026-11-18/REPORT.md)
 
+### 8.33 What a capped failure list can guarantee
+
+One way past the saturation in Section 8.32 is to constrain the evidence
+available to the next engineer. Suppose a completed suite has \(n\) named
+binary verdicts, both parties know the test dictionary and exact run identity,
+and the handoff has room for \(k\ge2\) test IDs. We require complete answers
+whenever at most \(k\) tests fail. On a larger run we want identifiable
+failures, with zero false certifications. A message such as “too many
+failures” meets the first requirement and can discard every failing test.
+
+Send a sparse list in ascending order with zero padding. When it overflows,
+send the first \(k\) failing IDs in descending order. The decoder then knows
+which lists are complete and always has \(k\) true failures on overflow.
+For \(B=k\lceil\log_2(n+1)\rceil\), if \(\sum_{j=0}^{k+1}\binom n j>2^B\),
+no \(B\)-bit encoder can promise one additional failure on every dense
+vector under the same sparse guarantee. Every vector with up to \(k\)
+failures needs a separate message. Each \((k+1)\)-set would also need a
+distinct message to identify all its members. This bound was strict for
+\(k=2\) on every issue dictionary used below. Ranking sparse sets in a
+complete-list code is classical enumerative encoding [@cover1973enumerative].
+[C88, C90] [Proof and decoding example](../research/PAIRED_RECEIPT_LIMITS_2026-11-18.md)
+
+The objective changes the empirical answer. In 32 second-round repair patches
+from eight issues, an exact training-optimal one-bit message tied the flag
+for the tests that always passed in training. Both answered 22,789 of 23,696
+eligible requests and zero of nine failing requests. The best universally
+safe one-bit certifier on the full Boolean cube can always store one named
+verdict or a flag for agreement with a public subpattern. A negative
+pooled assay similarly clears its constituent samples [@dorfman1943detection].
+Two sorted failing IDs completely reconstructed all 32 patch vectors.
+[C88, C89] [Round-split replay](../experiments/dependency_memory/results/paired_receipts_2026-11-18/REPORT.md)
+
+The same two-ID capacity, fixed before transfer, recovered only 1/37 failures
+on 32 earlier patches from four different upstreams when overflow discarded
+the result. Three runs on the same TOMLKit issue each had 12 failures, all
+matching their pre-fix set exactly. A reserved word for an exact pre-fix
+match restored all 37. A larger code for up to two changes from either of
+two public references added nothing over the exact match. On a separate
+25-patch archive all three complete-list rules recovered 24 complete patches
+and 2/5 failures. The exceptional patch had three failures, 96 changes from
+its pre-fix mask. [C91]
+
+The partial-list comparison was developed after those outcomes were known.
+Both an ordinary first-two prefix and the order code retained 9/9, 7/37 and
+4/5 failures in the three cohorts. Giving both receivers every verdict
+implied by their message, the order code certified 1,329, zero and 223 more
+verdicts respectively. They completed 32 versus 30, 29 versus 29, and 24
+versus 23 patch vectors. An explicit truncation bit yielded identical
+answers at one extra bit. The shared name dictionaries, earlier grading
+work and future edits are outside these payload counts. These replays
+measure recoverable evidence. A prospective repair study would be needed
+to measure the value of giving the next editor a failing ID. [C91]
+[Transfer comparisons](../experiments/dependency_memory/results/paired_receipts_2026-11-18/TRANSFER.md)
+
+A separate finite model identifies when successive cuts themselves cost
+something. For two equally likely pairs of independent fair bits, let one
+parent bit survive until the pair is named and one child bit survive until
+the target is named. If the other bit of the requested pair is then supplied
+free, even the best joint parent needs half a paid read on average. Delaying
+the first cut until the pair is named allows its parity to answer every
+request without a read. The general priced theorem in the proof treats
+intermittent disclosure and adaptive purchases of either endpoint.
+Complementary delivery and priced side information provide the background
+[@kuzuoka2008complementary; @vending2009]. The earlier command journals
+supplied the specified companion in only 54/270 eligible authored requests.
+[C87, C89]
+
 ## 9. Limitations and open results
 
 The bit-model source values are independent; real tasks have semantic structure, correlated observations, and adaptive actions. The record diagnostics are constructed examples, not independent task samples. The recovery reference assumes reliable access, opaque record selection, a known routing distribution, and a public revision schedule. It excludes archive storage costs and does not optimize natural-language summaries. Source-only model inference has been evaluated only on one inspected classifier; the static control covers three inspected programs and one constructed family without universal certification; a broad, replicated native-compaction benchmark remains unperformed. The one-block exact optimum is a local exhaustive computational result; external review and novelty assessment of the mathematical results, exact finite optima and codes with useful finite convergence near the characterized curves, rate-distortion characterizations beyond the uniform four-bit source and stated two-class source-independent query priors, and the prevalence of the mechanism in real agents remain open. A novelty claim also requires deeper reductions to functional compression and causal coding [@kaspi2013; @functionalcoloring2010; @causalrefinement2019]. The [external review packet](../research/EXTERNAL_REVIEW_PACKET_2026-09-19.md) distinguishes asymptotic graph-coloring results and source-aware refinement encoders from this source-inaccessible updater; no theorem-transfer or priority conclusion is established.

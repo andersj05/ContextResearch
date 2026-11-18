@@ -16,6 +16,12 @@ criteria. In a separate 72-decision model pilot with smaller handoffs, the
 plain log allowed twice as many verified reuses as the selective rule.
 An exact-key matcher reproduced every model decision. [C84, C85]
 
+The [mathematical follow-up](PAIRED_RECEIPT_LIMITS_2026-11-18.md) asks how
+many failing test identities must survive a bounded handoff when the target
+test is still unknown. Its [transfer study](../experiments/dependency_memory/results/paired_receipts_2026-11-18/TRANSFER.md)
+includes a sharp two-ID guarantee and an ordinary prefix control across
+three archived patch cohorts.
+
 ## 1. What information changes a repair decision?
 
 We compared each of 64 saved November 16 candidate patches with the production

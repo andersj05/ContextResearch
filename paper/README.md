@@ -22,6 +22,12 @@ Generated files are under ignored `build/paper/`. No external typesetting softwa
 
 ## Current draft and update discipline
 
+Living draft v0.52 adds the [finite handoff guarantees](../research/PAIRED_RECEIPT_LIMITS_2026-11-18.md)
+and [three archived repair cohorts](../experiments/dependency_memory/results/paired_receipts_2026-11-18/TRANSFER.md)
+in manuscript §8.33 and claims C87–C91. It reports the worst-case number of
+failing IDs a bounded handoff can preserve and the measured value of telling
+a receiver whether the list is complete.
+
 Living draft v0.51 records the [codebase model draft 0.5](../research/CODEBASE_MODEL.md)
 and claims C84–C86. A plain command log won the held-out timing comparison
 overall, and exact-key matching reproduced all 72 observed model decisions.

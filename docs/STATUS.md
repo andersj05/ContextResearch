@@ -1,5 +1,14 @@
 # Current research status
 
+November 18, 2026. Two test-ID fields can completely describe any run with
+at most two failures and still identify two true failures on every overflow.
+The counting bound is sharp for every issue dictionary studied. Across three
+archived cohorts an ordinary prefix kept the same failing IDs. Encoding
+completeness in the field order added 1,329, zero and 223 certified verdicts
+over the strongest prefix decoder at the same width. The reference-mask
+extension added zero complete recoveries on its separate 25-patch transfer.
+[Proof](../research/PAIRED_RECEIPT_LIMITS_2026-11-18.md) and [transfer comparisons](../experiments/dependency_memory/results/paired_receipts_2026-11-18/TRANSFER.md).
+
 November 18, 2026. [Codebase draft 0.5](../research/CODEBASE_MODEL.md)
 records the frozen command-handoff comparison. Across 126 paired blocks on
 three held-out upstreams, all arms answered 648/648 scoped requests correctly.

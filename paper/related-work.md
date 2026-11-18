@@ -173,3 +173,24 @@ Dependency-hash checking and cached result reuse also have direct build-system
 precedents [@buildsystems2018]. The [source-only inference design](../research/SCOPE_INFERENCE_DESIGN_2026-10-01.md)
 tests obtaining a complete retention contract automatically; scope-bound evidence
 or caching alone is not a novel mechanism.
+
+### What a bounded test record can certify
+
+In complementary delivery a common message serves receivers with different
+side information. An additive difference recovers either symbol given the
+other [@kuzuoka2008complementary]. Source coding with a side-information
+vending machine prices actions that obtain side information [@vending2009].
+The finite model here fixes a pair after the first cut, reveals the target
+and any free companion after the second, then allows exact purchases of
+either endpoint. The converse in §8.33's supporting proof prices that menu.
+
+Dorfman's negative pooled assay permits a conclusion about every sample in
+the pool [@dorfman1943detection]. Our one-bit flag records a subpattern
+after checks have already run, so its utility is limited to later queries.
+Cover's enumerative encoder ranks vectors in a known set, including
+fixed-weight vectors [@cover1973enumerative]. The ordered-ID construction
+adds a requirement on overflow. It must retain named true failures even
+outside the fully decodable sparse family. Its finite lower bound counts
+distinct required failure sets. No priority or theorem-transfer claim is
+made for using field order to encode a flag.
+[Proof and assumptions](../research/PAIRED_RECEIPT_LIMITS_2026-11-18.md)

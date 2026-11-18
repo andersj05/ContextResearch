@@ -559,3 +559,23 @@ learn.chatgpt.com/docs/non-interactive-mode, was rechecked only for JSON event
 output and ephemeral client session files; it does not establish hidden server
 state or timeout accounting. The [development protocol](../experiments/dependency_memory/decision_tools/PROTOCOL.md)
 records these scopes and requires binding the installed client before launch.
+
+### November 18 bounded receipts and failing test IDs
+
+- Kuzuoka, Kimura and Uyematsu (2008), introduction and Section II setup in
+  arXiv v1. One common code and complementary decoder side information
+  establish the background for reversible pair messages. The local theorem
+  adds a delayed pair cue, intermittent disclosure and selectable paid
+  reads. [Original paper](https://arxiv.org/pdf/0802.1567)
+- Revisited the introduction and action/observation setup of the
+  side-information vending-machine paper for priced acquisition. The
+  citation register retains the 2009 preprint key. Reviewed the published
+  version for the model description. [Journal version](https://web.stanford.edu/~tsachy/pdf_files/Source%20Coding%20with%20a%20Side%20Information%20Vending%20Machine.pdf)
+- Dorfman (1943), the pooling procedure and equations (1)–(3). A negative
+  pooled test clears its constituents. Recording this fact after a fully
+  observed run has a different cost model from performing a pooled assay.
+  [Original article](https://jhanley.biostat.mcgill.ca/bios601/Likelihood/Dorfman1943PooledTests.pdf)
+- Cover (1973), abstract, indexing proposition and inverse procedure. The
+  rank of a fixed-weight set supplies the sparse-list coding precedent.
+  The paper is cited for enumeration, with a separate elementary counting
+  argument for the present overflow requirement. [Original article](https://isl.stanford.edu/~cover/papers/transIT/0073cove.pdf)
