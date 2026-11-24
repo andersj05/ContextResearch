@@ -133,10 +133,11 @@ this catalog; see [scope and maintenance](README.md).
 
 ## Prepared studies and unperformed evaluations
 
-[Read all 6 summaries](summaries/planned-studies.md).
+[Read all 7 summaries](summaries/planned-studies.md).
 
 | Study | Evidence date | Status |
 |---|---|---|
+| [Can a public check change the next submitted repair?](summaries/planned-studies.md#repair-check-pilot) | 2026-11-23 | prepared |
 | [One authored required-use native MCP repair smoke](summaries/planned-studies.md#navigation-mcp-smoke) | 2026-11-08 | prepared |
 | [Fresh optional source policies through native MCP](summaries/planned-studies.md#mcp-policy-transfer) | 2026-11-08 | prepared |
 | [Luna rollback experiment design and review](summaries/planned-studies.md#rollback-pilot) | 2026-10-08 | prepared |
