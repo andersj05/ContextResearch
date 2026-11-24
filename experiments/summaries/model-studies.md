@@ -8,6 +8,22 @@ contracts remain authoritative. Summaries describe the dated study scope.
 Reported costs and counts are study-specific. These studies do not establish
 production or native-compaction gains. Missing answers remain missing.
 
+## repair-check-pilot
+
+**Can a public check change the next submitted repair?** — 2026-11-23 · checkpoint
+
+Ten issues across four upstreams passed the base-fail and accepted-fix-pass control. Intake is sealed before the first model submission.
+
+**Limits:** Feasibility design with a supplied production filename and one shared first editor per issue.
+
+Read first: [experiments/dependency_memory/repair_check_pilot/PROTOCOL.md](../dependency_memory/repair_check_pilot/PROTOCOL.md).
+
+Implementation: [experiments/dependency_memory/repair_check_pilot](../dependency_memory/repair_check_pilot).
+
+Protocol: [experiments/dependency_memory/repair_check_pilot/PROTOCOL.md](../dependency_memory/repair_check_pilot/PROTOCOL.md); [experiments/dependency_memory/repair_check_pilot/INTAKE_EXTENSION.md](../dependency_memory/repair_check_pilot/INTAKE_EXTENSION.md).
+
+Saved results: [experiments/dependency_memory/results/repair_check_pilot_2026-11-23](../dependency_memory/results/repair_check_pilot_2026-11-23).
+
 ## handoff-model
 
 **Model decisions after two bounded coding handoffs** — 2026-11-18 · completed

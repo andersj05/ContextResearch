@@ -15,7 +15,8 @@ ROOT = PACKAGE.parents[2]
 WORK = ROOT / "build/repair-check-pilot"
 OUT = PACKAGE.parent / "results/repair_check_pilot_2026-11-23"
 PROJECTS = {"arrow-py/arrow": "arrow", "lepture/mistune": "mistune",
-            "pyparsing/pyparsing": "pyparsing", "Textualize/rich": "rich"}
+            "pyparsing/pyparsing": "pyparsing", "Textualize/rich": "rich",
+            "PyCQA/isort": "isort", "tqdm/tqdm": "tqdm"}
 ISSUE_FIELDS = "number title body createdAt lastEditedAt repository{nameWithOwner}"
 FIND = """query($q:String!, $after:String){search(query:$q,type:ISSUE,first:25,after:$after){
 pageInfo{endCursor hasNextPage} nodes{... on PullRequest{number title body createdAt mergedAt
@@ -23,7 +24,7 @@ mergeCommit{oid parents(first:1){nodes{oid}}} files(first:100){totalCount nodes{
 closingIssuesReferences(first:10){nodes{ISSUE_FIELDS}}}}}}""".replace("ISSUE_FIELDS", ISSUE_FIELDS)
 GET_ISSUE = ("query($owner:String!,$repo:String!,$num:Int!){repository(owner:$owner,name:$repo)"
              "{issueOrPullRequest(number:$num){... on Issue{"+ISSUE_FIELDS+"}}}}")
-RISK = re.compile(r"\b(?:cve[- ]?\d+|security|exploit(?:ation)?|vulnerabilit\w*|redos|denial.of.service|malicious|attack(?:er)?|xss|injection attack|catastrophic backtracking)\b", re.I)
+RISK = re.compile(r"\b(?:cve[- ]?\d+|security|exploit(?:ation)?|vulnerabilit\w*|redos|denial.of.service|malicious|attack(?:er)?|xss|injection attack|catastrophic backtracking|infinite loop|out.of.memory|memory exhaustion|hangs?(?: indefinitely| forever))\b", re.I)
 LINK = re.compile(r"\b(?:fix(?:es|ed)?|clos(?:e|es|ed)|resolv(?:e|es|ed))\s*:?\s*(?:https://github\.com/([\w.-]+/[\w.-]+)/issues/|([\w.-]+/[\w.-]+))?#(\d+)", re.I)
 
 
@@ -121,7 +122,9 @@ def collect(repo):
                 (issue["lastEditedAt"] and issue["lastEditedAt"] >= pr["createdAt"]) or issue["number"] in seen):
             entry["reason"]="issue chronology, duplicate or empty"
             continue
-        if RISK.search(issue["title"]+" "+issue["body"]) or re.search(r"(?m)^diff --git |^@@ -\d",issue["body"]):
+        if (RISK.search(issue["title"]+" "+issue["body"]) or
+                re.search(r"control codes|terminal escape injection",issue["title"],re.I) or
+                re.search(r"(?m)^diff --git |^@@ -\d",issue["body"])):
             entry["reason"]="outside ordinary functional report or contains patch"
             continue
         seen.add(issue["number"])

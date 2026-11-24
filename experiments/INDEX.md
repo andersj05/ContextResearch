@@ -12,10 +12,11 @@ this catalog; see [scope and maintenance](README.md).
 
 ## Model studies
 
-[Read all 51 summaries](summaries/model-studies.md).
+[Read all 52 summaries](summaries/model-studies.md).
 
 | Study | Evidence date | Status |
 |---|---|---|
+| [Can a public check change the next submitted repair?](summaries/model-studies.md#repair-check-pilot) | 2026-11-23 | checkpoint |
 | [Model decisions after two bounded coding handoffs](summaries/model-studies.md#handoff-model) | 2026-11-18 | completed |
 | [Optional source tools against an ordinary native tool baseline](summaries/model-studies.md#native-tool-transfer) | 2026-11-08 | closed-with-gaps |
 | [Fresh comparison of complete roots with selected support](summaries/model-studies.md#decision-tools-fresh) | 2026-11-07 | completed |
@@ -133,11 +134,10 @@ this catalog; see [scope and maintenance](README.md).
 
 ## Prepared studies and unperformed evaluations
 
-[Read all 7 summaries](summaries/planned-studies.md).
+[Read all 6 summaries](summaries/planned-studies.md).
 
 | Study | Evidence date | Status |
 |---|---|---|
-| [Can a public check change the next submitted repair?](summaries/planned-studies.md#repair-check-pilot) | 2026-11-23 | prepared |
 | [One authored required-use native MCP repair smoke](summaries/planned-studies.md#navigation-mcp-smoke) | 2026-11-08 | prepared |
 | [Fresh optional source policies through native MCP](summaries/planned-studies.md#mcp-policy-transfer) | 2026-11-08 | prepared |
 | [Luna rollback experiment design and review](summaries/planned-studies.md#rollback-pilot) | 2026-10-08 | prepared |

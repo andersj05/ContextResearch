@@ -5,18 +5,6 @@
 Generated from [registry.csv](../registry.csv); original reports and frozen
 contracts remain authoritative. Summaries describe the dated study scope.
 
-## repair-check-pilot
-
-**Can a public check change the next submitted repair?** — 2026-11-23 · prepared
-
-Three matched handoff conditions for up to twelve consecutively eligible issues on four new upstreams.
-
-**Limits:** Feasibility design with a supplied production filename and one shared first editor per issue.
-
-Read first: [experiments/dependency_memory/repair_check_pilot/PROTOCOL.md](../dependency_memory/repair_check_pilot/PROTOCOL.md).
-
-Protocol: [experiments/dependency_memory/repair_check_pilot/PROTOCOL.md](../dependency_memory/repair_check_pilot/PROTOCOL.md).
-
 ## navigation-mcp-smoke
 
 **One authored required-use native MCP repair smoke** — 2026-11-08 · prepared
