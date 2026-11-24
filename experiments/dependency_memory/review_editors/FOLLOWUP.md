@@ -1,0 +1,7 @@
+# Which part of the exception contract prevented acceptance?
+
+This follow-up was chosen after reading the returned source. Several editors explicitly raised a NetworkX exception at the correct call. The accepted upstream test requires ValueError and matches an English phrase. Those details were absent from the author's decision. Keep all 24 fresh submissions and their original grades intact.
+
+For each submitted method, locate direct raises of nx.NetworkXError or nx.NetworkXNotImplemented with one string argument. Apply the following two edits independently and together to those existing raises. One switches the exception class to ValueError and updates the class name in the method docstring. The other sets an option-specific message ending in “is not supported for PlanarEmbedding.” Keep each guard, argument and return path. A method without a matching raise carries forward unchanged. Run all distinct resulting sources through exactly the same 48 cases. This uses the grader to diagnose a repair, so these are offline interventions. Count no additional editor successes.
+
+Export the jointly edited method from the **first scheduled editor** as a unified diff against the pinned historical commit. Check the exported bytes reproduce its graded source when applied to a new checkout. This fixes the example identity independently of its position in the final ranking. [Original protocol](PROTOCOL.md)
