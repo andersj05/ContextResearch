@@ -115,4 +115,5 @@ There is also an exact cost for the order of events. Under the single-test
 promise, requiring the agent to send one bit before it receives its
 reference raises the first-cut requirement from 4 to 10 bits on these
 ten TOMLKit groups. This is a dictionary-only projection. No archived
-editor experienced the imposed second cut. [General timing theorem](../../../../research/TWO_CUT_TEST_PARITIES_2026-11-23.md).
+editor experienced the imposed second cut. [General timing theorem](../../../../research/TWO_CUT_TEST_PARITIES_2026-11-23.md)
+and [independent verification](VERIFICATION.md).
