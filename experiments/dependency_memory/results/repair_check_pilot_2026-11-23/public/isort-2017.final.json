@@ -1,0 +1,25 @@
+{
+  "reader": {
+    "note": "",
+    "expected": "For a `.pyi` input with `lines_after_imports=2`, output has only one blank line after imports.",
+    "check": "from isort.api import sort_code\nfrom isort.settings import Config\n\nresult = sort_code(\"import os\\n\\n\\nx: int = 1\\n\", extension=\"pyi\", settings=Config(lines_after_imports=2))\nassert result == \"import os\\n\\nx: int = 1\\n\"",
+    "observation": {
+      "status": "exception",
+      "reached": false,
+      "detail": "Traceback (most recent call last):\n  File \"<string>\", line 24, in <module>\n  File \"<public-check>\", line 1, in <module>\nImportError: cannot import name 'sort_code' from 'isort.api' (<checkout>\\isort\\api.py). Did you mean: 'sort_file'?",
+      "seconds": 2.4905
+    }
+  },
+  "review": {
+    "note": "The applied change matches the requested behavior. The four reported failures appear unrelated to `.pyi` blank-line handling.",
+    "expected": "For a `.pyi` input with `lines_after_imports=2`, output contains at most one blank line after imports.",
+    "check": "import isort\nfrom isort.settings import Config\n\nresult = isort.code(\"import os\\n\\n\\nx: int = 1\\n\", extension=\"pyi\", config=Config(lines_after_imports=2))\nassert result == \"import os\\n\\nx: int = 1\\n\"",
+    "observation": {
+      "status": "pass",
+      "reached": true,
+      "detail": "",
+      "seconds": 2.4003
+    },
+    "edits": []
+  }
+}

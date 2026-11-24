@@ -1,0 +1,31 @@
+{
+  "reader": {
+    "note": "",
+    "expected": "Captured output is excluded from the console recording; export_text() returns only output rendered outside capture.",
+    "check": "from io import StringIO\nfrom rich.console import Console\n\nconsole = Console(record=True, file=StringIO())\nconsole.print(\"ABC\")\nwith console.capture() as capture:\n    console.print(\"Hello\")\nassert capture.get() == \"Hello\\n\"\nassert console.export_text() == \"ABC\\n\"",
+    "observation": {
+      "status": "pass",
+      "reached": true,
+      "detail": "",
+      "seconds": 3.2439
+    }
+  },
+  "review": {
+    "note": "The first edit suppresses capture output from recording, but the public test expects captured content to be recorded once. Record the capture buffer explicitly before clearing it.",
+    "expected": "The existing capture-and-record test passes, with recorded text equal to \"ABC\\nHello\\n\" and no duplicated content.",
+    "check": "from rich.console import Console\nconsole = Console(record=True, quiet=True)\nconsole.print(\"ABC\")\nwith console.capture() as capture:\n    console.print(\"Hello\")\nassert capture.get() == \"Hello\\n\"\nassert console.export_text() == \"ABC\\nHello\\n\"",
+    "observation": {
+      "status": "assertion failed",
+      "reached": true,
+      "detail": "Traceback (most recent call last):\n  File \"<string>\", line 24, in <module>\n  File \"<public-check>\", line 7, in <module>\nAssertionError",
+      "seconds": 3.9038
+    },
+    "edits": [
+      {
+        "start": 876,
+        "end": 878,
+        "text": "        render_result = self._render_buffer(self._buffer)\n        if self._console.record:\n            with self._console._record_buffer_lock:\n                self._console._record_buffer.extend(self._buffer[:])\n        del self._buffer[:]\n        self._exit_buffer()\n        return render_result"
+      }
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "reader": {
+    "note": "",
+    "expected": "isort.code preserves exactly one blank line between the header and the import.",
+    "check": "import isort\n\nsource = \"# Some header, e.g. copyright \\n\\nfrom foo import bar\\n\\n\\ndef main():\\n    ...\\n\"\nresult = isort.code(source, lines_before_imports=1)\nassert result == source",
+    "observation": {
+      "status": "pass",
+      "reached": true,
+      "detail": "",
+      "seconds": 2.4366
+    }
+  },
+  "review": {
+    "note": "The public suite has 8 failures, so the applied change should be reconsidered. First verify the reported regression directly before retaining it.",
+    "expected": "isort.code(str_in, lines_before_imports=1) produces exactly one blank line between the header comment and the import.",
+    "check": "import isort\n\nstr_in = \"# Some header, e.g. copyright \\n\\nfrom foo import bar\\n\\n\\ndef main():\\n    ...\\n\"\nexpected = \"# Some header, e.g. copyright \\n\\nfrom foo import bar\\n\\n\\ndef main():\\n    ...\\n\"\nassert isort.code(str_in, lines_before_imports=1) == expected",
+    "observation": {
+      "status": "pass",
+      "reached": true,
+      "detail": "",
+      "seconds": 2.3877
+    },
+    "edits": []
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "edit_status": "applied",
+  "first_editor_note": "Retain leading blank lines in the import section when `lines_before_imports` is configured, preventing already-emitted whitespace from being combined with the configured spacing.",
+  "ordinary": {
+    "smoke": {
+      "command": [
+        "smoke",
+        "isort/core.py"
+      ],
+      "rc": 0,
+      "counts": {},
+      "seconds": 1.5182
+    },
+    "public_suite": {
+      "command": [
+        "suite",
+        "tests/unit/test_isort.py"
+      ],
+      "rc": 1,
+      "counts": {
+        "passed": 192,
+        "failure": 8,
+        "skipped": 3
+      },
+      "seconds": 10.404
+    },
+    "diagnostic": ".excepti...\nFAILED tests/unit/test_isort.py::test_encoding_not_in_first_two_lines - isort...\nFAILED tests/unit/test_isort.py::test_command_line[False] - AssertionError: a...\nFAILED tests/unit/test_isort.py::test_command_line[True] - AssertionError: as...\nFAILED tests/unit/test_isort.py::test_noqa_issue_679 - AssertionError: assert...\nFAILED tests/unit/test_isort.py::test_noqa_issue_1065 - AssertionError: asser...\nFAILED tests/unit/test_isort.py::test_nested_comment_handling - AssertionErro...\n8 failed, 192 passed, 3 skipped, 6 warnings in 8.04s"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "identity": "isort-2017.review",
+  "stage": "review",
+  "utc": "2026-11-24T01:57:39.794018+00:00",
+  "model": {
+    "provider": "openai",
+    "model": "gpt-5.6-luna",
+    "sign_in": "chatgpt",
+    "prior_turns": 0,
+    "active_mcp": 0,
+    "project_instructions": 0,
+    "common_instruction_sha256": "263fbf5f86b6338244e956ebe986e34e3aecafb5c061fe95d140a677b8d60714"
+  },
+  "thread": "01a20b45-e4d3-7823-9337-d9303b62b2ad",
+  "prompt_sha256": "8e3e5ef01b7472b9aa2ca9b4846e1b714b50b68ca3e5b8aedf3b69ff12dd324a",
+  "status": "answered",
+  "usage": {
+    "inputTokens": 8100,
+    "cachedInputTokens": 2176,
+    "outputTokens": 424,
+    "reasoningOutputTokens": 282,
+    "totalTokens": 8524
+  },
+  "turn": "01a20b45-e555-76e1-b984-fd6f75f0a778",
+  "answer": {
+    "note": "The applied change matches the requested behavior. The four reported failures appear unrelated to `.pyi` blank-line handling.",
+    "expected": "For a `.pyi` input with `lines_after_imports=2`, output contains at most one blank line after imports.",
+    "check": "import isort\nfrom isort.settings import Config\n\nresult = isort.code(\"import os\\n\\n\\nx: int = 1\\n\", extension=\"pyi\", config=Config(lines_after_imports=2))\nassert result == \"import os\\n\\nx: int = 1\\n\"",
+    "edits": []
+  },
+  "generation_seconds": 10.609192,
+  "seconds": 11.547061
+}

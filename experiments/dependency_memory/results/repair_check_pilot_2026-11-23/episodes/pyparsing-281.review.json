@@ -1,0 +1,33 @@
+{
+  "identity": "pyparsing-281.review",
+  "stage": "review",
+  "utc": "2026-11-24T01:57:49.461744+00:00",
+  "model": {
+    "provider": "openai",
+    "model": "gpt-5.6-luna",
+    "sign_in": "chatgpt",
+    "prior_turns": 0,
+    "active_mcp": 0,
+    "project_instructions": 0,
+    "common_instruction_sha256": "263fbf5f86b6338244e956ebe986e34e3aecafb5c061fe95d140a677b8d60714"
+  },
+  "thread": "01a20b46-0aa5-7ff0-aa78-adb929b75fbf",
+  "prompt_sha256": "a379e831ea6cc2bf38658f973c0ce2fa4491d206910117583d1634144520845e",
+  "status": "answered",
+  "usage": {
+    "inputTokens": 9398,
+    "cachedInputTokens": 2176,
+    "outputTokens": 410,
+    "reasoningOutputTokens": 217,
+    "totalTokens": 9808
+  },
+  "turn": "01a20b46-0b1b-7fa3-a348-3f8348de81c9",
+  "answer": {
+    "note": "The prior edit was invalid due to SyntaxError. Before patching, verify the intended public API and case-insensitive mismatch behavior.",
+    "expected": "A CaselessCloseMatch(\"ATCATCGAATGGA\", max_mismatches=1) parses \"atcatcgaaxgga\" successfully, reports mismatches [[9]], and preserves original as [[\"ATCATCGAATGGA\"]].",
+    "check": "from pyparsing import CaselessCloseMatch\n\nresult = CaselessCloseMatch(\"ATCATCGAATGGA\", max_mismatches=1).parse_string(\"atcatcgaaxgga\")\nassert result[0] == \"atcatcgaaxgga\"\nassert result[\"mismatches\"] == [9]\nassert result[\"original\"] == \"ATCATCGAATGGA\"",
+    "edits": []
+  },
+  "generation_seconds": 9.226589,
+  "seconds": 10.225825
+}

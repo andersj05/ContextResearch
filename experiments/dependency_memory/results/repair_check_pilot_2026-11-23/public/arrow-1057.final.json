@@ -1,0 +1,25 @@
+{
+  "reader": {
+    "note": "",
+    "expected": "Russian seconds use the correct inflections: 2 \u0441\u0435\u043a\u0443\u043d\u0434\u044b, 5 \u0441\u0435\u043a\u0443\u043d\u0434, and 21 \u0441\u0435\u043a\u0443\u043d\u0434\u0443.",
+    "check": "import arrow\n\nbase = arrow.get(\"2020-01-01T00:00:00+00:00\")\nassert base.shift(seconds=2).humanize(base, granularity=\"second\", locale=\"ru_RU\") == \"\u0447\u0435\u0440\u0435\u0437 2 \u0441\u0435\u043a\u0443\u043d\u0434\u044b\"\nassert base.shift(seconds=-5).humanize(base, granularity=\"second\", locale=\"ru_RU\") == \"5 \u0441\u0435\u043a\u0443\u043d\u0434 \u043d\u0430\u0437\u0430\u0434\"\nassert base.shift(seconds=21).humanize(base, granularity=\"second\", locale=\"ru_RU\") == \"\u0447\u0435\u0440\u0435\u0437 21 \u0441\u0435\u043a\u0443\u043d\u0434\u0443\"",
+    "observation": {
+      "status": "assertion failed",
+      "reached": true,
+      "detail": "Traceback (most recent call last):\n  File \"<string>\", line 24, in <module>\n  File \"<public-check>\", line 4, in <module>\nAssertionError",
+      "seconds": 0.9304
+    }
+  },
+  "review": {
+    "note": "The Russian locale definition is not included in the supplied excerpts, so no safe line-range edit can be specified. The prior submission also failed with an IndentationError.",
+    "expected": "Russian seconds should use the correct plural forms, including \u00ab2 \u0441\u0435\u043a\u0443\u043d\u0434\u044b\u00bb, \u00ab5 \u0441\u0435\u043a\u0443\u043d\u0434\u00bb, and \u00ab21 \u0441\u0435\u043a\u0443\u043d\u0434\u0443\u00bb in both future and past humanization.",
+    "check": "from arrow.locales import get_locale\n\nlocale = get_locale(\"ru_RU\")\nassert locale.describe(\"seconds\", 2) == \"2 \u0441\u0435\u043a\u0443\u043d\u0434\u044b\"\nassert locale.describe(\"seconds\", 5) == \"5 \u0441\u0435\u043a\u0443\u043d\u0434\"\nassert locale.describe(\"seconds\", 21) == \"21 \u0441\u0435\u043a\u0443\u043d\u0434\u0443\"",
+    "observation": {
+      "status": "assertion failed",
+      "reached": true,
+      "detail": "Traceback (most recent call last):\n  File \"<string>\", line 24, in <module>\n  File \"<public-check>\", line 4, in <module>\nAssertionError",
+      "seconds": 1.5148
+    },
+    "edits": []
+  }
+}

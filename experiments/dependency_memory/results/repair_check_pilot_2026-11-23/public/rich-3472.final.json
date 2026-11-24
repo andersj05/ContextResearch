@@ -1,0 +1,25 @@
+{
+  "reader": {
+    "note": "",
+    "expected": "Pretty-printing a dataclass with an unset init=False field completes without raising and renders the field as an AttributeError value.",
+    "check": "from dataclasses import dataclass, field\nfrom rich.console import Console\nfrom rich.pretty import Pretty\n\n@dataclass\nclass Example:\n    item: int = field(init=False)\n\nconsole = Console(record=True)\nconsole.print(Pretty(Example()))\noutput = console.export_text()\nassert \"item=AttributeError\" in output",
+    "observation": {
+      "status": "pass",
+      "reached": true,
+      "detail": "Example(item=AttributeError(\"'Example' object has no attribute 'item'\"))",
+      "seconds": 3.1414
+    }
+  },
+  "review": {
+    "note": "The applied change correctly catches missing dataclass attributes, matching attrs handling.",
+    "expected": "Pretty-printing a dataclass with an unset init=False field completes without raising and includes the field name.",
+    "check": "from dataclasses import dataclass, field\nfrom rich.console import Console\nfrom rich.pretty import Pretty\n\n@dataclass\nclass Example:\n    value: int = field(init=False)\n\nconsole = Console(record=True, color_system=None)\nconsole.print(Pretty(Example()))\nassert \"value\" in console.export_text()",
+    "observation": {
+      "status": "pass",
+      "reached": true,
+      "detail": "Example(value=AttributeError(\"'Example' object has no attribute 'value'\"))",
+      "seconds": 3.1932
+    },
+    "edits": []
+  }
+}

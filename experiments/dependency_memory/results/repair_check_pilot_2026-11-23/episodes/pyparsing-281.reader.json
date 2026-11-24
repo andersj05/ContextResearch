@@ -1,0 +1,33 @@
+{
+  "identity": "pyparsing-281.reader",
+  "stage": "review",
+  "utc": "2026-11-24T01:57:32.344134+00:00",
+  "model": {
+    "provider": "openai",
+    "model": "gpt-5.6-luna",
+    "sign_in": "chatgpt",
+    "prior_turns": 0,
+    "active_mcp": 0,
+    "project_instructions": 0,
+    "common_instruction_sha256": "263fbf5f86b6338244e956ebe986e34e3aecafb5c061fe95d140a677b8d60714"
+  },
+  "thread": "01a20b45-c7b5-7e12-8d73-618730eda89b",
+  "prompt_sha256": "7230342ecf0fa8793a46a1273d91fa365b536272be480710ca58f06ceef17a57",
+  "status": "answered",
+  "usage": {
+    "inputTokens": 9405,
+    "cachedInputTokens": 0,
+    "outputTokens": 451,
+    "reasoningOutputTokens": 273,
+    "totalTokens": 9856
+  },
+  "turn": "01a20b45-c83c-7a53-bbcb-7935f5938d5f",
+  "answer": {
+    "note": "",
+    "expected": "CaselessCloseMatch(\"AbCd\", max_mismatches=1) accepts \"aBcX\", records only position 3 as a mismatch, and rejects input with two actual character differences.",
+    "check": "from pyparsing import CaselessCloseMatch, ParseException\n\nmatch = CaselessCloseMatch(\"AbCd\", max_mismatches=1)\nresult = match.parse_string(\"aBcX\")\nassert result[0] == \"aBcX\" and result[\"mismatches\"] == [3] and result[\"original\"] == \"AbCd\"\ntry:\n    match.parse_string(\"aBXY\")\nexcept ParseException:\n    pass\nelse:\n    raise AssertionError(\"two mismatches should fail\")",
+    "edits": []
+  },
+  "generation_seconds": 10.096415,
+  "seconds": 11.07594
+}

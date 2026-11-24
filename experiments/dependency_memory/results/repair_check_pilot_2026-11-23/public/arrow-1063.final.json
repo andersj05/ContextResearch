@@ -1,0 +1,25 @@
+{
+  "reader": {
+    "note": "",
+    "expected": "'\u0447\u0435\u0440\u0435\u0437 \u043a\u0432\u0430\u0440\u0442\u0430\u043b'",
+    "check": "import arrow\n\nresult = arrow.now().shift(months=4).humanize(granularity=\"quarter\", locale=\"ru_RU\")\nassert result == \"\u0447\u0435\u0440\u0435\u0437 \u043a\u0432\u0430\u0440\u0442\u0430\u043b\"",
+    "observation": {
+      "status": "exception",
+      "reached": false,
+      "detail": "^^^^^^\n  File \"<checkout>\\arrow\\locales.py\", line 1297, in _format_timeframe\n    form = self.timeframes[timeframe]\n           ~~~~~~~~~~~~~~~^^^^^^^^^^^\nKeyError: 'quarter'\nDuring handling of the above exception, another exception occurred:\nTraceback (most recent call last):\n  File \"<string>\", line 24, in <module>\n  File \"<public-check>\", line 2, in <module>\n  File \"<checkout>\\arrow\\arrow.py\", line 1310, in humanize\n    raise ValueError(\nValueError: Humanization of the 'quarter' granularity is not currently translated in the 'ru_RU' locale. Please consider making a contribution to this locale.",
+      "seconds": 0.944
+    }
+  },
+  "review": {
+    "note": "The applied change appears appropriate; verify the reported future-quarter result through the public API.",
+    "expected": "The assertion passes and returns '\u0447\u0435\u0440\u0435\u0437 \u043a\u0432\u0430\u0440\u0442\u0430\u043b'.",
+    "check": "import arrow\n\nresult = arrow.now().shift(months=4).humanize(granularity=\"quarter\", locale=\"ru_RU\")\nassert result == \"\u0447\u0435\u0440\u0435\u0437 \u043a\u0432\u0430\u0440\u0442\u0430\u043b\"",
+    "observation": {
+      "status": "exception",
+      "reached": false,
+      "detail": "^^^^^^\n  File \"<checkout>\\arrow\\locales.py\", line 1297, in _format_timeframe\n    form = self.timeframes[timeframe]\n           ~~~~~~~~~~~~~~~^^^^^^^^^^^\nKeyError: 'quarter'\nDuring handling of the above exception, another exception occurred:\nTraceback (most recent call last):\n  File \"<string>\", line 24, in <module>\n  File \"<public-check>\", line 2, in <module>\n  File \"<checkout>\\arrow\\arrow.py\", line 1310, in humanize\n    raise ValueError(\nValueError: Humanization of the 'quarter' granularity is not currently translated in the 'ru_RU' locale. Please consider making a contribution to this locale.",
+      "seconds": 1.2628
+    },
+    "edits": []
+  }
+}

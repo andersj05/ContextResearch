@@ -1,0 +1,24 @@
+{
+  "reader": {
+    "note": "The defect concerns arrow/parser.py, but edits are limited to arrow/locales.py.",
+    "expected": "The check should parse 24:00:00 as midnight on the following day.",
+    "check": "import arrow\n\nresult = arrow.get(\"2019-10-29T24:00:00\")\nassert result == arrow.get(\"2019-10-30T00:00:00\")",
+    "observation": {
+      "status": "pass",
+      "reached": true,
+      "detail": "",
+      "seconds": 0.9073
+    }
+  },
+  "review": {
+    "note": "The defect is in arrow/parser.py::_build_datetime, but edits are restricted to arrow/locales.py, so no valid fix can be made.",
+    "expected": "",
+    "check": "",
+    "observation": {
+      "status": "unavailable",
+      "reason": "no check",
+      "seconds": 0
+    },
+    "edits": []
+  }
+}

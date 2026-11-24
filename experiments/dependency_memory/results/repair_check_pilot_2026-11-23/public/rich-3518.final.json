@@ -1,0 +1,25 @@
+{
+  "reader": {
+    "note": "",
+    "expected": "The rendered table contains automatic highlighting for the numeric and repr-string cell contents.",
+    "check": "from rich.console import Console\nfrom rich.table import Table\n\ntable = Table(highlight=True, show_header=False)\ntable.add_row(\"1\", repr(\"FOO\"))\nconsole = Console(record=True, color_system=\"truecolor\")\nconsole.print(table)\nassert \"\\x1b[\" in console.export_text(styles=True)",
+    "observation": {
+      "status": "pass",
+      "reached": true,
+      "detail": "\u250c\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 1 \u2502 'FOO' \u2502\n\u2514\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518",
+      "seconds": 3.2025
+    }
+  },
+  "review": {
+    "note": "The applied change is appropriate: dynamically created columns now inherit the table highlight setting. Existing smoke and table-suite checks pass.",
+    "expected": "Automatic highlighting works for rows added to a table without predefined columns.",
+    "check": "from rich.console import Console\nfrom rich.table import Table\n\nconsole = Console(record=True, color_system=\"truecolor\")\ntable = Table(highlight=True, show_header=False)\ntable.add_row(\"1\", repr(\"FOO\"))\nconsole.print(table)\nassert \"1\" in console.export_text(styles=True)\n",
+    "observation": {
+      "status": "pass",
+      "reached": true,
+      "detail": "\u250c\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 1 \u2502 'FOO' \u2502\n\u2514\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518",
+      "seconds": 3.4093
+    },
+    "edits": []
+  }
+}

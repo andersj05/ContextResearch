@@ -1,0 +1,33 @@
+{
+  "identity": "isort-2192.reader",
+  "stage": "review",
+  "utc": "2026-11-24T01:57:39.645739+00:00",
+  "model": {
+    "provider": "openai",
+    "model": "gpt-5.6-luna",
+    "sign_in": "chatgpt",
+    "prior_turns": 0,
+    "active_mcp": 0,
+    "project_instructions": 0,
+    "common_instruction_sha256": "263fbf5f86b6338244e956ebe986e34e3aecafb5c061fe95d140a677b8d60714"
+  },
+  "thread": "01a20b45-e43b-74f1-80ea-d9ea25740728",
+  "prompt_sha256": "80eac830054eea46854de73911001cf38197974ce99d9f1cae8275eb873eed5b",
+  "status": "answered",
+  "usage": {
+    "inputTokens": 6620,
+    "cachedInputTokens": 2176,
+    "outputTokens": 392,
+    "reasoningOutputTokens": 251,
+    "totalTokens": 7012
+  },
+  "turn": "01a20b45-e4c1-71b0-812d-2afa9504ffec",
+  "answer": {
+    "note": "",
+    "expected": "Sorting the reported import produces syntactically valid Python and does not add a trailing comma to the backslash-wrapped statement.",
+    "check": "from isort.api import sort_code\n\nresult = sort_code(\n    \"from datetime import datetime, time, timedelta, timezone, tzinfo\\n\",\n    profile=\"black\",\n    multi_line_output=2,\n    line_length=50,\n    force_alphabetical_sort_within_sections=True,\n)\ncompile(result, \"<sorted>\", \"exec\")\nassert not result.rstrip().endswith(\",\")",
+    "edits": []
+  },
+  "generation_seconds": 8.762958,
+  "seconds": 9.742033
+}

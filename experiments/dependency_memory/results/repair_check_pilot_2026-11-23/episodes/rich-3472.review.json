@@ -1,0 +1,33 @@
+{
+  "identity": "rich-3472.review",
+  "stage": "review",
+  "utc": "2026-11-24T01:58:11.028220+00:00",
+  "model": {
+    "provider": "openai",
+    "model": "gpt-5.6-luna",
+    "sign_in": "chatgpt",
+    "prior_turns": 0,
+    "active_mcp": 0,
+    "project_instructions": 0,
+    "common_instruction_sha256": "263fbf5f86b6338244e956ebe986e34e3aecafb5c061fe95d140a677b8d60714"
+  },
+  "thread": "01a20b46-5ed3-7991-9f53-576fe44216b1",
+  "prompt_sha256": "02b012d7942d9b2b93b5b20b71b200e4de59297c3e96b122675e583894024e21",
+  "status": "answered",
+  "usage": {
+    "inputTokens": 8365,
+    "cachedInputTokens": 2176,
+    "outputTokens": 262,
+    "reasoningOutputTokens": 134,
+    "totalTokens": 8627
+  },
+  "turn": "01a20b46-5f58-7562-a561-8803f67ca773",
+  "answer": {
+    "note": "The applied change correctly catches missing dataclass attributes, matching attrs handling.",
+    "expected": "Pretty-printing a dataclass with an unset init=False field completes without raising and includes the field name.",
+    "check": "from dataclasses import dataclass, field\nfrom rich.console import Console\nfrom rich.pretty import Pretty\n\n@dataclass\nclass Example:\n    value: int = field(init=False)\n\nconsole = Console(record=True, color_system=None)\nconsole.print(Pretty(Example()))\nassert \"value\" in console.export_text()",
+    "edits": []
+  },
+  "generation_seconds": 6.851482,
+  "seconds": 7.83393
+}

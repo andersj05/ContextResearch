@@ -1,0 +1,25 @@
+{
+  "reader": {
+    "note": "",
+    "expected": "CaselessCloseMatch(\"AbCd\", max_mismatches=1) accepts \"aBcX\", records only position 3 as a mismatch, and rejects input with two actual character differences.",
+    "check": "from pyparsing import CaselessCloseMatch, ParseException\n\nmatch = CaselessCloseMatch(\"AbCd\", max_mismatches=1)\nresult = match.parse_string(\"aBcX\")\nassert result[0] == \"aBcX\" and result[\"mismatches\"] == [3] and result[\"original\"] == \"AbCd\"\ntry:\n    match.parse_string(\"aBXY\")\nexcept ParseException:\n    pass\nelse:\n    raise AssertionError(\"two mismatches should fail\")",
+    "observation": {
+      "status": "exception",
+      "reached": false,
+      "detail": "Traceback (most recent call last):\n  File \"<string>\", line 24, in <module>\n  File \"<public-check>\", line 1, in <module>\nImportError: cannot import name 'CaselessCloseMatch' from 'pyparsing' (<checkout>\\pyparsing\\__init__.py)",
+      "seconds": 1.0164
+    }
+  },
+  "review": {
+    "note": "The prior edit was invalid due to SyntaxError. Before patching, verify the intended public API and case-insensitive mismatch behavior.",
+    "expected": "A CaselessCloseMatch(\"ATCATCGAATGGA\", max_mismatches=1) parses \"atcatcgaaxgga\" successfully, reports mismatches [[9]], and preserves original as [[\"ATCATCGAATGGA\"]].",
+    "check": "from pyparsing import CaselessCloseMatch\n\nresult = CaselessCloseMatch(\"ATCATCGAATGGA\", max_mismatches=1).parse_string(\"atcatcgaaxgga\")\nassert result[0] == \"atcatcgaaxgga\"\nassert result[\"mismatches\"] == [9]\nassert result[\"original\"] == \"ATCATCGAATGGA\"",
+    "observation": {
+      "status": "exception",
+      "reached": false,
+      "detail": "Traceback (most recent call last):\n  File \"<string>\", line 24, in <module>\n  File \"<public-check>\", line 1, in <module>\nImportError: cannot import name 'CaselessCloseMatch' from 'pyparsing' (<checkout>\\pyparsing\\__init__.py)",
+      "seconds": 1.1088
+    },
+    "edits": []
+  }
+}

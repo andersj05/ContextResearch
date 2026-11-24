@@ -1,0 +1,39 @@
+{
+  "identity": "pyparsing-281.first",
+  "stage": "first",
+  "utc": "2026-11-24T01:55:08.864454+00:00",
+  "model": {
+    "provider": "openai",
+    "model": "gpt-5.6-luna",
+    "sign_in": "chatgpt",
+    "prior_turns": 0,
+    "active_mcp": 0,
+    "project_instructions": 0,
+    "common_instruction_sha256": "263fbf5f86b6338244e956ebe986e34e3aecafb5c061fe95d140a677b8d60714"
+  },
+  "thread": "01a20b43-9741-7a40-87f7-7f8ad73ee83c",
+  "prompt_sha256": "5c166ba7ddc5c3a2415449fd685464a332044dc95df3d421003ef22c6ba7fc44",
+  "status": "answered",
+  "usage": {
+    "inputTokens": 9125,
+    "cachedInputTokens": 0,
+    "outputTokens": 678,
+    "reasoningOutputTokens": 299,
+    "totalTokens": 9803
+  },
+  "turn": "01a20b43-97c6-7e01-803b-5e30a862eb93",
+  "answer": {
+    "note": "Add a public CaselessCloseMatch token that permits case differences without counting them as mismatches, while preserving CloseMatch result metadata.",
+    "expected": "",
+    "check": "",
+    "edits": [
+      {
+        "start": 2475,
+        "end": 2474,
+        "text": "class CaselessCloseMatch(CloseMatch):\n    \"\"\"A case-insensitive variation on :class:`CloseMatch`.\"\"\"\n\n    def __init__(\n        self, match_string: str, max_mismatches: int = None, *, maxMismatches: int = 1\n    ):\n        super().__init__(match_string, max_mismatches, maxMismatches=maxMismatches)\n        self.errmsg = \"Expected {!r} (with up to {} mismatches, ignoring case)\".format(\n            self.match_string, self.maxMismatches\n        )\n\n    def parseImpl(self, instring, loc, doActions=True):\n        match = instring[loc : loc + len(self.match_string)]\n        if len(match) != len(self.match_string):\n            raise ParseException(instring, loc, self.errmsg, self)\n\n        mismatches = [\n            i\n            for i, (src, mat) in enumerate(zip(match, self.match_string))\n            if src.lower() != mat.lower()\n        ]\n        if len(mismatches) > self.maxMismatches:\n            raise ParseException(instring, loc, self.errmsg, self)\n\n        return loc + len(self.match_string), ParseResults(\n            [match], {\"mismatches\": mismatches, \"original\": self.match_string}\n        )\n\n\n"
+      }
+    ]
+  },
+  "generation_seconds": 13.89675,
+  "seconds": 16.433429
+}
