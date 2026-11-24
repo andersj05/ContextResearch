@@ -1894,6 +1894,19 @@ while retaining native issue links, removed 81 PR/issue pairs in a
 repositories. Every removed pair pointed to Arrow #703. None was removed
 in 281 PRs from four additional repositories. [C96] [Link audit](../experiments/dependency_memory/results/repair_check_pilot_2026-11-23/link-audit.json)
 
+A retrospective selection comparison kept the first patch as an option.
+Of the ten aligned issues, only three had any independently passing
+submission across the first patch and three editors. Ordinary review
+fixed Arrow's decimal timestamp and broke a working Rich fix. A reader
+check detected the Rich regression. The existing public suite also went
+from one failure to nine. Rejecting count increases on comparable ordinary
+revisions produced the same submitted files as the reader-based choices
+on all ten, with two local rechecks and no additional model calls over
+ordinary review. This control was chosen after inspecting Rich. On that
+same issue two other revisions passed all 91 executed public cases but
+failed the issue-specific check and independent grade. [C104]
+[Replay and costs](../experiments/dependency_memory/results/patch_selection_2026-11-24/REPORT.md)
+
 ### 8.35 Optimal memory when the next agent chooses the comparison
 
 A sender saves a fixed-width summary of a complete binary test run. Only

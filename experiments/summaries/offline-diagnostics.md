@@ -5,6 +5,24 @@
 Generated from [registry.csv](../registry.csv); original reports and frozen
 contracts remain authoritative. Summaries describe the dated study scope.
 
+## patch-selection-replay
+
+**Which repairs could a better handoff have saved?** — 2026-11-24 · offline-complete
+
+Only three of ten aligned issues had a passing submission. A public failure-count veto on ordinary revisions achieved all three, matching both reader-based choices with two local rechecks and no added model calls.
+
+**Limits:** Retrospective selection over known files and grades. The one rescue motivated the count control. Two other wrong revisions on the same Rich issue passed the public suite.
+
+Claims: [C104](../../paper/claims.csv).
+
+Read first: [experiments/dependency_memory/results/patch_selection_2026-11-24/REPORT.md](../dependency_memory/results/patch_selection_2026-11-24/REPORT.md).
+
+Implementation: [experiments/dependency_memory/repair_check_pilot/patch_selection.py](../dependency_memory/repair_check_pilot/patch_selection.py).
+
+Protocol: [experiments/dependency_memory/repair_check_pilot/PATCH_SELECTION_REPLAY.md](../dependency_memory/repair_check_pilot/PATCH_SELECTION_REPLAY.md); [experiments/dependency_memory/repair_check_pilot/PUBLIC_FAILURE_COUNT.md](../dependency_memory/repair_check_pilot/PUBLIC_FAILURE_COUNT.md).
+
+Saved results: [experiments/dependency_memory/results/patch_selection_2026-11-24](../dependency_memory/results/patch_selection_2026-11-24).
+
 ## test-configuration-recovery
 
 **What a skipped regression actually verified** — 2026-11-24 · offline-complete

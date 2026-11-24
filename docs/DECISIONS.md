@@ -2943,3 +2943,14 @@ matched backend replay of five production snapshots. Preserve nested case
 identity and skip reasons when making a configuration-specific claim.
 The zero-error coloring/rank calculation and the real backend execution
 have separate evidence. [Study](../experiments/dependency_memory/results/two_bit_handoff_2026-11-24/REPORT.md)
+
+## November 24, 2026 — Count working patches lost during review
+
+Use the incumbent, ordinary review, and an ordinary command log or rerun
+as controls when evaluating repair handoffs. Tabulate the issues on which
+any available patch passed before attributing missed repairs to context
+selection. In the ten-issue replay, a count available in the public log
+matched the reader's best scored routing on ordinary revisions. The same
+count missed two distinct wrong revisions of the motivating Rich issue.
+The next empirical question is whether an editor can turn an observable
+failure into a new passing patch on fresh issues. [Decision and evidence](../experiments/dependency_memory/results/patch_selection_2026-11-24/REPORT.md)

@@ -1,6 +1,18 @@
 # Before an agent forgets: inspect, retain, or recover?
 
-Living findings draft v0.56 — November 24, 2026. The [manuscript](manuscript.md) gives the complete argument. The [claim register](claims.csv) links each substantive statement to its evidence.
+Living findings draft v0.57 — November 24, 2026. The [manuscript](manuscript.md) gives the complete argument. The [claim register](claims.csv) links each substantive statement to its evidence.
+
+## Which repairs could a better handoff save?
+
+On ten issues, keeping the first patch passed two and ordinary review
+passed two. One issue was fixed and one working patch was lost. Even
+with the independent grades in hand, choosing among all four submissions
+per issue could pass only three. Comparing ordinary public failure counts
+preserved the one lost patch at the same model cost, with two extra local
+rechecks. On two other revisions of the same Rich issue the public suite
+turned green while an issue-specific assertion caught the regression.
+The remaining seven issues needed a new patch. [C104]
+[Ten-issue replay](../experiments/dependency_memory/results/patch_selection_2026-11-24/REPORT.md)
 
 ## Which configurations did a green repair verify?
 

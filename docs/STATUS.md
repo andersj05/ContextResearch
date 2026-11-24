@@ -1,5 +1,13 @@
 # Current research status
 
+November 24, 2026. Only three of ten corrected repair issues had a passing
+submission across the first patch and three editors. Ordinary review fixed
+one issue and broke another. Comparing the existing suite's failure counts
+preserved the working Rich patch at the same model-token cost as ordinary
+review, with two extra local rechecks. On two other revisions of that
+same issue, all executed public tests passed while the issue-specific check
+failed. [Results and limits](../experiments/dependency_memory/results/patch_selection_2026-11-24/REPORT.md)
+
 November 24, 2026. A skipped pathspec regression hid separate backend
 outcomes. The unmodified upstream test failed all 16 comparisons on the
 base and passed all 16 on the upstream fix and each of three agent patches

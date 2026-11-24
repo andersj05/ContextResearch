@@ -1184,6 +1184,7 @@ def main() -> int:
 
     from experiments.dependency_memory.repair_check_pilot.verify import verify as verify_repair_check_pilot
     from experiments.dependency_memory.repair_check_pilot.complete import compile_result as repair_check_results
+    from experiments.dependency_memory.repair_check_pilot.patch_selection import verify as verify_patch_selection
     try:
         counts.update({"repair_check_pilot_"+k:v for k,v in verify_repair_check_pilot().items()})
         combined = repair_check_results()
@@ -1191,6 +1192,7 @@ def main() -> int:
             errors.append("Combined handoff, correction and conflict results differ from the saved evidence")
         counts["repair_check_all_model_calls"] = combined["total_model_calls"]
         counts["repair_check_regraded_submissions"] = combined["repeated_genuine_submissions"]
+        counts["repair_check_patch_selection_distinct_issues"] = verify_patch_selection()
     except (ValueError, OSError, KeyError, TypeError) as exc:
         errors.append(f"Public repair-check pilot validation failed: {exc}")
 

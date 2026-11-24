@@ -74,6 +74,25 @@ Use an intact native harness policy; a strong structured summary; a prose-summar
 
 Retain exact unresolved identifiers and constraints, relevant negative results, the scope/revision of verification, and residual obligations from completed subtasks. Test the tempting error of replacing a subtask by a bare `done` marker. Include transient observations that cannot be recreated by reading a current file. Recovery is a separately evaluated mechanism, not an assumption.
 
+### How much could a different handoff change?
+
+For a repair handoff, keep the incoming patch as a scored option. On a
+fixed collection of candidate patches, count how many issues have any
+independently passing candidate. A chooser with hindsight can pick a pass
+on exactly those issues. A proposal
+that generates new patches can exceed this ceiling. Report working
+patches lost and previously failing issues fixed as separate counts.
+
+Compare the proposed evidence with what the receiver could already
+observe in an ordinary command log or obtain by rerunning the check.
+Bind the command, source revision, test scope and configuration to its
+outcome. A change in failure count can matter even when both runs exit
+with failure. A specific issue check can matter when an old suite turns
+green. Charge discovery and reruns separately. On ten real issues the
+incumbent and ordinary review each passed two, a perfect choice among
+all saved patches could pass three, and the log exposed the one ordinary
+edit that lost a working patch. [Worked comparison](../experiments/dependency_memory/results/patch_selection_2026-11-24/REPORT.md)
+
 ## Cost and timing
 
 Count every manager, summarizer, main-model, and retrieval call. Use mutually exclusive provider billing buckets for uncached input, cache reads, cache writes, and output/reasoning; do not charge a cache-write token again as uncached input. Track raw tool bytes, admitted tokens, repeated tokens, and retained memory separately. API dollars and internal serving cost are distinct outcomes.

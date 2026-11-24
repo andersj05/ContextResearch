@@ -22,6 +22,10 @@ Generated files are under ignored `build/paper/`. No external typesetting softwa
 
 ## Current draft and update discipline
 
+Living draft v0.57 adds the keep-or-revise comparison to manuscript §8.34
+and claim C104. A perfect choice among four saved submissions per issue
+could pass only three of ten. [Selection and cost replay](../experiments/dependency_memory/results/patch_selection_2026-11-24/REPORT.md)
+
 Living draft v0.55 adds the late-reference test comparison in manuscript
 §§8.35–8.36 and claims C97–C100. [Codebase draft 0.6](../research/LATE_REFERENCE_TEST_SCOPE_2026-11-23.md)
 proves exact payload and reread bounds. The [archive results](../experiments/dependency_memory/results/scope_handoff_2026-11-23/REPORT.md)
