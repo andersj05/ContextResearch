@@ -56,6 +56,7 @@ def main():
         entries = members(packed)
         assets = {p: packed.read(entries[p]) if p in entries else None for p in task["assets"]}
     programs = {"original": q["check"], "second": check_text(task, q["check"]), **checks}
+    WORK.mkdir(parents=True, exist_ok=True)
     jobs = {oid: (oid, False) for oid in roles.values()}
     if SUPERCLASS in changed:
         jobs["pre_comment_with_parent_digraph"] = (roles["pre_comment"], True)

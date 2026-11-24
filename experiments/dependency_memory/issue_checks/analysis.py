@@ -261,6 +261,15 @@ def verify():
     require(screen["reviewed_prs"] == len(screen["rows"]) and
             screen["human_bodies"] == sum(r["human_bodies"] for r in screen["rows"]) and
             screen["qualifying_pairs"] == sum(r["qualifies"] for r in screen["rows"]), "Screen counts")
+    selected = read(RESULT / "review-sources.json")
+    groups = [("networkx/networkx", 7750, selected["merged"], selected["messages"])]
+    groups.extend((r["repo"], r["pr"], r["merged"], r["messages"]) for r in screen["rows"])
+    expected = {(repo, pr, m["id"]): (m["body_sha256"], m["created"], merged)
+                for repo, pr, merged, messages in groups for m in messages if m["kind"] == "review"}
+    dates = read(RESULT / "review-dates.json")
+    checked = {(r["repo"], r["pr"], r["id"]): (r["body_sha256"], r["submitted"], r["merged"]) for r in dates}
+    require(len(checked) == len(dates) and checked == expected and all(r["last_edit"] is None for r in dates),
+            "Independent review-date audit differs")
     return result
 
 

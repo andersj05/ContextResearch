@@ -78,7 +78,7 @@ holding the rest of the tree fixed. Testing only the final changed module
 would have missed this earlier repair and its regression. The December 1
 conversation has no attached commit. The pre-comment and next commits have
 committer timestamps at 09:19 and 15:00 UTC on either side of the 12:57 UTC
-comment. The December 4 review identifies its commit directly. [Source and discussion provenance](review-sources.json) · [Frozen full-tree controls](../../issue_checks/REVIEW_CHECKS.md)
+comment. The December 4 review identifies its commit directly. [Early commit](https://github.com/networkx/networkx/commit/2b848e14587ff69f2c02c66788e054e497b5a2d3) · [Source and discussion provenance](review-sources.json) · [Frozen full-tree controls](../../issue_checks/REVIEW_CHECKS.md)
 
 ## When a passing check became a reason to reject the patch
 
@@ -131,6 +131,12 @@ adjudicated the messages. This yield limits recruitment from this frame.
 It gives no estimate of the prevalence of changed requirements elsewhere.
 [NetworkX review](https://github.com/networkx/networkx/pull/8048#pullrequestreview-2847839382) · [Click discussion](https://github.com/pallets/click/pull/2940#discussion_r2105687974)
 
+GitHub's GraphQL records independently matched all 35 submitted review
+body hashes and submission times across the 13 PRs. Each had a null last-edit
+time. The NetworkX author's December 7 conversation comment was edited
+at 08:34 UTC, before the 08:42 committer timestamp of the first intermediate
+module that rejected the view. [Date audit](review-dates.json)
+
 ## Reproduction and cost
 
 The runner verified archive hashes, rebuilt checkouts and ran the original
@@ -148,8 +154,8 @@ and authoring were unmetered. There were zero new repair-model calls.
 To recompute the tables from the tracked receipts, run the first command.
 To run the upstream code again, use the original study's [runtime and pinned
 archives](../trace_repair_2026-11-24/REPORT.md#reproduction-and-project-use).
-The commands below use a local scratch directory for new results. The two
-review-source commands and the transfer-text command retrieve public data. All replay
+The commands below use a local scratch directory for new results. The
+source, discussion and date retrieval commands read public GitHub data. All replay
 commands use local inputs. To compare a new run, use the named cases, statuses
 and assertion counts. Elapsed times will vary.
 
@@ -164,4 +170,22 @@ python -m experiments.dependency_memory.issue_checks.review_replay --output buil
 python -m experiments.dependency_memory.issue_checks.decision_replay --output build/issue-checks/verification-decision.json.gz
 python -m experiments.dependency_memory.issue_checks.transfer_screen --output build/issue-checks/verification-transfer-text.json
 python -m experiments.dependency_memory.issue_checks.transfer_screen --summarize build/issue-checks/verification-transfer-text.json --output build/issue-checks/verification-transfer.json
+python -m experiments.dependency_memory.issue_checks.review_dates --output build/issue-checks/verification-dates.json
 ```
+
+A 105-file clean export of commit `7e1ea644` reproduced the saved tables
+and passed all eight focused tests without the source cache. A separate
+count directly from its named grades recovered the twelve historical
+candidates, ten passes, two failures and zero added catches. All generated
+catalog views matched the committed registry. Repository discovery covered
+1,565 test identities. The initial run completed 1,281. Rechecks with the
+legacy import path and the available test interpreters covered 294 IDs,
+including initially failing historical wrappers. Eight local-dashboard
+tests required loopback access. Reconciliation gave 1,522 passes and 43 skips.
+An additional 40 implementation-validation executions started with new scratch
+directories. All six complete-source conditions and ten later-decision inputs
+reproduced the saved named test results or assertion outcomes.
+The full repository scientific validator passed 310 check categories with
+zero errors. The manuscript built with 81 cited sources. A separate audit
+of the committed tree resolved 5,098 internal links and all 107 claim rows
+at the evidence commit.

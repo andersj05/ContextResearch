@@ -24,6 +24,7 @@ def main():
     history = next(r for r in read(RESULT/"history.json") if r["issue"] == task["id"])
     check = (PACKAGE/"decision/unsupported_view.py").read_text(encoding="utf8")
     observed = {}
+    WORK.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=WORK, prefix="decision-") as tmp:
         root = Path(tmp)
         base, head, _ = source_material(task, pins, root)
