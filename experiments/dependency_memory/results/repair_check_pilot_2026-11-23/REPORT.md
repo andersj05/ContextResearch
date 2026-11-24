@@ -13,7 +13,7 @@ We then selected every correctly linked original case with a passing public smok
 | Rich #2563, console capture | Pass | 1/8 passed, 7 edits | 8/8 passed, 0 edits |
 | isort #1854, spacing after comments | Fail | 0/8 passed, 6 edits | 0/8 passed, 2 edits |
 
-This shows an instruction can prevent an unnecessary rewrite on a known conflict. The Rich case motivated the experiment. Repeated calls estimate behavior on those particular packets. The result does not establish that the instruction can recognize when to leave a patch alone on a new repository.
+Rich motivated the experiment. Its two checks explicitly disagreed about the same captured text. The isort case qualified on the observed test statuses. Its public suite reported eight failures across several behaviors. The reader asked isort to preserve one blank line in an input that already had one. The upstream test also required it to remove excess blank lines and honor a setting of zero. A passing reader check therefore gave the editor little evidence about those cases. The repeated calls measure how editors responded to these two fixed sets of evidence. Generalization to a new issue remains open. [Reader check](public/isort-1861.final.json) and [upstream spacing test](https://github.com/PyCQA/isort/blob/4e23fcf517ca654bf4a9826ed771b390f5012bd5/tests/unit/test_isort.py).
 
 ## The matched handoff comparison
 
@@ -75,6 +75,8 @@ The original comparison used 60 fresh model calls, the replacement six, and the 
 
 All actors used gpt-5.6-luna at low effort, an empty native session and the pinned client. All arms received the repair filename. Long files were excerpted. Three of ten corrected first edit proposals were syntactically invalid and left the file unchanged. Sample intake, the line-edit interface and scoped upstream tests constrain the conclusions. This trial did not measure native agent performance, production-scale automation or repeated compression.
 
-Each of the 44 genuine first/final submissions across the original pilot and replacement had its grade repeated from the saved edits. They represented 20 distinct issue/source combinations. Counts and named failures matched. The conflict follow-up graded 15 distinct submitted sources. The cold audit reconstructs the source submissions, checks the recorded grades and verifies that relocating the reader's log entry preserved its contents. [Reproduction instructions](../../repair_check_pilot/README.md), [original regrades](regrade.json) and [replacement regrades](corrected-row/regrade.json).
+Each of the 44 genuine first/final submissions across the original pilot and replacement had its grade repeated from the saved edits. They represented 20 distinct issue/source combinations. Counts and named failures matched. The 32 submissions in the conflict follow-up represented 15 distinct sources. Repeating those upstream grades reproduced every recorded outcome as well. The cold audit reconstructs the source submissions, checks the recorded grades and verifies that relocating the reader's log entry preserved its contents. [Reproduction instructions](../../repair_check_pilot/README.md), [original regrades](regrade.json) and [replacement regrades](corrected-row/regrade.json).
 
 The next test is whether an editor can resolve this kind of disagreement on fresh issues more accurately than simply keeping the first patch. Recruit conflicts from public evidence alone, include both passing and failing starting patches, and score preserved repairs and new repairs separately.
+
+[Independent checks of the submissions, committed evidence and handout](VERIFICATION.md)

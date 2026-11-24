@@ -13,6 +13,12 @@ Read the [results](../results/repair_check_pilot_2026-11-23/REPORT.md),
 and [conditional conflict comparison](CONFLICT_PROTOCOL.md). Each follow-up
 retains its own exposure history.
 
+For new issue collection, use the native closing references plus explicit
+references in visible PR text. The `native` and `visible` fields returned by
+`linkaudit.evidence` expose those sets. Check that the reporter's operation
+and the private test actually address the same behavior. The frozen original
+intake remains available to reproduce the hidden-comment error.
+
 ## Reproduce the evidence
 
 The cold audit uses only the standard library and the committed files.
