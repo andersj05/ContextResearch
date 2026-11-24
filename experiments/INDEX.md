@@ -12,11 +12,12 @@ this catalog; see [scope and maintenance](README.md).
 
 ## Model studies
 
-[Read all 53 summaries](summaries/model-studies.md).
+[Read all 54 summaries](summaries/model-studies.md).
 
 | Study | Evidence date | Status |
 |---|---|---|
 | [Tracing a failing example on fresh repair issues](summaries/model-studies.md#trace-repair) | 2026-11-24 | closed-with-gaps |
+| [Fresh editors at a NetworkX review decision](summaries/model-studies.md#networkx-review-editors) | 2026-11-24 | checkpoint |
 | [When a failing test would undo a correct repair](summaries/model-studies.md#repair-check-pilot) | 2026-11-23 | completed |
 | [Model decisions after two bounded coding handoffs](summaries/model-studies.md#handoff-model) | 2026-11-18 | completed |
 | [Optional source tools against an ordinary native tool baseline](summaries/model-studies.md#native-tool-transfer) | 2026-11-08 | closed-with-gaps |

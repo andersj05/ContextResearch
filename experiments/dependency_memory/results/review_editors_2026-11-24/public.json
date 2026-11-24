@@ -1,0 +1,227 @@
+{
+  "issue": 7645,
+  "title": "`PlanarEmbedding.to_undirected()` result in a `Graph` whose edges keep the 'cw' and 'ccw' attributes of one of the half-edges.",
+  "body": "### Current Behavior\r\n\r\n`PlanarEmbedding.to_undirected()` result in a `Graph` whose edges keep the 'cw' and 'ccw' attributes of one of the half-edges.\r\n\r\n### Expected Behavior\r\n\r\nIt is documented that 'overlapping' directed edges result in and unpredictable edge attribute dict being picked for the undirected edge, no surprise there.\r\n\r\nSince the 'cw' and 'ccw' edge attributes do not make any sense in the undirected graph, I think `PlanarEmbedding.to_undirected()` should strip these attributes from all edges.\r\n\r\nMaybe `DiGraph.to_undirected()` could handle 'overlapping' edges' attributes in a defined way, such as always dropping them (unless they are equal?).\r\n\r\n### Steps to Reproduce\r\n\r\n```python\r\nimport networkx as nx\r\nG = nx.Graph(((0, 1), (1, 2), (2, 3), (3, 0), (0, 2)))\r\nis_planar, P = nx.check_planarity(G)\r\nis_planar\r\n```\r\n    True\r\n\r\n```python\r\nP[0][2], P[2][0]\r\n```\r\n    ({'cw': 1, 'ccw': 3}, {'ccw': 1, 'cw': 3})\r\n\r\n```python\r\nU = P.to_undirected()\r\nU[0][2]\r\n```\r\n    {'cw': 3, 'ccw': 1}\r\n\r\n### Environment\r\n\r\nPython version: 3.10\r\nNetworkX version: 3.3",
+  "path": "networkx/algorithms/planarity.py",
+  "method": "    def to_undirected(self, reciprocal=False, as_view=False):\n        \"\"\"\n        Returns an undirected representation of the planar embedding for directed graphs.\n\n        This method extends the functionality of `DiGraph.to_undirected()` by ensuring that\n        the `\"cw\"` and `\"ccw\"` attributes of the half-edges are excluded from the edge data\n        in the resulting undirected graph. This is specific to the requirements of planar embeddings.\n\n        Parameters\n        ----------\n        reciprocal : bool (optional)\n          If True only keep edges that appear in both directions in the original digraph.\n        as_view : bool (optional, default=False)\n            If True, return an undirected view of the original directed graph.\n            This does not create a new graph but provides a view into the original graph.\n\n        Returns\n        -------\n        G : Graph\n            An undirected graph with the same name and nodes as the original directed graph.\n            Edges are included with their data, except for the `\"cw\"` and `\"ccw\"` attributes,\n            which are omitted.\n\n        See Also\n        --------\n        DiGraph.to_undirected\n\n        Notes\n        -----\n        - If edges exist in both directions (u, v) and (v, u) in the original graph,\n          attributes for the resulting undirected edge will be combined, excluding `\"cw\"`\n          and `\"ccw\"`.\n        - This method creates a \"deepcopy\" of the node, edge, and graph attributes, ensuring\n          the resulting graph is independent of the original.\n        - Subclass-specific data structures used in the original graph may not transfer\n          to the undirected graph.\n        \"\"\"\n\n        graph_class = self.to_undirected_class()\n        if as_view is True:\n            return nx.graphviews.generic_graph_view(self, graph_class)\n        # deepcopy when not a view\n        G = graph_class()\n        G.graph.update(deepcopy(self.graph))\n        G.add_nodes_from((n, deepcopy(d)) for n, d in self._node.items())\n        if reciprocal is True:\n            G.add_edges_from(\n                (u, v, {k: deepcopy(v) for k, v in d.items() if k not in {\"cw\", \"ccw\"}})\n                for u, nbrs in self._adj.items()\n                for v, d in nbrs.items()\n                if v in self._pred[u]\n            )\n        else:\n            G.add_edges_from(\n                (u, v, {k: deepcopy(v) for k, v in d.items() if k not in {\"cw\", \"ccw\"}})\n                for u, nbrs in self._adj.items()\n                for v, d in nbrs.items()\n            )\n        return G",
+  "messages": [
+    {
+      "id": 2509756625,
+      "created": "2024-12-01T12:57:38Z",
+      "updated": "2024-12-01T12:57:38Z",
+      "kind": "conversation",
+      "author": "dschult",
+      "url": "https://github.com/networkx/networkx/pull/7750#issuecomment-2509756625",
+      "body": "Thank you for putting this together @Schwarf \r\n\r\nThese changes are made to the base class methods. But they should only apply for the PlanarEmbedding subclass. That is, someone who happens to create edge attributes named 'cw' will lose those attributes when they haven't ever used the planarity code. Can you move these changes to methods in the PlanarEmbedding class?",
+      "body_sha256": "3c1c6e0fccd29a1a95b82702a12625717914b1874d35860b2267c823046eadf7",
+      "published": "2024-12-01T12:57:38Z"
+    },
+    {
+      "id": 2509766190,
+      "created": "2024-12-01T13:18:23Z",
+      "updated": "2024-12-01T13:18:44Z",
+      "kind": "conversation",
+      "author": "Schwarf",
+      "url": "https://github.com/networkx/networkx/pull/7750#issuecomment-2509766190",
+      "body": "Hi @dschult ,\r\nthank you for your feedback. I will have a look. \r\nBest regards\r\nAndreas\r\n",
+      "body_sha256": "968e75720cfdc7758a97fdbb268cc95708bcb7e624741ab11e10c4c9f97824c5",
+      "published": "2024-12-01T13:18:23Z"
+    },
+    {
+      "id": 2509810752,
+      "created": "2024-12-01T15:15:00Z",
+      "updated": "2024-12-01T15:15:00Z",
+      "kind": "conversation",
+      "author": "Schwarf",
+      "url": "https://github.com/networkx/networkx/pull/7750#issuecomment-2509810752",
+      "body": "My update has now added an overload of the `to_undirected()` method to the class `PlanarEmbedding`. I have removed the parameter ```reciprocal``` and corresponding functionality, because in my understanding its not relevant for planarity. Am I correct? \r\nFor the `as_view `parameter I am actually not sure if its useful or not. I left the parameter but did not write a test (yet), until ist confirmed that this functionality is wanted in class `PlanarEmbedding`.\r\n\r\nThank you for your support. Looking forward to your feedback.",
+      "body_sha256": "0247171c31d511d1356dc71e6cf7e3cf2005dcf958587cc4df79c95b86669f04",
+      "published": "2024-12-01T15:15:00Z"
+    },
+    {
+      "id": 1870331062,
+      "created": "2024-12-04T21:54:00Z",
+      "updated": "2024-12-04T21:54:37Z",
+      "kind": "inline",
+      "author": "rossbar",
+      "url": "https://github.com/networkx/networkx/pull/7750#discussion_r1870331062",
+      "body": "A few minor suggestions to combine/simplify the tests - not a blocker!\r\n\r\n```suggestion\r\n    @pytest.mark.parametrize(\"graph_type\", (nx.Graph, nx.MultiGraph))\r\n    def test_graph_planar_embedding_to_undirected(self, graph_type):\r\n        G = graph_type([(0, 1), (0, 1), (1, 2), (2, 3), (3, 0), (0, 2)])\r\n        is_planar, P = nx.check_planarity(G)\r\n        assert is_planar\r\n        U = P.to_undirected()\r\n        assert isinstance(U, nx.Graph)\r\n        assert all((d == {} for _, _, d in U.edges(data=True)))\r\n```",
+      "body_sha256": "d001c097d260cb97a734c5e5de32f1f235a6a1a98dde635facb758dcc02181f4",
+      "published": "2024-12-04T21:54:37Z",
+      "anchor": {
+        "commit": "d4249b788bc17515d96bd9582ad38aab85605649",
+        "path": "networkx/algorithms/tests/test_planarity.py",
+        "first": 294,
+        "last": 314,
+        "review_id": 2479991421,
+        "text": "    def test_graph_planar_embedding_to_undirected(self):\n        G = nx.Graph(((0, 1), (1, 2), (2, 3), (3, 0), (0, 2)))\n        is_planar, P = nx.check_planarity(G)\n        assert is_planar is True\n        U = P.to_undirected()\n        assert U[0][1] == {}\n        assert U[0][2] == {}\n        assert U[0][3] == {}\n        assert U[2][3] == {}\n        assert U[1][2] == {}\n\n    def test_multigraph_planar_embedding_to_undirected(self):\n        G = nx.MultiGraph([(1, 2), (1, 2), (1, 2), (1, 2), (2, 3), (3, 1)])\n        is_planar, P = nx.check_planarity(G)\n        assert is_planar is True\n\n        U = P.to_undirected()\n        assert U[1][2] == {}\n        assert U[2][3] == {}\n        assert U[3][1] == {}\n"
+      }
+    },
+    {
+      "id": 2479991421,
+      "created": "2024-12-04T21:54:37Z",
+      "updated": null,
+      "kind": "review",
+      "author": "rossbar",
+      "url": "https://github.com/networkx/networkx/pull/7750#pullrequestreview-2479991421",
+      "body": "> My update has now added an overload of the to_undirected() method to the class PlanarEmbedding. I have removed the parameter reciprocal and corresponding functionality, because in my understanding its not relevant for planarity. Am I correct?\r\nFor the as_view parameter I am actually not sure if its useful or not. I left the parameter but did not write a test (yet), until ist confirmed that this functionality is wanted in class PlanarEmbedding.\r\n\r\nMy immediate reaction is that both `as_view` and `reciprocal` should be supported, if for no other reason than to maintain consistency with the API of the base class.\r\n\r\nRe: `as_view` - AFAIK there's no (builtin) way to filter edge *attributes* in graph views, so an `as_view=True` will result in a graph view that still has the `cw` and `ccw` attributes on the edges. My current opinion is that this shouldn't be a blocker for now.\r\n\r\nRe: `reciprocal` - I think it's a worthwhile feature to keep, even if it's not directly relevant for any sort of planarity analyses.",
+      "body_sha256": "0573a8ccc0f59e312169b5ce7e6b62dd0e25d02c6eef40f051e128eb2b3dd745",
+      "published": "2024-12-04T21:54:37Z"
+    },
+    {
+      "id": 1873419216,
+      "created": "2024-12-06T14:22:17Z",
+      "updated": "2024-12-06T20:56:46Z",
+      "kind": "inline",
+      "author": "dschult",
+      "url": "https://github.com/networkx/networkx/pull/7750#discussion_r1873419216",
+      "body": "```suggestion\r\n            If True only keep edges that appear in both directions in the original digraph.\r\n```",
+      "body_sha256": "bbe2c7f5425b18e1f55d191d96873a8abcf7cb138e3331df93cb722a1c5bbbb8",
+      "published": "2024-12-06T20:56:46Z",
+      "anchor": {
+        "commit": "fee3140b7dada53e0aeef5bf48b1eb7538d4a5ad",
+        "path": "networkx/algorithms/planarity.py",
+        "first": 1416,
+        "last": 1416,
+        "review_id": 2484973968,
+        "text": "          If True only keep edges that appear in both directions in the original digraph."
+      }
+    },
+    {
+      "id": 1873925206,
+      "created": "2024-12-06T20:12:00Z",
+      "updated": "2024-12-06T20:56:46Z",
+      "kind": "inline",
+      "author": "dschult",
+      "url": "https://github.com/networkx/networkx/pull/7750#discussion_r1873925206",
+      "body": "My understanding is that the PlanarEmbedding class only works for undirected graphs. Even though it is a subclass of `DiGraph`, it is representing undirected graphs. So I think this wording should change to something like \"non-embedded undirected graph\":\r\n```suggestion\r\n        Returns a non-embedding undirected representation of the graph.\r\n```",
+      "body_sha256": "8d71cbf6fe3cd485bfec15eaac7d9a3f8ffab24c92e7ac3128beab8fdf574470",
+      "published": "2024-12-06T20:56:46Z",
+      "anchor": {
+        "commit": "fee3140b7dada53e0aeef5bf48b1eb7538d4a5ad",
+        "path": "networkx/algorithms/planarity.py",
+        "first": 1407,
+        "last": 1407,
+        "review_id": 2484973968,
+        "text": "        Returns an undirected representation of the planar embedding for directed graphs."
+      }
+    },
+    {
+      "id": 1873927238,
+      "created": "2024-12-06T20:14:21Z",
+      "updated": "2024-12-06T20:56:46Z",
+      "kind": "inline",
+      "author": "dschult",
+      "url": "https://github.com/networkx/networkx/pull/7750#discussion_r1873927238",
+      "body": "I think referring to DiGraph here is confusing. Can we reduce the description to just the edge attributes? Something like:\r\n```suggestion\r\n        While creating the undirected graph, all edge attributes are retained except \r\n        the `\"cw\"` and `\"ccw\"` attributes which are removed from the edge data.\r\n        Those attributes are specific to the requirements of planar embeddings.\r\n```",
+      "body_sha256": "859e062bb52d9dae14ea6caf5c8b468f1cede9264d3d94d5ce0f06a543e88e56",
+      "published": "2024-12-06T20:56:46Z",
+      "anchor": {
+        "commit": "fee3140b7dada53e0aeef5bf48b1eb7538d4a5ad",
+        "path": "networkx/algorithms/planarity.py",
+        "first": 1409,
+        "last": 1411,
+        "review_id": 2484973968,
+        "text": "        This method extends the functionality of `DiGraph.to_undirected()` by ensuring that\n        the `\"cw\"` and `\"ccw\"` attributes of the half-edges are excluded from the edge data\n        in the resulting undirected graph. This is specific to the requirements of planar embeddings."
+      }
+    },
+    {
+      "id": 1873964017,
+      "created": "2024-12-06T20:38:19Z",
+      "updated": "2024-12-06T20:56:46Z",
+      "kind": "inline",
+      "author": "dschult",
+      "url": "https://github.com/networkx/networkx/pull/7750#discussion_r1873964017",
+      "body": "```suggestion\r\n            If True, return an undirected view of the PlanarEmbedding.\r\n            This does not create a new graph but provides a view into the PlanarEmbedding.\r\n```",
+      "body_sha256": "e1fb408067caaebb7cc691b75aecec0cb7473e304b6a28e59e1fbefe9a4327df",
+      "published": "2024-12-06T20:56:46Z",
+      "anchor": {
+        "commit": "fee3140b7dada53e0aeef5bf48b1eb7538d4a5ad",
+        "path": "networkx/algorithms/planarity.py",
+        "first": 1418,
+        "last": 1419,
+        "review_id": 2484973968,
+        "text": "            If True, return an undirected view of the original directed graph.\n            This does not create a new graph but provides a view into the original graph."
+      }
+    },
+    {
+      "id": 1873965076,
+      "created": "2024-12-06T20:39:35Z",
+      "updated": "2024-12-06T20:56:46Z",
+      "kind": "inline",
+      "author": "dschult",
+      "url": "https://github.com/networkx/networkx/pull/7750#discussion_r1873965076",
+      "body": "```suggestion\r\n        G : Graph\r\n            An undirected graph with the same name and nodes as the PlanarEmbedding.\r\n            Edges are included with their data, except for the `\"cw\"` and `\"ccw\"` attributes,\r\n            which are omitted.\r\n```",
+      "body_sha256": "37bbaba946f629c43d33341b0792edf6ce7cc9bdd606b1b132ba93ab8a27a3af",
+      "published": "2024-12-06T20:56:46Z",
+      "anchor": {
+        "commit": "fee3140b7dada53e0aeef5bf48b1eb7538d4a5ad",
+        "path": "networkx/algorithms/planarity.py",
+        "first": 1423,
+        "last": 1426,
+        "review_id": 2484973968,
+        "text": "        G : Graph\n            An undirected graph with the same name and nodes as the original directed graph.\n            Edges are included with their data, except for the `\"cw\"` and `\"ccw\"` attributes,\n            which are omitted."
+      }
+    },
+    {
+      "id": 1873966423,
+      "created": "2024-12-06T20:41:21Z",
+      "updated": "2024-12-06T20:56:46Z",
+      "kind": "inline",
+      "author": "dschult",
+      "url": "https://github.com/networkx/networkx/pull/7750#discussion_r1873966423",
+      "body": "I don't think the DiGraph version of undirected is helpful in describing what is going on here.\r\nActually I think it is confusing.  The embedding is **not** representing a directed graph.\r\nCan we leave out this \"See Also\" section?\r\n```suggestion\r\n```",
+      "body_sha256": "f3e6184f4377bdf381f0116fc04cbd1dbac1697af6b7d9d380feacb42ea4f87d",
+      "published": "2024-12-06T20:56:46Z",
+      "anchor": {
+        "commit": "fee3140b7dada53e0aeef5bf48b1eb7538d4a5ad",
+        "path": "networkx/algorithms/planarity.py",
+        "first": 1427,
+        "last": 1430,
+        "review_id": 2484973968,
+        "text": "\n        See Also\n        --------\n        DiGraph.to_undirected"
+      }
+    },
+    {
+      "id": 1873970463,
+      "created": "2024-12-06T20:46:01Z",
+      "updated": "2024-12-06T20:56:46Z",
+      "kind": "inline",
+      "author": "dschult",
+      "url": "https://github.com/networkx/networkx/pull/7750#discussion_r1873970463",
+      "body": "```suggestion\r\n        - If edges exist in both directions (u, v) and (v, u) in the PlanarEmbedding,\r\n            attributes for the resulting undirected edge will be combined, excluding `\"cw\"`\r\n            and `\"ccw\"`.\r\n        - A \"deepcopy\" is made of the other edge attributes as well as the\r\n            node and graph attributes, ensuring independence of the resulting graph.\r\n        - Subclass-specific data structures used in the original graph may not transfer\r\n            to the undirected graph. The resulting graph will be of type ``nx.Graph``.\r\n```",
+      "body_sha256": "35d8b31321d8deb556587e0b65af81a27ba6bdd5b271d167ea6f8feab990d504",
+      "published": "2024-12-06T20:56:46Z",
+      "anchor": {
+        "commit": "fee3140b7dada53e0aeef5bf48b1eb7538d4a5ad",
+        "path": "networkx/algorithms/planarity.py",
+        "first": 1434,
+        "last": 1440,
+        "review_id": 2484973968,
+        "text": "        - If edges exist in both directions (u, v) and (v, u) in the original graph,\n          attributes for the resulting undirected edge will be combined, excluding `\"cw\"`\n          and `\"ccw\"`.\n        - This method creates a \"deepcopy\" of the node, edge, and graph attributes, ensuring\n          the resulting graph is independent of the original.\n        - Subclass-specific data structures used in the original graph may not transfer\n          to the undirected graph."
+      }
+    },
+    {
+      "id": 2484973968,
+      "created": "2024-12-06T20:56:46Z",
+      "updated": null,
+      "kind": "review",
+      "author": "dschult",
+      "url": "https://github.com/networkx/networkx/pull/7750#pullrequestreview-2484973968",
+      "body": "Thanks for putting it into the PlanarEmbedding class. \r\nThe code looks fine. I probably would have made the `as_view` and `reciprocal` raise exceptions if used, but this is fine too. (the concept of views of planar embeddings seems strange to me; and all valid embeddings should have half-edges in both directions for every edge so reciprocal would only be needed for invalid embeddings.)\r\n\r\nMy suggestions are about the docs -- mostly about reference to \"the original graph\" being shifted to \"the PlanarEmbedding\" and related shifts away from the notation that the planar graph is some sort of directed graph when it is actually a representation of an undirected graph that happens to use a DiGraph super-class.  You can change these suggestions by using local changes/commits. The github \"add suggestion\" feature makes it easy for me to suggest, but not as easy for you to adapt that to what you want. So use whatever you need to.",
+      "body_sha256": "2c392f920c2b62b9225d62a3bb30771c3e8ff9416a6cec4c1a1db3b91756bf60",
+      "published": "2024-12-06T20:56:46Z"
+    },
+    {
+      "id": 2525006679,
+      "created": "2024-12-07T08:06:04Z",
+      "updated": "2024-12-07T08:34:33Z",
+      "kind": "conversation",
+      "author": "Schwarf",
+      "url": "https://github.com/networkx/networkx/pull/7750#issuecomment-2525006679",
+      "body": "Thank you for the detailed feedback! I appreciate your points, especially regarding the wording in the documentation. You’re absolutely correct that my description of the method was misleading, and I will make sure to update it to reflect the correct terminology and intent.\r\n\r\nI also think your suggestion to raise exceptions for as_view and reciprocal is an excellent idea. Providing immediate feedback to users about the unusual nature of the PlanarEmbedding graph is a great way to improve usability and prevent potential confusion. I’ll incorporate this change into the method as well.\r\n",
+      "body_sha256": "9a5176f47c5b22242638b7f167205aa32acdfc3301afa35ca00a8b30dd303052",
+      "published": "2024-12-07T08:06:04Z"
+    }
+  ]
+}

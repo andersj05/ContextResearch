@@ -1,0 +1,111 @@
+You are the next editor on this NetworkX pull request. Submit the production-method change you would make at this handoff, taking the issue, current implementation and review into account. You have one submission. Preserve the rest of the module.
+
+Issue #7645: `PlanarEmbedding.to_undirected()` result in a `Graph` whose edges keep the 'cw' and 'ccw' attributes of one of the half-edges.
+### Current Behavior
+
+`PlanarEmbedding.to_undirected()` result in a `Graph` whose edges keep the 'cw' and 'ccw' attributes of one of the half-edges.
+
+### Expected Behavior
+
+It is documented that 'overlapping' directed edges result in and unpredictable edge attribute dict being picked for the undirected edge, no surprise there.
+
+Since the 'cw' and 'ccw' edge attributes do not make any sense in the undirected graph, I think `PlanarEmbedding.to_undirected()` should strip these attributes from all edges.
+
+Maybe `DiGraph.to_undirected()` could handle 'overlapping' edges' attributes in a defined way, such as always dropping them (unless they are equal?).
+
+### Steps to Reproduce
+
+```python
+import networkx as nx
+G = nx.Graph(((0, 1), (1, 2), (2, 3), (3, 0), (0, 2)))
+is_planar, P = nx.check_planarity(G)
+is_planar
+```
+    True
+
+```python
+P[0][2], P[2][0]
+```
+    ({'cw': 1, 'ccw': 3}, {'ccw': 1, 'cw': 3})
+
+```python
+U = P.to_undirected()
+U[0][2]
+```
+    {'cw': 3, 'ccw': 1}
+
+### Environment
+
+Python version: 3.10
+NetworkX version: 3.3
+
+Current method in networkx/algorithms/planarity.py, class PlanarEmbedding(DiGraph). The module imports deepcopy from copy and networkx as nx.
+
+    def to_undirected(self, reciprocal=False, as_view=False):
+        """
+        Returns an undirected representation of the planar embedding for directed graphs.
+
+        This method extends the functionality of `DiGraph.to_undirected()` by ensuring that
+        the `"cw"` and `"ccw"` attributes of the half-edges are excluded from the edge data
+        in the resulting undirected graph. This is specific to the requirements of planar embeddings.
+
+        Parameters
+        ----------
+        reciprocal : bool (optional)
+          If True only keep edges that appear in both directions in the original digraph.
+        as_view : bool (optional, default=False)
+            If True, return an undirected view of the original directed graph.
+            This does not create a new graph but provides a view into the original graph.
+
+        Returns
+        -------
+        G : Graph
+            An undirected graph with the same name and nodes as the original directed graph.
+            Edges are included with their data, except for the `"cw"` and `"ccw"` attributes,
+            which are omitted.
+
+        See Also
+        --------
+        DiGraph.to_undirected
+
+        Notes
+        -----
+        - If edges exist in both directions (u, v) and (v, u) in the original graph,
+          attributes for the resulting undirected edge will be combined, excluding `"cw"`
+          and `"ccw"`.
+        - This method creates a "deepcopy" of the node, edge, and graph attributes, ensuring
+          the resulting graph is independent of the original.
+        - Subclass-specific data structures used in the original graph may not transfer
+          to the undirected graph.
+        """
+
+        graph_class = self.to_undirected_class()
+        if as_view is True:
+            return nx.graphviews.generic_graph_view(self, graph_class)
+        # deepcopy when not a view
+        G = graph_class()
+        G.graph.update(deepcopy(self.graph))
+        G.add_nodes_from((n, deepcopy(d)) for n, d in self._node.items())
+        if reciprocal is True:
+            G.add_edges_from(
+                (u, v, {k: deepcopy(v) for k, v in d.items() if k not in {"cw", "ccw"}})
+                for u, nbrs in self._adj.items()
+                for v, d in nbrs.items()
+                if v in self._pred[u]
+            )
+        else:
+            G.add_edges_from(
+                (u, v, {k: deepcopy(v) for k, v in d.items() if k not in {"cw", "ccw"}})
+                for u, nbrs in self._adj.items()
+                for v, d in nbrs.items()
+            )
+        return G
+
+Review at handoff (chronological)
+
+2024-12-07T08:06:04Z  Schwarf  (conversation)  edited 2024-12-07T08:34:33Z
+Thank you for the detailed feedback! I appreciate your points, especially regarding the wording in the documentation. You’re absolutely correct that my description of the method was misleading, and I will make sure to update it to reflect the correct terminology and intent.
+
+I also think your suggestion to raise exceptions for as_view and reciprocal is an excellent idea. Providing immediate feedback to users about the unusual nature of the PlanarEmbedding graph is a great way to improve usability and prevent potential confusion. I’ll incorporate this change into the method as well.
+
+Return the complete replacement def to_undirected in the JSON answer string, including its docstring and body, without Markdown fences. You can return UNCHANGED if this method should stay as written.

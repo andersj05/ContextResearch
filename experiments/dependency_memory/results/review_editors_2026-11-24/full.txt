@@ -1,0 +1,286 @@
+You are the next editor on this NetworkX pull request. Submit the production-method change you would make at this handoff, taking the issue, current implementation and review into account. You have one submission. Preserve the rest of the module.
+
+Issue #7645: `PlanarEmbedding.to_undirected()` result in a `Graph` whose edges keep the 'cw' and 'ccw' attributes of one of the half-edges.
+### Current Behavior
+
+`PlanarEmbedding.to_undirected()` result in a `Graph` whose edges keep the 'cw' and 'ccw' attributes of one of the half-edges.
+
+### Expected Behavior
+
+It is documented that 'overlapping' directed edges result in and unpredictable edge attribute dict being picked for the undirected edge, no surprise there.
+
+Since the 'cw' and 'ccw' edge attributes do not make any sense in the undirected graph, I think `PlanarEmbedding.to_undirected()` should strip these attributes from all edges.
+
+Maybe `DiGraph.to_undirected()` could handle 'overlapping' edges' attributes in a defined way, such as always dropping them (unless they are equal?).
+
+### Steps to Reproduce
+
+```python
+import networkx as nx
+G = nx.Graph(((0, 1), (1, 2), (2, 3), (3, 0), (0, 2)))
+is_planar, P = nx.check_planarity(G)
+is_planar
+```
+    True
+
+```python
+P[0][2], P[2][0]
+```
+    ({'cw': 1, 'ccw': 3}, {'ccw': 1, 'cw': 3})
+
+```python
+U = P.to_undirected()
+U[0][2]
+```
+    {'cw': 3, 'ccw': 1}
+
+### Environment
+
+Python version: 3.10
+NetworkX version: 3.3
+
+Current method in networkx/algorithms/planarity.py, class PlanarEmbedding(DiGraph). The module imports deepcopy from copy and networkx as nx.
+
+    def to_undirected(self, reciprocal=False, as_view=False):
+        """
+        Returns an undirected representation of the planar embedding for directed graphs.
+
+        This method extends the functionality of `DiGraph.to_undirected()` by ensuring that
+        the `"cw"` and `"ccw"` attributes of the half-edges are excluded from the edge data
+        in the resulting undirected graph. This is specific to the requirements of planar embeddings.
+
+        Parameters
+        ----------
+        reciprocal : bool (optional)
+          If True only keep edges that appear in both directions in the original digraph.
+        as_view : bool (optional, default=False)
+            If True, return an undirected view of the original directed graph.
+            This does not create a new graph but provides a view into the original graph.
+
+        Returns
+        -------
+        G : Graph
+            An undirected graph with the same name and nodes as the original directed graph.
+            Edges are included with their data, except for the `"cw"` and `"ccw"` attributes,
+            which are omitted.
+
+        See Also
+        --------
+        DiGraph.to_undirected
+
+        Notes
+        -----
+        - If edges exist in both directions (u, v) and (v, u) in the original graph,
+          attributes for the resulting undirected edge will be combined, excluding `"cw"`
+          and `"ccw"`.
+        - This method creates a "deepcopy" of the node, edge, and graph attributes, ensuring
+          the resulting graph is independent of the original.
+        - Subclass-specific data structures used in the original graph may not transfer
+          to the undirected graph.
+        """
+
+        graph_class = self.to_undirected_class()
+        if as_view is True:
+            return nx.graphviews.generic_graph_view(self, graph_class)
+        # deepcopy when not a view
+        G = graph_class()
+        G.graph.update(deepcopy(self.graph))
+        G.add_nodes_from((n, deepcopy(d)) for n, d in self._node.items())
+        if reciprocal is True:
+            G.add_edges_from(
+                (u, v, {k: deepcopy(v) for k, v in d.items() if k not in {"cw", "ccw"}})
+                for u, nbrs in self._adj.items()
+                for v, d in nbrs.items()
+                if v in self._pred[u]
+            )
+        else:
+            G.add_edges_from(
+                (u, v, {k: deepcopy(v) for k, v in d.items() if k not in {"cw", "ccw"}})
+                for u, nbrs in self._adj.items()
+                for v, d in nbrs.items()
+            )
+        return G
+
+Review at handoff (chronological)
+
+2024-12-01T12:57:38Z  dschult  (conversation)
+Thank you for putting this together @Schwarf 
+
+These changes are made to the base class methods. But they should only apply for the PlanarEmbedding subclass. That is, someone who happens to create edge attributes named 'cw' will lose those attributes when they haven't ever used the planarity code. Can you move these changes to methods in the PlanarEmbedding class?
+
+---
+
+2024-12-01T13:18:23Z  Schwarf  (conversation)  edited 2024-12-01T13:18:44Z
+Hi @dschult ,
+thank you for your feedback. I will have a look. 
+Best regards
+Andreas
+
+---
+
+2024-12-01T15:15:00Z  Schwarf  (conversation)
+My update has now added an overload of the `to_undirected()` method to the class `PlanarEmbedding`. I have removed the parameter ```reciprocal``` and corresponding functionality, because in my understanding its not relevant for planarity. Am I correct? 
+For the `as_view `parameter I am actually not sure if its useful or not. I left the parameter but did not write a test (yet), until ist confirmed that this functionality is wanted in class `PlanarEmbedding`.
+
+Thank you for your support. Looking forward to your feedback.
+
+---
+
+2024-12-04T21:54:37Z  rossbar  (inline)
+On networkx/algorithms/tests/test_planarity.py lines 294–314 at d4249b788bc1:
+    def test_graph_planar_embedding_to_undirected(self):
+        G = nx.Graph(((0, 1), (1, 2), (2, 3), (3, 0), (0, 2)))
+        is_planar, P = nx.check_planarity(G)
+        assert is_planar is True
+        U = P.to_undirected()
+        assert U[0][1] == {}
+        assert U[0][2] == {}
+        assert U[0][3] == {}
+        assert U[2][3] == {}
+        assert U[1][2] == {}
+
+    def test_multigraph_planar_embedding_to_undirected(self):
+        G = nx.MultiGraph([(1, 2), (1, 2), (1, 2), (1, 2), (2, 3), (3, 1)])
+        is_planar, P = nx.check_planarity(G)
+        assert is_planar is True
+
+        U = P.to_undirected()
+        assert U[1][2] == {}
+        assert U[2][3] == {}
+        assert U[3][1] == {}
+
+A few minor suggestions to combine/simplify the tests - not a blocker!
+
+```suggestion
+    @pytest.mark.parametrize("graph_type", (nx.Graph, nx.MultiGraph))
+    def test_graph_planar_embedding_to_undirected(self, graph_type):
+        G = graph_type([(0, 1), (0, 1), (1, 2), (2, 3), (3, 0), (0, 2)])
+        is_planar, P = nx.check_planarity(G)
+        assert is_planar
+        U = P.to_undirected()
+        assert isinstance(U, nx.Graph)
+        assert all((d == {} for _, _, d in U.edges(data=True)))
+```
+
+---
+
+2024-12-04T21:54:37Z  rossbar  (review)
+> My update has now added an overload of the to_undirected() method to the class PlanarEmbedding. I have removed the parameter reciprocal and corresponding functionality, because in my understanding its not relevant for planarity. Am I correct?
+For the as_view parameter I am actually not sure if its useful or not. I left the parameter but did not write a test (yet), until ist confirmed that this functionality is wanted in class PlanarEmbedding.
+
+My immediate reaction is that both `as_view` and `reciprocal` should be supported, if for no other reason than to maintain consistency with the API of the base class.
+
+Re: `as_view` - AFAIK there's no (builtin) way to filter edge *attributes* in graph views, so an `as_view=True` will result in a graph view that still has the `cw` and `ccw` attributes on the edges. My current opinion is that this shouldn't be a blocker for now.
+
+Re: `reciprocal` - I think it's a worthwhile feature to keep, even if it's not directly relevant for any sort of planarity analyses.
+
+---
+
+2024-12-06T20:56:46Z  dschult  (inline)
+On networkx/algorithms/planarity.py lines 1416–1416 at fee3140b7dad:
+          If True only keep edges that appear in both directions in the original digraph.
+```suggestion
+            If True only keep edges that appear in both directions in the original digraph.
+```
+
+---
+
+2024-12-06T20:56:46Z  dschult  (inline)
+On networkx/algorithms/planarity.py lines 1407–1407 at fee3140b7dad:
+        Returns an undirected representation of the planar embedding for directed graphs.
+My understanding is that the PlanarEmbedding class only works for undirected graphs. Even though it is a subclass of `DiGraph`, it is representing undirected graphs. So I think this wording should change to something like "non-embedded undirected graph":
+```suggestion
+        Returns a non-embedding undirected representation of the graph.
+```
+
+---
+
+2024-12-06T20:56:46Z  dschult  (inline)
+On networkx/algorithms/planarity.py lines 1409–1411 at fee3140b7dad:
+        This method extends the functionality of `DiGraph.to_undirected()` by ensuring that
+        the `"cw"` and `"ccw"` attributes of the half-edges are excluded from the edge data
+        in the resulting undirected graph. This is specific to the requirements of planar embeddings.
+I think referring to DiGraph here is confusing. Can we reduce the description to just the edge attributes? Something like:
+```suggestion
+        While creating the undirected graph, all edge attributes are retained except 
+        the `"cw"` and `"ccw"` attributes which are removed from the edge data.
+        Those attributes are specific to the requirements of planar embeddings.
+```
+
+---
+
+2024-12-06T20:56:46Z  dschult  (inline)
+On networkx/algorithms/planarity.py lines 1418–1419 at fee3140b7dad:
+            If True, return an undirected view of the original directed graph.
+            This does not create a new graph but provides a view into the original graph.
+```suggestion
+            If True, return an undirected view of the PlanarEmbedding.
+            This does not create a new graph but provides a view into the PlanarEmbedding.
+```
+
+---
+
+2024-12-06T20:56:46Z  dschult  (inline)
+On networkx/algorithms/planarity.py lines 1423–1426 at fee3140b7dad:
+        G : Graph
+            An undirected graph with the same name and nodes as the original directed graph.
+            Edges are included with their data, except for the `"cw"` and `"ccw"` attributes,
+            which are omitted.
+```suggestion
+        G : Graph
+            An undirected graph with the same name and nodes as the PlanarEmbedding.
+            Edges are included with their data, except for the `"cw"` and `"ccw"` attributes,
+            which are omitted.
+```
+
+---
+
+2024-12-06T20:56:46Z  dschult  (inline)
+On networkx/algorithms/planarity.py lines 1427–1430 at fee3140b7dad:
+
+        See Also
+        --------
+        DiGraph.to_undirected
+I don't think the DiGraph version of undirected is helpful in describing what is going on here.
+Actually I think it is confusing.  The embedding is **not** representing a directed graph.
+Can we leave out this "See Also" section?
+```suggestion
+```
+
+---
+
+2024-12-06T20:56:46Z  dschult  (inline)
+On networkx/algorithms/planarity.py lines 1434–1440 at fee3140b7dad:
+        - If edges exist in both directions (u, v) and (v, u) in the original graph,
+          attributes for the resulting undirected edge will be combined, excluding `"cw"`
+          and `"ccw"`.
+        - This method creates a "deepcopy" of the node, edge, and graph attributes, ensuring
+          the resulting graph is independent of the original.
+        - Subclass-specific data structures used in the original graph may not transfer
+          to the undirected graph.
+```suggestion
+        - If edges exist in both directions (u, v) and (v, u) in the PlanarEmbedding,
+            attributes for the resulting undirected edge will be combined, excluding `"cw"`
+            and `"ccw"`.
+        - A "deepcopy" is made of the other edge attributes as well as the
+            node and graph attributes, ensuring independence of the resulting graph.
+        - Subclass-specific data structures used in the original graph may not transfer
+            to the undirected graph. The resulting graph will be of type ``nx.Graph``.
+```
+
+---
+
+2024-12-06T20:56:46Z  dschult  (review)
+Thanks for putting it into the PlanarEmbedding class. 
+The code looks fine. I probably would have made the `as_view` and `reciprocal` raise exceptions if used, but this is fine too. (the concept of views of planar embeddings seems strange to me; and all valid embeddings should have half-edges in both directions for every edge so reciprocal would only be needed for invalid embeddings.)
+
+My suggestions are about the docs -- mostly about reference to "the original graph" being shifted to "the PlanarEmbedding" and related shifts away from the notation that the planar graph is some sort of directed graph when it is actually a representation of an undirected graph that happens to use a DiGraph super-class.  You can change these suggestions by using local changes/commits. The github "add suggestion" feature makes it easy for me to suggest, but not as easy for you to adapt that to what you want. So use whatever you need to.
+
+---
+
+2024-12-07T08:06:04Z  Schwarf  (conversation)  edited 2024-12-07T08:34:33Z
+Thank you for the detailed feedback! I appreciate your points, especially regarding the wording in the documentation. You’re absolutely correct that my description of the method was misleading, and I will make sure to update it to reflect the correct terminology and intent.
+
+I also think your suggestion to raise exceptions for as_view and reciprocal is an excellent idea. Providing immediate feedback to users about the unusual nature of the PlanarEmbedding graph is a great way to improve usability and prevent potential confusion. I’ll incorporate this change into the method as well.
+
+Return the complete replacement def to_undirected in the JSON answer string, including its docstring and body, without Markdown fences. You can return UNCHANGED if this method should stay as written.

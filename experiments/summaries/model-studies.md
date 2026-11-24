@@ -26,6 +26,22 @@ Protocol: [experiments/dependency_memory/trace_repair/PROTOCOL.md](../dependency
 
 Saved results: [experiments/dependency_memory/results/trace_repair_2026-11-24](../dependency_memory/results/trace_repair_2026-11-24).
 
+## networkx-review-editors
+
+**Fresh editors at a NetworkX review decision** — 2026-11-24 · checkpoint
+
+Frozen one-turn comparison at the last NetworkX revision before the December 7 author decision, with a withheld-message control.
+
+**Limits:** One previously examined PR. No fresh patch outcomes recorded at input freeze.
+
+Read first: [experiments/dependency_memory/review_editors/PROTOCOL.md](../dependency_memory/review_editors/PROTOCOL.md).
+
+Implementation: [experiments/dependency_memory/review_editors](../dependency_memory/review_editors).
+
+Protocol: [experiments/dependency_memory/review_editors/PROTOCOL.md](../dependency_memory/review_editors/PROTOCOL.md).
+
+Saved results: [experiments/dependency_memory/results/review_editors_2026-11-24](../dependency_memory/results/review_editors_2026-11-24).
+
 ## repair-check-pilot
 
 **When a failing test would undo a correct repair** — 2026-11-23 · completed
