@@ -445,7 +445,7 @@ def main() -> int:
 
     from experiments.dependency_memory.paired_receipts.evidence import verify as verify_paired_receipts
     from experiments.dependency_memory.paired_receipts import (
-        prefix_inference, reference_replay, transfer, truncation, witness_capacity,
+        prefix_inference, public_handoff, reference_replay, transfer, truncation, witness_capacity,
     )
     try:
         counts.update({"paired_receipts_" + key: value for key, value in verify_paired_receipts().items()})
@@ -454,7 +454,8 @@ def main() -> int:
         counts["paired_receipts_truncation_round_trips"] = truncation.verify()
         counts["paired_receipts_prefix_preimages"] = prefix_inference.verify()
         counts["paired_receipts_witness_families"] = witness_capacity.verify()
-    except (ValueError, OSError, KeyError, TypeError) as exc:
+        counts["repair_handoff_public_overflow_patches"] = public_handoff.verify()
+    except (ValueError, OSError, KeyError, TypeError, subprocess.SubprocessError) as exc:
         errors.append(f"Paired receipt evidence validation failed: {exc}")
 
     from experiments.dependency_memory.handoff_reuse.verification import verify as verify_handoff

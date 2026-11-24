@@ -1,0 +1,168 @@
+{
+  "kind": "retrospective development diagnostic",
+  "new_model_calls": 0,
+  "bindings": {
+    "experiments/dependency_memory/results/paired_receipts_2026-11-18/partial-answers.json": "d99fb0aaf472ce44f73f807246bd27f2f76a9802879ae5c1a9fce0935d77e8ab",
+    "experiments/dependency_memory/results/paired_receipts_2026-11-18/reference-transfer.json": "009119e181478741465805c0be2288f653570f9e9bf40738fbff385299d4bf3b",
+    "experiments/dependency_memory/paired_receipts/public_handoff.py": "089d7797cfdc6d7edd85c38e358a4c73133002950b149700397ae874dad5881c",
+    "experiments/dependency_memory/results/decision_tools_fresh_2026-11-06/source_archives/b8.tar.gz": "d6298ec2da780af9f31b23047d08847717f4c4f1e9e717c4633316f5f6564b0b",
+    "experiments/dependency_memory/results/decision_tools_fresh_2026-11-06/reference/b8/tomlkit/container.py": "658c50a86e0185d4e8c56198c7da9aff247ba2f8655af05fc47ec374752c543b",
+    "experiments/dependency_memory/results/decision_tools_fresh_2026-11-06/episodes/b8--r1--bundle/changes.json": "9cc988bf134abd7a791b25df17dd68c87698621d8ace71f2d212fb8844d28a19",
+    "experiments/dependency_memory/results/decision_tools_fresh_2026-11-06/episodes/b8--r1--reader/changes.json": "a83de5dacf627a6ef2c411cde4e76214dbbaef209ee39dc469078c27b06f7843",
+    "experiments/dependency_memory/results/decision_tools_fresh_2026-11-06/episodes/b8--r2--bundle/changes.json": "c374ecabdc9ee55413b1a88a18b83e0613338c18c372c9a79d87ff7d58fb8e68",
+    "experiments/dependency_memory/results/decision_tools_fresh_2026-11-06/episodes/b8--r2--reader/changes.json": "fde4fc66ec06f6bc05517a88cf23c3ab6ff1a092b2c04bf2893c82f6b1b78ce5"
+  },
+  "opportunities": {
+    "patches_per_cohort": {
+      "nov16_round_two": 32,
+      "development": 32,
+      "separate_transfer": 25
+    },
+    "overflow_patches": [
+      {
+        "patch": "b8--r1--bundle",
+        "repository": "python-poetry/tomlkit",
+        "upstream_pr": 677,
+        "failing_occurrences": 12,
+        "public_name_matches": [],
+        "test_functions": {
+          "tests.test_toml_document::test_update_out_of_order_table_preserves_siblings": 12
+        },
+        "public_grade_sha256": "236dbcfc0a3904ffd5d08e66fa773bd23270306015d9aa84ad1f90bce7b8ed92",
+        "candidate_grade_sha256": "bded5254f31ae0cc308faf6e888c8f2c0a8a71f49d29ec4a7ebffda6eaf0f64e"
+      },
+      {
+        "patch": "b8--r1--reader",
+        "repository": "python-poetry/tomlkit",
+        "upstream_pr": 677,
+        "failing_occurrences": 12,
+        "public_name_matches": [],
+        "test_functions": {
+          "tests.test_toml_document::test_update_out_of_order_table_preserves_siblings": 12
+        },
+        "public_grade_sha256": "236dbcfc0a3904ffd5d08e66fa773bd23270306015d9aa84ad1f90bce7b8ed92",
+        "candidate_grade_sha256": "bb47855ca1e5ef6c2596fa270cbee742101933188e714ed836dd9bbdb1f960ec"
+      },
+      {
+        "patch": "b8--r2--reader",
+        "repository": "python-poetry/tomlkit",
+        "upstream_pr": 677,
+        "failing_occurrences": 12,
+        "public_name_matches": [],
+        "test_functions": {
+          "tests.test_toml_document::test_update_out_of_order_table_preserves_siblings": 12
+        },
+        "public_grade_sha256": "236dbcfc0a3904ffd5d08e66fa773bd23270306015d9aa84ad1f90bce7b8ed92",
+        "candidate_grade_sha256": "2b53c6ab1c048afe976b58ee5c747aae25debb21c0ed52fd463de20b841a4ed7"
+      },
+      {
+        "patch": "c7--r1--native",
+        "repository": "python-poetry/tomlkit",
+        "upstream_pr": 705,
+        "failing_occurrences": 3,
+        "public_name_matches": [],
+        "test_functions": {
+          "tests.test_api::test_comment_apis_preserve_tabs_and_unicode": 1,
+          "tests.test_api::test_comment_preserves_valid_line_endings": 2
+        },
+        "public_grade_sha256": "0faee607ebdd4334975320fcab46221218157c0eb5bb6ed1a18549d3e29cc547",
+        "candidate_grade_sha256": "41ec0e265fdde770c2196ce7adafb9d32c08c1a55fb6be0d3fe4167c70a822c6"
+      }
+    ]
+  },
+  "public_example": {
+    "original_report": "https://github.com/python-poetry/tomlkit/issues/675",
+    "base_commit": "eddd27e43a62fe58707c311bfad2f52e72493f53",
+    "reference_commit": "9cfbeba6fb5f18a8d133e20043c51f39d9205899",
+    "sources": {
+      "base": {
+        "checks": {
+          "bulk_update": {
+            "dump_succeeded": false,
+            "exception": "IndexError"
+          },
+          "separate_assignments": {
+            "dump_succeeded": true,
+            "untouched_value_in_serialized_output": false,
+            "untouched_value_in_document": false
+          }
+        },
+        "historical_candidate_grade_pass": null
+      },
+      "reference": {
+        "checks": {
+          "bulk_update": {
+            "dump_succeeded": true,
+            "untouched_value_in_serialized_output": true,
+            "untouched_value_in_document": true
+          },
+          "separate_assignments": {
+            "dump_succeeded": true,
+            "untouched_value_in_serialized_output": true,
+            "untouched_value_in_document": true
+          }
+        },
+        "historical_candidate_grade_pass": null
+      },
+      "b8--r1--bundle": {
+        "checks": {
+          "bulk_update": {
+            "dump_succeeded": true,
+            "untouched_value_in_serialized_output": false,
+            "untouched_value_in_document": false
+          },
+          "separate_assignments": {
+            "dump_succeeded": true,
+            "untouched_value_in_serialized_output": false,
+            "untouched_value_in_document": false
+          }
+        },
+        "historical_candidate_grade_pass": false
+      },
+      "b8--r1--reader": {
+        "checks": {
+          "bulk_update": {
+            "dump_succeeded": true,
+            "untouched_value_in_serialized_output": false,
+            "untouched_value_in_document": false
+          },
+          "separate_assignments": {
+            "dump_succeeded": true,
+            "untouched_value_in_serialized_output": false,
+            "untouched_value_in_document": false
+          }
+        },
+        "historical_candidate_grade_pass": false
+      },
+      "b8--r2--bundle": {
+        "checks": {
+          "bulk_update": {
+            "dump_succeeded": true,
+            "untouched_value_in_serialized_output": true,
+            "untouched_value_in_document": true
+          },
+          "separate_assignments": {
+            "dump_succeeded": true,
+            "untouched_value_in_serialized_output": true,
+            "untouched_value_in_document": true
+          }
+        },
+        "historical_candidate_grade_pass": true
+      },
+      "b8--r2--reader": {
+        "checks": {
+          "bulk_update": {
+            "dump_succeeded": false,
+            "exception": "IndexError"
+          },
+          "separate_assignments": {
+            "dump_succeeded": true,
+            "untouched_value_in_serialized_output": false,
+            "untouched_value_in_document": false
+          }
+        },
+        "historical_candidate_grade_pass": false
+      }
+    }
+  }
+}

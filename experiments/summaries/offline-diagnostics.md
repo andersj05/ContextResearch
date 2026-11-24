@@ -5,6 +5,22 @@
 Generated from [registry.csv](../registry.csv); original reports and frozen
 contracts remain authoritative. Summaries describe the dated study scope.
 
+## public-repair-handoff-feasibility
+
+**Can an editor obtain the failure evidence in a handoff?** — 2026-11-23 · offline-complete
+
+Four of 89 fixed patches overflowed, on two TOMLKit issues. No overflow failing ID matched an original public-base grade name. A public untouched-value check distinguished one passing and three failing candidates on one issue.
+
+**Limits:** Post-hoc development check. Three overflow patches repeated the same twelve parameterizations. Test identity visibility differs from behavioral observability. No new editor trial, discovery success rate or measured repair gain.
+
+Claims: [C93](../../paper/claims.csv).
+
+Read first: [research/REPAIR_HANDOFF_DIRECTION_2026-11-23.md](../../research/REPAIR_HANDOFF_DIRECTION_2026-11-23.md).
+
+Implementation: [experiments/dependency_memory/paired_receipts/public_handoff.py](../dependency_memory/paired_receipts/public_handoff.py).
+
+Saved results: [experiments/dependency_memory/results/repair_handoff_direction_2026-11-23/feasibility.json](../dependency_memory/results/repair_handoff_direction_2026-11-23/feasibility.json).
+
 ## paired-receipt-grade-replay
 
 **How many recorded test results survive a short receipt?** — 2026-11-18 · offline-complete

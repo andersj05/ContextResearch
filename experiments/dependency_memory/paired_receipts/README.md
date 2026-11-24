@@ -36,3 +36,9 @@ when each follow-up was fixed.
 The final [capacity calculation](../results/paired_receipts_2026-11-18/witness-capacity.json)
 uses only dictionary sizes. It tests the exact minimum count of messages for
 two guaranteed failures against all witness families through six tests.
+
+The [next-study note](../../../research/REPAIR_HANDOFF_DIRECTION_2026-11-23.md)
+audits the public visibility of overflow cases and replays a TOMLKit
+report on six source states. Run
+`python -m experiments.dependency_memory.paired_receipts.public_handoff check`
+to reproduce that separate development check.

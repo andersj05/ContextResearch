@@ -102,10 +102,11 @@ this catalog; see [scope and maintenance](README.md).
 
 ## Offline diagnostics and evidence replays
 
-[Read all 23 summaries](summaries/offline-diagnostics.md).
+[Read all 24 summaries](summaries/offline-diagnostics.md).
 
 | Study | Evidence date | Status |
 |---|---|---|
+| [Can an editor obtain the failure evidence in a handoff?](summaries/offline-diagnostics.md#public-repair-handoff-feasibility) | 2026-11-23 | offline-complete |
 | [How many recorded test results survive a short receipt?](summaries/offline-diagnostics.md#paired-receipt-grade-replay) | 2026-11-18 | offline-complete |
 | [Reusing exact execution evidence across coding handoffs](summaries/offline-diagnostics.md#handoff-reuse) | 2026-11-18 | offline-complete |
 | [Exact inspection policies on small codebases](summaries/offline-diagnostics.md#codebase-policy) | 2026-11-06 | offline-complete |

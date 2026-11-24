@@ -586,3 +586,11 @@ records these scopes and requires binding the installed client before launch.
 - Zhao's Fall 2017 MIT course, Lecture 2 notes by Chen, §2.1. Reviewed
   Mantel's finite bound, the degree-sum proof and the extremal balanced
   bipartite graph used for two failing IDs. [Course notes](https://yufeizhao.com/gtac/fa17/gtac17.pdf)
+
+### November 23 public repair observation
+
+Read the original posting and reporter's later clarification on TOMLKit
+issue #675. The original gave an input and a bulk-update exception. The
+clarification described an unrelated table entry disappearing even when
+the output serialized. The [development check](../research/REPAIR_HANDOFF_DIRECTION_2026-11-23.md)
+keeps these two sources of expected behavior distinct. [Original issue and discussion](https://github.com/python-poetry/tomlkit/issues/675)
