@@ -1,0 +1,115 @@
+{
+  "episode": "click-3079-trace",
+  "lookup": [
+    [
+      "src/click/testing.py",
+      194,
+      "Result.output",
+      202
+    ],
+    [
+      "src/click/testing.py",
+      433,
+      "CliRunner.invoke",
+      535
+    ],
+    [
+      "src/click/testing.py",
+      173,
+      "Result.__init__",
+      192
+    ],
+    [
+      "src/click/testing.py",
+      101,
+      "StreamMixer.__del__",
+      111
+    ],
+    [
+      "src/click/testing.py",
+      279,
+      "CliRunner.isolation",
+      431
+    ],
+    [
+      "src/click/testing.py",
+      79,
+      "BytesIOCopy.flush",
+      81
+    ],
+    [
+      "src/click/core.py",
+      1325,
+      "Command.main",
+      1421
+    ],
+    [
+      "src/click/core.py",
+      481,
+      "Context.__exit__",
+      493
+    ]
+  ],
+  "trace_fallback": false,
+  "source": "src/click/testing.py (Result.output)\n192:         self.exc_info = exc_info\n193: \n194:     @property\n195:     def output(self) -> str:\n196:         \"\"\"The terminal output as unicode string, as the user would see it.\n197: \n198:         .. versionchanged:: 8.2\n199:             No longer a proxy for ``self.stdout``. Now has its own independent stream\n200:             that is mixing `<stdout>` and `<stderr>`, in the order they were written.\n201:         \"\"\"\n202:         return self.output_bytes.decode(self.runner.charset, \"replace\").replace(\n203:             \"\\r\\n\", \"\\n\"\n204:         )\n205: \n206:     @property\n207:     def stdout(self) -> str:\n208:         \"\"\"The standard output as unicode string.\"\"\"\n209:         return self.stdout_bytes.decode(self.runner.charset, \"replace\").replace(\n210:             \"\\r\\n\", \"\\n\"\n211:         )\n212: \n213:     @property\n214:     def stderr(self) -> str:\n215:         \"\"\"The standard error as unicode string.\n\nsrc/click/testing.py (CliRunner.invoke)\n431:             formatting.FORCED_WIDTH = old_forced_width\n432: \n433:     def invoke(\n434:         self,\n435:         cli: Command,\n436:         args: str | cabc.Sequence[str] | None = None,\n437:         input: str | bytes | t.IO[t.Any] | None = None,\n438:         env: cabc.Mapping[str, str | None] | None = None,\n439:         catch_exceptions: bool | None = None,\n440:         color: bool = False,\n441:         **extra: t.Any,\n442:     ) -> Result:\n529:                 sys.stdout.flush()\n530:                 sys.stderr.flush()\n531:                 stdout = outstreams[0].getvalue()\n532:                 stderr = outstreams[1].getvalue()\n533:                 output = outstreams[2].getvalue()\n534: \n535:         return Result(\n536:             runner=self,\n537:             stdout_bytes=stdout,\n538:             stderr_bytes=stderr,\n539:             output_bytes=output,\n540:             return_value=return_value,\n541:             exit_code=exit_code,\n\nsrc/click/testing.py (Result.__init__)\n171:     \"\"\"\n172: \n173:     def __init__(\n174:         self,\n175:         runner: CliRunner,\n176:         stdout_bytes: bytes,\n177:         stderr_bytes: bytes,\n178:         output_bytes: bytes,\n179:         return_value: t.Any,\n180:         exit_code: int,\n181:         exception: BaseException | None,\n182:         exc_info: tuple[type[BaseException], BaseException, TracebackType]\n183:         | None = None,\n184:     ):\n185:         self.runner = runner\n186:         self.stdout_bytes = stdout_bytes\n187:         self.stderr_bytes = stderr_bytes\n188:         self.output_bytes = output_bytes\n189:         self.return_value = return_value\n190:         self.exit_code = exit_code\n191:         self.exception = exception\n192:         self.exc_info = exc_info\n193: \n194:     @property\n195:     def output(self) -> str:\n196:         \"\"\"The terminal output as unicode string, as the user would see it.\n197: \n198:         .. versionchanged:: 8.2\n\nsrc/click/testing.py (StreamMixer.__del__)\n99:         self.stderr: io.BytesIO = BytesIOCopy(copy_to=self.output)\n100: \n101:     def __del__(self) -> None:\n102:         \"\"\"\n103:         Guarantee that embedded file-like objects are closed in a\n104:         predictable order, protecting against races between\n105:         self.output being closed and other streams being flushed on close\n106: \n107:         .. versionadded:: 8.2.2\n108:         \"\"\"\n109:         self.stderr.close()\n110:         self.stdout.close()\n111:         self.output.close()\n112: \n113: \n114: class _NamedTextIOWrapper(io.TextIOWrapper):\n115:     def __init__(\n116:         self, buffer: t.BinaryIO, name: str, mode: str, **kwargs: t.Any\n117:     ) -> None:\n118:         super().__init__(buffer, **kwargs)\n119:         self._name = name\n120:         self._mode = mode\n121: \n122:     @property\n\nsrc/click/testing.py (CliRunner.isolation)\n277:         return rv\n278: \n279:     @contextlib.contextmanager\n280:     def isolation(\n281:         self,\n282:         input: str | bytes | t.IO[t.Any] | None = None,\n283:         env: cabc.Mapping[str, str | None] | None = None,\n284:         color: bool = False,\n285:     ) -> cabc.Iterator[tuple[io.BytesIO, io.BytesIO, io.BytesIO]]:\n290:         prompt functionality).\n425:             sys.stdin = old_stdin\n426:             termui.visible_prompt_func = old_visible_prompt_func\n427:             termui.hidden_prompt_func = old_hidden_prompt_func\n428:             termui._getchar = old__getchar_func\n429:             utils.should_strip_ansi = old_should_strip_ansi  # type: ignore\n430:             _compat.should_strip_ansi = old__compat_should_strip_ansi\n431:             formatting.FORCED_WIDTH = old_forced_width\n432: \n433:     def invoke(\n434:         self,\n435:         cli: Command,\n436:         args: str | cabc.Sequence[str] | None = None,\n\nsrc/click/testing.py (BytesIOCopy.flush)\n75:     def __init__(self, copy_to: io.BytesIO) -> None:\n76:         super().__init__()\n77:         self.copy_to = copy_to\n78: \n79:     def flush(self) -> None:\n80:         super().flush()\n81:         self.copy_to.flush()\n82: \n83:     def write(self, b: ReadableBuffer) -> int:\n84:         self.copy_to.write(b)\n85:         return super().write(b)\n86: \n87: \n88: class StreamMixer:\n89:     \"\"\"Mixes `<stdout>` and `<stderr>` streams.\n90: \n91:     The result is available in the ``output`` attribute.\n92: \n93:     .. versionadded:: 8.2\n94:     \"\"\"\n95: \n96:     def __init__(self) -> None:\n97:         self.output: io.BytesIO = io.BytesIO()\n98:         self.stdout: io.BytesIO = BytesIOCopy(copy_to=self.output)\n99:         self.stderr: io.BytesIO = BytesIOCopy(copy_to=self.output)\n100: \n\nsrc/click/core.py (Command.main)\n1323:     ) -> t.Any: ...\n1324: \n1325:     def main(\n1326:         self,\n1327:         args: cabc.Sequence[str] | None = None,\n1328:         prog_name: str | None = None,\n1329:         complete_var: str | None = None,\n1330:         standalone_mode: bool = True,\n1331:         windows_expand_args: bool = True,\n1332:         **extra: t.Any,\n1338: \n1341: \n1415:                     sys.stderr = t.cast(t.TextIO, PacifyFlushWrapper(sys.stderr))\n1416:                     sys.exit(1)\n1417:                 else:\n1418:                     raise\n1419:         except Exit as e:\n1420:             if standalone_mode:\n1421:                 sys.exit(e.exit_code)\n1422:             else:\n1423:                 # in non-standalone mode, return the exit code\n1424:                 # note that this is only reached if `self.invoke` above raises\n1425:                 # an Exit explicitly -- thus bypassing the check there which\n1426:                 # would return its result\n\nsrc/click/core.py (Context.__exit__)\n479:         return self\n480: \n481:     def __exit__(\n482:         self,\n483:         exc_type: type[BaseException] | None,\n484:         exc_value: BaseException | None,\n485:         tb: TracebackType | None,\n486:     ) -> bool | None:\n487:         self._depth -= 1\n488:         exit_result: bool | None = None\n489:         if self._depth == 0:\n490:             exit_result = self._close_with_exception_info(exc_type, exc_value, tb)\n491:         pop_context()\n492: \n493:         return exit_result\n494: \n495:     @contextmanager\n496:     def scope(self, cleanup: bool = True) -> cabc.Iterator[Context]:\n497:         \"\"\"This helper method can be used with the context object to promote\n498:         it to the current thread local (see :func:`get_current_context`).\n499:         The default behavior of this is to invoke the cleanup functions which\n500:         can be disabled by setting `cleanup` to `False`.  The cleanup\n502: ",
+  "source_bytes": 7581,
+  "inventory": "47 Python files. Directory counts: src/click (17), tests (21), tests/typing (9)",
+  "public_example": {
+    "rc": 0,
+    "detail": "Traceback (most recent call last):\n  File \"<public-example>\", line 11, in <module>\nAssertionError",
+    "status": "assertion failed",
+    "assertions": 1,
+    "frames": [
+      [
+        "src/click/testing.py",
+        194,
+        "Result.output",
+        202
+      ],
+      [
+        "src/click/testing.py",
+        433,
+        "CliRunner.invoke",
+        535
+      ],
+      [
+        "src/click/testing.py",
+        173,
+        "Result.__init__",
+        192
+      ],
+      [
+        "src/click/testing.py",
+        101,
+        "StreamMixer.__del__",
+        111
+      ],
+      [
+        "src/click/testing.py",
+        279,
+        "CliRunner.isolation",
+        431
+      ],
+      [
+        "src/click/testing.py",
+        79,
+        "BytesIOCopy.flush",
+        81
+      ],
+      [
+        "src/click/core.py",
+        1325,
+        "Command.main",
+        1421
+      ],
+      [
+        "src/click/core.py",
+        481,
+        "Context.__exit__",
+        493
+      ]
+    ],
+    "seconds": 1.145465
+  },
+  "seconds": 1.198384
+}

@@ -1,0 +1,22 @@
+{
+  "id": "click-3021",
+  "origin": "original issue",
+  "check": "import click\nassert repr(click.prompt(\"test\", prompt_suffix=\"\")) == \"testfoo\\n'foo'\"\nassert repr(click.prompt(\"test\", prompt_suffix=\" \")) == \"test foo\\n'foo'\"",
+  "public_base": {
+    "rc": 0,
+    "detail": "Traceback (most recent call last):\n  File \"<public-example>\", line 2, in <module>\n  File \"<checkout>\\src\\click\\termui.py\", line 168, in prompt\n    value = prompt_func(prompt)\n            ^^^^^^^^^^^^^^^^^^^\n  File \"<checkout>\\src\\click\\termui.py\", line 151, in prompt_func\n    raise Abort() from None\nclick.exceptions.Abort",
+    "status": "exception",
+    "assertions": 1,
+    "frames": [],
+    "seconds": 0.654343
+  },
+  "public_head": {
+    "rc": 0,
+    "detail": "Traceback (most recent call last):\n  File \"<public-example>\", line 2, in <module>\n  File \"<checkout>\\src\\click\\termui.py\", line 171, in prompt\n    value = prompt_func(prompt)\n            ^^^^^^^^^^^^^^^^^^^\n  File \"<checkout>\\src\\click\\termui.py\", line 154, in prompt_func\n    raise Abort() from None\nclick.exceptions.Abort",
+    "status": "exception",
+    "assertions": 1,
+    "frames": [],
+    "seconds": 0.694955
+  },
+  "state": "accepted source did not pass example"
+}

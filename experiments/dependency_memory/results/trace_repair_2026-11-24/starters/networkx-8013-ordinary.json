@@ -1,0 +1,42 @@
+{
+  "episode": "networkx-8013-ordinary",
+  "lookup": [
+    [
+      "networkx/algorithms/traversal/breadth_first_search.py",
+      406,
+      "bfs_layers",
+      406
+    ],
+    [
+      "networkx/convert.py",
+      479,
+      "from_edgelist",
+      479
+    ],
+    [
+      "networkx/classes/function.py",
+      52,
+      "nodes",
+      52
+    ],
+    [
+      "networkx/classes/graph.py",
+      746,
+      "nodes",
+      746
+    ]
+  ],
+  "trace_fallback": false,
+  "source": "networkx/algorithms/traversal/breadth_first_search.py (bfs_layers)\n400:         children = [c]\n401:         parent = p\n402:     yield (parent, children)\n403: \n404: \n405: @nx._dispatchable\n406: def bfs_layers(G, sources):\n407:     \"\"\"Returns an iterator of all the layers in breadth-first search traversal.\n408: \n409:     Parameters\n410:     ----------\n411:     G : NetworkX graph\n412:         A graph over which to find the layers using breadth-first search.\n413: \n414:     sources : node in `G` or list of nodes in `G`\n415:         Specify starting nodes for single source or multiple sources breadth-first search\n416: \n417:     Yields\n418:     ------\n419:     layer: list of nodes\n420:         Yields list of nodes at the same distance from sources\n421: \n422:     Examples\n423:     --------\n424:     >>> G = nx.path_graph(5)\n425:     >>> dict(enumerate(nx.bfs_layers(G, [0, 4])))\n426:     {0: [0, 4], 1: [1, 3], 2: [2]}\n427:     >>> H = nx.Graph()\n\nnetworkx/convert.py (from_edgelist)\n473:     if nodelist is None:\n474:         return G.edges(data=True)\n475:     return G.edges(nodelist, data=True)\n476: \n477: \n478: @nx._dispatchable(graphs=None, returns_graph=True)\n479: def from_edgelist(edgelist, create_using=None):\n480:     \"\"\"Returns a graph from a list of edges.\n481: \n482:     Parameters\n483:     ----------\n484:     edgelist : list or iterator\n485:       Edge tuples\n486: \n487:     create_using : NetworkX graph constructor, optional (default=nx.Graph)\n488:         Graph type to create. If graph instance, then cleared before populated.\n489: \n490:     Examples\n491:     --------\n492:     >>> edgelist = [(0, 1)]  # single edge (0,1)\n493:     >>> G = nx.from_edgelist(edgelist)\n494: \n495:     or\n496: \n497:     >>> G = nx.Graph(edgelist)  # use Graph constructor\n498: \n499:     \"\"\"\n500:     G = nx.empty_graph(0, create_using)\n\nnetworkx/classes/function.py (nodes)\n46:     \"number_of_selfloops\",\n47:     \"path_weight\",\n48:     \"is_path\",\n49: ]\n50: \n51: \n52: def nodes(G):\n53:     \"\"\"Returns a NodeView over the graph nodes.\n54: \n55:     This function wraps the :func:`G.nodes <networkx.Graph.nodes>` property.\n56:     \"\"\"\n57:     return G.nodes()\n58: \n59: \n60: def edges(G, nbunch=None):\n61:     \"\"\"Returns an edge view of edges incident to nodes in nbunch.\n62: \n63:     Return all edges if nbunch is unspecified or nbunch=None.\n64: \n65:     For digraphs, edges=out_edges\n66: \n67:     This function wraps the :func:`G.edges <networkx.Graph.edges>` property.\n68:     \"\"\"\n69:     return G.edges(nbunch)\n70: \n71: \n72: def degree(G, nbunch=None, weight=None):\n73:     \"\"\"Returns a degree view of single node or of nbunch of nodes.\n\nnetworkx/classes/graph.py (nodes)\n740:                 del adj[n]\n741:             except KeyError:\n742:                 pass\n743:         nx._clear_cache(self)\n744: \n745:     @cached_property\n746:     def nodes(self):\n747:         \"\"\"A NodeView of the Graph as G.nodes or G.nodes().\n748: \n749:         Can be used as `G.nodes` for data lookup and for set-like operations.\n750:         Can also be used as `G.nodes(data='color', default=None)` to return a\n751:         NodeDataView which reports specific node data but no set operations.\n752:         It presents a dict-like interface as well with `G.nodes.items()`\n753:         iterating over `(node, nodedata)` 2-tuples and `G.nodes[3]['foo']`\n754:         providing the value of the `foo` attribute for node `3`. In addition,\n755:         a view `G.nodes.data('foo')` provides a dict-like interface to the\n756:         `foo` attribute of each node. `G.nodes.data('foo', default=1)`\n757:         provides a default for nodes that do not have attribute `foo`.\n758: \n759:         Parameters\n760:         ----------\n761:         data : string or bool, optional (default=False)\n762:             The node attribute returned in 2-tuple (n, ddict[data]).\n763:             If True, return entire node attribute dict as (n, ddict).\n764:             If False, return just the nodes n.\n765: \n766:         default : value, optional (default=None)\n767:             Value used for nodes that don't have the requested attribute.",
+  "source_bytes": 4104,
+  "inventory": "572 Python files. Directory counts: networkx (7), networkx/algorithms (386), networkx/classes (26), networkx/drawing (12), networkx/generators (59), networkx/linalg (16), networkx/readwrite (35), networkx/tests (10), networkx/utils (21)",
+  "public_example": {
+    "rc": 0,
+    "detail": "Traceback (most recent call last):\n  File \"<public-example>\", line 5, in <module>\nAssertionError",
+    "status": "assertion failed",
+    "assertions": 1,
+    "frames": [],
+    "seconds": 6.169203
+  },
+  "seconds": 6.743533
+}

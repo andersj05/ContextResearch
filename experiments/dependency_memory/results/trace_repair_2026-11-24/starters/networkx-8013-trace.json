@@ -1,0 +1,115 @@
+{
+  "episode": "networkx-8013-trace",
+  "lookup": [
+    [
+      "networkx/algorithms/traversal/breadth_first_search.py",
+      405,
+      "bfs_layers",
+      446
+    ],
+    [
+      "networkx/classes/coreviews.py",
+      50,
+      "AtlasView.__iter__",
+      51
+    ],
+    [
+      "networkx/classes/graph.py",
+      498,
+      "Graph.__getitem__",
+      522
+    ],
+    [
+      "networkx/classes/coreviews.py",
+      81,
+      "AdjacencyView.__getitem__",
+      82
+    ],
+    [
+      "networkx/classes/coreviews.py",
+      44,
+      "AtlasView.__init__",
+      45
+    ],
+    [
+      "networkx/classes/graph.py",
+      382,
+      "Graph.adj",
+      399
+    ],
+    [
+      "networkx/classes/graph.py",
+      462,
+      "Graph.__contains__",
+      472
+    ],
+    [
+      "networkx/utils/decorators.py",
+      783,
+      "argmap.__call__.<locals>.func",
+      784
+    ]
+  ],
+  "trace_fallback": false,
+  "source": "networkx/algorithms/traversal/breadth_first_search.py (bfs_layers)\n403: \n404: \n405: @nx._dispatchable\n406: def bfs_layers(G, sources):\n407:     \"\"\"Returns an iterator of all the layers in breadth-first search traversal.\n408: \n409:     Parameters\n410:     ----------\n411:     G : NetworkX graph\n412:         A graph over which to find the layers using breadth-first search.\n413: \n416: \n417:     Yields\n418:     ------\n421: \n440:     for source in current_layer:\n441:         if source not in G:\n442:             raise nx.NetworkXError(f\"The node {source} is not in the graph.\")\n443: \n444:     # this is basically BFS, except that the current layer only stores the nodes at\n445:     # same distance from sources at each iteration\n446:     while current_layer:\n447:         yield current_layer\n448:         next_layer = []\n449:         for node in current_layer:\n450:             for child in G[node]:\n451:                 if child not in visited:\n452:                     visited.add(child)\n\nnetworkx/classes/coreviews.py (AtlasView.__iter__)\n45:         self._atlas = d\n46: \n47:     def __len__(self):\n48:         return len(self._atlas)\n49: \n50:     def __iter__(self):\n51:         return iter(self._atlas)\n52: \n53:     def __getitem__(self, key):\n54:         return self._atlas[key]\n55: \n56:     def copy(self):\n57:         return {n: self[n].copy() for n in self._atlas}\n58: \n59:     def __str__(self):\n60:         return str(self._atlas)  # {nbr: self[nbr] for nbr in self})\n61: \n62:     def __repr__(self):\n63:         return f\"{self.__class__.__name__}({self._atlas!r})\"\n64: \n65: \n66: class AdjacencyView(AtlasView):\n67:     \"\"\"An AdjacencyView is a Read-only Map of Maps of Maps.\n68: \n69:     It is a View into a dict-of-dict-of-dict data structure.\n70:     The inner level of dict is read-write. But the\n71:     outer levels are read-only.\n\nnetworkx/classes/graph.py (Graph.__getitem__)\n496:         return len(self._node)\n497: \n498:     def __getitem__(self, n):\n499:         \"\"\"Returns a dict of neighbors of node n.  Use: 'G[n]'.\n500: \n501:         Parameters\n502:         ----------\n503:         n : node\n504:            A node in the graph.\n505: \n506:         Returns\n507:         -------\n508:         adj_dict : dictionary\n510: \n511:         Notes\n512:         -----\n513:         G[n] is the same as G.adj[n] and similar to G.neighbors(n)\n514:         (which is an iterator over G.adj[n])\n515: \n516:         Examples\n517:         --------\n518:         >>> G = nx.path_graph(4)  # or DiGraph, MultiGraph, MultiDiGraph, etc\n519:         >>> G[0]\n520:         AtlasView({1: {}})\n521:         \"\"\"\n522:         return self.adj[n]\n523: \n524:     def add_node(self, node_for_adding, **attr):\n525:         \"\"\"Add a single node `node_for_adding` and update node attributes.\n526: \n527:         Parameters\n528:         ----------\n\nnetworkx/classes/coreviews.py (AdjacencyView.__getitem__)\n76:     MultiAdjacencyView: View into dict-of-dict-of-dict-of-dict\n77:     \"\"\"\n78: \n79:     __slots__ = ()  # Still uses AtlasView slots names _atlas\n80: \n81:     def __getitem__(self, name):\n82:         return AtlasView(self._atlas[name])\n83: \n84:     def copy(self):\n85:         return {n: self[n].copy() for n in self._atlas}\n86: \n87: \n88: class MultiAdjacencyView(AdjacencyView):\n89:     \"\"\"An MultiAdjacencyView is a Read-only Map of Maps of Maps of Maps.\n90: \n91:     It is a View into a dict-of-dict-of-dict-of-dict data structure.\n92:     The inner level of dict is read-write. But the\n93:     outer levels are read-only.\n94: \n95:     See Also\n96:     ========\n97:     AtlasView: View into dict-of-dict\n98:     AdjacencyView: View into dict-of-dict-of-dict\n99:     \"\"\"\n100: \n101:     __slots__ = ()  # Still uses AtlasView slots names _atlas\n102: \n\nnetworkx/classes/coreviews.py (AtlasView.__init__)\n39:         return {\"_atlas\": self._atlas}\n40: \n41:     def __setstate__(self, state):\n42:         self._atlas = state[\"_atlas\"]\n43: \n44:     def __init__(self, d):\n45:         self._atlas = d\n46: \n47:     def __len__(self):\n48:         return len(self._atlas)\n49: \n50:     def __iter__(self):\n51:         return iter(self._atlas)\n52: \n53:     def __getitem__(self, key):\n54:         return self._atlas[key]\n55: \n56:     def copy(self):\n57:         return {n: self[n].copy() for n in self._atlas}\n58: \n59:     def __str__(self):\n60:         return str(self._atlas)  # {nbr: self[nbr] for nbr in self})\n61: \n62:     def __repr__(self):\n63:         return f\"{self.__class__.__name__}({self._atlas!r})\"\n64: \n65: \n\nnetworkx/classes/graph.py (Graph.adj)\n380:         self.graph.update(attr)\n381: \n382:     @cached_property\n383:     def adj(self):\n384:         \"\"\"Graph adjacency object holding the neighbors of each node.\n385: \n386:         This object is a read-only dict-like structure with node keys\n387:         and neighbor-dict values.  The neighbor-dict is keyed by neighbor\n388:         to the edge-data-dict.  So `G.adj[3][2]['color'] = 'blue'` sets\n389:         the color of the edge `(3, 2)` to `\"blue\"`.\n390: \n393: \n394:         The neighbor information is also provided by subscripting the graph.\n395:         So `for nbr, foovalue in G[node].data('foo', default=1):` works.\n396: \n397:         For directed graphs, `G.adj` holds outgoing (successor) info.\n398:         \"\"\"\n399:         return AdjacencyView(self._adj)\n400: \n401:     @property\n402:     def name(self):\n403:         \"\"\"String identifier of the graph.\n404: \n405:         This graph attribute appears in the attribute dict G.graph\n\nnetworkx/classes/graph.py (Graph.__contains__)\n460:         return iter(self._node)\n461: \n462:     def __contains__(self, n):\n463:         \"\"\"Returns True if n is a node, False otherwise. Use: 'n in G'.\n464: \n465:         Examples\n466:         --------\n467:         >>> G = nx.path_graph(4)  # or DiGraph, MultiGraph, MultiDiGraph, etc\n468:         >>> 1 in G\n469:         True\n470:         \"\"\"\n471:         try:\n472:             return n in self._node\n473:         except TypeError:\n474:             return False\n475: \n476:     def __len__(self):\n477:         \"\"\"Returns the number of nodes in the graph. Use: 'len(G)'.\n478: \n479:         Returns\n480:         -------\n481:         nnodes : int\n482:             The number of nodes in the graph.\n483: \n\nnetworkx/utils/decorators.py (argmap.__call__.<locals>.func)\n778:         See Also\n779:         --------\n780:         argmap._lazy_compile\n781:         \"\"\"\n782: \n783:         def func(*args, __wrapper=None, **kwargs):\n784:             return argmap._lazy_compile(__wrapper)(*args, **kwargs)\n785: \n786:         # standard function-wrapping stuff\n787:         func.__name__ = f.__name__\n788:         func.__doc__ = f.__doc__\n789:         func.__defaults__ = f.__defaults__\n790:         func.__kwdefaults__.update(f.__kwdefaults__ or {})\n791:         func.__module__ = f.__module__\n792:         func.__qualname__ = f.__qualname__\n793:         func.__dict__.update(f.__dict__)\n794:         func.__wrapped__ = f\n795: \n796:         # now that we've wrapped f, we may have picked up some __dict__ or\n797:         # __kwdefaults__ items that were set by a previous argmap.  Thus, we set\n798:         # these values after those update() calls.\n799: \n803:         # a Y-combinator, as we do here.",
+  "source_bytes": 7241,
+  "inventory": "572 Python files. Directory counts: networkx (7), networkx/algorithms (386), networkx/classes (26), networkx/drawing (12), networkx/generators (59), networkx/linalg (16), networkx/readwrite (35), networkx/tests (10), networkx/utils (21)",
+  "public_example": {
+    "rc": 0,
+    "detail": "Traceback (most recent call last):\n  File \"<public-example>\", line 5, in <module>\nAssertionError",
+    "status": "assertion failed",
+    "assertions": 1,
+    "frames": [
+      [
+        "networkx/algorithms/traversal/breadth_first_search.py",
+        405,
+        "bfs_layers",
+        446
+      ],
+      [
+        "networkx/classes/coreviews.py",
+        50,
+        "AtlasView.__iter__",
+        51
+      ],
+      [
+        "networkx/classes/graph.py",
+        498,
+        "Graph.__getitem__",
+        522
+      ],
+      [
+        "networkx/classes/coreviews.py",
+        81,
+        "AdjacencyView.__getitem__",
+        82
+      ],
+      [
+        "networkx/classes/coreviews.py",
+        44,
+        "AtlasView.__init__",
+        45
+      ],
+      [
+        "networkx/classes/graph.py",
+        382,
+        "Graph.adj",
+        399
+      ],
+      [
+        "networkx/classes/graph.py",
+        462,
+        "Graph.__contains__",
+        472
+      ],
+      [
+        "networkx/utils/decorators.py",
+        783,
+        "argmap.__call__.<locals>.func",
+        784
+      ]
+    ],
+    "seconds": 6.18425
+  },
+  "seconds": 6.415838
+}

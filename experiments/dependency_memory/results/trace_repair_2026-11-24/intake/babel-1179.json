@@ -1,0 +1,22 @@
+{
+  "id": "babel-1179",
+  "origin": "issue-only writer",
+  "check": "import datetime\nfrom babel.dates import format_date\n\nassert format_date(datetime.date(2023, 12, 31), format=\"'W'w YYYY\", locale=\"en_AU\") == \"W53 2023\"",
+  "public_base": {
+    "rc": 0,
+    "detail": "Traceback (most recent call last):\n  File \"<public-example>\", line 4, in <module>\n  File \"<checkout>\\babel\\dates.py\", line 705, in format_date\n    locale = Locale.parse(locale or LC_TIME)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<checkout>\\babel\\core.py\", line 393, in parse\n    language = get_global('language_aliases').get(language, language)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<checkout>\\babel\\core.py\", line 106, in get_global\n    _raise_no_data_error()\n  File \"<checkout>\\babel\\core.py\", line 59, in _raise_no_data_error\n    raise RuntimeError('The babel data files are not available. '\nRuntimeError: The babel data files are not available. This usually happens because you are using a source checkout from Babel and you did not build the data files.  Just make sure to run \"python setup.py import_cldr\" before installing the library.",
+    "status": "exception",
+    "assertions": 1,
+    "frames": [],
+    "seconds": 0.659985
+  },
+  "public_head": {
+    "rc": 0,
+    "detail": "Traceback (most recent call last):\n  File \"<public-example>\", line 4, in <module>\n  File \"<checkout>\\babel\\dates.py\", line 705, in format_date\n    locale = Locale.parse(locale or LC_TIME)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<checkout>\\babel\\core.py\", line 393, in parse\n    language = get_global('language_aliases').get(language, language)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<checkout>\\babel\\core.py\", line 106, in get_global\n    _raise_no_data_error()\n  File \"<checkout>\\babel\\core.py\", line 59, in _raise_no_data_error\n    raise RuntimeError('The babel data files are not available. '\nRuntimeError: The babel data files are not available. This usually happens because you are using a source checkout from Babel and you did not build the data files.  Just make sure to run \"python setup.py import_cldr\" before installing the library.",
+    "status": "exception",
+    "assertions": 1,
+    "frames": [],
+    "seconds": 0.581211
+  },
+  "state": "accepted source did not pass example"
+}

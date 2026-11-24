@@ -1,0 +1,6 @@
+{
+  "identity": "sympy-28833",
+  "kind": "writer",
+  "prompt": "Write one small Python assertion for the original issue below. Use only its public description.\nExercise the reported in-memory behavior with the public package API on a concrete input. Include all necessary imports.\nAn assertion must actually check the requested result. If the original operation should succeed, call it and check its\nresult or an explicitly described property. For an expected public exception use a simple try/except and an assertion.\nDo not use files, processes, network, private attributes, broad exception suppression, timing tricks or source inspection.\nOutput an empty check if the report does not specify a safe executable expectation. Do not suggest a repair.\n\nPackage: sympy\nOriginal issue\nArrayDiagonal: bug in flattening\n```python\nfrom sympy.abc import k\nfrom sympy.tensor.array.expressions import ArraySymbol, ArrayDiagonal\n\nA = ArraySymbol(\"A\", (1, 1, 1, 1, k, 1, 1, 1))\nexpr = ArrayDiagonal(A, (2, 6), (3, 7))\nexpr = ArrayDiagonal(expr, (0, 4), (1, 5))\nexpr.doit()\n```\n\nException:\n```\nIndexError: list index out of range\n```",
+  "sha256": "24825750382f4d4c1e7426398bcd683040b995344b8e73e0385ba1fadfab185e"
+}

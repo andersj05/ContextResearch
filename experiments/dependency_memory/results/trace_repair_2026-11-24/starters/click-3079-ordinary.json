@@ -1,0 +1,66 @@
+{
+  "episode": "click-3079-ordinary",
+  "lookup": [
+    [
+      "src/click/core.py",
+      2592,
+      "option",
+      2592
+    ],
+    [
+      "src/click/decorators.py",
+      352,
+      "option",
+      352
+    ],
+    [
+      "src/click/testing.py",
+      229,
+      "clirunner",
+      229
+    ],
+    [
+      "src/click/core.py",
+      761,
+      "invoke",
+      761
+    ],
+    [
+      "src/click/core.py",
+      766,
+      "invoke",
+      766
+    ],
+    [
+      "src/click/core.py",
+      768,
+      "invoke",
+      768
+    ],
+    [
+      "src/click/core.py",
+      873,
+      "command",
+      873
+    ],
+    [
+      "src/click/core.py",
+      1242,
+      "invoke",
+      1242
+    ]
+  ],
+  "trace_fallback": false,
+  "source": "src/click/core.py (option)\n2586: \n2587:             return t.cast(\"list[CompletionItem]\", results)\n2588: \n2589:         return self.type.shell_complete(ctx, self, incomplete)\n2590: \n2591: \n2592: class Option(Parameter):\n2593:     \"\"\"Options are usually optional values on the command line and\n2594:     have some extra features that arguments don't have.\n2595: \n2596:     All other parameters are passed onwards to the parameter constructor.\n2597: \n2598:     :param show_default: Show the default value for this option in its\n2599:         help text. Values are not shown by default, unless\n2600:         :attr:`Context.show_default` is ``True``. If this value is a\n2601:         string, it shows that string in parentheses instead of the\n2602:         actual value. This is particularly useful for dynamic options.\n2603:         For single option boolean flags, the default remains hidden if\n2604:         its value is ``False``.\n2606:         shown on the help page and error messages.\n\nsrc/click/decorators.py (option)\n346:         _param_memo(f, cls(param_decls, **attrs))\n347:         return f\n348: \n349:     return decorator\n350: \n351: \n352: def option(\n353:     *param_decls: str, cls: type[Option] | None = None, **attrs: t.Any\n354: ) -> t.Callable[[FC], FC]:\n355:     \"\"\"Attaches an option to the command.  All positional arguments are\n356:     passed as parameter declarations to :class:`Option`; all keyword\n357:     arguments are forwarded unchanged (except ``cls``).\n358:     This is equivalent to creating an :class:`Option` instance manually\n359:     and attaching it to the :attr:`Command.params` list.\n360: \n361:     For the default option class, refer to :class:`Option` and\n362:     :class:`Parameter` for descriptions of parameters.\n363: \n364:     :param cls: the option class to instantiate.  This defaults to\n365:                 :class:`Option`.\n366:     :param param_decls: Passed as positional arguments to the constructor of\n367:         ``cls``.\n369:     \"\"\"\n\nsrc/click/testing.py (clirunner)\n223: \n224:     def __repr__(self) -> str:\n225:         exc_str = repr(self.exception) if self.exception else \"okay\"\n226:         return f\"<{type(self).__name__} {exc_str}>\"\n227: \n228: \n229: class CliRunner:\n230:     \"\"\"The CLI runner provides functionality to invoke a Click command line\n231:     script for unittesting purposes in a isolated environment.  This only\n232:     works in single-threaded systems without any concurrency as it changes the\n233:     global interpreter state.\n234: \n235:     :param charset: the character set for the input and output data.\n236:     :param env: a dictionary with environment variables for overriding.\n237:     :param echo_stdin: if this is set to `True`, then reading from `<stdin>` writes\n238:                        to `<stdout>`.  This is useful for showing examples in\n239:                        some circumstances.  Note that regular prompts\n240:                        will automatically echo the input.\n243: \n246: \n\nsrc/click/core.py (invoke)\n755: \n756:         :meta private:\n757:         \"\"\"\n758:         return type(self)(command, info_name=command.name, parent=self)\n759: \n760:     @t.overload\n761:     def invoke(\n762:         self, callback: t.Callable[..., V], /, *args: t.Any, **kwargs: t.Any\n763:     ) -> V: ...\n764: \n765:     @t.overload\n766:     def invoke(self, callback: Command, /, *args: t.Any, **kwargs: t.Any) -> t.Any: ...\n767: \n768:     def invoke(\n769:         self, callback: Command | t.Callable[..., V], /, *args: t.Any, **kwargs: t.Any\n770:     ) -> t.Any | V:\n771:         \"\"\"Invokes a command callback in exactly the way it expects.  There\n772:         are two ways to invoke this method:\n773: \n774:         1.  the first argument can be a callback and all other arguments and\n775:             keyword arguments are forwarded directly to the function.\n776:         2.  the first argument is a click command object.  In that case all\n779:             will fill in defaults.\n780: \n\nsrc/click/core.py (invoke)\n760:     @t.overload\n761:     def invoke(\n762:         self, callback: t.Callable[..., V], /, *args: t.Any, **kwargs: t.Any\n763:     ) -> V: ...\n764: \n765:     @t.overload\n766:     def invoke(self, callback: Command, /, *args: t.Any, **kwargs: t.Any) -> t.Any: ...\n767: \n768:     def invoke(\n769:         self, callback: Command | t.Callable[..., V], /, *args: t.Any, **kwargs: t.Any\n770:     ) -> t.Any | V:\n771:         \"\"\"Invokes a command callback in exactly the way it expects.  There\n772:         are two ways to invoke this method:\n773: \n774:         1.  the first argument can be a callback and all other arguments and\n775:             keyword arguments are forwarded directly to the function.\n776:         2.  the first argument is a click command object.  In that case all\n777:             arguments are forwarded as well but proper click parameters\n778:             (options and click arguments) must be keyword arguments and Click\n780: \n784: \n787:         \"\"\"\n\nsrc/click/core.py (invoke)\n762:         self, callback: t.Callable[..., V], /, *args: t.Any, **kwargs: t.Any\n763:     ) -> V: ...\n764: \n765:     @t.overload\n766:     def invoke(self, callback: Command, /, *args: t.Any, **kwargs: t.Any) -> t.Any: ...\n767: \n768:     def invoke(\n769:         self, callback: Command | t.Callable[..., V], /, *args: t.Any, **kwargs: t.Any\n770:     ) -> t.Any | V:\n771:         \"\"\"Invokes a command callback in exactly the way it expects.  There\n772:         are two ways to invoke this method:\n773: \n774:         1.  the first argument can be a callback and all other arguments and\n775:             keyword arguments are forwarded directly to the function.\n776:         2.  the first argument is a click command object.  In that case all\n777:             arguments are forwarded as well but proper click parameters\n778:             (options and click arguments) must be keyword arguments and Click\n779:             will fill in defaults.\n780: \n784: \n787:         \"\"\"\n\nsrc/click/core.py (command)\n867:             Returns ``None`` if the parameter was not provided from any\n868:             source.\n869:         \"\"\"\n870:         return self._parameter_source.get(name)\n871: \n872: \n873: class Command:\n874:     \"\"\"Commands are the basic building block of command line interfaces in\n875:     Click.  A basic command handles command line parsing and might dispatch\n876:     more parsing to commands nested below it.\n877: \n878:     :param name: the name of the command to use unless a group overrides it.\n879:     :param context_settings: an optional dictionary with defaults that are\n880:                              passed to the context object.\n881:     :param callback: the callback to invoke.  This is optional.\n882:     :param params: the parameters to register with this command.  This can\n883:                    be either :class:`Option` or :class:`Argument` objects.\n884:     :param help: the help string to use for this command.\n\nsrc/click/core.py (invoke)\n1236:             )\n1237: \n1238:         ctx.args = args\n1239:         ctx._opt_prefixes.update(parser._opt_prefixes)\n1240:         return args\n1241: \n1242:     def invoke(self, ctx: Context) -> t.Any:\n1243:         \"\"\"Given a context, this invokes the attached callback (if it exists)\n1244:         in the right way.\n1245:         \"\"\"\n1246:         if self.deprecated:\n1247:             extra_message = (\n1248:                 f\" {self.deprecated}\" if isinstance(self.deprecated, str) else \"\"\n1249:             )\n1250:             message = _(\n1251:                 \"DeprecationWarning: The command {name!r} is deprecated.{extra_message}\"\n1252:             ).format(name=self.name, extra_message=extra_message)\n1253:             echo(style(message, fg=\"red\"), err=True)\n1254: \n1255:         if self.callback is not None:\n1256:             return ctx.invoke(self.callback, **ctx.params)\n1257: \n1259:         \"\"\"Return a list of completions for the incomplete value. Looks",
+  "source_bytes": 7942,
+  "inventory": "47 Python files. Directory counts: src/click (17), tests (21), tests/typing (9)",
+  "public_example": {
+    "rc": 0,
+    "detail": "Traceback (most recent call last):\n  File \"<public-example>\", line 11, in <module>\nAssertionError",
+    "status": "assertion failed",
+    "assertions": 1,
+    "frames": [],
+    "seconds": 1.140818
+  },
+  "seconds": 1.296903
+}

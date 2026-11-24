@@ -1,0 +1,115 @@
+{
+  "episode": "click-2729-trace",
+  "lookup": [
+    [
+      "src/click/testing.py",
+      133,
+      "Result.output",
+      136
+    ],
+    [
+      "src/click/testing.py",
+      138,
+      "Result.stdout",
+      141
+    ],
+    [
+      "src/click/testing.py",
+      349,
+      "CliRunner.invoke",
+      440
+    ],
+    [
+      "src/click/testing.py",
+      104,
+      "Result.__init__",
+      131
+    ],
+    [
+      "src/click/testing.py",
+      206,
+      "CliRunner.isolation",
+      347
+    ],
+    [
+      "src/click/core.py",
+      1006,
+      "BaseCommand.main",
+      1102
+    ],
+    [
+      "src/click/core.py",
+      459,
+      "Context.__exit__",
+      468
+    ],
+    [
+      "src/click/globals.py",
+      49,
+      "pop_context",
+      51
+    ]
+  ],
+  "trace_fallback": false,
+  "source": "src/click/testing.py (Result.output)\n130:         #: The traceback\n131:         self.exc_info = exc_info\n132: \n133:     @property\n134:     def output(self) -> str:\n135:         \"\"\"The (standard) output as unicode string.\"\"\"\n136:         return self.stdout\n137: \n138:     @property\n139:     def stdout(self) -> str:\n140:         \"\"\"The standard output as unicode string.\"\"\"\n141:         return self.stdout_bytes.decode(self.runner.charset, \"replace\").replace(\n142:             \"\\r\\n\", \"\\n\"\n143:         )\n144: \n145:     @property\n146:     def stderr(self) -> str:\n147:         \"\"\"The standard error as unicode string.\"\"\"\n148:         if self.stderr_bytes is None:\n149:             raise ValueError(\"stderr not separately captured\")\n150:         return self.stderr_bytes.decode(self.runner.charset, \"replace\").replace(\n151:             \"\\r\\n\", \"\\n\"\n152:         )\n153: \n154:     def __repr__(self) -> str:\n\nsrc/click/testing.py (Result.stdout)\n135:         \"\"\"The (standard) output as unicode string.\"\"\"\n136:         return self.stdout\n137: \n138:     @property\n139:     def stdout(self) -> str:\n140:         \"\"\"The standard output as unicode string.\"\"\"\n141:         return self.stdout_bytes.decode(self.runner.charset, \"replace\").replace(\n142:             \"\\r\\n\", \"\\n\"\n143:         )\n144: \n145:     @property\n146:     def stderr(self) -> str:\n147:         \"\"\"The standard error as unicode string.\"\"\"\n148:         if self.stderr_bytes is None:\n149:             raise ValueError(\"stderr not separately captured\")\n150:         return self.stderr_bytes.decode(self.runner.charset, \"replace\").replace(\n151:             \"\\r\\n\", \"\\n\"\n152:         )\n153: \n154:     def __repr__(self) -> str:\n155:         exc_str = repr(self.exception) if self.exception else \"okay\"\n156:         return f\"<{type(self).__name__} {exc_str}>\"\n157: \n158: \n159: class CliRunner:\n\nsrc/click/testing.py (CliRunner.invoke)\n347:             formatting.FORCED_WIDTH = old_forced_width\n348: \n349:     def invoke(\n350:         self,\n351:         cli: \"BaseCommand\",\n352:         args: t.Optional[t.Union[str, t.Sequence[str]]] = None,\n353:         input: t.Optional[t.Union[str, bytes, t.IO[t.Any]]] = None,\n354:         env: t.Optional[t.Mapping[str, t.Optional[str]]] = None,\n355:         catch_exceptions: bool = True,\n356:         color: bool = False,\n357:         **extra: t.Any,\n434:                 stdout = outstreams[0].getvalue()\n435:                 if self.mix_stderr:\n436:                     stderr = None\n437:                 else:\n438:                     stderr = outstreams[1].getvalue()  # type: ignore\n439: \n440:         return Result(\n441:             runner=self,\n442:             stdout_bytes=stdout,\n443:             stderr_bytes=stderr,\n444:             return_value=return_value,\n445:             exit_code=exit_code,\n446:             exception=exception,\n\nsrc/click/testing.py (Result.__init__)\n102:     \"\"\"Holds the captured result of an invoked CLI script.\"\"\"\n103: \n104:     def __init__(\n105:         self,\n106:         runner: \"CliRunner\",\n107:         stdout_bytes: bytes,\n108:         stderr_bytes: t.Optional[bytes],\n109:         return_value: t.Any,\n110:         exit_code: int,\n111:         exception: t.Optional[BaseException],\n112:         exc_info: t.Optional[\n113:             t.Tuple[t.Type[BaseException], BaseException, TracebackType]\n123:         #:\n124:         #: .. versionadded:: 8.0\n125:         self.return_value = return_value\n126:         #: The exit code as integer.\n127:         self.exit_code = exit_code\n128:         #: The exception that happened if one did.\n129:         self.exception = exception\n130:         #: The traceback\n131:         self.exc_info = exc_info\n132: \n133:     @property\n134:     def output(self) -> str:\n135:         \"\"\"The (standard) output as unicode string.\"\"\"\n136:         return self.stdout\n137: \n\nsrc/click/testing.py (CliRunner.isolation)\n204:         return rv\n205: \n206:     @contextlib.contextmanager\n207:     def isolation(\n208:         self,\n209:         input: t.Optional[t.Union[str, bytes, t.IO[t.Any]]] = None,\n210:         env: t.Optional[t.Mapping[str, t.Optional[str]]] = None,\n211:         color: bool = False,\n212:     ) -> t.Iterator[t.Tuple[io.BytesIO, t.Optional[io.BytesIO]]]:\n217:         prompt functionality).\n341:             sys.stderr = old_stderr\n342:             sys.stdin = old_stdin\n343:             termui.visible_prompt_func = old_visible_prompt_func\n344:             termui.hidden_prompt_func = old_hidden_prompt_func\n345:             termui._getchar = old__getchar_func\n346:             utils.should_strip_ansi = old_should_strip_ansi  # type: ignore\n347:             formatting.FORCED_WIDTH = old_forced_width\n348: \n349:     def invoke(\n350:         self,\n351:         cli: \"BaseCommand\",\n352:         args: t.Optional[t.Union[str, t.Sequence[str]]] = None,\n\nsrc/click/core.py (BaseCommand.main)\n1004:     ) -> t.Any: ...\n1005: \n1006:     def main(\n1007:         self,\n1008:         args: t.Optional[t.Sequence[str]] = None,\n1009:         prog_name: t.Optional[str] = None,\n1010:         complete_var: t.Optional[str] = None,\n1011:         standalone_mode: bool = True,\n1012:         windows_expand_args: bool = True,\n1013:         **extra: t.Any,\n1096:                     sys.stderr = t.cast(t.TextIO, PacifyFlushWrapper(sys.stderr))\n1097:                     sys.exit(1)\n1098:                 else:\n1099:                     raise\n1100:         except Exit as e:\n1101:             if standalone_mode:\n1102:                 sys.exit(e.exit_code)\n1103:             else:\n1104:                 # in non-standalone mode, return the exit code\n1105:                 # note that this is only reached if `self.invoke` above raises\n1106:                 # an Exit explicitly -- thus bypassing the check there which\n1107:                 # would return its result\n\nsrc/click/core.py (Context.__exit__)\n457:         return self\n458: \n459:     def __exit__(\n460:         self,\n461:         exc_type: t.Optional[t.Type[BaseException]],\n462:         exc_value: t.Optional[BaseException],\n463:         tb: t.Optional[TracebackType],\n464:     ) -> None:\n465:         self._depth -= 1\n466:         if self._depth == 0:\n467:             self.close()\n468:         pop_context()\n469: \n470:     @contextmanager\n471:     def scope(self, cleanup: bool = True) -> t.Iterator[\"Context\"]:\n472:         \"\"\"This helper method can be used with the context object to promote\n473:         it to the current thread local (see :func:`get_current_context`).\n474:         The default behavior of this is to invoke the cleanup functions which\n475:         can be disabled by setting `cleanup` to `False`.  The cleanup\n476:         functions are typically used for things such as closing file handles.\n477: \n478:         If the cleanup is intended the context object can also be directly\n\nsrc/click/globals.py (pop_context)\n45:     \"\"\"Pushes a new context to the current stack.\"\"\"\n46:     _local.__dict__.setdefault(\"stack\", []).append(ctx)\n47: \n48: \n49: def pop_context() -> None:\n50:     \"\"\"Removes the top level from the stack.\"\"\"\n51:     _local.stack.pop()\n52: \n53: \n54: def resolve_color_default(color: t.Optional[bool] = None) -> t.Optional[bool]:\n55:     \"\"\"Internal helper to get the default value of the color flag.  If a\n56:     value is passed it's returned unchanged, otherwise it's looked up from\n57:     the current context.\n58:     \"\"\"\n59:     if color is not None:\n60:         return color\n61: \n62:     ctx = get_current_context(silent=True)\n63: \n64:     if ctx is not None:\n65:         return ctx.color\n66: \n67:     return None",
+  "source_bytes": 7590,
+  "inventory": "45 Python files. Directory counts: src/click (16), tests (21), tests/typing (8)",
+  "public_example": {
+    "rc": 0,
+    "detail": "Traceback (most recent call last):\n  File \"<public-example>\", line 8, in <module>\nAssertionError",
+    "status": "assertion failed",
+    "assertions": 1,
+    "frames": [
+      [
+        "src/click/testing.py",
+        133,
+        "Result.output",
+        136
+      ],
+      [
+        "src/click/testing.py",
+        138,
+        "Result.stdout",
+        141
+      ],
+      [
+        "src/click/testing.py",
+        349,
+        "CliRunner.invoke",
+        440
+      ],
+      [
+        "src/click/testing.py",
+        104,
+        "Result.__init__",
+        131
+      ],
+      [
+        "src/click/testing.py",
+        206,
+        "CliRunner.isolation",
+        347
+      ],
+      [
+        "src/click/core.py",
+        1006,
+        "BaseCommand.main",
+        1102
+      ],
+      [
+        "src/click/core.py",
+        459,
+        "Context.__exit__",
+        468
+      ],
+      [
+        "src/click/globals.py",
+        49,
+        "pop_context",
+        51
+      ]
+    ],
+    "seconds": 0.723357
+  },
+  "seconds": 0.761512
+}

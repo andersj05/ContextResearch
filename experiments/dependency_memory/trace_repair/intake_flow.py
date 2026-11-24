@@ -10,6 +10,8 @@ PUBLIC_EXCLUSIONS = {
     "networkx-7588": "Requires external Graphviz execution.",
     "click-3013": "Fish shell completion.",
     "click-2940": "Filesystem and Click file/stdio integration.",
+    "click-2607": "Requires redirected file output.",
+    "networkx-7804": "Reporter supplies the precise replacement expression at the source line.",
 }
 
 

@@ -1,0 +1,34 @@
+{
+  "identity": "babel-1132",
+  "status": "answered",
+  "model": {
+    "provider": "openai",
+    "model": "gpt-5.6-luna",
+    "sign_in": "chatgpt",
+    "prior_turns": 0,
+    "active_mcp": 0,
+    "project_instructions": 0,
+    "common_instruction_sha256": "263fbf5f86b6338244e956ebe986e34e3aecafb5c061fe95d140a677b8d60714"
+  },
+  "client": {
+    "version": "codex-cli 0.169.1",
+    "sha256": "f76f94d08b0793bfa129ae62c09341ee32ae96d57e69968ae6b8d7c71a20d8c4"
+  },
+  "thread": "01a20f28-4897-74a0-bc13-8195d4aac911",
+  "prompt_sha256": "ba39d9f2a52e672d503731e970f5bf5fc357a3104438b18eb2f0fff59f1e28f4",
+  "utc": "2026-11-24T20:03:48.161882+00:00",
+  "usage": {
+    "inputTokens": 3018,
+    "cachedInputTokens": 0,
+    "outputTokens": 845,
+    "reasoningOutputTokens": 655,
+    "totalTokens": 3863
+  },
+  "turn": "01a20f28-4946-7922-9dac-ea49d1b7ab85",
+  "answer": {
+    "check": "import io\nfrom babel.messages import pofile\nfrom babel.messages.catalog import Catalog\n\ncatalog = pofile.read_po(io.StringIO('''msgctxt \"context1\"\\nmsgid \"foo\"\\nmsgstr \"foo-1\"\\n\\nmsgid \"foo\"\\nmsgstr \"foo-0\"\\n\\nmsgctxt \"context2\"\\nmsgid \"foo\"\\nmsgstr \"foo-2\"\\n'''))\ncatalog.update(Catalog())\nassert {(message.context, message.id) for message in catalog if message.obsolete} == {(\"context1\", \"foo\"), (None, \"foo\"), (\"context2\", \"foo\")}",
+    "expected": "All three obsolete messages with the same msgid but distinct contexts are retained after the update."
+  },
+  "seconds": 18.627794,
+  "generation_seconds": 17.129875
+}

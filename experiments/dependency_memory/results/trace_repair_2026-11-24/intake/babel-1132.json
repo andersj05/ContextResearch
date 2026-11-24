@@ -1,0 +1,22 @@
+{
+  "id": "babel-1132",
+  "origin": "issue-only writer",
+  "check": "import io\nfrom babel.messages import pofile\nfrom babel.messages.catalog import Catalog\n\ncatalog = pofile.read_po(io.StringIO('''msgctxt \"context1\"\\nmsgid \"foo\"\\nmsgstr \"foo-1\"\\n\\nmsgid \"foo\"\\nmsgstr \"foo-0\"\\n\\nmsgctxt \"context2\"\\nmsgid \"foo\"\\nmsgstr \"foo-2\"\\n'''))\ncatalog.update(Catalog())\nassert {(message.context, message.id) for message in catalog if message.obsolete} == {(\"context1\", \"foo\"), (None, \"foo\"), (\"context2\", \"foo\")}",
+  "public_base": {
+    "rc": 0,
+    "detail": "Traceback (most recent call last):\n  File \"<checkout>\\babel\\messages\\catalog.py\", line 620, in __iter__\n    for name, value in self.mime_headers:\n                       ^^^^^^^^^^^^^^^^^\n  File \"<checkout>\\babel\\messages\\catalog.py\", line 436, in _get_mime_headers\n    format_datetime(self.creation_date, 'yyyy-MM-dd HH:mmZ',\n  File \"<checkout>\\babel\\dates.py\", line 720, in format_datetime\n    locale = Locale.parse(locale)\n             ^^^^^^^^^^^^^^^^^^^^\n  File \"<checkout>\\babel\\core.py\", line 372, in parse\n    language = get_global('language_aliases').get(language, language)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<checkout>\\babel\\core.py\", line 99, in get_global\n    _raise_no_data_error()\n  File \"<checkout>\\babel\\core.py\", line 52, in _raise_no_data_error\n    raise RuntimeError('The babel data files are not available. '\nRuntimeError: The babel data files are not available. This usually happens because you are using a source checkout from Babel and you did not build the data files.  Just make sure to run \"python setup.py import_cldr\" before installing the library.",
+    "status": "exception",
+    "assertions": 0,
+    "frames": [],
+    "seconds": 0.675542
+  },
+  "public_head": {
+    "rc": 0,
+    "detail": "Traceback (most recent call last):\n  File \"<checkout>\\babel\\messages\\catalog.py\", line 620, in __iter__\n    for name, value in self.mime_headers:\n                       ^^^^^^^^^^^^^^^^^\n  File \"<checkout>\\babel\\messages\\catalog.py\", line 436, in _get_mime_headers\n    format_datetime(self.creation_date, 'yyyy-MM-dd HH:mmZ',\n  File \"<checkout>\\babel\\dates.py\", line 720, in format_datetime\n    locale = Locale.parse(locale)\n             ^^^^^^^^^^^^^^^^^^^^\n  File \"<checkout>\\babel\\core.py\", line 372, in parse\n    language = get_global('language_aliases').get(language, language)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<checkout>\\babel\\core.py\", line 99, in get_global\n    _raise_no_data_error()\n  File \"<checkout>\\babel\\core.py\", line 52, in _raise_no_data_error\n    raise RuntimeError('The babel data files are not available. '\nRuntimeError: The babel data files are not available. This usually happens because you are using a source checkout from Babel and you did not build the data files.  Just make sure to run \"python setup.py import_cldr\" before installing the library.",
+    "status": "exception",
+    "assertions": 0,
+    "frames": [],
+    "seconds": 0.693692
+  },
+  "state": "accepted source did not pass example"
+}

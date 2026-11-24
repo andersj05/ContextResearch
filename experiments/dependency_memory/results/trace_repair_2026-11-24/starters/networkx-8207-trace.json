@@ -1,0 +1,115 @@
+{
+  "episode": "networkx-8207-trace",
+  "lookup": [
+    [
+      "networkx/utils/decorators.py",
+      783,
+      "argmap.__call__.<locals>.func",
+      784
+    ],
+    [
+      "networkx/utils/backends.py",
+      533,
+      "_dispatchable._call_if_no_backends_installed",
+      543
+    ],
+    [
+      "networkx/algorithms/similarity.py",
+      36,
+      "graph_edit_distance",
+      207
+    ],
+    [
+      "networkx/algorithms/similarity.py",
+      537,
+      "optimize_edit_paths",
+      1183
+    ],
+    [
+      "networkx/algorithms/similarity.py",
+      935,
+      "optimize_edit_paths.<locals>.get_edit_paths",
+      994
+    ],
+    [
+      "networkx/algorithms/similarity.py",
+      836,
+      "optimize_edit_paths.<locals>.get_edit_ops",
+      933
+    ],
+    [
+      "networkx/algorithms/similarity.py",
+      1166,
+      "optimize_edit_paths.<locals>.prune",
+      1177
+    ],
+    [
+      "networkx/algorithms/similarity.py",
+      729,
+      "optimize_edit_paths.<locals>.reduce_ind",
+      734
+    ]
+  ],
+  "trace_fallback": false,
+  "source": "networkx/utils/decorators.py (argmap.__call__.<locals>.func)\n778:         See Also\n779:         --------\n780:         argmap._lazy_compile\n781:         \"\"\"\n782: \n783:         def func(*args, __wrapper=None, **kwargs):\n784:             return argmap._lazy_compile(__wrapper)(*args, **kwargs)\n785: \n786:         # standard function-wrapping stuff\n787:         func.__name__ = f.__name__\n788:         func.__doc__ = f.__doc__\n789:         func.__defaults__ = f.__defaults__\n790:         func.__kwdefaults__.update(f.__kwdefaults__ or {})\n791:         func.__module__ = f.__module__\n792:         func.__qualname__ = f.__qualname__\n793:         func.__dict__.update(f.__dict__)\n794:         func.__wrapped__ = f\n795: \n796:         # now that we've wrapped f, we may have picked up some __dict__ or\n797:         # __kwdefaults__ items that were set by a previous argmap.  Thus, we set\n798:         # these values after those update() calls.\n799: \n803:         # a Y-combinator, as we do here.\n\nnetworkx/utils/backends.py (_dispatchable._call_if_no_backends_installed)\n531: \n532:     # Fast, simple path if no backends are installed\n533:     def _call_if_no_backends_installed(self, /, *args, backend=None, **kwargs):\n534:         \"\"\"Returns the result of the original function (no backends installed).\"\"\"\n535:         if backend is not None and backend != \"networkx\":\n536:             raise ImportError(f\"'{backend}' backend is not installed\")\n537:         if \"networkx\" not in self.backends:\n538:             raise NotImplementedError(\n539:                 f\"'{self.name}' is not implemented by 'networkx' backend. \"\n540:                 \"This function is included in NetworkX as an API to dispatch to \"\n541:                 \"other backends.\"\n542:             )\n543:         return self.orig_func(*args, **kwargs)\n544: \n545:     # Dispatch to backends based on inputs, `backend=` arg, or configuration\n546:     def _call_if_any_backends_installed(self, /, *args, backend=None, **kwargs):\n\nnetworkx/algorithms/similarity.py (graph_edit_distance)\n34: \n35: \n36: @nx._dispatchable(\n37:     graphs={\"G1\": 0, \"G2\": 1}, preserve_edge_attrs=True, preserve_node_attrs=True\n38: )\n39: def graph_edit_distance(\n40:     G1,\n41:     G2,\n42:     node_match=None,\n43:     edge_match=None,\n44:     node_subst_cost=None,\n45:     node_del_cost=None,\n46:     node_ins_cost=None,\n47:     edge_subst_cost=None,\n48:     edge_del_cost=None,\n49:     edge_ins_cost=None,\n50:     roots=None,\n51:     upper_bound=None,\n52:     timeout=None,\n53: ):\n54:     \"\"\"Returns GED (graph edit distance) between graphs G1 and G2.\n55: \n56:     Graph edit distance is a graph similarity measure analogous to\n201:         True,\n202:         roots,\n203:         timeout,\n204:     ):\n205:         # assert bestcost is None or cost < bestcost\n206:         bestcost = cost\n207:     return bestcost\n208: \n209: \n210: @nx._dispatchable(graphs={\"G1\": 0, \"G2\": 1})\n211: def optimal_edit_paths(\n212:     G1,\n213:     G2,\n\nnetworkx/algorithms/similarity.py (optimize_edit_paths)\n535: \n536: \n537: @nx._dispatchable(\n538:     graphs={\"G1\": 0, \"G2\": 1}, preserve_edge_attrs=True, preserve_node_attrs=True\n539: )\n540: def optimize_edit_paths(\n541:     G1,\n542:     G2,\n543:     node_match=None,\n544:     edge_match=None,\n545:     node_subst_cost=None,\n555: ):\n557: \n1177:         return False\n1178: \n1179:     # Now go!\n1180: \n1181:     done_uv = [] if roots is None else [roots]\n1182: \n1183:     for vertex_path, edge_path, cost in get_edit_paths(\n1184:         done_uv, pending_u, pending_v, Cv, [], pending_g, pending_h, Ce, initial_cost\n1185:     ):\n1186:         # assert sorted(G1.nodes) == sorted(u for u, v in vertex_path if u is not None)\n1187:         # assert sorted(G2.nodes) == sorted(v for u, v in vertex_path if v is not None)\n1188:         # assert sorted(G1.edges) == sorted(g for g, h in edge_path if g is not None)\n1189:         # assert sorted(G2.edges) == sorted(h for g, h in edge_path if h is not None)\n\nnetworkx/algorithms/similarity.py (optimize_edit_paths.<locals>.get_edit_paths)\n933:         yield from sorted(other, key=lambda t: t[4] + t[1].ls + t[3].ls)\n934: \n935:     def get_edit_paths(\n936:         matched_uv,\n937:         pending_u,\n938:         pending_v,\n939:         Cv,\n940:         matched_gh,\n941:         pending_g,\n942:         pending_h,\n943:         Ce,\n944:         matched_cost,\n945:     ):\n946:         \"\"\"\n947:         Parameters:\n988:                 Cv,\n989:                 pending_g,\n990:                 pending_h,\n991:                 Ce,\n992:                 matched_cost,\n993:             )\n994:             for ij, Cv_ij, xy, Ce_xy, edit_cost in edit_ops:\n995:                 i, j = ij\n996:                 # assert Cv.C[i, j] + sum(Ce.C[t] for t in xy) == edit_cost\n997:                 if prune(matched_cost + edit_cost + Cv_ij.ls + Ce_xy.ls):\n998:                     continue\n999: \n1000:                 # dive deeper\n\nnetworkx/algorithms/similarity.py (optimize_edit_paths.<locals>.get_edit_ops)\n834:         return Ce\n835: \n836:     def get_edit_ops(\n837:         matched_uv, pending_u, pending_v, Cv, pending_g, pending_h, Ce, matched_cost\n838:     ):\n839:         \"\"\"\n840:         Parameters:\n841:             matched_uv: partial vertex edit path\n842:                 list of tuples (u, v) of vertex mappings u<->v,\n849: \n850:         Returns:\n927:             Ce_xy = reduce_Ce(Ce, xy, len(pending_g), len(pending_h))\n928:             # assert Ce.ls <= localCe.ls + Ce_xy.ls\n929:             if prune(matched_cost + Cv.C[i, j] + Cv_ij.ls + localCe.ls + Ce_xy.ls):\n930:                 continue\n931:             other.append(((i, j), Cv_ij, xy, Ce_xy, Cv.C[i, j] + localCe.ls))\n932: \n933:         yield from sorted(other, key=lambda t: t[4] + t[1].ls + t[3].ls)\n934: \n935:     def get_edit_paths(\n936:         matched_uv,\n937:         pending_u,\n938:         pending_v,\n939:         Cv,\n\nnetworkx/algorithms/similarity.py (optimize_edit_paths.<locals>.prune)\n1164:         start = time.perf_counter()\n1165: \n1166:     def prune(cost):\n1167:         if timeout is not None:\n1168:             if time.perf_counter() - start > timeout:\n1169:                 return True\n1170:         if upper_bound is not None:\n1171:             if cost > upper_bound:\n1172:                 return True\n1173:         if cost > maxcost_value:\n1174:             return True\n1175:         if strictly_decreasing and cost >= maxcost_value:\n1176:             return True\n1177:         return False\n1178: \n1179:     # Now go!\n1180: \n1181:     done_uv = [] if roots is None else [roots]\n1182: \n1183:     for vertex_path, edge_path, cost in get_edit_paths(\n1184:         done_uv, pending_u, pending_v, Cv, [], pending_g, pending_h, Ce, initial_cost\n1185:     ):\n1186:         # assert sorted(G1.nodes) == sorted(u for u, v in vertex_path if u is not None)\n\nnetworkx/algorithms/similarity.py (optimize_edit_paths.<locals>.reduce_ind)\n727:         return C[row_ind, :][:, col_ind]\n728: \n729:     def reduce_ind(ind, i):\n730:         # assert set(ind) == set(range(len(ind)))\n731:         rind = ind[[k not in i for k in ind]]\n732:         for k in set(i):\n733:             rind[rind >= k] -= 1\n734:         return rind\n735: \n736:     def match_edges(u, v, pending_g, pending_h, Ce, matched_uv=None):\n737:         \"\"\"\n738:         Parameters:\n739:             u, v: matched vertices, u=None or v=None for\n740:                deletion/insertion\n741:             pending_g, pending_h: lists of edges not yet mapped\n742:             Ce: CostMatrix of pending edge mappings\n743:             matched_uv: partial vertex edit path\n744:                 list of tuples (u, v) of previously matched vertex\n745:                     mappings u<->v, u=None or v=None for\n746:                     deletion/insertion\n747: \n748:         Returns:",
+  "source_bytes": 7805,
+  "inventory": "576 Python files. Directory counts: networkx (7), networkx/algorithms (388), networkx/classes (26), networkx/drawing (13), networkx/generators (59), networkx/linalg (16), networkx/readwrite (35), networkx/tests (11), networkx/utils (21)",
+  "public_example": {
+    "rc": 0,
+    "detail": "Traceback (most recent call last):\n  File \"<public-example>\", line 9, in test_one_node_one_loop_and_empty_graph\nAssertionError",
+    "status": "assertion failed",
+    "assertions": 1,
+    "frames": [
+      [
+        "networkx/utils/decorators.py",
+        783,
+        "argmap.__call__.<locals>.func",
+        784
+      ],
+      [
+        "networkx/utils/backends.py",
+        533,
+        "_dispatchable._call_if_no_backends_installed",
+        543
+      ],
+      [
+        "networkx/algorithms/similarity.py",
+        36,
+        "graph_edit_distance",
+        207
+      ],
+      [
+        "networkx/algorithms/similarity.py",
+        537,
+        "optimize_edit_paths",
+        1183
+      ],
+      [
+        "networkx/algorithms/similarity.py",
+        935,
+        "optimize_edit_paths.<locals>.get_edit_paths",
+        994
+      ],
+      [
+        "networkx/algorithms/similarity.py",
+        836,
+        "optimize_edit_paths.<locals>.get_edit_ops",
+        933
+      ],
+      [
+        "networkx/algorithms/similarity.py",
+        1166,
+        "optimize_edit_paths.<locals>.prune",
+        1177
+      ],
+      [
+        "networkx/algorithms/similarity.py",
+        729,
+        "optimize_edit_paths.<locals>.reduce_ind",
+        734
+      ]
+    ],
+    "seconds": 16.295645
+  },
+  "seconds": 16.465938
+}

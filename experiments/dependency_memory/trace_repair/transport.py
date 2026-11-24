@@ -91,8 +91,15 @@ def dispatch(kind, batch):
             record.update(seconds=round(time.monotonic() - start, 6), generation_seconds=round(time.monotonic() - called, 6))
             save(receipt, record)
         print(identity, record["status"], flush=True)
+    groups = {}
+    for identity in identities:
+        pair = identity.rsplit("-", 2)[0] if kind == "edit" else identity
+        groups.setdefault(pair, []).append(identity)
+    def run_pair(group):
+        for identity in group:
+            one(identity)
     with ThreadPoolExecutor(max_workers=4) as pool:
-        list(pool.map(one, identities))
+        list(pool.map(run_pair, groups.values()))
 
 
 if __name__ == "__main__":

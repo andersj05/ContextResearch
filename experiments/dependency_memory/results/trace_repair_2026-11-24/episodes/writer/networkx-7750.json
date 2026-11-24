@@ -1,0 +1,34 @@
+{
+  "identity": "networkx-7750",
+  "status": "answered",
+  "model": {
+    "provider": "openai",
+    "model": "gpt-5.6-luna",
+    "sign_in": "chatgpt",
+    "prior_turns": 0,
+    "active_mcp": 0,
+    "project_instructions": 0,
+    "common_instruction_sha256": "263fbf5f86b6338244e956ebe986e34e3aecafb5c061fe95d140a677b8d60714"
+  },
+  "client": {
+    "version": "codex-cli 0.169.1",
+    "sha256": "f76f94d08b0793bfa129ae62c09341ee32ae96d57e69968ae6b8d7c71a20d8c4"
+  },
+  "thread": "01a20f36-cf1d-7c23-8992-a8813efdeac8",
+  "prompt_sha256": "04194d5e2dd22d03619f85029f7e1cd3594ad918ef044a764a35c021c50097b6",
+  "utc": "2026-11-24T20:19:40.538808+00:00",
+  "usage": {
+    "inputTokens": 2969,
+    "cachedInputTokens": 0,
+    "outputTokens": 247,
+    "reasoningOutputTokens": 121,
+    "totalTokens": 3216
+  },
+  "turn": "01a20f36-d180-7863-961e-a1898a1c98cf",
+  "answer": {
+    "check": "import networkx as nx\n\nG = nx.Graph(((0, 1), (1, 2), (2, 3), (3, 0), (0, 2)))\n_, P = nx.check_planarity(G)\nU = P.to_undirected()\nassert all(\"cw\" not in data and \"ccw\" not in data for _, _, data in U.edges(data=True))",
+    "expected": "All edges in the undirected graph omit the 'cw' and 'ccw' attributes."
+  },
+  "seconds": 9.562622,
+  "generation_seconds": 6.332583
+}

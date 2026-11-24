@@ -1,0 +1,95 @@
+{
+  "id": "click-2729",
+  "origin": "issue-only writer",
+  "check": "import click\nfrom click.testing import CliRunner\n\n@click.command()\ndef cli():\n    click.echo(click.style(\"hello\", fg=\"red\"))\n\nassert \"\\x1b[31mhello\\x1b[0m\" in CliRunner().invoke(cli, color=True).output",
+  "public_base": {
+    "rc": 0,
+    "detail": "Traceback (most recent call last):\n  File \"<public-example>\", line 8, in <module>\nAssertionError",
+    "status": "assertion failed",
+    "assertions": 1,
+    "frames": [],
+    "seconds": 1.00523
+  },
+  "public_head": {
+    "rc": 0,
+    "detail": "",
+    "status": "pass",
+    "assertions": 1,
+    "frames": [],
+    "seconds": 1.192294
+  },
+  "controls": [
+    {
+      "scope": [
+        "tests/test_testing.py"
+      ],
+      "head": {
+        "rc": 0,
+        "detail": ".......................                                                  [100%]\r\n- generated xml file: <scratch>\\grade.xml -\r\n23 passed in 0.61s",
+        "cases": {
+          "tests.test_testing::test_runner": "passed",
+          "tests.test_testing::test_echo_stdin_stream": "passed",
+          "tests.test_testing::test_echo_stdin_prompts": "passed",
+          "tests.test_testing::test_runner_with_stream": "passed",
+          "tests.test_testing::test_prompts": "passed",
+          "tests.test_testing::test_getchar": "passed",
+          "tests.test_testing::test_catch_exceptions": "passed",
+          "tests.test_testing::test_with_color": "passed",
+          "tests.test_testing::test_with_color_but_pause_not_blocking": "passed",
+          "tests.test_testing::test_exit_code_and_output_from_sys_exit": "passed",
+          "tests.test_testing::test_env": "passed",
+          "tests.test_testing::test_stderr": "passed",
+          "tests.test_testing::test_args[None-bar\\n]": "passed",
+          "tests.test_testing::test_args[args1-bar\\n]": "passed",
+          "tests.test_testing::test_args[-bar\\n]": "passed",
+          "tests.test_testing::test_args[args3-one two\\n]": "passed",
+          "tests.test_testing::test_args[--foo \"one two\"-one two\\n]": "passed",
+          "tests.test_testing::test_setting_prog_name_in_extra": "passed",
+          "tests.test_testing::test_command_standalone_mode_returns_value": "passed",
+          "tests.test_testing::test_file_stdin_attrs": "passed",
+          "tests.test_testing::test_isolated_runner": "passed",
+          "tests.test_testing::test_isolated_runner_custom_tempdir": "passed",
+          "tests.test_testing::test_isolation_stderr_errors": "passed"
+        },
+        "seconds": 2.995107
+      },
+      "base": {
+        "rc": 1,
+        "detail": ".......F...............                                                  [100%]\r\n================================== FAILURES ===================================\r\n_______________________________ test_with_color _______________________________\r\ntests\\test_testing.py:198: in test_with_color\r\n    assert result.output == f\"{click.style('hello world', fg='blue')}\\n\"\r\nE   AssertionError: assert 'hello world\\n' == '\\x1b[34mhello world\\x1b[0m\\n'\r\nE     \r\nE     - \u001b[34mhello world\u001b[0m\r\nE     + hello world\r\n- generated xml file: <scratch>\\grade.xml -\r\n=========================== short test summary info ===========================\r\nFAILED tests/test_testing.py::test_with_color - AssertionError: assert 'hello...\r\n1 failed, 22 passed in 1.07s",
+        "cases": {
+          "tests.test_testing::test_runner": "passed",
+          "tests.test_testing::test_echo_stdin_stream": "passed",
+          "tests.test_testing::test_echo_stdin_prompts": "passed",
+          "tests.test_testing::test_runner_with_stream": "passed",
+          "tests.test_testing::test_prompts": "passed",
+          "tests.test_testing::test_getchar": "passed",
+          "tests.test_testing::test_catch_exceptions": "passed",
+          "tests.test_testing::test_with_color": "failure",
+          "tests.test_testing::test_with_color_but_pause_not_blocking": "passed",
+          "tests.test_testing::test_exit_code_and_output_from_sys_exit": "passed",
+          "tests.test_testing::test_env": "passed",
+          "tests.test_testing::test_stderr": "passed",
+          "tests.test_testing::test_args[None-bar\\n]": "passed",
+          "tests.test_testing::test_args[args1-bar\\n]": "passed",
+          "tests.test_testing::test_args[-bar\\n]": "passed",
+          "tests.test_testing::test_args[args3-one two\\n]": "passed",
+          "tests.test_testing::test_args[--foo \"one two\"-one two\\n]": "passed",
+          "tests.test_testing::test_setting_prog_name_in_extra": "passed",
+          "tests.test_testing::test_command_standalone_mode_returns_value": "passed",
+          "tests.test_testing::test_file_stdin_attrs": "passed",
+          "tests.test_testing::test_isolated_runner": "passed",
+          "tests.test_testing::test_isolated_runner_custom_tempdir": "passed",
+          "tests.test_testing::test_isolation_stderr_errors": "passed"
+        },
+        "seconds": 3.390314
+      }
+    }
+  ],
+  "state": "qualified",
+  "scope": [
+    "tests/test_testing.py"
+  ],
+  "baseline_failures": [
+    "tests.test_testing::test_with_color"
+  ]
+}

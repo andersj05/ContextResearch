@@ -1,0 +1,61 @@
+{
+  "id": "click-3079",
+  "origin": "issue-only writer",
+  "check": "import click\nfrom click.testing import CliRunner\n\n@click.command()\n@click.option(\"--red\", \"color\", flag_value=\"red\")\n@click.option(\"--green\", \"color\", flag_value=\"green\", default=True)\n@click.option(\"--blue\", \"color\", flag_value=\"blue\")\ndef main(color: str) -> None:\n    click.echo(repr(color))\n\nassert CliRunner().invoke(main, []).output == \"'green'\\n\"",
+  "public_base": {
+    "rc": 0,
+    "detail": "Traceback (most recent call last):\n  File \"<public-example>\", line 11, in <module>\nAssertionError",
+    "status": "assertion failed",
+    "assertions": 1,
+    "frames": [],
+    "seconds": 0.709002
+  },
+  "public_head": {
+    "rc": 0,
+    "detail": "",
+    "status": "pass",
+    "assertions": 1,
+    "frames": [],
+    "seconds": 0.761164
+  },
+  "controls": [
+    {
+      "scope": [
+        "tests/test_defaults.py"
+      ],
+      "head": {
+        "rc": 0,
+        "detail": "......                                                                   [100%]\r\n- generated xml file: <scratch>\\grade.xml -\r\n6 passed in 0.36s",
+        "cases": {
+          "tests.test_defaults::test_basic_defaults": "passed",
+          "tests.test_defaults::test_multiple_defaults": "passed",
+          "tests.test_defaults::test_nargs_plus_multiple": "passed",
+          "tests.test_defaults::test_multiple_flag_default": "passed",
+          "tests.test_defaults::test_flag_default_map": "passed",
+          "tests.test_defaults::test_shared_param_prefers_first_default": "passed"
+        },
+        "seconds": 2.253313
+      },
+      "base": {
+        "rc": 1,
+        "detail": ".....F                                                                   [100%]\r\n================================== FAILURES ===================================\r\n___________________ test_shared_param_prefers_first_default ___________________\r\ntests\\test_defaults.py:105: in test_shared_param_prefers_first_default\r\n    assert \"green\" in result.output\r\nE   AssertionError: assert 'green' in '\\n'\r\nE    +  where '\\n' = <Result okay>.output\r\n- generated xml file: <scratch>\\grade.xml -\r\n=========================== short test summary info ===========================\r\nFAILED tests/test_defaults.py::test_shared_param_prefers_first_default - Asse...\r\n1 failed, 5 passed in 0.63s",
+        "cases": {
+          "tests.test_defaults::test_basic_defaults": "passed",
+          "tests.test_defaults::test_multiple_defaults": "passed",
+          "tests.test_defaults::test_nargs_plus_multiple": "passed",
+          "tests.test_defaults::test_multiple_flag_default": "passed",
+          "tests.test_defaults::test_flag_default_map": "passed",
+          "tests.test_defaults::test_shared_param_prefers_first_default": "failure"
+        },
+        "seconds": 2.107689
+      }
+    }
+  ],
+  "state": "qualified",
+  "scope": [
+    "tests/test_defaults.py"
+  ],
+  "baseline_failures": [
+    "tests.test_defaults::test_shared_param_prefers_first_default"
+  ]
+}

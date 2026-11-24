@@ -1,0 +1,66 @@
+{
+  "episode": "click-2729-ordinary",
+  "lookup": [
+    [
+      "src/click/core.py",
+      714,
+      "invoke",
+      714
+    ],
+    [
+      "src/click/core.py",
+      722,
+      "invoke",
+      722
+    ],
+    [
+      "src/click/core.py",
+      729,
+      "invoke",
+      729
+    ],
+    [
+      "src/click/core.py",
+      951,
+      "invoke",
+      951
+    ],
+    [
+      "src/click/core.py",
+      1419,
+      "invoke",
+      1419
+    ],
+    [
+      "src/click/core.py",
+      1650,
+      "invoke",
+      1650
+    ],
+    [
+      "src/click/testing.py",
+      349,
+      "invoke",
+      349
+    ],
+    [
+      "src/click/testing.py",
+      159,
+      "clirunner",
+      159
+    ]
+  ],
+  "trace_fallback": false,
+  "source": "src/click/core.py (invoke)\n708: \n709:         :meta private:\n710:         \"\"\"\n711:         return type(self)(command, info_name=command.name, parent=self)\n712: \n713:     @t.overload\n714:     def invoke(\n715:         __self,\n716:         __callback: \"t.Callable[..., V]\",\n717:         *args: t.Any,\n718:         **kwargs: t.Any,\n719:     ) -> V: ...\n720: \n721:     @t.overload\n722:     def invoke(\n723:         __self,\n724:         __callback: \"Command\",\n725:         *args: t.Any,\n726:         **kwargs: t.Any,\n727:     ) -> t.Any: ...\n728: \n729:     def invoke(\n730:         __self,\n731:         __callback: t.Union[\"Command\", \"t.Callable[..., V]\"],\n732:         *args: t.Any,\n733:         **kwargs: t.Any,\n734:     ) -> t.Union[t.Any, V]:\n735:         \"\"\"Invokes a command callback in exactly the way it expects.  There\n\nsrc/click/core.py (invoke)\n716:         __callback: \"t.Callable[..., V]\",\n717:         *args: t.Any,\n718:         **kwargs: t.Any,\n719:     ) -> V: ...\n720: \n721:     @t.overload\n722:     def invoke(\n723:         __self,\n724:         __callback: \"Command\",\n725:         *args: t.Any,\n726:         **kwargs: t.Any,\n727:     ) -> t.Any: ...\n728: \n729:     def invoke(\n730:         __self,\n731:         __callback: t.Union[\"Command\", \"t.Callable[..., V]\"],\n732:         *args: t.Any,\n733:         **kwargs: t.Any,\n734:     ) -> t.Union[t.Any, V]:\n735:         \"\"\"Invokes a command callback in exactly the way it expects.  There\n736:         are two ways to invoke this method:\n737: \n738:         1.  the first argument can be a callback and all other arguments and\n739:             keyword arguments are forwarded directly to the function.\n740:         2.  the first argument is a click command object.  In that case all\n741:             arguments are forwarded as well but proper click parameters\n\nsrc/click/core.py (invoke)\n723:         __self,\n724:         __callback: \"Command\",\n725:         *args: t.Any,\n726:         **kwargs: t.Any,\n727:     ) -> t.Any: ...\n728: \n729:     def invoke(\n730:         __self,\n731:         __callback: t.Union[\"Command\", \"t.Callable[..., V]\"],\n732:         *args: t.Any,\n733:         **kwargs: t.Any,\n734:     ) -> t.Union[t.Any, V]:\n735:         \"\"\"Invokes a command callback in exactly the way it expects.  There\n736:         are two ways to invoke this method:\n737: \n738:         1.  the first argument can be a callback and all other arguments and\n739:             keyword arguments are forwarded directly to the function.\n740:         2.  the first argument is a click command object.  In that case all\n741:             arguments are forwarded as well but proper click parameters\n742:             (options and click arguments) must be keyword arguments and Click\n743:             will fill in defaults.\n744: \n748:         release see :ref:`upgrade-to-3.2`.\n\nsrc/click/core.py (invoke)\n945:         \"\"\"Given a context and a list of arguments this creates the parser\n946:         and parses the arguments, then modifies the context as necessary.\n947:         This is automatically invoked by :meth:`make_context`.\n948:         \"\"\"\n949:         raise NotImplementedError(\"Base commands do not know how to parse arguments.\")\n950: \n951:     def invoke(self, ctx: Context) -> t.Any:\n952:         \"\"\"Given a context, this invokes the command.  The default\n953:         implementation is raising a not implemented error.\n954:         \"\"\"\n955:         raise NotImplementedError(\"Base commands are not invocable by default\")\n956: \n957:     def shell_complete(self, ctx: Context, incomplete: str) -> t.List[\"CompletionItem\"]:\n958:         \"\"\"Return a list of completions for the incomplete value. Looks\n959:         at the names of chained multi-commands.\n960: \n961:         Any command could be part of a chained multi-command, so sibling\n964: \n967: \n971: \n\nsrc/click/core.py (invoke)\n1413:             )\n1414: \n1415:         ctx.args = args\n1416:         ctx._opt_prefixes.update(parser._opt_prefixes)\n1417:         return args\n1418: \n1419:     def invoke(self, ctx: Context) -> t.Any:\n1420:         \"\"\"Given a context, this invokes the attached callback (if it exists)\n1421:         in the right way.\n1422:         \"\"\"\n1423:         if self.deprecated:\n1424:             message = _(\n1425:                 \"DeprecationWarning: The command {name!r} is deprecated.\"\n1426:             ).format(name=self.name)\n1427:             echo(style(message, fg=\"red\"), err=True)\n1428: \n1429:         if self.callback is not None:\n1430:             return ctx.invoke(self.callback, **ctx.params)\n1431: \n1432:     def shell_complete(self, ctx: Context, incomplete: str) -> t.List[\"CompletionItem\"]:\n1433:         \"\"\"Return a list of completions for the incomplete value. Looks\n1434:         at the names of options and chained multi-commands.\n1435: \n1438: \n\nsrc/click/core.py (invoke)\n1644:             ctx.args = []\n1645:         elif rest:\n1646:             ctx.protected_args, ctx.args = rest[:1], rest[1:]\n1647: \n1648:         return ctx.args\n1649: \n1650:     def invoke(self, ctx: Context) -> t.Any:\n1651:         def _process_result(value: t.Any) -> t.Any:\n1652:             if self._result_callback is not None:\n1653:                 value = ctx.invoke(self._result_callback, value, **ctx.params)\n1654:             return value\n1655: \n1656:         if not ctx.protected_args:\n1657:             if self.invoke_without_command:\n1658:                 # No subcommand was invoked, so the result callback is\n1659:                 # invoked with the group return value for regular\n1660:                 # groups, or an empty list for chained groups.\n1661:                 with ctx:\n1662:                     rv = super().invoke(ctx)\n1663:                     return _process_result([] if self.chain else rv)\n1665: \n1666:         # Fetch args back out\n\nsrc/click/testing.py (invoke)\n343:             termui.visible_prompt_func = old_visible_prompt_func\n344:             termui.hidden_prompt_func = old_hidden_prompt_func\n345:             termui._getchar = old__getchar_func\n346:             utils.should_strip_ansi = old_should_strip_ansi  # type: ignore\n347:             formatting.FORCED_WIDTH = old_forced_width\n348: \n349:     def invoke(\n350:         self,\n351:         cli: \"BaseCommand\",\n352:         args: t.Optional[t.Union[str, t.Sequence[str]]] = None,\n353:         input: t.Optional[t.Union[str, bytes, t.IO[t.Any]]] = None,\n354:         env: t.Optional[t.Mapping[str, t.Optional[str]]] = None,\n355:         catch_exceptions: bool = True,\n356:         color: bool = False,\n357:         **extra: t.Any,\n358:     ) -> Result:\n359:         \"\"\"Invokes a command in an isolated environment.  The arguments are\n360:         forwarded directly to the command line script, the `extra` keyword\n362:         the command.\n363: \n365: \n\nsrc/click/testing.py (clirunner)\n153: \n154:     def __repr__(self) -> str:\n155:         exc_str = repr(self.exception) if self.exception else \"okay\"\n156:         return f\"<{type(self).__name__} {exc_str}>\"\n157: \n158: \n159: class CliRunner:\n160:     \"\"\"The CLI runner provides functionality to invoke a Click command line\n161:     script for unittesting purposes in a isolated environment.  This only\n162:     works in single-threaded systems without any concurrency as it changes the\n163:     global interpreter state.\n164: \n165:     :param charset: the character set for the input and output data.\n166:     :param env: a dictionary with environment variables for overriding.\n167:     :param echo_stdin: if this is set to `True`, then reading from stdin writes\n168:                        to stdout.  This is useful for showing examples in\n169:                        some circumstances.  Note that regular prompts\n170:                        will automatically echo the input.\n176:     \"\"\"\n177: ",
+  "source_bytes": 7769,
+  "inventory": "45 Python files. Directory counts: src/click (16), tests (21), tests/typing (8)",
+  "public_example": {
+    "rc": 0,
+    "detail": "Traceback (most recent call last):\n  File \"<public-example>\", line 8, in <module>\nAssertionError",
+    "status": "assertion failed",
+    "assertions": 1,
+    "frames": [],
+    "seconds": 0.727112
+  },
+  "seconds": 0.812843
+}

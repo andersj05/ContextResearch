@@ -16,7 +16,10 @@ from .sources import archive, checkout, members
 
 # Public-only review; these reports supply the replacement operation itself.
 PROPOSED = {"networkx-8399": "Reporter gives the exact conditional and its placement.",
-            "networkx-8363": "Reporter proposes removing the node-shape handling and passing shapes to scatter."}
+            "networkx-8363": "Reporter proposes removing the node-shape handling and passing shapes to scatter.",
+            "networkx-8055": "Reporter links the exact external fix commit and testcase.",
+            "click-2730": "Reporter shows the changed get-help-record branch.",
+            "more_itertools-1028": "Reporter supplies old and replacement condition verbatim."}
 
 
 def changed_nodes(task, root):

@@ -1,0 +1,932 @@
+[
+  {
+    "task": {
+      "id": "sympy-28842",
+      "repo": "sympy/sympy",
+      "package": "sympy",
+      "pr": 28842,
+      "issue": 28369,
+      "title": "Inconsistent dontcare handling in simplify_logic",
+      "body": "There are several cases where simplify_logic is failing to find the simplest form when dontcare conditions are specified. \n\nFor example, `simplify_logic(A | B, dontcare=~A)` simplifies correctly to `True`, but `simplify_logic(A , dontcare=~A)` does not simplify at all, and just returns `A`. The simplification results also sometimes become strictly more complicated when specifying form='dnf'. `simplify_logic(A | B, dontcare=A)` returns the simplest form `B`, but `simplify_logic(A | B, dontcare=A, form='dnf')` returns `A v B`\n\nI've attached a notebook with these two cases; please let me know if there is further information it would be helpful for me to provide. [dontcare-bugs.ipynb](https://github.com/user-attachments/files/22082676/dontcare-bugs.ipynb)",
+      "created": "2025-12-26T20:28:28Z",
+      "issue_created": "2025-09-01T17:59:41Z",
+      "issue_edited": null,
+      "base": "9ce014426bfb6f33f90c7c432f3ee34a68026f03",
+      "head": "d8b7a83971169b49c5330f0156a056a4c9a2172e",
+      "file": "sympy/logic/boolalg.py",
+      "tests": [
+        "sympy/logic/tests/test_boolalg.py"
+      ],
+      "assets": [
+        "sympy/logic/tests/test_boolalg.py"
+      ],
+      "changed_paths": [
+        ".mailmap",
+        "sympy/logic/boolalg.py",
+        "sympy/logic/tests/test_boolalg.py"
+      ],
+      "link": "native"
+    },
+    "provenance": {
+      "base": {
+        "commit": "9ce014426bfb6f33f90c7c432f3ee34a68026f03",
+        "archive_sha256": "4c8c02a475dffc0f4f4f38aafaeefb215905e8107a785a8e4085eecaf8ac5da5",
+        "bytes": 9152525,
+        "source_sha256": "fe012af6e3b58c39f179c0faabb6ded14dfc0c239716dd5ea5b25240618e8f48"
+      },
+      "head": {
+        "commit": "d8b7a83971169b49c5330f0156a056a4c9a2172e",
+        "archive_sha256": "990ef143e93eeeeaeb1cac2bdabf49b362d4b23e726ca4d704979b1615faac42",
+        "bytes": 9152659,
+        "source_sha256": "d65f89b3b8240646d99ff9efa564467e976244a9b7f8f103c30cc4440481608c"
+      }
+    }
+  },
+  {
+    "task": {
+      "id": "sympy-28833",
+      "repo": "sympy/sympy",
+      "package": "sympy",
+      "pr": 28833,
+      "issue": 28823,
+      "title": "ArrayDiagonal: bug in flattening",
+      "body": "```python\nfrom sympy.abc import k\nfrom sympy.tensor.array.expressions import ArraySymbol, ArrayDiagonal\n\nA = ArraySymbol(\"A\", (1, 1, 1, 1, k, 1, 1, 1))\nexpr = ArrayDiagonal(A, (2, 6), (3, 7))\nexpr = ArrayDiagonal(expr, (0, 4), (1, 5))\nexpr.doit()\n```\n\nException:\n```\nIndexError: list index out of range\n```",
+      "created": "2025-12-25T19:32:14Z",
+      "issue_created": "2025-12-23T19:32:46Z",
+      "issue_edited": null,
+      "base": "5ab5588e7dd8315d4c3869b7db558f88671513fe",
+      "head": "535477e731b66fcb1a4d6fd48e55ff56e9bbc0eb",
+      "file": "sympy/tensor/array/expressions/array_expressions.py",
+      "tests": [
+        "sympy/tensor/array/expressions/tests/test_array_expressions.py"
+      ],
+      "assets": [
+        "sympy/tensor/array/expressions/tests/test_array_expressions.py"
+      ],
+      "changed_paths": [
+        "sympy/tensor/array/expressions/array_expressions.py",
+        "sympy/tensor/array/expressions/tests/test_array_expressions.py"
+      ],
+      "link": "native"
+    },
+    "provenance": {
+      "base": {
+        "commit": "5ab5588e7dd8315d4c3869b7db558f88671513fe",
+        "archive_sha256": "8c918575ca421cea5a27a01db13b2bdfdcfbfa989c31774a31a9d00d6c5f0be6",
+        "bytes": 9143215,
+        "source_sha256": "c93d0d4897ad57e4865e9d914ed7abe9d45c3d1c3ad5fa11fde88ce7e183e413"
+      },
+      "head": {
+        "commit": "535477e731b66fcb1a4d6fd48e55ff56e9bbc0eb",
+        "archive_sha256": "c4b58468fb972b2517208c5e5a10308ca87b4911f0f57231de4b85b5535d23fc",
+        "bytes": 9143388,
+        "source_sha256": "0c71e8a75fbb3bf3746a3d981e1aac29b071b200d18caa6f94578b49d7eb6f03"
+      }
+    }
+  },
+  {
+    "task": {
+      "id": "sympy-28790",
+      "repo": "sympy/sympy",
+      "package": "sympy",
+      "pr": 28790,
+      "issue": 28280,
+      "title": "Incorrect evaluation of numeric inequality when high precision is needed",
+      "body": "This inequality should evaluate to True:\n```python\nIn [43]: x = 20 + log(1 + S(10)**-10)\n\nIn [44]: x > 20\nOut[44]: False\n\nIn [45]: N(x)\nOut[45]: 20.0000000001000\n```\nThis seems to fail only when high precision is needed i.e. the lhs and rhs are sufficiently close:\n```python\nIn [46]: x = 20 + log(1 + S(10)**-9)\n\nIn [47]: x > 20\nOut[47]: True\n```",
+      "created": "2025-12-18T17:55:29Z",
+      "issue_created": "2025-08-01T16:59:03Z",
+      "issue_edited": null,
+      "base": "3e18ad01a1e420738c87719a4a555c8c1de1fe95",
+      "head": "0558ee030c6e8047e5cfb93358984b4b6a8edfa3",
+      "file": "sympy/core/evalf.py",
+      "tests": [
+        "sympy/core/tests/test_evalf.py"
+      ],
+      "assets": [
+        "sympy/core/tests/test_evalf.py"
+      ],
+      "changed_paths": [
+        "sympy/core/evalf.py",
+        "sympy/core/tests/test_evalf.py"
+      ],
+      "link": "native"
+    },
+    "provenance": {
+      "base": {
+        "commit": "3e18ad01a1e420738c87719a4a555c8c1de1fe95",
+        "archive_sha256": "dc96aa7bb14b8139be2f1104ff2116a9a008b97e485f71feca96d0041561938d",
+        "bytes": 9138653,
+        "source_sha256": "820c8cbfb0dc6247d4ee4b955820e3cf3958027eabcd76cca5ab00842180fc6e"
+      },
+      "head": {
+        "commit": "0558ee030c6e8047e5cfb93358984b4b6a8edfa3",
+        "archive_sha256": "e70499d95a42af6ea715186d4e75929422d817effff3f4b0d6d35ab8d465638b",
+        "bytes": 9138846,
+        "source_sha256": "2421cce940247a212c47073cbedcf692af38e6bcfbc3aa7212aa3b1c164925c1"
+      }
+    }
+  },
+  {
+    "task": {
+      "id": "networkx-8399",
+      "repo": "networkx/networkx",
+      "package": "networkx",
+      "pr": 8399,
+      "issue": 8398,
+      "title": "'circular_ladder_graph'  returns incorrect graph for n < 2 (creates spurious nodes and self-loops)",
+      "body": "#### Current Behavior\n\ncircular_ladder_graph(n) produces incorrect results for small values of n:\n1. circular_ladder_graph(0) creates nodes [0, -1] with an edge between them, instead of returning an empty graph\n2. circular_ladder_graph(1) creates self-loops (0, 0) and (1, 1) in addition to the valid edge (0, 1).\n\nThis occurs because the function unconditionally adds edges (0, n-1) and  (n, 2*n-1) without checking if n >= 2. When n=0, this evaluates to add_edge(0, -1) which creates two spurious nodes. When n=1, this evaluates to add_edge(0, 0) and add_edge(1, 1) which creates self-loops.\n\n#### Expected Behavior\n1.circular_ladder_graph(0) should return an empty graph with 0 nodes and 0 edges (consistent with ladder_graph(0))\n2. circular_ladder_graph(1) should return a graph with 2 nodes and 1 edge (0, 1) , with no self-loops (consistent with ladder_graph(1))\n\n#### Steps to Reproduce\n```python\nimport networkx as nx\n\n# Test n=0: creates spurious nodes\nG = nx.circular_ladder_graph(0)\nprint(\"n=0 nodes:\", list(G.nodes()))  # Output: [0, -1] - should be []\nprint(\"n=0 edges:\", list(G.edges()))  # Output: [(0, -1)] - should be []\n\n# Test n=1: creates self-loops\nG = nx.circular_ladder_graph(1)\nprint(\"n=1 nodes:\", list(G.nodes()))  # Output: [0, 1]\nprint(\"n=1 edges:\", list(G.edges()))  # Output: [(0, 1), (0, 0), (1, 1)] - should be [(0, 1)]\n\n# Compare with ladder_graph which handles these cases correctly\nprint(\"ladder_graph(0) nodes:\", list(nx.ladder_graph(0).nodes()))  # Output: []\nprint(\"ladder_graph(1) nodes:\", list(nx.ladder_graph(1).nodes()))  # Output: [0, 1]\nprint(\"ladder_graph(1) edges:\", list(nx.ladder_graph(1).edges()))  # Output: [(0, 1)]\n```\n#### Environment\nPython version: 3.11 NetworkX version: 3.6 / main branch\n\n#### Additional context\nThe fix is straightforward - add a check if n >= 2: before adding the closing edges that connect the two cycles. I have already prepared a fix with tests and can submit a PR.",
+      "created": "2025-12-17T19:14:54Z",
+      "issue_created": "2025-12-17T19:14:16Z",
+      "issue_edited": null,
+      "base": "eaefa5a1782b8e8710de94838b1a2ce892b8f438",
+      "head": "59c5d203cf85982eeb8fff85517470ca37d04154",
+      "file": "networkx/generators/classic.py",
+      "tests": [
+        "networkx/generators/tests/test_classic.py"
+      ],
+      "assets": [
+        "networkx/generators/tests/test_classic.py"
+      ],
+      "changed_paths": [
+        "networkx/generators/classic.py",
+        "networkx/generators/tests/test_classic.py"
+      ],
+      "link": "native"
+    },
+    "provenance": {
+      "base": {
+        "commit": "eaefa5a1782b8e8710de94838b1a2ce892b8f438",
+        "archive_sha256": "62c4763f18d57367a0f205f7c2f02b56b909123f1b0ec675c7fcd0415ecb8664",
+        "bytes": 3152579,
+        "source_sha256": "5b37b2f8f97a466f842d8ca0da521bd25159031cb046be62431bfbce8dddf419"
+      },
+      "head": {
+        "commit": "59c5d203cf85982eeb8fff85517470ca37d04154",
+        "archive_sha256": "4f5b72e34a2c85b484a56c4f9dd3c3c50f5cb31f87cd284125b7ff01694101f3",
+        "bytes": 3152683,
+        "source_sha256": "c9e463d5e2100b576909f8973266f15c67f31b6366a89ae1d3d78ebc9f5321b1"
+      }
+    }
+  },
+  {
+    "task": {
+      "id": "networkx-8363",
+      "repo": "networkx/networkx",
+      "package": "networkx",
+      "pr": 8363,
+      "issue": 8350,
+      "title": "networkx_draw_nodes fails when both node_color and node_shape are lists",
+      "body": "### Current Behavior\nCurrently, the code below throws an exception:\n\n```python\nimport networkx as nx\n\ng = nx.Graph()\nfor i in range(5):\n    g.add_node(i)\n\ncolors = [\"red\"] * 5\nshapes = [\"o\", \"^\", \"o\", \"^\", \"o\"]\n\npos = nx.random_layout(g)\nnx.draw_networkx_nodes(g, pos, node_color=colors, node_shape=shapes)\n```\n\nThe exception:\n```python-traceback\nTraceback (most recent call last):\n  File \"tester.py\", line 11, in <module>\n    nx.draw_networkx_nodes(g, pos, node_color=colors, node_shape=shapes)\n  File \"networkx/drawing/nx_pylab.py\", line 1438, in draw_networkx_nodes\n    node_collection = ax.scatter(\n                      ^^^^^^^^^^^\n  File \"matplotlib/_api/deprecation.py\", line 453, in wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"matplotlib/__init__.py\", line 1524, in inner\n    return func(\n           ^^^^^\n  File \"/matplotlib/axes/_axes.py\", line 4954, in scatter\n    self._parse_scatter_color_args(\n  File \"matplotlib/axes/_axes.py\", line 4777, in _parse_scatter_color_args\n    raise invalid_shape_exception(len(colors), xsize)\nValueError: 'c' argument has 5 elements, which is inconsistent with 'x' and 'y' with size 0.\n\n```\n \n\n### Expected Behavior\nI expected the code to draw a graph of red nodes with varying labels.\n\n \n\n### Steps to Reproduce\nRun the code.\n \n\n### Environment\n\n \n\nPython version: 3.12.11\nNetworkX version: 3.5\n\n### Additional context\nI believe the issue is with the code below:\n\nhttps://github.com/networkx/networkx/blob/6dbed05b693d535f70495229c3adc364793b00ed/networkx/drawing/nx_pylab.py#L1491-L1508\n\nIt looks as if it tries to handle a `node_shape` value that is an array/list as well as one that is just a string. It does so in a weird way. Essentially breaking the function when node_shape is not a single character (the return value is then different as well). I see that the docstring specifies the `node_shape` as a single character only, though when I looked  at the code it seemed to be trying to handle list values, hence the bug report.\n\nI think handling multiple marker shapes with the current API of the draw_networkx_nodes (returns PathCollection) is not possible, so the code around the node_shape should be dropped and simply passed straight to ax.scatter.",
+      "created": "2025-12-04T00:15:52Z",
+      "issue_created": "2025-11-19T19:08:20Z",
+      "issue_edited": "2025-11-19T19:12:28Z",
+      "base": "c38830c61a6fee3ee10f216071bb63cb9b92bfb9",
+      "head": "696edb6efbbbb622959e96f1276fc0db68dc0954",
+      "file": "networkx/drawing/nx_pylab.py",
+      "tests": [
+        "networkx/drawing/tests/test_pylab.py"
+      ],
+      "assets": [
+        "networkx/drawing/tests/test_pylab.py"
+      ],
+      "changed_paths": [
+        "networkx/drawing/nx_pylab.py",
+        "networkx/drawing/tests/test_pylab.py"
+      ],
+      "link": "native"
+    },
+    "provenance": {
+      "base": {
+        "commit": "c38830c61a6fee3ee10f216071bb63cb9b92bfb9",
+        "archive_sha256": "bb3300e8e59b77307bd396beeceb2ef79970a1efdc845d84141f4a599f432b37",
+        "bytes": 3150377,
+        "source_sha256": "4b6aff5a9363d3dc8319c5615ffbbe0eb150e5f3b39a16285bf2169e8706e39b"
+      },
+      "head": {
+        "commit": "696edb6efbbbb622959e96f1276fc0db68dc0954",
+        "archive_sha256": "ff5681deb8fadff837cf150ccc461300be1f14ce059f7716951fac8d7fb78078",
+        "bytes": 3150696,
+        "source_sha256": "307a03bd813814ef64251a20a9e07515faab4adc8b723413ab77ebebbbc08ce1"
+      }
+    }
+  },
+  {
+    "task": {
+      "id": "networkx-8207",
+      "repo": "networkx/networkx",
+      "package": "networkx",
+      "pr": 8207,
+      "issue": 8188,
+      "title": "nx.graph_edit_distance returns wrong value when one graph contains only one node and loops and the other graph is empty",
+      "body": "### Current Behavior\n\nConsider the graphs:\n- `G1` with one node `0` and one loop `0 -> 0`\n- `G2` the empty graph\n\nThe graph edit distance between `G1` and `G2` should be 2, but `nx.graph_edit_distance` returns 1.\n\nSimilarly, if `G1` is a `MultiDiGraph`, and it contains one node `0`, and two loops `0 -> 0`, `0 -> 0`, then the graph edit distance between `G1` and `G2` should be 3, but `nx.graph_edit_distance` returns 1.\n\n### Expected Behavior\n\nGiven:\n- `G1` with one node `0` and one loop `0 -> 0`\n- `G2` the empty graph\n\n`nx.graph_edit_distance` returns 2.\n\nGiven:\n- `G1` with one node `0` and two loop `0 -> 0`, `0 -> 0`\n- `G2` the empty graph\n\n`nx.graph_edit_distance` returns 3.\n\n### Steps to Reproduce\n\nConsider the following test case:\n\n```python\nimport networkx\n\ndef test_one_node_one_loop_and_empty_graph():\n    g1 = networkx.DiGraph()\n    g1.add_nodes_from([0])\n    g1.add_edges_from([(0, 0)])\n    g2 = networkx.DiGraph()\n    ged = networkx.graph_edit_distance(g1, g2)\n    assert ged == 2\n\ndef test_one_node_two_loops_and_empty_graph():\n    g1 = networkx.MultiDiGraph()\n    g1.add_nodes_from([0])\n    g1.add_edges_from([(0, 0), (0, 0)])\n    g2 = networkx.DiGraph()\n    ged = networkx.graph_edit_distance(g1, g2)\n    assert ged == 3\n```\n\nRunning the code with pytest I get:\n\n```\n========================================================== test session starts ===========================================================\nplatform darwin -- Python 3.13.5, pytest-8.4.1, pluggy-1.6.0\nrootdir: /Users/marco/code/trying_packages/trying_networkx_graph_edit_distance\nconfigfile: pyproject.toml\ncollected 2 items                                                                                                                        \n\ntests/test_graph_edit_distance.py FF                                                                                               [100%]\n\n================================================================ FAILURES ================================================================\n_________________________________________________ test_one_node_one_loop_and_empty_graph _________________________________________________\n\n    def test_one_node_one_loop_and_empty_graph():\n        g1 = networkx.DiGraph()\n        g1.add_nodes_from([0])\n        g1.add_edges_from([(0, 0)])\n        g2 = networkx.DiGraph()\n        ged = networkx.graph_edit_distance(g1, g2)\n>       assert ged == 2\nE       assert 1.0 == 2\n\ntests/test_graph_edit_distance.py:18: AssertionError\n________________________________________________ test_one_node_two_loops_and_empty_graph _________________________________________________\n\n    def test_one_node_two_loops_and_empty_graph():\n        g1 = networkx.MultiDiGraph()\n        g1.add_nodes_from([0])\n        g1.add_edges_from([(0, 0), (0, 0)])\n        g2 = networkx.DiGraph()\n        ged = networkx.graph_edit_distance(g1, g2)\n>       assert ged == 3\nE       assert 1.0 == 3\n\ntests/test_graph_edit_distance.py:34: AssertionError\n======================================================== short test summary info =========================================================\nFAILED tests/test_graph_edit_distance.py::test_one_node_one_loop_and_empty_graph - assert 1.0 == 2\nFAILED tests/test_graph_edit_distance.py::test_one_node_two_loops_and_empty_graph - assert 1.0 == 3\n=========================================================== 2 failed in 0.35s ============================================================\n```\n\n**Note** The same errors occur when `G1` and `G2` are not directed graphs.\n\n### Environment\n\nPython version: 3.13\nNetworkX version: 3.5\n\n`uv tree` returns\n```\n\u251c\u2500\u2500 networkx v3.5\n\u251c\u2500\u2500 numpy v2.3.2\n\u251c\u2500\u2500 pytest v8.4.1\n\u2502   \u251c\u2500\u2500 iniconfig v2.1.0\n\u2502   \u251c\u2500\u2500 packaging v25.0\n\u2502   \u251c\u2500\u2500 pluggy v1.6.0\n\u2502   \u2514\u2500\u2500 pygments v2.19.2\n\u2514\u2500\u2500 scipy v1.16.1\n    \u2514\u2500\u2500 numpy v2.3.2\n```\n\n### Additional context\n\nNone",
+      "created": "2025-08-27T10:28:40Z",
+      "issue_created": "2025-08-08T09:13:02Z",
+      "issue_edited": null,
+      "base": "6b57b27787ce02b0798aabbed506ced64de840fb",
+      "head": "9c17836f784a69bcec9af6d7b1203aa5505c0de5",
+      "file": "networkx/algorithms/similarity.py",
+      "tests": [
+        "networkx/algorithms/tests/test_similarity.py"
+      ],
+      "assets": [
+        "networkx/algorithms/tests/test_similarity.py"
+      ],
+      "changed_paths": [
+        "networkx/algorithms/similarity.py",
+        "networkx/algorithms/tests/test_similarity.py"
+      ],
+      "link": "native"
+    },
+    "provenance": {
+      "base": {
+        "commit": "6b57b27787ce02b0798aabbed506ced64de840fb",
+        "archive_sha256": "7be6b157742aae7f2102d9d3dc8ebf9556199971f67ab868638ea43823694ab9",
+        "bytes": 3102300,
+        "source_sha256": "e135b46ea82ceef74d13c94afab5cb40e649c0c7bf1c997529edc03edc05e326"
+      },
+      "head": {
+        "commit": "9c17836f784a69bcec9af6d7b1203aa5505c0de5",
+        "archive_sha256": "5eac2b3070083f4f417bfb4d1ab607338c3133bd0e2796056ad934ffa0d66571",
+        "bytes": 3102425,
+        "source_sha256": "382f1ea52eb5768c697d12d32162d28d27bbfe1a30d33c152026af6781a45724"
+      }
+    }
+  },
+  {
+    "task": {
+      "id": "click-3152",
+      "repo": "pallets/click",
+      "package": "click",
+      "pr": 3152,
+      "issue": 3084,
+      "title": "Bug: Optional value not optional anymore",
+      "body": "### Outline\n\nAs stated in [official documentation](https://click.palletsprojects.com/en/stable/options/#optional-value): \n> Setting `is_flag=False, flag_value=value` tells Click that the option can still be passed a value, but if only the flag is given, the value will be `flag_value`.\n\nSince 8.3.0 this doesn't work anymore, instead `SystemExit` with \"Error: Option '--xyz' requires an argument.\" is thrown.\n\n### Replication of bug\n\nExample taken from documentation:\n```python\n@click.command()\n@click.option(\"--name\", is_flag=False, flag_value=\"Flag\", default=\"Default\")\ndef hello(name):\n    click.echo(f\"Hello, {name}!\")\n```\n\n```shell\n$ hello --name\nError: Option '--name' requires an argument.\n```\n\n### Expected behavior\n\nThe code example above should work as\n```shell\n$ hello --name\nHello, Flag!\n```\n\nIt's not even working in the generated documentation anymore: while [documentation up to Sep, 10th](https://web.archive.org/web/20250910222023/https://click.palletsprojects.com/en/stable/options/#optional-value) shows the expected and correct behavior, [current documentation](https://click.palletsprojects.com/en/stable/options/#optional-value) demonstrates the bug.\n\n- Python version: 3.11\n- Click version: 8.3.0",
+      "created": "2025-11-19T21:12:06Z",
+      "issue_created": "2025-09-24T09:09:09Z",
+      "issue_edited": "2025-09-24T09:12:09Z",
+      "base": "7f7bbe4569ea68e8dabee232eade069ef3310aea",
+      "head": "ebcd548d50662bc8fa4f8b9ec7fe13cb8310bfaa",
+      "file": "src/click/core.py",
+      "tests": [
+        "tests/test_options.py"
+      ],
+      "assets": [
+        "tests/test_options.py"
+      ],
+      "changed_paths": [
+        "CHANGES.rst",
+        "src/click/core.py",
+        "tests/test_options.py"
+      ],
+      "link": "native"
+    },
+    "provenance": {
+      "base": {
+        "commit": "7f7bbe4569ea68e8dabee232eade069ef3310aea",
+        "archive_sha256": "304bf16ee1de8406bcd6e745d4e67b469f104bd8d3a2379ed593e9b7462013bb",
+        "bytes": 467079,
+        "source_sha256": "53a05fc6df06923343ab22741ea5ef96e247b72678b18e54480bccd4276aee64"
+      },
+      "head": {
+        "commit": "ebcd548d50662bc8fa4f8b9ec7fe13cb8310bfaa",
+        "archive_sha256": "120f7e509ac3ce6d54f2dd4e326eb20b9228574d07b519ee386f55042cfd168a",
+        "bytes": 467449,
+        "source_sha256": "457921b4a8b4cbfa33096b435b27794268291fd3e9f52db93e0d9e260c0b6389"
+      }
+    }
+  },
+  {
+    "task": {
+      "id": "click-3079",
+      "repo": "pallets/click",
+      "package": "click",
+      "pr": 3079,
+      "issue": 3071,
+      "title": "`default=True` on feature flags is order-sensitive",
+      "body": "The following code:\n\n```python\nimport click\n\n\n@click.command()\n@click.option(\"--red\", \"color\", flag_value=\"red\")\n@click.option(\"--green\", \"color\", flag_value=\"green\", default=True)\n@click.option(\"--blue\", \"color\", flag_value=\"blue\")\ndef main(color: str) -> None:\n    print(repr(color))\n\n\nif __name__ == \"__main__\":\n    main()\n```\n\nwhen run with no arguments using click 8.2.1 outputs `'green'`, which is what I expect.  If click 8.3.0 is used instead, then it outputs `None` \u2014 but if the `--green` option is moved above the `--red` option in the script, click 8.3.0 will output `'green'`.\n\nI believe that the script should output `'green'` regardless of the declaration order of the options.\n\nEnvironment:\n\n- Python version: 3.13.7\n- Click version: 8.2.1 and 8.3.0",
+      "created": "2025-09-22T14:14:07Z",
+      "issue_created": "2025-09-19T14:13:39Z",
+      "issue_edited": null,
+      "base": "2ed395b0b5ac4d56553ff715335f456f812cdc78",
+      "head": "27aaed3fe5bcd6adedd6e91de234914af9859cf1",
+      "file": "src/click/core.py",
+      "tests": [
+        "tests/test_defaults.py"
+      ],
+      "assets": [
+        "tests/test_defaults.py"
+      ],
+      "changed_paths": [
+        "CHANGES.rst",
+        "src/click/core.py",
+        "tests/test_defaults.py"
+      ],
+      "link": "native"
+    },
+    "provenance": {
+      "base": {
+        "commit": "2ed395b0b5ac4d56553ff715335f456f812cdc78",
+        "archive_sha256": "cd7b036d30f05b689b8a5c7fc5c9d9ab2bdf7b727e3dc47d9d14d247d2745921",
+        "bytes": 448559,
+        "source_sha256": "5e214de83e8c69349f93a8cd1fc1ce9a2c2c9b3fd5ca11988700c2fa47219cdb"
+      },
+      "head": {
+        "commit": "27aaed3fe5bcd6adedd6e91de234914af9859cf1",
+        "archive_sha256": "3de96e28443690c22923c05ad3d470a800239750d6048aac2688e2f474c9120c",
+        "bytes": 448886,
+        "source_sha256": "391323b90c3cbd04931d689faff1ca59d608065af619e9e0baebdfdd4ed4c20e"
+      }
+    }
+  },
+  {
+    "task": {
+      "id": "click-3021",
+      "repo": "pallets/click",
+      "package": "click",
+      "pr": 3021,
+      "issue": 3019,
+      "title": "click.prompt and click.confirm argument prompt_suffix no longer works when suffix is empty",
+      "body": "After #1836 and #2093 were merged the behavior of the `prompt_suffix` argument in the `click.prompt` and `click.confirm` functions changed.\n\n# Before these changes in click version 7.1.2\n\nPrior to the #1836 and #2093 PRs when an empty `prompt_suffix` was passed, no suffix was applied to the prompt.\n\nHere's how `prompt` used to behave\n\n```python\n>>> import click\n>>> click.prompt(\"test\", prompt_suffix=\"\")\ntestfoo\n'foo'\n>>> click.prompt(\"test\", prompt_suffix=\" \")\ntest foo\n'foo'\n```\n\nNotice that when a `prompt_suffix of `\"\"` is passed, there is no suffix after the prompt text of `test`. This is illustrated by how the text typed by the user (in this case `foo`) displays immediately after the prompt without a space character.\n\n# Current behavior in click 8.0.0 and newer\n\n```python\n>>> import click\n>>> click.prompt(\"test\", prompt_suffix=\"\")\ntest foo\n'foo'\n>>> click.prompt(\"test\", prompt_suffix=\" \")\ntest foo\n'foo'\n```\n\nNotice now that if you tell `prompt` to use no suffix, it still applies a space character suffix.\n\nThis is because the fixes in #1836 and #2093 presumes that the last character of the prompt is a space character. It then [`rstrip`s the space character and adds the space character back in](https://github.com/pallets/click/pull/1836/files#diff-1f88635ce1d1f86bb7f9de29ef053bf8fc628a13530d1d2c6a69d0ad637e32cdR130-R133). This doesn't work if the last character of the prompt is not a space character though.\n\nThis matters because it makes it impossible to do prompts like the following example\n\n# Example\n\n```python\nimport click\nclick.prompt(\"What IP address would you like? : 192.168.1.\", prompt_suffix=\"\")\n```\n\nThis would have the user enter the last octet of an IP and make it clear that they can only set something within the displayed subnet. The problem is that the resulting display looks like this\n\n```\nWhat IP address would you like? : 192.168.1. 123\n```\n\n# Note\n\nThe fixes in these two PRs can't just be reverted because the `readline` behavior that inspired them still exists.\n\nEnvironment:\n\n- Python version: 3.13\n- Click version: 8.0.3",
+      "created": "2025-07-28T23:59:11Z",
+      "issue_created": "2025-07-28T21:24:41Z",
+      "issue_edited": "2025-07-28T22:43:26Z",
+      "base": "5f86603a84e12bdec1584c15c9f982740e613c45",
+      "head": "8533c966b84783718e74286aa7b098f3ff1e9221",
+      "file": "src/click/termui.py",
+      "tests": [
+        "tests/test_utils.py"
+      ],
+      "assets": [
+        "tests/test_utils.py"
+      ],
+      "changed_paths": [
+        "CHANGES.rst",
+        "src/click/termui.py",
+        "tests/test_utils.py"
+      ],
+      "link": "native"
+    },
+    "provenance": {
+      "base": {
+        "commit": "5f86603a84e12bdec1584c15c9f982740e613c45",
+        "archive_sha256": "dd2789c5d404728198596218c291fcf70061cfbe605134ebe16eac02cb033a63",
+        "bytes": 449025,
+        "source_sha256": "bc062b282d9aedffcd7c42210138445587dafff89be5741b4d2086b499400510"
+      },
+      "head": {
+        "commit": "8533c966b84783718e74286aa7b098f3ff1e9221",
+        "archive_sha256": "2f125e05c143ddf817adfa9ae410b906818e459ffeadc4ec5f18bbbf0758dd0a",
+        "bytes": 449166,
+        "source_sha256": "86a0848cd9dd53e9f35b4f2744090169581f669fc574203d2b17c85a529868c7"
+      }
+    }
+  },
+  {
+    "task": {
+      "id": "babel-1179",
+      "repo": "python-babel/babel",
+      "package": "babel",
+      "pr": 1179,
+      "issue": 1133,
+      "title": "issue with en_AU locale",
+      "body": "## Overview Description\r\nWhen I use the en_AU locale, the date format for 2023-12-31 places it into W1 of 2023.\r\nI would expect this to be W53 of 2023 or possible W1 of 2024.\r\n\r\n## Steps to Reproduce\r\n```\r\nimport datetime\r\nimport babel\r\nimport babel.dates\r\nfoo = babel.dates.format_date(datetime.date(year=2023, month=12, day=31), format=\"'W'w YYYY\", locale='en_US')\r\nbar = babel.dates.format_date(datetime.date(year=2023, month=12, day=31), format=\"'W'w YYYY\", locale='en_AU')\r\nprint(foo)  # W53 2023 (correct)\r\nprint(bar)  # W1 2023 (incorrect)\r\n```\r\n\r\n\r\n## Actual Results\r\n'W1 2023'\r\n\r\n## Expected Results\r\n'W53 2023'",
+      "created": "2025-01-29T03:42:39Z",
+      "issue_created": "2024-09-24T05:45:54Z",
+      "issue_edited": null,
+      "base": "e9c3ef8d0de3080ca59f7f8dbabf9b52983adc7d",
+      "head": "363ad7531fb5dcdc3e9844573592b0b44afb914b",
+      "file": "babel/dates.py",
+      "tests": [
+        "tests/test_dates.py"
+      ],
+      "assets": [
+        "tests/test_dates.py"
+      ],
+      "changed_paths": [
+        "babel/dates.py",
+        "tests/test_dates.py"
+      ],
+      "link": "native"
+    },
+    "provenance": {
+      "base": {
+        "commit": "e9c3ef8d0de3080ca59f7f8dbabf9b52983adc7d",
+        "archive_sha256": "6e16740b9ea762535ce34373006460d9fe498071fdc554a6e5676d8264274c28",
+        "bytes": 377487,
+        "source_sha256": "3eedc8132c6dd22f19675497cb32510d888ae4064e8be864d5fce24c24c5c573"
+      },
+      "head": {
+        "commit": "363ad7531fb5dcdc3e9844573592b0b44afb914b",
+        "archive_sha256": "27210cb1599b03df547f7ccdc93244b9bd4ac972ab60aa8f5863b9f98bb4eb00",
+        "bytes": 378851,
+        "source_sha256": "6ba32f2b175845e827216c65e9a68a9f12ee0b2d0ddba94d50d80e477a0a1755"
+      }
+    }
+  },
+  {
+    "task": {
+      "id": "babel-1132",
+      "repo": "python-babel/babel",
+      "package": "babel",
+      "pr": 1132,
+      "issue": 1124,
+      "title": "Obsoletes with same ID from different contexts get removed on update",
+      "body": "## Overview Description\r\n\r\nWhen a file contains multiple obsoletes _from different contexts_, and they have the same ID, all but the last one will get stripped from the file.\r\n\r\n## Steps to Reproduce\r\n\r\n1. Place multiple messages into a PO file with same `msgid` but different `msgctxt` (in arbitrary order, optionally including one without a `msgctxt` as well):\r\n   ```po\r\n   msgctxt \"context1\"\r\n   msgid \"foo\"\r\n   msgstr \"foo-1\"\r\n\r\n   msgid \"foo\"\r\n   msgstr \"foo-0\"\r\n\r\n   msgctxt \"context2\"\r\n   msgid \"foo\"\r\n   msgstr \"foo-2\"\r\n   ```\r\n2. Run `pybabel update` with appropriate params; the messages should be moved to the end of the file and marked obsolete:\r\n   ```po\r\n   #~ msgctxt \"context1\"\r\n   #~ msgid \"foo\"\r\n   #~ msgstr \"foo-1\"\r\n\r\n   #~ msgid \"foo\"\r\n   #~ msgstr \"foo-0\"\r\n\r\n   #~ msgctxt \"context2\"\r\n   #~ msgid \"foo\"\r\n   #~ msgstr \"foo-2\"\r\n   ```\r\n3. Re-run the previous command\r\n\r\n## Actual Results\r\nOnly the last obsolete entry with that `msgid` remains in the file (based on their order before the last update command, and regardless of whether a message without `msgctxt` was present):\r\n```po\r\n#~ msgctxt \"context2\"\r\n#~ msgid \"foo\"\r\n#~ msgstr \"foo-2\"\r\n```\r\n\r\n## Expected Results\r\nThe messages were _from different contexts_ so they should all be retained.\r\n\r\n## Reproducibility\r\nThis issue appears to reproduce whenever the described situation occurs.\r\n\r\n## Additional Information\r\nTested on Babel version 2.16.0",
+      "created": "2024-09-23T16:25:46Z",
+      "issue_created": "2024-09-11T23:43:56Z",
+      "issue_edited": null,
+      "base": "8e12f541dff3ff935625e11ede4704337bedfe2f",
+      "head": "313277af993cebfbae49d385327fc7f45e32f737",
+      "file": "babel/messages/pofile.py",
+      "tests": [
+        "tests/messages/test_pofile.py"
+      ],
+      "assets": [
+        "tests/messages/test_pofile.py"
+      ],
+      "changed_paths": [
+        "babel/messages/pofile.py",
+        "tests/messages/test_pofile.py"
+      ],
+      "link": "native"
+    },
+    "provenance": {
+      "base": {
+        "commit": "8e12f541dff3ff935625e11ede4704337bedfe2f",
+        "archive_sha256": "9859c2be7dfea4515ef7032443c59bcfe9a1b1ba3f9355cf8a207dedce0f6baf",
+        "bytes": 371988,
+        "source_sha256": "2cdcd1a39dad93e5b68e6195294d52d11ecaa973177b59fc2406631dc645599f"
+      },
+      "head": {
+        "commit": "313277af993cebfbae49d385327fc7f45e32f737",
+        "archive_sha256": "2fd8933419469a087e95c335873bd31879343763c0c0473d34844d6bb1b061d8",
+        "bytes": 372212,
+        "source_sha256": "f6e0b80784c009904d271e61ed9105aee540b222c36cf31be95b18ca2ffa1eb0"
+      }
+    }
+  },
+  {
+    "task": {
+      "id": "babel-1126",
+      "repo": "python-babel/babel",
+      "package": "babel",
+      "pr": 1126,
+      "issue": 1123,
+      "title": "extract: Wrong lineno when arguments are spread over multiple lines and contain a function call",
+      "body": "## Overview\r\n\r\nConsider this piece of code:\r\n```py\r\n_(\r\n    \"hello\",\r\n    dummy_fn_call()\r\n)\r\n```\r\nExtracting it yields the following result:\r\n```py\r\n(3, 'hello', [], None)\r\n```\r\nAs you may have noticed, the lineno (the first component of the tuple) is wrong. It should be either 1 or 2 (depending on whether you expect the lineno of gettext or the lineno of the value), but not 3.\r\n\r\nThis is because the code setting message_lineno is executed every time an opening parenthesis is encountered and funcname is set:\r\nhttps://github.com/python-babel/babel/blob/f91754b01cb9f32b83aeaa80b74ed10b5dfccb6a/babel/messages/extract.py#L526-L533\r\nwhile funcname is only changed if the name is in keywords (i.e., if the name is one of the gettext names):\r\nhttps://github.com/python-babel/babel/blob/f91754b01cb9f32b83aeaa80b74ed10b5dfccb6a/babel/messages/extract.py#L615-L616\r\n\r\nSo, in the case where you have a gettext call -setting funcname- with another function call inside its arguments -resulting in an opening parenthesis-, you meet the two conditions to change the value of lineno for something that might be wrong, for example, if you spread the arguments to gettext over multiple lines\r\n\r\n## Steps to Reproduce\r\n\r\nCopy-paste this to your python REPL:\r\n```py\r\nfrom io import BytesIO\r\nfrom babel.messages.extract import extract\r\n\r\nfile = b\"\"\"_(\r\n    \"hello\",\r\n    dummy_fn_call()\r\n)\"\"\"\r\n\r\nlist(extract(\"python\", BytesIO(file)))\r\n```\r\n\r\n## Actual Results\r\n\r\n```py\r\n[(3, 'hello', [], None)]\r\n```\r\n\r\n## Expected Results\r\n```py\r\n[(1, 'hello', [], None)]\r\n```\r\nor maybe\r\n```py\r\n[(2, 'hello', [], None)]\r\n```\r\ndepending on whether you expect the lineno of gettext or the lineno of the value\r\n\r\n## Additional Information\r\nThe first and last test cases of `test_comments_with_calls_that_spawn_multiple_lines` should fail, assuming you decide to consider the lineno to be the lineno of the gettext call. It currently fails if you replace the call to `len` in the test cases with something that isn't a function call",
+      "created": "2024-09-18T13:27:54Z",
+      "issue_created": "2024-09-06T15:44:15Z",
+      "issue_edited": "2024-09-06T15:57:28Z",
+      "base": "ea84d9d5f0bd2859f3281e4dac812ae05d33f466",
+      "head": "bef3a734fbdf1da4d1058d25a5eed785bec43a63",
+      "file": "babel/messages/extract.py",
+      "tests": [
+        "tests/messages/test_extract.py"
+      ],
+      "assets": [
+        "tests/messages/test_extract.py"
+      ],
+      "changed_paths": [
+        "babel/messages/extract.py",
+        "tests/messages/test_extract.py"
+      ],
+      "link": "native"
+    },
+    "provenance": {
+      "base": {
+        "commit": "ea84d9d5f0bd2859f3281e4dac812ae05d33f466",
+        "archive_sha256": "92621bc97f9edd9b33209ae96645f0664fd56b748667013d4c23419b81404410",
+        "bytes": 371477,
+        "source_sha256": "2c173bc338455406ef507b74f0e2f0278c43c39cc0d53a461b6a26a83345abd6"
+      },
+      "head": {
+        "commit": "bef3a734fbdf1da4d1058d25a5eed785bec43a63",
+        "archive_sha256": "615b349d10fa900e965a6474fb73f9cc05ea28bd7f9ee2d4fff990d9de90364a",
+        "bytes": 371540,
+        "source_sha256": "da1bb756a04178900bf216e7b659ac30d7e09db316b9fb264476e5afdcacf62d"
+      }
+    }
+  },
+  {
+    "task": {
+      "id": "networkx-8055",
+      "repo": "networkx/networkx",
+      "package": "networkx",
+      "pr": 8055,
+      "issue": 4915,
+      "title": "ISMAGS trips AssertionError for specific symmetry patterns",
+      "body": "There is an error in the ISMAGS implementation. For some specific cases it trips an AssertionError.\r\nThis happens for graphs of this shape, where all nodes and edges are equivalent.\r\n```\r\n5 - 4 \\     / 12 - 13\r\n       0 - 3\r\n9 - 8 /     \\ 16 - 17\r\n```\r\n\r\nDuring symmetry detection/analysis, nodes 0 and 3 are coupled and no longer equivalent. At that point {4, 8} and {12, 16} are no longer equivalent, and neither are {5, 9} and {13, 17}. Coupling 4 and refinement results in 5 and 9 getting their own partitions, *but not 13 and 17*. This results in tripping the `assert` on line https://github.com/networkx/networkx/blob/main/networkx/algorithms/isomorphism/ismags.py#L1080. \r\nThe good news is that this case cannot result in new symmetries, so it can be safely changed to an `if: return [], cosets`.\r\n\r\nThis fix is in https://github.com/marrink-lab/vermouth-martinize/commit/d5be20bb17992eaef3b34484d2b3dd7097e1c51c (with testcase), but I don't have the time to turn that into a PR at the moment...",
+      "created": "2025-05-20T14:39:55Z",
+      "issue_created": "2021-06-21T11:15:05Z",
+      "issue_edited": null,
+      "base": "5f06a496a37ba566cd8e6478a6abee97c92fb266",
+      "head": "9e33b118bf40d4b9326366c5bb413d7e7f1c5027",
+      "file": "networkx/algorithms/isomorphism/ismags.py",
+      "tests": [
+        "networkx/algorithms/isomorphism/tests/test_ismags.py"
+      ],
+      "assets": [
+        "networkx/algorithms/isomorphism/tests/test_ismags.py"
+      ],
+      "changed_paths": [
+        "networkx/algorithms/isomorphism/ismags.py",
+        "networkx/algorithms/isomorphism/tests/test_ismags.py"
+      ],
+      "link": "native"
+    },
+    "provenance": {
+      "base": {
+        "commit": "5f06a496a37ba566cd8e6478a6abee97c92fb266",
+        "archive_sha256": "632645edad051fe66b5867b0ef54beb6d48273d52e25bbdaf8f861d8ed4c50dc",
+        "bytes": 3085254,
+        "source_sha256": "4e964fe710f12c84c218e93c0d3e040556960db6e3cc4513e593820cd180868d"
+      },
+      "head": {
+        "commit": "9e33b118bf40d4b9326366c5bb413d7e7f1c5027",
+        "archive_sha256": "c8f41a0ff40f4ff007c72be6196db2621bcf84b24f80ccf4404a5c64d9123df9",
+        "bytes": 3085777,
+        "source_sha256": "b485d96a3ae18f5d9e3bb67b6dbc647dbeb4de377cc738ab49939e368e768f10"
+      }
+    }
+  },
+  {
+    "task": {
+      "id": "networkx-8013",
+      "repo": "networkx/networkx",
+      "package": "networkx",
+      "pr": 8013,
+      "issue": 8009,
+      "title": "`bfs_layers` revisits source nodes in `sources` if `sources` an generator",
+      "body": "### Current Behavior\n\nWhen `sources` is a generator, `nx.bfs_layers` will visit the source node, and the source node ends up in two different layers.\n\n \n\n### Expected Behavior\n\nEither disallows `sources` being a generator or source nodes do not repeat in two different layers when `sources` is a generator.\n\n \n\n### Steps to Reproduce\n\n```\nimport networkx as nx\n\nG = nx.from_edgelist([(1, 2), (1, 3), (2, 3)])\ndict(enumerate(nx.bfs_layers(G, (1 for i in range(1)))))\n```\n\n \n\n### Environment\n\n \n\nPython version: 3.12.2\nNetworkX version: 3.1\n\n### Additional context\n\n \n\nThe documentation for `nx.bfs_layers` does not state that `sources` can be a generator, but silently failing makes it very difficult to debug when this occurs.",
+      "created": "2025-04-30T13:00:18Z",
+      "issue_created": "2025-04-29T13:57:52Z",
+      "issue_edited": null,
+      "base": "e63793a0c5e6d57fe30d99d258807abe34a9e75a",
+      "head": "aab0380830b6f21653bc1f88184e7ad4d1017888",
+      "file": "networkx/algorithms/traversal/breadth_first_search.py",
+      "tests": [
+        "networkx/algorithms/traversal/tests/test_bfs.py"
+      ],
+      "assets": [
+        "networkx/algorithms/traversal/tests/test_bfs.py"
+      ],
+      "changed_paths": [
+        "networkx/algorithms/traversal/breadth_first_search.py",
+        "networkx/algorithms/traversal/tests/test_bfs.py"
+      ],
+      "link": "native"
+    },
+    "provenance": {
+      "base": {
+        "commit": "e63793a0c5e6d57fe30d99d258807abe34a9e75a",
+        "archive_sha256": "66a59a034a18af5a4a34c2ab4c8e776524f4ae6a76bf1ec3f929c7db3eee21d3",
+        "bytes": 2792571,
+        "source_sha256": "88513eaec9189fea0e38423ca1c09b083dd0307e4f5f8d513fc5dbd8aadbd87f"
+      },
+      "head": {
+        "commit": "aab0380830b6f21653bc1f88184e7ad4d1017888",
+        "archive_sha256": "27b629424436e3ff13976d2ecdcffb67b1325cb3a0a0d3378493cf42748fcfee",
+        "bytes": 2792616,
+        "source_sha256": "8cc815e2d75c82bb9bda579cc3b862916fff4b9a607ece6993061eaee32a8644"
+      }
+    }
+  },
+  {
+    "task": {
+      "id": "click-2730",
+      "repo": "pallets/click",
+      "package": "click",
+      "pr": 2730,
+      "issue": 2632,
+      "title": "Flag option with secondary opts: show_default=True does not show value from default_map in \"help\" output",
+      "body": "I'm setting the `default_map` from a config file, and it seems the values from the `default_map` are not correctly shown in the `--help` output if I set `show_default=True` on my option.\r\n\r\nMy Option looks like this:\r\n\r\n```python\r\n@click.option(\r\n    \"--long/--short\",\r\n    \"-l/-s\",\r\n    is_flag=True,\r\n    show_default=True,\r\n    help=\"show additional information like size and creation date\",\r\n)\r\n```\r\n\r\nI initialize the `default_map` with a custom command class that I attach via the `@click.command` decorator like this `@click.command(cls=ConfigAwareCommand)`\r\n\r\n```python\r\nfrom click import Command as _Command\r\n\r\n\r\nclass ConfigAwareCommand(_Command):\r\n    def __init__(self, *args, **kwargs):\r\n        kwargs[\"context_settings\"] = {\r\n            \"default_map\": CONFIG.get_cli_command_defaults(kwargs[\"name\"])\r\n        }\r\n        super().__init__(*args, **kwargs)\r\n\r\n```\r\n\r\nThe `default_map` value is in my example `{'long': True}`. In the `--help` output, the default value is shown like this\r\n\r\n```\r\n  -l, --long / -s, --short        show additional information like size and\r\n                                  creation date  [default: short]\r\n```\r\n\r\nWhen executing the command, the default value from the `default_map` is used correctly (`long` defaults to `True`).\r\n\r\nDuring debugging, I might have found the culprit inside [src/click/core.py](https://github.com/pallets/click/blob/main/src/click/core.py#L2746)\r\n\r\n```python\r\n            elif self.is_bool_flag and self.secondary_opts:\r\n                # For boolean flags that have distinct True/False opts,\r\n                # use the opt without prefix instead of the value.\r\n                default_string = _split_opt(\r\n                    (self.opts if self.default else self.secondary_opts)[0]\r\n                )[1]\r\n```\r\n\r\nAs you can see, `self.default` is used instead of the `default_value` variable that is initialized [further above](https://github.com/pallets/click/blob/main/src/click/core.py#L2720) this code snippet.\r\n\r\nIf I change the part of the code above and use `default_value` instead of `self.default` the help output shows the correct default values from the `default_map`.\r\n\r\n```python\r\n            elif self.is_bool_flag and self.secondary_opts:\r\n                # For boolean flags that have distinct True/False opts,\r\n                # use the opt without prefix instead of the value.\r\n                default_string = _split_opt(\r\n                    (self.opts if default_value else self.secondary_opts)[0]\r\n                )[1]\r\n```\r\n\r\nI am not sure if I do something wrong or if this is indeed a bug.\r\n\r\nEnvironment:\r\n\r\n- Python version: 3.10.12\r\n- Click version: 8.1.7",
+      "created": "2024-05-21T20:43:18Z",
+      "issue_created": "2023-11-11T13:54:13Z",
+      "issue_edited": null,
+      "base": "5b1624bf09947d6f10eaffd63d6fb737dfe7656a",
+      "head": "bc16dbf788861266177661b576291a1b264fb5de",
+      "file": "src/click/core.py",
+      "tests": [
+        "tests/test_defaults.py"
+      ],
+      "assets": [
+        "tests/test_defaults.py"
+      ],
+      "changed_paths": [
+        "CHANGES.rst",
+        "src/click/core.py",
+        "tests/test_defaults.py"
+      ],
+      "link": "native"
+    },
+    "provenance": {
+      "base": {
+        "commit": "5b1624bf09947d6f10eaffd63d6fb737dfe7656a",
+        "archive_sha256": "f90009f6a77c3ab79cdac4d1d694d6b326e7bd544572af4148265c722f5fb200",
+        "bytes": 395943,
+        "source_sha256": "70bb5adeb27ee53ab39cd2dd4cd452263ce141c08aabe656f900c772cd5ee99d"
+      },
+      "head": {
+        "commit": "bc16dbf788861266177661b576291a1b264fb5de",
+        "archive_sha256": "d9a7aa74f889ae08b6dbde84945a6872b695a53788174d122f5dfbda0590e347",
+        "bytes": 396113,
+        "source_sha256": "0a2c649aa9bd167b05e9c406160c13c9599ce031b95add9c7c34de621df1ee26"
+      }
+    }
+  },
+  {
+    "task": {
+      "id": "more_itertools-1028",
+      "repo": "more-itertools/more-itertools",
+      "package": "more_itertools",
+      "pr": 1028,
+      "issue": 1001,
+      "title": "last() fails if __reversed__ is None, which is the case for the Mapping abc",
+      "body": "Using `last()` on this class:\n```\nfrom collections.abc import Mapping\nfrom more_itertools import last\nclass MyMapping(Mapping):\n    def __getitem__(self, key):\n        return 1\n    def __iter__(self):\n        return iter([1])\n    def __len__(self):\n        return 1\n\nprint(last(iter(MyMapping())))\nlast(MyMapping())\n```\n\nfails with:\n```\nTraceback (most recent call last):\n  File \"/nix/store/q3zqcqwmybfda7895g91d75pzbaqj6s5-python3-3.9.20-env/lib/python3.9/site-packages/more_itertools/more.py\", line 271, in last\n    return next(reversed(iterable))\nTypeError: 'MyMapping' object is not reversible\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/home/ibriquem/ws/pyshl/repro.py\", line 12, in <module>\n    last(MyMapping())\n  File \"/nix/store/q3zqcqwmybfda7895g91d75pzbaqj6s5-python3-3.9.20-env/lib/python3.9/site-packages/more_itertools/more.py\", line 275, in last\n    raise ValueError(\nValueError: last() was called on an empty iterable, and no default value was provided.\n```\n\nWhile it works if you first call `iter()` on the object.\n\nThis is because `__reversed__` is set to None by the Mapping base class:\nhttps://github.com/python/cpython/blob/4f28afe5456d8ed4a6fe0099337487043e29c912/Lib/_collections_abc.py#L792\n\nI'd expect it to work.\n\nMaybe [this code](https://github.com/more-itertools/more-itertools/blob/569e0ad654a85c77581b318305edc2eb7c4068ae/more_itertools/more.py#L274) could be changed from:\n```\nif hasattr(iterable, '__reversed__'):\n```\nto:\n```\nif getattr(iterable, '__reversed__', None) is not None:\n```",
+      "created": "2025-07-14T00:35:41Z",
+      "issue_created": "2025-06-17T13:15:01Z",
+      "issue_edited": null,
+      "base": "c834d6e4a0c4280b7b7750cb0de8dd8acb3d4c2c",
+      "head": "7de169f7ad39eb1f95f8358225476e6f1a59d3d7",
+      "file": "more_itertools/more.py",
+      "tests": [
+        "tests/test_more.py"
+      ],
+      "assets": [
+        "tests/test_more.py"
+      ],
+      "changed_paths": [
+        "more_itertools/more.py",
+        "tests/test_more.py"
+      ],
+      "link": "native"
+    },
+    "provenance": {
+      "base": {
+        "commit": "c834d6e4a0c4280b7b7750cb0de8dd8acb3d4c2c",
+        "archive_sha256": "f9fc264f4aa1a9e424628495928fecb96eb3a7b594cdad5e5ef17a1c2032beca",
+        "bytes": 140904,
+        "source_sha256": "c6da15f4ffb8f82ec6edc919e6de5a16cfcb55bd98eb7ea27584988a3b44e885"
+      },
+      "head": {
+        "commit": "7de169f7ad39eb1f95f8358225476e6f1a59d3d7",
+        "archive_sha256": "997250de12c360b0a0dec0ecf878f2a8a436d011c05b095c2b7689aeb8d34287",
+        "bytes": 140998,
+        "source_sha256": "74dd72ab9b618060a1bf58c1259028e4a264381d26956a09c958ef49ff3d5778"
+      }
+    }
+  },
+  {
+    "task": {
+      "id": "packaging-942",
+      "repo": "pypa/packaging",
+      "package": "packaging",
+      "pr": 942,
+      "issue": 941,
+      "title": "Bug in `SpecifierSet.filter` when there are multiple specifiers, both final and pre-releases versions, but only pre-release versions should match",
+      "body": "I found this while implementing https://github.com/pypa/packaging/issues/940\n\nHere is an example:\n\n```python\n>>> list(SpecifierSet(\">=1,!=1.*,!=2.*,!=3.0,<=3.0\").filter([\"0.9\", \"3.0.dev0\", \"3.0a1\", \"4.0\"]))\n[]\n```\n\nHowever this is wrong as `3.0.dev0` is a valid version of this `SpecifierSet`, this can be seen when passing only that version:\n\n```python\n>>> list(SpecifierSet(\">=1,!=1.*,!=2.*,!=3.0,<=3.0\").filter([\"3.0.dev0\"]))\n['3.0.dev0']\n```",
+      "created": "2025-10-11T15:39:36Z",
+      "issue_created": "2025-10-11T15:17:56Z",
+      "issue_edited": null,
+      "base": "1b66ec21f7d107a29955b2300806b0d5328b85bc",
+      "head": "25b1f44e0e9e1a7ccce330c457ba64a74f973836",
+      "file": "src/packaging/specifiers.py",
+      "tests": [
+        "tests/test_specifiers.py"
+      ],
+      "assets": [
+        "tests/test_specifiers.py"
+      ],
+      "changed_paths": [
+        "src/packaging/specifiers.py",
+        "tests/test_specifiers.py"
+      ],
+      "link": "native"
+    },
+    "provenance": {
+      "base": {
+        "commit": "1b66ec21f7d107a29955b2300806b0d5328b85bc",
+        "archive_sha256": "5f32be186b1c2923fc1f1460562d7084886c565414182cb55bcde30656435f9a",
+        "bytes": 171810,
+        "source_sha256": "3e3beeb7960fd7719d3df9fd675f347e6db2cc00d9af022cb3e9e2f595fe510b"
+      },
+      "head": {
+        "commit": "25b1f44e0e9e1a7ccce330c457ba64a74f973836",
+        "archive_sha256": "4f9bd2974d959b8bc57a793c07680a93af41dedd59f5b0326f46268ddc6d3181",
+        "bytes": 173483,
+        "source_sha256": "6b4e7101e472e5ad0b98e3203a0bb0f5a0511322be65f5d0405aa89915bc00bd"
+      }
+    }
+  },
+  {
+    "task": {
+      "id": "packaging-794",
+      "repo": "pypa/packaging",
+      "package": "packaging",
+      "pr": 794,
+      "issue": 788,
+      "title": "Specifier `<` that contains prerelease version does not match on valid prerelease versions",
+      "body": "This relates to this part of the [spec](https://packaging.python.org/en/latest/specifications/version-specifiers/#exclusive-ordered-comparison):\r\n\r\n> The exclusive ordered comparison <V MUST NOT allow a pre-release of the specified version unless the specified version is itself a pre-release. Allowing pre-releases that are earlier than, but not equal to a specific pre-release may be accomplished by using <V.rc1 or similar.\r\n\r\nSo, for example, `<3.0.0a8` is a prerelease specifier, and therefore falls under \"unless the specified version is itself a pre-release\", I would expect it to then \"Allowing pre-releases that are earlier than, but not equal to a specific pre-release\", for example `3.0.0a7`. \r\n\r\nHowever that does not appear to be the case:\r\n\r\n```python\r\n>>> from packaging.specifiers import Specifier\r\n>>> Specifier('<3.0.0a8').contains(\"3.0.0a7\")\r\nFalse\r\n>>> Specifier('<=3.0.0a8').contains(\"3.0.0a7\")\r\nTrue\r\n```\r\n\r\nThis came up in https://github.com/astral-sh/uv/issues/2646 and I'm aware of the comment https://github.com/pypa/packaging/issues/776#issuecomment-1900515985, but the spec seems **very explicit** and even gives an examples that `<` allows prereleases when the version itself is a prerelease.",
+      "created": "2024-04-13T17:01:10Z",
+      "issue_created": "2024-03-26T22:35:16Z",
+      "issue_edited": "2024-03-26T22:40:44Z",
+      "base": "a716c52b5f3ca9b4a512f538b80ced8ee01b2775",
+      "head": "cf2cbe2aec28f87c6228a6fb136c27931c9af407",
+      "file": "src/packaging/specifiers.py",
+      "tests": [
+        "tests/test_specifiers.py"
+      ],
+      "assets": [
+        "tests/test_specifiers.py"
+      ],
+      "changed_paths": [
+        "src/packaging/specifiers.py",
+        "tests/test_specifiers.py"
+      ],
+      "link": "native"
+    },
+    "provenance": {
+      "base": {
+        "commit": "a716c52b5f3ca9b4a512f538b80ced8ee01b2775",
+        "archive_sha256": "a69f63c45449ff716ec4eb79c7ad5ee8d0ad3fe2799313ec8f881f2953c9296c",
+        "bytes": 138819,
+        "source_sha256": "1a3af563569e1eb0bbfb9d1909795d35377e766215ebb434885919fd1b6d2313"
+      },
+      "head": {
+        "commit": "cf2cbe2aec28f87c6228a6fb136c27931c9af407",
+        "archive_sha256": "1cea397df602f6d5f5eca0a5be8742740b54b6fca029643942e7cadb609ba661",
+        "bytes": 138905,
+        "source_sha256": "ab11774e4a22071b2799c62a12ff83a4e7b9ac6429207f0240c95aef439e5697"
+      }
+    }
+  },
+  {
+    "task": {
+      "id": "networkx-7796",
+      "repo": "networkx/networkx",
+      "package": "networkx",
+      "pr": 7796,
+      "issue": 7562,
+      "title": "network_simplex falsely reports negative cycle with infinite capacity",
+      "body": "### Current Behavior\r\n\r\nFor specific networks, I observe that the `network_simplex` method claims `nx.NetworkXUnbounded(\"negative cycle with infinite capacity found\")`, although this should not be the case. When adding to some edges an arbitrary but high capacity, I obtain a valid result, although the additionally introduced capacities are not exhausted.\r\n\r\nAfter some light debugging, I found out that the condition is checked in the file `networksimplex.py` at:\r\n```python\r\nif any(DEAF.edge_flow[i] * 2 >= faux_inf for i in range(DEAF.edge_count)) or any(\r\n    e[-1].get(capacity, inf) == inf and e[-1].get(weight, 0) < 0\r\n    for e in nx.selfloop_edges(G, data=True)\r\n):\r\n    raise nx.NetworkXUnbounded(\"negative cycle with infinite capacity found\")\r\n```\r\nHere, the problem is ```any(DEAF.edge_flow[i] * 2 >= faux_inf for i in range(DEAF.edge_count))```. As `faux_inf` is calculated with\r\n```python\r\nfaux_inf = (\r\n    3\r\n    * max(\r\n        chain(\r\n            [\r\n                sum(c for c in DEAF.edge_capacities if c < inf),\r\n                sum(abs(w) for w in DEAF.edge_weights),\r\n            ],\r\n            (abs(d) for d in DEAF.node_demands),\r\n        )\r\n    )\r\n    or 1\r\n)\r\n```\r\nits result is dependent on the capacity of an edge. So obviously, when the of one edge is increased to a large value, `faux_inf` becomes quite big and the test does not fail anymore.\r\n\r\n### Expected Behavior\r\n\r\nThe report for a negative cycle with infinite capacity should only happen when this is actually the case, without a need for the workaround specifying an artificial `capacity` value.\r\n\r\n### Steps to Reproduce\r\n\r\nI've prepared a small script that (i) creates a network with weights and demands and tries to run the `network_simplex` method and (ii) does the same, but now adds a capacity to two edges. While (i) reports a negative cycle with infinite capacity, (ii) works fine. I'm sorry that the network is quite large but I did not find a smaller one.\r\n\r\n```python\r\nimport networkx as nx\r\nimport traceback\r\n\r\n\r\ndef create_graph(with_capacity):\r\n    G = nx.DiGraph()\r\n\r\n    # Add nodes with demands\r\n    G.add_node('s0', demand=-89)\r\n    G.add_node('s1', demand=-197)\r\n    G.add_node('s2', demand=89)\r\n    G.add_node('s3', demand=212)\r\n    G.add_node('s4', demand=32)\r\n    G.add_node('s5', demand=83)\r\n    G.add_node('s6', demand=-159)\r\n    G.add_node('s7', demand=-68)\r\n    G.add_node('s8', demand=116)\r\n    G.add_node('s9', demand=120)\r\n    G.add_node('s10', demand=-65)\r\n    G.add_node('s11', demand=-74)\r\n\r\n    # Add edges\r\n    if with_capacity:\r\n        G.add_edge('s0', 's0', weight=1, capacity=10000)\r\n        G.add_edge('s0', 's1', weight=1, capacity=10000)\r\n    else:\r\n        G.add_edge('s0', 's0', weight=1)\r\n        G.add_edge('s0', 's1', weight=1)\r\n\r\n    G.add_edge('s1', 's0', weight=1)\r\n    G.add_edge('s1', 's2', weight=1)\r\n    G.add_edge('s1', 's3', weight=1)\r\n    G.add_edge('s1', 's4', weight=1)\r\n    G.add_edge('s10', 's0', weight=1)\r\n    G.add_edge('s10', 's10', weight=1)\r\n    G.add_edge('s10', 's7', weight=1)\r\n    G.add_edge('s11', 's0', weight=1)\r\n    G.add_edge('s11', 's11', weight=1)\r\n    G.add_edge('s11', 's5', weight=1)\r\n    G.add_edge('s11', 's7', weight=1)\r\n    G.add_edge('s11', 's9', weight=1)\r\n    G.add_edge('s2', 's0', weight=1)\r\n    G.add_edge('s2', 's1', weight=1)\r\n    G.add_edge('s2', 's2', weight=1)\r\n    G.add_edge('s2', 's5', weight=1)\r\n    G.add_edge('s3', 's0', weight=1)\r\n    G.add_edge('s3', 's1', weight=1)\r\n    G.add_edge('s3', 's2', weight=1)\r\n    G.add_edge('s3', 's3', weight=1)\r\n    G.add_edge('s4', 's0', weight=1)\r\n    G.add_edge('s4', 's6', weight=1)\r\n    G.add_edge('s4', 's7', weight=1)\r\n    G.add_edge('s5', 's0', weight=1)\r\n    G.add_edge('s5', 's10', weight=1)\r\n    G.add_edge('s5', 's11', weight=1)\r\n    G.add_edge('s5', 's8', weight=1)\r\n    G.add_edge('s5', 's9', weight=1)\r\n    G.add_edge('s6', 's0', weight=1)\r\n    G.add_edge('s6', 's10', weight=1)\r\n    G.add_edge('s6', 's4', weight=1)\r\n    G.add_edge('s6', 's6', weight=1)\r\n    G.add_edge('s7', 's0', weight=1)\r\n    G.add_edge('s7', 's10', weight=1)\r\n    G.add_edge('s7', 's4', weight=1)\r\n    G.add_edge('s7', 's6', weight=1)\r\n    G.add_edge('s8', 's0', weight=1)\r\n    G.add_edge('s8', 's11', weight=1)\r\n    G.add_edge('s8', 's8', weight=1)\r\n    G.add_edge('s8', 's9', weight=1)\r\n    G.add_edge('s9', 's0', weight=1)\r\n    G.add_edge('s9', 's11', weight=1)\r\n    G.add_edge('s9', 's5', weight=1)\r\n    G.add_edge('s9', 's7', weight=1)\r\n    G.add_edge('s9', 's8', weight=1)\r\n\r\n    return G\r\n\r\n\r\n# Calculate min-cost flow\r\ntry:\r\n    G1 = create_graph(False)\r\n    flow_value, flow_dict = nx.network_simplex(G1)  # fails\r\nexcept Exception:\r\n    print(traceback.format_exc())\r\n\r\nG2 = create_graph(True)\r\nflow_value, flow_dict = nx.network_simplex(G2)  # succeeds\r\nprint(flow_value, flow_dict)\r\n```\r\n\r\n### Environment\r\n\r\nPython version: 3.12.4\r\nNetworkX version: 3.3",
+      "created": "2025-01-16T17:58:55Z",
+      "issue_created": "2024-07-11T15:27:07Z",
+      "issue_edited": null,
+      "base": "f87c3611d12510c495bd471e13f7c6978c4c5d02",
+      "head": "7768b9273e2f039bd91ded6cc020046a4b9ff6c2",
+      "file": "networkx/algorithms/flow/networksimplex.py",
+      "tests": [
+        "networkx/algorithms/flow/tests/test_networksimplex.py"
+      ],
+      "assets": [
+        "networkx/algorithms/flow/tests/test_networksimplex.py"
+      ],
+      "changed_paths": [
+        "networkx/algorithms/flow/networksimplex.py",
+        "networkx/algorithms/flow/tests/test_networksimplex.py"
+      ],
+      "link": "native"
+    },
+    "provenance": {
+      "base": {
+        "commit": "f87c3611d12510c495bd471e13f7c6978c4c5d02",
+        "archive_sha256": "0552e9630527f05d2ac7c40ad1c35ecb4bc3ea324bd5c633fc0bcc5bf49797d4",
+        "bytes": 2775912,
+        "source_sha256": "df6b9eb686568feffb28f3b6389a6eb4fd05a53aec43fa89c67b42f17c4856bd"
+      },
+      "head": {
+        "commit": "7768b9273e2f039bd91ded6cc020046a4b9ff6c2",
+        "archive_sha256": "a58cbd8d99795061556946fbc7462a5e505a35cca123576ecf52064ef9cb3b0d",
+        "bytes": 2776416,
+        "source_sha256": "e85d49353d6930432df82dbb1f73ec759605fb9dd2ac932b1da6a443ca43ecd8"
+      }
+    }
+  },
+  {
+    "task": {
+      "id": "click-2729",
+      "repo": "pallets/click",
+      "package": "click",
+      "pr": 2729,
+      "issue": 2705,
+      "title": "Setting color=True in runner.invoke on windows strips ansi codes",
+      "body": "I am trying to test that a click command uses colors correctly. I've set the `color=True` argument to `runner.invoke` and this keeps the ansi escape codes as expected on Linux. However, on Windows these are completely stripped, as if `color=False` was set.\r\n\r\nI did see #2606 and #2607, but testing the change there isn't enough to fix this for me. I think the problem is that `color=True` isn't set in the `Context` on Windows and therefore `ctx.color` is still `None` in [`resolve_color_default`](https://github.com/pallets/click/blob/f8857cb03268b5b952b88b2acb3e11d9f0f7b6e4/src/click/globals.py#L62-L65), despite `color=True` being passed to `invoke`.\r\n\r\nEnvironment:\r\n\r\n- Python version: 3.8 - 3.12\r\n- Click version: 8.1.7",
+      "created": "2024-05-21T16:11:21Z",
+      "issue_created": "2024-04-11T16:32:11Z",
+      "issue_edited": null,
+      "base": "d3e3852eba45a6f7ce0ae5e02ca49106e228add6",
+      "head": "5b1624bf09947d6f10eaffd63d6fb737dfe7656a",
+      "file": "src/click/testing.py",
+      "tests": [
+        "tests/test_testing.py"
+      ],
+      "assets": [
+        "tests/test_testing.py"
+      ],
+      "changed_paths": [
+        "CHANGES.rst",
+        "src/click/testing.py",
+        "tests/test_testing.py"
+      ],
+      "link": "native"
+    },
+    "provenance": {
+      "base": {
+        "commit": "d3e3852eba45a6f7ce0ae5e02ca49106e228add6",
+        "archive_sha256": "47d655a933755f290a670c138c7e466cc965b6862cb959cbf35c7f5fe6525872",
+        "bytes": 395965,
+        "source_sha256": "37115fbf0b594430ec37365e6b02f4a5e7fc04f173c6385b42c0917c0517cdab"
+      },
+      "head": {
+        "commit": "5b1624bf09947d6f10eaffd63d6fb737dfe7656a",
+        "archive_sha256": "f90009f6a77c3ab79cdac4d1d694d6b326e7bd544572af4148265c722f5fb200",
+        "bytes": 395943,
+        "source_sha256": "8b96fa84d29c1e78afb2525021440dbf47f4aef033aa60b1020e0c5b46ebca69"
+      }
+    }
+  },
+  {
+    "task": {
+      "id": "lark-1481",
+      "repo": "lark-parser/lark",
+      "package": "lark",
+      "pr": 1481,
+      "issue": 1476,
+      "title": "`lark.grammar.Symbol.__eq__` raises an `AssertionError` when checking if `None == Symbol(...)`",
+      "body": "**Describe the bug**\r\n\r\nWhen attempting to compare a variable set to `None` with a Symbol, Lark's implementation of `__eq__` within the `Symbol` class raises an `AssertionError`.\r\n\r\n**To Reproduce**\r\n\r\n```python\r\nfrom lark.grammar import Symbol\r\na = None\r\nb = Symbol(\"abc\")\r\n\r\n# this throws an error:\r\na == b\r\n```\r\n\r\nThe error message:\r\n```\r\nTraceback (most recent call last):\r\n  File \"<stdin>\", line 1, in <module>\r\n  File \"[...]/venv/lib/python3.8/site-packages/lark/grammar.py\", line 19, in __eq__\r\n    assert isinstance(other, Symbol), other\r\nAssertionError: None\r\n```",
+      "created": "2024-10-25T14:22:35Z",
+      "issue_created": "2024-10-15T21:27:43Z",
+      "issue_edited": null,
+      "base": "24d0cf7b5b56db77203dbbe794e50958433130ea",
+      "head": "24f19a35f376b9320d53f4d987793fb8b1765f37",
+      "file": "lark/grammar.py",
+      "tests": [
+        "tests/test_grammar.py"
+      ],
+      "assets": [
+        "tests/test_grammar.py"
+      ],
+      "changed_paths": [
+        "lark/grammar.py",
+        "tests/test_grammar.py"
+      ],
+      "link": "native"
+    },
+    "provenance": {
+      "base": {
+        "commit": "24d0cf7b5b56db77203dbbe794e50958433130ea",
+        "archive_sha256": "3930a57d04ae06ed27eda5579992008a359484937e60c71dbbf1761b6088c11b",
+        "bytes": 481690,
+        "source_sha256": "0d1d7b4122d228246130eab1d94421e27f98c2ee020fec23750c6db8cf0e1e46"
+      },
+      "head": {
+        "commit": "24f19a35f376b9320d53f4d987793fb8b1765f37",
+        "archive_sha256": "767d5160f93a292306a1917cb470c9e885d62ea2f58fc0f8d8b6f2313b403303",
+        "bytes": 481729,
+        "source_sha256": "977c5c2a35b0caf235bde5321b6412d354ae41600a1cc8b8a5d319e94576961c"
+      }
+    }
+  },
+  {
+    "task": {
+      "id": "networkx-7750",
+      "repo": "networkx/networkx",
+      "package": "networkx",
+      "pr": 7750,
+      "issue": 7645,
+      "title": "`PlanarEmbedding.to_undirected()` result in a `Graph` whose edges keep the 'cw' and 'ccw' attributes of one of the half-edges.",
+      "body": "### Current Behavior\r\n\r\n`PlanarEmbedding.to_undirected()` result in a `Graph` whose edges keep the 'cw' and 'ccw' attributes of one of the half-edges.\r\n\r\n### Expected Behavior\r\n\r\nIt is documented that 'overlapping' directed edges result in and unpredictable edge attribute dict being picked for the undirected edge, no surprise there.\r\n\r\nSince the 'cw' and 'ccw' edge attributes do not make any sense in the undirected graph, I think `PlanarEmbedding.to_undirected()` should strip these attributes from all edges.\r\n\r\nMaybe `DiGraph.to_undirected()` could handle 'overlapping' edges' attributes in a defined way, such as always dropping them (unless they are equal?).\r\n\r\n### Steps to Reproduce\r\n\r\n```python\r\nimport networkx as nx\r\nG = nx.Graph(((0, 1), (1, 2), (2, 3), (3, 0), (0, 2)))\r\nis_planar, P = nx.check_planarity(G)\r\nis_planar\r\n```\r\n    True\r\n\r\n```python\r\nP[0][2], P[2][0]\r\n```\r\n    ({'cw': 1, 'ccw': 3}, {'ccw': 1, 'cw': 3})\r\n\r\n```python\r\nU = P.to_undirected()\r\nU[0][2]\r\n```\r\n    {'cw': 3, 'ccw': 1}\r\n\r\n### Environment\r\n\r\nPython version: 3.10\r\nNetworkX version: 3.3",
+      "created": "2024-12-01T09:30:42Z",
+      "issue_created": "2024-09-20T08:58:23Z",
+      "issue_edited": null,
+      "base": "215d17186ba57c8943325cf96f825cb9ad6a5710",
+      "head": "6dc07d7e1bc4c84ed0c3643d6a4fd5c4e30d164d",
+      "file": "networkx/algorithms/planarity.py",
+      "tests": [
+        "networkx/algorithms/tests/test_planarity.py"
+      ],
+      "assets": [
+        "networkx/algorithms/tests/test_planarity.py"
+      ],
+      "changed_paths": [
+        "networkx/algorithms/planarity.py",
+        "networkx/algorithms/tests/test_planarity.py"
+      ],
+      "link": "native"
+    },
+    "provenance": {
+      "base": {
+        "commit": "215d17186ba57c8943325cf96f825cb9ad6a5710",
+        "archive_sha256": "9c974bd94d0502965f6ee4df9a80b3c5f7dffef581d29c62c9d6be768e3dd36c",
+        "bytes": 2765987,
+        "source_sha256": "3e12219de70f9daf89fefeed6a88fe21ed7be5759ac957dcb8c0c7923d9b58b7"
+      },
+      "head": {
+        "commit": "6dc07d7e1bc4c84ed0c3643d6a4fd5c4e30d164d",
+        "archive_sha256": "1d3a438d43288059bc1a7a30ef91788c1e2bc7415d44bcf555414ce2e38d98d5",
+        "bytes": 2766862,
+        "source_sha256": "84fac86f2e527edb5c7515e8fb54a18b4cff3c49e5bfe1d7b1556302a871af76"
+      }
+    }
+  }
+]

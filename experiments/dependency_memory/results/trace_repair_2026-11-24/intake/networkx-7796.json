@@ -1,0 +1,22 @@
+{
+  "id": "networkx-7796",
+  "origin": "issue-only writer",
+  "check": "import networkx as nx\n\nG = nx.DiGraph()\nG.add_nodes_from({\"s0\": -89, \"s1\": -197, \"s2\": 89, \"s3\": 212, \"s4\": 32, \"s5\": 83, \"s6\": -159, \"s7\": -68, \"s8\": 116, \"s9\": 120, \"s10\": -65, \"s11\": -74}.items(), demand=lambda d: d)\nG.add_edges_from((u, v, {\"weight\": 1}) for u, v in [\n    (\"s0\", \"s0\"), (\"s0\", \"s1\"), (\"s1\", \"s0\"), (\"s1\", \"s2\"), (\"s1\", \"s3\"), (\"s1\", \"s4\"),\n    (\"s10\", \"s0\"), (\"s10\", \"s10\"), (\"s10\", \"s7\"), (\"s11\", \"s0\"), (\"s11\", \"s11\"), (\"s11\", \"s5\"), (\"s11\", \"s7\"), (\"s11\", \"s9\"),\n    (\"s2\", \"s0\"), (\"s2\", \"s1\"), (\"s2\", \"s2\"), (\"s2\", \"s5\"), (\"s3\", \"s0\"), (\"s3\", \"s1\"), (\"s3\", \"s2\"), (\"s3\", \"s3\"),\n    (\"s4\", \"s0\"), (\"s4\", \"s6\"), (\"s4\", \"s7\"), (\"s5\", \"s0\"), (\"s5\", \"s10\"), (\"s5\", \"s11\"), (\"s5\", \"s8\"), (\"s5\", \"s9\"),\n    (\"s6\", \"s0\"), (\"s6\", \"s10\"), (\"s6\", \"s4\"), (\"s6\", \"s6\"), (\"s7\", \"s0\"), (\"s7\", \"s10\"), (\"s7\", \"s4\"), (\"s7\", \"s6\"),\n    (\"s8\", \"s0\"), (\"s8\", \"s11\"), (\"s8\", \"s8\"), (\"s8\", \"s9\"), (\"s9\", \"s0\"), (\"s9\", \"s11\"), (\"s9\", \"s5\"), (\"s9\", \"s7\"), (\"s9\", \"s8\")\n])\nassert nx.network_simplex(G) is not None",
+  "public_base": {
+    "rc": 0,
+    "detail": "Traceback (most recent call last):\n  File \"<public-example>\", line 13, in <module>\n  File \"<checkout>\\networkx\\utils\\decorators.py\", line 788, in func\n    return argmap._lazy_compile(__wrapper)(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<class 'networkx.utils.decorators.argmap'> compilation 5\", line 4, in argmap_network_simplex_1\n    import inspect\n            ^^^^^^^\n  File \"<checkout>\\networkx\\utils\\backends.py\", line 511, in _call_if_no_backends_installed\n    return self.orig_func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<checkout>\\networkx\\algorithms\\flow\\networksimplex.py\", line 514, in network_simplex\n    if abs(d) == inf:\n       ^^^^^^\nTypeError: bad operand type for abs(): 'function'",
+    "status": "exception",
+    "assertions": 1,
+    "frames": [],
+    "seconds": 9.731341
+  },
+  "public_head": {
+    "rc": 0,
+    "detail": "Traceback (most recent call last):\n  File \"<public-example>\", line 13, in <module>\n  File \"<checkout>\\networkx\\utils\\decorators.py\", line 788, in func\n    return argmap._lazy_compile(__wrapper)(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<class 'networkx.utils.decorators.argmap'> compilation 5\", line 4, in argmap_network_simplex_1\n    import inspect\n            ^^^^^^^\n  File \"<checkout>\\networkx\\utils\\backends.py\", line 511, in _call_if_no_backends_installed\n    return self.orig_func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<checkout>\\networkx\\algorithms\\flow\\networksimplex.py\", line 514, in network_simplex\n    if abs(d) == inf:\n       ^^^^^^\nTypeError: bad operand type for abs(): 'function'",
+    "status": "exception",
+    "assertions": 1,
+    "frames": [],
+    "seconds": 6.612579
+  },
+  "state": "accepted source did not pass example"
+}

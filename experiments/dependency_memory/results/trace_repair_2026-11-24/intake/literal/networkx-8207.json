@@ -1,0 +1,3 @@
+{
+  "check": "import networkx\n\ndef test_one_node_one_loop_and_empty_graph():\n    g1 = networkx.DiGraph()\n    g1.add_nodes_from([0])\n    g1.add_edges_from([(0, 0)])\n    g2 = networkx.DiGraph()\n    ged = networkx.graph_edit_distance(g1, g2)\n    assert ged == 2\n\ndef test_one_node_two_loops_and_empty_graph():\n    g1 = networkx.MultiDiGraph()\n    g1.add_nodes_from([0])\n    g1.add_edges_from([(0, 0), (0, 0)])\n    g2 = networkx.DiGraph()\n    ged = networkx.graph_edit_distance(g1, g2)\n    assert ged == 3"
+}

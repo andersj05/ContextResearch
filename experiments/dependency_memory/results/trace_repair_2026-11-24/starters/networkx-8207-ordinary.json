@@ -1,0 +1,66 @@
+{
+  "episode": "networkx-8207-ordinary",
+  "lookup": [
+    [
+      "networkx/classes/digraph.py",
+      1,
+      "digraph",
+      1
+    ],
+    [
+      "networkx/classes/digraph.py",
+      88,
+      "digraph",
+      88
+    ],
+    [
+      "networkx/algorithms/similarity.py",
+      39,
+      "graph_edit_distance",
+      39
+    ],
+    [
+      "networkx/classes/digraph.py",
+      489,
+      "add_nodes_from",
+      489
+    ],
+    [
+      "networkx/classes/digraph.py",
+      737,
+      "add_edges_from",
+      737
+    ],
+    [
+      "networkx/classes/graph.py",
+      573,
+      "add_nodes_from",
+      573
+    ],
+    [
+      "networkx/classes/graph.py",
+      975,
+      "add_edges_from",
+      975
+    ],
+    [
+      "networkx/classes/multigraph.py",
+      527,
+      "add_edges_from",
+      527
+    ]
+  ],
+  "trace_fallback": false,
+  "source": "networkx/classes/digraph.py (digraph)\n1: \"\"\"Base class for directed graphs.\"\"\"\n2: \n3: from copy import deepcopy\n4: from functools import cached_property\n5: \n6: import networkx as nx\n7: from networkx import convert\n8: from networkx.classes.coreviews import AdjacencyView\n9: from networkx.classes.graph import Graph\n10: from networkx.classes.reportviews import (\n11:     DiDegreeView,\n12:     InDegreeView,\n13:     InEdgeView,\n14:     OutDegreeView,\n15:     OutEdgeView,\n16: )\n17: from networkx.exception import NetworkXError\n18: \n19: __all__ = [\"DiGraph\"]\n20: \n21: \n22: class _CachedPropertyResetterAdjAndSucc:\n\nnetworkx/classes/digraph.py (digraph)\n82:         props = [\"pred\", \"in_edges\", \"degree\", \"out_degree\", \"in_degree\"]\n83:         for prop in props:\n84:             if prop in od:\n85:                 del od[prop]\n86: \n87: \n88: class DiGraph(Graph):\n89:     \"\"\"\n90:     Base class for directed graphs.\n91: \n92:     A DiGraph stores nodes and edges with optional data, or attributes.\n93: \n94:     DiGraphs hold directed edges.  Self loops are allowed but multiple\n95:     (parallel) edges are not.\n96: \n97:     Nodes can be arbitrary (hashable) Python objects with optional\n98:     key/value attributes. By convention `None` is not used as a node.\n99: \n100:     Edges are represented as links between nodes with optional\n101:     key/value attributes.\n102: \n103:     Parameters\n104:     ----------\n105:     incoming_graph_data : input graph (optional, default: None)\n106:         Data to initialize graph. If None (default) an empty\n\nnetworkx/algorithms/similarity.py (graph_edit_distance)\n33: ]\n34: \n35: \n36: @nx._dispatchable(\n37:     graphs={\"G1\": 0, \"G2\": 1}, preserve_edge_attrs=True, preserve_node_attrs=True\n38: )\n39: def graph_edit_distance(\n40:     G1,\n41:     G2,\n42:     node_match=None,\n43:     edge_match=None,\n44:     node_subst_cost=None,\n45:     node_del_cost=None,\n46:     node_ins_cost=None,\n47:     edge_subst_cost=None,\n48:     edge_del_cost=None,\n49:     edge_ins_cost=None,\n50:     roots=None,\n51:     upper_bound=None,\n52:     timeout=None,\n53: ):\n54:     \"\"\"Returns GED (graph edit distance) between graphs G1 and G2.\n55: \n56:     Graph edit distance is a graph similarity measure analogous to\n57:     Levenshtein distance for strings.  It is defined as minimum cost\n58:     of edit path (sequence of node and edge edit operations)\n59:     transforming graph G1 to graph isomorphic to G2.\n60: \n\nnetworkx/classes/digraph.py (add_nodes_from)\n483:             attr_dict = self._node[node_for_adding] = self.node_attr_dict_factory()\n484:             attr_dict.update(attr)\n485:         else:  # update attr even if node already exists\n486:             self._node[node_for_adding].update(attr)\n487:         nx._clear_cache(self)\n488: \n489:     def add_nodes_from(self, nodes_for_adding, **attr):\n490:         \"\"\"Add multiple nodes.\n491: \n492:         Parameters\n493:         ----------\n494:         nodes_for_adding : iterable container\n495:             A container of nodes (list, dict, set, etc.).\n496:             OR\n497:             A container of (node, attribute dict) tuples.\n498:             Node attributes are updated using the attribute dict.\n499:         attr : keyword arguments, optional (default= no attributes)\n500:             Update attributes for all nodes in nodes.\n501:             Node attributes specified in nodes as a tuple take\n503: \n504:         See Also\n507: \n\nnetworkx/classes/digraph.py (add_edges_from)\n731:         datadict = self._adj[u].get(v, self.edge_attr_dict_factory())\n732:         datadict.update(attr)\n733:         self._succ[u][v] = datadict\n734:         self._pred[v][u] = datadict\n735:         nx._clear_cache(self)\n736: \n737:     def add_edges_from(self, ebunch_to_add, **attr):\n738:         \"\"\"Add all the edges in ebunch_to_add.\n739: \n740:         Parameters\n741:         ----------\n742:         ebunch_to_add : container of edges\n743:             Each edge given in the container will be added to the\n744:             graph. The edges must be given as 2-tuples (u, v) or\n745:             3-tuples (u, v, d) where d is a dictionary containing edge data.\n746:         attr : keyword arguments, optional\n747:             Edge data (or labels or objects) can be assigned using\n748:             keyword arguments.\n749: \n750:         See Also\n751:         --------\n752:         add_edge : add a single edge\n754: \n755:         Notes\n\nnetworkx/classes/graph.py (add_nodes_from)\n567:             attr_dict = self._node[node_for_adding] = self.node_attr_dict_factory()\n568:             attr_dict.update(attr)\n569:         else:  # update attr even if node already exists\n570:             self._node[node_for_adding].update(attr)\n571:         nx._clear_cache(self)\n572: \n573:     def add_nodes_from(self, nodes_for_adding, **attr):\n574:         \"\"\"Add multiple nodes.\n575: \n576:         Parameters\n577:         ----------\n578:         nodes_for_adding : iterable container\n579:             A container of nodes (list, dict, set, etc.).\n580:             OR\n581:             A container of (node, attribute dict) tuples.\n582:             Node attributes are updated using the attribute dict.\n583:         attr : keyword arguments, optional (default= no attributes)\n584:             Update attributes for all nodes in nodes.\n585:             Node attributes specified in nodes as a tuple take\n587: \n588:         See Also\n591: \n\nnetworkx/classes/graph.py (add_edges_from)\n969:         datadict = self._adj[u].get(v, self.edge_attr_dict_factory())\n970:         datadict.update(attr)\n971:         self._adj[u][v] = datadict\n972:         self._adj[v][u] = datadict\n973:         nx._clear_cache(self)\n974: \n975:     def add_edges_from(self, ebunch_to_add, **attr):\n976:         \"\"\"Add all the edges in ebunch_to_add.\n977: \n978:         Parameters\n979:         ----------\n980:         ebunch_to_add : container of edges\n981:             Each edge given in the container will be added to the\n982:             graph. The edges must be given as 2-tuples (u, v) or\n983:             3-tuples (u, v, d) where d is a dictionary containing edge data.\n984:         attr : keyword arguments, optional\n985:             Edge data (or labels or objects) can be assigned using\n986:             keyword arguments.\n987: \n988:         See Also\n989:         --------\n990:         add_edge : add a single edge\n992: \n993:         Notes\n\nnetworkx/classes/multigraph.py (add_edges_from)\n521:             keydict[key] = datadict\n522:             self._adj[u][v] = keydict\n523:             self._adj[v][u] = keydict\n524:         nx._clear_cache(self)\n525:         return key\n526: \n527:     def add_edges_from(self, ebunch_to_add, **attr):\n528:         \"\"\"Add all the edges in ebunch_to_add.\n529: \n530:         Parameters\n531:         ----------\n532:         ebunch_to_add : container of edges\n533:             Each edge given in the container will be added to the\n534:             graph. The edges can be:\n535: \n536:                 - 2-tuples (u, v) or\n537:                 - 3-tuples (u, v, d) for an edge data dict d, or\n538:                 - 3-tuples (u, v, k) for not iterable key k, or\n539:                 - 4-tuples (u, v, k, d) for an edge with data and key k\n540: \n541:         attr : keyword arguments, optional\n542:             Edge data (or labels or objects) can be assigned using\n543:             keyword arguments.\n544: ",
+  "source_bytes": 7368,
+  "inventory": "576 Python files. Directory counts: networkx (7), networkx/algorithms (388), networkx/classes (26), networkx/drawing (13), networkx/generators (59), networkx/linalg (16), networkx/readwrite (35), networkx/tests (11), networkx/utils (21)",
+  "public_example": {
+    "rc": 0,
+    "detail": "Traceback (most recent call last):\n  File \"<public-example>\", line 9, in test_one_node_one_loop_and_empty_graph\nAssertionError",
+    "status": "assertion failed",
+    "assertions": 1,
+    "frames": [],
+    "seconds": 14.63811
+  },
+  "seconds": 15.433522
+}

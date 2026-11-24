@@ -1,0 +1,66 @@
+{
+  "episode": "networkx-7750-ordinary",
+  "lookup": [
+    [
+      "networkx/classes/digraph.py",
+      959,
+      "edges",
+      959
+    ],
+    [
+      "networkx/classes/function.py",
+      60,
+      "edges",
+      60
+    ],
+    [
+      "networkx/classes/graph.py",
+      1377,
+      "edges",
+      1377
+    ],
+    [
+      "networkx/classes/multidigraph.py",
+      591,
+      "edges",
+      591
+    ],
+    [
+      "networkx/classes/multigraph.py",
+      823,
+      "edges",
+      823
+    ],
+    [
+      "networkx/classes/digraph.py",
+      1254,
+      "to_undirected",
+      1254
+    ],
+    [
+      "networkx/classes/function.py",
+      536,
+      "to_undirected",
+      536
+    ],
+    [
+      "networkx/classes/graph.py",
+      1,
+      "graph",
+      1
+    ]
+  ],
+  "trace_fallback": false,
+  "source": "networkx/classes/digraph.py (edges)\n953:         try:\n954:             return iter(self._pred[n])\n955:         except KeyError as err:\n956:             raise NetworkXError(f\"The node {n} is not in the digraph.\") from err\n957: \n958:     @cached_property\n959:     def edges(self):\n960:         \"\"\"An OutEdgeView of the DiGraph as G.edges or G.edges().\n961: \n962:         edges(self, nbunch=None, data=False, default=None)\n963: \n964:         The OutEdgeView provides set-like operations on the edge-tuples\n965:         as well as edge attribute lookup. When called, it also provides\n966:         an EdgeDataView object which allows control of access to edge\n967:         attributes (but does not provide set-like operations).\n968:         Hence, `G.edges[u, v]['color']` provides the value of the color\n969:         attribute for edge `(u, v)` while\n970:         `for (u, v, c) in G.edges.data('color', default='red'):`\n971:         iterates through all the edges yielding the color attribute\n973: \n\nnetworkx/classes/function.py (edges)\n54: \n55:     This function wraps the :func:`G.nodes <networkx.Graph.nodes>` property.\n56:     \"\"\"\n57:     return G.nodes()\n58: \n59: \n60: def edges(G, nbunch=None):\n61:     \"\"\"Returns an edge view of edges incident to nodes in nbunch.\n62: \n63:     Return all edges if nbunch is unspecified or nbunch=None.\n64: \n65:     For digraphs, edges=out_edges\n66: \n67:     This function wraps the :func:`G.edges <networkx.Graph.edges>` property.\n68:     \"\"\"\n69:     return G.edges(nbunch)\n70: \n71: \n72: def degree(G, nbunch=None, weight=None):\n73:     \"\"\"Returns a degree view of single node or of nbunch of nodes.\n74:     If nbunch is omitted, then return degrees of *all* nodes.\n75: \n76:     This function wraps the :func:`G.degree <networkx.Graph.degree>` property.\n77:     \"\"\"\n78:     return G.degree(nbunch, weight)\n79: \n80: \n81: def neighbors(G, n):\n\nnetworkx/classes/graph.py (edges)\n1371:         try:\n1372:             return iter(self._adj[n])\n1373:         except KeyError as err:\n1374:             raise NetworkXError(f\"The node {n} is not in the graph.\") from err\n1375: \n1376:     @cached_property\n1377:     def edges(self):\n1378:         \"\"\"An EdgeView of the Graph as G.edges or G.edges().\n1379: \n1380:         edges(self, nbunch=None, data=False, default=None)\n1381: \n1382:         The EdgeView provides set-like operations on the edge-tuples\n1383:         as well as edge attribute lookup. When called, it also provides\n1384:         an EdgeDataView object which allows control of access to edge\n1385:         attributes (but does not provide set-like operations).\n1386:         Hence, `G.edges[u, v]['color']` provides the value of the color\n1387:         attribute for edge `(u, v)` while\n1388:         `for (u, v, c) in G.edges.data('color', default='red'):`\n1389:         iterates through all the edges yielding the color attribute\n\nnetworkx/classes/multidigraph.py (edges)\n585:             # remove the key entries if last edge\n586:             del self._succ[u][v]\n587:             del self._pred[v][u]\n588:         nx._clear_cache(self)\n589: \n590:     @cached_property\n591:     def edges(self):\n592:         \"\"\"An OutMultiEdgeView of the Graph as G.edges or G.edges().\n593: \n594:         edges(self, nbunch=None, data=False, keys=False, default=None)\n595: \n596:         The OutMultiEdgeView provides set-like operations on the edge-tuples\n597:         as well as edge attribute lookup. When called, it also provides\n598:         an EdgeDataView object which allows control of access to edge\n599:         attributes (but does not provide set-like operations).\n600:         Hence, ``G.edges[u, v, k]['color']`` provides the value of the color\n601:         attribute for the edge from ``u`` to ``v`` with key ``k`` while\n602:         ``for (u, v, k, c) in G.edges(data='color', default='red', keys=True):``\n605: \n611: \n\nnetworkx/classes/multigraph.py (edges)\n817:             else:\n818:                 return key in self._adj[u][v]\n819:         except KeyError:\n820:             return False\n821: \n822:     @cached_property\n823:     def edges(self):\n824:         \"\"\"Returns an iterator over the edges.\n825: \n826:         edges(self, nbunch=None, data=False, keys=False, default=None)\n827: \n828:         The MultiEdgeView provides set-like operations on the edge-tuples\n829:         as well as edge attribute lookup. When called, it also provides\n830:         an EdgeDataView object which allows control of access to edge\n831:         attributes (but does not provide set-like operations).\n832:         Hence, ``G.edges[u, v, k]['color']`` provides the value of the color\n833:         attribute for the edge from ``u`` to ``v`` with key ``k`` while\n834:         ``for (u, v, k, c) in G.edges(data='color', keys=True, default=\"red\"):``\n835:         iterates through all the edges yielding the color attribute with\n837: \n\nnetworkx/classes/digraph.py (to_undirected)\n1248:         return False\n1249: \n1250:     def is_directed(self):\n1251:         \"\"\"Returns True if graph is directed, False otherwise.\"\"\"\n1252:         return True\n1253: \n1254:     def to_undirected(self, reciprocal=False, as_view=False):\n1255:         \"\"\"Returns an undirected representation of the digraph.\n1256: \n1257:         Parameters\n1258:         ----------\n1259:         reciprocal : bool (optional)\n1260:           If True only keep edges that appear in both directions\n1261:           in the original digraph.\n1262:         as_view : bool (optional, default=False)\n1263:           If True return an undirected view of the original directed graph.\n1264: \n1265:         Returns\n1266:         -------\n1267:         G : Graph\n1268:             An undirected graph with the same name and nodes and\n1269:             with edge (u, v, data) if either (u, v, data) or (v, u, data)\n1272:             with an arbitrary choice of which edge data to use.\n\nnetworkx/classes/function.py (to_undirected)\n530:     Note that graph.to_directed defaults to `as_view=False`\n531:     while this function always provides a view.\n532:     \"\"\"\n533:     return graph.to_directed(as_view=True)\n534: \n535: \n536: def to_undirected(graph):\n537:     \"\"\"Returns an undirected view of the graph `graph`.\n538: \n539:     Identical to graph.to_undirected(as_view=True)\n540:     Note that graph.to_undirected defaults to `as_view=False`\n541:     while this function always provides a view.\n542:     \"\"\"\n543:     return graph.to_undirected(as_view=True)\n544: \n545: \n546: def create_empty_copy(G, with_data=True):\n547:     \"\"\"Returns a copy of the graph G with all of the edges removed.\n548: \n549:     Parameters\n550:     ----------\n551:     G : graph\n552:        A NetworkX graph\n553: \n554:     with_data :  bool (default=True)\n555:        Propagate Graph and Nodes data to the new graph.\n556: \n557:     See Also\n\nnetworkx/classes/graph.py (graph)\n1: \"\"\"Base class for undirected graphs.\n2: \n3: The Graph class allows any hashable object as a node\n4: and can associate key/value attribute pairs with each undirected edge.\n5: \n6: Self-loops are allowed but multiple edges are not (see MultiGraph).\n7: \n8: For directed graphs see DiGraph and MultiDiGraph.\n9: \"\"\"\n10: \n11: from copy import deepcopy\n12: from functools import cached_property\n13: \n14: import networkx as nx\n15: from networkx import convert\n16: from networkx.classes.coreviews import AdjacencyView\n17: from networkx.classes.reportviews import DegreeView, EdgeView, NodeView\n18: from networkx.exception import NetworkXError\n19: \n20: __all__ = [\"Graph\"]\n21: \n22: ",
+  "source_bytes": 7504,
+  "inventory": "570 Python files. Directory counts: networkx (7), networkx/algorithms (384), networkx/classes (26), networkx/drawing (12), networkx/generators (59), networkx/linalg (16), networkx/readwrite (35), networkx/tests (10), networkx/utils (21)",
+  "public_example": {
+    "rc": 0,
+    "detail": "Traceback (most recent call last):\n  File \"<public-example>\", line 6, in <module>\nAssertionError",
+    "status": "assertion failed",
+    "assertions": 1,
+    "frames": [],
+    "seconds": 5.521259
+  },
+  "seconds": 6.210786
+}
