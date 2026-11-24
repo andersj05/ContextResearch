@@ -2902,3 +2902,13 @@ bit. A pre-fix reference needs its own acquisition and distribution costs.
 The next repair comparison should measure whether receiving the failing
 IDs changes the next edit or the independently graded patch.
 [Proof](../research/PAIRED_RECEIPT_LIMITS_2026-11-18.md) and [transfer evidence](../experiments/dependency_memory/results/paired_receipts_2026-11-18/TRANSFER.md).
+
+## November 23, 2026 — Test whether a public check changes the next repair
+
+Four of the 89 archived patches overflowed, all on two TOMLKit issues. A
+public case demonstrated why the expected output matters. Two partial fixes
+stopped the reported crash yet lost an untouched setting. The recommended
+next comparison separates the cost of discovering a public check from the
+benefit of highlighting the same evidence for a fresh editor. Keep ordinary
+logs and reruns as controls and use independently graded next submissions.
+[Development replay and proposed comparison](../research/REPAIR_HANDOFF_DIRECTION_2026-11-23.md)

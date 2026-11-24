@@ -22,6 +22,11 @@ Generated files are under ignored `build/paper/`. No external typesetting softwa
 
 ## Current draft and update discipline
 
+Living draft v0.53 adds a [replay of a public TOMLKit issue](../research/REPAIR_HANDOFF_DIRECTION_2026-11-23.md)
+to manuscript §8.33 and claim C93. Two partial fixes made the crash disappear
+while silently dropping an untouched setting. The proposed study measures
+whether a public check changes the next independent editor's repair.
+
 Living draft v0.52 adds the [finite handoff guarantees](../research/PAIRED_RECEIPT_LIMITS_2026-11-18.md)
 and [three archived repair cohorts](../experiments/dependency_memory/results/paired_receipts_2026-11-18/TRANSFER.md)
 in manuscript §8.33 and claims C87–C92. It reports the worst-case number of

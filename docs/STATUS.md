@@ -1,5 +1,12 @@
 # Current research status
 
+November 23, 2026. On one issue, two archived TOMLKit patches stopped the
+reported crash but lost an untouched setting. A public check for that
+setting distinguished the one passing patch from all three failing patches.
+The proposed next study separates discovering such a check from handing it
+to a second editor. Its endpoint is the next independently graded patch.
+[Feasibility evidence and proposed comparison](../research/REPAIR_HANDOFF_DIRECTION_2026-11-23.md).
+
 November 18, 2026. Two test-ID fields can completely describe any run with
 at most two failures and still identify two true failures on every overflow.
 The counting bound is sharp for every issue dictionary studied. Across three

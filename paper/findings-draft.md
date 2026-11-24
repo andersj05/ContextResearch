@@ -1,6 +1,6 @@
 # Before an agent forgets: inspect, retain, or recover?
 
-Living findings draft v0.52 — November 18, 2026. The [manuscript](manuscript.md) gives the complete argument. The [claim register](claims.csv) links each substantive statement to its evidence.
+Living findings draft v0.53 — November 23, 2026. The [manuscript](manuscript.md) gives the complete argument. The [claim register](claims.csv) links each substantive statement to its evidence.
 
 ## Two failing test IDs can survive every overflow
 
@@ -38,9 +38,19 @@ Against an ordinary first-two prefix, both methods retained 9/9, 7/37 and
 in the three cohorts after giving the plain prefix every inference its
 ordering permits. An explicit flag tied at one extra bit. On the 25-patch
 cohort, a separate pre-fix reference added zero complete recoveries. All
-of this reuses archived grades and a shared test dictionary. The next useful
-endpoint is whether supplying two failing IDs changes the next edit or the
-independently graded patch. [Transfer and controls](../experiments/dependency_memory/results/paired_receipts_2026-11-18/TRANSFER.md)
+of this reuses archived grades and a shared test dictionary.
+[Transfer and controls](../experiments/dependency_memory/results/paired_receipts_2026-11-18/TRANSFER.md)
+
+Only four of the 89 patches overflowed. None of their 39 failing case
+occurrences matched a name in the measured public base suites. There was
+another way to expose an incomplete repair on one of the two affected
+issues. Three of four candidate patches made the reporter's bulk update
+finish. Two of those three quietly removed an untouched setting. Checking
+the setting accepted the one passing patch and rejected all three failures.
+This replay used a later reporter comment and known grades. The proposed
+fresh-issue pilot asks whether discovering that kind of check, then making
+it easy to find in the handoff, changes the next independently graded patch.
+[Public example and study design](../research/REPAIR_HANDOFF_DIRECTION_2026-11-23.md)
 
 ## A plain command log beat selective retention on three held-out repositories in aggregate
 

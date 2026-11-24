@@ -62,6 +62,17 @@ diagnostic distinction on one issue. Its effect on an editor is unknown.
 [Replay and source bindings](../experiments/dependency_memory/results/repair_handoff_direction_2026-11-23/feasibility.json)
 and [earlier actor contract](../experiments/dependency_memory/results/decision_tools_fresh_2026-11-06/CONTRACTS.md).
 
+There is a precise next question for the theory. Group candidate patches
+by whatever observations a receiver can see. A decision rule that must
+accept every known-good candidate can reject a bad candidate only when
+its group contains no known-good candidate. Rejecting exactly those groups
+attains the bound on that fixed candidate set. Here the crash-only signal
+put two bad candidates in the same group as the good one. The untouched
+value separated them. In a larger pilot, estimate how many *previously
+indistinguishable* bad candidates each additional public check separates
+per unit of discovery and execution cost. Use fresh candidates and
+independent grades to evaluate any check selected using earlier examples.
+
 ## The next experiment
 
 1. **Screen fresh issues.** A practical first allocation is three
@@ -96,8 +107,10 @@ and [earlier actor contract](../experiments/dependency_memory/results/decision_t
 
 If B improves on A with costs included, acquiring the check earned its
 keep. If C also improves on B, placing the check in the handoff made a
-further difference. If B and C yield the same quality and time as A on a
-well-powered transfer, keep the ordinary log. A benefit confined to
+further difference. Keep the ordinary log if the paired uncertainty
+interval rules out the prespecified practically worthwhile quality gain
+and neither intervention improves time at comparable quality. A wide
+interval leaves the question open. A benefit confined to
 preselected failing candidates establishes a conditional result only.
 SWT-Bench already evaluates issue-derived tests as filters for proposed
 fixes. The new endpoint here is the subsequent editor's independently
@@ -115,3 +128,7 @@ The retrospective check can be reproduced from the repository root.
 ```powershell
 python -m experiments.dependency_memory.paired_receipts.public_handoff check
 ```
+
+An export made solely from committed Git objects at `eb6a1d80` reproduced
+the four overflow records and both public operations on all six source
+states.

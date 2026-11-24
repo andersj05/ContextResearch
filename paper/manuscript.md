@@ -1,6 +1,6 @@
 # Repeated Context Compression with Delayed Task Dependencies
 
-Working draft — November 18, 2026. Authorship and venue are not set. For a short overview, read the [living findings draft](findings-draft.md). This manuscript reports an exact finite-chain optimum, scaling bounds, a joint-coding extension with an exact parametric unrestricted asymptotic curve and a tightly certified rate-two error, a two-class query-prior and timing extension, implemented polynomial hard-cap entropy codes with coordinated tied answers and finite bounds, a deterministic polynomial family reaching the rate-two limit with slow finite convergence, loss-weighted finite overflow bounds and public allocation search, exact-priced larger-group codes with explicit resource tradeoffs, an exact restricted recovery reference, two small Luna development tranches, a completed 1,536-request matched retention study, an exploratory historical workflow replay, 141 GPT-6 Luna medium calls in a controlled memory-writing study, a 72-call annotated-schema transfer test, a 126-call prospective new-schema test, a cross-record stress test with one permanent transport gap and a separately frozen continuation, a post-hoc offline decoder-compatibility correction, two workflow development comparisons, a retrospective retained-evidence audit, a three-repository comparison of command logs and reruns, and a 72-decision model study of scoped evidence reuse. External mathematical review, novelty assessment, realistic production-workflow evaluation and production benefit remain open.
+Working draft — November 23, 2026. Authorship and venue are not set. For a short overview, read the [living findings draft](findings-draft.md). This manuscript reports an exact finite-chain optimum, scaling bounds, a joint-coding extension with an exact parametric unrestricted asymptotic curve and a tightly certified rate-two error, a two-class query-prior and timing extension, implemented polynomial hard-cap entropy codes with coordinated tied answers and finite bounds, a deterministic polynomial family reaching the rate-two limit with slow finite convergence, loss-weighted finite overflow bounds and public allocation search, exact-priced larger-group codes with explicit resource tradeoffs, an exact restricted recovery reference, two small Luna development tranches, a completed 1,536-request matched retention study, an exploratory historical workflow replay, 141 GPT-6 Luna medium calls in a controlled memory-writing study, a 72-call annotated-schema transfer test, a 126-call prospective new-schema test, a cross-record stress test with one permanent transport gap and a separately frozen continuation, a post-hoc offline decoder-compatibility correction, two workflow development comparisons, a retrospective retained-evidence audit, a three-repository comparison of command logs and reruns, and a 72-decision model study of scoped evidence reuse. External mathematical review, novelty assessment, realistic production-workflow evaluation and production benefit remain open.
 
 ## Abstract
 
@@ -1824,8 +1824,21 @@ versus 23 patch vectors. An explicit truncation bit yielded identical
 answers at one extra bit. The shared name dictionaries, earlier grading
 work and future edits are outside these payload counts. These replays
 measure recoverable evidence. A prospective repair study would be needed
-to measure the value of giving the next editor a failing ID. [C91]
+to measure what a later editor can do with such evidence. [C91]
 [Transfer comparisons](../experiments/dependency_memory/results/paired_receipts_2026-11-18/TRANSFER.md)
+
+Four of the 89 evaluated patches overflowed, all on two TOMLKit issues.
+None of the 39 failing case occurrences matched a test name in the
+measured public base suite. On TOMLKit #675, three of four archived
+candidate patches made the reporter's bulk update complete and serialize.
+Two of those three silently lost an untouched setting. Checking that
+setting in memory and in the serialized document rejected all three
+failing candidates and accepted the passing one. This retrospective check
+used the reporter's later clarification and known grades. It motivates a
+prospective comparison of discovering a runnable check and highlighting
+that same check for a later editor, with equal total work allowances and
+an independent grade on the next submission. [C93] [@tomlkit675report]
+[Public example and proposed study](../research/REPAIR_HANDOFF_DIRECTION_2026-11-23.md)
 
 A separate finite model identifies when successive cuts themselves cost
 something. For two equally likely pairs of independent fair bits, let one
