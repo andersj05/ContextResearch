@@ -17,7 +17,7 @@ Claims: [C104](../../paper/claims.csv).
 
 Read first: [experiments/dependency_memory/results/patch_selection_2026-11-24/REPORT.md](../dependency_memory/results/patch_selection_2026-11-24/REPORT.md).
 
-Implementation: [experiments/dependency_memory/repair_check_pilot/patch_selection.py](../dependency_memory/repair_check_pilot/patch_selection.py).
+Implementation: [experiments/dependency_memory/repair_check_pilot/patch_selection.py](../dependency_memory/repair_check_pilot/patch_selection.py); [experiments/dependency_memory/repair_check_pilot/source_visibility.py](../dependency_memory/repair_check_pilot/source_visibility.py).
 
 Protocol: [experiments/dependency_memory/repair_check_pilot/PATCH_SELECTION_REPLAY.md](../dependency_memory/repair_check_pilot/PATCH_SELECTION_REPLAY.md); [experiments/dependency_memory/repair_check_pilot/PUBLIC_FAILURE_COUNT.md](../dependency_memory/repair_check_pilot/PUBLIC_FAILURE_COUNT.md).
 

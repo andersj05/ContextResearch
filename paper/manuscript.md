@@ -1,6 +1,6 @@
 # Repeated Context Compression with Delayed Task Dependencies
 
-Working draft — November 23, 2026. Authorship and venue are not set. For a short overview, read the [living findings draft](findings-draft.md). This manuscript reports an exact finite-chain optimum, scaling bounds, a joint-coding extension with an exact parametric unrestricted asymptotic curve and a tightly certified rate-two error, a two-class query-prior and timing extension, implemented polynomial hard-cap entropy codes with coordinated tied answers and finite bounds, a deterministic polynomial family reaching the rate-two limit with slow finite convergence, loss-weighted finite overflow bounds and public allocation search, exact-priced larger-group codes with explicit resource tradeoffs, an exact restricted recovery reference, two small Luna development tranches, a completed 1,536-request matched retention study, an exploratory historical workflow replay, 141 GPT-6 Luna medium calls in a controlled memory-writing study, a 72-call annotated-schema transfer test, a 126-call prospective new-schema test, a cross-record stress test with one permanent transport gap and a separately frozen continuation, a post-hoc offline decoder-compatibility correction, two workflow development comparisons, a retrospective retained-evidence audit, a three-repository comparison of command logs and reruns, and a 72-decision model study of scoped evidence reuse. External mathematical review, novelty assessment, realistic production-workflow evaluation and production benefit remain open.
+Working draft — November 24, 2026. Authorship and venue are not set. For a short overview, read the [living findings draft](findings-draft.md). This manuscript reports an exact finite-chain optimum, scaling bounds, a joint-coding extension with an exact parametric unrestricted asymptotic curve and a tightly certified rate-two error, a two-class query-prior and timing extension, implemented polynomial hard-cap entropy codes with coordinated tied answers and finite bounds, a deterministic polynomial family reaching the rate-two limit with slow finite convergence, loss-weighted finite overflow bounds and public allocation search, exact-priced larger-group codes with explicit resource tradeoffs, an exact restricted recovery reference, two small Luna development tranches, a completed 1,536-request matched retention study, an exploratory historical workflow replay, 141 GPT-6 Luna medium calls in a controlled memory-writing study, a 72-call annotated-schema transfer test, a 126-call prospective new-schema test, a cross-record stress test with one permanent transport gap and a separately frozen continuation, a post-hoc offline decoder-compatibility correction, two workflow development comparisons, a retrospective retained-evidence audit, a three-repository comparison of command logs and reruns, and a 72-decision model study of scoped evidence reuse. External mathematical review, novelty assessment, realistic production-workflow evaluation and production benefit remain open.
 
 ## Abstract
 
@@ -1904,7 +1904,12 @@ revisions produced the same submitted files as the reader-based choices
 on all ten, with two local rechecks and no additional model calls over
 ordinary review. This control was chosen after inspecting Rich. On that
 same issue two other revisions passed all 91 executed public cases but
-failed the issue-specific check and independent grade. [C104]
+failed the issue-specific check and independent grade. Two unresolved
+Arrow issues supplied failing examples and hundreds of source lines to
+the final editors. All six packets omitted the Russian locale class in
+which the upstream fixes landed. An ordinary search using the word
+“Russian” from the issue titles found that class on both base checkouts.
+Whether exposing the missing source improves repair is open. [C104]
 [Replay and costs](../experiments/dependency_memory/results/patch_selection_2026-11-24/REPORT.md)
 
 ### 8.35 Optimal memory when the next agent chooses the comparison

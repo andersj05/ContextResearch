@@ -73,6 +73,30 @@ the first file in the corrected ten, including two independently failing
 patches. Passing the check alone was insufficient to certify a repair.
 [All decisions, costs and cohort memberships](replay.json)
 
+## What the Arrow editors could see
+
+On three of the eight incorrect first patches, the reader produced a check
+that failed on both the original source and the first patch, and passed
+on the accepted fix. All three were Arrow issues. Ordinary review repaired
+the decimal-timestamp issue. We inspected the other two after grading.
+Both issue titles named Russian, both involved `arrow/locales.py`, and
+both accepted changes were inside `RussianLocale`.
+
+| Issue | Source lines visible to each final editor | Lines of the relevant class visible | Accepted source change |
+|---|---:|---:|---|
+| Russian plural for seconds, #1056 | 711 | 0 of 79 | Replaced two lines |
+| Russian quarter formatting, #1062 | 656 | 0 of 83 | Inserted six lines |
+
+All three editors per issue had those omissions, including the editors
+who received the failing check. We matched every numbered line in each
+sent packet to the reconstructed first submission. On both pinned base
+checkouts, `rg -ni '^class .*russian' arrow/locales.py` returned one
+definition at line 1481. This demonstrates an inexpensive way to reach
+the missing implementation. The effect of showing it to an editor remains
+unmeasured. Both cases involve the same class and a supplied filename.
+[Reproducible source audit](../../repair_check_pilot/source_visibility.py) ·
+[Actual editor packets](../repair_check_pilot_2026-11-23/packets/final.json.gz)
+
 ## Where this applies
 
 For a study that compares several edits of the same file, keep the
@@ -91,9 +115,27 @@ from one issue. For the seven remaining issues, a useful test would give
 an editor an observable failure and measure whether it can produce the
 first independently passing patch. That comparison needs fresh issues.
 
-The replay uses only committed public observations and previously repeated
-independent grades. Run it from the repository root.
+## Reproduction
+
+An isolated Python process reproduced the replay from 108 Git blobs at
+`dc8485f3` (570,379 bytes). An independent calculation used the original
+public observations, model receipts and repeated upstream grades to check
+the count-based choices and the tokens charged to the selected stages.
+Counting every combination of one of four saved labels per issue gave
+the same ceilings of three on the corrected ten and two on the original
+ten. Sources can coincide across labels.
+
+Repository-wide unit discovery covered 1,553 test IDs. Reconciliation gave
+1,510 passes and 43 skips. This includes 284 historical tests run with
+their legacy import path, four wrapper tests with the existing project
+test interpreter, and eight dashboard tests with local loopback access.
+The repository scientific validator passed 301 check categories. The
+separate Arrow audit binds all six excerpts to their model receipts and
+both reconstructed first submissions to their independent grade records.
+
+Run the replay from the repository root.
 
 ```powershell
 python -m experiments.dependency_memory.repair_check_pilot.patch_selection
+python -m experiments.dependency_memory.repair_check_pilot.source_visibility
 ```

@@ -79,19 +79,41 @@ Retain exact unresolved identifiers and constraints, relevant negative results, 
 For a repair handoff, keep the incoming patch as a scored option. On a
 fixed collection of candidate patches, count how many issues have any
 independently passing candidate. A chooser with hindsight can pick a pass
-on exactly those issues. A proposal
-that generates new patches can exceed this ceiling. Report working
-patches lost and previously failing issues fixed as separate counts.
+on exactly those issues. A method that writes a new patch can exceed
+this ceiling. Report working patches lost and previously failing issues
+fixed as separate counts.
 
 Compare the proposed evidence with what the receiver could already
 observe in an ordinary command log or obtain by rerunning the check.
 Bind the command, source revision, test scope and configuration to its
 outcome. A change in failure count can matter even when both runs exit
 with failure. A specific issue check can matter when an old suite turns
-green. Charge discovery and reruns separately. On ten real issues the
-incumbent and ordinary review each passed two, a perfect choice among
-all saved patches could pass three, and the log exposed the one ordinary
-edit that lost a working patch. [Worked comparison](../experiments/dependency_memory/results/patch_selection_2026-11-24/REPORT.md)
+green. When they disagree, record the expected output of each check so
+the next editor can compare both with the requested behavior. Charge
+discovery and reruns separately. On ten real issues, the first patch
+and ordinary review each passed two. Between them they covered all
+three issues with any passing submission. The log exposed the ordinary
+revision that broke a working patch. [Worked comparison](../experiments/dependency_memory/results/patch_selection_2026-11-24/REPORT.md)
+
+When an editor has a failing example and still cannot fix it, inspect
+the exact source it received. On two Arrow issues, 656 or 711 visible
+lines omitted the entire Russian locale class. A search using a word
+from each issue title located the class on both public checkouts. Compare
+with ordinary source search before attributing a failure to insufficient
+context capacity. [Packet audit](../experiments/dependency_memory/results/patch_selection_2026-11-24/REPORT.md#what-the-arrow-editors-could-see)
+
+If the ordinary method already solves the tasks, compare the work needed
+to reach that score. On 32 functions with authored bugs and repair
+requests known up front, grouping independent same-file edits kept every
+suite passing and reduced reported tokens by 35.97% while still sending
+the full source. The twelve paired
+jobs took 26 serial calls or 13 grouped calls. The eight single-function
+jobs took eight calls either way. On three held-out libraries, a plain
+indexed command log answered all 648 requests
+and was fastest overall. Simply rerunning was fastest on toolz. These
+examples motivate measuring the ordinary alternatives in the target
+workload. [Grouped edits and per-job receipts](../experiments/dependency_memory/results/batched_context_2026-10-23/collection/analysis.json)
+and [command handoffs](../experiments/dependency_memory/results/handoff_reuse_2026-11-18/REPORT.md).
 
 ## Cost and timing
 

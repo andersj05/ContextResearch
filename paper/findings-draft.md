@@ -11,7 +11,10 @@ per issue could pass only three. Comparing ordinary public failure counts
 preserved the one lost patch at the same model cost, with two extra local
 rechecks. On two other revisions of the same Rich issue the public suite
 turned green while an issue-specific assertion caught the regression.
-The remaining seven issues needed a new patch. [C104]
+The remaining seven issues needed a new patch. On two of them, Arrow's
+final editors saw a failing example and hundreds of source lines, yet
+none from the Russian locale class named by a simple search. Both
+accepted fixes changed that class. [C104]
 [Ten-issue replay](../experiments/dependency_memory/results/patch_selection_2026-11-24/REPORT.md)
 
 ## Which configurations did a green repair verify?
