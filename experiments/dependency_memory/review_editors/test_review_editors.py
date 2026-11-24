@@ -12,6 +12,9 @@ class ActorInputs(unittest.TestCase):
         public = read(OUT / "public.json")
         current = public["messages"][-1]
         self.assertEqual(current["id"], FINAL)
+        latest = max(public["messages"], key=lambda m: (m["published"], m["created"], m["id"]))
+        latest_only = render({**public, "messages": [latest]}, "full").encode()
+        self.assertEqual(latest_only, (OUT/"decision.txt").read_bytes())
         quote = current["body"].replace("\r\n", "\n").strip()
         for arm in ARMS:
             packet = render(public, arm)

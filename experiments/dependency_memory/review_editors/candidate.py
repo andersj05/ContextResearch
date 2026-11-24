@@ -66,6 +66,11 @@ if __name__ == "__main__":
     if args.record and path.exists():
         parser.error("candidate grade already exists")
     rec = run() if args.record or args.rerun else load_record(path)
+    if args.rerun:
+        saved = load_record(path)
+        if (rec["incumbent_test_sha256"] != saved["incumbent_test_sha256"] or
+                any(rec[k]["cases"] != saved[k]["cases"] for k in ("incumbent_run", "final_run"))):
+            raise ValueError("rerun differs from the saved clean-application checks")
     print(verify(rec))
     if args.record:
         with path.open("xb") as f:

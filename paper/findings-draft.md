@@ -29,6 +29,11 @@ clean checkout. It also matched the accepted method on five calls for
 each of the 1,016 planar graphs in NetworkX’s small-graph atlas. [C110]
 [Fresh patches, controls and follow-up tests](../experiments/dependency_memory/results/review_editors_2026-11-24/REPORT.md)
 
+The next transfer question is whether an editor can find the current
+decision on an unfamiliar PR cheaply enough to retain this advantage.
+That comparison should charge for reading and selecting the decision,
+and establish which acceptance details were public at the handoff.
+
 ## Which acceptance check was still binding?
 
 We wrote a second check from each of seven issue reports before retrieving

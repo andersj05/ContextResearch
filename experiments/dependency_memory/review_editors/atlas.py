@@ -66,6 +66,8 @@ if __name__ == "__main__":
     if args.record and path.exists():
         parser.error("atlas result already exists")
     rec = run() if args.record or args.rerun else load_record(path)
+    if args.rerun and rec["run"]["cases"] != load_record(path)["run"]["cases"]:
+        raise ValueError("repeated atlas run differs on one or more named inputs")
     if args.record:
         with path.open("xb") as out:
             out.write(gzip.compress(json.dumps(rec).encode(), mtime=0))
