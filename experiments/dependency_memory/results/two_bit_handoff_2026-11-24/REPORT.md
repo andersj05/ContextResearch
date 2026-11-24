@@ -8,7 +8,7 @@ optional configurations were skipped. With both missing backends installed,
 the original code failed all **16** backend-and-class comparisons. The
 upstream fix and each of the three agent patches passed **16/16**.
 [One-page brief](../../../../output/pdf/what-a-skipped-test-verified.pdf) ·
-[Bound execution records](backend-recovery.json) ·
+[Bound execution records](backend-recovery.json) · [Reproduction](VERIFICATION.md) ·
 [Upstream change](https://github.com/cpburnz/python-pathspec/pull/147)
 
 ## What the saved verdict could support
