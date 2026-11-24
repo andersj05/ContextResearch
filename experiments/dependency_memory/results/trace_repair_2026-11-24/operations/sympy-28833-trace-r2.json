@@ -1,0 +1,19 @@
+{
+  "identity": "sympy-28833-trace-r2",
+  "round": 2,
+  "stop": "",
+  "edits": [
+    {
+      "path": "sympy/tensor/array/expressions/array_expressions.py",
+      "start": 897,
+      "end": 906,
+      "text": "        # ArrayDiagonal keeps the non-diagonal axes, followed by one axis\n        # for each diagonal. Map indices in that reduced rank back to the\n        # original expression.\n        axis_map = [i for i in range(total_rank) if i not in all_inner]\n        axis_map.extend(i[0] for i in inner_diagonal_indices)\n        outer_diagonal_indices = tuple(\n            tuple(axis_map[j] for j in i) for i in outer_diagonal_indices\n        )"
+    }
+  ],
+  "observation": "edit sympy/tensor/array/expressions/array_expressions.py 897-906\napplied",
+  "note": "Patch _flatten so outer indices map through the reduced-rank axis order (non-diagonal axes followed by one representative per inner diagonal), avoiding indexing shifts by invalid positions.",
+  "tokens": 14745,
+  "seconds": 37.9105,
+  "rerun": 0,
+  "test": 0
+}

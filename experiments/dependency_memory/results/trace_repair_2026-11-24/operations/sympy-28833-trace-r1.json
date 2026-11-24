@@ -1,0 +1,12 @@
+{
+  "identity": "sympy-28833-trace-r1",
+  "round": 1,
+  "stop": "",
+  "edits": [],
+  "observation": "read sympy/tensor/array/expressions/array_expressions.py\n888:     @staticmethod\n889:     def _flatten(expr, *outer_diagonal_indices):\n890:         inner_diagonal_indices = expr.diagonal_indices\n891:         all_inner = [j for i in inner_diagonal_indices for j in i]\n892:         all_inner.sort()\n893:         # TODO: add API for total rank and cumulative rank:\n894:         total_rank = _get_subrank(expr)\n895:         inner_rank = len(all_inner)\n896:         outer_rank = total_rank - inner_rank\n897:         shifts = [0 for i in range(outer_rank)]\n898:         counter = 0\n899:         pointer = 0\n900:         for i in range(outer_rank):\n901:             while pointer < inner_rank and counter >= all_inner[pointer]:\n902:                 counter += 1\n903:                 pointer += 1\n904:             shifts[i] += pointer\n905:             counter += 1\n906:         outer_diagonal_indices = tuple(tuple(shifts[j] + j for j in i) for i in outer_diagonal_indices)\n907:         diagonal_indices = inner_diagonal_indices + outer_diagonal_indices\n908:         return _array_diagonal(expr.expr, *diagonal_indices)\n909: ",
+  "note": "Need inspect _flatten implementation before patching.",
+  "tokens": 11663,
+  "seconds": 8.894422,
+  "rerun": 0,
+  "test": 0
+}
