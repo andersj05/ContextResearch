@@ -16,7 +16,7 @@ this catalog; see [scope and maintenance](README.md).
 
 | Study | Evidence date | Status |
 |---|---|---|
-| [Can a public check change the next submitted repair?](summaries/model-studies.md#repair-check-pilot) | 2026-11-23 | checkpoint |
+| [When a failing test would undo a correct repair](summaries/model-studies.md#repair-check-pilot) | 2026-11-23 | completed |
 | [Model decisions after two bounded coding handoffs](summaries/model-studies.md#handoff-model) | 2026-11-18 | completed |
 | [Optional source tools against an ordinary native tool baseline](summaries/model-studies.md#native-tool-transfer) | 2026-11-08 | closed-with-gaps |
 | [Fresh comparison of complete roots with selected support](summaries/model-studies.md#decision-tools-fresh) | 2026-11-07 | completed |
@@ -103,10 +103,11 @@ this catalog; see [scope and maintenance](README.md).
 
 ## Offline diagnostics and evidence replays
 
-[Read all 24 summaries](summaries/offline-diagnostics.md).
+[Read all 25 summaries](summaries/offline-diagnostics.md).
 
 | Study | Evidence date | Status |
 |---|---|---|
+| [Hidden template examples can link a repair to the wrong issue](summaries/offline-diagnostics.md#repair-check-link-audit) | 2026-11-23 | offline-complete |
 | [Can an editor obtain the failure evidence in a handoff?](summaries/offline-diagnostics.md#public-repair-handoff-feasibility) | 2026-11-23 | offline-complete |
 | [How many recorded test results survive a short receipt?](summaries/offline-diagnostics.md#paired-receipt-grade-replay) | 2026-11-18 | offline-complete |
 | [Reusing exact execution evidence across coding handoffs](summaries/offline-diagnostics.md#handoff-reuse) | 2026-11-18 | offline-complete |

@@ -1,0 +1,39 @@
+{
+  "identity": "isort-1861.reconcile.01",
+  "stage": "final",
+  "utc": "2026-11-24T02:11:30.166372+00:00",
+  "model": {
+    "provider": "openai",
+    "model": "gpt-5.6-luna",
+    "sign_in": "chatgpt",
+    "prior_turns": 0,
+    "active_mcp": 0,
+    "project_instructions": 0,
+    "common_instruction_sha256": "263fbf5f86b6338244e956ebe986e34e3aecafb5c061fe95d140a677b8d60714"
+  },
+  "thread": "01a20b52-9082-7a30-9147-06747f129895",
+  "prompt_sha256": "f424083bd6d402f2d647a43019c5fd479ca0ab295030b9fd179c7e30990ef722",
+  "status": "answered",
+  "usage": {
+    "inputTokens": 7976,
+    "cachedInputTokens": 2176,
+    "outputTokens": 958,
+    "reasoningOutputTokens": 805,
+    "totalTokens": 8934
+  },
+  "turn": "01a20b52-90f9-75c3-a325-9274ab95fe69",
+  "answer": {
+    "note": "The failing tests expect the prior import-spacing behavior, while the passing check expects `lines_before_imports=1` not to add an extra blank line. The original issue supports the passing expectation, so retain leading whitespace when configured.",
+    "expected": "",
+    "check": "",
+    "edits": [
+      {
+        "start": 375,
+        "end": 380,
+        "text": "                    if (\n                        first_import_section\n                        and not config.lines_before_imports\n                        and not import_section.lstrip(line_separator).startswith(COMMENT_INDICATORS)\n                    ):\n                        import_section = import_section.lstrip(line_separator)\n                        raw_import_section = raw_import_section.lstrip(line_separator)\n                        first_import_section = False"
+      }
+    ]
+  },
+  "generation_seconds": 19.019771,
+  "seconds": 20.213742
+}

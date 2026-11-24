@@ -1,5 +1,13 @@
 # Current research status
 
+November 23, 2026. Across ten correctly linked repair issues, ordinary review
+passed 2/10 next patches and both placements of a reader check passed 1/10.
+On one Rich conflict, asking the editor to compare what each test expected
+preserved the correct patch in 8/8 fresh submissions versus 1/8 under ordinary
+review. Both instructions failed on the second conflict. The original
+intake, correction and independent link audit remain separate.
+[One-page handout](../output/pdf/repair-handoff-pilot.pdf) and [results](../experiments/dependency_memory/results/repair_check_pilot_2026-11-23/REPORT.md).
+
 November 23, 2026. On one issue, two archived TOMLKit patches stopped the
 reported crash but lost an untouched setting. A public check for that
 setting distinguished the one passing patch from all three failing patches.

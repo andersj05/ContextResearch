@@ -1,0 +1,49 @@
+{
+  "identity": "arrow-1035.B",
+  "stage": "final",
+  "utc": "2026-11-24T02:12:51.653779+00:00",
+  "model": {
+    "provider": "openai",
+    "model": "gpt-5.6-luna",
+    "sign_in": "chatgpt",
+    "prior_turns": 0,
+    "active_mcp": 0,
+    "project_instructions": 0,
+    "common_instruction_sha256": "263fbf5f86b6338244e956ebe986e34e3aecafb5c061fe95d140a677b8d60714"
+  },
+  "thread": "01a20b53-ced8-7271-9c51-acd0166eb9bc",
+  "prompt_sha256": "0836e9661629678778f9347f816bbf692a2ece41e8bd2f38506502d1a622f242",
+  "status": "answered",
+  "usage": {
+    "inputTokens": 7022,
+    "cachedInputTokens": 2176,
+    "outputTokens": 318,
+    "reasoningOutputTokens": 154,
+    "totalTokens": 7340
+  },
+  "turn": "01a20b53-cf49-7e22-9623-02231ad538f7",
+  "answer": {
+    "note": "Support Decimal values as Unix timestamps in ArrowFactory.get(), converting them to float for datetime construction.",
+    "expected": "",
+    "check": "",
+    "edits": [
+      {
+        "start": 10,
+        "end": 10,
+        "text": "from decimal import Decimal\nfrom datetime import date, datetime"
+      },
+      {
+        "start": 55,
+        "end": 55,
+        "text": "             float,\n             Decimal,"
+      },
+      {
+        "start": 227,
+        "end": 231,
+        "text": "             elif not isinstance(arg, str) and (is_timestamp(arg) or isinstance(arg, Decimal)):\n                 if tz is None:\n                     # set to UTC by default\n                     tz = dateutil_tz.tzutc()\n                 return self.type.fromtimestamp(arg if is_timestamp(arg) else float(arg), tzinfo=tz)"
+      }
+    ]
+  },
+  "generation_seconds": 8.131871,
+  "seconds": 9.246836
+}

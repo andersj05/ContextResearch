@@ -10,17 +10,19 @@ production or native-compaction gains. Missing answers remain missing.
 
 ## repair-check-pilot
 
-**Can a public check change the next submitted repair?** — 2026-11-23 · checkpoint
+**When a failing test would undo a correct repair** — 2026-11-23 · completed
 
-Ten issues across four upstreams passed the base-fail and accepted-fix-pass control. Intake is sealed before the first model submission.
+Ordinary review passed 2/10 aligned repairs, versus 1/10 for either placement of a reader check. Explicitly comparing two conflicting expectations preserved a correct Rich patch 8/8 versus 1/8 and repaired an isort patch 0/8 in both conditions. All 98 calls have usage.
 
-**Limits:** Feasibility design with a supplied production filename and one shared first editor per issue.
+**Limits:** One wrong issue link was retained in the primary result and a replacement run separately. File localization was supplied. The repeated comparison selected two known issues and matched the keep-first baseline.
 
-Read first: [experiments/dependency_memory/repair_check_pilot/PROTOCOL.md](../dependency_memory/repair_check_pilot/PROTOCOL.md).
+Claims: [C94, C95](../../paper/claims.csv).
+
+Read first: [experiments/dependency_memory/results/repair_check_pilot_2026-11-23/REPORT.md](../dependency_memory/results/repair_check_pilot_2026-11-23/REPORT.md).
 
 Implementation: [experiments/dependency_memory/repair_check_pilot](../dependency_memory/repair_check_pilot).
 
-Protocol: [experiments/dependency_memory/repair_check_pilot/PROTOCOL.md](../dependency_memory/repair_check_pilot/PROTOCOL.md); [experiments/dependency_memory/repair_check_pilot/INTAKE_EXTENSION.md](../dependency_memory/repair_check_pilot/INTAKE_EXTENSION.md).
+Protocol: [experiments/dependency_memory/repair_check_pilot/PROTOCOL.md](../dependency_memory/repair_check_pilot/PROTOCOL.md); [experiments/dependency_memory/repair_check_pilot/INTAKE_EXTENSION.md](../dependency_memory/repair_check_pilot/INTAKE_EXTENSION.md); [experiments/dependency_memory/repair_check_pilot/GREEN_CHECK.md](../dependency_memory/repair_check_pilot/GREEN_CHECK.md); [experiments/dependency_memory/repair_check_pilot/CONFLICT_PROTOCOL.md](../dependency_memory/repair_check_pilot/CONFLICT_PROTOCOL.md).
 
 Saved results: [experiments/dependency_memory/results/repair_check_pilot_2026-11-23](../dependency_memory/results/repair_check_pilot_2026-11-23).
 

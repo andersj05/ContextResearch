@@ -1,0 +1,49 @@
+{
+  "identity": "arrow-1035.A",
+  "stage": "final",
+  "utc": "2026-11-24T02:12:51.571450+00:00",
+  "model": {
+    "provider": "openai",
+    "model": "gpt-5.6-luna",
+    "sign_in": "chatgpt",
+    "prior_turns": 0,
+    "active_mcp": 0,
+    "project_instructions": 0,
+    "common_instruction_sha256": "263fbf5f86b6338244e956ebe986e34e3aecafb5c061fe95d140a677b8d60714"
+  },
+  "thread": "01a20b53-ce72-7382-b4cb-0f04ff40930c",
+  "prompt_sha256": "03929a6ee6252e859f0efaba2235793e5fb2627af87598adc2f69f0b30ed6444",
+  "status": "answered",
+  "usage": {
+    "inputTokens": 7257,
+    "cachedInputTokens": 2176,
+    "outputTokens": 538,
+    "reasoningOutputTokens": 261,
+    "totalTokens": 7795
+  },
+  "turn": "01a20b53-cef6-7cc0-b561-2aebd0d64382",
+  "answer": {
+    "note": "Add Decimal support as a timestamp input and convert it to float before construction. The prior patch was syntactically invalid because the overload replacement left an extra closing bracket.",
+    "expected": "",
+    "check": "",
+    "edits": [
+      {
+        "start": 9,
+        "end": 13,
+        "text": "import calendar\nfrom datetime import date, datetime\nfrom datetime import tzinfo as dt_tzinfo\nfrom decimal import Decimal\nfrom time import struct_time\nfrom typing import Any, List, Optional, Tuple, Type, Union, overload"
+      },
+      {
+        "start": 49,
+        "end": 59,
+        "text": "        __obj: Union[\n            Arrow,\n            datetime,\n            date,\n            struct_time,\n            dt_tzinfo,\n            int,\n            float,\n            Decimal,\n            str,\n            Tuple[int, int, int],\n        ],"
+      },
+      {
+        "start": 226,
+        "end": 231,
+        "text": "            # try (int, float, Decimal) -> from timestamp @ tzinfo\n            elif isinstance(arg, Decimal) or (not isinstance(arg, str) and is_timestamp(arg)):\n                if tz is None:\n                    # set to UTC by default\n                    tz = dateutil_tz.tzutc()\n                return self.type.fromtimestamp(float(arg), tzinfo=tz)"
+      }
+    ]
+  },
+  "generation_seconds": 11.405757,
+  "seconds": 12.439237
+}

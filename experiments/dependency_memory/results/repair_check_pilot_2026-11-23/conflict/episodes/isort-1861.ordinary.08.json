@@ -1,0 +1,39 @@
+{
+  "identity": "isort-1861.ordinary.08",
+  "stage": "final",
+  "utc": "2026-11-24T02:12:57.920205+00:00",
+  "model": {
+    "provider": "openai",
+    "model": "gpt-5.6-luna",
+    "sign_in": "chatgpt",
+    "prior_turns": 0,
+    "active_mcp": 0,
+    "project_instructions": 0,
+    "common_instruction_sha256": "263fbf5f86b6338244e956ebe986e34e3aecafb5c061fe95d140a677b8d60714"
+  },
+  "thread": "01a20b53-e75b-7961-aa46-45c6ee118c69",
+  "prompt_sha256": "fcd7f33caec044948cb2305b34e5af01de58e1ac724f72f16af24d51b392adf7",
+  "status": "answered",
+  "usage": {
+    "inputTokens": 7968,
+    "cachedInputTokens": 2176,
+    "outputTokens": 614,
+    "reasoningOutputTokens": 459,
+    "totalTokens": 8582
+  },
+  "turn": "01a20b53-e7c3-77e2-bb07-048d82da07eb",
+  "answer": {
+    "note": "The applied fix passes the reported regression example, but its unconditional newline-only stripping causes 8 existing test failures. Restrict it to the configured `lines_before_imports` case and retain the prior behavior otherwise.",
+    "expected": "",
+    "check": "",
+    "edits": [
+      {
+        "start": 375,
+        "end": 379,
+        "text": "                    if first_import_section and not import_section.lstrip(\n                        line_separator\n                    ).startswith(COMMENT_INDICATORS):\n                        strip_leading = line_separator if config.lines_before_imports else None\n                        import_section = import_section.lstrip(strip_leading)\n                        raw_import_section = raw_import_section.lstrip(strip_leading)\n                        first_import_section = False"
+      }
+    ]
+  },
+  "generation_seconds": 12.979683,
+  "seconds": 13.86456
+}

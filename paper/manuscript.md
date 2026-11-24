@@ -1853,6 +1853,47 @@ Complementary delivery and priced side information provide the background
 supplied the specified companion in only 54/270 eligible authored requests.
 [C87, C89]
 
+### 8.34 When a failing public test would undo a correct repair
+
+We froze a file-level editing pilot on original GitHub issues. After the
+shared first patch, ordinary review had a work slot for analysis, an edit
+proposal or its own public check. Two matched alternatives paid a reader
+to discover a check and gave the next editor the actual result either in
+the log or highlighted. On the original ten admissions, each condition
+produced one passing next submission. A hidden pull-request template
+example had linked an Arrow issue to an unrelated repair. On the remaining
+nine each condition passed once. On a separately frozen chronological
+replacement only ordinary review passed. Across the ten aligned issues,
+six reader checks distinguished the original source from the accepted
+repair. Three exposed failures in an incorrect first patch. The final
+scores were 2/10, 1/10 and 1/10. All 44 first/final submissions from the
+original and replacement runs reproduced their independently graded case
+outcomes. [C94] [Detailed results](../experiments/dependency_memory/results/repair_check_pilot_2026-11-23/REPORT.md)
+
+A Rich patch passed the private upstream grade and a new behavioral
+check. A public test still required captured text in the console recording.
+The upstream repair changed that expectation. Each of the three second
+editors changed the patch and lost its passing grade [@rich2563issue;
+@rich3470fix]. We subsequently selected the two aligned original issues
+with a passing smoke, a failing public assertion and a passing reader
+check. The follow-up matched source and observations and changed the
+review instruction. On Rich the instruction to compare the two expected
+behaviors preserved the passing patch in 8/8 fresh submissions, versus
+1/8 under ordinary review. Both instructions scored 0/8 on the initially
+incorrect isort patch. Leaving the initial source untouched matched the
+comparison instruction on both cases. Rich motivated the trial. These are
+conditional observations on two cases. [C95] [Protocol](../experiments/dependency_memory/repair_check_pilot/CONFLICT_PROTOCOL.md)
+
+The mislinked Arrow case passed the source qualification while its grading
+tests addressed Korean spelling and its issue addressed midnight parsing.
+The reporter's operations already worked on both code pins. GitHub records
+a different PR closing the issue five years earlier [@arrow703issue;
+@arrow1181pr]. Removing HTML comments before matching explicit links,
+while retaining native issue links, removed 81 PR/issue pairs in a
+965-PR development pool and six in a later 154-PR pool from the same
+repositories. Every removed pair pointed to Arrow #703. None was removed
+in 281 PRs from four additional repositories. [C96] [Link audit](../experiments/dependency_memory/results/repair_check_pilot_2026-11-23/link-audit.json)
+
 ## 9. Limitations and open results
 
 The bit-model source values are independent; real tasks have semantic structure, correlated observations, and adaptive actions. The record diagnostics are constructed examples, not independent task samples. The recovery reference assumes reliable access, opaque record selection, a known routing distribution, and a public revision schedule. It excludes archive storage costs and does not optimize natural-language summaries. Source-only model inference has been evaluated only on one inspected classifier; the static control covers three inspected programs and one constructed family without universal certification; a broad, replicated native-compaction benchmark remains unperformed. The one-block exact optimum is a local exhaustive computational result; external review and novelty assessment of the mathematical results, exact finite optima and codes with useful finite convergence near the characterized curves, rate-distortion characterizations beyond the uniform four-bit source and stated two-class source-independent query priors, and the prevalence of the mechanism in real agents remain open. A novelty claim also requires deeper reductions to functional compression and causal coding [@kaspi2013; @functionalcoloring2010; @causalrefinement2019]. The [external review packet](../research/EXTERNAL_REVIEW_PACKET_2026-09-19.md) distinguishes asymptotic graph-coloring results and source-aware refinement encoders from this source-inaccessible updater; no theorem-transfer or priority conclusion is established.

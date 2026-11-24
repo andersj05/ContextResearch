@@ -1,5 +1,16 @@
 # Focused reading guide
 
+The public-check pilot uses four upstream records as primary evidence.
+The Rich reporter described duplicated captured prints and questioned
+whether they belonged in a recording. The accepted change revised a public
+assertion to exclude them. The Arrow reporter documented two midnight
+examples. Its GitHub closure predates the unrelated Korean spelling change
+whose hidden template mentioned the same issue. The original bodies,
+closure and pinned test files were reviewed on November 23, 2026. Keys
+are `rich2563issue`, `rich3470fix`, `arrow703issue` and `arrow1181pr`.
+[Rich issue](https://github.com/Textualize/rich/issues/2563), [Rich change](https://github.com/Textualize/rich/pull/3470),
+[Arrow issue](https://github.com/arrow-py/arrow/issues/703) and [Arrow change](https://github.com/arrow-py/arrow/pull/1181).
+
 For draft 0.5, Mündler, Müller, He and Vechev study issue-derived tests
 and filtering candidate patches. Sections 3.1, 3.3, 5.3 and 6 of the
 conference paper were reviewed on November 18, 2026. The handoff study

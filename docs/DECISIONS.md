@@ -2912,3 +2912,14 @@ next comparison separates the cost of discovering a public check from the
 benefit of highlighting the same evidence for a fresh editor. Keep ordinary
 logs and reruns as controls and use independently graded next submissions.
 [Development replay and proposed comparison](../research/REPAIR_HANDOFF_DIRECTION_2026-11-23.md)
+
+## November 23, 2026 — Test how editors resolve conflicting expectations
+
+The matched repair trial gave no quality advantage to highlighting a
+discovered check. Retain ordinary review and the zero-edit baseline. Focus
+the next study on newly recruited conflicts, with both initially correct
+and initially incorrect patches. Explicit comparison preserved a correct
+Rich patch and failed to repair the second case. For issue intake, remove
+HTML comments from fallback closing references and preserve native links.
+Keep the historical parser, its erroneous admission and the chronologically
+corrected run auditable. [Results and scope](../experiments/dependency_memory/results/repair_check_pilot_2026-11-23/REPORT.md).

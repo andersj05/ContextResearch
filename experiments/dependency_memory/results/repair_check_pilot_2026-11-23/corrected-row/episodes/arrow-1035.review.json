@@ -1,0 +1,49 @@
+{
+  "identity": "arrow-1035.review",
+  "stage": "review",
+  "utc": "2026-11-24T02:12:26.002444+00:00",
+  "model": {
+    "provider": "openai",
+    "model": "gpt-5.6-luna",
+    "sign_in": "chatgpt",
+    "prior_turns": 0,
+    "active_mcp": 0,
+    "project_instructions": 0,
+    "common_instruction_sha256": "263fbf5f86b6338244e956ebe986e34e3aecafb5c061fe95d140a677b8d60714"
+  },
+  "thread": "01a20b53-6a9d-73b3-a972-3b24378573a8",
+  "prompt_sha256": "5eb411b547309c1ab1b60fed2be6cc5eb39498cb1b17643cf94068d66fe50674",
+  "status": "answered",
+  "usage": {
+    "inputTokens": 6799,
+    "cachedInputTokens": 0,
+    "outputTokens": 589,
+    "reasoningOutputTokens": 272,
+    "totalTokens": 7388
+  },
+  "turn": "01a20b53-6b16-7541-900b-007fc7032cf6",
+  "answer": {
+    "note": "Add Decimal handling in ArrowFactory.get(), including its public overload and conversion to float for timestamp construction.",
+    "expected": "arrow.get(Decimal(\"1367992474.293378\")) returns the corresponding UTC Arrow timestamp.",
+    "check": "from decimal import Decimal\nimport arrow\n\nresult = arrow.get(Decimal(\"0\"))\nassert result.timestamp() == 0.0\n",
+    "edits": [
+      {
+        "start": 9,
+        "end": 13,
+        "text": "import calendar\nfrom datetime import date, datetime\nfrom datetime import tzinfo as dt_tzinfo\nfrom decimal import Decimal\nfrom time import struct_time\nfrom typing import Any, List, Optional, Tuple, Type, Union, overload"
+      },
+      {
+        "start": 49,
+        "end": 58,
+        "text": "        __obj: Union[\n            Arrow,\n            datetime,\n            date,\n            struct_time,\n            dt_tzinfo,\n            int,\n            float,\n            Decimal,\n            str,\n            Tuple[int, int, int],\n        ],"
+      },
+      {
+        "start": 226,
+        "end": 231,
+        "text": "            # try (int, float, Decimal) -> from timestamp @ tzinfo\n            elif isinstance(arg, Decimal) or (not isinstance(arg, str) and is_timestamp(arg)):\n                if tz is None:\n                    # set to UTC by default\n                    tz = dateutil_tz.tzutc()\n                return self.type.fromtimestamp(float(arg), tzinfo=tz)"
+      }
+    ]
+  },
+  "generation_seconds": 12.738531,
+  "seconds": 13.740498
+}

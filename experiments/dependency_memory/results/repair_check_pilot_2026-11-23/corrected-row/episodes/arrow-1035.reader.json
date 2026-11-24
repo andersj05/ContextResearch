@@ -1,0 +1,33 @@
+{
+  "identity": "arrow-1035.reader",
+  "stage": "review",
+  "utc": "2026-11-24T02:12:26.203293+00:00",
+  "model": {
+    "provider": "openai",
+    "model": "gpt-5.6-luna",
+    "sign_in": "chatgpt",
+    "prior_turns": 0,
+    "active_mcp": 0,
+    "project_instructions": 0,
+    "common_instruction_sha256": "263fbf5f86b6338244e956ebe986e34e3aecafb5c061fe95d140a677b8d60714"
+  },
+  "thread": "01a20b53-6b6d-76a2-bef8-597862fe1785",
+  "prompt_sha256": "abdd2a37c04cb989aaa37ed73505296390acdcc6274f3edceb55c760f4be9f03",
+  "status": "answered",
+  "usage": {
+    "inputTokens": 6806,
+    "cachedInputTokens": 2176,
+    "outputTokens": 207,
+    "reasoningOutputTokens": 120,
+    "totalTokens": 7013
+  },
+  "turn": "01a20b53-6bdf-73a3-bfe9-1189854fc489",
+  "answer": {
+    "note": "",
+    "expected": "`arrow.get(Decimal(\"0\"))` returns the Unix epoch in UTC.",
+    "check": "from decimal import Decimal\nimport arrow\n\nresult = arrow.get(Decimal(\"0\"))\nassert result.int_timestamp == 0\nassert result.tzinfo.utcoffset(result.datetime).total_seconds() == 0",
+    "edits": []
+  },
+  "generation_seconds": 5.618613,
+  "seconds": 6.822649
+}

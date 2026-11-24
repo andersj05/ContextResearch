@@ -22,6 +22,13 @@ Generated files are under ignored `build/paper/`. No external typesetting softwa
 
 ## Current draft and update discipline
 
+Living draft v0.54 adds [the public-check repair pilot](../experiments/dependency_memory/results/repair_check_pilot_2026-11-23/REPORT.md)
+in manuscript §8.34 and claims C94–C96. A conflict between an old public
+assertion and a new issue-derived check exposed a correct patch to an
+unnecessary rewrite. The follow-up measured preservation and repair on two
+fixed issues. The [one-page handout](../output/pdf/repair-handoff-pilot.pdf)
+shows both outcomes.
+
 Living draft v0.53 adds a [replay of a public TOMLKit issue](../research/REPAIR_HANDOFF_DIRECTION_2026-11-23.md)
 to manuscript §8.33 and claim C93. Two partial fixes made the crash disappear
 while silently dropping an untouched setting. The proposed study measures

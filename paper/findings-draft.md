@@ -1,6 +1,25 @@
 # Before an agent forgets: inspect, retain, or recover?
 
-Living findings draft v0.53 — November 23, 2026. The [manuscript](manuscript.md) gives the complete argument. The [claim register](claims.csv) links each substantive statement to its evidence.
+Living findings draft v0.54 — November 23, 2026. The [manuscript](manuscript.md) gives the complete argument. The [claim register](claims.csv) links each substantive statement to its evidence.
+
+## When a failing test would undo a correct repair
+
+Across ten correctly linked issues, ordinary review produced two passing
+next patches. Giving a separate reader one work slot to discover a public
+check produced one. Highlighting exactly that check also produced one.
+One original admission paired an issue with an unrelated PR through a
+hidden template example. The frozen ten, nine aligned original rows and
+separately run replacement all remain available. [Handoff study](../experiments/dependency_memory/results/repair_check_pilot_2026-11-23/REPORT.md)
+
+On Rich #2563, the public suite expected captured text to enter a recording.
+The new check and the accepted upstream change excluded that text. All
+three second editors changed a first patch that already passed independent
+grading. In a follow-up with the same evidence, ordinary review kept the
+passing repair in 1/8 fresh submissions. Asking the editor to compare the
+two expectations kept it in 8/8. On the other qualifying conflict, isort
+#1854, both instructions repaired 0/8. Keeping the initial patch matched
+the comparison instruction on both issues. Rich motivated the follow-up.
+[One-page brief](../output/pdf/repair-handoff-pilot.pdf) and [32 follow-up outcomes](../experiments/dependency_memory/results/repair_check_pilot_2026-11-23/conflict/summary.json).
 
 ## Two failing test IDs can survive every overflow
 

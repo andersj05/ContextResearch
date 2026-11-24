@@ -5,6 +5,24 @@
 Generated from [registry.csv](../registry.csv); original reports and frozen
 contracts remain authoritative. Summaries describe the dated study scope.
 
+## repair-check-link-audit
+
+**Hidden template examples can link a repair to the wrong issue** — 2026-11-23 · offline-complete
+
+Removing HTML comments before fallback text matching removed 81 pairs in 965 development PRs and six in a later 154-PR window. Each pointed to Arrow #703. No pairs were removed in 281 PRs from four additional projects.
+
+**Limits:** Discovered in the original pilot. The temporal window and additional repositories were frozen before retrieval. One upstream template accounts for every removed pair.
+
+Claims: [C96](../../paper/claims.csv).
+
+Read first: [experiments/dependency_memory/results/repair_check_pilot_2026-11-23/REPORT.md](../dependency_memory/results/repair_check_pilot_2026-11-23/REPORT.md).
+
+Implementation: [experiments/dependency_memory/repair_check_pilot/linkaudit.py](../dependency_memory/repair_check_pilot/linkaudit.py).
+
+Protocol: [experiments/dependency_memory/repair_check_pilot/LINK_AUDIT_PROTOCOL.md](../dependency_memory/repair_check_pilot/LINK_AUDIT_PROTOCOL.md).
+
+Saved results: [experiments/dependency_memory/results/repair_check_pilot_2026-11-23/link-audit.json](../dependency_memory/results/repair_check_pilot_2026-11-23/link-audit.json); [experiments/dependency_memory/results/repair_check_pilot_2026-11-23/case-evidence.json](../dependency_memory/results/repair_check_pilot_2026-11-23/case-evidence.json).
+
 ## public-repair-handoff-feasibility
 
 **Can an editor obtain the failure evidence in a handoff?** — 2026-11-23 · offline-complete

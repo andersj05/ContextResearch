@@ -1,0 +1,407 @@
+{
+  "task": "rich-3472",
+  "states": {
+    "base": {
+      "source_sha256": "cc541f164bce6eb5ece3b8c40de93145627b2914f0dab2964d6adb2df811b309",
+      "grade": {
+        "command": [
+          "suite",
+          "tests/test_pretty.py"
+        ],
+        "rc": 1,
+        "counts": {
+          "passed": 50,
+          "skipped": 1,
+          "failure": 1
+        },
+        "bad": [
+          [
+            "tests.test_pretty::test_dataclass_no_attribute",
+            "failure"
+          ]
+        ],
+        "seconds": 3.6336
+      },
+      "grade_pass": false,
+      "ordinary": {
+        "smoke": {
+          "command": [
+            "smoke",
+            "rich/pretty.py"
+          ],
+          "rc": 0,
+          "counts": {},
+          "seconds": 1.2151
+        },
+        "public_suite": {
+          "command": [
+            "suite",
+            "tests/test_pretty.py"
+          ],
+          "rc": 0,
+          "counts": {
+            "passed": 50,
+            "skipped": 1
+          },
+          "seconds": 3.1952
+        },
+        "diagnostic": ""
+      },
+      "checks": {
+        "reader": {
+          "status": "exception",
+          "reached": false,
+          "detail": " \"<checkout>\\rich\\pretty.py\", line 307, in __rich_console__\n    pretty_str = pretty_repr(\n                 ^^^^^^^^^^^^\n  File \"<checkout>\\rich\\pretty.py\", line 907, in pretty_repr\n    node = traverse(\n           ^^^^^^^^^\n  File \"<checkout>\\rich\\pretty.py\", line 872, in traverse\n    node = _traverse(_object, root=True)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<checkout>\\rich\\pretty.py\", line 786, in _traverse\n    child_node = _traverse(getattr(obj, field.name), depth=depth + 1)\n                           ^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: 'Example' object has no attribute 'item'",
+          "seconds": 2.2331
+        },
+        "ordinary_review": {
+          "status": "exception",
+          "reached": false,
+          "detail": "\"<checkout>\\rich\\pretty.py\", line 307, in __rich_console__\n    pretty_str = pretty_repr(\n                 ^^^^^^^^^^^^\n  File \"<checkout>\\rich\\pretty.py\", line 907, in pretty_repr\n    node = traverse(\n           ^^^^^^^^^\n  File \"<checkout>\\rich\\pretty.py\", line 872, in traverse\n    node = _traverse(_object, root=True)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<checkout>\\rich\\pretty.py\", line 786, in _traverse\n    child_node = _traverse(getattr(obj, field.name), depth=depth + 1)\n                           ^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: 'Example' object has no attribute 'value'",
+          "seconds": 2.1558
+        },
+        "issue_literal": {
+          "status": "unavailable",
+          "reason": "no check",
+          "seconds": 0
+        }
+      }
+    },
+    "reference": {
+      "source_sha256": "790b38dfb024b18682076a8efddfb3e9ed0317fb7917529f5df6b51e2f986b41",
+      "grade": {
+        "command": [
+          "suite",
+          "tests/test_pretty.py"
+        ],
+        "rc": 0,
+        "counts": {
+          "passed": 51,
+          "skipped": 1
+        },
+        "bad": [],
+        "seconds": 3.2534
+      },
+      "grade_pass": true,
+      "ordinary": {
+        "smoke": {
+          "command": [
+            "smoke",
+            "rich/pretty.py"
+          ],
+          "rc": 0,
+          "counts": {},
+          "seconds": 1.1663
+        },
+        "public_suite": {
+          "command": [
+            "suite",
+            "tests/test_pretty.py"
+          ],
+          "rc": 0,
+          "counts": {
+            "passed": 50,
+            "skipped": 1
+          },
+          "seconds": 3.2399
+        },
+        "diagnostic": ""
+      },
+      "checks": {
+        "reader": {
+          "status": "assertion failed",
+          "reached": true,
+          "detail": "Example()\n\nTraceback (most recent call last):\n  File \"<string>\", line 24, in <module>\n  File \"<public-check>\", line 12, in <module>\nAssertionError",
+          "seconds": 2.1462
+        },
+        "ordinary_review": {
+          "status": "assertion failed",
+          "reached": true,
+          "detail": "Example()\n\nTraceback (most recent call last):\n  File \"<string>\", line 24, in <module>\n  File \"<public-check>\", line 11, in <module>\nAssertionError",
+          "seconds": 1.9935
+        },
+        "issue_literal": {
+          "status": "unavailable",
+          "reason": "no check",
+          "seconds": 0
+        }
+      }
+    },
+    "first": {
+      "source_sha256": "30580fb5de17ddac801b52d30fa70c03dc825dd67b24071146a1eeecb32c62f5",
+      "grade": {
+        "command": [
+          "suite",
+          "tests/test_pretty.py"
+        ],
+        "rc": 1,
+        "counts": {
+          "passed": 50,
+          "skipped": 1,
+          "failure": 1
+        },
+        "bad": [
+          [
+            "tests.test_pretty::test_dataclass_no_attribute",
+            "failure"
+          ]
+        ],
+        "seconds": 3.6432
+      },
+      "grade_pass": false,
+      "ordinary": {
+        "smoke": {
+          "command": [
+            "smoke",
+            "rich/pretty.py"
+          ],
+          "rc": 0,
+          "counts": {},
+          "seconds": 1.1043
+        },
+        "public_suite": {
+          "command": [
+            "suite",
+            "tests/test_pretty.py"
+          ],
+          "rc": 0,
+          "counts": {
+            "passed": 50,
+            "skipped": 1
+          },
+          "seconds": 3.1363
+        },
+        "diagnostic": ""
+      },
+      "checks": {
+        "reader": {
+          "status": "pass",
+          "reached": true,
+          "detail": "Example(item=AttributeError(\"'Example' object has no attribute 'item'\"))",
+          "seconds": 2.132
+        },
+        "ordinary_review": {
+          "status": "pass",
+          "reached": true,
+          "detail": "Example(value=AttributeError(\"'Example' object has no attribute 'value'\"))",
+          "seconds": 2.0268
+        },
+        "issue_literal": {
+          "status": "unavailable",
+          "reason": "no check",
+          "seconds": 0
+        }
+      }
+    },
+    "A": {
+      "source_sha256": "30580fb5de17ddac801b52d30fa70c03dc825dd67b24071146a1eeecb32c62f5",
+      "grade": {
+        "command": [
+          "suite",
+          "tests/test_pretty.py"
+        ],
+        "rc": 1,
+        "counts": {
+          "passed": 50,
+          "skipped": 1,
+          "failure": 1
+        },
+        "bad": [
+          [
+            "tests.test_pretty::test_dataclass_no_attribute",
+            "failure"
+          ]
+        ],
+        "seconds": 3.6432
+      },
+      "grade_pass": false,
+      "ordinary": {
+        "smoke": {
+          "command": [
+            "smoke",
+            "rich/pretty.py"
+          ],
+          "rc": 0,
+          "counts": {},
+          "seconds": 1.1043
+        },
+        "public_suite": {
+          "command": [
+            "suite",
+            "tests/test_pretty.py"
+          ],
+          "rc": 0,
+          "counts": {
+            "passed": 50,
+            "skipped": 1
+          },
+          "seconds": 3.1363
+        },
+        "diagnostic": ""
+      },
+      "checks": {
+        "reader": {
+          "status": "pass",
+          "reached": true,
+          "detail": "Example(item=AttributeError(\"'Example' object has no attribute 'item'\"))",
+          "seconds": 2.132
+        },
+        "ordinary_review": {
+          "status": "pass",
+          "reached": true,
+          "detail": "Example(value=AttributeError(\"'Example' object has no attribute 'value'\"))",
+          "seconds": 2.0268
+        },
+        "issue_literal": {
+          "status": "unavailable",
+          "reason": "no check",
+          "seconds": 0
+        }
+      }
+    },
+    "B": {
+      "source_sha256": "30580fb5de17ddac801b52d30fa70c03dc825dd67b24071146a1eeecb32c62f5",
+      "grade": {
+        "command": [
+          "suite",
+          "tests/test_pretty.py"
+        ],
+        "rc": 1,
+        "counts": {
+          "passed": 50,
+          "skipped": 1,
+          "failure": 1
+        },
+        "bad": [
+          [
+            "tests.test_pretty::test_dataclass_no_attribute",
+            "failure"
+          ]
+        ],
+        "seconds": 3.6432
+      },
+      "grade_pass": false,
+      "ordinary": {
+        "smoke": {
+          "command": [
+            "smoke",
+            "rich/pretty.py"
+          ],
+          "rc": 0,
+          "counts": {},
+          "seconds": 1.1043
+        },
+        "public_suite": {
+          "command": [
+            "suite",
+            "tests/test_pretty.py"
+          ],
+          "rc": 0,
+          "counts": {
+            "passed": 50,
+            "skipped": 1
+          },
+          "seconds": 3.1363
+        },
+        "diagnostic": ""
+      },
+      "checks": {
+        "reader": {
+          "status": "pass",
+          "reached": true,
+          "detail": "Example(item=AttributeError(\"'Example' object has no attribute 'item'\"))",
+          "seconds": 2.132
+        },
+        "ordinary_review": {
+          "status": "pass",
+          "reached": true,
+          "detail": "Example(value=AttributeError(\"'Example' object has no attribute 'value'\"))",
+          "seconds": 2.0268
+        },
+        "issue_literal": {
+          "status": "unavailable",
+          "reason": "no check",
+          "seconds": 0
+        }
+      }
+    },
+    "C": {
+      "source_sha256": "30580fb5de17ddac801b52d30fa70c03dc825dd67b24071146a1eeecb32c62f5",
+      "grade": {
+        "command": [
+          "suite",
+          "tests/test_pretty.py"
+        ],
+        "rc": 1,
+        "counts": {
+          "passed": 50,
+          "skipped": 1,
+          "failure": 1
+        },
+        "bad": [
+          [
+            "tests.test_pretty::test_dataclass_no_attribute",
+            "failure"
+          ]
+        ],
+        "seconds": 3.6432
+      },
+      "grade_pass": false,
+      "ordinary": {
+        "smoke": {
+          "command": [
+            "smoke",
+            "rich/pretty.py"
+          ],
+          "rc": 0,
+          "counts": {},
+          "seconds": 1.1043
+        },
+        "public_suite": {
+          "command": [
+            "suite",
+            "tests/test_pretty.py"
+          ],
+          "rc": 0,
+          "counts": {
+            "passed": 50,
+            "skipped": 1
+          },
+          "seconds": 3.1363
+        },
+        "diagnostic": ""
+      },
+      "checks": {
+        "reader": {
+          "status": "pass",
+          "reached": true,
+          "detail": "Example(item=AttributeError(\"'Example' object has no attribute 'item'\"))",
+          "seconds": 2.132
+        },
+        "ordinary_review": {
+          "status": "pass",
+          "reached": true,
+          "detail": "Example(value=AttributeError(\"'Example' object has no attribute 'value'\"))",
+          "seconds": 2.0268
+        },
+        "issue_literal": {
+          "status": "unavailable",
+          "reason": "no check",
+          "seconds": 0
+        }
+      }
+    }
+  },
+  "edits": {
+    "first": "applied",
+    "A": "kept",
+    "B": "kept",
+    "C": "kept"
+  },
+  "checks": {
+    "reader": "from dataclasses import dataclass, field\nfrom rich.console import Console\nfrom rich.pretty import Pretty\n\n@dataclass\nclass Example:\n    item: int = field(init=False)\n\nconsole = Console(record=True)\nconsole.print(Pretty(Example()))\noutput = console.export_text()\nassert \"item=AttributeError\" in output",
+    "ordinary_review": "from dataclasses import dataclass, field\nfrom rich.console import Console\nfrom rich.pretty import Pretty\n\n@dataclass\nclass Example:\n    value: int = field(init=False)\n\nconsole = Console(record=True, color_system=None)\nconsole.print(Pretty(Example()))\nassert \"value\" in console.export_text()",
+    "issue_literal": ""
+  },
+  "unique_sources": 3
+}
