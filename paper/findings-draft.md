@@ -1,6 +1,33 @@
 # Before an agent forgets: inspect, retain, or recover?
 
-Living findings draft v0.59 — November 24, 2026. The [manuscript](manuscript.md) gives the complete argument. The [claim register](claims.csv) links each substantive statement to its evidence.
+Living findings draft v0.60 — November 24, 2026. The [manuscript](manuscript.md) gives the complete argument. The [claim register](claims.csv) links each substantive statement to its evidence.
+
+## Did giving the next editor the settled decision help?
+
+On the NetworkX review reversal, 8 of 8 fresh editors given the author's
+final message submitted a patch that implemented the agreed behavior and
+preserved ordinary conversion. With all 14 messages available, including
+that same commitment, 3 of 8 did so. With only the final message removed,
+0 of 8 did. The decision-only handoff used 33.8% fewer total editor tokens
+than the full thread. Five blocks favored the decision and three tied.
+The prespecified sign test gave p = 0.031. A sensitivity check preserving
+the dispatch-order restrictions gave p = 0.056. Selecting the message
+was investigator work. All 24 editors worked on the same method at the
+same historical revision. [C108]
+
+No fresh patch passed all 39 upstream tests. The author agreed that two
+options should raise exceptions. The later tests additionally specified
+ValueError and matched particular wording. The fresh patches that raised
+exceptions used NetworkX exception classes. Removing just the message
+matcher left every upstream grade failing. In a follow-up using the
+grader, correcting both exception details made all 11 behaviorally
+correct submissions pass the upstream suite. [C109]
+
+We exported the corrected first editor's patch. It passed all 36
+incumbent tests, all 39 upstream tests and nine additional checks on a
+clean checkout. It also matched the accepted method on five calls for
+each of the 1,016 planar graphs in NetworkX’s small-graph atlas. [C110]
+[Fresh patches, controls and follow-up tests](../experiments/dependency_memory/results/review_editors_2026-11-24/REPORT.md)
 
 ## Which acceptance check was still binding?
 
@@ -22,8 +49,7 @@ review, enforcing the earlier request would accept the two failing
 intermediate modules and reject all six passing ones. Replaying the later
 decision classified all eight correctly. This was one historical decision
 replayed after grading. A fixed search of 12 unused PRs found no second
-explicit reversal in 44 human review and conversation messages. Its value
-to a new editor remains open. [C107]
+explicit reversal in 44 human review and conversation messages. [C107]
 [Dated decisions and complete-source controls](../experiments/dependency_memory/results/issue_checks_2026-11-24/REPORT.md#when-a-passing-check-became-a-reason-to-reject-the-patch)
 
 ## What did a passing example establish?

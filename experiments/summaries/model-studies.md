@@ -8,6 +8,24 @@ contracts remain authoritative. Summaries describe the dated study scope.
 Reported costs and counts are study-specific. These studies do not establish
 production or native-compaction gains. Missing answers remain missing.
 
+## networkx-review-editors
+
+**Fresh editors at a NetworkX review decision** — 2026-11-24 · completed
+
+The final decision yielded eight behavioral passes in eight fresh editors, versus three with the full review and zero with the final message withheld. All 24 missed the upstream exception contract. A grader-informed type and message change recovered the 11 behavioral passes. The exported first patch matched the accepted method on all 1,016 planar atlas graphs.
+
+**Limits:** One previously selected public reversal, eight one-turn submissions per condition. Investigator selected the decision. Offline adaptations do not count as fresh successes.
+
+Claims: [C108, C109, C110](../../paper/claims.csv).
+
+Read first: [experiments/dependency_memory/results/review_editors_2026-11-24/REPORT.md](../dependency_memory/results/review_editors_2026-11-24/REPORT.md).
+
+Implementation: [experiments/dependency_memory/review_editors](../dependency_memory/review_editors).
+
+Protocol: [experiments/dependency_memory/review_editors/PROTOCOL.md](../dependency_memory/review_editors/PROTOCOL.md).
+
+Saved results: [experiments/dependency_memory/results/review_editors_2026-11-24](../dependency_memory/results/review_editors_2026-11-24).
+
 ## trace-repair
 
 **Tracing a failing example on fresh repair issues** — 2026-11-24 · closed-with-gaps
@@ -25,22 +43,6 @@ Implementation: [experiments/dependency_memory/trace_repair](../dependency_memor
 Protocol: [experiments/dependency_memory/trace_repair/PROTOCOL.md](../dependency_memory/trace_repair/PROTOCOL.md).
 
 Saved results: [experiments/dependency_memory/results/trace_repair_2026-11-24](../dependency_memory/results/trace_repair_2026-11-24).
-
-## networkx-review-editors
-
-**Fresh editors at a NetworkX review decision** — 2026-11-24 · checkpoint
-
-Frozen one-turn comparison at the last NetworkX revision before the December 7 author decision, with a withheld-message control.
-
-**Limits:** One previously examined PR. No fresh patch outcomes recorded at input freeze.
-
-Read first: [experiments/dependency_memory/review_editors/PROTOCOL.md](../dependency_memory/review_editors/PROTOCOL.md).
-
-Implementation: [experiments/dependency_memory/review_editors](../dependency_memory/review_editors).
-
-Protocol: [experiments/dependency_memory/review_editors/PROTOCOL.md](../dependency_memory/review_editors/PROTOCOL.md).
-
-Saved results: [experiments/dependency_memory/results/review_editors_2026-11-24](../dependency_memory/results/review_editors_2026-11-24).
 
 ## repair-check-pilot
 

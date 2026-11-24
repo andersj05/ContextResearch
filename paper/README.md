@@ -22,6 +22,11 @@ Generated files are under ignored `build/paper/`. No external typesetting softwa
 
 ## Current draft and update discipline
 
+Living draft v0.60 adds the fresh NetworkX editor experiment in
+manuscript §8.40 and claims C108–C110. It reports patch behavior,
+independent upstream acceptance and a corrected patch tested on every
+planar graph in the pinned atlas. [Experiment and patch](../experiments/dependency_memory/results/review_editors_2026-11-24/REPORT.md)
+
 Living draft v0.59 adds the historical issue-check comparison and the
 NetworkX review decision in manuscript §8.39 and claims C106–C107.
 Two public checks and 34 old tests agreed across passing and failing code.

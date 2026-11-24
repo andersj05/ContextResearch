@@ -2087,6 +2087,54 @@ The screen required two human messages about the same input and excluded
 PR descriptions and commit messages. [@networkx7750view; @networkx7750decision] [C107]
 [Protocols, full-source controls and repeated executions](../experiments/dependency_memory/results/issue_checks_2026-11-24/REPORT.md)
 
+### 8.40 Fresh editors at the NetworkX review decision
+
+We gave 24 fresh one-turn editors the same issue and incumbent
+PlanarEmbedding.to_undirected method. Eight received the author's final
+message, eight the complete 14-message thread available at that instant
+and eight the same thread with just that final message withheld. The
+source was the last revision before the decision. The first production
+commit implementing it and the accepted tests were unavailable to editors.
+Arm order was counterbalanced across eight scheduling blocks. Each editor
+used a new gpt-5.6-luna low-effort subscription thread. [@networkx7750decision]
+
+The public behavioral grade required explicit rejection of the three
+unsupported flag combinations, correct and independent default graph
+copies, ordinary directed-graph attribute preservation and all 36
+upstream cases outside the three disputed calls. Passes were 8/8 for
+the decision, 3/8 for the full thread and 0/8 with the final message
+withheld. Decision versus full had five discordant blocks favoring the
+decision and zero in the reverse direction (prespecified one-sided sign
+calculation, p = 0.03125). Full versus withheld had three versus zero
+(p = 0.125). A post-run sensitivity calculation held each dispatch slot's
+observed outcome fixed, conditioned on the third arm's positions and
+enumerated the allowable schedules. Its one-sided probabilities were
+4/72 and 4/24, respectively. Total editor tokens were 36,004, 54,377 and 51,903. These
+are repeated submissions on one previously identified reversal, with
+the message selected by the investigator. [C108]
+
+All 24 fresh patches failed the full 39-case upstream grade. The dated
+review asked for exceptions. The later suite required ValueError and a
+message pattern. Relaxing only that pattern left all 24 failing. One
+full-thread editor also broke graph construction while adding both
+guards. All 1,152 case verdicts across 24 distinct modules and controls
+agreed on a second run. A grader-informed offline intervention then
+changed only the class or message in existing exception guards.
+Correcting the class alone recovered one full upstream pass, the
+message alone recovered zero and correcting both recovered all eleven
+behaviorally passing submissions. [C109]
+
+The exported, adapted first submission also passed all 36 incumbent
+tests and all 48 final and diagnostic cases after Git applied the diff
+to a fresh checkout. A finite differential check covered the NetworkX
+atlas of graphs on up to seven nodes. Of its 1,253 graph IDs, 1,016
+were planar. Across those inputs, the patched and accepted methods
+agreed on the two copy calls and the exception class, flag and tested
+message pattern for the three rejected calls. This compares 5,080 calls
+on one generated embedding per graph and leaves other embeddings,
+larger inputs and full diagnostic text outside its scope. [@networkxAtlasAt7750] [C110]
+[Editor receipts, grading and limitations](../experiments/dependency_memory/results/review_editors_2026-11-24/REPORT.md)
+
 ## 9. Limitations and open results
 
 The bit-model source values are independent; real tasks have semantic structure, correlated observations, and adaptive actions. The record diagnostics are constructed examples, not independent task samples. The recovery reference assumes reliable access, opaque record selection, a known routing distribution, and a public revision schedule. It excludes archive storage costs and does not optimize natural-language summaries. Source-only model inference has been evaluated only on one inspected classifier; the static control covers three inspected programs and one constructed family without universal certification; a broad, replicated native-compaction benchmark remains unperformed. The one-block exact optimum is a local exhaustive computational result; external review and novelty assessment of the mathematical results, exact finite optima and codes with useful finite convergence near the characterized curves, rate-distortion characterizations beyond the uniform four-bit source and stated two-class source-independent query priors, and the prevalence of the mechanism in real agents remain open. A novelty claim also requires deeper reductions to functional compression and causal coding [@kaspi2013; @functionalcoloring2010; @causalrefinement2019]. The [external review packet](../research/EXTERNAL_REVIEW_PACKET_2026-09-19.md) distinguishes asymptotic graph-coloring results and source-aware refinement encoders from this source-inaccessible updater; no theorem-transfer or priority conclusion is established.

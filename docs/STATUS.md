@@ -1,5 +1,7 @@
 # Current research status
 
+November 24, 2026. Eight fresh editors given the settled NetworkX review decision passed the behavioral patch grade, compared with three of eight given the full thread and zero of eight with the final message withheld. The decision handoff used 33.8% fewer total editor tokens than the full thread. No fresh patch passed all 39 upstream cases. The later suite required an exception class and wording absent from the review. [Experiment and follow-up](../experiments/dependency_memory/results/review_editors_2026-11-24/REPORT.md)
+
 November 24, 2026. Added checks written from seven issue reports caught
 neither failing historical revision among twelve tested. Both failures
 passed the same 34 old tests as accepted code. On the full NetworkX PR,

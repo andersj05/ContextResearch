@@ -2968,3 +2968,7 @@ exposed a real superclass regression. A later decision reversed an earlier
 interface request. Compare explicit decision updates with a chronological
 review log and rereading on fresh PRs before claiming an editor benefit.
 [Evidence](../experiments/dependency_memory/results/issue_checks_2026-11-24/REPORT.md)
+
+## November 24, 2026 — Give editors the settled review decision in this NetworkX case
+
+When handing off this conversion method, include the author's dated decision about both unsupported options. Eight of eight decision-only editors implemented the behavior while preserving conversion. Three of eight full-thread editors did so. Preserve independent regression tests and document the exception class and diagnostic wording when those details are part of acceptance. Selecting the relevant message was investigator work on one known reversal. [Evidence](../experiments/dependency_memory/results/review_editors_2026-11-24/REPORT.md)

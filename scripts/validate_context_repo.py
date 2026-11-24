@@ -1210,6 +1210,23 @@ def main() -> int:
     except (ValueError, OSError, KeyError, TypeError) as exc:
         errors.append(f"Issue-derived acceptance check validation failed: {exc}")
 
+    from experiments.dependency_memory.review_editors.analysis import verify as verify_review_editors
+    from experiments.dependency_memory.review_editors.compatibility import verify as verify_exception_details
+    from experiments.dependency_memory.review_editors.candidate import verify as verify_export
+    from experiments.dependency_memory.review_editors.atlas import verify as verify_atlas
+    from experiments.dependency_memory.issue_checks.replay import load_record as read_grade
+    try:
+        editor_study = verify_review_editors()
+        counts["networkx_review_editor_submissions"] = editor_study["assigned"]
+        counts["networkx_review_editor_matching_case_replays"] = editor_study["matching_replay_case_verdicts"]
+        counts["networkx_offline_exception_interventions"] = verify_exception_details()
+        counts["networkx_exported_patch"] = verify_export(read_grade(
+            ROOT / "experiments/dependency_memory/results/review_editors_2026-11-24/export-check.json.gz"))
+        counts["networkx_exported_patch_atlas"] = verify_atlas(read_grade(
+            ROOT / "experiments/dependency_memory/results/review_editors_2026-11-24/atlas.json.gz"))
+    except (ValueError, OSError, KeyError, TypeError) as exc:
+        errors.append(f"NetworkX review editor validation failed: {exc}")
+
     print(json.dumps({"status": "FAIL" if errors else "PASS", "checks": counts, "errors": errors}, indent=2))
     return bool(errors)
 

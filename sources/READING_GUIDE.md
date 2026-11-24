@@ -1,5 +1,11 @@
 # Focused reading guide
 
+On November 24, 2026 we read the graph atlas loader at the NetworkX
+pre-decision commit and used its bundled edge-list file. It yields
+1,253 indexed graphs on up to seven nodes. The exported-patch
+comparison records one verdict per ID and the excluded nonplanar inputs.
+[Pinned loader](https://github.com/networkx/networkx/blob/fee3140b7dada53e0aeef5bf48b1eb7538d4a5ad/networkx/generators/atlas.py) · [Differential check](../experiments/dependency_memory/results/review_editors_2026-11-24/atlas.json.gz)
+
 The December 2024 NetworkX PR 7750 discussion was read on November 24, 2026.
 The December 1 comment limits the attribute change to planar embeddings.
 The December 4 review and the author's December 7 response give successive

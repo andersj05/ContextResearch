@@ -1,0 +1,94 @@
+--- a/networkx/algorithms/planarity.py
++++ b/networkx/algorithms/planarity.py
+@@ -1404,60 +1404,47 @@
+ 
+     def to_undirected(self, reciprocal=False, as_view=False):
+         """
+-        Returns an undirected representation of the planar embedding for directed graphs.
+-
+-        This method extends the functionality of `DiGraph.to_undirected()` by ensuring that
+-        the `"cw"` and `"ccw"` attributes of the half-edges are excluded from the edge data
+-        in the resulting undirected graph. This is specific to the requirements of planar embeddings.
++        Returns an undirected representation of the planar embedding.
++
++        The ``"cw"`` and ``"ccw"`` attributes of the half-edges are excluded
++        from the edge data in the resulting undirected graph.
+ 
+         Parameters
+         ----------
+-        reciprocal : bool (optional)
+-          If True only keep edges that appear in both directions in the original digraph.
+-        as_view : bool (optional, default=False)
+-            If True, return an undirected view of the original directed graph.
+-            This does not create a new graph but provides a view into the original graph.
++        reciprocal : bool
++            This option is not supported for planar embeddings.
++        as_view : bool, default=False
++            This option is not supported because the half-edge attributes cannot
++            be removed from a view.
+ 
+         Returns
+         -------
+         G : Graph
+-            An undirected graph with the same name and nodes as the original directed graph.
+-            Edges are included with their data, except for the `"cw"` and `"ccw"` attributes,
+-            which are omitted.
+-
+-        See Also
+-        --------
+-        DiGraph.to_undirected
+-
+-        Notes
+-        -----
+-        - If edges exist in both directions (u, v) and (v, u) in the original graph,
+-          attributes for the resulting undirected edge will be combined, excluding `"cw"`
+-          and `"ccw"`.
+-        - This method creates a "deepcopy" of the node, edge, and graph attributes, ensuring
+-          the resulting graph is independent of the original.
+-        - Subclass-specific data structures used in the original graph may not transfer
+-          to the undirected graph.
+-        """
++            An undirected graph with the same name and nodes as the original
++            directed graph. Edges are included with their data, except for the
++            ``"cw"`` and ``"ccw"`` attributes.
++
++        Raises
++        ------
++        ValueError
++            If ``reciprocal`` or ``as_view`` is True.
++        """
++        if reciprocal:
++            raise ValueError(
++                "reciprocal=True is not supported for PlanarEmbedding."
++            )
++        if as_view:
++            raise ValueError(
++                "as_view=True is not supported for PlanarEmbedding."
++            )
+ 
+         graph_class = self.to_undirected_class()
+-        if as_view is True:
+-            return nx.graphviews.generic_graph_view(self, graph_class)
+-        # deepcopy when not a view
+         G = graph_class()
+         G.graph.update(deepcopy(self.graph))
+         G.add_nodes_from((n, deepcopy(d)) for n, d in self._node.items())
+-        if reciprocal is True:
+-            G.add_edges_from(
+-                (u, v, {k: deepcopy(v) for k, v in d.items() if k not in {"cw", "ccw"}})
+-                for u, nbrs in self._adj.items()
+-                for v, d in nbrs.items()
+-                if v in self._pred[u]
+-            )
+-        else:
+-            G.add_edges_from(
+-                (u, v, {k: deepcopy(v) for k, v in d.items() if k not in {"cw", "ccw"}})
+-                for u, nbrs in self._adj.items()
+-                for v, d in nbrs.items()
+-            )
++        G.add_edges_from(
++            (u, v, {k: deepcopy(value) for k, value in d.items() if k not in {"cw", "ccw"}})
++            for u, nbrs in self._adj.items()
++            for v, d in nbrs.items()
++        )
+         return G
