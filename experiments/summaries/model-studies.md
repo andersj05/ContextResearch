@@ -8,6 +8,22 @@ contracts remain authoritative. Summaries describe the dated study scope.
 Reported costs and counts are study-specific. These studies do not establish
 production or native-compaction gains. Missing answers remain missing.
 
+## trace-repair
+
+**Tracing a failing example on fresh repair issues** — 2026-11-24 · checkpoint
+
+Two counterbalanced editors received a failing public example and the same search, read, edit and test budget. A Git freeze preceded fresh issue intake.
+
+**Limits:** Historical public Python issues with a reproducible failure, one editor model and one draw per arm. Provider training exposure is unknown.
+
+Read first: [experiments/dependency_memory/trace_repair/PROTOCOL.md](../dependency_memory/trace_repair/PROTOCOL.md).
+
+Implementation: [experiments/dependency_memory/trace_repair](../dependency_memory/trace_repair).
+
+Protocol: [experiments/dependency_memory/trace_repair/PROTOCOL.md](../dependency_memory/trace_repair/PROTOCOL.md).
+
+Saved results: [experiments/dependency_memory/results/trace_repair_2026-11-24](../dependency_memory/results/trace_repair_2026-11-24).
+
 ## repair-check-pilot
 
 **When a failing test would undo a correct repair** — 2026-11-23 · completed
