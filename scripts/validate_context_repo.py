@@ -1202,6 +1202,14 @@ def main() -> int:
     except (ValueError, OSError, KeyError, TypeError) as exc:
         errors.append(f"Live trace repair validation failed: {exc}")
 
+    from experiments.dependency_memory.issue_checks.analysis import verify as verify_issue_checks
+    try:
+        check_study = verify_issue_checks()
+        counts["issue_checks_historical"] = check_study["summary"]["primary_historical"]["totals"]
+        counts["issue_checks_indistinguishable_failures"] = len(check_study["handoff"]["matching_but_failing_upstream"])
+    except (ValueError, OSError, KeyError, TypeError) as exc:
+        errors.append(f"Issue-derived acceptance check validation failed: {exc}")
+
     print(json.dumps({"status": "FAIL" if errors else "PASS", "checks": counts, "errors": errors}, indent=2))
     return bool(errors)
 

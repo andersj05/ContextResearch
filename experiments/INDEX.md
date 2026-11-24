@@ -106,10 +106,11 @@ this catalog; see [scope and maintenance](README.md).
 
 ## Offline diagnostics and evidence replays
 
-[Read all 28 summaries](summaries/offline-diagnostics.md).
+[Read all 29 summaries](summaries/offline-diagnostics.md).
 
 | Study | Evidence date | Status |
 |---|---|---|
+| [Which repair checks survived code review?](summaries/offline-diagnostics.md#issue-checks) | 2026-11-24 | offline-complete |
 | [Which repairs could a better handoff have saved?](summaries/offline-diagnostics.md#patch-selection-replay) | 2026-11-24 | offline-complete |
 | [What a skipped regression actually verified](summaries/offline-diagnostics.md#test-configuration-recovery) | 2026-11-24 | offline-complete |
 | [When do test verdicts change together?](summaries/offline-diagnostics.md#late-reference-grade-replay) | 2026-11-23 | offline-complete |

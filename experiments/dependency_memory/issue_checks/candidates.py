@@ -28,6 +28,17 @@ def apply_edits(base, selected):
     return b"".join([*output, *lines[at:]])
 
 
+def historical_modules(base, history):
+    versions = {}
+    for entry in history["versions"]:
+        if entry.get("disposition") == "admitted":
+            data = apply_edits(base, entry["edits"])
+            if sha(data) != entry["sha256"]:
+                raise ValueError("Intermediate module mismatch: " + entry["commit"])
+            versions[entry["commit"]] = data
+    return versions
+
+
 def partials(base, head, cap=12):
     changes = edits(base, head)
     if apply_edits(base, changes) != head:

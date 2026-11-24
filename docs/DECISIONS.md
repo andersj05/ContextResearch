@@ -2958,3 +2958,13 @@ matched the reader's best scored routing on ordinary revisions. The same
 count missed two distinct wrong revisions of the motivating Rich issue.
 The next empirical question is whether an editor can turn an observable
 failure into a new passing patch on fresh issues. [Decision and evidence](../experiments/dependency_memory/results/patch_selection_2026-11-24/REPORT.md)
+
+## November 24, 2026 — Bind behavioral checks to the revision and review decision
+
+Use complete historical sources when an earlier repair may have changed a
+different class. Record the review decision that makes a check current and
+which prior expectation it supersedes. In the NetworkX replay one reviewer
+exposed a real superclass regression. A later decision reversed an earlier
+interface request. Compare explicit decision updates with a chronological
+review log and rereading on fresh PRs before claiming an editor benefit.
+[Evidence](../experiments/dependency_memory/results/issue_checks_2026-11-24/REPORT.md)

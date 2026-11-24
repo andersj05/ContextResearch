@@ -15,7 +15,7 @@ from ..trace_repair.frame import OUT as TRACE
 from ..trace_repair.runtime import PYTHON, replace, run
 from ..trace_repair.score import import_patch
 from ..trace_repair.sources import archive, members
-from .candidates import apply_edits, partials
+from .candidates import historical_modules, partials
 from .fetch import RESULT
 
 PACKAGE = Path(__file__).resolve().parent
@@ -40,6 +40,26 @@ def store_record(path, data):
         out.write(gzip.compress(encoded, mtime=0))
 
 
+def extract_checkout(packed, entries, root):
+    for rel, entry in entries.items():
+        parts = PurePosixPath(rel).parts
+        if any(re.search(r'[<>:"|?*]', p) or p.endswith((".", " ")) for p in parts):
+            continue  # Same Windows path convention as the original trace study.
+        target = root / rel
+        if not target.resolve().is_relative_to(root.resolve()):
+            raise ValueError("Archive path escaped checkout")
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(packed.read(entry))
+
+
+def install_assets(root, assets):
+    for rel, data in assets.items():
+        if data is None:
+            (root / rel).unlink(missing_ok=True)
+        else:
+            replace(root / rel, data)
+
+
 def source_material(task, pins, root):
     """Rebuild the base from its archive and retain only accepted test assets and module in memory."""
     assets = {}
@@ -54,15 +74,7 @@ def source_material(task, pins, root):
                 head = packed.read(entries[task["file"]])
                 assets = {p: packed.read(entries[p]) if p in entries else None for p in task["assets"]}
                 continue
-            for rel, entry in entries.items():
-                parts = PurePosixPath(rel).parts
-                if any(re.search(r'[<>:"|?*]', p) or p.endswith((".", " ")) for p in parts):
-                    continue  # Same Windows path convention as the original trace study.
-                target = root / rel
-                if not target.resolve().is_relative_to(root.resolve()):
-                    raise ValueError("Archive path escaped checkout")
-                target.parent.mkdir(parents=True, exist_ok=True)
-                target.write_bytes(packed.read(entry))
+            extract_checkout(packed, entries, root)
     base = (root / task["file"]).read_bytes()
     if sha(base) != pins["base"]["source_sha256"] or sha(head) != pins["head"]["source_sha256"]:
         raise ValueError("Endpoint module mismatch")
@@ -87,12 +99,7 @@ def inputs(task, root, history, base, head):
         import_patch(root, patch)
         versions["submitted"] = (root / task["file"]).read_bytes()
         replace(root / task["file"], base)
-    for entry in history["versions"]:
-        if entry.get("disposition") == "admitted":
-            data = apply_edits(base, entry["edits"])
-            if sha(data) != entry["sha256"]:
-                raise ValueError("Historical candidate mismatch")
-            versions[entry["commit"]] = data
+    versions.update(historical_modules(base, history))
     generated, partial = partials(base, head)
     versions.update(partial)
     return versions, generated
@@ -136,11 +143,7 @@ def one(task, history, pins, destination, repeat):
                 "second": example_run(task, root, extra),
                 "old_suite": suite_run(task, root, task["tests"]),
             }
-        for rel, data in assets.items():
-            if data is None:
-                (root / rel).unlink(missing_ok=True)
-            else:
-                replace(root / rel, data)
+        install_assets(root, assets)
         for digest, data in unique.items():
             replace(root / task["file"], data)
             runs[digest]["upstream"] = suite_run(task, root, q["scope"])

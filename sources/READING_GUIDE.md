@@ -1,5 +1,16 @@
 # Focused reading guide
 
+The December 2024 NetworkX PR 7750 discussion was read on November 24, 2026.
+The December 1 comment limits the attribute change to planar embeddings.
+The December 4 review and the author's December 7 response give successive
+expectations for the same optional argument. The [local study](../experiments/dependency_memory/results/issue_checks_2026-11-24/REPORT.md)
+executes both readings and distinguishes a commit-linked review from a
+conversation dated between commits. [Scope comment](https://github.com/networkx/networkx/pull/7750#issuecomment-2509756625) · [View request](https://github.com/networkx/networkx/pull/7750#pullrequestreview-2479991421) · [Author decision](https://github.com/networkx/networkx/pull/7750#issuecomment-2525006679)
+
+The separate [12-PR recruitment record](../experiments/dependency_memory/results/issue_checks_2026-11-24/transfer-screen.json)
+lists the reviewed conversation and inline message URLs, text hashes,
+dates, and the nearest competing interpretation for each PR.
+
 For the [two-bit comparison](../research/TWO_BIT_TEST_HANDOFFS_2026-11-24.md),
 Beaudou, Naserasr and Tardif's Lemma 2.1 and the extension argument in
 Section 2 give the classical graph-theoretic basis of the child-width

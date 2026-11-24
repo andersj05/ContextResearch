@@ -5,6 +5,24 @@
 Generated from [registry.csv](../registry.csv); original reports and frozen
 contracts remain authoritative. Summaries describe the dated study scope.
 
+## issue-checks
+
+**Which repair checks survived code review?** — 2026-11-24 · offline-complete
+
+Checks written from seven issues caught neither failing historical module out of twelve. Complete NetworkX revisions exposed a superclass regression. An author decision superseded a live-view request and its replay classified six passing and two failing intermediate modules correctly.
+
+**Limits:** Two historical errors on one issue. A separate screen of 12 unused PRs found no second explicit reversal. The decision replay is post-grade and editor benefit remains open.
+
+Claims: [C106, C107](../../paper/claims.csv).
+
+Read first: [experiments/dependency_memory/results/issue_checks_2026-11-24/REPORT.md](../dependency_memory/results/issue_checks_2026-11-24/REPORT.md).
+
+Implementation: [experiments/dependency_memory/issue_checks](../dependency_memory/issue_checks).
+
+Protocol: [experiments/dependency_memory/issue_checks/PROTOCOL.md](../dependency_memory/issue_checks/PROTOCOL.md); [experiments/dependency_memory/issue_checks/HANDOFF.md](../dependency_memory/issue_checks/HANDOFF.md); [experiments/dependency_memory/issue_checks/REVIEW.md](../dependency_memory/issue_checks/REVIEW.md); [experiments/dependency_memory/issue_checks/REVIEW_CHECKS.md](../dependency_memory/issue_checks/REVIEW_CHECKS.md); [experiments/dependency_memory/issue_checks/DECISION_REPLAY.md](../dependency_memory/issue_checks/DECISION_REPLAY.md); [experiments/dependency_memory/issue_checks/TRANSFER_SCREEN.md](../dependency_memory/issue_checks/TRANSFER_SCREEN.md).
+
+Saved results: [experiments/dependency_memory/results/issue_checks_2026-11-24](../dependency_memory/results/issue_checks_2026-11-24).
+
 ## patch-selection-replay
 
 **Which repairs could a better handoff have saved?** — 2026-11-24 · offline-complete

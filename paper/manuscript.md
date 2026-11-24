@@ -2047,6 +2047,46 @@ bit. The calculation concerns the two saved programs and a known check.
 Discovering a discriminating check for a new patch remains open. [C105]
 [Frozen study, paired grades and six follow-up executions](../experiments/dependency_memory/results/trace_repair_2026-11-24/REPORT.md)
 
+### 8.39 What a later review decision adds to the handoff
+
+For seven of the preceding issues we froze a second issue-derived assertion
+before retrieving intermediate PR modules or constructing partial fixes.
+We reserved the two motivating examples for calibration. Twelve distinct
+intermediate modules from five of the seven issues all passed the original
+and added checks. Ten passed the independent upstream scope. The two
+failures came from one NetworkX issue and matched the accepted module on
+all 34 named statuses in the old test file. There were no added catches
+or falsely rejected passing modules. In a separate frame of twenty
+constructed variants, three passed the example and failed upstream. The
+added check caught one using a second simplification explicitly requested
+by the SymPy reporter. The old suites caught the other two. [C106]
+
+The longest PR provided a timed change in requirements. A December 1
+NetworkX reviewer observed that removing rotation data from a planar
+embedding should preserve same-named attributes on an ordinary directed
+graph. On the complete early revision, restoring only the parent's
+`digraph.py` made the ordinary-graph check pass again and the reporter's
+planar example fail again. This revision had no changes to the module
+ultimately changed at merge, so a transplant of that module could not
+reproduce the regression. [@networkx7750scope]
+
+A December 4 reviewer favored supporting `as_view=True`. The author agreed
+on December 7 to reject it. At the review's anchored commit the returned
+view reflected a subsequent graph mutation. Accepted code raised a
+ValueError. Holding the eight intermediate modules fixed and asking for a
+decision against the final upstream scope, the early assertion accepted
+the two failing modules and rejected the six passing modules. Requiring
+both dated assertions rejected every module. A later-decision assertion
+accepted the six passing modules and rejected both failures. That last
+assertion was operationalized after inspection of the accepted behavior.
+Rereading the public decision can recover the same information. This
+within-PR replay gives no estimate of editor benefit or cost advantage.
+A separate screen of 12 previously unused PRs in the three repositories
+found no second explicit reversal across 44 eligible pre-merge messages.
+The screen required two human messages about the same input and excluded
+PR descriptions and commit messages. [@networkx7750view; @networkx7750decision] [C107]
+[Protocols, full-source controls and repeated executions](../experiments/dependency_memory/results/issue_checks_2026-11-24/REPORT.md)
+
 ## 9. Limitations and open results
 
 The bit-model source values are independent; real tasks have semantic structure, correlated observations, and adaptive actions. The record diagnostics are constructed examples, not independent task samples. The recovery reference assumes reliable access, opaque record selection, a known routing distribution, and a public revision schedule. It excludes archive storage costs and does not optimize natural-language summaries. Source-only model inference has been evaluated only on one inspected classifier; the static control covers three inspected programs and one constructed family without universal certification; a broad, replicated native-compaction benchmark remains unperformed. The one-block exact optimum is a local exhaustive computational result; external review and novelty assessment of the mathematical results, exact finite optima and codes with useful finite convergence near the characterized curves, rate-distortion characterizations beyond the uniform four-bit source and stated two-class source-independent query priors, and the prevalence of the mechanism in real agents remain open. A novelty claim also requires deeper reductions to functional compression and causal coding [@kaspi2013; @functionalcoloring2010; @causalrefinement2019]. The [external review packet](../research/EXTERNAL_REVIEW_PACKET_2026-09-19.md) distinguishes asymptotic graph-coloring results and source-aware refinement encoders from this source-inaccessible updater; no theorem-transfer or priority conclusion is established.

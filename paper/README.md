@@ -22,6 +22,13 @@ Generated files are under ignored `build/paper/`. No external typesetting softwa
 
 ## Current draft and update discipline
 
+Living draft v0.59 adds the historical issue-check comparison and the
+NetworkX review decision in manuscript §8.39 and claims C106–C107.
+Two public checks and 34 old tests agreed across passing and failing code.
+The complete-source replay establishes when a superclass edit mattered
+and when one reviewer expectation was superseded.
+[Results and reproduction](../experiments/dependency_memory/results/issue_checks_2026-11-24/REPORT.md)
+
 Living draft v0.57 adds the keep-or-revise comparison to manuscript §8.34
 and claim C104. A perfect choice among four saved submissions per issue
 could pass only three of ten. [Selection and cost replay](../experiments/dependency_memory/results/patch_selection_2026-11-24/REPORT.md)

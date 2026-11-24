@@ -1,6 +1,30 @@
 # Before an agent forgets: inspect, retain, or recover?
 
-Living findings draft v0.58 — November 24, 2026. The [manuscript](manuscript.md) gives the complete argument. The [claim register](claims.csv) links each substantive statement to its evidence.
+Living findings draft v0.59 — November 24, 2026. The [manuscript](manuscript.md) gives the complete argument. The [claim register](claims.csv) links each substantive statement to its evidence.
+
+## Which acceptance check was still binding?
+
+We wrote a second check from each of seven issue reports before retrieving
+intermediate pull-request revisions. All twelve historical module versions
+passed both public checks. Two failed independent grading. Both belonged to
+one NetworkX PR and matched the accepted code on every one of the old test
+file's 34 verdicts. The added check did catch one constructed SymPy partial
+fix by testing a second expectation the reporter explicitly gave. [C106]
+[Seven-issue comparison](../experiments/dependency_memory/results/issue_checks_2026-11-24/REPORT.md)
+
+The NetworkX discussion supplied information the original report lacked.
+On the complete early commit, fixing the planar example also removed
+caller-owned attributes from ordinary directed graphs. Restoring one
+superclass file reversed both effects. A different review request changed
+over time. On December 4 a reviewer wanted a live graph view. On December
+7 the author agreed the same call should raise an exception. At final
+review, enforcing the earlier request would accept the two failing
+intermediate modules and reject all six passing ones. Replaying the later
+decision classified all eight correctly. This was one historical decision
+replayed after grading. A fixed search of 12 unused PRs found no second
+explicit reversal in 44 human review and conversation messages. Its value
+to a new editor remains open. [C107]
+[Dated decisions and complete-source controls](../experiments/dependency_memory/results/issue_checks_2026-11-24/REPORT.md#when-a-passing-check-became-a-reason-to-reject-the-patch)
 
 ## What did a passing example establish?
 
