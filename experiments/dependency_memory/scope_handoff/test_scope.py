@@ -1,7 +1,7 @@
 from itertools import product
 import unittest
 
-from . import finite, literal, model
+from . import finite, literal, model, timing
 from .blocks import BlockCode
 
 
@@ -62,3 +62,8 @@ class ScopeHandoffTests(unittest.TestCase):
                 found, remaining = literal.decode(n, remaining)
                 self.assertEqual(found, expected)
             self.assertEqual(remaining, "")
+
+    def test_one_child_bit_can_be_impossible_even_with_unlimited_parent_bits(self):
+        self.assertIsNone(timing.parent_width({0: 0, 1: 1, 2: 1, 3: 1}))
+        self.assertEqual(timing.parent_width({0: 0, 1: 1, 2: 2, 3: 3}), 2)
+        self.assertEqual(timing.parent_width({0: 0, 3: 1, 12: 2, 15: 3}), 2)

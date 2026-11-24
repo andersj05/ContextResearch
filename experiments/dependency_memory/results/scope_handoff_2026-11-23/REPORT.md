@@ -5,7 +5,7 @@ affected group with **4, 178, 881, or 1,215 bits**, depending on what was
 guaranteed to change. Each figure is an exact worst-case optimum for the
 same 1,215-test dictionary and the same zero-reread question. The receiver
 already has a complete reference. The sender saves its message before
-learning that reference. [Proof and construction](../../../../research/LATE_REFERENCE_TEST_SCOPE_2026-11-23.md) · [One-page brief](../../../../output/pdf/late-reference-test-scope.pdf)
+learning that reference. [Proof and construction](../../../../research/LATE_REFERENCE_TEST_SCOPE_2026-11-23.md) · [Illustrated brief](../../../../output/pdf/late-reference-test-scope.pdf)
 
 | What can change relative to the later reference? | Minimum bits on TOMLKit | Reason |
 |---|---:|---|
@@ -110,3 +110,9 @@ The next question is whether a tool can justify which cases change
 together before it discards their results. The humanize example provides
 a concrete negative control for a proposed certificate. It must distinguish
 locale-specific changes within a shared test function.
+
+There is also an exact cost for the order of events. Under the single-test
+promise, requiring the agent to send one bit before it receives its
+reference raises the first-cut requirement from 4 to 10 bits on these
+ten TOMLKit groups. This is a dictionary-only projection. No archived
+editor experienced the imposed second cut. [General timing theorem](../../../../research/TWO_CUT_TEST_PARITIES_2026-11-23.md).

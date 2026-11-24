@@ -11,6 +11,7 @@ Run from the project root using the standard library.
 
 ~~~powershell
 python -m experiments.dependency_memory.scope_handoff.evidence check
+python -m experiments.dependency_memory.scope_handoff.timing check
 python -m unittest experiments.dependency_memory.scope_handoff.test_scope -v
 ~~~
 
@@ -26,3 +27,8 @@ The group encoder implements the disjoint-subspace construction. The archive
 replay reconstructs the scope and encodes each candidate independently of the
 chosen reference. All reread prices are idealized. Estimates of latency or
 production frequencies require additional data.
+
+The [two-cut contract](TWO_CUTS.md) places the reference after a mandatory
+one-bit update. Its [separate proof](../../../research/TWO_CUT_TEST_PARITIES_2026-11-23.md)
+and [exhaustive games](../results/scope_handoff_2026-11-23/timing-evidence.json)
+characterize which decisions can survive that update.

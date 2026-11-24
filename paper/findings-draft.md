@@ -2,6 +2,18 @@
 
 Living findings draft v0.55 — November 23, 2026. The [manuscript](manuscript.md) gives the complete argument. The [claim register](claims.csv) links each substantive statement to its evidence.
 
+## Receiving the reference one step later can cost the whole first record
+
+Suppose at most one of 1,000 test verdicts changes and any subset may
+later be protected. Both workflows must send one final bit, with no test
+rereads. If the complete reference arrives just before that cut, ten bits
+at the first cut suffice. If it arrives just after, all 1,000 first-cut
+bits are necessary. The outgoing bit must then encode the protected
+parity, and every independent parity must remain available at the first
+cut. Allow both of two protected tests to change together and even a full
+first record cannot guarantee the answer through one final bit.
+[Two-cut theorem and proof](../research/TWO_CUT_TEST_PARITIES_2026-11-23.md)
+
 ## The same test question can cost 4 bits or 881
 
 A coding agent saves a test run before it knows which reference a later
@@ -20,7 +32,7 @@ both. Allowing one arbitrary changed group covered nine additional pairs
 in the first 132 comparisons and zero in a separate 48-pair round on
 already used issues. An ordinary variable-length list of failures cost two
 or 140 bits on the four TOMLKit runs, below even the 178-bit fixed-width
-family guarantee. [Results and one-page brief](../experiments/dependency_memory/results/scope_handoff_2026-11-23/REPORT.md)
+family guarantee. [Results and illustrated brief](../experiments/dependency_memory/results/scope_handoff_2026-11-23/REPORT.md)
 
 ## When a failing test would undo a correct repair
 

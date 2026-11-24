@@ -9,6 +9,11 @@ reference the receiver will use. These are worst-case, zero-error payloads
 with zero rereads. The same question has a different optimum when individual
 test results remain accessible. [Archive comparison](../experiments/dependency_memory/results/scope_handoff_2026-11-23/REPORT.md)
 
+The [two-cut theorem](TWO_CUT_TEST_PARITIES_2026-11-23.md) shows what
+changes when the next agent must send just one bit before the reference
+arrives. It characterizes both the exact first-cut width and the cases
+where even a full first-cut record cannot suffice.
+
 ## The decision and the information boundary
 
 Let \(x,y\in\{0,1\}^n\) be two complete, immutable test runs on the same

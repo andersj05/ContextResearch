@@ -1,5 +1,11 @@
 # Current research status
 
+November 23, 2026. With at most one of 1,000 verdicts changed, the
+minimum first-cut memory for any protected subset is 10 bits if the
+reference arrives before a one-bit update and 1,000 if it arrives after.
+The [rank theorem](../research/TWO_CUT_TEST_PARITIES_2026-11-23.md) also
+characterizes decisions that cannot survive the final bit at any parent width.
+
 November 23, 2026. Codebase draft 0.6 proves that locating one arbitrarily
 changed test group from a late reference requires enough information to recover
 every changed verdict. On TOMLKit the exact widths under four explicit change

@@ -1,4 +1,4 @@
-"""Render the one-page mathematical brief from the checked archive evidence."""
+"""Render the timing theorem and archive comparison as a two-page research brief."""
 
 from reportlab.lib.colors import HexColor
 from reportlab.lib.pagesizes import letter
@@ -6,6 +6,7 @@ from reportlab.lib.utils import simpleSplit
 from reportlab.pdfgen.canvas import Canvas
 
 from .evidence import OUT
+from .timing import OUT as TIMING
 from ..paired_receipts.replay import read
 
 
@@ -40,6 +41,44 @@ def render():
         page.setLineWidth(0.6)
         page.setStrokeColor(line)
         page.line(left, y, right, y)
+
+    timing = read(TIMING)
+    timing_case = timing["archived_dictionary_sizes"]["development"]["b8"]
+    example = timing["examples"]["all_subsets_1000"]
+    text(left, 752, "ContextResearch", 11, "Helvetica-Bold", green)
+    page.setFillColor(muted)
+    page.setFont("Helvetica", 10)
+    page.drawRightString(right, 752, "Codebase model 0.6   /   23 November 2026")
+    rule(739)
+    text(left, 697, "What if the reference arrives", 31, "Times-Bold")
+    text(left, 660, "one step too late?", 31, "Times-Bold")
+    paragraph(left, 628, "A coding agent sees 1,000 test verdicts. At most one differs from a later reference. A reviewer will name a protected subset and ask whether anything in it changed.", 521, 12, 17)
+    rule(577)
+    text(left, 554, "Minimum memory at the first handoff", 16, "Helvetica-Bold")
+    text(left, 533, "Both workflows must eventually send one bit and neither can reread a test.", 10.5, color=muted)
+
+    def timeline(y, steps, bits):
+        text(left, y + 16, steps[0], 12, "Helvetica-Bold")
+        text(left, y - 5, steps[1], 10.5, color=muted)
+        page.setFillColor(green)
+        page.setFont("Helvetica-Bold", 28)
+        page.drawRightString(right, y + 2, f"{bits:,} bits")
+
+    timeline(482, ("Reference before the one-bit cut", "Choose the scope, compare against the reference, send the answer."), example["early"])
+    rule(461)
+    timeline(417, ("Reference after the one-bit cut", "Choose the scope, send one bit, then receive the reference."), example["late"])
+    rule(388)
+    text(left, 360, "Why timing forces the difference", 15, "Helvetica-Bold")
+    paragraph(left, 339, "With the reference available, a short checksum locates the one changed test. Without it, the outgoing bit must toggle whenever a protected test flips and stay fixed whenever another test flips. That forces the parity of the protected subset. To produce any requested parity, the earlier agent must retain all 1,000 independent verdicts.", 520, 11, 15)
+    page.setFillColor(pale)
+    page.roundRect(left, 154, right - left, 87, 7, fill=1, stroke=0)
+    text(left + 14, 218, "Two tests can make the final bit impossible", 14, "Helvetica-Bold", green)
+    paragraph(left + 14, 198, "If either protected test may flip alone or both may flip together, all three events should say changed. Toggling one bit twice returns it to its original value. Even keeping the entire first run cannot repair this last cut.", 496, 10.7, 14)
+    paragraph(left, 121, f"For the ten recorded groups in one TOMLKit suite the corresponding first-cut costs are {timing_case['early_reference_parent_bits']} and {timing_case['late_reference_parent_bits']} bits. The next page tests what happens when several verdicts change together.", 519, 10.5, 14)
+    rule(66)
+    text(left, 45, "Fixed-width, zero-error mathematical model", 9, color=muted)
+    page.drawRightString(right, 45, "1 / 2")
+    page.showPage()
 
     text(left, 752, "ContextResearch", 11, "Helvetica-Bold", green)
     page.setFont("Helvetica", 10)
@@ -81,6 +120,8 @@ def render():
                           (188, "Mixed-code construction", "https://hrcak.srce.hr/en/file/207090")):
         text(x, 45, label, 9, color=green)
         page.linkURL(url, (x, 42, x + page.stringWidth(label, "Helvetica", 9), 55))
+    page.setFillColor(muted)
+    page.drawRightString(right, 45, "2 / 2")
     page.showPage()
     page.save()
     return path

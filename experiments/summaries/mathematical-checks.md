@@ -13,17 +13,17 @@ earlier bounds without changing the earlier certificates.
 
 **Optimal memory for a late test comparison** — 2026-11-23 · completed
 
-Locating one arbitrarily changed test group costs as much as recovering every verdict. The two largest group sizes determine the exact width in a stated regime. A separate exact bound prices adaptive rereads for any later protected subset under one flipped verdict.
+Locating one arbitrarily changed group can require reconstructing the whole run. With one flipped verdict, exact read bounds and a separate two-cut theorem price receiving the comparison reference before or after a mandatory one-bit handoff.
 
 **Limits:** The receiver has an arbitrary complete reference, a shared stable dictionary and an explicit change promise. Unit rereads and bits do not measure latency. External priority review remains open.
 
-Claims: [C97, C98](../../paper/claims.csv).
+Claims: [C97, C98, C100](../../paper/claims.csv).
 
-Read first: [research/LATE_REFERENCE_TEST_SCOPE_2026-11-23.md](../../research/LATE_REFERENCE_TEST_SCOPE_2026-11-23.md).
+Read first: [research/LATE_REFERENCE_TEST_SCOPE_2026-11-23.md](../../research/LATE_REFERENCE_TEST_SCOPE_2026-11-23.md); [research/TWO_CUT_TEST_PARITIES_2026-11-23.md](../../research/TWO_CUT_TEST_PARITIES_2026-11-23.md).
 
 Implementation: [experiments/dependency_memory/scope_handoff](../dependency_memory/scope_handoff).
 
-Protocol: [experiments/dependency_memory/scope_handoff/PROTOCOL.md](../dependency_memory/scope_handoff/PROTOCOL.md); [experiments/dependency_memory/scope_handoff/GROUP_PROTOCOL.md](../dependency_memory/scope_handoff/GROUP_PROTOCOL.md).
+Protocol: [experiments/dependency_memory/scope_handoff/PROTOCOL.md](../dependency_memory/scope_handoff/PROTOCOL.md); [experiments/dependency_memory/scope_handoff/GROUP_PROTOCOL.md](../dependency_memory/scope_handoff/GROUP_PROTOCOL.md); [experiments/dependency_memory/scope_handoff/TWO_CUTS.md](../dependency_memory/scope_handoff/TWO_CUTS.md).
 
 Saved results: [experiments/dependency_memory/results/scope_handoff_2026-11-23](../dependency_memory/results/scope_handoff_2026-11-23).
 

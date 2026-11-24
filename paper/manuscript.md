@@ -1940,6 +1940,32 @@ behavior a maintainer intended, validating a drift promise on future
 changes, and pricing the acquisition of a reference remain separate.
 [C99] [Results](../experiments/dependency_memory/results/scope_handoff_2026-11-23/REPORT.md)
 
+### 8.36 The price of revealing the reference after a one-bit cut
+
+Let \(A\) contain the protected test subsets as incidence rows. At most
+one verdict differs between the saved run and an arbitrary later
+reference. The updater receives the scope and the parent message, emits
+one bit and loses the parent. The receiver sees the bit, scope and
+reference. The exact parent width is the binary rank of \(A\). A protected
+flip must toggle the child bit at every reference, and an unprotected
+flip must preserve it. Thus the child is the protected parity up to a
+constant, and the parent must determine every independent parity.
+Providing the reference immediately before the one-bit cut instead gives
+an exact parent width of \(\lceil\log_2 d\rceil\), where \(d\) counts
+distinct test-membership profiles including no change. With any subset
+of 1,000 tests eligible, the costs are **1,000 and 10 bits**. Earlier work
+establishes random-access lower bounds and sequential coding for computing
+[@nayak1999; @caching2016]. [C100] [Proof](../research/TWO_CUT_TEST_PARITIES_2026-11-23.md)
+
+For a general reference-independent set of allowed changes, a late-reference
+one-bit child exists exactly when the query-answer profiles respect every
+binary linear relation among those changes. When feasible, their image rank
+gives the exact parent width. For two protected tests, allowing either or
+both to flip violates that condition. Extra parent memory cannot compensate
+for the final one-bit bottleneck. Exhaustive enumeration checked 138 scope
+families and 2,217 partial binary decision problems through three tests.
+[C100] [Finite results](../experiments/dependency_memory/results/scope_handoff_2026-11-23/timing-evidence.json)
+
 ## 9. Limitations and open results
 
 The bit-model source values are independent; real tasks have semantic structure, correlated observations, and adaptive actions. The record diagnostics are constructed examples, not independent task samples. The recovery reference assumes reliable access, opaque record selection, a known routing distribution, and a public revision schedule. It excludes archive storage costs and does not optimize natural-language summaries. Source-only model inference has been evaluated only on one inspected classifier; the static control covers three inspected programs and one constructed family without universal certification; a broad, replicated native-compaction benchmark remains unperformed. The one-block exact optimum is a local exhaustive computational result; external review and novelty assessment of the mathematical results, exact finite optima and codes with useful finite convergence near the characterized curves, rate-distortion characterizations beyond the uniform four-bit source and stated two-class source-independent query priors, and the prevalence of the mechanism in real agents remain open. A novelty claim also requires deeper reductions to functional compression and causal coding [@kaspi2013; @functionalcoloring2010; @causalrefinement2019]. The [external review packet](../research/EXTERNAL_REVIEW_PACKET_2026-09-19.md) distinguishes asymptotic graph-coloring results and source-aware refinement encoders from this source-inaccessible updater; no theorem-transfer or priority conclusion is established.
