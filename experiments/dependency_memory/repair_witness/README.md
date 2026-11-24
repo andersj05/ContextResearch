@@ -10,6 +10,15 @@ checks required before use in a new native experiment.
 python scripts/check_regression_witness_raw.py --root PATH --base HEAD --source src/package --module package --python PATH/python.exe -- tests/test_regression.py -q
 ```
 
+For a unittest witness that loops over several configurations, the
+[subtest recorder](../../../scripts/record_subtests.py) can retain each
+configuration's evidence on a chosen checkout. Its JSON includes nested
+labels, pass/fail outcomes and skip reasons. On pathspec PR 147 the
+archived top-level verdict was skipped. A pinned repetition recovered
+16 failing comparisons on the original code and 16 passes on each
+repair. [Usage](../scope_handoff/README.md) ·
+[Evidence and limits](../results/two_bit_handoff_2026-11-24/REPORT.md)
+
 Declare every production source root and import module involved, repeating
 `--source` and `--module` when needed. The baseline commit is explicit. New and
 edited tests are identical in both copies. `--runner .context-tool/test.py

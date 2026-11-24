@@ -2933,3 +2933,13 @@ alternative. Use the humanize 2/51 split as a negative control for any claim
 that parameter names certify shared behavior. The new bound concerns
 immutable verdict comparisons. The earlier Rich study concerns deciding
 which behavior the issue supports. [Codebase draft 0.6](../research/LATE_REFERENCE_TEST_SCOPE_2026-11-23.md).
+
+## November 24, 2026 — Recover configuration evidence before optimizing the handoff
+
+The charged two-bit dictionary failed the traffic gate on both cohorts.
+Two ordinary prefix schemes saved 17 payload bytes for 26 suffix reads.
+Preserve the eager lossless control. One ambiguous pathspec row led to a
+matched backend replay of five production snapshots. Preserve nested case
+identity and skip reasons when making a configuration-specific claim.
+The zero-error coloring/rank calculation and the real backend execution
+have separate evidence. [Study](../experiments/dependency_memory/results/two_bit_handoff_2026-11-24/REPORT.md)

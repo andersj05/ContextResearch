@@ -460,9 +460,11 @@ def main() -> int:
 
     from experiments.dependency_memory.scope_handoff.evidence import verify as verify_scope_handoff
     from experiments.dependency_memory.scope_handoff.timing import verify as verify_two_cut_timing
+    from experiments.dependency_memory.scope_handoff.two_bit_evidence import verify as verify_two_bit
     try:
         counts.update({"scope_handoff_" + key: value for key, value in verify_scope_handoff().items()})
         counts["scope_handoff_two_cut_scope_families"] = verify_two_cut_timing()
+        counts.update(verify_two_bit())
     except (AssertionError, ValueError, OSError, KeyError, TypeError) as exc:
         errors.append(f"Late-reference handoff evidence validation failed: {exc}")
 

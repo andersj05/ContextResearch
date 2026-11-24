@@ -1,6 +1,20 @@
 # Before an agent forgets: inspect, retain, or recover?
 
-Living findings draft v0.55 — November 23, 2026. The [manuscript](manuscript.md) gives the complete argument. The [claim register](claims.csv) links each substantive statement to its evidence.
+Living findings draft v0.56 — November 24, 2026. The [manuscript](manuscript.md) gives the complete argument. The [claim register](claims.csv) links each substantive statement to its evidence.
+
+## Which configurations did a green repair verify?
+
+On pathspec PR 147 all three archived candidate grades marked a regression
+as skipped. We repeated the unchanged upstream test with the optional
+backends installed. The base failed all 16 configuration-and-class
+comparisons. The upstream fix and each candidate passed all 16. An audit
+of 56 grades located the three ambiguous green commands on this one issue.
+A [reusable recorder and report](../experiments/dependency_memory/results/two_bit_handoff_2026-11-24/REPORT.md)
+preserve each outcome. An ordinary failure log cost less than a two-bit
+dictionary after charging setup in both cohorts. The separate [two-bit
+theorem](../research/TWO_BIT_TEST_HANDOFFS_2026-11-24.md) gives exactly
+999 first-cut bits to protect any later triple among 1,000 tests when up
+to two verdicts may change. [C101] [C102] [C103]
 
 ## Receiving the reference one step later can cost the whole first record
 

@@ -1966,6 +1966,41 @@ for the final one-bit bottleneck. Exhaustive enumeration checked 138 scope
 families and 2,217 partial binary decision problems through three tests.
 [C100] [Finite results](../experiments/dependency_memory/results/scope_handoff_2026-11-23/timing-evidence.json)
 
+### 8.37 Two-bit scopes and evidence inside a skipped test
+
+Allow any singleton change and double changes on the edges of a public
+graph. A full parent can answer a protected scope with two final bits
+exactly when its induced change graph is three-colorable. This is a
+specialization of the binary Cayley graph extension
+[@beaudou2015binary]. Fixed-width bits and the exact number of colors
+are distinct [@kokkala2016square]. With all pairs allowed, a two-test
+scope forces both original bits to be recoverable from the parent. A
+three-test scope forces its two independent pairwise parities.
+The binary rank of the combined rows is the exact first-cut width for
+families of such scopes. Protecting any triple among 1,000 verdicts
+therefore takes 999 bits, and a four-test scope is impossible through
+the two-bit cut. [C101] [Proof](../research/TWO_BIT_TEST_HANDOFFS_2026-11-24.md)
+
+With unrestricted drift and exact fallback, a two-bit receipt can certify
+equality on at most three designated patterns when the domain has more
+than four. The ceiling is attained by reserving the remaining word for
+everything else. The archive comparison charged a shared historical
+pattern and missed the traffic gate on both eight-issue cohorts. A
+prefix of a lossless log saved 17 payload bytes at a cost of 26 extra
+reads over six cohorts, for each of two lossless formats. The engineering
+case here favors sending the complete failure list. [C102]
+
+Across 56 candidate grades, 39 of 42 green commands recorded passes for
+all initially failing named tests. The three exceptions shared one
+pathspec issue. One of its original failures became a single skipped
+row. We reran the unchanged directory-matching regression
+[@pathspec147directories] on the original code, the accepted fix and
+each candidate. On Windows CPython 3.12.4, enabling both missing backends
+gave 16 failed configuration-and-class comparisons on the original and
+16 passes on each of the four repaired versions. Recording subtest
+identity exposes what the suite verified on this case. [C103]
+[Study and original records](../experiments/dependency_memory/results/two_bit_handoff_2026-11-24/REPORT.md)
+
 ## 9. Limitations and open results
 
 The bit-model source values are independent; real tasks have semantic structure, correlated observations, and adaptive actions. The record diagnostics are constructed examples, not independent task samples. The recovery reference assumes reliable access, opaque record selection, a known routing distribution, and a public revision schedule. It excludes archive storage costs and does not optimize natural-language summaries. Source-only model inference has been evaluated only on one inspected classifier; the static control covers three inspected programs and one constructed family without universal certification; a broad, replicated native-compaction benchmark remains unperformed. The one-block exact optimum is a local exhaustive computational result; external review and novelty assessment of the mathematical results, exact finite optima and codes with useful finite convergence near the characterized curves, rate-distortion characterizations beyond the uniform four-bit source and stated two-class source-independent query priors, and the prevalence of the mechanism in real agents remain open. A novelty claim also requires deeper reductions to functional compression and causal coding [@kaspi2013; @functionalcoloring2010; @causalrefinement2019]. The [external review packet](../research/EXTERNAL_REVIEW_PACKET_2026-09-19.md) distinguishes asymptotic graph-coloring results and source-aware refinement encoders from this source-inaccessible updater; no theorem-transfer or priority conclusion is established.

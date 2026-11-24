@@ -9,6 +9,24 @@ These are local derivations and finite computational checks, not model trials.
 External proof and priority review remain open. Later constructions can improve
 earlier bounds without changing the earlier certificates.
 
+## two-bit-handoff
+
+**Two-bit test scopes and exact fallback** — 2026-11-24 · completed
+
+A two-bit child can protect three tests under arbitrary double flips. Supporting every triple of 1000 requires 999 first-cut bits. A separate singleton-cell bound prices exact equality certificates.
+
+**Limits:** Zero-error restricted game. The one-scope bit bound specializes a published binary Cayley graph lemma. The archive uses a separate whole-suite fallback interface.
+
+Claims: [C101, C102](../../paper/claims.csv).
+
+Read first: [research/TWO_BIT_TEST_HANDOFFS_2026-11-24.md](../../research/TWO_BIT_TEST_HANDOFFS_2026-11-24.md).
+
+Implementation: [experiments/dependency_memory/scope_handoff/two_bit.py](../dependency_memory/scope_handoff/two_bit.py); [experiments/dependency_memory/scope_handoff/equality.py](../dependency_memory/scope_handoff/equality.py).
+
+Protocol: [experiments/dependency_memory/scope_handoff/TWO_BIT_PROTOCOL.md](../dependency_memory/scope_handoff/TWO_BIT_PROTOCOL.md).
+
+Saved results: [experiments/dependency_memory/results/two_bit_handoff_2026-11-24/evidence.json](../dependency_memory/results/two_bit_handoff_2026-11-24/evidence.json).
+
 ## late-reference-scope
 
 **Optimal memory for a late test comparison** — 2026-11-23 · completed

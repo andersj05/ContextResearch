@@ -1,5 +1,13 @@
 # Current research status
 
+November 24, 2026. A skipped pathspec regression hid separate backend
+outcomes. The unmodified upstream test failed all 16 comparisons on the
+base and passed all 16 on the upstream fix and each of three agent patches
+with both optional backends installed. The other 39 green candidate grades
+in a 56-grade audit covered every original failure. The two-bit dictionary
+missed its traffic gate. [Evidence and recorder](../experiments/dependency_memory/results/two_bit_handoff_2026-11-24/REPORT.md)
+and [two-bit scope theorem](../research/TWO_BIT_TEST_HANDOFFS_2026-11-24.md).
+
 November 23, 2026. With at most one of 1,000 verdicts changed, the
 minimum first-cut memory for any protected subset is 10 bits if the
 reference arrives before a one-bit update and 1,000 if it arrives after.

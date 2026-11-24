@@ -5,6 +5,24 @@
 Generated from [registry.csv](../registry.csv); original reports and frozen
 contracts remain authoritative. Summaries describe the dated study scope.
 
+## test-configuration-recovery
+
+**What a skipped regression actually verified** — 2026-11-24 · offline-complete
+
+A 56-grade audit found three green pathspec patches with a skipped formerly failing case. All three and the upstream fix passed 16 targeted comparisons after restoring the optional backends. Two-bit dictionary traffic missed its gate in both cohorts.
+
+**Limits:** The recovery executes one selected upstream regression. The remaining grades and progressive-log comparisons are retrospective. Handoffs were not observed in a running agent.
+
+Claims: [C102, C103](../../paper/claims.csv).
+
+Read first: [experiments/dependency_memory/results/two_bit_handoff_2026-11-24/REPORT.md](../dependency_memory/results/two_bit_handoff_2026-11-24/REPORT.md); [output/pdf/what-a-skipped-test-verified.pdf](../../output/pdf/what-a-skipped-test-verified.pdf).
+
+Implementation: [experiments/dependency_memory/scope_handoff/comparison_replay.py](../dependency_memory/scope_handoff/comparison_replay.py); [experiments/dependency_memory/scope_handoff/progressive.py](../dependency_memory/scope_handoff/progressive.py); [experiments/dependency_memory/scope_handoff/pathspec_subtests.py](../dependency_memory/scope_handoff/pathspec_subtests.py); [scripts/record_subtests.py](../../scripts/record_subtests.py).
+
+Protocol: [experiments/dependency_memory/scope_handoff/TWO_BIT_PROTOCOL.md](../dependency_memory/scope_handoff/TWO_BIT_PROTOCOL.md); [experiments/dependency_memory/scope_handoff/PREFIX_PROTOCOL.md](../dependency_memory/scope_handoff/PREFIX_PROTOCOL.md); [experiments/dependency_memory/scope_handoff/REGRESSION_COVERAGE.md](../dependency_memory/scope_handoff/REGRESSION_COVERAGE.md); [experiments/dependency_memory/scope_handoff/BACKEND_RECOVERY.md](../dependency_memory/scope_handoff/BACKEND_RECOVERY.md).
+
+Saved results: [experiments/dependency_memory/results/two_bit_handoff_2026-11-24](../dependency_memory/results/two_bit_handoff_2026-11-24).
+
 ## late-reference-grade-replay
 
 **When do test verdicts change together?** — 2026-11-23 · offline-complete

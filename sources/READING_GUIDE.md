@@ -1,5 +1,22 @@
 # Focused reading guide
 
+For the [two-bit comparison](../research/TWO_BIT_TEST_HANDOFFS_2026-11-24.md),
+Beaudou, Naserasr and Tardif's Lemma 2.1 and the extension argument in
+Section 2 give the classical graph-theoretic basis of the child-width
+formula. Kokkala and Östergård's introduction and Section 2 explain the
+distinction between a number of colors and a fixed binary width. Their
+eight-cube result uses thirteen colors. The local first-cut proof uses
+the four forced color classes of two- and three-coordinate scopes.
+[Binary Cayley graphs](https://www.irif.fr/~reza/pdfs/papers/BNT15.pdf) ·
+[Square of the eight-cube](https://arxiv.org/abs/1607.01605)
+
+The pathspec PR 147 description and its pinned upstream regression were
+read on November 24. The directory matching assertions cover two public
+classes and several backend configurations. Python documents the
+`addSubTest` and `addSkip` callbacks used by the local recorder.
+[Upstream change](https://github.com/cpburnz/python-pathspec/pull/147) ·
+[Python result callbacks](https://docs.python.org/3/library/unittest.html#unittest.TestResult.addSubTest)
+
 The public-check pilot uses four upstream records as primary evidence.
 The Rich reporter described duplicated captured prints and questioned
 whether they belonged in a recording. The accepted change revised a public

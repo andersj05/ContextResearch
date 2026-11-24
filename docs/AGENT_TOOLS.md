@@ -1,6 +1,6 @@
 # Working agent-tool list
 
-Updated 2026-11-08. Implemented codebase tools in this repository, not every built-in tool available in the host agent.
+Updated 2026-11-24. Implemented codebase tools in this repository, not every built-in tool available in the host agent.
 
 This is generated from [agent_tools.json](agent_tools.json). Update that catalog, then run
 `python scripts/build_agent_tools.py`; `--check` checks freshness and implementation links.
@@ -176,7 +176,7 @@ Runs identical selected tests on isolated original and repaired source copies, c
 
 **Availability:** Implemented raw-Git-source CLI. Requires Git and a target-compatible Python runtime with pytest and project dependencies.
 
-**Evidence:** 21 raw-source checks and a 32-identity retrospective diagnostic; native usefulness remains unmeasured.
+**Evidence:** 21 raw-source checks and a 32-identity retrospective diagnostic; native usefulness remains unmeasured. The companion unittest recorder preserved nested backend and class outcomes on five pathspec snapshots. Its usage and primary execution records are linked in the guide.
 
 **Limit:** A failure-to-pass witness can accompany an incorrect repair. Does not replace trusted grading or broader validation.
 

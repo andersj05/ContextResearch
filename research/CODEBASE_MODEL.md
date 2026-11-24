@@ -6,6 +6,10 @@ Codebase model draft 0.5, November 18, 2026.
 memory required when the next agent chooses the reference run and the
 protected tests after the handoff.
 
+The [two-bit continuation](TWO_BIT_TEST_HANDOFFS_2026-11-24.md) prices
+overlapping scopes when two verdicts may change. A [real test replay](../experiments/dependency_memory/results/two_bit_handoff_2026-11-24/REPORT.md)
+recovers backend outcomes hidden by a single skipped row.
+
 A coding handoff often says that a behavior was checked. The next engineer
 needs to know which invocation ran, against which source and configuration,
 and what it returned. We studied a narrow, verifiable version of that decision.
