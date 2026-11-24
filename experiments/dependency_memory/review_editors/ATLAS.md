@@ -1,0 +1,5 @@
+# Differential check of the exported patch
+
+Test the first scheduled editor's exported, grader-informed patch on every graph in the graph atlas included in the pinned NetworkX checkout. Use the checkout's own planarity decision to identify eligible simple graphs and record every atlas ID, including excluded nonplanar graphs. This follow-up evaluates a single adapted patch beyond the 39 upstream cases.
+
+On each eligible graph, construct independent embeddings for the patched method and the accepted reference method. Add nested graph and node data, distinct data on opposite half-edges and a shared key with direction-dependent values. Compare default and explicit-false conversions for graph type, topology, node data, edge data and graph data. Mutate each copy to check the source remains independent. For both single flags and the joint request, check ValueError, the named offending option and the upstream message pattern. The accepted code includes additional explanatory wording. Exact text equality is outside this comparison. Record the finite graph and call counts. These are additional input checks on one patch, rather than additional editor submissions.
