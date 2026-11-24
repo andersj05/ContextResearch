@@ -1,0 +1,3 @@
+# Regrade with the message constraint removed
+
+Specified while fresh submissions were running, before inspecting any editor patch or grade. This follow-up changes one assertion in a temporary copy of the 39-case upstream test file. Remove only the message matcher in the context manager for the three optional-argument cases. Keep the exception type, the arguments, the graph fixture, all production code and every other assertion identical. Repeat the three affected cases on every distinct source, including both controls. Combine those verdicts with the 36 unchanged upstream cases. Count how many strict failures become successes. This diagnoses the historical grade. It does not give editors an additional attempt or change the primary endpoint.
