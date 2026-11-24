@@ -2039,8 +2039,12 @@ yet duplicated a source given twice. The trace patch stopped an index error
 when flattening nested diagonals, yet returned four diagonal groups where
 the expected expression has two. Both passed their public example. Adding
 one assertion after inspecting each grade made the submission fail and the
-accepted source pass. A passing reproducer certified the particular observed
-behavior in these two cases. [C105]
+accepted source pass. For either issue, give equal prior mass to the
+accepted source and the submitted patch. The original pass/fail verdict
+is constant and gives zero bits about which candidate was submitted.
+The additional assertion takes a different value on each and gives one
+bit. The calculation concerns the two saved programs and a known check.
+Discovering a discriminating check for a new patch remains open. [C105]
 [Frozen study, paired grades and six follow-up executions](../experiments/dependency_memory/results/trace_repair_2026-11-24/REPORT.md)
 
 ## 9. Limitations and open results
