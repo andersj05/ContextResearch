@@ -458,6 +458,12 @@ def main() -> int:
     except (ValueError, OSError, KeyError, TypeError, subprocess.SubprocessError) as exc:
         errors.append(f"Paired receipt evidence validation failed: {exc}")
 
+    from experiments.dependency_memory.scope_handoff.evidence import verify as verify_scope_handoff
+    try:
+        counts.update({"scope_handoff_" + key: value for key, value in verify_scope_handoff().items()})
+    except (AssertionError, ValueError, OSError, KeyError, TypeError) as exc:
+        errors.append(f"Late-reference handoff evidence validation failed: {exc}")
+
     from experiments.dependency_memory.handoff_reuse.verification import verify as verify_handoff
     try:
         handoff = verify_handoff()

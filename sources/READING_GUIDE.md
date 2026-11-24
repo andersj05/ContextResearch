@@ -605,3 +605,29 @@ issue #675. The original gave an input and a bulk-update exception. The
 clarification described an unrelated table entry disappearing even when
 the output serialized. The [development check](../research/REPAIR_HANDOFF_DIRECTION_2026-11-23.md)
 keeps these two sources of expected behavior distinct. [Original issue and discussion](https://github.com/python-poetry/tomlkit/issues/675)
+
+### November 23 late-reference comparison
+
+Hamming's parity-check construction corrects one error, with extended parity
+detecting doubles. Heden and Güzeltepe §2.1 describe the established
+construction of mixed single-symbol codes by summing elements of disjoint
+subspaces. These supply the coding precedents for the block construction.
+[Hamming, original paper](https://zoo.cs.yale.edu/classes/cs323/doc/Hamming.pdf)
+and [Heden and Güzeltepe, §2.1](https://hrcak.srce.hr/en/file/207090).
+
+Gál and Miltersen define systematic representations and charge access
+to stored bits. Lenz et al. define protection of a function under
+corruption of a systematic word. Our receiver instead has a clean
+summary, a later reference, and a choice of initial coordinates to
+reread. Carter and Wegman define pairwise collisions for a random choice
+of a hash function. Reviewed the BRICS abstract, the function-correcting
+paper's setup and definition, and the hashing paper's collision criterion.
+[Gál and Miltersen](https://www.brics.dk/RS/03/44/index.html),
+[Lenz et al.](https://yaakobi.net.technion.ac.il/files/2024/02/80_FCC_IT23.pdf)
+and [Carter and Wegman](https://research.ibm.com/publications/universal-classes-of-hash-functions--1).
+
+Dass and Madan's introduction and definitions identify an affected
+sub-block under a specified low-density burst model, extending the
+Wolf–Elspas error-location tradition. Their restriction on admissible
+patterns matters for comparison with arbitrary within-group verdicts.
+[Original study](https://www.kurims.kyoto-u.ac.jp/EMIS/journals/AUA/acta33/Paper14-Acta33-13.pdf).

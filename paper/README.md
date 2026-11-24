@@ -22,6 +22,11 @@ Generated files are under ignored `build/paper/`. No external typesetting softwa
 
 ## Current draft and update discipline
 
+Living draft v0.55 adds the late-reference test comparison in manuscript
+§8.35 and claims C97–C99. [Codebase draft 0.6](../research/LATE_REFERENCE_TEST_SCOPE_2026-11-23.md)
+proves exact payload and reread bounds. The [archive results](../experiments/dependency_memory/results/scope_handoff_2026-11-23/REPORT.md)
+give both the observed co-changes and a parameter family that split.
+
 Living draft v0.54 adds [the public-check repair pilot](../experiments/dependency_memory/results/repair_check_pilot_2026-11-23/REPORT.md)
 in manuscript §8.34 and claims C94–C96. A conflict between an old public
 assertion and a new issue-derived check exposed a correct patch to an

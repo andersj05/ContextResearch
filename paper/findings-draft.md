@@ -1,6 +1,26 @@
 # Before an agent forgets: inspect, retain, or recover?
 
-Living findings draft v0.54 — November 23, 2026. The [manuscript](manuscript.md) gives the complete argument. The [claim register](claims.csv) links each substantive statement to its evidence.
+Living findings draft v0.55 — November 23, 2026. The [manuscript](manuscript.md) gives the complete argument. The [claim register](claims.csv) links each substantive statement to its evidence.
+
+## The same test question can cost 4 bits or 881
+
+A coding agent saves a test run before it knows which reference a later
+reviewer will use. On a TOMLKit suite with 1,215 binary tests and ten
+groups, four bits identify the affected group if only one verdict can
+flip. If any number of tests in one group can flip, 881 bits are necessary
+and sufficient. In that setting, any summary that always identifies the
+group can also recover every changed verdict. With unrestricted changes
+the minimum is the whole 1,215-bit bitmap. [Proof](../research/LATE_REFERENCE_TEST_SCOPE_2026-11-23.md)
+
+A structural assumption gives an intermediate answer. If parameterized
+cases within a family change together, the exact cost on TOMLKit falls
+to 178 bits. Twelve cases did change together on one archived repair.
+On humanize, only two of 51 cases changed, and the representative missed
+both. Allowing one arbitrary changed group covered nine additional pairs
+in the first 132 comparisons and zero in a separate 48-pair round on
+already used issues. An ordinary variable-length list of failures cost two
+or 140 bits on the four TOMLKit runs, below even the 178-bit fixed-width
+family guarantee. [Results and one-page brief](../experiments/dependency_memory/results/scope_handoff_2026-11-23/REPORT.md)
 
 ## When a failing test would undo a correct repair
 

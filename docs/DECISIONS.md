@@ -2923,3 +2923,13 @@ Rich patch and failed to repair the second case. For issue intake, remove
 HTML comments from fallback closing references and preserve native links.
 Keep the historical parser, its erroneous admission and the chronologically
 corrected run auditable. [Results and scope](../experiments/dependency_memory/results/repair_check_pilot_2026-11-23/REPORT.md).
+
+## November 23, 2026 — Price the guarantee on what changes
+
+Distinguish one changed verdict, arbitrary changes in one collector, and
+known changes that must move together. Preserve literal and full-bitmap
+controls, the timing of reference disclosure, and a public-fingerprint
+alternative. Use the humanize 2/51 split as a negative control for any claim
+that parameter names certify shared behavior. The new bound concerns
+immutable verdict comparisons. The earlier Rich study concerns deciding
+which behavior the issue supports. [Codebase draft 0.6](../research/LATE_REFERENCE_TEST_SCOPE_2026-11-23.md).

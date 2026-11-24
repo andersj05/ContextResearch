@@ -5,6 +5,24 @@
 Generated from [registry.csv](../registry.csv); original reports and frozen
 contracts remain authoritative. Summaries describe the dated study scope.
 
+## late-reference-grade-replay
+
+**When do test verdicts change together?** — 2026-11-23 · offline-complete
+
+On TOMLKit the exact cost ranged from 4 to 1215 bits across four change contracts. Allowing one arbitrary changed group covered nine additional archived comparisons in the original 132 and none in a separately checked round of 48. A name-based family missed a 2/51 split.
+
+**Limits:** Co-change assumptions were tested retrospectively. Pair observations share patches and issues. The extra round reused known issues and the family analysis reused inspected outcomes.
+
+Claims: [C99](../../paper/claims.csv).
+
+Read first: [experiments/dependency_memory/results/scope_handoff_2026-11-23/REPORT.md](../dependency_memory/results/scope_handoff_2026-11-23/REPORT.md).
+
+Implementation: [experiments/dependency_memory/scope_handoff/archive.py](../dependency_memory/scope_handoff/archive.py); [experiments/dependency_memory/scope_handoff/parameter_families.py](../dependency_memory/scope_handoff/parameter_families.py).
+
+Protocol: [experiments/dependency_memory/scope_handoff/GROUP_PROTOCOL.md](../dependency_memory/scope_handoff/GROUP_PROTOCOL.md); [experiments/dependency_memory/scope_handoff/PARAMETER_PROTOCOL.md](../dependency_memory/scope_handoff/PARAMETER_PROTOCOL.md).
+
+Saved results: [experiments/dependency_memory/results/scope_handoff_2026-11-23/evidence.json](../dependency_memory/results/scope_handoff_2026-11-23/evidence.json).
+
 ## repair-check-link-audit
 
 **Hidden template examples can link a repair to the wrong issue** — 2026-11-23 · offline-complete

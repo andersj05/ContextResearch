@@ -2,6 +2,10 @@
 
 Codebase model draft 0.5, November 18, 2026.
 
+[Draft 0.6](LATE_REFERENCE_TEST_SCOPE_2026-11-23.md) derives the exact
+memory required when the next agent chooses the reference run and the
+protected tests after the handoff.
+
 A coding handoff often says that a behavior was checked. The next engineer
 needs to know which invocation ran, against which source and configuration,
 and what it returned. We studied a narrow, verifiable version of that decision.

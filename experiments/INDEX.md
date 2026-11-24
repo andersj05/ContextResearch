@@ -71,10 +71,11 @@ this catalog; see [scope and maintenance](README.md).
 
 ## Mathematical checks and coding constructions
 
-[Read all 25 summaries](summaries/mathematical-checks.md).
+[Read all 26 summaries](summaries/mathematical-checks.md).
 
 | Study | Evidence date | Status |
 |---|---|---|
+| [Optimal memory for a late test comparison](summaries/mathematical-checks.md#late-reference-scope) | 2026-11-23 | completed |
 | [What bounded handoffs can guarantee about a test run](summaries/mathematical-checks.md#paired-receipt-theory) | 2026-11-18 | offline-complete |
 | [Exact cost of incomplete evidence probing with reliable recovery](summaries/mathematical-checks.md#codebase-recovery-model) | 2026-11-14 | offline-complete |
 | [Finite semantics for a general codebase graph model](summaries/mathematical-checks.md#codebase-graph-model) | 2026-11-14 | offline-complete |
@@ -103,10 +104,11 @@ this catalog; see [scope and maintenance](README.md).
 
 ## Offline diagnostics and evidence replays
 
-[Read all 25 summaries](summaries/offline-diagnostics.md).
+[Read all 26 summaries](summaries/offline-diagnostics.md).
 
 | Study | Evidence date | Status |
 |---|---|---|
+| [When do test verdicts change together?](summaries/offline-diagnostics.md#late-reference-grade-replay) | 2026-11-23 | offline-complete |
 | [Hidden template examples can link a repair to the wrong issue](summaries/offline-diagnostics.md#repair-check-link-audit) | 2026-11-23 | offline-complete |
 | [Can an editor obtain the failure evidence in a handoff?](summaries/offline-diagnostics.md#public-repair-handoff-feasibility) | 2026-11-23 | offline-complete |
 | [How many recorded test results survive a short receipt?](summaries/offline-diagnostics.md#paired-receipt-grade-replay) | 2026-11-18 | offline-complete |

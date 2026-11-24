@@ -1894,6 +1894,52 @@ while retaining native issue links, removed 81 PR/issue pairs in a
 repositories. Every removed pair pointed to Arrow #703. None was removed
 in 281 PRs from four additional repositories. [C96] [Link audit](../experiments/dependency_memory/results/repair_check_pilot_2026-11-23/link-audit.json)
 
+### 8.35 Optimal memory when the next agent chooses the comparison
+
+A sender saves a fixed-width summary of a complete binary test run. Only
+the receiver learns the reference vector and which disjoint test group
+to protect. Under at most one changed test, locating the affected group
+among \(g\) groups costs exactly \(\lceil\log_2(g+1)\rceil\) bits. Allow
+arbitrary flips inside one group and the *same decision* requires a code
+capable of reconstructing every changed verdict. Two sources differing
+in two groups admit a common reference under which they name different
+groups. Varying just the two largest groups gives a clique of size
+\(2^{p+s}\) for their sizes \(p,s\). A disjoint-subspace construction in
+\(p+s\) dimensions attains this bound for \(2\le g\le2^p+1\). Known linear
+constraints within groups replace their sizes by the ranks of the allowed
+changes. The construction draws on classical mixed-alphabet and Hamming
+codes. Locating an affected sub-block under a bounded error pattern has
+its own coding literature [@dass2013locating]. Protecting a function and trading index bits for probes also have
+established precedents [@heden2015mixed; @hamming1950codes; @lenz2023function;
+@gal2003cellprobe]. [C97] [Derivation](../research/LATE_REFERENCE_TEST_SCOPE_2026-11-23.md)
+
+Allowing adaptive unit-cost reads gives a second exact comparison. With
+at most one flipped test, \(n\) binary verdicts and \(M=2^b\) messages,
+the minimum worst-case rereads for a late arbitrary protected subset are
+\(\max(0,\lceil(n+1-M)/(2M-1)\rceil)\). Exact reconstruction needs
+\(\lfloor n/M\rfloor\). A message consistent with no change must allow the
+editor to check every protected candidate in that class. In any other class
+one change is certain, so checking the smaller side of the protected set
+suffices. Binary labels and an XOR realize any such partition for every
+late reference. At \(n=1000,b=5\) the exact depths are 16 and 31. The
+proof gives the weighted version and a separate public-fingerprint option
+for a stated error probability [@carter1979universal]. [C98]
+
+On a 1,215-test TOMLKit dictionary the exact widths were 4 bits for one
+changed test, 178 for complete parameter families in one group, 881 for
+arbitrary changes in one group, and 1,215 for unrestricted changes.
+Across 132 within-issue archive pairs the one-test and one-group promises
+covered 118 and 127. On 48 additional pairs on eight previously used issues
+both covered 44. A name-based family rule lowered widths on 19/24 issue
+dictionaries, but missed a humanize change affecting two of 51
+parameterizations. An ordinary self-delimiting list of failing IDs was
+shorter than the fixed-width family code on 85/89 original candidates
+and 28/32 additional-round candidates. The four TOMLKit runs cost two or
+140 bits with that lossless control. Deciding which
+behavior a maintainer intended, validating a drift promise on future
+changes, and pricing the acquisition of a reference remain separate.
+[C99] [Results](../experiments/dependency_memory/results/scope_handoff_2026-11-23/REPORT.md)
+
 ## 9. Limitations and open results
 
 The bit-model source values are independent; real tasks have semantic structure, correlated observations, and adaptive actions. The record diagnostics are constructed examples, not independent task samples. The recovery reference assumes reliable access, opaque record selection, a known routing distribution, and a public revision schedule. It excludes archive storage costs and does not optimize natural-language summaries. Source-only model inference has been evaluated only on one inspected classifier; the static control covers three inspected programs and one constructed family without universal certification; a broad, replicated native-compaction benchmark remains unperformed. The one-block exact optimum is a local exhaustive computational result; external review and novelty assessment of the mathematical results, exact finite optima and codes with useful finite convergence near the characterized curves, rate-distortion characterizations beyond the uniform four-bit source and stated two-class source-independent query priors, and the prevalence of the mechanism in real agents remain open. A novelty claim also requires deeper reductions to functional compression and causal coding [@kaspi2013; @functionalcoloring2010; @causalrefinement2019]. The [external review packet](../research/EXTERNAL_REVIEW_PACKET_2026-09-19.md) distinguishes asymptotic graph-coloring results and source-aware refinement encoders from this source-inaccessible updater; no theorem-transfer or priority conclusion is established.

@@ -9,6 +9,24 @@ These are local derivations and finite computational checks, not model trials.
 External proof and priority review remain open. Later constructions can improve
 earlier bounds without changing the earlier certificates.
 
+## late-reference-scope
+
+**Optimal memory for a late test comparison** — 2026-11-23 · completed
+
+Locating one arbitrarily changed test group costs as much as recovering every verdict. The two largest group sizes determine the exact width in a stated regime. A separate exact bound prices adaptive rereads for any later protected subset under one flipped verdict.
+
+**Limits:** The receiver has an arbitrary complete reference, a shared stable dictionary and an explicit change promise. Unit rereads and bits do not measure latency. External priority review remains open.
+
+Claims: [C97, C98](../../paper/claims.csv).
+
+Read first: [research/LATE_REFERENCE_TEST_SCOPE_2026-11-23.md](../../research/LATE_REFERENCE_TEST_SCOPE_2026-11-23.md).
+
+Implementation: [experiments/dependency_memory/scope_handoff](../dependency_memory/scope_handoff).
+
+Protocol: [experiments/dependency_memory/scope_handoff/PROTOCOL.md](../dependency_memory/scope_handoff/PROTOCOL.md); [experiments/dependency_memory/scope_handoff/GROUP_PROTOCOL.md](../dependency_memory/scope_handoff/GROUP_PROTOCOL.md).
+
+Saved results: [experiments/dependency_memory/results/scope_handoff_2026-11-23](../dependency_memory/results/scope_handoff_2026-11-23).
+
 ## paired-receipt-theory
 
 **What bounded handoffs can guarantee about a test run** — 2026-11-18 · offline-complete

@@ -1,5 +1,13 @@
 # Current research status
 
+November 23, 2026. Codebase draft 0.6 proves that locating one arbitrarily
+changed test group from a late reference requires enough information to recover
+every changed verdict. On TOMLKit the exact widths under four explicit change
+models were 4, 178, 881 and 1,215 bits. The group promise covered nine more
+pairs in the original 132 and zero more in a separate round of 48. A humanize
+family split on two of 51 cases. [Proof](../research/LATE_REFERENCE_TEST_SCOPE_2026-11-23.md)
+and [archive evidence](../experiments/dependency_memory/results/scope_handoff_2026-11-23/REPORT.md).
+
 November 23, 2026. Across ten correctly linked repair issues, ordinary review
 passed 2/10 next patches and both placements of a reader check passed 1/10.
 On one Rich conflict, asking the editor to compare what each test expected
