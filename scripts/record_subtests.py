@@ -3,6 +3,7 @@
 import argparse
 from contextlib import contextmanager, redirect_stdout
 import json
+import os
 from pathlib import Path
 import sys
 import unittest
@@ -24,6 +25,14 @@ class SubtestResult(unittest.TestResult):
         self.outcomes.append({"case": test.id(), "contexts": self.contexts.copy(), "status": "skipped", "reason": reason})
 
 
+def parameter_value(value):
+    """Snapshot mutable labels at entry and render application objects immediately."""
+    try:
+        return json.loads(json.dumps(value, allow_nan=False))
+    except (TypeError, ValueError, OverflowError):
+        return repr(value)
+
+
 def run_named(name):
     loader = unittest.TestLoader()
     suite = loader.loadTestsFromName(name)
@@ -37,7 +46,8 @@ def run_named(name):
 
     @contextmanager
     def with_identity(*args, **kwargs):
-        result.contexts.append({"labels": list(args), "parameters": kwargs})
+        result.contexts.append({"labels": [parameter_value(v) for v in args],
+                                "parameters": {k: parameter_value(v) for k, v in kwargs.items()}})
         try:
             with original_subtest(*args, **kwargs):
                 yield
@@ -60,7 +70,11 @@ if __name__ == "__main__":
     parser.add_argument("--root", type=Path, required=True, help="Import root of the checkout")
     parser.add_argument("method", help="Dotted module.Case.test_method")
     args = parser.parse_args()
-    sys.path.insert(0, str(args.root.resolve(strict=True)))
+    checkout = args.root.resolve(strict=True)
+    if not checkout.is_dir():
+        parser.error("--root must be the checkout directory")
+    sys.path.insert(0, str(checkout))
+    os.chdir(checkout)
     with redirect_stdout(sys.stderr):
         report = run_named(args.method)
     print(json.dumps(report, indent=2, default=repr))
