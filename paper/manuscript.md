@@ -2019,6 +2019,30 @@ gave 16 failed configuration-and-class comparisons on the original and
 identity exposes what the suite verified on this case. [C103]
 [Study and original records](../experiments/dependency_memory/results/two_bit_handoff_2026-11-24/REPORT.md)
 
+### 8.38 Tracing the example to code on fresh issues
+
+A prospective comparison asked whether showing the latest eight production
+function exits on a failing example increased the number of correct repairs.
+Both editors could search, read, edit, rerun the example and run original
+tests under the same limits. On nine qualified issues from SymPy, NetworkX
+and Click, neither arm passed any independent upstream test scope. Fifteen
+of eighteen episodes ended with an incomplete reply or usage record. Each
+pair had at least one interruption. The end-to-end result supplies little
+information about what two uninterrupted editors would have achieved. [C105]
+
+The source packets permit a separate comparison on every issue. Both methods
+showed the eventual production file on the same seven issues. Tracing exposed
+an upstream change line on two SymPy issues, and ordinary lookup did so on
+one NetworkX issue. Two editors changed source. The ordinary patch stopped a
+generator's single source from reappearing during breadth-first traversal,
+yet duplicated a source given twice. The trace patch stopped an index error
+when flattening nested diagonals, yet returned four diagonal groups where
+the expected expression has two. Both passed their public example. Adding
+one assertion after inspecting each grade made the submission fail and the
+accepted source pass. A passing reproducer certified the particular observed
+behavior in these two cases. [C105]
+[Frozen study, paired grades and six follow-up executions](../experiments/dependency_memory/results/trace_repair_2026-11-24/REPORT.md)
+
 ## 9. Limitations and open results
 
 The bit-model source values are independent; real tasks have semantic structure, correlated observations, and adaptive actions. The record diagnostics are constructed examples, not independent task samples. The recovery reference assumes reliable access, opaque record selection, a known routing distribution, and a public revision schedule. It excludes archive storage costs and does not optimize natural-language summaries. Source-only model inference has been evaluated only on one inspected classifier; the static control covers three inspected programs and one constructed family without universal certification; a broad, replicated native-compaction benchmark remains unperformed. The one-block exact optimum is a local exhaustive computational result; external review and novelty assessment of the mathematical results, exact finite optima and codes with useful finite convergence near the characterized curves, rate-distortion characterizations beyond the uniform four-bit source and stated two-class source-independent query priors, and the prevalence of the mechanism in real agents remain open. A novelty claim also requires deeper reductions to functional compression and causal coding [@kaspi2013; @functionalcoloring2010; @causalrefinement2019]. The [external review packet](../research/EXTERNAL_REVIEW_PACKET_2026-09-19.md) distinguishes asymptotic graph-coloring results and source-aware refinement encoders from this source-inaccessible updater; no theorem-transfer or priority conclusion is established.

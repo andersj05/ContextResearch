@@ -2,6 +2,10 @@
 
 These entries record the working interpretation of the discussion. Dates identify when a direction was adopted or documented, not an experimental result.
 
+## November 24, 2026 — Keep independent patch acceptance after a failing-example trace
+
+The prospectively frozen tracing comparison produced zero passing submissions in each arm on nine fresh issues. Both edited patches passed their public example and failed the independent test. Keep ordinary lookup available, use examples for localization, and retain an independent behavioral check for acceptance. Before another efficacy study, instrument the live transport to identify discarded replies and test it on production-sized packets. The original sign-test gate remains unmet. [Study record](../experiments/dependency_memory/results/trace_repair_2026-11-24/REPORT.md)
+
 ## October 23, 2026 — Standing goal of practical usefulness
 
 The user asks to keep running new tests until something actually useful is

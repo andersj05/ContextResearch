@@ -10,13 +10,15 @@ production or native-compaction gains. Missing answers remain missing.
 
 ## trace-repair
 
-**Tracing a failing example on fresh repair issues** — 2026-11-24 · checkpoint
+**Tracing a failing example on fresh repair issues** — 2026-11-24 · closed-with-gaps
 
-Two counterbalanced editors received a failing public example and the same search, read, edit and test budget. A Git freeze preceded fresh issue intake.
+On nine fresh issues neither tracing nor ordinary search passed an independent grade. Both submitted code changes passed the public example and failed the upstream test. Fifteen of eighteen editor episodes lost a usable reply or usage record.
 
 **Limits:** Historical public Python issues with a reproducible failure, one editor model and one draw per arm. Provider training exposure is unknown.
 
-Read first: [experiments/dependency_memory/trace_repair/PROTOCOL.md](../dependency_memory/trace_repair/PROTOCOL.md).
+Claims: [C105](../../paper/claims.csv).
+
+Read first: [experiments/dependency_memory/results/trace_repair_2026-11-24/REPORT.md](../dependency_memory/results/trace_repair_2026-11-24/REPORT.md).
 
 Implementation: [experiments/dependency_memory/trace_repair](../dependency_memory/trace_repair).
 

@@ -1,5 +1,7 @@
 # Current research status
 
+November 24, 2026. On nine fresh issues, tracing and ordinary search each passed zero independent repair grades. Fifteen of eighteen editor episodes lost a usable reply or token record. Both submitted source changes made the public example pass while missing a behavior checked upstream. One additional assertion per example rejected the saved patch and passed the accepted code in a post-grade replay. [Paired results and limitations](../experiments/dependency_memory/results/trace_repair_2026-11-24/REPORT.md)
+
 November 24, 2026. Only three of ten corrected repair issues had a passing
 submission across the first patch and three editors. Ordinary review fixed
 one issue and broke another. Comparing the existing suite's failure counts

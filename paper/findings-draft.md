@@ -1,6 +1,19 @@
 # Before an agent forgets: inspect, retain, or recover?
 
-Living findings draft v0.57 — November 24, 2026. The [manuscript](manuscript.md) gives the complete argument. The [claim register](claims.csv) links each substantive statement to its evidence.
+Living findings draft v0.58 — November 24, 2026. The [manuscript](manuscript.md) gives the complete argument. The [claim register](claims.csv) links each substantive statement to its evidence.
+
+## What did a passing example establish?
+
+On nine fresh issues, tracing and ordinary search each passed zero independent
+repair grades. Fifteen of eighteen episodes lost a usable reply or token
+record, leaving no uninterrupted pair. Both editors that changed code made
+their public example pass. The NetworkX example exercised one generator
+source and missed duplicate inputs. The SymPy example checked that flattening
+returned an object and missed its incorrect value. After grading, one stronger
+assertion per example rejected its saved patch and passed the accepted source.
+This gives the project two reproducible cases where a useful debugging
+example was an insufficient acceptance check. [C105]
+[Live study and independent regrades](../experiments/dependency_memory/results/trace_repair_2026-11-24/REPORT.md)
 
 ## Which repairs could a better handoff save?
 

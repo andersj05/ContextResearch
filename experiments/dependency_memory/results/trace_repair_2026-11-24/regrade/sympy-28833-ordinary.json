@@ -1,0 +1,41 @@
+{
+  "episode": "sympy-28833-ordinary",
+  "passed": false,
+  "missing_or_failed": [
+    "sympy.tensor.array.expressions.tests.test_array_expressions::test_flattening_issue_28823"
+  ],
+  "run": {
+    "rc": 1,
+    "detail": ".....F.....................                                              [100%]\r\n================================== FAILURES ===================================\r\n_________________________ test_flattening_issue_28823 _________________________\r\nsympy\\tensor\\array\\expressions\\tests\\test_array_expressions.py:227: in test_flattening_issue_28823\r\n    flat = expr.doit()\r\n           ^^^^^^^^^^^\r\nsympy\\tensor\\array\\expressions\\array_expressions.py:258: in doit\r\n    return self.func(*[arg.doit(**hints) for arg in self.args])._canonicalize()\r\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nsympy\\tensor\\array\\expressions\\array_expressions.py:853: in _canonicalize\r\n    return self._ArrayDiagonal_denest_ArrayDiagonal(expr, *diagonal_indices)\r\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nsympy\\tensor\\array\\expressions\\array_expressions.py:916: in _ArrayDiagonal_denest_ArrayDiagonal\r\n    return cls._flatten(expr, *diagonal_indices)\r\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nsympy\\tensor\\array\\expressions\\array_expressions.py:906: in _flatten\r\n    outer_diagonal_indices = tuple(tuple(shifts[j] + j for j in i) for i in outer_diagonal_indices)\r\n                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nsympy\\tensor\\array\\expressions\\array_expressions.py:906: in <genexpr>\r\n    outer_diagonal_indices = tuple(tuple(shifts[j] + j for j in i) for i in outer_diagonal_indices)\r\n                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nsympy\\tensor\\array\\expressions\\array_expressions.py:906: in <genexpr>\r\n    outer_diagonal_indices = tuple(tuple(shifts[j] + j for j in i) for i in outer_diagonal_indices)\r\n                                         ^^^^^^^^^\r\nE   IndexError: list index out of range\r\n- generated xml file: <scratch>\\grade.xml -\r\n                               DO *NOT* COMMIT!                               \r\n=========================== short test summary info ===========================\r\nFAILED sympy/tensor/array/expressions/tests/test_array_expressions.py::test_flattening_issue_28823\r\n1 failed, 26 passed, 15 warnings in 3.06s",
+    "cases": {
+      "sympy.tensor.array.expressions.tests.test_array_expressions::test_array_symbol_and_element": "passed",
+      "sympy.tensor.array.expressions.tests.test_array_expressions::test_zero_array": "passed",
+      "sympy.tensor.array.expressions.tests.test_array_expressions::test_one_array": "passed",
+      "sympy.tensor.array.expressions.tests.test_array_expressions::test_arrayexpr_contraction_construction": "passed",
+      "sympy.tensor.array.expressions.tests.test_array_expressions::test_arrayexpr_array_flatten": "passed",
+      "sympy.tensor.array.expressions.tests.test_array_expressions::test_flattening_issue_28823": "failure",
+      "sympy.tensor.array.expressions.tests.test_array_expressions::test_arrayexpr_array_diagonal": "passed",
+      "sympy.tensor.array.expressions.tests.test_array_expressions::test_arrayexpr_array_shape": "passed",
+      "sympy.tensor.array.expressions.tests.test_array_expressions::test_arrayexpr_permutedims_sink": "passed",
+      "sympy.tensor.array.expressions.tests.test_array_expressions::test_arrayexpr_push_indices_up_and_down": "passed",
+      "sympy.tensor.array.expressions.tests.test_array_expressions::test_arrayexpr_split_multiple_contractions": "passed",
+      "sympy.tensor.array.expressions.tests.test_array_expressions::test_arrayexpr_nested_permutations": "passed",
+      "sympy.tensor.array.expressions.tests.test_array_expressions::test_arrayexpr_contraction_permutation_mix": "passed",
+      "sympy.tensor.array.expressions.tests.test_array_expressions::test_arrayexpr_permute_tensor_product": "passed",
+      "sympy.tensor.array.expressions.tests.test_array_expressions::test_arrayexpr_canonicalize_diagonal__permute_dims": "passed",
+      "sympy.tensor.array.expressions.tests.test_array_expressions::test_arrayexpr_canonicalize_diagonal_contraction": "passed",
+      "sympy.tensor.array.expressions.tests.test_array_expressions::test_arrayexpr_array_wrong_permutation_size": "passed",
+      "sympy.tensor.array.expressions.tests.test_array_expressions::test_arrayexpr_nested_array_elementwise_add": "passed",
+      "sympy.tensor.array.expressions.tests.test_array_expressions::test_arrayexpr_array_expr_zero_array": "passed",
+      "sympy.tensor.array.expressions.tests.test_array_expressions::test_arrayexpr_array_expr_applyfunc": "passed",
+      "sympy.tensor.array.expressions.tests.test_array_expressions::test_edit_array_contraction": "passed",
+      "sympy.tensor.array.expressions.tests.test_array_expressions::test_array_expressions_no_canonicalization": "passed",
+      "sympy.tensor.array.expressions.tests.test_array_expressions::test_array_expr_construction_with_functions": "passed",
+      "sympy.tensor.array.expressions.tests.test_array_expressions::test_array_element_expressions": "passed",
+      "sympy.tensor.array.expressions.tests.test_array_expressions::test_array_expr_reshape": "passed",
+      "sympy.tensor.array.expressions.tests.test_array_expressions::test_array_expr_as_explicit_with_explicit_component_arrays": "passed",
+      "sympy.tensor.array.expressions.tests.test_array_expressions::test_array_sum": "passed"
+    },
+    "seconds": 16.111691
+  }
+}

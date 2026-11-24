@@ -1,0 +1,34 @@
+{
+  "sympy/tensor/array/expressions/array_expressions.py": {
+    "unified_lines": [
+      "--- a/sympy/tensor/array/expressions/array_expressions.py\n",
+      "+++ b/sympy/tensor/array/expressions/array_expressions.py\n",
+      "@@ -894,16 +894,14 @@\n",
+      "         total_rank = _get_subrank(expr)\n",
+      "         inner_rank = len(all_inner)\n",
+      "         outer_rank = total_rank - inner_rank\n",
+      "-        shifts = [0 for i in range(outer_rank)]\n",
+      "-        counter = 0\n",
+      "-        pointer = 0\n",
+      "-        for i in range(outer_rank):\n",
+      "-            while pointer < inner_rank and counter >= all_inner[pointer]:\n",
+      "-                counter += 1\n",
+      "-                pointer += 1\n",
+      "-            shifts[i] += pointer\n",
+      "-            counter += 1\n",
+      "-        outer_diagonal_indices = tuple(tuple(shifts[j] + j for j in i) for i in outer_diagonal_indices)\n",
+      "+        # ArrayDiagonal keeps the non-diagonal axes, followed by one axis\n",
+      "+        # for each diagonal. Map indices in that reduced rank back to the\n",
+      "+        # original expression.\n",
+      "+        axis_map = [i for i in range(total_rank) if i not in all_inner]\n",
+      "+        axis_map.extend(i[0] for i in inner_diagonal_indices)\n",
+      "+        outer_diagonal_indices = tuple(\n",
+      "+            tuple(axis_map[j] for j in i) for i in outer_diagonal_indices\n",
+      "+        )\n",
+      "         diagonal_indices = inner_diagonal_indices + outer_diagonal_indices\n",
+      "         return _array_diagonal(expr.expr, *diagonal_indices)\n",
+      " \n"
+    ],
+    "utf8_sha256": "f628a74ec036dab4d6666bb636a9c88cf9126eef53ea704e35e1810a73a8566b"
+  }
+}

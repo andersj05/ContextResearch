@@ -1196,6 +1196,12 @@ def main() -> int:
     except (ValueError, OSError, KeyError, TypeError) as exc:
         errors.append(f"Public repair-check pilot validation failed: {exc}")
 
+    from scripts.audit_trace_repair import verify as verify_trace_repair
+    try:
+        counts.update({"trace_repair_" + k: v for k, v in verify_trace_repair().items()})
+    except (ValueError, OSError, KeyError, TypeError) as exc:
+        errors.append(f"Live trace repair validation failed: {exc}")
+
     print(json.dumps({"status": "FAIL" if errors else "PASS", "checks": counts, "errors": errors}, indent=2))
     return bool(errors)
 
