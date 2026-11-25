@@ -1,5 +1,9 @@
 # Focused reading guide
 
+Two additional sources read November 25, 2026 narrow the interpretation of repository-level grading. Ahmed et al. compare LLM-refined patches against generated, hidden and pre-existing tests. Figure 1 shows one model fixing the observed case while losing other behavior. Gao's November 17 preprint distinguishes a passing check from evidence that the requested operation supplied its result. These comparisons motivate our focus on the historical change in a reviewer's requirement and the date of the same named test. [Ahmed et al., method and example](https://arxiv.org/html/2511.16858v3) · [FSE track](https://conf.researchr.org/details/fse-2026/fse-2026-ideas-visions-and-reflections/23/Investigating-Test-Overfitting-on-SWE-bench) · [Gao, study design and interventions](https://arxiv.org/html/2611.22835v1)
+
+On November 25, 2026 we read the method and evaluation of Xin and Reiss's DiffTGen. It generates inputs that distinguish a candidate patch from the faulty program, then uses an oracle to determine the expected result. The authors also tested feeding new cases back into repair. The historical-example experiment asks whether supplying one output already observable before a review decision changes the next editor's submission, compared with supplying a nearby output from the same version. [Authors' paper](https://cs.brown.edu/people/qxin/papers/testgen_issta17.pdf) · [ISSTA publication record](https://doi.org/10.1145/3092703.3092718)
+
 On November 24, 2026 we read the graph atlas loader at the NetworkX
 pre-decision commit and used its bundled edge-list file. It yields
 1,253 indexed graphs on up to seven nodes. The exported-patch

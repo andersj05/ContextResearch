@@ -1,0 +1,5 @@
+# Restore the immediate parent as an ordinary baseline
+
+Specified November 25 after the Click reversion had been identified in earlier work and before retrieving SymPy's parent or grading the new editors. Use the immediate first parent of each handoff's incumbent commit, regardless of whether its source or behavior differs from the incumbent. Retrieve the same fully qualified method from that commit and transplant it onto the complete incumbent checkout. Do not search farther back in history, repair the retrieved code, or choose a parent based on a grade.
+
+Count applicable restorations, the original four or six public behavioral checks, the revised named test, and agreement with every one of the 48 primary and 96 additional outputs. Report both projects, even if the parent is identical, fails the review, or is missing. The previous Click study already established that its next method was identical to this parent. SymPy's immediate parent was not examined for this baseline before specifying it. This is a two-case offline VCS baseline. It makes zero editor calls. Dates, Git blob identities and source sizes are separate from model token costs.
