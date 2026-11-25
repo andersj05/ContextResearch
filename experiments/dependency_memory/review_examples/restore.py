@@ -68,11 +68,44 @@ def evaluate(case, record):
                 revised=tests["cases"], outputs=grouped, mismatch_indices=mismatch)
 
 
+def verify():
+    parents = read(OUT / "parent-methods.json")
+    grades = read(OUT / "parent-grades.json")
+    controls = read(OUT / "controls.json")
+    materials = read(PRIOR / "formatting-methods.json")
+    sources = read(PRIOR / "formatting-sources.json")
+    assert set(parents) == set(grades) == set(CASES)
+    result = {}
+    for case, parent in parents.items():
+        run = grades[case]
+        assert parent["start"] == sources[case]["pins"]["start"]["commit"]
+        assert parent["parent"]["committedDate"] <= sources[case]["cutoff"]
+        assert parent["parent"]["oid"] == parent["parent_blob"]["commit"]
+        method = parent["method"]
+        assert run["applicable"] and run["method_sha256"] == sha(method.encode())
+        assert run["method_utf8_bytes"] == len(method.encode())
+        assert run["equals_start"] == (method == materials[case]["start"]["method"])
+        assert run["equals_next"] == (method == materials[case]["next"]["method"])
+        reference = controls[case]["runs"][controls[case]["labels"]["next"]]
+        assert set(reference["revised"]) == set(run["revised"])
+        assert run["public"] == (run["public_status"] == "pass" and run["public_assertions_reached"] == COUNTS[case][0])
+        matches = {}
+        for group, values in reference["outputs"].items():
+            wrong = [i for i, (a, b) in enumerate(zip(values, run["outputs"][group], strict=True)) if a != b]
+            assert wrong == run["mismatch_indices"][group]
+            matches[group] = len(values) - len(wrong)
+        result[case] = dict(public=run["public"], matches=matches)
+    return result
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("stage", choices=("source", "grade"))
-    if parser.parse_args().stage == "source":
+    parser.add_argument("stage", choices=("source", "grade", "verify"))
+    stage = parser.parse_args().stage
+    if stage == "source":
         print({case: r["parent"]["oid"] for case, r in source().items()})
+    elif stage == "verify":
+        print(verify())
     else:
         runtime_check()
         parents = read(OUT / "parent-methods.json")
