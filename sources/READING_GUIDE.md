@@ -665,3 +665,9 @@ sub-block under a specified low-density burst model, extending the
 Wolf–Elspas error-location tradition. Their restriction on admissible
 patterns matters for comparison with arbitrary within-group verdicts.
 [Original study](https://www.kurims.kyoto-u.ac.jp/EMIS/journals/AUA/acta33/Paper14-Acta33-13.pdf).
+
+## Historical review handoffs, November 24, 2026
+
+The SWE-bench Verified report gives a worked warning-string example. The issue supplies a behavioral problem and the test also requires particular prose. Song et al.'s abstract and publisher summary describe a system that retrieves passages from developer conversations for code refinement. Nujhat's repository abstract describes historical snapshot resets and execution-based review grades. The thesis PDF is under embargo until September 30, 2028. The comparison uses the public abstract and does not establish what other controls the full thesis includes. [SWE-bench Verified](https://openai.com/index/introducing-swe-bench-verified/) · [Conidfine](https://doi.org/10.1016/j.neunet.2026.108650) · [TU Delft thesis record](https://repository.tudelft.nl/record/uuid:26ae7d55-b89c-4498-8472-1f5491832bd5)
+
+The Click maintainer decided how single choices should appear on June 30, 2023. SymPy's reviewer requested the unevaluated power on December 8, 2025. The separate integer-conversion issue supplies an earlier diagnostic. The research package records the publication and edit timestamps, original source revisions and changed tests. [Click decision](https://github.com/pallets/click/pull/2365#issuecomment-1614987153) · [SymPy review](https://github.com/sympy/sympy/pull/28696#discussion_r2598421170) · [SymPy integer issue](https://github.com/sympy/sympy/issues/28221)

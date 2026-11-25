@@ -2,6 +2,8 @@
 
 These are distinctions to verify and explain, not declarations of novelty. The detailed review is in the September 16 proposal and survey. The focused bibliography records verified titles and authors; outstanding final publication metadata are identified in its notes.
 
+SWE-bench Verified documents overly specific tests, including a warning whose wording an issue did not supply [@swebenchverified2024]. Conidfine retrieves review conversation to disambiguate code refinements [@song2026conidfine]. Nujhat reconstructs multi-round reviews, resets to historical developer snapshots and grades patches by execution [@nujhat2026review]. The present study asks which decision a fresh editor could know at a particular instant, varies the review text while holding the code fixed, and scores each submission under the earlier and later tests. The available sources establish methodological overlap. They do not establish priority for this combination.
+
 SWT-Bench uses issue descriptions to generate regression tests and evaluates
 their capacity to filter candidate fixes [@mundler2024swtbench]. Draft 0.5
 supplies the requested invocation and measures scoped reuse, abstention and

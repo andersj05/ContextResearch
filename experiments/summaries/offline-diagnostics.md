@@ -5,6 +5,24 @@
 Generated from [registry.csv](../registry.csv); original reports and frozen
 contracts remain authoritative. Summaries describe the dated study scope.
 
+## review-contract-transfer
+
+**What did the review require before the test?** — 2026-11-24 · completed
+
+Across 38 unused PRs with 250 review messages there was no additional adopted prospective exception request. Two PRs added exception assertions and one matched wording. Reusing the linked SymPy issue's diagnostic or doubling the accepted word spaces failed both upstream cases and passed both type-only cases. Dated formatting controls also recovered an actual stale exact-string test.
+
+**Limits:** Finite convenience frame, 32 of 38 PRs from SymPy and one investigator. Wording changes were constructed. The two formatting disputes were identified during review.
+
+Claims: [C111, C112](../../paper/claims.csv).
+
+Read first: [experiments/dependency_memory/results/review_transfer_2026-11-24/REPORT.md](../dependency_memory/results/review_transfer_2026-11-24/REPORT.md).
+
+Implementation: [experiments/dependency_memory/review_transfer](../dependency_memory/review_transfer).
+
+Protocol: [experiments/dependency_memory/review_transfer/PROTOCOL.md](../dependency_memory/review_transfer/PROTOCOL.md); [experiments/dependency_memory/review_transfer/WORDING.md](../dependency_memory/review_transfer/WORDING.md).
+
+Saved results: [experiments/dependency_memory/results/review_transfer_2026-11-24](../dependency_memory/results/review_transfer_2026-11-24).
+
 ## issue-checks
 
 **Which repair checks survived code review?** — 2026-11-24 · offline-complete
@@ -58,22 +76,6 @@ Implementation: [experiments/dependency_memory/scope_handoff/comparison_replay.p
 Protocol: [experiments/dependency_memory/scope_handoff/TWO_BIT_PROTOCOL.md](../dependency_memory/scope_handoff/TWO_BIT_PROTOCOL.md); [experiments/dependency_memory/scope_handoff/PREFIX_PROTOCOL.md](../dependency_memory/scope_handoff/PREFIX_PROTOCOL.md); [experiments/dependency_memory/scope_handoff/REGRESSION_COVERAGE.md](../dependency_memory/scope_handoff/REGRESSION_COVERAGE.md); [experiments/dependency_memory/scope_handoff/BACKEND_RECOVERY.md](../dependency_memory/scope_handoff/BACKEND_RECOVERY.md).
 
 Saved results: [experiments/dependency_memory/results/two_bit_handoff_2026-11-24](../dependency_memory/results/two_bit_handoff_2026-11-24).
-
-## review-contract-transfer
-
-**What did the review require before the test?** — 2026-11-24 · checkpoint
-
-Frozen transfer screen on all 38 remaining PRs in the prior functional-repair frame.
-
-**Limits:** One convenience sample, dominated by SymPy. No outcomes at frame freeze.
-
-Read first: [experiments/dependency_memory/review_transfer/PROTOCOL.md](../dependency_memory/review_transfer/PROTOCOL.md).
-
-Implementation: [experiments/dependency_memory/review_transfer](../dependency_memory/review_transfer).
-
-Protocol: [experiments/dependency_memory/review_transfer/PROTOCOL.md](../dependency_memory/review_transfer/PROTOCOL.md).
-
-Saved results: [experiments/dependency_memory/results/review_transfer_2026-11-24](../dependency_memory/results/review_transfer_2026-11-24).
 
 ## late-reference-grade-replay
 
