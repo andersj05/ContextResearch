@@ -1,0 +1,7 @@
+# Can the same example check a submitted patch?
+
+Secondary analysis specified after the packet freeze and transport calibration, before inspecting any new editor answer or grade on November 25. Selecting the two examples used earlier development results. Their use as an offline pass/fail check is a separate question from giving an example to an editor.
+
+Consider all 36 fresh assigned patches and, separately, the six decision-only editors per project who never saw either example. A candidate policy accepts a patch when it meets the dated public checks. Two alternative policies additionally require its output to match the comparison example or the targeted example respectively. Offline execution uses exactly the same historical inputs and outputs the editor could have been given. The original patch is preserved.
+
+For each policy and project, cross-tabulate accept/reject against (1) the public checks plus all 48 historical outputs, and (2) the same grade plus all 96 extension outputs. The demonstrated inputs are absent from both grids. Report correct accepts, false accepts, false rejects and correct rejects. If a policy accepts zero patches, report its count directly. An invalid or missing submission fails the grade and is ineligible for acceptance. The wide grade includes the public checks by definition. This comparison assesses what a check caught in the submitted cohort. It does not measure a subsequent rewrite or performance when a selector must discover the example.
