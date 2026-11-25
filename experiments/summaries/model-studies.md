@@ -8,6 +8,22 @@ contracts remain authoritative. Summaries describe the dated study scope.
 Reported costs and counts are study-specific. These studies do not establish
 production or native-compaction gains. Missing answers remain missing.
 
+## review-behavior-examples
+
+**One observed output in a patch handoff** — 2026-11-25 · prepared
+
+Frozen fresh-editor comparison of a decision alone, a nearby example and a targeted historical example on two known formatting disputes.
+
+**Limits:** Examples selected after inspecting earlier failures. Model outcomes pending at freeze.
+
+Read first: [experiments/dependency_memory/review_examples/PROTOCOL.md](../dependency_memory/review_examples/PROTOCOL.md).
+
+Implementation: [experiments/dependency_memory/review_examples](../dependency_memory/review_examples).
+
+Protocol: [experiments/dependency_memory/review_examples/PROTOCOL.md](../dependency_memory/review_examples/PROTOCOL.md).
+
+Saved results: [experiments/dependency_memory/results/review_examples_2026-11-25](../dependency_memory/results/review_examples_2026-11-25).
+
 ## formatting-review-editors
 
 **Fresh editors graded before and after the review decision** — 2026-11-24 · completed
