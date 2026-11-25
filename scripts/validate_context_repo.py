@@ -1245,6 +1245,35 @@ def main() -> int:
     except (AssertionError, ValueError, OSError, KeyError, TypeError) as exc:
         errors.append(f"Review transfer evidence differs from the archived records: {exc}")
 
+    from experiments.dependency_memory.review_examples.analysis import verify as verify_review_examples
+    from experiments.dependency_memory.review_examples.common import OUT as review_examples_dir
+    from experiments.dependency_memory.review_examples.gate import table as review_example_gate
+    from experiments.dependency_memory.review_examples.restore import verify as verify_review_parents
+    from experiments.dependency_memory.review_examples.repair import summarize as review_repair_summary
+    from experiments.dependency_memory.review_examples.previous_fix import verify as verify_wider_reciprocal_fix
+    try:
+        examples = verify_review_examples()
+        counts["historical_example_editor_sessions"] = examples["distinct_editors"]
+        counts["historical_example_primary_passes"] = {
+            case: {arm: row["counts"].get("primary", 0) for arm, row in study["arms"].items()}
+            for case, study in examples["cases"].items()
+        }
+        assert review_example_gate() == json.loads((review_examples_dir / "gate.json").read_bytes())
+        counts["historical_example_parent_restorations"] = verify_review_parents()
+        second_edit = review_repair_summary()
+        assert second_edit == json.loads((review_examples_dir / "repair/summary.json").read_bytes())
+        counts["historical_example_second_edit_sessions"] = second_edit["distinct_editors"]
+        counts["historical_example_previous_fix_wider_misses"] = verify_wider_reciprocal_fix()
+        controls = json.loads((review_examples_dir / "controls.json").read_bytes())
+        full_revisions = json.loads((review_examples_dir / "whole-revision.json").read_bytes())
+        for case, entry in controls.items():
+            reference = entry["runs"][entry["labels"]["next"]]
+            outputs = reference["outputs"]
+            assert full_revisions[case]["values"] == outputs["primary"] + outputs["extension"] + outputs["examples"]
+            assert full_revisions[case]["revised_test"] == reference["revised"]
+    except (AssertionError, ValueError, OSError, KeyError, TypeError) as exc:
+        errors.append(f"Historical-example study differs from its frozen evidence: {exc}")
+
     print(json.dumps({"status": "FAIL" if errors else "PASS", "checks": counts, "errors": errors}, indent=2))
     return bool(errors)
 

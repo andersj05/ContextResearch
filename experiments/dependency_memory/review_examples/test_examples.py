@@ -4,6 +4,7 @@ from ..repair_check_pilot.intake import read
 from .checks import arguments
 from .common import ARMS, CASES, OUT, PRIOR
 from .design import packets, schedule
+from . import repair
 
 
 class HistoricalExamples(unittest.TestCase):
@@ -33,6 +34,19 @@ class HistoricalExamples(unittest.TestCase):
                 self.assertNotIn(example, group["primary"])
                 self.assertNotIn(example + [default], group["extension"])
             self.assertEqual(len({repr(args) for args in group["extension"]}), 96)
+
+    def test_repair_packets_differ_only_in_recorded_candidate_output(self):
+        fixed = repair.candidates()
+        for case, candidate in fixed.items():
+            reference = repair.packet(case, "reference", candidate)
+            measured = repair.packet(case, "measured", candidate)
+            self.assertNotEqual(candidate["expected"], candidate["actual"])
+            self.assertEqual(reference.count("(not supplied)"), 1)
+            self.assertEqual(reference.replace("(not supplied)", candidate["actual"]), measured)
+            self.assertEqual(measured.count(candidate["method"]), 1)
+            for block in range(1, 5):
+                arms = [r["arm"] for r in repair.schedule() if r["block"] == block and r["case"] == case]
+                self.assertCountEqual(arms, repair.ARMS)
 
 
 if __name__ == "__main__":

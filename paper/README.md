@@ -22,6 +22,8 @@ Generated files are under ignored `build/paper/`. No external typesetting softwa
 
 ## Current draft and update discipline
 
+Living draft v0.62 compares giving editors a historical example, running it on their patch, and showing a later editor the resulting mismatch. Manuscript §8.42 records the two projects and the first-parent restoration baseline. [One-page research brief](../output/pdf/patch-handoff-research-brief.pdf) · [Results and reproduction](../experiments/dependency_memory/results/review_examples_2026-11-25/REPORT.md)
+
 Living draft v0.61 follows the NetworkX result through a 38-PR transfer audit and 36 fresh editors in manuscript §8.41 and claims C111–C115. The old SymPy test ranked withholding a decision ahead of providing it. The revised test reversed the ranking on the same patches and still missed five adjacent formatting regressions. [Review transfer study](../experiments/dependency_memory/results/review_transfer_2026-11-24/REPORT.md)
 
 Living draft v0.60 adds the fresh NetworkX editor experiment in

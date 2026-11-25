@@ -16,7 +16,7 @@ this catalog; see [scope and maintenance](README.md).
 
 | Study | Evidence date | Status |
 |---|---|---|
-| [One observed output in a patch handoff](summaries/model-studies.md#review-behavior-examples) | 2026-11-25 | prepared |
+| [Showing, executing and reporting one historical example](summaries/model-studies.md#review-behavior-examples) | 2026-11-25 | completed |
 | [Fresh editors graded before and after the review decision](summaries/model-studies.md#formatting-review-editors) | 2026-11-24 | completed |
 | [Fresh editors at a NetworkX review decision](summaries/model-studies.md#networkx-review-editors) | 2026-11-24 | completed |
 | [Tracing a failing example on fresh repair issues](summaries/model-studies.md#trace-repair) | 2026-11-24 | closed-with-gaps |

@@ -2976,3 +2976,7 @@ When handing off this conversion method, include the author's dated decision abo
 ## November 24, 2026 — Grade handoffs against the decision and the dated tests
 
 For a historical review handoff, record the binding review text, incumbent code and contemporaneous test before comparing editors. Run both the incumbent and subsequent acceptance checks on the same submissions. The old SymPy test ranked withholding the final decision above providing it. The revised test ranked the same patches in the opposite order. Keep selection labor and within-PR replication visible in any publication claim. [Methods and results](../experiments/dependency_memory/results/review_transfer_2026-11-24/REPORT.md)
+
+## November 25, 2026 — Execute the historical example on the proposed patch
+
+For these two formatting disputes, carrying the targeted output into the first prompt produced no patch passing the review checks and all 48 primary inputs. Executing that call identified a specific wrong output on 32 of 33 public-passing first patches. Keep the date and source of the expected behavior with the check. Include direct restoration from version history when the request is a reversion. In a field test, select an example using only pre-handoff evidence, allow abstention, and account for finding and running it. [First edits, patch checks and second edits](../experiments/dependency_memory/results/review_examples_2026-11-25/REPORT.md)

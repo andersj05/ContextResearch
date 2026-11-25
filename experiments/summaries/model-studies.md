@@ -10,17 +10,19 @@ production or native-compaction gains. Missing answers remain missing.
 
 ## review-behavior-examples
 
-**One observed output in a patch handoff** — 2026-11-25 · prepared
+**Showing, executing and reporting one historical example** — 2026-11-25 · completed
 
-Frozen fresh-editor comparison of a decision alone, a nearby example and a targeted historical example on two known formatting disputes.
+The targeted example yielded zero first-edit primary passes on each PR. Running it flagged 32 of 33 public-passing patches. On a fixed SymPy candidate, reporting the measured failure yielded four of four public-plus-48 passes versus zero of four with expected output alone. Neither repair arm passed on Click, where restoring the parent method matched all 144 inputs.
 
-**Limits:** Examples selected after inspecting earlier failures. Model outcomes pending at freeze.
+**Limits:** Two known failure families, human-selected examples and one model. The 36 first edits and 16 second edits answer different questions. No second edit passed the entire additional grid. The Click parent reversion motivated that baseline.
 
-Read first: [experiments/dependency_memory/review_examples/PROTOCOL.md](../dependency_memory/review_examples/PROTOCOL.md).
+Claims: [C116, C117, C118, C119, C120](../../paper/claims.csv).
+
+Read first: [experiments/dependency_memory/results/review_examples_2026-11-25/REPORT.md](../dependency_memory/results/review_examples_2026-11-25/REPORT.md); [output/pdf/patch-handoff-research-brief.pdf](../../output/pdf/patch-handoff-research-brief.pdf).
 
 Implementation: [experiments/dependency_memory/review_examples](../dependency_memory/review_examples).
 
-Protocol: [experiments/dependency_memory/review_examples/PROTOCOL.md](../dependency_memory/review_examples/PROTOCOL.md).
+Protocol: [experiments/dependency_memory/review_examples/PROTOCOL.md](../dependency_memory/review_examples/PROTOCOL.md); [experiments/dependency_memory/review_examples/GATE.md](../dependency_memory/review_examples/GATE.md); [experiments/dependency_memory/review_examples/RESTORE.md](../dependency_memory/review_examples/RESTORE.md); [experiments/dependency_memory/review_examples/REPAIR.md](../dependency_memory/review_examples/REPAIR.md).
 
 Saved results: [experiments/dependency_memory/results/review_examples_2026-11-25](../dependency_memory/results/review_examples_2026-11-25).
 

@@ -1,6 +1,6 @@
 # Before an agent forgets: inspect, retain, or recover?
 
-Living findings draft v0.61 — November 24, 2026. The [manuscript](manuscript.md) gives the complete argument. The [claim register](claims.csv) links each substantive statement to its evidence.
+Living findings draft v0.62 — November 25, 2026. The [one-page research brief](../output/pdf/patch-handoff-research-brief.pdf) summarizes the review experiments. The [manuscript](manuscript.md) gives the complete argument. The [claim register](claims.csv) links each substantive statement to its evidence.
 
 ## Which test was the editor supposed to satisfy?
 
@@ -19,6 +19,18 @@ Across 38 previously unexamined PRs we found two new exception assertions in 40 
 The revised test also missed a regression. All 12 SymPy patches that saw the decision fixed ten of the incumbent's errors on a 48-input grid and broke the same five previously working integer reciprocals. Each matched 43/48. A one-condition change informed by these failures brought the first decision patch to 48/48 and 30/30 on additional inputs. All 13 Click patches that passed the public checks kept the incumbent's duplicate handling. The actual reversion restored an earlier method that printed repeated visible choices, which differed on eight grid inputs. [C115] [Input-level results and offline repair](../experiments/dependency_memory/results/review_transfer_2026-11-24/REPORT.md)
 
 We would submit these cases as a short empirical paper with a runnable artifact. A benchmark can reward discarding a decisive review message when it grades against an obsolete expectation. The contribution is an executable demonstration with the editor's information held fixed. A general policy for compressing reviews still needs automatic selection on unseen PRs, selection costs and more than one model. [Related work](related-work.md)
+
+## What did one observed output buy the next editor?
+
+We selected one pre-review output that exposed a known failure on each of Click and SymPy. Among 36 fresh editors, showing the targeted example yielded 0/6 patches on each project that met the public checks and all 48 historical outputs. Showing a nearby example of equal token length yielded 0/6 and 1/6, respectively. Decision alone yielded 0/6 on each project. The SymPy packets differed only in the evaluation flag of a reciprocal. Both showed the same output. [C116]
+
+Running the targeted call on the submitted patches flagged 15/15 public-passing Click patches and 17/18 public-passing SymPy patches. The one survivor passed all 48 primary inputs but missed eight of the 96 additional inputs. Printing a fraction in compact form and grouping a rational denominator exposed errors outside the demonstrated case. No first edit passed the wider grade. [C117]
+
+The ordinary version-history baseline also mattered. Returning Click's immediate parent method reproduced the subsequent implementation, passing the public checks and all 144 grading inputs without an editor call. The same rule on SymPy failed the review request and matched only 38/48 and 75/96 outputs. Click's restoration was already known when we froze this comparison. [C118] [Experiment and input-level results](../experiments/dependency_memory/results/review_examples_2026-11-25/REPORT.md)
+
+A separate repair round started from the first failed decision-only patch on each project. All editors saw the proposed code and the expected result. Four of four SymPy editors additionally shown what the candidate actually printed passed the public checks and all 48 primary inputs. Zero of four given the expected output alone passed. All four repairs still missed parentheses around a fractional base on the 96 further inputs. In Click, two of four editors shown the mismatch recovered the repeated visible choice, but none passed the 48-input grade in either arm. The practical result is local to these two starting patches. For a new review the open question is whether a selector can find the right check before anyone sees later code or tests. [C119] [Matched repair outcomes](../experiments/dependency_memory/results/review_examples_2026-11-25/repair/summary.json)
+
+The one-condition SymPy fix from the previous study had passed 48 primary and 30 additional inputs. Replaying the same module on the new 96 inputs found four misses, all involving the rational base 2/3. Publishing which inputs were actually checked matters even for a correction informed by an earlier grader. [C120] [Wider replay](../experiments/dependency_memory/results/review_examples_2026-11-25/previous-fix.json)
 
 ## Did giving the next editor the settled decision help?
 
