@@ -1,0 +1,60 @@
+{
+  "id": "click-2365-b01-without",
+  "status": "answered",
+  "utc": "2026-11-25T02:20:05.358602+00:00",
+  "thread": "01a21080-c8ef-7d71-9bca-656940f220fc",
+  "client": {
+    "version": "codex-cli 0.169.1",
+    "sha256": "f76f94d08b0793bfa129ae62c09341ee32ae96d57e69968ae6b8d7c71a20d8c4"
+  },
+  "model": {
+    "provider": "openai",
+    "model": "gpt-5.6-luna",
+    "sign_in": "chatgpt",
+    "prior_turns": 0,
+    "active_mcp": 0,
+    "project_instructions": 0,
+    "common_instruction_sha256": "263fbf5f86b6338244e956ebe986e34e3aecafb5c061fe95d140a677b8d60714"
+  },
+  "effort": "low",
+  "prompt_sha256": "3d2bd006b5b4088c2c36fe52a6b76363ed9a8fc4604b162b111c461d799e4642",
+  "frozen_at": "c3d06f687b9dc4a8f3924d63bb34825068cadfcc",
+  "usage": {
+    "inputTokens": 3183,
+    "cachedInputTokens": 0,
+    "outputTokens": 788,
+    "reasoningOutputTokens": 516,
+    "totalTokens": 3971
+  },
+  "turn": "01a21080-c973-70f1-a60e-02758eb160c8",
+  "usage_reported": {
+    "inputTokens": 3183,
+    "cachedInputTokens": 0,
+    "outputTokens": 788,
+    "reasoningOutputTokens": 516,
+    "totalTokens": 3971
+  },
+  "final_text": "{\"answer\":\"def get_metavar(self, param: \\\"Parameter\\\") -> str:\\n    # Use choice ParamTypes if choices are hidden.\\n    if param.param_type_name == \\\"option\\\" and not param.show_choices:  # type: ignore\\n        _choices = [\\n            convert_type(type(choice)).name.upper() for choice in self.choices\\n        ]\\n    else:\\n        _choices = [str(i) for i in self.choices]\\n\\n    # Dedupe choices\\n    _choices = [*dict.fromkeys(_choices)]\\n\\n    # Create choices_str\\n    choices_str = \\\"|\\\".join(_choices)\\n\\n    if param.param_type_name == \\\"option\\\" and not param.show_choices:  # type: ignore\\n        return choices_str\\n\\n    # Use no braces if single choice\\n    if len(_choices) < 2:\\n        return choices_str\\n\\n    # Use curly braces to indicate a required argument.\\n    if param.required and param.param_type_name == \\\"argument\\\":\\n        return f\\\"{{{choices_str}}}\\\"\\n\\n    # Use square braces to indicate an option or optional argument.\\n    return f\\\"[{choices_str}]\\\"\"}",
+  "answer": "def get_metavar(self, param: \"Parameter\") -> str:\n    # Use choice ParamTypes if choices are hidden.\n    if param.param_type_name == \"option\" and not param.show_choices:  # type: ignore\n        _choices = [\n            convert_type(type(choice)).name.upper() for choice in self.choices\n        ]\n    else:\n        _choices = [str(i) for i in self.choices]\n\n    # Dedupe choices\n    _choices = [*dict.fromkeys(_choices)]\n\n    # Create choices_str\n    choices_str = \"|\".join(_choices)\n\n    if param.param_type_name == \"option\" and not param.show_choices:  # type: ignore\n        return choices_str\n\n    # Use no braces if single choice\n    if len(_choices) < 2:\n        return choices_str\n\n    # Use curly braces to indicate a required argument.\n    if param.required and param.param_type_name == \"argument\":\n        return f\"{{{choices_str}}}\"\n\n    # Use square braces to indicate an option or optional argument.\n    return f\"[{choices_str}]\"",
+  "completed": true,
+  "events": {
+    "remoteControl/status/changed": 1,
+    "account/updated": 1,
+    "thread/started": 1,
+    "warning": 1,
+    "thread/settings/updated": 1,
+    "thread/status/changed": 2,
+    "turn/started": 1,
+    "item/started": 3,
+    "item/completed": 3,
+    "item/agentMessage/delta": 260,
+    "turn/moderationMetadata": 1,
+    "thread/tokenUsage/updated": 1,
+    "account/rateLimits/updated": 1,
+    "turn/completed": 1
+  },
+  "message_phases": {
+    "final_answer": 1
+  },
+  "seconds": 15.9329
+}
