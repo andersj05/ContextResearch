@@ -2972,3 +2972,7 @@ review log and rereading on fresh PRs before claiming an editor benefit.
 ## November 24, 2026 — Give editors the settled review decision in this NetworkX case
 
 When handing off this conversion method, include the author's dated decision about both unsupported options. Eight of eight decision-only editors implemented the behavior while preserving conversion. Three of eight full-thread editors did so. Preserve independent regression tests and document the exception class and diagnostic wording when those details are part of acceptance. Selecting the relevant message was investigator work on one known reversal. [Evidence](../experiments/dependency_memory/results/review_editors_2026-11-24/REPORT.md)
+
+## November 24, 2026 — Grade handoffs against the decision and the dated tests
+
+For a historical review handoff, record the binding review text, incumbent code and contemporaneous test before comparing editors. Run both the incumbent and subsequent acceptance checks on the same submissions. The old SymPy test ranked withholding the final decision above providing it. The revised test ranked the same patches in the opposite order. Keep selection labor and within-PR replication visible in any publication claim. [Methods and results](../experiments/dependency_memory/results/review_transfer_2026-11-24/REPORT.md)

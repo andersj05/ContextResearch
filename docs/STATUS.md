@@ -1,5 +1,7 @@
 # Current research status
 
+November 24, 2026. On one SymPy handoff the old test passed zero of 12 patches whose editor saw the reviewer's final decision and five of six whose editor lacked it. The revised test passed all 12 and zero of six on the same code. On Click, decision-only, full-thread and withheld-message editors passed the public grade on six, five and two of six submissions. In a separate 38-PR screen only one new exception assertion matched diagnostic wording. Both reasonable wording substitutions failed its two cases. [Transfer results and limits](../experiments/dependency_memory/results/review_transfer_2026-11-24/REPORT.md)
+
 November 24, 2026. Eight fresh editors given the settled NetworkX review decision passed the behavioral patch grade, compared with three of eight given the full thread and zero of eight with the final message withheld. The decision handoff used 33.8% fewer total editor tokens than the full thread. No fresh patch passed all 39 upstream cases. The later suite required an exception class and wording absent from the review. [Experiment and follow-up](../experiments/dependency_memory/results/review_editors_2026-11-24/REPORT.md)
 
 November 24, 2026. Added checks written from seven issue reports caught

@@ -1,6 +1,24 @@
 # Before an agent forgets: inspect, retain, or recover?
 
-Living findings draft v0.60 — November 24, 2026. The [manuscript](manuscript.md) gives the complete argument. The [claim register](claims.csv) links each substantive statement to its evidence.
+Living findings draft v0.61 — November 24, 2026. The [manuscript](manuscript.md) gives the complete argument. The [claim register](claims.csv) links each substantive statement to its evidence.
+
+## Which test was the editor supposed to satisfy?
+
+In SymPy, changing the date of a single test reversed which handoff appeared to work. With the reviewer's decision, all 12 fresh patches passed the revised test and none passed the old one. Without the final decision, five of six passed the old test and none passed the revised one. These were the same 18 patches on the same checkout. The reviewer asked the printer to display an unevaluated denominator as `1/(3²)`. The old test required `1/9`. On Click the old substring check accepted both historical implementations of single-choice brackets. [C112] [C114] [Dated tests and patch-level evidence](../experiments/dependency_memory/results/review_transfer_2026-11-24/REPORT.md)
+
+| PR | Decision only | Full review through decision | Final message withheld |
+| --- | ---: | ---: | ---: |
+| NetworkX #7750 | 8/8 | 3/8 | 0/8 |
+| Click #2365 | 6/6 | 5/6 | 2/6 |
+| SymPy #28696 | 6/6 | 6/6 | 0/6 |
+
+Each cell counts editors whose method implemented the dated public behavior and passed the declared regression checks. Giving only the decision used 33.8%, 7.7% and 17.6% fewer total editor tokens than the full review on NetworkX, Click and SymPy respectively. The NetworkX quality difference shrank on Click and disappeared on SymPy. The final resolution helped relative to withholding it on every case. The two transfer cases came from reading an imbalanced independent frame for disagreements. All three decisions were the latest messages at the chosen cutoff. [C108] [C113] [New editor results](../experiments/dependency_memory/results/review_transfer_2026-11-24/summary.json)
+
+Across 38 previously unexamined PRs we found two new exception assertions in 40 changed test files. One matched a phrase absent from the linked issue and parent implementation. Reusing the diagnostic the reporter had actually seen failed both upstream cases. Doubling only the spaces of the accepted diagnostic also failed both. Removing just the wording requirement let both edits pass, while the same tests still caught an incorrect exception class. No review in the 38 met the frozen definition of a second prospective request to raise. This independently tests the grading mechanism on another project. [C111] [SymPy wording controls](../experiments/dependency_memory/results/review_transfer_2026-11-24/wording.json)
+
+The revised test also missed a regression. All 12 SymPy patches that saw the decision fixed ten of the incumbent's errors on a 48-input grid and broke the same five previously working integer reciprocals. Each matched 43/48. A one-condition change informed by these failures brought the first decision patch to 48/48 and 30/30 on additional inputs. All 13 Click patches that passed the public checks kept the incumbent's duplicate handling. The actual reversion restored an earlier method that printed repeated visible choices, which differed on eight grid inputs. [C115] [Input-level results and offline repair](../experiments/dependency_memory/results/review_transfer_2026-11-24/REPORT.md)
+
+We would submit these cases as a short empirical paper with a runnable artifact. A benchmark can reward discarding a decisive review message when it grades against an obsolete expectation. The contribution is an executable demonstration with the editor's information held fixed. A general policy for compressing reviews still needs automatic selection on unseen PRs, selection costs and more than one model. [Related work](related-work.md)
 
 ## Did giving the next editor the settled decision help?
 

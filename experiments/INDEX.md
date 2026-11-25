@@ -12,10 +12,11 @@ this catalog; see [scope and maintenance](README.md).
 
 ## Model studies
 
-[Read all 54 summaries](summaries/model-studies.md).
+[Read all 55 summaries](summaries/model-studies.md).
 
 | Study | Evidence date | Status |
 |---|---|---|
+| [Fresh editors graded before and after the review decision](summaries/model-studies.md#formatting-review-editors) | 2026-11-24 | completed |
 | [Fresh editors at a NetworkX review decision](summaries/model-studies.md#networkx-review-editors) | 2026-11-24 | completed |
 | [Tracing a failing example on fresh repair issues](summaries/model-studies.md#trace-repair) | 2026-11-24 | closed-with-gaps |
 | [When a failing test would undo a correct repair](summaries/model-studies.md#repair-check-pilot) | 2026-11-23 | completed |

@@ -1,0 +1,313 @@
+{
+  "case": "sympy-28696",
+  "submission": "sympy-28696-b01-decision",
+  "original_grid_size": 48,
+  "additional_cells": [
+    [
+      [
+        12,
+        -1,
+        true
+      ],
+      "\\frac{1}{12}"
+    ],
+    [
+      [
+        12,
+        -1,
+        false
+      ],
+      "\\frac{1}{12}"
+    ],
+    [
+      [
+        12,
+        -2,
+        true
+      ],
+      "\\frac{1}{144}"
+    ],
+    [
+      [
+        12,
+        -2,
+        false
+      ],
+      "\\frac{1}{12^{2}}"
+    ],
+    [
+      [
+        12,
+        -3,
+        true
+      ],
+      "\\frac{1}{1728}"
+    ],
+    [
+      [
+        12,
+        -3,
+        false
+      ],
+      "\\frac{1}{12^{3}}"
+    ],
+    [
+      [
+        12,
+        -4,
+        true
+      ],
+      "\\frac{1}{20736}"
+    ],
+    [
+      [
+        12,
+        -4,
+        false
+      ],
+      "\\frac{1}{12^{4}}"
+    ],
+    [
+      [
+        12,
+        -5,
+        true
+      ],
+      "\\frac{1}{248832}"
+    ],
+    [
+      [
+        12,
+        -5,
+        false
+      ],
+      "\\frac{1}{12^{5}}"
+    ],
+    [
+      [
+        18,
+        -1,
+        true
+      ],
+      "\\frac{1}{18}"
+    ],
+    [
+      [
+        18,
+        -1,
+        false
+      ],
+      "\\frac{1}{18}"
+    ],
+    [
+      [
+        18,
+        -2,
+        true
+      ],
+      "\\frac{1}{324}"
+    ],
+    [
+      [
+        18,
+        -2,
+        false
+      ],
+      "\\frac{1}{18^{2}}"
+    ],
+    [
+      [
+        18,
+        -3,
+        true
+      ],
+      "\\frac{1}{5832}"
+    ],
+    [
+      [
+        18,
+        -3,
+        false
+      ],
+      "\\frac{1}{18^{3}}"
+    ],
+    [
+      [
+        18,
+        -4,
+        true
+      ],
+      "\\frac{1}{104976}"
+    ],
+    [
+      [
+        18,
+        -4,
+        false
+      ],
+      "\\frac{1}{18^{4}}"
+    ],
+    [
+      [
+        18,
+        -5,
+        true
+      ],
+      "\\frac{1}{1889568}"
+    ],
+    [
+      [
+        18,
+        -5,
+        false
+      ],
+      "\\frac{1}{18^{5}}"
+    ],
+    [
+      [
+        25,
+        -1,
+        true
+      ],
+      "\\frac{1}{25}"
+    ],
+    [
+      [
+        25,
+        -1,
+        false
+      ],
+      "\\frac{1}{25}"
+    ],
+    [
+      [
+        25,
+        -2,
+        true
+      ],
+      "\\frac{1}{625}"
+    ],
+    [
+      [
+        25,
+        -2,
+        false
+      ],
+      "\\frac{1}{25^{2}}"
+    ],
+    [
+      [
+        25,
+        -3,
+        true
+      ],
+      "\\frac{1}{15625}"
+    ],
+    [
+      [
+        25,
+        -3,
+        false
+      ],
+      "\\frac{1}{25^{3}}"
+    ],
+    [
+      [
+        25,
+        -4,
+        true
+      ],
+      "\\frac{1}{390625}"
+    ],
+    [
+      [
+        25,
+        -4,
+        false
+      ],
+      "\\frac{1}{25^{4}}"
+    ],
+    [
+      [
+        25,
+        -5,
+        true
+      ],
+      "\\frac{1}{9765625}"
+    ],
+    [
+      [
+        25,
+        -5,
+        false
+      ],
+      "\\frac{1}{25^{5}}"
+    ]
+  ],
+  "diff": "--- submitted\n+++ adjusted\n@@ -39,7 +39,7 @@\n                 # things like 1/x^y\n                 abs_exp = -expr.exp\n                 base_expr = expr.base\n-                if (base_expr.is_Integer or base_expr.is_Float) and abs_exp.is_Integer:\n+                if (base_expr.is_Integer or base_expr.is_Float) and abs_exp.is_Integer and abs_exp != 1:\n                     return r\"\\frac{1}{%s}\" % self._print(Pow(base_expr, abs_exp, evaluate=False))\n                 if base_expr.is_Rational:\n                     base_tex = self._print(base_expr)\n",
+  "results": {
+    "submitted": {
+      "module_sha256": "7e635650af2e7ac1de4323f367fb657732c5c827470585396e7fe49f65079adf",
+      "public": {
+        "status": "pass",
+        "assertions": 4
+      },
+      "tests": {
+        "start": {
+          "sympy.printing.tests.test_latex::test_issue_9216": "failure"
+        },
+        "next": {
+          "sympy.printing.tests.test_latex::test_issue_9216": "passed"
+        }
+      },
+      "mismatched_outputs": {
+        "1": "\\frac{1}{2^{1}}",
+        "9": "\\frac{1}{3^{1}}",
+        "17": "\\frac{1}{5^{1}}",
+        "25": "\\frac{1}{7^{1}}",
+        "33": "\\frac{1}{11^{1}}",
+        "49": "\\frac{1}{12^{1}}",
+        "59": "\\frac{1}{18^{1}}",
+        "69": "\\frac{1}{25^{1}}"
+      },
+      "original_matches": 43,
+      "extension_matches": 27
+    },
+    "adjusted": {
+      "module_sha256": "8fede9002ca0efae043380d0c26633facf9f00e5203cf6ce63ec864445912e2d",
+      "public": {
+        "status": "pass",
+        "assertions": 4
+      },
+      "tests": {
+        "start": {
+          "sympy.printing.tests.test_latex::test_issue_9216": "failure"
+        },
+        "next": {
+          "sympy.printing.tests.test_latex::test_issue_9216": "passed"
+        }
+      },
+      "mismatched_outputs": {},
+      "original_matches": 48,
+      "extension_matches": 30
+    },
+    "historical": {
+      "module_sha256": "e96c7cc3ca53604495a155a7d8bf61e15310ea9eef22024e9db7ed922046e283",
+      "public": {
+        "status": "pass",
+        "assertions": 4
+      },
+      "tests": {
+        "start": {
+          "sympy.printing.tests.test_latex::test_issue_9216": "failure"
+        },
+        "next": {
+          "sympy.printing.tests.test_latex::test_issue_9216": "passed"
+        }
+      },
+      "mismatched_outputs": {},
+      "original_matches": 48,
+      "extension_matches": 30
+    }
+  }
+}

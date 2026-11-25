@@ -1227,6 +1227,24 @@ def main() -> int:
     except (ValueError, OSError, KeyError, TypeError) as exc:
         errors.append(f"NetworkX review editor validation failed: {exc}")
 
+    from experiments.dependency_memory.review_transfer.analysis import verify as verify_review_transfer
+    from experiments.dependency_memory.review_transfer.grid import summarize as formatting_grid_summary
+    from experiments.dependency_memory.review_transfer.repeat import verify as verify_reapplied_transfer
+    from experiments.dependency_memory.review_transfer.unit_power import verify as verify_reciprocal_control
+    try:
+        transfer = verify_review_transfer()
+        counts["review_transfer_screened_prs"] = transfer["screen"]["prs"]
+        counts["review_transfer_distinct_editor_threads"] = transfer["distinct_editor_threads"]
+        grid = formatting_grid_summary()
+        saved = ROOT / "experiments/dependency_memory/results/review_transfer_2026-11-24/grid-summary.json"
+        if grid != json.loads(saved.read_bytes()):
+            errors.append("Formatting grid summary differs from per-method input outcomes")
+        counts["review_transfer_grid_cases_per_method"] = 48
+        counts["review_transfer_reapplied_methods"] = verify_reapplied_transfer()
+        counts["review_transfer_reciprocal_control"] = verify_reciprocal_control()
+    except (AssertionError, ValueError, OSError, KeyError, TypeError) as exc:
+        errors.append(f"Review transfer evidence differs from the archived records: {exc}")
+
     print(json.dumps({"status": "FAIL" if errors else "PASS", "checks": counts, "errors": errors}, indent=2))
     return bool(errors)
 

@@ -22,6 +22,8 @@ Generated files are under ignored `build/paper/`. No external typesetting softwa
 
 ## Current draft and update discipline
 
+Living draft v0.61 follows the NetworkX result through a 38-PR transfer audit and 36 fresh editors in manuscript §8.41 and claims C111–C115. The old SymPy test ranked withholding a decision ahead of providing it. The revised test reversed the ranking on the same patches and still missed five adjacent formatting regressions. [Review transfer study](../experiments/dependency_memory/results/review_transfer_2026-11-24/REPORT.md)
+
 Living draft v0.60 adds the fresh NetworkX editor experiment in
 manuscript §8.40 and claims C108–C110. It reports patch behavior,
 independent upstream acceptance and a corrected patch tested on every

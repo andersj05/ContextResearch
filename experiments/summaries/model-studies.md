@@ -8,6 +8,24 @@ contracts remain authoritative. Summaries describe the dated study scope.
 Reported costs and counts are study-specific. These studies do not establish
 production or native-compaction gains. Missing answers remain missing.
 
+## formatting-review-editors
+
+**Fresh editors graded before and after the review decision** — 2026-11-24 · completed
+
+Across 36 fresh editor calls, Click gave 6/6 decision-only, 5/6 full-thread and 2/6 withheld-message public passes. SymPy gave 6/6, 6/6 and 0/6. The actual old SymPy test favored withholding the decision, passing five of six versus zero of twelve exposed. The revised test reversed that ranking.
+
+**Limits:** Two disputes selected in the 38-PR audit, six one-turn editors per arm on one model. The current message was selected by the investigator. Costs exclude selection. The test swap covers one named upstream test per PR.
+
+Claims: [C113, C114, C115](../../paper/claims.csv).
+
+Read first: [experiments/dependency_memory/results/review_transfer_2026-11-24/REPORT.md](../dependency_memory/results/review_transfer_2026-11-24/REPORT.md).
+
+Implementation: [experiments/dependency_memory/review_transfer](../dependency_memory/review_transfer).
+
+Protocol: [experiments/dependency_memory/review_transfer/FORMATTING.md](../dependency_memory/review_transfer/FORMATTING.md); [experiments/dependency_memory/review_transfer/GRID.md](../dependency_memory/review_transfer/GRID.md); [experiments/dependency_memory/review_transfer/GRID_FOLLOWUP.md](../dependency_memory/review_transfer/GRID_FOLLOWUP.md); [experiments/dependency_memory/review_transfer/UNIT_POWER.md](../dependency_memory/review_transfer/UNIT_POWER.md).
+
+Saved results: [experiments/dependency_memory/results/review_transfer_2026-11-24](../dependency_memory/results/review_transfer_2026-11-24).
+
 ## networkx-review-editors
 
 **Fresh editors at a NetworkX review decision** — 2026-11-24 · completed
