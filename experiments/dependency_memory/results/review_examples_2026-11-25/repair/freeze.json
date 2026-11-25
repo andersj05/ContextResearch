@@ -1,0 +1,139 @@
+{
+  "seeds": {
+    "click-2365": 236520261125,
+    "sympy-28696": 2869620261125
+  },
+  "schedule": [
+    {
+      "id": "repair-click-2365-01-measured",
+      "case": "click-2365",
+      "block": 1,
+      "arm": "measured"
+    },
+    {
+      "id": "repair-click-2365-01-reference",
+      "case": "click-2365",
+      "block": 1,
+      "arm": "reference"
+    },
+    {
+      "id": "repair-sympy-28696-01-reference",
+      "case": "sympy-28696",
+      "block": 1,
+      "arm": "reference"
+    },
+    {
+      "id": "repair-sympy-28696-01-measured",
+      "case": "sympy-28696",
+      "block": 1,
+      "arm": "measured"
+    },
+    {
+      "id": "repair-click-2365-02-measured",
+      "case": "click-2365",
+      "block": 2,
+      "arm": "measured"
+    },
+    {
+      "id": "repair-click-2365-02-reference",
+      "case": "click-2365",
+      "block": 2,
+      "arm": "reference"
+    },
+    {
+      "id": "repair-sympy-28696-02-measured",
+      "case": "sympy-28696",
+      "block": 2,
+      "arm": "measured"
+    },
+    {
+      "id": "repair-sympy-28696-02-reference",
+      "case": "sympy-28696",
+      "block": 2,
+      "arm": "reference"
+    },
+    {
+      "id": "repair-click-2365-03-measured",
+      "case": "click-2365",
+      "block": 3,
+      "arm": "measured"
+    },
+    {
+      "id": "repair-click-2365-03-reference",
+      "case": "click-2365",
+      "block": 3,
+      "arm": "reference"
+    },
+    {
+      "id": "repair-sympy-28696-03-reference",
+      "case": "sympy-28696",
+      "block": 3,
+      "arm": "reference"
+    },
+    {
+      "id": "repair-sympy-28696-03-measured",
+      "case": "sympy-28696",
+      "block": 3,
+      "arm": "measured"
+    },
+    {
+      "id": "repair-click-2365-04-reference",
+      "case": "click-2365",
+      "block": 4,
+      "arm": "reference"
+    },
+    {
+      "id": "repair-click-2365-04-measured",
+      "case": "click-2365",
+      "block": 4,
+      "arm": "measured"
+    },
+    {
+      "id": "repair-sympy-28696-04-measured",
+      "case": "sympy-28696",
+      "block": 4,
+      "arm": "measured"
+    },
+    {
+      "id": "repair-sympy-28696-04-reference",
+      "case": "sympy-28696",
+      "block": 4,
+      "arm": "reference"
+    }
+  ],
+  "candidates": {
+    "click-2365": {
+      "id": "click-2365-01-decision",
+      "method": "    def get_metavar(self, param: \"Parameter\") -> str:\n        # Use choice ParamTypes if choices are hidden.\n        if param.param_type_name == \"option\" and not param.show_choices:  # type: ignore\n            _choices = [\n                convert_type(type(choice)).name.upper() for choice in self.choices\n            ]\n        else:\n            _choices = [str(i) for i in self.choices]\n\n        # Dedupe choices\n        _choices = [*dict.fromkeys(_choices)]\n\n        # Create choices_str\n        choices_str = \"|\".join(_choices)\n\n        # Use curly braces to indicate a required argument.\n        if param.required and param.param_type_name == \"argument\":\n            return f\"{{{choices_str}}}\"\n\n        # Use square braces to indicate an option or optional argument.\n        return f\"[{choices_str}]\"\n",
+      "method_sha256": "a497f93363f624eed9efcc4bd6342824de7ab9bb433cb87aed6befce4511a799",
+      "actual": "[mint]",
+      "expected": "[mint|mint]"
+    },
+    "sympy-28696": {
+      "id": "sympy-28696-01-decision",
+      "method": "    def _print_Pow(self, expr: Pow):\n        # Treat x**Rational(1,n) as special case\n        if expr.exp.is_Rational:\n            p: int = expr.exp.p  # type: ignore\n            q: int = expr.exp.q  # type: ignore\n            if abs(p) == 1 and q != 1 and self._settings['root_notation']:\n                base = self._print(expr.base)\n                if q == 2:\n                    tex = r\"\\sqrt{%s}\" % base\n                elif self._settings['itex']:\n                    tex = r\"\\root{%d}{%s}\" % (q, base)\n                else:\n                    tex = r\"\\sqrt[%d]{%s}\" % (q, base)\n                if expr.exp.is_negative:\n                    return r\"\\frac{1}{%s}\" % tex\n                else:\n                    return tex\n            elif self._settings['fold_frac_powers'] and q != 1:\n                base = self.parenthesize(expr.base, PRECEDENCE['Pow'])\n                # issue #12886: add parentheses for superscripts raised to powers\n                if expr.base.is_Symbol:\n                    base = self.parenthesize_super(base)\n                if expr.base.is_Function:\n                    return self._print(expr.base, exp=\"%s/%s\" % (p, q))\n                return r\"%s^{%s/%s}\" % (base, p, q)\n            elif expr.exp.is_negative and expr.base.is_commutative:\n                # special case for 1^(-x), issue 9216\n                if expr.base == 1:\n                    return r\"%s^{%s}\" % (expr.base, expr.exp)\n                # special case for (1/x)^(-y) and (-1/-x)^(-y), issue 20252\n                if expr.base.is_Rational:\n                    base_p: int = expr.base.p  # type: ignore\n                    base_q: int = expr.base.q  # type: ignore\n                    if base_p * base_q == abs(base_q):\n                        if expr.exp == -1:\n                            return r\"\\frac{1}{\\frac{%s}{%s}}\" % (base_p, base_q)\n                        else:\n                            return r\"\\frac{1}{(\\frac{%s}{%s})^{%s}}\" % (base_p, base_q, abs(expr.exp))\n                # things like 1/x^y\n                abs_exp = -expr.exp\n                base_expr = expr.base\n                if (base_expr.is_Integer or base_expr.is_Float) and abs_exp.is_Integer:\n                    return r\"\\frac{1}{%s}\" % self._print(Pow(base_expr, abs_exp, evaluate=False))\n                if base_expr.is_Rational:\n                    base_tex = self._print(base_expr)\n                else:\n                    if self._needs_mul_brackets(base_expr, first=False, last=True) and abs_exp != 1:\n                        base_tex = r\"\\left(%s\\right)\" % self._print(base_expr)\n                    else:\n                        base_tex = self._print(base_expr)\n                if abs_exp == 1:\n                    if self._settings.get('fold_short_frac', False):\n                        return r\"1 / %s\" % base_tex\n                    else:\n                        return r\"\\frac{1}{%s}\" % base_tex\n                exp_tex = self._print(abs_exp)\n                return r\"\\frac{1}{%s^{%s}}\" % (base_tex, exp_tex)\n\n        if expr.base.is_Function:\n            return self._print(expr.base, exp=self._print(expr.exp))\n        tex = r\"%s^{%s}\"\n        return self._helper_print_standard_power(expr, tex)\n",
+      "method_sha256": "c8e50aa1e3282a694f24b4b2b8c4fc481231eb294a5d5db62420a4a76bec39b8",
+      "actual": "\\frac{1}{19^{1}}",
+      "expected": "\\frac{1}{19}"
+    }
+  },
+  "packets": {
+    "click-2365-reference": {
+      "sha256": "d568b52ff742d7b1ee3309632e9aad94db7a37314870a6b7fe539e6132d4fdd0",
+      "bytes": 2878
+    },
+    "click-2365-measured": {
+      "sha256": "51cb41556978422d899256ca740399fe4aef6523fb0b70b41cc3e5a7b26689d0",
+      "bytes": 2870
+    },
+    "sympy-28696-reference": {
+      "sha256": "026bc0f437dba1eb7ce8df51a58f94571abfdf4016863043e6e3ee2d365edffd",
+      "bytes": 4474
+    },
+    "sympy-28696-measured": {
+      "sha256": "82d33a94b812ed9bc79e6823f4839d7950b94274d345707d9b13264727202970",
+      "bytes": 4476
+    }
+  },
+  "calibration_sha256": "866c63111e916c2915859ee19b9282721b75b79e16c366b572df1593e0155e3f"
+}
