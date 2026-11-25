@@ -1,0 +1,5 @@
+# The historical Click correction also changed visible duplicates
+
+The first grid qualification stopped because the next real Click method failed the prespecified expectation that duplicate choices would remain deduplicated. This was before inspecting fresh editor methods or grades. The incumbent removed duplicates from both literal labels and hidden type names. The next historical method retained repeated literals and continued to deduplicate type names. The review decision concerns brackets.
+
+Keep all 48 original cells, their expected outputs and their verdicts. Mark any grid whose historical control fails as unqualified for claiming agreement with that historical implementation. Add a second, explicitly post-control comparison on the same inputs, changing only the expected literal output to retain every visible choice in order. Run the real next method again to verify this alternate reference. Report both sets of counts, including any additional mismatch. For SymPy the historical comparison uses exactly the original grid. Preserve the independently frozen public and upstream grades.
