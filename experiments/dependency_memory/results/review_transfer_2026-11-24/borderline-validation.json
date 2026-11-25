@@ -1,0 +1,16 @@
+[
+  {
+    "commit": "d7cf47c6679e01259682e99a1845e3027ad411a8",
+    "path": "sympy/matrices/expressions/blockmatrix.py",
+    "oid": "c418a8ec179db09370d98d81980061ff5b5b538c",
+    "sha256": "cf15318a2a0b56799596ead21c2f78c2f4665f28b2de569d25fee6642cb7bc0a",
+    "method": "def __new__(cls, *mats):\n        # Validate that all arguments are matrix-like objects\n        for mat in mats:\n            if not hasattr(mat, 'rows') or not hasattr(mat, 'cols'):\n                raise ValueError(\n                    f\"BlockDiagMatrix requires matrix-like objects with 'rows' and 'cols' \"\n                    f\"attributes. Got {type(mat).__name__} with value {mat}\")\n        return Basic.__new__(BlockDiagMatrix, *[_sympify(m) for m in mats])"
+  },
+  {
+    "commit": "f891bd20733cc0f5d600c4847b3ac3b9e96979cc",
+    "path": "sympy/matrices/expressions/blockmatrix.py",
+    "oid": "0633d9a779be441a871286b18428db94fd0dfd40",
+    "sha256": "49c4656b2fe24f6ec664ef57eb7354ef792da284808600a3000829b788056932",
+    "method": "def __new__(cls, *mats):\n        mats = [_sympify(m) for m in mats]\n        for mat in mats:\n            if not isinstance(mat, MatrixExpr):\n                raise ValueError(\n                    f\"BlockDiagMatrix requires matrix-like objects. \"\n                    f\"Got {type(mat).__name__} with value {mat}\")\n        return Basic.__new__(BlockDiagMatrix, *mats)"
+  }
+]
