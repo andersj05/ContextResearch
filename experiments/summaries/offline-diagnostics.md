@@ -59,6 +59,22 @@ Protocol: [experiments/dependency_memory/scope_handoff/TWO_BIT_PROTOCOL.md](../d
 
 Saved results: [experiments/dependency_memory/results/two_bit_handoff_2026-11-24](../dependency_memory/results/two_bit_handoff_2026-11-24).
 
+## review-contract-transfer
+
+**What did the review require before the test?** — 2026-11-24 · checkpoint
+
+Frozen transfer screen on all 38 remaining PRs in the prior functional-repair frame.
+
+**Limits:** One convenience sample, dominated by SymPy. No outcomes at frame freeze.
+
+Read first: [experiments/dependency_memory/review_transfer/PROTOCOL.md](../dependency_memory/review_transfer/PROTOCOL.md).
+
+Implementation: [experiments/dependency_memory/review_transfer](../dependency_memory/review_transfer).
+
+Protocol: [experiments/dependency_memory/review_transfer/PROTOCOL.md](../dependency_memory/review_transfer/PROTOCOL.md).
+
+Saved results: [experiments/dependency_memory/results/review_transfer_2026-11-24](../dependency_memory/results/review_transfer_2026-11-24).
+
 ## late-reference-grade-replay
 
 **When do test verdicts change together?** — 2026-11-23 · offline-complete

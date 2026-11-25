@@ -107,13 +107,14 @@ this catalog; see [scope and maintenance](README.md).
 
 ## Offline diagnostics and evidence replays
 
-[Read all 29 summaries](summaries/offline-diagnostics.md).
+[Read all 30 summaries](summaries/offline-diagnostics.md).
 
 | Study | Evidence date | Status |
 |---|---|---|
 | [Which repair checks survived code review?](summaries/offline-diagnostics.md#issue-checks) | 2026-11-24 | offline-complete |
 | [Which repairs could a better handoff have saved?](summaries/offline-diagnostics.md#patch-selection-replay) | 2026-11-24 | offline-complete |
 | [What a skipped regression actually verified](summaries/offline-diagnostics.md#test-configuration-recovery) | 2026-11-24 | offline-complete |
+| [What did the review require before the test?](summaries/offline-diagnostics.md#review-contract-transfer) | 2026-11-24 | checkpoint |
 | [When do test verdicts change together?](summaries/offline-diagnostics.md#late-reference-grade-replay) | 2026-11-23 | offline-complete |
 | [Hidden template examples can link a repair to the wrong issue](summaries/offline-diagnostics.md#repair-check-link-audit) | 2026-11-23 | offline-complete |
 | [Can an editor obtain the failure evidence in a handoff?](summaries/offline-diagnostics.md#public-repair-handoff-feasibility) | 2026-11-23 | offline-complete |
