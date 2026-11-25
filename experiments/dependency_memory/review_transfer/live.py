@@ -12,11 +12,16 @@ from .frame import OUT, PACKAGE
 
 def verify_freeze():
     manifest = OUT/"formatting-freeze.json"
-    rel = manifest.relative_to(ROOT).as_posix()
+    launch_record = OUT/"transport-qualification.json"
+    rel = launch_record.relative_to(ROOT).as_posix()
     commit = subprocess.check_output(["git","log","-1","--format=%H","--",rel],text=True).strip()
     if not commit:
         raise ValueError("packet allocation must already be committed")
-    for path in (manifest, PACKAGE/"live.py", PACKAGE/"design.py", PACKAGE/"grades.py", PACKAGE/"FORMATTING.md",
+    freeze = read(launch_record)["assignment_commit"]
+    original = subprocess.check_output(["git","show",freeze+":"+manifest.relative_to(ROOT).as_posix()])
+    if original.replace(b"\r\n",b"\n") != manifest.read_bytes().replace(b"\r\n",b"\n"):
+        raise ValueError("allocation differs from the original predispatch freeze")
+    for path in (manifest, launch_record, PACKAGE/"live.py", PACKAGE/"design.py", PACKAGE/"grades.py", PACKAGE/"FORMATTING.md",
                  OUT/"formatting-sources.json", OUT/"formatting-methods.json", OUT/"formatting-controls.json",
                  transport.__file__, model_session.__file__):
         path = Path(path)
@@ -37,7 +42,6 @@ def main():
     if info != CLIENT:
         raise ValueError("native subscription client revision changed")
     transport.OUT = OUT
-    model_session.OVERRIDES = [*model_session.OVERRIDES, "mcp_servers.contextresearch_sources.enabled=false"]
     model_session.BASE = "Use the supplied material to edit the requested Python method. Return your submission in the JSON answer string."
     if args.stage == "calibration":
         transport.episode(exe,info,"calibration",transport.CALIBRATION,commit)
