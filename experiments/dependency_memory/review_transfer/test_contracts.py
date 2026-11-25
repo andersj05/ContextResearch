@@ -5,9 +5,9 @@ from difflib import SequenceMatcher, unified_diff
 from itertools import chain
 import re
 
-from ..repair_check_pilot.intake import read, save
-from .capture import pack, unpack
-from .frame import OUT, WORK
+from experiments.dependency_memory.repair_check_pilot.intake import read, save
+from experiments.dependency_memory.review_transfer.capture import pack, unpack
+from experiments.dependency_memory.review_transfer.frame import OUT, WORK
 
 RAISES = {"raises", "assertRaises", "assertRaisesRegex", "assertRaisesRegexp"}
 HINT = re.compile(r"raises|exception|\b\w*Error\b|\.value\b|\.match\(|\.args\b|except\s", re.I)
