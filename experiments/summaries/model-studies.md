@@ -62,6 +62,22 @@ Protocol: [experiments/dependency_memory/review_search/PROTOCOL.md](../dependenc
 
 Saved results: [experiments/dependency_memory/results/review_search_2026-11-26](../dependency_memory/results/review_search_2026-11-26).
 
+## guard-feedback
+
+**Do changed input identities help a fresh reviewer repair a proposal?** — 2026-11-26 · prepared
+
+Prospective matched investigation of aggregate and input-specific feedback on previously unused upstream reviews.
+
+**Limits:** Prepared study. Reservoir of eligible portable Python review changes is nonrandom.
+
+Read first: [experiments/dependency_memory/guard_feedback/PROTOCOL.md](../dependency_memory/guard_feedback/PROTOCOL.md).
+
+Implementation: [experiments/dependency_memory/guard_feedback](../dependency_memory/guard_feedback).
+
+Protocol: [experiments/dependency_memory/guard_feedback/PROTOCOL.md](../dependency_memory/guard_feedback/PROTOCOL.md).
+
+Saved results: [experiments/dependency_memory/results/guard_feedback_2026-11-26](../dependency_memory/results/guard_feedback_2026-11-26).
+
 ## review-behavior-examples
 
 **Showing, executing and reporting one historical example** — 2026-11-25 · completed
