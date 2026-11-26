@@ -1,0 +1,63 @@
+{
+  "id": "tabulate-319-r4",
+  "status": "answered",
+  "client": {
+    "version": "codex-cli 0.169.1",
+    "sha256": "f76f94d08b0793bfa129ae62c09341ee32ae96d57e69968ae6b8d7c71a20d8c4"
+  },
+  "effort": "low",
+  "utc": "2026-11-26T22:11:38.926134+00:00",
+  "usage": {
+    "inputTokens": 3646,
+    "cachedInputTokens": 0,
+    "outputTokens": 1066,
+    "reasoningOutputTokens": 516,
+    "totalTokens": 4712
+  },
+  "prompt_sha256": "0bd9ab775dbebdd9d73fcf7b5a4906398c3394c669bc4f39b9d739a032b29b9c",
+  "frozen_at": "3bcd00c381359f887437985c95878c65d16fc514",
+  "thread": "01a219ea-16c9-7401-ae55-8f2745e8ec5b",
+  "model": {
+    "provider": "openai",
+    "model": "gpt-5.6-luna",
+    "sign_in": "chatgpt",
+    "prior_turns": 0,
+    "active_mcp": 0,
+    "project_instructions": 0,
+    "common_instruction_sha256": "263fbf5f86b6338244e956ebe986e34e3aecafb5c061fe95d140a677b8d60714"
+  },
+  "setup_seconds": 2.705101500003366,
+  "turn": "01a219ea-17c4-7e13-8737-003ff1aa6583",
+  "usage_reported": {
+    "inputTokens": 3646,
+    "cachedInputTokens": 0,
+    "outputTokens": 1066,
+    "reasoningOutputTokens": 516,
+    "totalTokens": 4712
+  },
+  "final_text": "{\"answer\":\"import re\\n\\n\\n_esc = r\\\"\\\\x1b\\\"\\n_csi = rf\\\"{_esc}\\\\[\\\"\\n_osc = rf\\\"{_esc}\\\\]\\\"\\n_st = rf\\\"{_esc}\\\\\\\\\\\"\\n\\n_ansi_escape_pat = rf\\\"\\\"\\\"\\n    (\\n        {_csi}[\\\\x30-\\\\x3f]*[\\\\x20-\\\\x2f]*[\\\\x40-\\\\x7e]\\n    |\\n        {_osc}8;\\n        (\\\\w+=\\\\w+:?)*;\\n        ([^{_esc}]+){_st}\\n        ([^{_esc}]+){_osc}8;;{_st}\\n    )\\n\\\"\\\"\\\"\\n\\n_ansi_codes = re.compile(_ansi_escape_pat, re.VERBOSE)\\n_ansi_codes_bytes = re.compile(_ansi_escape_pat.encode(\\\"utf8\\\"), re.VERBOSE)\\n\\n\\ndef _strip_ansi(s):\\n    if isinstance(s, str):\\n        return _ansi_codes.sub(r\\\"\\\\4\\\", s)\\n    return _ansi_codes_bytes.sub(r\\\"\\\\4\\\", s)\\n\\n\\ndef _format(val, valtype, floatfmt=\\\"g\\\", intfmt=\\\"\\\", missingval=\\\"\\\", has_invisible=True):\\n    if val is None:\\n        return missingval\\n\\n    if valtype is str:\\n        return f\\\"{val}\\\"\\n    elif valtype is int:\\n        if isinstance(val, str):\\n            if has_invisible and _ansi_codes.search(val):\\n                raw_val = _strip_ansi(val)\\n                if raw_val.isdecimal():\\n                    formatted_val = format(int(raw_val), intfmt)\\n                    return val.replace(raw_val, formatted_val)\\n            return val\\n        return format(val, intfmt)\\n    elif valtype is bytes:\\n        try:\\n            return str(val, \\\"ascii\\\")\\n        except (TypeError, UnicodeDecodeError):\\n            return str(val)\\n    elif valtype is float:\\n        is_a_colored_number = has_invisible and isinstance(val, (str, bytes))\\n        if is_a_colored_number:\\n            raw_val = _strip_ansi(val)\\n            formatted_val = format(float(raw_val), floatfmt)\\n            return val.replace(raw_val, formatted_val)\\n        return format(float(val), floatfmt)\\n    else:\\n        return f\\\"{val}\\\"\\n\"}",
+  "answer": "import re\n\n\n_esc = r\"\\x1b\"\n_csi = rf\"{_esc}\\[\"\n_osc = rf\"{_esc}\\]\"\n_st = rf\"{_esc}\\\\\"\n\n_ansi_escape_pat = rf\"\"\"\n    (\n        {_csi}[\\x30-\\x3f]*[\\x20-\\x2f]*[\\x40-\\x7e]\n    |\n        {_osc}8;\n        (\\w+=\\w+:?)*;\n        ([^{_esc}]+){_st}\n        ([^{_esc}]+){_osc}8;;{_st}\n    )\n\"\"\"\n\n_ansi_codes = re.compile(_ansi_escape_pat, re.VERBOSE)\n_ansi_codes_bytes = re.compile(_ansi_escape_pat.encode(\"utf8\"), re.VERBOSE)\n\n\ndef _strip_ansi(s):\n    if isinstance(s, str):\n        return _ansi_codes.sub(r\"\\4\", s)\n    return _ansi_codes_bytes.sub(r\"\\4\", s)\n\n\ndef _format(val, valtype, floatfmt=\"g\", intfmt=\"\", missingval=\"\", has_invisible=True):\n    if val is None:\n        return missingval\n\n    if valtype is str:\n        return f\"{val}\"\n    elif valtype is int:\n        if isinstance(val, str):\n            if has_invisible and _ansi_codes.search(val):\n                raw_val = _strip_ansi(val)\n                if raw_val.isdecimal():\n                    formatted_val = format(int(raw_val), intfmt)\n                    return val.replace(raw_val, formatted_val)\n            return val\n        return format(val, intfmt)\n    elif valtype is bytes:\n        try:\n            return str(val, \"ascii\")\n        except (TypeError, UnicodeDecodeError):\n            return str(val)\n    elif valtype is float:\n        is_a_colored_number = has_invisible and isinstance(val, (str, bytes))\n        if is_a_colored_number:\n            raw_val = _strip_ansi(val)\n            formatted_val = format(float(raw_val), floatfmt)\n            return val.replace(raw_val, formatted_val)\n        return format(float(val), floatfmt)\n    else:\n        return f\"{val}\"\n",
+  "completed": true,
+  "events": {
+    "remoteControl/status/changed": 1,
+    "account/updated": 1,
+    "thread/started": 1,
+    "warning": 1,
+    "thread/settings/updated": 1,
+    "thread/status/changed": 2,
+    "turn/started": 1,
+    "item/started": 3,
+    "item/completed": 3,
+    "item/agentMessage/delta": 538,
+    "turn/moderationMetadata": 1,
+    "thread/tokenUsage/updated": 1,
+    "account/rateLimits/updated": 1,
+    "turn/completed": 1
+  },
+  "message_phases": {
+    "final_answer": 1
+  },
+  "seconds": 21.994651800006977,
+  "wall_seconds": 24.763498200001777,
+  "finished_utc": "2026-11-26T22:12:03.689629+00:00"
+}
