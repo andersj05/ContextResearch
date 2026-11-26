@@ -16,6 +16,8 @@ The reviews were unused in this research repository. They were public before the
 
 ## Offline checks
 
+A cache-bypassing execution repeated all 224 graded proposal and final-patch instances. They contained 146 distinct review/source combinations and 11,604 input slots. Every behavior fingerprint and every failing input ID matched. [Full score replay](full-score-replay.json)
+
 Run from the repository root with Python. The recorded receipts suffice to regenerate primary scores without contacting the model service.
 
     python -m experiments.dependency_memory.guard_feedback.corrected grade
@@ -30,5 +32,6 @@ Run from the repository root with Python. The recorded receipts suffice to regen
     python -m experiments.dependency_memory.guard_feedback.corrected verify-authored
     python -m experiments.dependency_memory.guard_feedback.tables
     python -m experiments.dependency_memory.guard_feedback.verify
+    python -m experiments.dependency_memory.guard_feedback.replay_all
 
 Per-source grader durations depend on the machine and load. The saved copy retains original timing observations. Do not redispatch native calls to verify a recorded outcome.
