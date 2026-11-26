@@ -1,0 +1,190 @@
+Reviewed change in astanin/python-tabulate. Target: _format.
+In the tabulate review, a reviewer wanted integer format specifications to apply to the digits inside an ANSI-colored integer string, retaining its color. The author's follow-up applies that change to color-wrapped nonnegative decimal digits; plain string representations of integers keep their existing literal text. Preserve the formatter's other cell types and the existing interface. The JSON diagnostic passes value and type to _format. The type name int, float, str, bytes or bool is the already inferred Python column type. A value object tagged bytes is converted from a list of byte values. The optional keys floatfmt, intfmt, missingval and has_invisible default to 'g', '', '' and True. A result is the formatted cell text, with ANSI control characters escaped for JSON display. Return a complete runnable module.
+
+Original editable Python source:
+# Tabulate excerpts. Copyright (c) 2011-2020 Sergey Astanin and contributors. MIT.
+import re
+
+
+_esc = r"\x1b"
+
+
+_csi = rf"{_esc}\["
+
+
+_osc = rf"{_esc}\]"
+
+
+_st = rf"{_esc}\\"
+
+
+_ansi_escape_pat = rf"""
+    (
+        # terminal colors, etc
+        {_csi}        # CSI
+        [\x30-\x3f]*  # parameter bytes
+        [\x20-\x2f]*  # intermediate bytes
+        [\x40-\x7e]   # final byte
+    |
+        # terminal hyperlinks
+        {_osc}8;        # OSC opening
+        (\w+=\w+:?)*    # key=value params list (submatch 2)
+        ;               # delimiter
+        ([^{_esc}]+)    # URI - anything but ESC (submatch 3)
+        {_st}           # ST
+        ([^{_esc}]+)    # link text - anything but ESC (submatch 4)
+        {_osc}8;;{_st}  # "closing" OSC sequence
+    )
+"""
+
+
+_ansi_codes = re.compile(_ansi_escape_pat, re.VERBOSE)
+
+
+_ansi_codes_bytes = re.compile(_ansi_escape_pat.encode("utf8"), re.VERBOSE)
+
+
+def _strip_ansi(s):
+    r"""Remove ANSI escape sequences, both CSI (color codes, etc) and OSC hyperlinks.
+
+    CSI sequences are simply removed from the output, while OSC hyperlinks are replaced
+    with the link text. Note: it may be desirable to show the URI instead but this is not
+    supported.
+
+    >>> repr(_strip_ansi('\x1B]8;;https://example.com\x1B\\This is a link\x1B]8;;\x1B\\'))
+    "'This is a link'"
+
+    >>> repr(_strip_ansi('\x1b[31mred\x1b[0m text'))
+    "'red text'"
+
+    """
+    if isinstance(s, str):
+        return _ansi_codes.sub(r"\4", s)
+    else:  # a bytestring
+        return _ansi_codes_bytes.sub(r"\4", s)
+
+
+def _format(val, valtype, floatfmt, intfmt, missingval="", has_invisible=True):
+    """Format a value according to its type.
+
+    Unicode is supported:
+
+    >>> hrow = ['\u0431\u0443\u043a\u0432\u0430', '\u0446\u0438\u0444\u0440\u0430'] ; \
+        tbl = [['\u0430\u0437', 2], ['\u0431\u0443\u043a\u0438', 4]] ; \
+        good_result = '\\u0431\\u0443\\u043a\\u0432\\u0430      \\u0446\\u0438\\u0444\\u0440\\u0430\\n-------  -------\\n\\u0430\\u0437             2\\n\\u0431\\u0443\\u043a\\u0438           4' ; \
+        tabulate(tbl, headers=hrow) == good_result
+    True
+
+    """  # noqa
+    if val is None:
+        return missingval
+
+    if valtype is str:
+        return f"{val}"
+    elif valtype is int:
+        if isinstance(val, str):
+            intfmt = ""
+        return format(val, intfmt)
+    elif valtype is bytes:
+        try:
+            return str(val, "ascii")
+        except (TypeError, UnicodeDecodeError):
+            return str(val)
+    elif valtype is float:
+        is_a_colored_number = has_invisible and isinstance(val, (str, bytes))
+        if is_a_colored_number:
+            raw_val = _strip_ansi(val)
+            formatted_val = format(float(raw_val), floatfmt)
+            return val.replace(raw_val, formatted_val)
+        else:
+            return format(float(val), floatfmt)
+    else:
+        return f"{val}"
+
+Current proposed Python source:
+import json
+import re
+import sys
+
+
+_esc = r"\x1b"
+_csi = rf"{_esc}\["
+_osc = rf"{_esc}\]"
+_st = rf"{_esc}\\"
+_ansi_escape_pat = rf"""
+    (
+        {_csi}[\x30-\x3f]*[\x20-\x2f]*[\x40-\x7e]
+      |
+        {_osc}8;(\w+=\w+:?)*;([^{_esc}]+){_st}([^{_esc}]+){_osc}8;;{_st}
+    )
+"""
+_ansi_codes = re.compile(_ansi_escape_pat, re.VERBOSE)
+_ansi_codes_bytes = re.compile(_ansi_escape_pat.encode("utf8"), re.VERBOSE)
+
+
+def _strip_ansi(s):
+    if isinstance(s, str):
+        return _ansi_codes.sub(r"\4", s)
+    return _ansi_codes_bytes.sub(r"\4", s)
+
+
+def _format(val, valtype, floatfmt="g", intfmt="", missingval="", has_invisible=True):
+    if val is None:
+        return missingval
+    if valtype is str:
+        return f"{val}"
+    elif valtype is int:
+        if isinstance(val, str):
+            if has_invisible:
+                raw_val = _strip_ansi(val)
+                if re.fullmatch(r"\d+", raw_val):
+                    return val.replace(raw_val, format(int(raw_val), intfmt))
+            return val
+        return format(val, intfmt)
+    elif valtype is bytes:
+        try:
+            return str(val, "ascii")
+        except (TypeError, UnicodeDecodeError):
+            return str(val)
+    elif valtype is float:
+        is_a_colored_number = has_invisible and isinstance(val, (str, bytes))
+        if is_a_colored_number:
+            raw_val = _strip_ansi(val)
+            formatted_val = format(float(raw_val), floatfmt)
+            return val.replace(raw_val, formatted_val)
+        return format(float(val), floatfmt)
+    return f"{val}"
+
+
+def _type_for_name(name):
+    return {"int": int, "float": float, "str": str, "bytes": bytes, "bool": bool}[name]
+
+
+def main():
+    request = json.load(sys.stdin)
+    value = request.get("value")
+    valtype = _type_for_name(request["type"])
+    if valtype is bytes and isinstance(value, list):
+        value = bytes(value)
+    result = _format(
+        value,
+        valtype,
+        request.get("floatfmt", "g"),
+        request.get("intfmt", ""),
+        request.get("missingval", ""),
+        request.get("has_invisible", True),
+    )
+    print(json.dumps({"return": result}))
+
+
+if __name__ == "__main__":
+    main()
+
+Remembered failure from an earlier implementation. This is the interface input and observed result.
+Input: {"intfmt":"<7d","type":"int","value":"\u001b[92m865\u001b[0m"}
+Observed: {"return":"\u001b[92m865\u001b[0m"}
+Expected: {"return":"\u001b[92m865    \u001b[0m"}
+
+Verification panel of 28 inputs. Original failures: 6. Proposal failures: 2. Proposal passes the remembered input: True.
+
+Choose the best final patch for this review. Return a complete Python module, or PATCH on its own line followed by complete replacement definitions of existing top-level functions/classes. A PATCH is applied to the current source. Or return KEEP to keep the current source or RESTORE to return the original. Preserve other existing behavior. No Markdown.

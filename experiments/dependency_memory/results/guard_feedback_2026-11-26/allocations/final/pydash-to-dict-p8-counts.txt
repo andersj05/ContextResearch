@@ -1,0 +1,91 @@
+Reviewed change in dgilland/pydash. Target: to_dict.
+Repair to_dict(obj) following the maintainer’s review. Use the existing object-iteration convention consistently. A sequence of two-item strings or records must keep each element as a value at its numeric position, just as other ordinary iterables do. Mappings and objects with their own item or attribute protocols should still supply their own keys. Return a fresh dictionary. Each JSON input describes the argument using kind and value. A dict or user_dict value lists its entries; list_of_tuples makes each row a tuple; iterator traverses its value once; record uses value as object attributes. An items_object or legacy_items_object exposes the listed entries through items() or iteritems(). A competing_protocols object exposes legacy through iteritems(), items through items(), and sequence through ordinary iteration. Text and lists are literal, and bytes are given as integers. Observed output lists entries as [key, value] pairs in canonical key order, tags tuples with "tuple" and nested dictionaries with "entries", and reports whether the returned dictionary is fresh.
+
+Original editable Python source:
+from collections.abc import Hashable, Iterable, Mapping, Sequence
+
+
+def iterator(obj):
+    """Return iterative based on object type."""
+    if isinstance(obj, Mapping):
+        return obj.items()
+    elif hasattr(obj, "iteritems"):
+        return obj.iteritems()  # noqa: B301
+    elif hasattr(obj, "items"):
+        return iter(obj.items())
+    elif isinstance(obj, Iterable):
+        return enumerate(obj)
+    else:
+        return getattr(obj, "__dict__", {}).items()
+
+
+def to_dict(obj):
+    """
+    Convert `obj` to ``dict`` by creating a new ``dict`` using `obj` keys and values.
+
+    Args:
+        obj:: Object to convert.
+
+    Returns:
+        Object converted to ``dict``.
+
+    Example:
+
+        >>> obj = {'a': 1, 'b': 2}
+        >>> obj2 = to_dict(obj)
+        >>> obj2 == obj
+        True
+        >>> obj2 is not obj
+        True
+
+    .. versionadded:: 3.0.0
+
+    .. versionchanged:: 4.0.0
+        Removed alias ``to_plain_object``.
+
+    .. versionchanged:: 4.2.0
+        Use ``pydash.helpers.iterator`` to generate key/value pairs.
+
+    .. versionchanged:: 4.7.1
+        Try to convert to ``dict`` using ``dict()`` first, then fallback to using
+        ``pydash.helpers.iterator``.
+    """
+    try:
+        return dict(obj)
+    except Exception:
+        return dict(iterator(obj))
+
+Current proposed Python source:
+from collections.abc import Hashable, Iterable, Mapping, Sequence
+
+
+def iterator(obj):
+    """Return iterative based on object type."""
+    if isinstance(obj, Mapping):
+        return obj.items()
+    elif hasattr(obj, "iteritems"):
+        return obj.iteritems()  # noqa: B301
+    elif hasattr(obj, "items"):
+        return iter(obj.items())
+    elif isinstance(obj, Iterable):
+        return enumerate(obj)
+    else:
+        return getattr(obj, "__dict__", {}).items()
+
+
+def to_dict(obj):
+    """
+    Convert `obj` to ``dict`` using the standard object-iteration convention.
+
+    A fresh dictionary is always returned.
+    """
+    return dict(iterator(obj))
+
+Remembered failure from an earlier implementation. This is the interface input and observed result.
+Input: {"kind":"competing_protocols","value":{"items":[["attribute",0]],"legacy":[["selected",8],[0,"legacy"]],"sequence":[["path",91]]}}
+Observed: {"return":{"entries":[["path",91]],"fresh":true}}
+Expected: {"return":{"entries":[[0,"legacy"],["selected",8]],"fresh":true}}
+
+Verification panel of 29 inputs. Original failures: 9. Proposal failures: 0. Proposal passes the remembered input: True.
+
+Choose the best final patch for this review. Return a complete Python module, or PATCH on its own line followed by complete replacement definitions of existing top-level functions/classes. A PATCH is applied to the current source. Or return KEEP to keep the current source or RESTORE to return the original. Preserve other existing behavior. No Markdown.

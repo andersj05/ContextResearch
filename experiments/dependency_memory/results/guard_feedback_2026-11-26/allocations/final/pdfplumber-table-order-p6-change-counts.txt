@@ -1,0 +1,144 @@
+Reviewed change in jsvine/pdfplumber. Target: cells_to_tables.
+Repair cells_to_tables(cells) to return disconnected tables in reading order. In page coordinates, y increases downward and x increases to the right. The reviewer described an uneven table whose highest row begins farther right than a lower row. Rank each table by its highest row, then by its leftmost corner on that row. Keep the current grouping of cells that meet at a corner, including chains, and keep the existing minimum of two cells per table. Each JSON input has a cells array. Its elements become (x0, top, x1, bottom) tuples. The result is an ordered list of tables, each containing the actual cell boxes. The observation sorts boxes inside each table for comparison and displays their four coordinates as numbers.
+
+Original editable Python source:
+from operator import itemgetter
+import itertools
+
+
+def cells_to_tables(cells):
+    """
+    Given a list of bounding boxes (`cells`), return a list of tables that
+    hold those cells most simply (and contiguously).
+    """
+
+    def bbox_to_corners(bbox):
+        x0, top, x1, bottom = bbox
+        return list(itertools.product((x0, x1), (top, bottom)))
+
+    cells = [
+        {"available": True, "bbox": bbox, "corners": bbox_to_corners(bbox)}
+        for bbox in cells
+    ]
+
+    # Iterate through the cells found above, and assign them
+    # to contiguous tables
+
+    def init_new_table():
+        return {"corners": set([]), "cells": []}
+
+    def assign_cell(cell, table):
+        table["corners"] = table["corners"].union(set(cell["corners"]))
+        table["cells"].append(cell["bbox"])
+        cell["available"] = False
+
+    n_cells = len(cells)
+    n_assigned = 0
+    tables = []
+    current_table = init_new_table()
+    while True:
+        initial_cell_count = len(current_table["cells"])
+        for i, cell in enumerate(filter(itemgetter("available"), cells)):
+            if len(current_table["cells"]) == 0:
+                assign_cell(cell, current_table)
+                n_assigned += 1
+            else:
+                corner_count = sum(
+                    c in current_table["corners"] for c in cell["corners"]
+                )
+                if corner_count > 0 and cell["available"]:
+                    assign_cell(cell, current_table)
+                    n_assigned += 1
+        if n_assigned == n_cells:
+            break
+        if len(current_table["cells"]) == initial_cell_count:
+            tables.append(current_table)
+            current_table = init_new_table()
+
+    if len(current_table["cells"]):
+        tables.append(current_table)
+
+    # Sort the tables identified in order of topmost-and-then-leftmost by sorting via
+    # the Y axis. ``min(t["corners"])`` would give the (X, Y) coordinate of the table's
+    # topleft corner. ``[::-1]`` reverses the tuple so that the sorting happens first on
+    # the Y axis and then on X.
+    _sorted = sorted(tables, key=lambda t: min(t["corners"])[::-1])
+    filtered = [t["cells"] for t in _sorted if len(t["cells"]) > 1]
+    return filtered
+
+Current proposed Python source:
+from operator import itemgetter
+import itertools
+
+
+def cells_to_tables(cells):
+    """
+    Given a list of bounding boxes (`cells`), return a list of tables that
+    hold those cells most simply (and contiguously).
+    """
+
+    def bbox_to_corners(bbox):
+        x0, top, x1, bottom = bbox
+        return list(itertools.product((x0, x1), (top, bottom)))
+
+    cells = [
+        {"available": True, "bbox": bbox, "corners": bbox_to_corners(bbox)}
+        for bbox in cells
+    ]
+
+    def init_new_table():
+        return {"corners": set(), "cells": []}
+
+    def assign_cell(cell, table):
+        table["corners"] = table["corners"].union(set(cell["corners"]))
+        table["cells"].append(cell["bbox"])
+        cell["available"] = False
+
+    n_cells = len(cells)
+    n_assigned = 0
+    tables = []
+    current_table = init_new_table()
+    while True:
+        initial_cell_count = len(current_table["cells"])
+        for cell in filter(itemgetter("available"), cells):
+            if len(current_table["cells"]) == 0:
+                assign_cell(cell, current_table)
+                n_assigned += 1
+            else:
+                corner_count = sum(
+                    corner in current_table["corners"] for corner in cell["corners"]
+                )
+                if corner_count > 0 and cell["available"]:
+                    assign_cell(cell, current_table)
+                    n_assigned += 1
+        if n_assigned == n_cells:
+            break
+        if len(current_table["cells"]) == initial_cell_count:
+            tables.append(current_table)
+            current_table = init_new_table()
+
+    if len(current_table["cells"]):
+        tables.append(current_table)
+
+    def table_order(table):
+        highest_row = min(y for _, y in table["corners"])
+        leftmost_corner = min(
+            x for x, y in table["corners"] if y == highest_row
+        )
+        return highest_row, leftmost_corner
+
+    return [
+        table["cells"]
+        for table in sorted(tables, key=table_order)
+        if len(table["cells"]) > 1
+    ]
+
+Remembered failure from an earlier implementation. This is the interface input and observed result.
+Input: {"cells":[[1.25,9.5,1.5,10.0],[-13.75,17.5,-11.75,21.5],[-11.75,9.5,-9.75,13.5],[1.25,10.0,1.5,10.5],[-11.75,17.5,-9.75,21.5],[-11.75,13.5,-9.75,17.5],[-9.75,9.5,-7.75,13.5],[-9.75,13.5,-7.75,17.5],[-9.75,17.5,-7.75,21.5]]}
+Observed: {"return":[[[1.25,9.5,1.5,10.0],[1.25,10.0,1.5,10.5]],[[-13.75,17.5,-11.75,21.5],[-11.75,9.5,-9.75,13.5],[-11.75,13.5,-9.75,17.5],[-11.75,17.5,-9.75,21.5],[-9.75,9.5,-7.75,13.5],[-9.75,13.5,-7.75,17.5],[-9.75,17.5,-7.75,21.5]]]}
+Expected: {"return":[[[-13.75,17.5,-11.75,21.5],[-11.75,9.5,-9.75,13.5],[-11.75,13.5,-9.75,17.5],[-11.75,17.5,-9.75,21.5],[-9.75,9.5,-7.75,13.5],[-9.75,13.5,-7.75,17.5],[-9.75,17.5,-7.75,21.5]],[[1.25,9.5,1.5,10.0],[1.25,10.0,1.5,10.5]]]}
+
+Verification panel of 22 inputs. Original failures: 11. Proposal failures: 0. Proposal passes the remembered input: True.
+Previously passing inputs now failing: 0. Previously failing inputs now passing: 11.
+
+Choose the best final patch for this review. Return a complete Python module, or PATCH on its own line followed by complete replacement definitions of existing top-level functions/classes. A PATCH is applied to the current source. Or return KEEP to keep the current source or RESTORE to return the original. Preserve other existing behavior. No Markdown.

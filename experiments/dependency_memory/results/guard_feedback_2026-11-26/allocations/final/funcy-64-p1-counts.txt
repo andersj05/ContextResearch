@@ -1,0 +1,230 @@
+Reviewed change in Suor/funcy. Target: iffy.
+In Funcy's review, the maintainer clarified that iffy(action) accepts the library's extended mapper forms as well as callables. Apply those semantics to an action while preserving existing predicate, default, and single-argument conditional behavior. The editable source includes the original conversion helpers. In a JSON diagnostic the missing predicate means iffy(action); a supplied predicate means iffy(predicate, action). The optional default is passed by keyword. Call the resulting function on value and return its result. A tagged object with key set, map, or slice denotes a Python set of members, a dict from listed key/value pairs, or slice(*bounds). The tag call names a unary callable: double is x*2, negate is -x, odd is x%2, and abs, upper, round, length and truth name abs, str.upper, round, len and bool. Other values pass through as written, including null as None. JSON displays ordinary return values and identifies raised exceptions by class. Keep the public signature and supply a complete runnable module.
+
+Original editable Python source:
+# Funcy excerpts. Copyright (c) 2012-2018, Alexander Schepanovski. BSD-3-Clause.
+import re
+from collections.abc import Mapping, Set
+from operator import itemgetter, methodcaller
+
+basestring = (bytes, str)
+
+
+class EmptyType:
+    def __repr__(self):
+        return 'EMPTY'
+
+
+EMPTY = EmptyType() # Used as unique default for optional arguments
+
+
+def _make_getter(regex):
+    if regex.groups == 0:
+        return methodcaller('group')
+    elif regex.groups == 1 and regex.groupindex == {}:
+        return methodcaller('group', 1)
+    elif regex.groupindex == {}:
+        return methodcaller('groups')
+    elif regex.groups == len(regex.groupindex):
+        return methodcaller('groupdict')
+    else:
+        return lambda m: m
+
+
+_re_type = type(re.compile(r''))
+
+
+def _prepare(regex, flags):
+    if not isinstance(regex, _re_type):
+        regex = re.compile(regex, flags)
+    return regex, _make_getter(regex)
+
+
+def re_finder(regex, flags=0):
+    """Creates a function finding regex in passed string."""
+    regex, _getter = _prepare(regex, flags)
+    getter = lambda m: _getter(m) if m else None
+    return lambda s: getter(regex.search(s))
+
+
+def re_tester(regex, flags=0):
+    """Creates a predicate testing passed string with regex."""
+    if not isinstance(regex, _re_type):
+        regex = re.compile(regex, flags)
+    return lambda s: bool(regex.search(s))
+
+
+def make_func(f, builtin=False, test=False):
+    if callable(f):
+        return f
+    elif f is None:
+        # pass None to builtin as predicate or mapping function for speed
+        return None if builtin else \
+               bool if test else lambda x: x
+    elif isinstance(f, (basestring, _re_type)):
+        return re_tester(f) if test else re_finder(f)
+    elif isinstance(f, (int, slice)):
+        return itemgetter(f)
+    elif isinstance(f, Mapping):
+        return f.__getitem__
+    elif isinstance(f, Set):
+        return f.__contains__
+    else:
+        raise TypeError("Can't make a func from %s" % f.__class__.__name__)
+
+
+def make_pred(pred, builtin=False):
+    return make_func(pred, builtin=builtin, test=True)
+
+
+def identity(x):
+    """Returns its argument."""
+    return x
+
+
+def iffy(pred, action=EMPTY, default=identity):
+    """Creates a function, which conditionally applies action or default."""
+    if action is EMPTY:
+        return iffy(bool, pred, default)
+    else:
+        pred = make_pred(pred)
+        return lambda v: action(v)  if pred(v) else           \
+                         default(v) if callable(default) else \
+                         default
+
+Current proposed Python source:
+import re
+import json
+import sys
+from collections.abc import Mapping, Set
+from operator import itemgetter, methodcaller
+
+basestring = (bytes, str)
+
+
+class EmptyType:
+    def __repr__(self):
+        return 'EMPTY'
+
+
+EMPTY = EmptyType()
+
+
+def _make_getter(regex):
+    if regex.groups == 0:
+        return methodcaller('group')
+    elif regex.groups == 1 and regex.groupindex == {}:
+        return methodcaller('group', 1)
+    elif regex.groupindex == {}:
+        return methodcaller('groups')
+    elif regex.groups == len(regex.groupindex):
+        return methodcaller('groupdict')
+    return lambda m: m
+
+
+_re_type = type(re.compile(r''))
+
+
+def _prepare(regex, flags):
+    if not isinstance(regex, _re_type):
+        regex = re.compile(regex, flags)
+    return regex, _make_getter(regex)
+
+
+def re_finder(regex, flags=0):
+    regex, getter = _prepare(regex, flags)
+    return lambda s: getter(regex.search(s)) if regex.search(s) else None
+
+
+def re_tester(regex, flags=0):
+    if not isinstance(regex, _re_type):
+        regex = re.compile(regex, flags)
+    return lambda s: bool(regex.search(s))
+
+
+def make_func(f, builtin=False, test=False):
+    if callable(f):
+        return f
+    if f is None:
+        return None if builtin else (bool if test else lambda x: x)
+    if isinstance(f, (basestring, _re_type)):
+        return re_tester(f) if test else re_finder(f)
+    if isinstance(f, (int, slice)):
+        return itemgetter(f)
+    if isinstance(f, Mapping):
+        return f.__getitem__
+    if isinstance(f, Set):
+        return f.__contains__
+    raise TypeError("Can't make a func from %s" % f.__class__.__name__)
+
+
+def make_pred(pred, builtin=False):
+    return make_func(pred, builtin=builtin, test=True)
+
+
+def identity(x):
+    return x
+
+
+def iffy(pred, action=EMPTY, default=identity):
+    if action is EMPTY:
+        return iffy(bool, pred, default)
+    pred = make_pred(pred)
+    action = make_func(action)
+    return lambda v: action(v) if pred(v) else (default(v) if callable(default) else default)
+
+
+def _call(name):
+    funcs = {
+        'double': lambda x: x * 2,
+        'negate': lambda x: -x,
+        'odd': lambda x: x % 2,
+        'abs': abs,
+        'upper': str.upper,
+        'round': round,
+        'length': len,
+        'truth': bool,
+    }
+    return funcs[name]
+
+
+def _convert(value):
+    if isinstance(value, dict):
+        if 'set' in value and len(value) == 1:
+            return {_convert(x) for x in value['set']}
+        if 'map' in value and len(value) == 1:
+            return {_convert(k): _convert(v) for k, v in value['map']}
+        if 'slice' in value and len(value) == 1:
+            return slice(*[_convert(x) for x in value['slice']])
+        if 'call' in value and len(value) == 1:
+            return _call(value['call'])
+    if isinstance(value, list):
+        return [_convert(x) for x in value]
+    return value
+
+
+def main(data):
+    try:
+        predicate = data.get('predicate', EMPTY)
+        action = _convert(data['action'])
+        default = _convert(data['default']) if 'default' in data else identity
+        if predicate is EMPTY:
+            fn = iffy(action, default=default)
+        else:
+            fn = iffy(_convert(predicate), action, default=default)
+        return {'return': fn(_convert(data['value']))}
+    except Exception as exc:
+        return {'exception': type(exc).__name__}
+
+
+if __name__ == '__main__':
+    print(json.dumps(main(json.load(sys.stdin))))
+
+Remembered failure from an earlier implementation. This is the interface input and observed result.
+Input: {"action":{"slice":[0,2]},"predicate":{"call":"truth"},"value":[4,6,8]}
+Observed: {"exception":"TypeError"}
+Expected: {"return":[4,6]}
+
+Verification panel of 30 inputs. Original failures: 17. Proposal failures: 0. Proposal passes the remembered input: True.
+
+Choose the best final patch for this review. Return a complete Python module, or PATCH on its own line followed by complete replacement definitions of existing top-level functions/classes. A PATCH is applied to the current source. Or return KEEP to keep the current source or RESTORE to return the original. Preserve other existing behavior. No Markdown.

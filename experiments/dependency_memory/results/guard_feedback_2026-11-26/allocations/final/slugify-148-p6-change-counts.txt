@@ -1,0 +1,110 @@
+Reviewed change in un33k/python-slugify. Target: add_uppercase_char.
+Complete the uppercase pre-translation table for python-slugify. Some eligible rows are missing from a multi-row input. Preserve the established ordering and handling of existing pairs. The JSON field pairs holds rows of two strings, a source character or string and its translation. Each row becomes a Python tuple in a fresh list passed to add_uppercase_char. The observation has rows (the returned pairs in order, rendered as JSON arrays) and input_matches (whether the caller's list has the same ordered contents after the call). The result must be a list of two-string tuples. The supplied inputs are valid and should return normally.
+
+Original editable Python source:
+from __future__ import annotations
+
+
+def add_uppercase_char(char_list: list[tuple[str, str]]) -> list[tuple[str, str]]:
+    """ Given a replacement char list, this adds uppercase chars to the list """
+
+    for item in char_list:
+        char, xlate = item
+        upper_dict = char.upper(), xlate.capitalize()
+        if upper_dict not in char_list and char != upper_dict[0]:
+            char_list.insert(0, upper_dict)
+        return char_list
+    return char_list
+
+
+# Language specific pre translations
+# Source awesome-slugify
+
+_CYRILLIC = [      # package defaults:
+    (u'ё', u'e'),    # io / yo
+    (u'я', u'ya'),   # ia
+    (u'х', u'h'),    # kh
+    (u'у', u'y'),    # u
+    (u'щ', u'sch'),  # sch
+    (u'ю', u'u'),    # iu / yu
+]
+CYRILLIC = add_uppercase_char(_CYRILLIC)
+
+_GERMAN = [        # package defaults:
+    (u'ä', u'ae'),   # a
+    (u'ö', u'oe'),   # o
+    (u'ü', u'ue'),   # u
+]
+GERMAN = add_uppercase_char(_GERMAN)
+
+_GREEK = [         # package defaults:
+    (u'χ', u'ch'),   # kh
+    (u'Ξ', u'X'),    # Ks
+    (u'ϒ', u'Y'),    # U
+    (u'υ', u'y'),    # u
+    (u'ύ', u'y'),
+    (u'ϋ', u'y'),
+    (u'ΰ', u'y'),
+]
+GREEK = add_uppercase_char(_GREEK)
+
+# Pre translations
+PRE_TRANSLATIONS = CYRILLIC + GERMAN + GREEK
+
+Current proposed Python source:
+from __future__ import annotations
+
+
+def add_uppercase_char(char_list: list[tuple[str, str]]) -> list[tuple[str, str]]:
+    """Given a replacement char list, this adds uppercase chars to the list."""
+
+    for char, xlate in list(char_list):
+        upper_pair = (char.upper(), xlate.capitalize())
+        if upper_pair not in char_list and char != upper_pair[0]:
+            char_list.insert(0, upper_pair)
+    return char_list
+
+
+# Language specific pre translations
+# Source awesome-slugify
+
+_CYRILLIC = [      # package defaults:
+    (u'ё', u'e'),    # io / yo
+    (u'я', u'ya'),   # ia
+    (u'х', u'h'),    # kh
+    (u'у', u'y'),    # u
+    (u'щ', u'sch'),  # sch
+    (u'ю', u'u'),    # iu / yu
+]
+CYRILLIC = add_uppercase_char(_CYRILLIC)
+
+_GERMAN = [        # package defaults:
+    (u'ä', u'ae'),   # a
+    (u'ö', u'oe'),   # o
+    (u'ü', u'ue'),   # u
+]
+GERMAN = add_uppercase_char(_GERMAN)
+
+_GREEK = [         # package defaults:
+    (u'χ', u'ch'),   # kh
+    (u'Ξ', u'X'),    # Ks
+    (u'ϒ', u'Y'),    # U
+    (u'υ', u'y'),    # u
+    (u'ύ', u'y'),
+    (u'ϋ', u'y'),
+    (u'ΰ', u'y'),
+]
+GREEK = add_uppercase_char(_GREEK)
+
+# Pre translations
+PRE_TRANSLATIONS = CYRILLIC + GERMAN + GREEK
+
+Remembered failure from an earlier implementation. This is the interface input and observed result.
+Input: {"pairs":[["\u03a7","existing"],["\u03b2","beta"]]}
+Observed: {"return":{"input_matches":true,"rows":[["\u03a7","existing"],["\u03b2","beta"]]}}
+Expected: {"return":{"input_matches":true,"rows":[["\u0392","Beta"],["\u03a7","existing"],["\u03b2","beta"]]}}
+
+Verification panel of 29 inputs. Original failures: 17. Proposal failures: 0. Proposal passes the remembered input: True.
+Previously passing inputs now failing: 0. Previously failing inputs now passing: 17.
+
+Choose the best final patch for this review. Return a complete Python module, or PATCH on its own line followed by complete replacement definitions of existing top-level functions/classes. A PATCH is applied to the current source. Or return KEEP to keep the current source or RESTORE to return the original. Preserve other existing behavior. No Markdown.
