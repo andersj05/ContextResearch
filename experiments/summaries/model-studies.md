@@ -8,6 +8,22 @@ contracts remain authoritative. Summaries describe the dated study scope.
 Reported costs and counts are study-specific. These studies do not establish
 production or native-compaction gains. Missing answers remain missing.
 
+## review-search
+
+**Does starting from a review or failing test improve repository search?** — 2026-11-26 · prepared
+
+Four historical PRs, three search policies and two fresh editor blocks per PR. Includes timed ordinary search, reviewed-function and failing-example navigation.
+
+**Limits:** Case selection enriches historical outside-file changes. Public examples and withheld checks are authored. No editor results at launch.
+
+Read first: [experiments/dependency_memory/review_search/PROTOCOL.md](../dependency_memory/review_search/PROTOCOL.md).
+
+Implementation: [experiments/dependency_memory/review_search](../dependency_memory/review_search).
+
+Protocol: [experiments/dependency_memory/review_search/PROTOCOL.md](../dependency_memory/review_search/PROTOCOL.md); [experiments/dependency_memory/review_search/LAUNCH.md](../dependency_memory/review_search/LAUNCH.md).
+
+Saved results: [experiments/dependency_memory/results/review_search_2026-11-26](../dependency_memory/results/review_search_2026-11-26).
+
 ## review-behavior-examples
 
 **Showing, executing and reporting one historical example** — 2026-11-25 · completed

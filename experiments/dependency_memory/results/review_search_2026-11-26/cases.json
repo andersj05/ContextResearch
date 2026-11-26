@@ -1,0 +1,182 @@
+{
+  "permutations": {
+    "repo": "more-itertools/more-itertools",
+    "pr": 834,
+    "comment": 1588017421,
+    "created": "2024-05-02T17:24:49Z",
+    "path": "more_itertools/more.py",
+    "base": "7b5319da74ba371d6c21d57848caed399305616b",
+    "before": "dd62823bde5ddd3847cf4661b7f49367a81c24ef",
+    "after": "258791eb405a36b3b3ed2c180e88f4b08f865e2d",
+    "cutoff": "2024-05-02T17:24:49Z",
+    "title": "Distinct permutations of incomparable items",
+    "body": "This doesn't work with an iterator, does it? The `sorted` consumes it and then `list` wont find anything. Better read it into a list first and then try `.sort()`.",
+    "line": 748,
+    "url": "https://github.com/more-itertools/more-itertools/pull/834#discussion_r1588017421",
+    "diff": [
+      "more_itertools/more.py"
+    ],
+    "next": [
+      ".python-version",
+      "more_itertools/more.py",
+      "tests/test_more.py"
+    ],
+    "outside": [
+      "tests/test_more.py"
+    ],
+    "package": "more_itertools",
+    "public": "from itertools import permutations\nfrom more_itertools import distinct_permutations\nvalues = [1, 'a']\nassert set(distinct_permutations(iter(values))) == set(permutations(values))\n",
+    "hidden": "from itertools import permutations\nfrom more_itertools import distinct_permutations\nfor values in ([None, 2, 'U'], [1, 'a', 1], ['z', 0, 'z', 2], [2, 2, 1], [], [0]):\n    for r in range(len(values)+2):\n        for source in (values, iter(values)):\n            actual = list(distinct_permutations(source, r))\n            expected = set(permutations(values, r))\n            assert set(actual) == expected and len(actual) == len(expected), (values, r)\n",
+    "reference": "from itertools import permutations\nfrom more_itertools import distinct_permutations\nfor values in ([None, 2, 'U'], ['a', 1, 2, 3], ['+', '+', 0, 1], [2, 2, 1]):\n    assert set(distinct_permutations(iter(values))) == set(permutations(values))\n",
+    "anchor": [
+      "more_itertools/more.py",
+      655,
+      "distinct_permutations",
+      776
+    ],
+    "public_failure": "assertion failed",
+    "archives": {
+      "before": "a5d538079249ee7564869ab8c09349197d578690a8da73c298f11a21298cfccd",
+      "after": "38517586d4dfa7b98a1f4ae491fa07c8d7b22428bb2e6d95726a9b3bc5efc9c7"
+    },
+    "trees": {
+      "before": "bb96527434863477e639d325cdaff6fb98b3c6e6e47a0648280ffda24e1f9dcb",
+      "after": "63683fe878141e2dc9ed5fb5fcb45e1f92d141b09982c71104ec065aa6211c69"
+    }
+  },
+  "prime": {
+    "repo": "more-itertools/more-itertools",
+    "pr": 922,
+    "comment": 1868376026,
+    "created": "2024-12-03T21:14:44Z",
+    "path": "more_itertools/recipes.py",
+    "base": "abbcfbce24cb59e62e01daac4d80f9658202708a",
+    "before": "9cd89a836185e3a25f460fd5badeb281b972624f",
+    "after": "807e47cb25b1ac3b09fea05a51847d03fcbd226a",
+    "cutoff": "2024-12-03T21:14:44Z",
+    "title": "Issue 920: Add is_prime, nth_prime",
+    "body": "Also add another precondition:\r\n\r\n`assert 2 <= base < n`\r\n\r\nThis will detect cases where the `_perfect_tests` table is misordered. For example, if the `(2047, (2,))` entry is omitted, `is_prime(31)` would give an incorrect result.",
+    "line": 1112,
+    "url": "https://github.com/more-itertools/more-itertools/pull/922#discussion_r1868376026",
+    "diff": [
+      ".github/workflows/python-app.yml",
+      "docs/api.rst",
+      "more_itertools/recipes.py",
+      "more_itertools/recipes.pyi",
+      "tests/test_recipes.py"
+    ],
+    "next": [
+      "docs/api.rst",
+      "more_itertools/more.py",
+      "more_itertools/more.pyi",
+      "more_itertools/recipes.py",
+      "more_itertools/recipes.pyi"
+    ],
+    "outside": [
+      "more_itertools/more.py",
+      "more_itertools/more.pyi"
+    ],
+    "package": "more_itertools",
+    "public": "from more_itertools.recipes import _strong_probable_prime as strong\nfrom more_itertools import is_prime\ntry:\n    strong(31, 31)\nexcept AssertionError:\n    rejected = True\nelse:\n    rejected = False\nassert rejected, 'a base equal to n must be rejected'\n",
+    "hidden": "from more_itertools.recipes import _strong_probable_prime as strong\nfrom more_itertools import is_prime\nfor n in (3, 7, 17, 27, 41):\n    for base in (-3, 0, 1, n, n+1, 2*n):\n        try:\n            strong(n, base)\n        except AssertionError:\n            continue\n        assert False, (n, base)\nfor n in (5, 7, 17, 31):\n    for base in range(2,n):\n        assert strong(n, base) is True\nfor n in range(2, 90):\n    assert is_prime(n) == all(n % divisor for divisor in range(2, int(n**.5)+1))\n",
+    "anchor": [
+      "more_itertools/recipes.py",
+      1110,
+      "_strong_probable_prime",
+      1120
+    ],
+    "public_failure": "assertion failed",
+    "archives": {
+      "before": "3f4b6e27fbf4ee4c61577f96fca0bee1bd8f13481fdccebbec063ab72f405898",
+      "after": "6fe4812499251abbb9328eea82520f1a73753cdd5d2f041e07a06783c73de4b3"
+    },
+    "trees": {
+      "before": "c176350767a0e168f251166c7188c3fcd954c0898e746ee300d8aed4a55dde0f",
+      "after": "5feb71f152cb3aee33ac0b0a837f4a1dac65ebc759bef666333d0bedf94b0e8e"
+    }
+  },
+  "timestamp": {
+    "repo": "marshmallow-code/marshmallow",
+    "pr": 2264,
+    "comment": 1584707538,
+    "created": "2024-04-30T12:20:50Z",
+    "path": "tests/test_deserialization.py",
+    "base": "183c411ce44ff97f4e75800b20f46be388392ba7",
+    "before": "845f573c0db34c65a7eb9092af20fa7fe7b1404d",
+    "after": "6e72beb7daa09ba993a2d3d1738ef2f75a95f607",
+    "cutoff": "2024-04-30T12:21:20Z",
+    "title": "DateTime field: allow timestamp 0",
+    "body": "thought(non-blocking): I believe this will also make False a valid value which isn't totally intuitive. But I'm not sure there's a way around that",
+    "line": 425,
+    "url": "https://github.com/marshmallow-code/marshmallow/pull/2264#discussion_r1584707538",
+    "diff": [
+      "src/marshmallow/fields.py",
+      "tests/test_deserialization.py"
+    ],
+    "next": [
+      "src/marshmallow/fields.py",
+      "tests/test_deserialization.py"
+    ],
+    "outside": [],
+    "package": "marshmallow",
+    "public": "from datetime import datetime, timezone\nfrom marshmallow import fields, ValidationError\ntry:\n    fields.DateTime(format='timestamp').deserialize(False)\nexcept ValidationError:\n    rejected = True\nelse:\n    rejected = False\nassert rejected, 'boolean False must not be decoded as the Unix epoch'\n",
+    "hidden": "from datetime import datetime, timezone\nfrom marshmallow import fields, ValidationError\nfor fmt, scale in [('timestamp',1), ('timestamp_ms',1000)]:\n    field = fields.DateTime(format=fmt)\n    for value in (False, True):\n        try:\n            field.deserialize(value)\n        except ValidationError:\n            continue\n        assert False, (fmt, value)\n    for value in (0, 1, 17, 12.5):\n        assert field.deserialize(value) == datetime.fromtimestamp(value / scale, timezone.utc).replace(tzinfo=None)\n",
+    "anchor": [
+      "tests/test_deserialization.py",
+      434,
+      "test_invalid_datetime_deserialization",
+      437
+    ],
+    "public_failure": "assertion failed",
+    "archives": {
+      "before": "91d821d2c6dec4272620e8eb1682926290d78651c0b75b8d6db6a7d8576e7249",
+      "after": "04b51c9fefb6928e5faa911fc376368ce2fc59eec1b101c2a9ade05b9b847f77"
+    },
+    "trees": {
+      "before": "fb4a46b2ead6a6f4c7766df0443930a852fe23ae862b17916425d53475331cdd",
+      "after": "d2bcda7ec076f6bc163e430068c25e074723cfd1b08599969ae03348080abc3c"
+    }
+  },
+  "lock-markers": {
+    "repo": "pypa/packaging",
+    "pr": 888,
+    "comment": 2042576628,
+    "created": "2025-04-14T17:10:28Z",
+    "path": "src/packaging/markers.py",
+    "base": "e624d8edfaa28865de7b5a7da8bd59fd410e5331",
+    "before": "6f37ebfac786e0517de2375f1589377baefe18d9",
+    "after": "bed6db8a6733b15021824c2faa553d00030b735d",
+    "cutoff": "2025-04-14T17:12:19Z",
+    "title": "feat(markers): support 'extras' and 'dependency_groups' markers",
+    "body": "```suggestion\r\n            current_environment.update(extras=frozenset(), dependency_groups=frozenset())\r\n```",
+    "line": 329,
+    "url": "https://github.com/pypa/packaging/pull/888#discussion_r2042576628",
+    "diff": [
+      "src/packaging/_tokenizer.py",
+      "src/packaging/markers.py",
+      "tests/test_markers.py"
+    ],
+    "next": [
+      "src/packaging/markers.py"
+    ],
+    "outside": [],
+    "package": "packaging",
+    "public": "from unittest.mock import patch\nimport packaging.markers as markers\nwith patch.object(markers, '_evaluate_markers', return_value=True) as observe:\n    markers.Marker('\"red\" in extras').evaluate(context='lock_file')\nenvironment = observe.call_args.args[1]\nassert isinstance(environment['extras'], frozenset)\n",
+    "hidden": "from unittest.mock import patch\nimport packaging.markers as markers\nfor text in ('\"red\" in extras', '\"blue\" in dependency_groups'):\n    marker = markers.Marker(text)\n    with patch.object(markers, '_evaluate_markers', return_value=True) as observe:\n        marker.evaluate(context='lock_file')\n    values = observe.call_args.args[1]\n    assert all(isinstance(values[k], frozenset) and len(values[k]) == 0 for k in ('extras','dependency_groups'))\n    assert marker.evaluate(context='lock_file') is False\nassert markers.Marker('\"red\" in extras').evaluate(environment={'extras':{'red'}}, context='lock_file') is True\nassert markers.Marker('extra == \"\"').evaluate(context='metadata') is True\n",
+    "anchor": [
+      "src/packaging/markers.py",
+      313,
+      "evaluate",
+      341
+    ],
+    "public_failure": "assertion failed",
+    "archives": {
+      "before": "5ddb62f9b3ddb3df40ab819c350dc2215de735f4e0cdad35edbde729aa61deb1",
+      "after": "5fb65da6db3c7035578f340c11452ebe8507e886577f59c8710fec5e3ce0e8a0"
+    },
+    "trees": {
+      "before": "f723815025171e95d11607bea62e4e23c56ad65913298315948a64ebfada087e",
+      "after": "b4e0a01979ee420e2449bdaca85151737ef0e484958a06b692f8cb0bbe9b353b"
+    }
+  }
+}
