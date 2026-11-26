@@ -1,0 +1,52 @@
+You are debugging a small Python module. Fix the reported behavior for valid inputs. You may change any part of the implementation. Preserve the public function name and calling convention. Return the complete replacement Python module as the JSON answer string, without explanation or fences.
+
+Module:
+
+def rpn_eval(tokens):
+    def op(symbol, a, b):
+        return {
+            '+': lambda a, b: a + b,
+            '-': lambda a, b: a - b,
+            '*': lambda a, b: a * b,
+            '/': lambda a, b: a / b
+        }[symbol](a, b)
+
+    stack = []
+
+    for token in tokens:
+        if isinstance(token, float):
+            stack.append(token)
+        else:
+            a = stack.pop()
+            b = stack.pop()
+            stack.append(
+                op(token, a, b)
+            )
+
+    return stack.pop()
+
+
+
+"""
+Reverse Polish Notation
+
+Four-function calculator with input given in Reverse Polish Notation (RPN).
+
+Input:
+    A list of values and operators encoded as floats and strings
+
+Precondition:
+    all(
+        isinstance(token, float) or token in ('+', '-', '*', '/') for token in tokens
+    )
+
+Example:
+    >>> rpn_eval([3.0, 5.0, '+', 2.0, '/'])
+    4.0
+"""
+
+
+Observed ordinary tests for rpn_eval (args are positional):
+{"args": [[3.0, 5.0, "+", 2.0, "/"]], "expected": 4.0, "actual": {"returned": 0.25}}
+{"args": [[7.0, 4.0, "+", 3.0, "-"]], "expected": 8.0, "actual": {"returned": -8.0}}
+{"args": [[5.0, 9.0, 2.0, "*", "+"]], "expected": 23.0, "actual": {"returned": 23.0}}

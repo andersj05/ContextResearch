@@ -1,0 +1,57 @@
+You are debugging a small Python module. Fix the reported behavior for valid inputs. You may change any part of the implementation. Preserve the public function name and calling convention. Return the complete replacement Python module as the JSON answer string, without explanation or fences.
+
+Module:
+
+def shunting_yard(tokens):
+    precedence = {
+        '+': 1,
+        '-': 1,
+        '*': 2,
+        '/': 2
+    }
+
+    rpntokens = []
+    opstack = []
+    for token in tokens:
+        if isinstance(token, int):
+            rpntokens.append(token)
+        else:
+            while opstack and precedence[token] <= precedence[opstack[-1]]:
+                rpntokens.append(opstack.pop())
+
+    while opstack:
+        rpntokens.append(opstack.pop())
+
+    return rpntokens
+
+
+"""
+Infix to RPN Conversion
+shunting-yard
+
+
+Uses Dijkstra's shunting-yard algorithm to transform infix notation into equivalent Reverse Polish Notation.
+
+Input:
+    tokens: A list of tokens in infix notation
+
+Precondition:
+    all(isinstance(token, int) or token in '+-*/' for token in tokens)
+
+Output:
+    The input tokens reordered into Reverse Polish Notation
+
+Examples:
+    >>> shunting_yard([10, '-', 5, '-', 2])
+    [10, 5, '-', 2, '-']
+    >>> shunting_yard([34, '-', 12, '/', 5])
+    [34, 12, 5, '/' ,'-']
+    >>> shunting_yard([4, '+', 9, '*', 9, '-', 10, '+', 13])
+    [4, 9, 9, '*', '+', 10, '-', 13, '+']
+"""
+
+
+Observed ordinary tests for shunting_yard (args are positional):
+{"args": [[10, "-", 5, "-", 2]], "expected": [10, 5, "-", 2, "-"], "actual": {"returned": [10, 5, 2]}}
+{"args": [[4, "+", 9, "*", 9, "-", 10, "+", 13]], "expected": [4, 9, 9, "*", "+", 10, "-", 13, "+"], "actual": {"returned": [4, 9, 9, 10, 13]}}
+{"args": [[]], "expected": [], "actual": {"returned": []}}

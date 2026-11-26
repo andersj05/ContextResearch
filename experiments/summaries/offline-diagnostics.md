@@ -23,6 +23,22 @@ Protocol: [experiments/dependency_memory/review_paths/PROTOCOL.md](../dependency
 
 Saved results: [experiments/dependency_memory/results/review_paths_2026-11-26](../dependency_memory/results/review_paths_2026-11-26).
 
+## repair-feasibility
+
+**Can an agent rule out a proposed conditional edit?** — 2026-11-26 · prepared
+
+Frozen whole-corpus challenge screen and a prospective opportunity check on unrestricted native editor proposals.
+
+**Limits:** Small challenge programs, deterministic JSON inputs and pure branch decisions.
+
+Read first: [experiments/dependency_memory/repair_feasibility/PROTOCOL.md](../dependency_memory/repair_feasibility/PROTOCOL.md).
+
+Implementation: [experiments/dependency_memory/repair_feasibility](../dependency_memory/repair_feasibility).
+
+Protocol: [experiments/dependency_memory/repair_feasibility/PROTOCOL.md](../dependency_memory/repair_feasibility/PROTOCOL.md).
+
+Saved results: [experiments/dependency_memory/results/repair_feasibility_2026-11-26](../dependency_memory/results/repair_feasibility_2026-11-26).
+
 ## review-contract-transfer
 
 **What did the review require before the test?** — 2026-11-24 · completed

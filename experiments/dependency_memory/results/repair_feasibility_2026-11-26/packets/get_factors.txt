@@ -1,0 +1,44 @@
+You are debugging a small Python module. Fix the reported behavior for valid inputs. You may change any part of the implementation. Preserve the public function name and calling convention. Return the complete replacement Python module as the JSON answer string, without explanation or fences.
+
+Module:
+
+def get_factors(n):
+    if n == 1:
+        return []
+
+    for i in range(2, int(n ** 0.5) + 1):
+        if n % i == 0:
+            return [i] + get_factors(n // i)
+
+    return []
+
+
+"""
+Prime Factorization
+
+
+Factors an int using naive trial division.
+
+Input:
+    n: An int to factor
+
+Output:
+    A list of the prime factors of n in sorted order with repetition
+
+Precondition:
+    n >= 1
+
+Examples:
+    >>> get_factors(1)
+    []
+    >>> get_factors(100)
+    [2, 2, 5, 5]
+    >>> get_factors(101)
+    [101]
+"""
+
+
+Observed ordinary tests for get_factors (args are positional):
+{"args": [101], "expected": [101], "actual": {"returned": []}}
+{"args": [2], "expected": [2], "actual": {"returned": []}}
+{"args": [1], "expected": [], "actual": {"returned": []}}
