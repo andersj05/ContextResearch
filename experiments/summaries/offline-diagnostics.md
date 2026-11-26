@@ -5,6 +5,20 @@
 Generated from [registry.csv](../registry.csv); original reports and frozen
 contracts remain authoritative. Summaries describe the dated study scope.
 
+## review-paths
+
+**Which two files should an agent reopen after review?** — 2026-11-26 · prepared
+
+Fixed four-project retrospective frame comparing two file opens chosen by diff size, latest review anchor or distinct review anchors.
+
+**Limits:** Next human revision is a file-location proxy. No results at protocol freeze.
+
+Read first: [experiments/dependency_memory/review_paths/PROTOCOL.md](../dependency_memory/review_paths/PROTOCOL.md).
+
+Implementation: [experiments/dependency_memory/review_paths](../dependency_memory/review_paths).
+
+Protocol: [experiments/dependency_memory/review_paths/PROTOCOL.md](../dependency_memory/review_paths/PROTOCOL.md).
+
 ## review-contract-transfer
 
 **What did the review require before the test?** — 2026-11-24 · completed
