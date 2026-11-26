@@ -4,6 +4,8 @@ Working title: **Repeated Context Compression with Delayed Task Dependencies**. 
 
 ## Documents to edit
 
+Living draft v0.67 asks when a fresh repair editor benefits from seeing which inputs broke. [One-page report](../output/pdf/which-inputs-broke-2026-11-26.pdf) · [Six reviews, outcome tables and costs](../experiments/dependency_memory/results/guard_feedback_2026-11-26/REPORT.md). See manuscript §8.47 and claims C138–C141.
+
 Living draft v0.66 tests which observation should trigger the next editor turn. The [one-page brief](../output/pdf/agent-check-selection-2026-11-26.pdf) and [full experiment](../experiments/dependency_memory/results/retry_scale_2026-11-26/REPORT.md) cover fresh implementations, transfer to two real reviews, measured retries and benchmark and CI context. See manuscript §8.46 and claims C132–C137.
 
 Living draft v0.65 follows an actual correct patch through a false retry on a multiple-answer task. The [one-page brief](../output/pdf/agent-retry-decisions-2026-11-26.pdf) gives the agent design decision. The [full report](../experiments/dependency_memory/results/repair_feasibility_2026-11-26/REPORT.md) includes the second task, the branch-search result, and costs. See manuscript §8.45 and claims C128–C131.

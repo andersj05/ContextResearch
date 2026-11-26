@@ -1,0 +1,63 @@
+{
+  "id": "tabulate-319-p2-changed-inputs",
+  "status": "answered",
+  "client": {
+    "version": "codex-cli 0.169.1",
+    "sha256": "f76f94d08b0793bfa129ae62c09341ee32ae96d57e69968ae6b8d7c71a20d8c4"
+  },
+  "effort": "low",
+  "utc": "2026-11-26T22:20:57.563175+00:00",
+  "usage": {
+    "inputTokens": 4364,
+    "cachedInputTokens": 2048,
+    "outputTokens": 1341,
+    "reasoningOutputTokens": 564,
+    "totalTokens": 5705
+  },
+  "prompt_sha256": "362d62ca80c19e6ca3c69690d900761d4fc46852a899b913d03c63397884066c",
+  "frozen_at": "d48057ca271321a6d3fe46d0cab5ca06d0c1709e",
+  "thread": "01a219f2-9c8f-7782-b877-714fc7abc567",
+  "model": {
+    "provider": "openai",
+    "model": "gpt-5.6-luna",
+    "sign_in": "chatgpt",
+    "prior_turns": 0,
+    "active_mcp": 0,
+    "project_instructions": 0,
+    "common_instruction_sha256": "263fbf5f86b6338244e956ebe986e34e3aecafb5c061fe95d140a677b8d60714"
+  },
+  "setup_seconds": 2.4735263000038685,
+  "turn": "01a219f2-9d07-7833-b561-11fff00294c2",
+  "usage_reported": {
+    "inputTokens": 4364,
+    "cachedInputTokens": 2048,
+    "outputTokens": 1341,
+    "reasoningOutputTokens": 564,
+    "totalTokens": 5705
+  },
+  "final_text": "{\"answer\":\"import json\\nimport re\\nimport sys\\n\\n\\n_esc = r\\\"\\\\x1b\\\"\\n_csi = rf\\\"{_esc}\\\\[\\\"\\n_osc = rf\\\"{_esc}\\\\]\\\"\\n_st = rf\\\"{_esc}\\\\\\\\\\\"\\n\\n_ansi_escape_pat = rf\\\"\\\"\\\"\\n    (\\n        {_csi}[\\n\\\\x30-\\n\\\\x3f]*[\\n\\\\x20-\\n\\\\x2f]*[\\n\\\\x40-\\n\\\\x7e]\\n      |\\n        {_osc}8;(\\\\w+=\\\\w+:?)*;([^{_esc}]+){_st}([^{_esc}]+){_osc}8;;{_st}\\n    )\\n\\\"\\\"\\\"\\n\\n_ansi_codes = re.compile(_ansi_escape_pat, re.VERBOSE)\\n_ansi_codes_bytes = re.compile(_ansi_escape_pat.encode(\\\"utf8\\\"), re.VERBOSE)\\n\\n\\ndef _strip_ansi(s):\\n    if isinstance(s, str):\\n        return _ansi_codes.sub(r\\\"\\\\4\\\", s)\\n    return _ansi_codes_bytes.sub(r\\\"\\\\4\\\", s)\\n\\n\\ndef _format(val, valtype, floatfmt=\\\"g\\\", intfmt=\\\"\\\", missingval=\\\"\\\", has_invisible=True):\\n    if val is None:\\n        return missingval\\n\\n    if valtype is str:\\n        return f\\\"{val}\\\"\\n    elif valtype is int:\\n        if isinstance(val, str):\\n            if has_invisible and \\\"\\\\x1b\\\" in val:\\n                raw_val = _strip_ansi(val)\\n                if re.fullmatch(r\\\"[0-9]+\\\", raw_val):\\n                    formatted_val = format(int(raw_val), intfmt)\\n                    return val.replace(raw_val, formatted_val, 1)\\n            intfmt = \\\"\\\"\\n        return format(val, intfmt)\\n    elif valtype is bytes:\\n        try:\\n            return str(val, \\\"ascii\\\")\\n        except (TypeError, UnicodeDecodeError):\\n            return str(val)\\n    elif valtype is float:\\n        is_a_colored_number = has_invisible and isinstance(val, (str, bytes))\\n        if is_a_colored_number:\\n            raw_val = _strip_ansi(val)\\n            formatted_val = format(float(raw_val), floatfmt)\\n            return val.replace(raw_val, formatted_val)\\n        return format(float(val), floatfmt)\\n    else:\\n        return f\\\"{val}\\\"\\n\\n\\ndef _main():\\n    request = json.load(sys.stdin)\\n    type_map = {\\n        \\\"int\\\": int,\\n        \\\"float\\\": float,\\n        \\\"str\\\": str,\\n        \\\"bytes\\\": bytes,\\n        \\\"bool\\\": bool,\\n    }\\n    value = request.get(\\\"value\\\")\\n    if request.get(\\\"type\\\") == \\\"bytes\\\" and isinstance(value, list):\\n        value = bytes(value)\\n    result = _format(\\n        value,\\n        type_map[request[\\\"type\\\"]],\\n        request.get(\\\"floatfmt\\\", \\\"g\\\"),\\n        request.get(\\\"intfmt\\\", \\\"\\\"),\\n        request.get(\\\"missingval\\\", \\\"\\\"),\\n        request.get(\\\"has_invisible\\\", True),\\n    )\\n    print(json.dumps({\\\"return\\\": result}))\\n\\n\\nif __name__ == \\\"__main__\\\":\\n    _main()\\n\"}",
+  "answer": "import json\nimport re\nimport sys\n\n\n_esc = r\"\\x1b\"\n_csi = rf\"{_esc}\\[\"\n_osc = rf\"{_esc}\\]\"\n_st = rf\"{_esc}\\\\\"\n\n_ansi_escape_pat = rf\"\"\"\n    (\n        {_csi}[\n\\x30-\n\\x3f]*[\n\\x20-\n\\x2f]*[\n\\x40-\n\\x7e]\n      |\n        {_osc}8;(\\w+=\\w+:?)*;([^{_esc}]+){_st}([^{_esc}]+){_osc}8;;{_st}\n    )\n\"\"\"\n\n_ansi_codes = re.compile(_ansi_escape_pat, re.VERBOSE)\n_ansi_codes_bytes = re.compile(_ansi_escape_pat.encode(\"utf8\"), re.VERBOSE)\n\n\ndef _strip_ansi(s):\n    if isinstance(s, str):\n        return _ansi_codes.sub(r\"\\4\", s)\n    return _ansi_codes_bytes.sub(r\"\\4\", s)\n\n\ndef _format(val, valtype, floatfmt=\"g\", intfmt=\"\", missingval=\"\", has_invisible=True):\n    if val is None:\n        return missingval\n\n    if valtype is str:\n        return f\"{val}\"\n    elif valtype is int:\n        if isinstance(val, str):\n            if has_invisible and \"\\x1b\" in val:\n                raw_val = _strip_ansi(val)\n                if re.fullmatch(r\"[0-9]+\", raw_val):\n                    formatted_val = format(int(raw_val), intfmt)\n                    return val.replace(raw_val, formatted_val, 1)\n            intfmt = \"\"\n        return format(val, intfmt)\n    elif valtype is bytes:\n        try:\n            return str(val, \"ascii\")\n        except (TypeError, UnicodeDecodeError):\n            return str(val)\n    elif valtype is float:\n        is_a_colored_number = has_invisible and isinstance(val, (str, bytes))\n        if is_a_colored_number:\n            raw_val = _strip_ansi(val)\n            formatted_val = format(float(raw_val), floatfmt)\n            return val.replace(raw_val, formatted_val)\n        return format(float(val), floatfmt)\n    else:\n        return f\"{val}\"\n\n\ndef _main():\n    request = json.load(sys.stdin)\n    type_map = {\n        \"int\": int,\n        \"float\": float,\n        \"str\": str,\n        \"bytes\": bytes,\n        \"bool\": bool,\n    }\n    value = request.get(\"value\")\n    if request.get(\"type\") == \"bytes\" and isinstance(value, list):\n        value = bytes(value)\n    result = _format(\n        value,\n        type_map[request[\"type\"]],\n        request.get(\"floatfmt\", \"g\"),\n        request.get(\"intfmt\", \"\"),\n        request.get(\"missingval\", \"\"),\n        request.get(\"has_invisible\", True),\n    )\n    print(json.dumps({\"return\": result}))\n\n\nif __name__ == \"__main__\":\n    _main()\n",
+  "completed": true,
+  "events": {
+    "remoteControl/status/changed": 1,
+    "account/updated": 1,
+    "thread/started": 1,
+    "warning": 1,
+    "thread/settings/updated": 1,
+    "thread/status/changed": 2,
+    "turn/started": 1,
+    "item/started": 4,
+    "item/completed": 4,
+    "item/agentMessage/delta": 765,
+    "turn/moderationMetadata": 1,
+    "thread/tokenUsage/updated": 1,
+    "account/rateLimits/updated": 1,
+    "turn/completed": 1
+  },
+  "message_phases": {
+    "final_answer": 1
+  },
+  "seconds": 26.410649400000693,
+  "wall_seconds": 28.926785100004054,
+  "finished_utc": "2026-11-26T22:21:26.489962+00:00"
+}

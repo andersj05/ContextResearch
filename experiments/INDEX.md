@@ -16,10 +16,10 @@ this catalog; see [scope and maintenance](README.md).
 
 | Study | Evidence date | Status |
 |---|---|---|
+| [Do changed input identities help a fresh reviewer repair a proposal?](summaries/model-studies.md#guard-feedback) | 2026-11-26 | completed |
 | [Which failed checks should send an agent back to the code?](summaries/model-studies.md#retry-scale) | 2026-11-26 | completed |
 | [When should a failed check trigger another agent edit?](summaries/model-studies.md#repair-feasibility) | 2026-11-26 | completed |
 | [Does starting from a review or failing test improve repository search?](summaries/model-studies.md#review-search) | 2026-11-26 | completed |
-| [Do changed input identities help a fresh reviewer repair a proposal?](summaries/model-studies.md#guard-feedback) | 2026-11-26 | prepared |
 | [Showing, executing and reporting one historical example](summaries/model-studies.md#review-behavior-examples) | 2026-11-25 | completed |
 | [Fresh editors graded before and after the review decision](summaries/model-studies.md#formatting-review-editors) | 2026-11-24 | completed |
 | [Fresh editors at a NetworkX review decision](summaries/model-studies.md#networkx-review-editors) | 2026-11-24 | completed |

@@ -1,0 +1,63 @@
+{
+  "id": "tabulate-319-p1-follow2-totals",
+  "status": "answered",
+  "client": {
+    "version": "codex-cli 0.169.1",
+    "sha256": "f76f94d08b0793bfa129ae62c09341ee32ae96d57e69968ae6b8d7c71a20d8c4"
+  },
+  "effort": "low",
+  "utc": "2026-11-26T22:32:17.669449+00:00",
+  "usage": {
+    "inputTokens": 4342,
+    "cachedInputTokens": 2048,
+    "outputTokens": 1298,
+    "reasoningOutputTokens": 512,
+    "totalTokens": 5640
+  },
+  "prompt_sha256": "5379e0936eeb6ee1309d93c7dc43503960bb9eacac0dacc44c267fbbf7569a5f",
+  "frozen_at": "d48057ca271321a6d3fe46d0cab5ca06d0c1709e",
+  "thread": "01a219fc-fd55-74b1-9b97-5294ad84d6ba",
+  "model": {
+    "provider": "openai",
+    "model": "gpt-5.6-luna",
+    "sign_in": "chatgpt",
+    "prior_turns": 0,
+    "active_mcp": 0,
+    "project_instructions": 0,
+    "common_instruction_sha256": "263fbf5f86b6338244e956ebe986e34e3aecafb5c061fe95d140a677b8d60714"
+  },
+  "setup_seconds": 2.5562786999944365,
+  "turn": "01a219fc-fe04-7e32-bb2b-5ee4ab6b6421",
+  "usage_reported": {
+    "inputTokens": 4342,
+    "cachedInputTokens": 2048,
+    "outputTokens": 1298,
+    "reasoningOutputTokens": 512,
+    "totalTokens": 5640
+  },
+  "final_text": "{\"answer\":\"# Tabulate excerpts. Copyright (c) 2011-2020 Sergey Astanin and contributors. MIT.\\nimport re\\n\\n\\n_esc = r\\\"\\\\x1b\\\"\\n_csi = rf\\\"{_esc}\\\\[\\\"\\n_osc = rf\\\"{_esc}]\\\"\\n_st = rf\\\"{_esc}\\\\\\\\\\\"\\n\\n_ansi_escape_pat = rf\\\"\\\"\\\"\\n    (\\n        {_csi}[\\u0000-\\u0000]*[\\u0000-\\u0000]*[\\u0000-\\u0000]\\n      | {_osc}8;(\\\\w+=\\\\w+:?)*;([^{_esc}]+){_st}([^{_esc}]+){_osc}8;;{_st}\\n    )\\n\\\"\\\"\\\"\\n\\n# Keep the standard ANSI ranges explicit in the compiled pattern.\\n_ansi_escape_pat = rf\\\"\\\"\\\"\\n    (\\n        {_csi}[\\u0000-\\u0000]*[\\u0000-\\u0000]*[\\u0000-\\u0000]\\n      | {_osc}8;(\\\\w+=\\\\w+:?)*;([^{_esc}]+){_st}([^{_esc}]+){_osc}8;;{_st}\\n    )\\n\\\"\\\"\\\"\\n\\n_ansi_codes = re.compile(_ansi_escape_pat, re.VERBOSE)\\n_ansi_codes_bytes = re.compile(_ansi_escape_pat.encode(\\\"utf8\\\"), re.VERBOSE)\\n\\n\\ndef _strip_ansi(s):\\n    if isinstance(s, str):\\n        return _ansi_codes.sub(r\\\"\\\\4\\\", s)\\n    return _ansi_codes_bytes.sub(rb\\\"\\\\4\\\", s)\\n\\n\\ndef _format(val, valtype, floatfmt=\\\"g\\\", intfmt=\\\"\\\", missingval=\\\"\\\", has_invisible=True):\\n    if val is None:\\n        return missingval\\n\\n    if valtype is str:\\n        return f\\\"{val}\\\"\\n    elif valtype is int:\\n        if isinstance(val, str):\\n            if has_invisible:\\n                raw_val = _strip_ansi(val)\\n                if raw_val != val and raw_val.isdecimal():\\n                    formatted = format(int(raw_val), intfmt)\\n                    return val.replace(raw_val, formatted)\\n            return f\\\"{val}\\\"\\n        elif isinstance(val, bytes):\\n            if has_invisible:\\n                raw_val = _strip_ansi(val)\\n                if raw_val != val:\\n                    try:\\n                        digits = raw_val.decode(\\\"ascii\\\")\\n                    except UnicodeDecodeError:\\n                        digits = \\\"\\\"\\n                    if digits.isdecimal():\\n                        formatted = format(int(digits), intfmt).encode(\\\"ascii\\\")\\n                        return val.replace(raw_val, formatted)\\n            return f\\\"{val}\\\"\\n        return format(val, intfmt)\\n    elif valtype is bytes:\\n        try:\\n            return str(val, \\\"ascii\\\")\\n        except (TypeError, UnicodeDecodeError):\\n            return str(val)\\n    elif valtype is float:\\n        if has_invisible and isinstance(val, (str, bytes)):\\n            raw_val = _strip_ansi(val)\\n            formatted = format(float(raw_val), floatfmt)\\n            if isinstance(val, bytes):\\n                return val.replace(raw_val, formatted.encode(\\\"ascii\\\"))\\n            return val.replace(raw_val, formatted)\\n        return format(float(val), floatfmt)\\n    return f\\\"{val}\\\"\\n\"}",
+  "answer": "# Tabulate excerpts. Copyright (c) 2011-2020 Sergey Astanin and contributors. MIT.\nimport re\n\n\n_esc = r\"\\x1b\"\n_csi = rf\"{_esc}\\[\"\n_osc = rf\"{_esc}]\"\n_st = rf\"{_esc}\\\\\"\n\n_ansi_escape_pat = rf\"\"\"\n    (\n        {_csi}[\u0000-\u0000]*[\u0000-\u0000]*[\u0000-\u0000]\n      | {_osc}8;(\\w+=\\w+:?)*;([^{_esc}]+){_st}([^{_esc}]+){_osc}8;;{_st}\n    )\n\"\"\"\n\n# Keep the standard ANSI ranges explicit in the compiled pattern.\n_ansi_escape_pat = rf\"\"\"\n    (\n        {_csi}[\u0000-\u0000]*[\u0000-\u0000]*[\u0000-\u0000]\n      | {_osc}8;(\\w+=\\w+:?)*;([^{_esc}]+){_st}([^{_esc}]+){_osc}8;;{_st}\n    )\n\"\"\"\n\n_ansi_codes = re.compile(_ansi_escape_pat, re.VERBOSE)\n_ansi_codes_bytes = re.compile(_ansi_escape_pat.encode(\"utf8\"), re.VERBOSE)\n\n\ndef _strip_ansi(s):\n    if isinstance(s, str):\n        return _ansi_codes.sub(r\"\\4\", s)\n    return _ansi_codes_bytes.sub(rb\"\\4\", s)\n\n\ndef _format(val, valtype, floatfmt=\"g\", intfmt=\"\", missingval=\"\", has_invisible=True):\n    if val is None:\n        return missingval\n\n    if valtype is str:\n        return f\"{val}\"\n    elif valtype is int:\n        if isinstance(val, str):\n            if has_invisible:\n                raw_val = _strip_ansi(val)\n                if raw_val != val and raw_val.isdecimal():\n                    formatted = format(int(raw_val), intfmt)\n                    return val.replace(raw_val, formatted)\n            return f\"{val}\"\n        elif isinstance(val, bytes):\n            if has_invisible:\n                raw_val = _strip_ansi(val)\n                if raw_val != val:\n                    try:\n                        digits = raw_val.decode(\"ascii\")\n                    except UnicodeDecodeError:\n                        digits = \"\"\n                    if digits.isdecimal():\n                        formatted = format(int(digits), intfmt).encode(\"ascii\")\n                        return val.replace(raw_val, formatted)\n            return f\"{val}\"\n        return format(val, intfmt)\n    elif valtype is bytes:\n        try:\n            return str(val, \"ascii\")\n        except (TypeError, UnicodeDecodeError):\n            return str(val)\n    elif valtype is float:\n        if has_invisible and isinstance(val, (str, bytes)):\n            raw_val = _strip_ansi(val)\n            formatted = format(float(raw_val), floatfmt)\n            if isinstance(val, bytes):\n                return val.replace(raw_val, formatted.encode(\"ascii\"))\n            return val.replace(raw_val, formatted)\n        return format(float(val), floatfmt)\n    return f\"{val}\"\n",
+  "completed": true,
+  "events": {
+    "remoteControl/status/changed": 1,
+    "account/updated": 1,
+    "thread/started": 1,
+    "warning": 1,
+    "thread/settings/updated": 1,
+    "thread/status/changed": 2,
+    "turn/started": 1,
+    "item/started": 3,
+    "item/completed": 3,
+    "item/agentMessage/delta": 774,
+    "turn/moderationMetadata": 1,
+    "thread/tokenUsage/updated": 1,
+    "account/rateLimits/updated": 1,
+    "turn/completed": 1
+  },
+  "message_phases": {
+    "final_answer": 1
+  },
+  "seconds": 24.90870939999877,
+  "wall_seconds": 27.510312900005374,
+  "finished_utc": "2026-11-26T22:32:45.179764+00:00"
+}

@@ -1,0 +1,63 @@
+{
+  "id": "pdfplumber-table-order-p6-changed-inputs",
+  "status": "answered",
+  "client": {
+    "version": "codex-cli 0.169.1",
+    "sha256": "f76f94d08b0793bfa129ae62c09341ee32ae96d57e69968ae6b8d7c71a20d8c4"
+  },
+  "effort": "low",
+  "utc": "2026-11-26T22:26:14.925572+00:00",
+  "usage": {
+    "inputTokens": 4275,
+    "cachedInputTokens": 2048,
+    "outputTokens": 636,
+    "reasoningOutputTokens": 45,
+    "totalTokens": 4911
+  },
+  "prompt_sha256": "ab5bd12e054e38c456cac4281d4bb96ef02ceb6263ae5c0cd933d87a946f3197",
+  "frozen_at": "d48057ca271321a6d3fe46d0cab5ca06d0c1709e",
+  "thread": "01a219f7-7435-78c0-93c3-188c259251f3",
+  "model": {
+    "provider": "openai",
+    "model": "gpt-5.6-luna",
+    "sign_in": "chatgpt",
+    "prior_turns": 0,
+    "active_mcp": 0,
+    "project_instructions": 0,
+    "common_instruction_sha256": "263fbf5f86b6338244e956ebe986e34e3aecafb5c061fe95d140a677b8d60714"
+  },
+  "setup_seconds": 2.4574184000084642,
+  "turn": "01a219f7-74a9-7353-83b8-c2910e3e5296",
+  "usage_reported": {
+    "inputTokens": 4275,
+    "cachedInputTokens": 2048,
+    "outputTokens": 636,
+    "reasoningOutputTokens": 45,
+    "totalTokens": 4911
+  },
+  "final_text": "{\"answer\":\"from operator import itemgetter\\nimport itertools\\n\\n\\ndef cells_to_tables(cells):\\n    \\\"\\\"\\\"\\n    Given a list of bounding boxes (`cells`), return a list of tables that\\n    hold those cells most simply (and contiguously).\\n    \\\"\\\"\\\"\\n\\n    def bbox_to_corners(bbox):\\n        x0, top, x1, bottom = bbox\\n        return list(itertools.product((x0, x1), (top, bottom)))\\n\\n    cells = [\\n        {\\\"available\\\": True, \\\"bbox\\\": bbox, \\\"corners\\\": bbox_to_corners(bbox)}\\n        for bbox in cells\\n    ]\\n\\n    def init_new_table():\\n        return {\\\"corners\\\": set(), \\\"cells\\\": []}\\n\\n    def assign_cell(cell, table):\\n        table[\\\"corners\\\"] = table[\\\"corners\\\"].union(set(cell[\\\"corners\\\"]))\\n        table[\\\"cells\\\"].append(cell[\\\"bbox\\\"])\\n        cell[\\\"available\\\"] = False\\n\\n    n_cells = len(cells)\\n    n_assigned = 0\\n    tables = []\\n    current_table = init_new_table()\\n    while True:\\n        initial_cell_count = len(current_table[\\\"cells\\\"])\\n        for cell in filter(itemgetter(\\\"available\\\"), cells):\\n            if len(current_table[\\\"cells\\\"]) == 0:\\n                assign_cell(cell, current_table)\\n                n_assigned += 1\\n            else:\\n                corner_count = sum(\\n                    corner in current_table[\\\"corners\\\"] for corner in cell[\\\"corners\\\"]\\n                )\\n                if corner_count > 0 and cell[\\\"available\\\"]:\\n                    assign_cell(cell, current_table)\\n                    n_assigned += 1\\n        if n_assigned == n_cells:\\n            break\\n        if len(current_table[\\\"cells\\\"]) == initial_cell_count:\\n            tables.append(current_table)\\n            current_table = init_new_table()\\n\\n    if len(current_table[\\\"cells\\\"]):\\n        tables.append(current_table)\\n\\n    def table_order(table):\\n        highest_row = min(y for _, y in table[\\\"corners\\\"])\\n        leftmost_corner = min(\\n            x for x, y in table[\\\"corners\\\"] if y == highest_row\\n        )\\n        return highest_row, leftmost_corner\\n\\n    return [\\n        table[\\\"cells\\\"]\\n        for table in sorted(tables, key=table_order)\\n        if len(table[\\\"cells\\\"]) > 1\\n    ]\"}",
+  "answer": "from operator import itemgetter\nimport itertools\n\n\ndef cells_to_tables(cells):\n    \"\"\"\n    Given a list of bounding boxes (`cells`), return a list of tables that\n    hold those cells most simply (and contiguously).\n    \"\"\"\n\n    def bbox_to_corners(bbox):\n        x0, top, x1, bottom = bbox\n        return list(itertools.product((x0, x1), (top, bottom)))\n\n    cells = [\n        {\"available\": True, \"bbox\": bbox, \"corners\": bbox_to_corners(bbox)}\n        for bbox in cells\n    ]\n\n    def init_new_table():\n        return {\"corners\": set(), \"cells\": []}\n\n    def assign_cell(cell, table):\n        table[\"corners\"] = table[\"corners\"].union(set(cell[\"corners\"]))\n        table[\"cells\"].append(cell[\"bbox\"])\n        cell[\"available\"] = False\n\n    n_cells = len(cells)\n    n_assigned = 0\n    tables = []\n    current_table = init_new_table()\n    while True:\n        initial_cell_count = len(current_table[\"cells\"])\n        for cell in filter(itemgetter(\"available\"), cells):\n            if len(current_table[\"cells\"]) == 0:\n                assign_cell(cell, current_table)\n                n_assigned += 1\n            else:\n                corner_count = sum(\n                    corner in current_table[\"corners\"] for corner in cell[\"corners\"]\n                )\n                if corner_count > 0 and cell[\"available\"]:\n                    assign_cell(cell, current_table)\n                    n_assigned += 1\n        if n_assigned == n_cells:\n            break\n        if len(current_table[\"cells\"]) == initial_cell_count:\n            tables.append(current_table)\n            current_table = init_new_table()\n\n    if len(current_table[\"cells\"]):\n        tables.append(current_table)\n\n    def table_order(table):\n        highest_row = min(y for _, y in table[\"corners\"])\n        leftmost_corner = min(\n            x for x, y in table[\"corners\"] if y == highest_row\n        )\n        return highest_row, leftmost_corner\n\n    return [\n        table[\"cells\"]\n        for table in sorted(tables, key=table_order)\n        if len(table[\"cells\"]) > 1\n    ]",
+  "completed": true,
+  "events": {
+    "remoteControl/status/changed": 1,
+    "account/updated": 1,
+    "thread/started": 1,
+    "warning": 1,
+    "thread/settings/updated": 1,
+    "thread/status/changed": 2,
+    "turn/started": 1,
+    "item/started": 3,
+    "item/completed": 3,
+    "item/agentMessage/delta": 579,
+    "turn/moderationMetadata": 1,
+    "thread/tokenUsage/updated": 1,
+    "account/rateLimits/updated": 1,
+    "turn/completed": 1
+  },
+  "message_phases": {
+    "final_answer": 1
+  },
+  "seconds": 12.902411599992774,
+  "wall_seconds": 15.404853700005333,
+  "finished_utc": "2026-11-26T22:26:30.330427+00:00"
+}

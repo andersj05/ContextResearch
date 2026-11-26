@@ -1,0 +1,63 @@
+{
+  "id": "funcy-64-c1-changed-inputs",
+  "status": "answered",
+  "client": {
+    "version": "codex-cli 0.169.1",
+    "sha256": "f76f94d08b0793bfa129ae62c09341ee32ae96d57e69968ae6b8d7c71a20d8c4"
+  },
+  "effort": "low",
+  "utc": "2026-11-26T22:31:47.132763+00:00",
+  "usage": {
+    "inputTokens": 4131,
+    "cachedInputTokens": 2048,
+    "outputTokens": 1169,
+    "reasoningOutputTokens": 308,
+    "totalTokens": 5300
+  },
+  "prompt_sha256": "731712d7ae3a9905d0d575017774e8f2ca6f846ef087464e66e664cfaeffec10",
+  "frozen_at": "92c7683b250cfb4ab89d6f358fbf628476500115",
+  "thread": "01a219fc-85ec-7390-b3fa-75069ce4d01c",
+  "model": {
+    "provider": "openai",
+    "model": "gpt-5.6-luna",
+    "sign_in": "chatgpt",
+    "prior_turns": 0,
+    "active_mcp": 0,
+    "project_instructions": 0,
+    "common_instruction_sha256": "263fbf5f86b6338244e956ebe986e34e3aecafb5c061fe95d140a677b8d60714"
+  },
+  "setup_seconds": 2.4946539999946253,
+  "turn": "01a219fc-867e-7941-9008-8baaa1f80dfc",
+  "usage_reported": {
+    "inputTokens": 4131,
+    "cachedInputTokens": 2048,
+    "outputTokens": 1169,
+    "reasoningOutputTokens": 308,
+    "totalTokens": 5300
+  },
+  "final_text": "{\"answer\":\"# Funcy excerpts. Copyright (c) 2012-2018, Alexander Schepanovski. BSD-3-Clause.\\nimport re\\nfrom collections.abc import Mapping, Set\\nfrom operator import itemgetter, methodcaller\\n\\nbasestring = (bytes, str)\\n\\n\\nclass EmptyType:\\n    def __repr__(self):\\n        return 'EMPTY'\\n\\n\\nEMPTY = EmptyType()\\n\\n\\ndef _make_getter(regex):\\n    if regex.groups == 0:\\n        return methodcaller('group')\\n    elif regex.groups == 1 and regex.groupindex == {}:\\n        return methodcaller('group', 1)\\n    elif regex.groupindex == {}:\\n        return methodcaller('groups')\\n    elif regex.groups == len(regex.groupindex):\\n        return methodcaller('groupdict')\\n    else:\\n        return lambda m: m\\n\\n\\n_re_type = type(re.compile(r''))\\n\\n\\ndef _prepare(regex, flags):\\n    if not isinstance(regex, _re_type):\\n        regex = re.compile(regex, flags)\\n    return regex, _make_getter(regex)\\n\\n\\ndef re_finder(regex, flags=0):\\n    regex, _getter = _prepare(regex, flags)\\n    getter = lambda m: _getter(m) if m else None\\n    return lambda s: getter(regex.search(s))\\n\\n\\ndef re_tester(regex, flags=0):\\n    if not isinstance(regex, _re_type):\\n        regex = re.compile(regex, flags)\\n    return lambda s: bool(regex.search(s))\\n\\n\\ndef _tagged_func(f):\\n    if not isinstance(f, Mapping) or len(f) != 1:\\n        return f\\n    tag, value = next(iter(f.items()))\\n    if tag == 'set':\\n        return set(value)\\n    if tag == 'map':\\n        return dict(value)\\n    if tag == 'slice':\\n        return slice(*value)\\n    if tag == 'call':\\n        funcs = {\\n            'double': lambda x: x * 2,\\n            'negate': lambda x: -x,\\n            'odd': lambda x: x % 2,\\n            'abs': abs,\\n            'upper': str.upper,\\n            'round': round,\\n            'length': len,\\n            'truth': bool,\\n        }\\n        if value not in funcs:\\n            raise TypeError(\\\"Unknown callable %s\\\" % value)\\n        return funcs[value]\\n    return f\\n\\n\\ndef make_func(f, builtin=False, test=False):\\n    f = _tagged_func(f)\\n    if callable(f):\\n        return f\\n    elif f is None:\\n        return None if builtin else bool if test else lambda x: x\\n    elif isinstance(f, (basestring, _re_type)):\\n        return re_tester(f) if test else re_finder(f)\\n    elif isinstance(f, (int, slice)):\\n        return itemgetter(f)\\n    elif isinstance(f, Mapping):\\n        return f.__getitem__\\n    elif isinstance(f, Set):\\n        return f.__contains__\\n    else:\\n        raise TypeError(\\\"Can't make a func from %s\\\" % f.__class__.__name__)\\n\\n\\ndef make_pred(pred, builtin=False):\\n    return make_func(pred, builtin=builtin, test=True)\\n\\n\\ndef identity(x):\\n    return x\\n\\n\\ndef iffy(pred, action=EMPTY, default=identity):\\n    if action is EMPTY:\\n        return iffy(bool, pred, default)\\n    pred = make_pred(pred)\\n    action = make_func(action)\\n    return lambda v: action(v) if pred(v) else default(v) if callable(default) else default\"}",
+  "answer": "# Funcy excerpts. Copyright (c) 2012-2018, Alexander Schepanovski. BSD-3-Clause.\nimport re\nfrom collections.abc import Mapping, Set\nfrom operator import itemgetter, methodcaller\n\nbasestring = (bytes, str)\n\n\nclass EmptyType:\n    def __repr__(self):\n        return 'EMPTY'\n\n\nEMPTY = EmptyType()\n\n\ndef _make_getter(regex):\n    if regex.groups == 0:\n        return methodcaller('group')\n    elif regex.groups == 1 and regex.groupindex == {}:\n        return methodcaller('group', 1)\n    elif regex.groupindex == {}:\n        return methodcaller('groups')\n    elif regex.groups == len(regex.groupindex):\n        return methodcaller('groupdict')\n    else:\n        return lambda m: m\n\n\n_re_type = type(re.compile(r''))\n\n\ndef _prepare(regex, flags):\n    if not isinstance(regex, _re_type):\n        regex = re.compile(regex, flags)\n    return regex, _make_getter(regex)\n\n\ndef re_finder(regex, flags=0):\n    regex, _getter = _prepare(regex, flags)\n    getter = lambda m: _getter(m) if m else None\n    return lambda s: getter(regex.search(s))\n\n\ndef re_tester(regex, flags=0):\n    if not isinstance(regex, _re_type):\n        regex = re.compile(regex, flags)\n    return lambda s: bool(regex.search(s))\n\n\ndef _tagged_func(f):\n    if not isinstance(f, Mapping) or len(f) != 1:\n        return f\n    tag, value = next(iter(f.items()))\n    if tag == 'set':\n        return set(value)\n    if tag == 'map':\n        return dict(value)\n    if tag == 'slice':\n        return slice(*value)\n    if tag == 'call':\n        funcs = {\n            'double': lambda x: x * 2,\n            'negate': lambda x: -x,\n            'odd': lambda x: x % 2,\n            'abs': abs,\n            'upper': str.upper,\n            'round': round,\n            'length': len,\n            'truth': bool,\n        }\n        if value not in funcs:\n            raise TypeError(\"Unknown callable %s\" % value)\n        return funcs[value]\n    return f\n\n\ndef make_func(f, builtin=False, test=False):\n    f = _tagged_func(f)\n    if callable(f):\n        return f\n    elif f is None:\n        return None if builtin else bool if test else lambda x: x\n    elif isinstance(f, (basestring, _re_type)):\n        return re_tester(f) if test else re_finder(f)\n    elif isinstance(f, (int, slice)):\n        return itemgetter(f)\n    elif isinstance(f, Mapping):\n        return f.__getitem__\n    elif isinstance(f, Set):\n        return f.__contains__\n    else:\n        raise TypeError(\"Can't make a func from %s\" % f.__class__.__name__)\n\n\ndef make_pred(pred, builtin=False):\n    return make_func(pred, builtin=builtin, test=True)\n\n\ndef identity(x):\n    return x\n\n\ndef iffy(pred, action=EMPTY, default=identity):\n    if action is EMPTY:\n        return iffy(bool, pred, default)\n    pred = make_pred(pred)\n    action = make_func(action)\n    return lambda v: action(v) if pred(v) else default(v) if callable(default) else default",
+  "completed": true,
+  "events": {
+    "remoteControl/status/changed": 1,
+    "account/updated": 1,
+    "warning": 1,
+    "thread/started": 1,
+    "thread/settings/updated": 1,
+    "thread/status/changed": 2,
+    "turn/started": 1,
+    "item/started": 3,
+    "item/completed": 3,
+    "item/agentMessage/delta": 849,
+    "turn/moderationMetadata": 1,
+    "thread/tokenUsage/updated": 1,
+    "account/rateLimits/updated": 1,
+    "turn/completed": 1
+  },
+  "message_phases": {
+    "final_answer": 1
+  },
+  "seconds": 22.9008227000013,
+  "wall_seconds": 25.439962199990987,
+  "finished_utc": "2026-11-26T22:32:12.572726+00:00"
+}

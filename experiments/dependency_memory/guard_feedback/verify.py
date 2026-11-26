@@ -71,6 +71,18 @@ def verify():
                 assert (a['sha256']!=b['sha256'])==row['observed_regression']
                 npaired+=1
         assert all(grade[name]['groups']['all'][arm]['private_pass']==recompute[arm] for arm in ARMS)
+    smoke=read(OUT/'smoke-timing.json')
+    single=read(OUT/'one-check.json.gz')['final']
+    replay={(row['id']+'-'+arm):row for arm,group in single.items() for row in group['rows']}
+    assert len(replay)==smoke['calls']==len(smoke['rows'])
+    assert len({x['final'] for x in smoke['rows']})==len(replay)
+    for item in smoke['rows']:
+        expected=replay[item['final']]
+        assert (item['input'],item['blocked'])==(expected['selected'],expected['blocked'])
+    imports=read(OUT/'import-check.json.gz')
+    assert {x['id'] for x in imports['rows']}==set(replay)
+    assert imports['load_failed']==sum(not x['module_loaded'] for x in imports['rows'])
+    assert imports['load_and_smoke_disagreed']==sum((not x['module_loaded'])!=replay[x['id']]['blocked'] for x in imports['rows'])
     return dict(reviews=len(cs),distinct_inputs=nprobe,allocated=len(allocations),observed_threads=len(sessions),
                 paired_proposals_including_controls=npaired,tokens=tokens)
 

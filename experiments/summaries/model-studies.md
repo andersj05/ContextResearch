@@ -8,6 +8,24 @@ contracts remain authoritative. Summaries describe the dated study scope.
 Reported costs and counts are study-specific. These studies do not establish
 production or native-compaction gains. Missing answers remain missing.
 
+## guard-feedback
+
+**Do changed input identities help a fresh reviewer repair a proposal?** — 2026-11-26 · completed
+
+Across 46 usable first proposals, final patches passed every held-out input on 37 with failure totals, 40 with change counts and 37 with concrete newly broken inputs. Only three proposals exposed a new failure. They shared one tabulate behavior. On those three proposals the respective scores were 0, 0 and 0.
+
+**Limits:** Six selected Python reviews, one model, nine distinct natural behaviors. Separately identified controls and one corrected memory assignment.
+
+Claims: [C138, C139, C140, C141](../../paper/claims.csv).
+
+Read first: [experiments/dependency_memory/results/guard_feedback_2026-11-26/REPORT.md](../dependency_memory/results/guard_feedback_2026-11-26/REPORT.md).
+
+Implementation: [experiments/dependency_memory/guard_feedback](../dependency_memory/guard_feedback).
+
+Protocol: [experiments/dependency_memory/guard_feedback/PROTOCOL.md](../dependency_memory/guard_feedback/PROTOCOL.md); [experiments/dependency_memory/guard_feedback/LAUNCH.md](../dependency_memory/guard_feedback/LAUNCH.md); [experiments/dependency_memory/guard_feedback/AMENDMENT.md](../dependency_memory/guard_feedback/AMENDMENT.md); [experiments/dependency_memory/guard_feedback/CONTROL.md](../dependency_memory/guard_feedback/CONTROL.md); [experiments/dependency_memory/guard_feedback/PERSISTENT.md](../dependency_memory/guard_feedback/PERSISTENT.md).
+
+Saved results: [experiments/dependency_memory/results/guard_feedback_2026-11-26](../dependency_memory/results/guard_feedback_2026-11-26).
+
 ## retry-scale
 
 **Which failed checks should send an agent back to the code?** — 2026-11-26 · completed
@@ -61,22 +79,6 @@ Implementation: [experiments/dependency_memory/review_search](../dependency_memo
 Protocol: [experiments/dependency_memory/review_search/PROTOCOL.md](../dependency_memory/review_search/PROTOCOL.md); [experiments/dependency_memory/review_search/LAUNCH.md](../dependency_memory/review_search/LAUNCH.md); [experiments/dependency_memory/review_search/RESTART.md](../dependency_memory/review_search/RESTART.md); [experiments/dependency_memory/review_search/NECESSITY.md](../dependency_memory/review_search/NECESSITY.md).
 
 Saved results: [experiments/dependency_memory/results/review_search_2026-11-26](../dependency_memory/results/review_search_2026-11-26).
-
-## guard-feedback
-
-**Do changed input identities help a fresh reviewer repair a proposal?** — 2026-11-26 · prepared
-
-Prospective matched investigation of aggregate and input-specific feedback on previously unused upstream reviews.
-
-**Limits:** Prepared study. Reservoir of eligible portable Python review changes is nonrandom.
-
-Read first: [experiments/dependency_memory/guard_feedback/PROTOCOL.md](../dependency_memory/guard_feedback/PROTOCOL.md).
-
-Implementation: [experiments/dependency_memory/guard_feedback](../dependency_memory/guard_feedback).
-
-Protocol: [experiments/dependency_memory/guard_feedback/PROTOCOL.md](../dependency_memory/guard_feedback/PROTOCOL.md).
-
-Saved results: [experiments/dependency_memory/results/guard_feedback_2026-11-26](../dependency_memory/results/guard_feedback_2026-11-26).
 
 ## review-behavior-examples
 

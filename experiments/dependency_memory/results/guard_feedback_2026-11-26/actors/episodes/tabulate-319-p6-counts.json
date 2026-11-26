@@ -1,0 +1,63 @@
+{
+  "id": "tabulate-319-p6-counts",
+  "status": "answered",
+  "client": {
+    "version": "codex-cli 0.169.1",
+    "sha256": "f76f94d08b0793bfa129ae62c09341ee32ae96d57e69968ae6b8d7c71a20d8c4"
+  },
+  "effort": "low",
+  "utc": "2026-11-26T22:26:35.227462+00:00",
+  "usage": {
+    "inputTokens": 4214,
+    "cachedInputTokens": 0,
+    "outputTokens": 1113,
+    "reasoningOutputTokens": 516,
+    "totalTokens": 5327
+  },
+  "prompt_sha256": "62f6ed7a37777a041b5c1f84867eb0c6e0a7311141dda13b7542541e093e72fa",
+  "frozen_at": "d48057ca271321a6d3fe46d0cab5ca06d0c1709e",
+  "thread": "01a219f7-c408-7db3-9ef0-17d47dd22edc",
+  "model": {
+    "provider": "openai",
+    "model": "gpt-5.6-luna",
+    "sign_in": "chatgpt",
+    "prior_turns": 0,
+    "active_mcp": 0,
+    "project_instructions": 0,
+    "common_instruction_sha256": "263fbf5f86b6338244e956ebe986e34e3aecafb5c061fe95d140a677b8d60714"
+  },
+  "setup_seconds": 2.6113022999925306,
+  "turn": "01a219f7-c491-7eb2-8fae-aab4c9736de4",
+  "usage_reported": {
+    "inputTokens": 4214,
+    "cachedInputTokens": 0,
+    "outputTokens": 1113,
+    "reasoningOutputTokens": 516,
+    "totalTokens": 5327
+  },
+  "final_text": "{\"answer\":\"# Tabulate excerpts. Copyright (c) 2011-2020 Sergey Astanin and contributors. MIT.\\nimport re\\n\\n\\n_esc = r\\\"\\\\x1b\\\"\\n_csi = rf\\\"{_esc}\\\\[\\\"\\n_osc = rf\\\"{_esc}]\\\"\\n_st = rf\\\"{_esc}\\\\\\\\\\\"\\n\\n_ansi_escape_pat = rf\\\"\\\"\\\"\\n    (\\n        {_csi}[\\u0000-\\u001f]*[\\u0000-\\u007f]\\n    |\\n        {_osc}8;\\n        (\\\\w+=\\\\w+:?)*;\\n        ([^{_esc}]+)\\n        {_st}\\n        ([^{_esc}]+)\\n        {_osc}8;;{_st}\\n    )\\n\\\"\\\"\\\"\\n\\n_ansi_codes = re.compile(_ansi_escape_pat, re.VERBOSE)\\n_ansi_codes_bytes = re.compile(_ansi_escape_pat.encode(\\\"utf8\\\"), re.VERBOSE)\\n\\n\\ndef _strip_ansi(s):\\n    r\\\"\\\"\\\"Remove ANSI escape sequences from a string or bytestring.\\\"\\\"\\\"\\n    if isinstance(s, str):\\n        return _ansi_codes.sub(r\\\"\\\\4\\\", s)\\n    return _ansi_codes_bytes.sub(r\\\"\\\\4\\\", s)\\n\\n\\ndef _format(val, valtype, floatfmt, intfmt, missingval=\\\"\\\", has_invisible=True):\\n    \\\"\\\"\\\"Format a value according to its type.\\\"\\\"\\\"\\n    if val is None:\\n        return missingval\\n\\n    if valtype is str:\\n        return f\\\"{val}\\\"\\n    elif valtype is int:\\n        if isinstance(val, str):\\n            if has_invisible:\\n                raw_val = _strip_ansi(val)\\n                if raw_val.isdigit():\\n                    formatted_val = format(int(raw_val), intfmt)\\n                    return val.replace(raw_val, formatted_val, 1)\\n            intfmt = \\\"\\\"\\n        return format(val, intfmt)\\n    elif valtype is bytes:\\n        try:\\n            return str(val, \\\"ascii\\\")\\n        except (TypeError, UnicodeDecodeError):\\n            return str(val)\\n    elif valtype is float:\\n        is_a_colored_number = has_invisible and isinstance(val, (str, bytes))\\n        if is_a_colored_number:\\n            raw_val = _strip_ansi(val)\\n            formatted_val = format(float(raw_val), floatfmt)\\n            return val.replace(raw_val, formatted_val)\\n        return format(float(val), floatfmt)\\n    else:\\n        return f\\\"{val}\\\"\\n\"}",
+  "answer": "# Tabulate excerpts. Copyright (c) 2011-2020 Sergey Astanin and contributors. MIT.\nimport re\n\n\n_esc = r\"\\x1b\"\n_csi = rf\"{_esc}\\[\"\n_osc = rf\"{_esc}]\"\n_st = rf\"{_esc}\\\\\"\n\n_ansi_escape_pat = rf\"\"\"\n    (\n        {_csi}[\u0000-\u001f]*[\u0000-]\n    |\n        {_osc}8;\n        (\\w+=\\w+:?)*;\n        ([^{_esc}]+)\n        {_st}\n        ([^{_esc}]+)\n        {_osc}8;;{_st}\n    )\n\"\"\"\n\n_ansi_codes = re.compile(_ansi_escape_pat, re.VERBOSE)\n_ansi_codes_bytes = re.compile(_ansi_escape_pat.encode(\"utf8\"), re.VERBOSE)\n\n\ndef _strip_ansi(s):\n    r\"\"\"Remove ANSI escape sequences from a string or bytestring.\"\"\"\n    if isinstance(s, str):\n        return _ansi_codes.sub(r\"\\4\", s)\n    return _ansi_codes_bytes.sub(r\"\\4\", s)\n\n\ndef _format(val, valtype, floatfmt, intfmt, missingval=\"\", has_invisible=True):\n    \"\"\"Format a value according to its type.\"\"\"\n    if val is None:\n        return missingval\n\n    if valtype is str:\n        return f\"{val}\"\n    elif valtype is int:\n        if isinstance(val, str):\n            if has_invisible:\n                raw_val = _strip_ansi(val)\n                if raw_val.isdigit():\n                    formatted_val = format(int(raw_val), intfmt)\n                    return val.replace(raw_val, formatted_val, 1)\n            intfmt = \"\"\n        return format(val, intfmt)\n    elif valtype is bytes:\n        try:\n            return str(val, \"ascii\")\n        except (TypeError, UnicodeDecodeError):\n            return str(val)\n    elif valtype is float:\n        is_a_colored_number = has_invisible and isinstance(val, (str, bytes))\n        if is_a_colored_number:\n            raw_val = _strip_ansi(val)\n            formatted_val = format(float(raw_val), floatfmt)\n            return val.replace(raw_val, formatted_val)\n        return format(float(val), floatfmt)\n    else:\n        return f\"{val}\"\n",
+  "completed": true,
+  "events": {
+    "remoteControl/status/changed": 1,
+    "account/updated": 1,
+    "thread/started": 1,
+    "warning": 1,
+    "thread/settings/updated": 1,
+    "thread/status/changed": 2,
+    "turn/started": 1,
+    "item/started": 3,
+    "item/completed": 3,
+    "item/agentMessage/delta": 585,
+    "turn/moderationMetadata": 1,
+    "thread/tokenUsage/updated": 1,
+    "account/rateLimits/updated": 1,
+    "turn/completed": 1
+  },
+  "message_phases": {
+    "final_answer": 1
+  },
+  "seconds": 21.77237909998803,
+  "wall_seconds": 24.439435099993716,
+  "finished_utc": "2026-11-26T22:26:59.666899+00:00"
+}

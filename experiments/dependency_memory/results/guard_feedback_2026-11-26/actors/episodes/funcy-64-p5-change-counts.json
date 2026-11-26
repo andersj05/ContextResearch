@@ -1,0 +1,63 @@
+{
+  "id": "funcy-64-p5-change-counts",
+  "status": "answered",
+  "client": {
+    "version": "codex-cli 0.169.1",
+    "sha256": "f76f94d08b0793bfa129ae62c09341ee32ae96d57e69968ae6b8d7c71a20d8c4"
+  },
+  "effort": "low",
+  "utc": "2026-11-26T22:18:32.261243+00:00",
+  "usage": {
+    "inputTokens": 4320,
+    "cachedInputTokens": 2048,
+    "outputTokens": 1156,
+    "reasoningOutputTokens": 149,
+    "totalTokens": 5476
+  },
+  "prompt_sha256": "99e3f0b7c17db8243d85c360399826b9f5a11a2c1d8e78f1f0523099584fbf1e",
+  "frozen_at": "d48057ca271321a6d3fe46d0cab5ca06d0c1709e",
+  "thread": "01a219f0-6508-7591-85e2-9bb5ba202d8c",
+  "model": {
+    "provider": "openai",
+    "model": "gpt-5.6-luna",
+    "sign_in": "chatgpt",
+    "prior_turns": 0,
+    "active_mcp": 0,
+    "project_instructions": 0,
+    "common_instruction_sha256": "263fbf5f86b6338244e956ebe986e34e3aecafb5c061fe95d140a677b8d60714"
+  },
+  "setup_seconds": 2.487526800003252,
+  "turn": "01a219f0-657f-7f80-8270-af6e4129cbbb",
+  "usage_reported": {
+    "inputTokens": 4320,
+    "cachedInputTokens": 2048,
+    "outputTokens": 1156,
+    "reasoningOutputTokens": 149,
+    "totalTokens": 5476
+  },
+  "final_text": "{\"answer\":\"import json\\nimport re\\nfrom collections.abc import Mapping, Set\\nfrom operator import itemgetter, methodcaller\\n\\nbasestring = (bytes, str)\\n\\n\\nclass EmptyType:\\n    def __repr__(self):\\n        return 'EMPTY'\\n\\n\\nEMPTY = EmptyType()\\n\\n\\ndef _make_getter(regex):\\n    if regex.groups == 0:\\n        return methodcaller('group')\\n    elif regex.groups == 1 and regex.groupindex == {}:\\n        return methodcaller('group', 1)\\n    elif regex.groupindex == {}:\\n        return methodcaller('groups')\\n    elif regex.groups == len(regex.groupindex):\\n        return methodcaller('groupdict')\\n    else:\\n        return lambda m: m\\n\\n\\n_re_type = type(re.compile(r''))\\n\\n\\ndef _prepare(regex, flags):\\n    if not isinstance(regex, _re_type):\\n        regex = re.compile(regex, flags)\\n    return regex, _make_getter(regex)\\n\\n\\ndef re_finder(regex, flags=0):\\n    regex, getter = _prepare(regex, flags)\\n    return lambda s: getter(regex.search(s)) if regex.search(s) else None\\n\\n\\ndef re_tester(regex, flags=0):\\n    if not isinstance(regex, _re_type):\\n        regex = re.compile(regex, flags)\\n    return lambda s: bool(regex.search(s))\\n\\n\\ndef _tagged_func(f):\\n    if not isinstance(f, Mapping):\\n        return f\\n    if 'set' in f:\\n        return set(f['set'])\\n    if 'map' in f:\\n        return dict(f['map'])\\n    if 'slice' in f:\\n        return slice(*f['slice'])\\n    if 'call' in f:\\n        funcs = {\\n            'double': lambda x: x * 2,\\n            'negate': lambda x: -x,\\n            'odd': lambda x: x % 2,\\n            'abs': abs,\\n            'upper': str.upper,\\n            'round': round,\\n            'length': len,\\n            'truth': bool,\\n        }\\n        name = f['call']\\n        if name not in funcs:\\n            raise ValueError('Unknown callable: %s' % name)\\n        return funcs[name]\\n    return f\\n\\n\\ndef make_func(f, builtin=False, test=False):\\n    f = _tagged_func(f)\\n    if callable(f):\\n        return f\\n    elif f is None:\\n        return None if builtin else (bool if test else lambda x: x)\\n    elif isinstance(f, (basestring, _re_type)):\\n        return re_tester(f) if test else re_finder(f)\\n    elif isinstance(f, (int, slice)):\\n        return itemgetter(f)\\n    elif isinstance(f, Mapping):\\n        return f.__getitem__\\n    elif isinstance(f, Set):\\n        return f.__contains__\\n    else:\\n        raise TypeError(\\\"Can't make a func from %s\\\" % f.__class__.__name__)\\n\\n\\ndef make_pred(pred, builtin=False):\\n    return make_func(pred, builtin=builtin, test=True)\\n\\n\\ndef identity(x):\\n    return x\\n\\n\\ndef iffy(pred, action=EMPTY, default=identity):\\n    if action is EMPTY:\\n        return iffy(bool, pred, default)\\n    pred = make_pred(pred)\\n    action = make_func(action)\\n    return lambda v: action(v) if pred(v) else (default(v) if callable(default) else default)\\n\\n\\ndef _json_default(value):\\n    if isinstance(value, set):\\n        return list(value)\\n    raise TypeError\\n\\n\\ndef main():\\n    data = json.load(__import__('sys').stdin)\\n    if 'predicate' in data:\\n        fn = iffy(data['predicate'], data['action'], default=data.get('default', identity))\\n    else:\\n        fn = iffy(data['action'], default=data.get('default', identity))\\n    try:\\n        result = fn(data['value'])\\n        print(json.dumps({'return': result}, default=_json_default))\\n    except Exception as exc:\\n        print(json.dumps({'exception': exc.__class__.__name__}))\\n\\n\\nif __name__ == '__main__':\\n    main()\\n\"}",
+  "answer": "import json\nimport re\nfrom collections.abc import Mapping, Set\nfrom operator import itemgetter, methodcaller\n\nbasestring = (bytes, str)\n\n\nclass EmptyType:\n    def __repr__(self):\n        return 'EMPTY'\n\n\nEMPTY = EmptyType()\n\n\ndef _make_getter(regex):\n    if regex.groups == 0:\n        return methodcaller('group')\n    elif regex.groups == 1 and regex.groupindex == {}:\n        return methodcaller('group', 1)\n    elif regex.groupindex == {}:\n        return methodcaller('groups')\n    elif regex.groups == len(regex.groupindex):\n        return methodcaller('groupdict')\n    else:\n        return lambda m: m\n\n\n_re_type = type(re.compile(r''))\n\n\ndef _prepare(regex, flags):\n    if not isinstance(regex, _re_type):\n        regex = re.compile(regex, flags)\n    return regex, _make_getter(regex)\n\n\ndef re_finder(regex, flags=0):\n    regex, getter = _prepare(regex, flags)\n    return lambda s: getter(regex.search(s)) if regex.search(s) else None\n\n\ndef re_tester(regex, flags=0):\n    if not isinstance(regex, _re_type):\n        regex = re.compile(regex, flags)\n    return lambda s: bool(regex.search(s))\n\n\ndef _tagged_func(f):\n    if not isinstance(f, Mapping):\n        return f\n    if 'set' in f:\n        return set(f['set'])\n    if 'map' in f:\n        return dict(f['map'])\n    if 'slice' in f:\n        return slice(*f['slice'])\n    if 'call' in f:\n        funcs = {\n            'double': lambda x: x * 2,\n            'negate': lambda x: -x,\n            'odd': lambda x: x % 2,\n            'abs': abs,\n            'upper': str.upper,\n            'round': round,\n            'length': len,\n            'truth': bool,\n        }\n        name = f['call']\n        if name not in funcs:\n            raise ValueError('Unknown callable: %s' % name)\n        return funcs[name]\n    return f\n\n\ndef make_func(f, builtin=False, test=False):\n    f = _tagged_func(f)\n    if callable(f):\n        return f\n    elif f is None:\n        return None if builtin else (bool if test else lambda x: x)\n    elif isinstance(f, (basestring, _re_type)):\n        return re_tester(f) if test else re_finder(f)\n    elif isinstance(f, (int, slice)):\n        return itemgetter(f)\n    elif isinstance(f, Mapping):\n        return f.__getitem__\n    elif isinstance(f, Set):\n        return f.__contains__\n    else:\n        raise TypeError(\"Can't make a func from %s\" % f.__class__.__name__)\n\n\ndef make_pred(pred, builtin=False):\n    return make_func(pred, builtin=builtin, test=True)\n\n\ndef identity(x):\n    return x\n\n\ndef iffy(pred, action=EMPTY, default=identity):\n    if action is EMPTY:\n        return iffy(bool, pred, default)\n    pred = make_pred(pred)\n    action = make_func(action)\n    return lambda v: action(v) if pred(v) else (default(v) if callable(default) else default)\n\n\ndef _json_default(value):\n    if isinstance(value, set):\n        return list(value)\n    raise TypeError\n\n\ndef main():\n    data = json.load(__import__('sys').stdin)\n    if 'predicate' in data:\n        fn = iffy(data['predicate'], data['action'], default=data.get('default', identity))\n    else:\n        fn = iffy(data['action'], default=data.get('default', identity))\n    try:\n        result = fn(data['value'])\n        print(json.dumps({'return': result}, default=_json_default))\n    except Exception as exc:\n        print(json.dumps({'exception': exc.__class__.__name__}))\n\n\nif __name__ == '__main__':\n    main()\n",
+  "completed": true,
+  "events": {
+    "remoteControl/status/changed": 1,
+    "account/updated": 1,
+    "thread/started": 1,
+    "warning": 1,
+    "thread/settings/updated": 1,
+    "thread/status/changed": 2,
+    "turn/started": 1,
+    "item/started": 3,
+    "item/completed": 3,
+    "item/agentMessage/delta": 995,
+    "turn/moderationMetadata": 1,
+    "thread/tokenUsage/updated": 1,
+    "account/rateLimits/updated": 1,
+    "turn/completed": 1
+  },
+  "message_phases": {
+    "final_answer": 1
+  },
+  "seconds": 22.963550600004965,
+  "wall_seconds": 25.496511599994847,
+  "finished_utc": "2026-11-26T22:18:57.757755+00:00"
+}

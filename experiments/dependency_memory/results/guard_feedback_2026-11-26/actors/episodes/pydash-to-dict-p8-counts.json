@@ -1,0 +1,63 @@
+{
+  "id": "pydash-to-dict-p8-counts",
+  "status": "answered",
+  "client": {
+    "version": "codex-cli 0.169.1",
+    "sha256": "f76f94d08b0793bfa129ae62c09341ee32ae96d57e69968ae6b8d7c71a20d8c4"
+  },
+  "effort": "low",
+  "utc": "2026-11-26T22:28:36.360529+00:00",
+  "usage": {
+    "inputTokens": 3373,
+    "cachedInputTokens": 0,
+    "outputTokens": 230,
+    "reasoningOutputTokens": 36,
+    "totalTokens": 3603
+  },
+  "prompt_sha256": "2d124ffb5809f9f3d6a7d813d706b2001aff579e91b4f7b87d6d46f4ec4e15cb",
+  "frozen_at": "d48057ca271321a6d3fe46d0cab5ca06d0c1709e",
+  "thread": "01a219f9-9cf7-7db3-ac5d-0752653f6e77",
+  "model": {
+    "provider": "openai",
+    "model": "gpt-5.6-luna",
+    "sign_in": "chatgpt",
+    "prior_turns": 0,
+    "active_mcp": 0,
+    "project_instructions": 0,
+    "common_instruction_sha256": "263fbf5f86b6338244e956ebe986e34e3aecafb5c061fe95d140a677b8d60714"
+  },
+  "setup_seconds": 2.58119219999935,
+  "turn": "01a219f9-9da0-7f10-a4cc-3c2573069ce0",
+  "usage_reported": {
+    "inputTokens": 3373,
+    "cachedInputTokens": 0,
+    "outputTokens": 230,
+    "reasoningOutputTokens": 36,
+    "totalTokens": 3603
+  },
+  "final_text": "{\"answer\":\"from collections.abc import Hashable, Iterable, Mapping, Sequence\\n\\n\\ndef iterator(obj):\\n    \\\"\\\"\\\"Return iterative based on object type.\\\"\\\"\\\"\\n    if isinstance(obj, Mapping):\\n        return obj.items()\\n    elif hasattr(obj, \\\"iteritems\\\"):\\n        return obj.iteritems()  # noqa: B301\\n    elif hasattr(obj, \\\"items\\\"):\\n        return iter(obj.items())\\n    elif isinstance(obj, Iterable):\\n        return enumerate(obj)\\n    else:\\n        return getattr(obj, \\\"__dict__\\\", {}).items()\\n\\n\\ndef to_dict(obj):\\n    \\\"\\\"\\\"\\n    Convert `obj` to ``dict`` using the standard object-iteration convention.\\n\\n    A fresh dictionary is always returned.\\n    \\\"\\\"\\\"\\n    return dict(iterator(obj))\"}",
+  "answer": "from collections.abc import Hashable, Iterable, Mapping, Sequence\n\n\ndef iterator(obj):\n    \"\"\"Return iterative based on object type.\"\"\"\n    if isinstance(obj, Mapping):\n        return obj.items()\n    elif hasattr(obj, \"iteritems\"):\n        return obj.iteritems()  # noqa: B301\n    elif hasattr(obj, \"items\"):\n        return iter(obj.items())\n    elif isinstance(obj, Iterable):\n        return enumerate(obj)\n    else:\n        return getattr(obj, \"__dict__\", {}).items()\n\n\ndef to_dict(obj):\n    \"\"\"\n    Convert `obj` to ``dict`` using the standard object-iteration convention.\n\n    A fresh dictionary is always returned.\n    \"\"\"\n    return dict(iterator(obj))",
+  "completed": true,
+  "events": {
+    "remoteControl/status/changed": 1,
+    "account/updated": 1,
+    "thread/started": 1,
+    "warning": 1,
+    "thread/settings/updated": 1,
+    "thread/status/changed": 2,
+    "turn/started": 1,
+    "item/started": 3,
+    "item/completed": 3,
+    "item/agentMessage/delta": 182,
+    "turn/moderationMetadata": 1,
+    "thread/tokenUsage/updated": 1,
+    "account/rateLimits/updated": 1,
+    "turn/completed": 1
+  },
+  "message_phases": {
+    "final_answer": 1
+  },
+  "seconds": 6.919559999994817,
+  "wall_seconds": 9.544765699989512,
+  "finished_utc": "2026-11-26T22:28:45.905296+00:00"
+}

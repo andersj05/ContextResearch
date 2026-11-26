@@ -19,7 +19,7 @@ def render():
         who='historical pre-fix code' if mem[slug]['source']=='historical' else mem[slug]['source']
         lines.append(f"| [{c['repo']} #{c['pr']}]({c['review_url']}) | {len(s['training'])} | {len(s['panel'])} | {len(s['private'])+len(s['challenge'])} | {r['reserved_family']} ({len(s['challenge'])}) | {who} |")
     lines+=['','## Natural proposals','',
-            'Fractions give held-out passes among returned, executable submissions. Unsupported submissions and explicit missing responses are recorded in the machine-readable grade. The two hash-deduplicated rows take one predetermined proposal per distinct source or behavior within review.','',
+            'Fractions give held-out passes among returns decoded as code or a permitted action. A decoded module that fails Python compilation fails the grade. The all-assigned analysis also counts missing or undecodable answers as failures. The two hash-deduplicated rows take one predetermined proposal per distinct source or behavior within review. [All assignments](assigned-outcomes.json) · [Compile-before-accept replay](compile-gate.json)','',
             '| Population | Proposed | Before final edit | Failure totals | Change counts | Changed inputs |','| --- | ---: | ---: | ---: | ---: | ---: |']
     def row(label,d):
         cells=[f"{d[k]['private_pass']}/{d[k]['graded']}" for k in ('first',*ARMS)]

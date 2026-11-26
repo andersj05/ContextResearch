@@ -1,0 +1,63 @@
+{
+  "id": "tabulate-319-r2-changed-inputs",
+  "status": "answered",
+  "client": {
+    "version": "codex-cli 0.169.1",
+    "sha256": "f76f94d08b0793bfa129ae62c09341ee32ae96d57e69968ae6b8d7c71a20d8c4"
+  },
+  "effort": "low",
+  "utc": "2026-11-26T22:33:40.668659+00:00",
+  "usage": {
+    "inputTokens": 4366,
+    "cachedInputTokens": 2048,
+    "outputTokens": 1090,
+    "reasoningOutputTokens": 283,
+    "totalTokens": 5456
+  },
+  "prompt_sha256": "82fdf5625acf75e9b626962e4072fde45cca2aa3f53c72f6248b45683c8346c3",
+  "frozen_at": "d48057ca271321a6d3fe46d0cab5ca06d0c1709e",
+  "thread": "01a219fe-40c0-7f51-9a46-c38157a23f13",
+  "model": {
+    "provider": "openai",
+    "model": "gpt-5.6-luna",
+    "sign_in": "chatgpt",
+    "prior_turns": 0,
+    "active_mcp": 0,
+    "project_instructions": 0,
+    "common_instruction_sha256": "263fbf5f86b6338244e956ebe986e34e3aecafb5c061fe95d140a677b8d60714"
+  },
+  "setup_seconds": 2.293461399996886,
+  "turn": "01a219fe-4134-72d2-b299-7bf31e4aae11",
+  "usage_reported": {
+    "inputTokens": 4366,
+    "cachedInputTokens": 2048,
+    "outputTokens": 1090,
+    "reasoningOutputTokens": 283,
+    "totalTokens": 5456
+  },
+  "final_text": "{\"answer\":\"import json\\nimport re\\nimport sys\\n\\n\\n_esc = r\\\"\\\\x1b\\\"\\n_csi = rf\\\"{_esc}\\\\[\\\"\\n_osc = rf\\\"{_esc}\\\\]\\\"\\n_st = rf\\\"{_esc}\\\\\\\\\\\"\\n_ansi_escape_pat = rf\\\"\\\"\\\"\\n    (\\n        {_csi}[\\u0000-\\u0000x3f]*[\\u0000-\\u0000x2f]*[\\u0000-\\u0000x7e]\\n      | {_osc}8;(\\\\w+=\\\\w+:?)*;([^{_esc}]+){_st}([^{_esc}]+){_osc}8;;{_st}\\n    )\\n\\\"\\\"\\\"\\n_ansi_codes = re.compile(_ansi_escape_pat, re.VERBOSE)\\n_ansi_codes_bytes = re.compile(_ansi_escape_pat.encode(\\\"utf8\\\"), re.VERBOSE)\\n\\n\\ndef _strip_ansi(s):\\n    if isinstance(s, str):\\n        return _ansi_codes.sub(r\\\"\\\\4\\\", s)\\n    return _ansi_codes_bytes.sub(r\\\"\\\\4\\\", s)\\n\\n\\ndef _format(val, valtype, floatfmt, intfmt, missingval=\\\"\\\", has_invisible=True):\\n    if val is None:\\n        return missingval\\n    if valtype is str:\\n        return f\\\"{val}\\\"\\n    elif valtype is int:\\n        if has_invisible and isinstance(val, (str, bytes)):\\n            raw_val = _strip_ansi(val)\\n            digits = raw_val.isdigit()\\n            if raw_val != val and digits:\\n                formatted = format(int(raw_val), intfmt)\\n                if isinstance(val, bytes):\\n                    formatted = formatted.encode(\\\"ascii\\\")\\n                return val.replace(raw_val, formatted)\\n        if isinstance(val, str):\\n            intfmt = \\\"\\\"\\n        return format(val, intfmt)\\n    elif valtype is bytes:\\n        try:\\n            return str(val, \\\"ascii\\\")\\n        except (TypeError, UnicodeDecodeError):\\n            return str(val)\\n    elif valtype is float:\\n        is_a_colored_number = has_invisible and isinstance(val, (str, bytes))\\n        if is_a_colored_number:\\n            raw_val = _strip_ansi(val)\\n            formatted_val = format(float(raw_val), floatfmt)\\n            if isinstance(val, bytes):\\n                formatted_val = formatted_val.encode(\\\"ascii\\\")\\n            return val.replace(raw_val, formatted_val)\\n        return format(float(val), floatfmt)\\n    return f\\\"{val}\\\"\\n\\n\\ndef main():\\n    request = json.load(sys.stdin)\\n    value = request.get(\\\"value\\\")\\n    valtype = {\\\"int\\\": int, \\\"float\\\": float, \\\"str\\\": str,\\n               \\\"bytes\\\": bytes, \\\"bool\\\": bool}[request[\\\"type\\\"]]\\n    if valtype is bytes and isinstance(value, list):\\n        value = bytes(value)\\n    result = _format(\\n        value,\\n        valtype,\\n        request.get(\\\"floatfmt\\\", \\\"g\\\"),\\n        request.get(\\\"intfmt\\\", \\\"\\\"),\\n        request.get(\\\"missingval\\\", \\\"\\\"),\\n        request.get(\\\"has_invisible\\\", True),\\n    )\\n    if isinstance(result, bytes):\\n        result = result.decode(\\\"utf-8\\\", \\\"replace\\\")\\n    json.dump({\\\"return\\\": result}, sys.stdout)\\n\\n\\nif __name__ == \\\"__main__\\\":\\n    main()\\n\"}",
+  "answer": "import json\nimport re\nimport sys\n\n\n_esc = r\"\\x1b\"\n_csi = rf\"{_esc}\\[\"\n_osc = rf\"{_esc}\\]\"\n_st = rf\"{_esc}\\\\\"\n_ansi_escape_pat = rf\"\"\"\n    (\n        {_csi}[\u0000-\u0000x3f]*[\u0000-\u0000x2f]*[\u0000-\u0000x7e]\n      | {_osc}8;(\\w+=\\w+:?)*;([^{_esc}]+){_st}([^{_esc}]+){_osc}8;;{_st}\n    )\n\"\"\"\n_ansi_codes = re.compile(_ansi_escape_pat, re.VERBOSE)\n_ansi_codes_bytes = re.compile(_ansi_escape_pat.encode(\"utf8\"), re.VERBOSE)\n\n\ndef _strip_ansi(s):\n    if isinstance(s, str):\n        return _ansi_codes.sub(r\"\\4\", s)\n    return _ansi_codes_bytes.sub(r\"\\4\", s)\n\n\ndef _format(val, valtype, floatfmt, intfmt, missingval=\"\", has_invisible=True):\n    if val is None:\n        return missingval\n    if valtype is str:\n        return f\"{val}\"\n    elif valtype is int:\n        if has_invisible and isinstance(val, (str, bytes)):\n            raw_val = _strip_ansi(val)\n            digits = raw_val.isdigit()\n            if raw_val != val and digits:\n                formatted = format(int(raw_val), intfmt)\n                if isinstance(val, bytes):\n                    formatted = formatted.encode(\"ascii\")\n                return val.replace(raw_val, formatted)\n        if isinstance(val, str):\n            intfmt = \"\"\n        return format(val, intfmt)\n    elif valtype is bytes:\n        try:\n            return str(val, \"ascii\")\n        except (TypeError, UnicodeDecodeError):\n            return str(val)\n    elif valtype is float:\n        is_a_colored_number = has_invisible and isinstance(val, (str, bytes))\n        if is_a_colored_number:\n            raw_val = _strip_ansi(val)\n            formatted_val = format(float(raw_val), floatfmt)\n            if isinstance(val, bytes):\n                formatted_val = formatted_val.encode(\"ascii\")\n            return val.replace(raw_val, formatted_val)\n        return format(float(val), floatfmt)\n    return f\"{val}\"\n\n\ndef main():\n    request = json.load(sys.stdin)\n    value = request.get(\"value\")\n    valtype = {\"int\": int, \"float\": float, \"str\": str,\n               \"bytes\": bytes, \"bool\": bool}[request[\"type\"]]\n    if valtype is bytes and isinstance(value, list):\n        value = bytes(value)\n    result = _format(\n        value,\n        valtype,\n        request.get(\"floatfmt\", \"g\"),\n        request.get(\"intfmt\", \"\"),\n        request.get(\"missingval\", \"\"),\n        request.get(\"has_invisible\", True),\n    )\n    if isinstance(result, bytes):\n        result = result.decode(\"utf-8\", \"replace\")\n    json.dump({\"return\": result}, sys.stdout)\n\n\nif __name__ == \"__main__\":\n    main()\n",
+  "completed": true,
+  "events": {
+    "remoteControl/status/changed": 1,
+    "account/updated": 1,
+    "thread/started": 1,
+    "warning": 1,
+    "thread/settings/updated": 1,
+    "thread/status/changed": 2,
+    "turn/started": 1,
+    "item/started": 3,
+    "item/completed": 3,
+    "item/agentMessage/delta": 795,
+    "turn/moderationMetadata": 1,
+    "thread/tokenUsage/updated": 1,
+    "account/rateLimits/updated": 1,
+    "turn/completed": 1
+  },
+  "message_phases": {
+    "final_answer": 1
+  },
+  "seconds": 21.291065500001423,
+  "wall_seconds": 23.642594299992197,
+  "finished_utc": "2026-11-26T22:34:04.311257+00:00"
+}
