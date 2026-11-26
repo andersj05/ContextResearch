@@ -76,9 +76,9 @@ def render():
             label(x,y,str(n),11,"Helvetica-Bold",teal,align="center")
         line(y-5)
     y-=23
-    y=paragraph(y,"Across both months, the latest-reviewer rule missed 22 patches with two opens. "
-                "A better ordering could fix four. Eight needed more than two current-diff files. "
-                "Ten touched a file outside the diff. Fourteen of the 15 outside files already existed. "
+    y=paragraph(y,"A perfect two-file ranking could add at most 4.35 percentage points in February and 8.70 in June. "
+                "Both fall short of the ten-point gain we required. Of the 22 misses, four were ordering errors, "
+                "eight needed more slots and ten touched a file outside the diff. Fourteen of the 15 outside files already existed. "
                 "The visible comments named only two by filename.",size=10.7,leading=14)
     y=paragraph(y-6,"A third slot cost 26 extra opens for three additional complete lists in February, "
                 "and ten extra opens for one in June. How much rework this would save a live agent is unknown.",

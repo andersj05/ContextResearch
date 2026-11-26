@@ -27,6 +27,8 @@ Let `D` be the files present in the incumbent diff, `Y` the files the next patch
 
 For individual **file** misses, the same argument splits the loss exactly into `|Y ∖ D|` outside paths, `max(0, |Y ∩ D| − k)` paths beyond the budget, and `min(k, |Y ∩ D|) − |Y ∩ S|` paths lost through ordering. At the **change** level we classify an incomplete handoff by the first applicable reason below. A change with an outside file can also be wide. These are elementary identities. An independent enumeration checks every candidate set, target set, permissible choice and budget up to four files. [Executable bound](../../review_paths/policy.py) · [Exhaustive check](../../review_paths/test_paths.py)
 
+This bound decides the February spending question for **every** ranking of these candidates. Beating the latest-anchor baseline by ten percentage points required at least five more complete handoffs. Perfect foresight could add only two (2/46, or 4.35 points). In June the same ten-point improvement would require three more and foresight could add only two (2/23, or 8.70 points). Another ranker or more editors on the same recorded cases cannot create room above these limits for this outcome.
+
 | Why the latest-anchor two-file list was incomplete | February | June |
 | --- | ---: | ---: |
 | At least one path outside the incumbent diff | 8 | 2 |
