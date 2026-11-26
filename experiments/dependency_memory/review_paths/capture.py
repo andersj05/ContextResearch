@@ -17,6 +17,11 @@ def request(project, route, params=()):
     url = "https://" + host + route
     if params:
         url += "?" + urlencode(params, doseq=True)
+    return public_json(url)
+
+
+def public_json(url):
+    """Read a public Gerrit or Gitiles JSON resource with bounded transient retries."""
     previous = []
     for attempt in range(4):
         start = time.perf_counter()

@@ -20,7 +20,7 @@ def read(path):
 def save(path, data):
     path.parent.mkdir(parents=True, exist_ok=True)
     if path.exists():
-        if read(path) != data:
+        if read(path) != json.loads(json.dumps(data)):
             raise ValueError(f"Record already exists with different contents: {path}")
         return
     raw = (json.dumps(data, ensure_ascii=False, indent=None if path.suffix == ".gz" else 2,

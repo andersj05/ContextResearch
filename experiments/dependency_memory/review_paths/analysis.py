@@ -120,13 +120,13 @@ def analyze(frames, before, locked, after):
                         "before":dict(before_cost), "after":dict(after_cost)}, "scored_changes": transitions}
 
 
-def result():
-    return analyze(*(read(OUT/(name+".json.gz")) for name in ("frame","before","predictions","after")))
+def result(out=OUT):
+    return analyze(*(read(out/(name+".json.gz")) for name in ("frame","before","predictions","after")))
 
 
-def verify():
-    observed = json.loads(json.dumps(result()))
-    if observed != read(OUT/"summary.json"):
+def verify(out=OUT):
+    observed = json.loads(json.dumps(result(out)))
+    if observed != read(out/"summary.json"):
         raise ValueError("File-reopening summary differs from recorded inputs and outcomes")
     return observed
 
@@ -134,8 +134,11 @@ def verify():
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write", action="store_true")
-    if parser.parse_args().write:
-        save(OUT/"summary.json", result())
-    v = verify()
+    parser.add_argument("--period", choices=["february","june"], default="february")
+    args = parser.parse_args()
+    out = OUT if args.period == "february" else OUT/"june"
+    if args.write:
+        save(out/"summary.json", result(out))
+    v = verify(out)
     print(json.dumps({k:v[k] for k in ("frame","dispositions","advance_to_editor_test")}))
     print(json.dumps(v["overall"]["scores"]["2"]))
