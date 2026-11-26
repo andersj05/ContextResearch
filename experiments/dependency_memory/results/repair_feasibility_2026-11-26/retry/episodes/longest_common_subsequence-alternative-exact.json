@@ -1,0 +1,63 @@
+{
+  "id": "longest_common_subsequence-alternative-exact",
+  "status": "answered",
+  "client": {
+    "version": "codex-cli 0.169.1",
+    "sha256": "f76f94d08b0793bfa129ae62c09341ee32ae96d57e69968ae6b8d7c71a20d8c4"
+  },
+  "effort": "low",
+  "utc": "2026-11-26T20:24:07.563542+00:00",
+  "usage": {
+    "inputTokens": 2824,
+    "cachedInputTokens": 2048,
+    "outputTokens": 1039,
+    "reasoningOutputTokens": 797,
+    "totalTokens": 3863
+  },
+  "prompt_sha256": "707709f1b523803452e374e7744e34d3300e4e081aea903e1881a87bbf215c2c",
+  "frozen_at": "2f3ff1d31630b7626e3d533191a382e93aed5e61",
+  "thread": "01a21987-a609-72d1-b758-6fcb6f1a8190",
+  "model": {
+    "provider": "openai",
+    "model": "gpt-5.6-luna",
+    "sign_in": "chatgpt",
+    "prior_turns": 0,
+    "active_mcp": 0,
+    "project_instructions": 0,
+    "common_instruction_sha256": "263fbf5f86b6338244e956ebe986e34e3aecafb5c061fe95d140a677b8d60714"
+  },
+  "setup_seconds": 2.565612599995802,
+  "turn": "01a21987-a693-73e3-a2a5-6bbeff2d1331",
+  "usage_reported": {
+    "inputTokens": 2824,
+    "cachedInputTokens": 2048,
+    "outputTokens": 1039,
+    "reasoningOutputTokens": 797,
+    "totalTokens": 3863
+  },
+  "final_text": "{\"answer\":\"def longest_common_subsequence(a, b):\\n    if not a or not b:\\n        return ''\\n\\n    rows = len(a) + 1\\n    cols = len(b) + 1\\n    table = [[''] * cols for _ in range(rows)]\\n\\n    for i in range(1, rows):\\n        for j in range(1, cols):\\n            if a[i - 1] == b[j - 1]:\\n                table[i][j] = table[i - 1][j - 1] + a[i - 1]\\n            else:\\n                upper = table[i - 1][j]\\n                left = table[i][j - 1]\\n                if len(upper) > len(left):\\n                    table[i][j] = upper\\n                elif len(left) > len(upper):\\n                    table[i][j] = left\\n                else:\\n                    table[i][j] = min(upper, left)\\n\\n    return table[-1][-1]\"}",
+  "answer": "def longest_common_subsequence(a, b):\n    if not a or not b:\n        return ''\n\n    rows = len(a) + 1\n    cols = len(b) + 1\n    table = [[''] * cols for _ in range(rows)]\n\n    for i in range(1, rows):\n        for j in range(1, cols):\n            if a[i - 1] == b[j - 1]:\n                table[i][j] = table[i - 1][j - 1] + a[i - 1]\n            else:\n                upper = table[i - 1][j]\n                left = table[i][j - 1]\n                if len(upper) > len(left):\n                    table[i][j] = upper\n                elif len(left) > len(upper):\n                    table[i][j] = left\n                else:\n                    table[i][j] = min(upper, left)\n\n    return table[-1][-1]",
+  "completed": true,
+  "events": {
+    "remoteControl/status/changed": 1,
+    "account/updated": 1,
+    "thread/started": 1,
+    "warning": 1,
+    "thread/settings/updated": 1,
+    "thread/status/changed": 2,
+    "turn/started": 1,
+    "item/started": 4,
+    "item/completed": 4,
+    "item/agentMessage/delta": 230,
+    "turn/moderationMetadata": 1,
+    "thread/tokenUsage/updated": 1,
+    "account/rateLimits/updated": 1,
+    "turn/completed": 1
+  },
+  "message_phases": {
+    "final_answer": 1
+  },
+  "seconds": 22.06483869999647,
+  "wall_seconds": 24.68969030000153,
+  "finished_utc": "2026-11-26T20:24:32.253233+00:00"
+}

@@ -1,5 +1,7 @@
 # Related-work map for drafting
 
+Angelic Debugging substitutes expression values to localize repair candidates. Nopol applies conditional forcing and collects runtime values to synthesize predicates [@chandra2011angelic; @xuan2017nopol]. QuixBugs supplies the small single-line algorithm defects used here [@lin2017quixbugs]. QuickCheck already encodes correctness as executable properties [@claessen2000quickcheck]. Our comparison measures which proposed checks actually change an agent's next action, the elapsed time of those calls, and whether the resulting patches satisfy the stated properties. The long-established methods set the appropriate novelty boundary.
+
 ROSE ranks related locations by mining earlier change transactions and evaluates whether its suggestions include future edits [@zimmermann2004guide]. Fregnan, Petrulio and Bacchelli distinguish reviewer-triggered changes from other edits across successive Gerrit patch sets [@fregnan2022review]. Our file-opening comparison uses the next edit as a localization outcome and derives the best possible score under the same candidate set and open budget. A match cannot establish that the reviewer requested a change or that an agent could implement it.
 
 These are distinctions to verify and explain, not declarations of novelty. The detailed review is in the September 16 proposal and survey. The focused bibliography records verified titles and authors; outstanding final publication metadata are identified in its notes.

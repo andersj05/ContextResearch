@@ -17,7 +17,7 @@ It is a self-contained HTML snapshot as of October 9, 2026.
 4. [Local experiment dashboard](experiments/dependency_memory/inspectable_repair/README.md):
    searchable study reports, paired math repair comparisons, and recorded model-output replay.
    Start with `./scripts/start_context_lab.ps1` from PowerShell.
-5. [Working agent-tool list](docs/agent-tools.html): the eight implemented capabilities,
+5. [Working agent-tool list](docs/agent-tools.html): the ten implemented capabilities,
    CLI/MCP interfaces, readiness and limits; [setup guide](docs/AGENT_TOOLS_SETUP.md).
 
 For the current controller assessment, see the

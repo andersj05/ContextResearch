@@ -1,8 +1,8 @@
 # Agent tools: local setup and use
 
 The [working list](AGENT_TOOLS.md) and [HTML catalog](agent-tools.html) describe
-eight implemented capabilities. Three are available from the existing MCP
-server; five are CLI-only. All CLI entry points already live in `scripts/`.
+ten implemented capabilities. Three are available from the existing MCP
+server. Seven are CLI-only. All CLI entry points already live in `scripts/`.
 This is ordinary development setup, not a new experiment allocation.
 
 ## Project-local MCP setup

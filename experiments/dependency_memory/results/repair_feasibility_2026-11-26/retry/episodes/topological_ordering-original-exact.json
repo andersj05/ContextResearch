@@ -1,0 +1,63 @@
+{
+  "id": "topological_ordering-original-exact",
+  "status": "answered",
+  "client": {
+    "version": "codex-cli 0.169.1",
+    "sha256": "f76f94d08b0793bfa129ae62c09341ee32ae96d57e69968ae6b8d7c71a20d8c4"
+  },
+  "effort": "low",
+  "utc": "2026-11-26T20:24:51.475890+00:00",
+  "usage": {
+    "inputTokens": 2840,
+    "cachedInputTokens": 0,
+    "outputTokens": 724,
+    "reasoningOutputTokens": 435,
+    "totalTokens": 3564
+  },
+  "prompt_sha256": "b56091ac570a3ea6d9549040e6ed45f307241b652a82ce1e75415b87d0f0f438",
+  "frozen_at": "2f3ff1d31630b7626e3d533191a382e93aed5e61",
+  "thread": "01a21988-509b-7f50-b7ee-6dac37e9be4a",
+  "model": {
+    "provider": "openai",
+    "model": "gpt-5.6-luna",
+    "sign_in": "chatgpt",
+    "prior_turns": 0,
+    "active_mcp": 0,
+    "project_instructions": 0,
+    "common_instruction_sha256": "263fbf5f86b6338244e956ebe986e34e3aecafb5c061fe95d140a677b8d60714"
+  },
+  "setup_seconds": 2.3226668999996036,
+  "turn": "01a21988-5129-76c1-82f1-0f274132db85",
+  "usage_reported": {
+    "inputTokens": 2840,
+    "cachedInputTokens": 0,
+    "outputTokens": 724,
+    "reasoningOutputTokens": 435,
+    "totalTokens": 3564
+  },
+  "final_text": "{\"answer\":\"\\\"\\\"\\\"Topological sorting for acyclic directed graphs.\\\"\\\"\\\"\\n\\n\\ndef topological_ordering(nodes):\\n    \\\"\\\"\\\"Return the supplied nodes in topological order.\\n\\n    Nodes are returned at most once, and the input order is used to break ties.\\n    \\\"\\\"\\\"\\n    unique_nodes = []\\n    known = set()\\n    for node in nodes:\\n        marker = id(node)\\n        if marker not in known:\\n            known.add(marker)\\n            unique_nodes.append(node)\\n\\n    indegree = {\\n        id(node): sum(1 for incoming in node.incoming_nodes\\n                      if id(incoming) in known)\\n        for node in unique_nodes\\n    }\\n\\n    ready = [node for node in unique_nodes if indegree[id(node)] == 0]\\n    ordered = []\\n\\n    while ready:\\n        node = ready.pop(0)\\n        ordered.append(node)\\n\\n        for neighbor in node.outgoing_nodes:\\n            neighbor_id = id(neighbor)\\n            if neighbor_id not in indegree:\\n                continue\\n            indegree[neighbor_id] -= 1\\n            if indegree[neighbor_id] == 0:\\n                ready.append(neighbor)\\n\\n    return ordered\\n\"}",
+  "answer": "\"\"\"Topological sorting for acyclic directed graphs.\"\"\"\n\n\ndef topological_ordering(nodes):\n    \"\"\"Return the supplied nodes in topological order.\n\n    Nodes are returned at most once, and the input order is used to break ties.\n    \"\"\"\n    unique_nodes = []\n    known = set()\n    for node in nodes:\n        marker = id(node)\n        if marker not in known:\n            known.add(marker)\n            unique_nodes.append(node)\n\n    indegree = {\n        id(node): sum(1 for incoming in node.incoming_nodes\n                      if id(incoming) in known)\n        for node in unique_nodes\n    }\n\n    ready = [node for node in unique_nodes if indegree[id(node)] == 0]\n    ordered = []\n\n    while ready:\n        node = ready.pop(0)\n        ordered.append(node)\n\n        for neighbor in node.outgoing_nodes:\n            neighbor_id = id(neighbor)\n            if neighbor_id not in indegree:\n                continue\n            indegree[neighbor_id] -= 1\n            if indegree[neighbor_id] == 0:\n                ready.append(neighbor)\n\n    return ordered\n",
+  "completed": true,
+  "events": {
+    "remoteControl/status/changed": 1,
+    "account/updated": 1,
+    "warning": 1,
+    "thread/started": 1,
+    "thread/settings/updated": 1,
+    "thread/status/changed": 2,
+    "turn/started": 1,
+    "item/started": 3,
+    "item/completed": 3,
+    "item/agentMessage/delta": 277,
+    "turn/moderationMetadata": 1,
+    "thread/tokenUsage/updated": 1,
+    "account/rateLimits/updated": 1,
+    "turn/completed": 1
+  },
+  "message_phases": {
+    "final_answer": 1
+  },
+  "seconds": 14.485136499992223,
+  "wall_seconds": 16.858135100002983,
+  "finished_utc": "2026-11-26T20:25:08.334025+00:00"
+}

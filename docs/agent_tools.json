@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-11-24",
+  "updated": "2026-11-26",
   "scope": "Implemented codebase tools in this repository, not every built-in tool available in the host agent.",
   "tools": [
     {
@@ -122,13 +122,63 @@
       "guide": "experiments/dependency_memory/repair_witness/README.md",
       "implementation": "experiments/dependency_memory/repair_witness/raw_witness.py",
       "entrypoint": "scripts/check_regression_witness_raw.py"
+    },
+    {
+      "id": "repair-site",
+      "name": "Conditional repair-site checker",
+      "question": "Can changing this one decision satisfy the supplied examples?",
+      "description": "Traces a Python condition and tests both Boolean actions on full examples. Returns a concrete veto or an inconclusive result.",
+      "cli": "python scripts/check_repair_site.py SOURCE.py --function NAME --line LINE --examples EXAMPLES.json --scope any",
+      "readiness": "Local CLI for small trusted deterministic Python functions and JSON examples.",
+      "evidence": "On 14 challenge programs coverage and forcing excluded 32 mutations. It flagged zero of 16 unrestricted first proposals.",
+      "limits": "A veto applies only to the declared pure single-branch edit. Re-entry and unsupported observations weaken the check.",
+      "execution": "Executes supplied functions locally under a line budget and prints evidence as JSON.",
+      "implementation": "experiments/dependency_memory/repair_feasibility/probe.py",
+      "entrypoint": "scripts/check_repair_site.py",
+      "mcp": null,
+      "guide": "experiments/dependency_memory/results/repair_feasibility_2026-11-26/REPORT.md"
+    },
+    {
+      "id": "retry-gate",
+      "name": "Retry decision auditor",
+      "question": "Would this checker send a valid answer back or accept a known defect?",
+      "description": "Calls a trusted acceptance function on independently labeled control outputs. Separately counts unnecessary retries, accepted defects and undecided checks.",
+      "cli": "python scripts/audit_retry_gate.py CONTROLS.json --checker my_project.verification:accepts",
+      "readiness": "Local CLI with two example checkers and nine labeled controls in the study.",
+      "evidence": "The property checker accepted all four valid controls and rejected all five defective controls. Two real extra model calls were measured in the two-task routing experiment.",
+      "limits": "Coverage depends on the controls and the correctness of their labels. Corpus prevalence requires representative sampling.",
+      "execution": "Imports and executes the supplied local checker. Prints per-control decisions and returns a failing exit code for a discrepancy.",
+      "implementation": "scripts/audit_retry_gate.py",
+      "entrypoint": "scripts/audit_retry_gate.py",
+      "mcp": null,
+      "guide": "experiments/dependency_memory/results/repair_feasibility_2026-11-26/REPORT.md"
     }
   ],
   "historical": [
-    {"name": "Original five-tool context reader", "entrypoint": "scripts/code_nav.py", "note": "The context subcommand remains available. The current setup uses the later source-bundle reader instead."},
-    {"name": "Whole-definition controller", "entrypoint": "scripts/context_reader.py", "note": "Reader, batch and adaptive policies are retained for reproduction of C77."},
-    {"name": "Fine-view v2 controller", "entrypoint": "scripts/quality_context_reader.py", "note": "Retained for C78; full detail bypasses its optimizer. Do not substitute it for the current bundle."},
-    {"name": "Earlier compact-context helper", "entrypoint": "experiments/dependency_memory/codex_workflow/context_tool.py", "note": "Historical workflow helper; not registered by this setup."},
-    {"name": "Original archive-based witness", "entrypoint": "scripts/check_regression_witness.py", "note": "Preserved historical implementation. Use the raw-source continuation for new development checks."}
+    {
+      "name": "Original five-tool context reader",
+      "entrypoint": "scripts/code_nav.py",
+      "note": "The context subcommand remains available. The current setup uses the later source-bundle reader instead."
+    },
+    {
+      "name": "Whole-definition controller",
+      "entrypoint": "scripts/context_reader.py",
+      "note": "Reader, batch and adaptive policies are retained for reproduction of C77."
+    },
+    {
+      "name": "Fine-view v2 controller",
+      "entrypoint": "scripts/quality_context_reader.py",
+      "note": "Retained for C78; full detail bypasses its optimizer. Do not substitute it for the current bundle."
+    },
+    {
+      "name": "Earlier compact-context helper",
+      "entrypoint": "experiments/dependency_memory/codex_workflow/context_tool.py",
+      "note": "Historical workflow helper; not registered by this setup."
+    },
+    {
+      "name": "Original archive-based witness",
+      "entrypoint": "scripts/check_regression_witness.py",
+      "note": "Preserved historical implementation. Use the raw-source continuation for new development checks."
+    }
   ]
 }

@@ -8,6 +8,24 @@ contracts remain authoritative. Summaries describe the dated study scope.
 Reported costs and counts are study-specific. These studies do not establish
 production or native-compaction gains. Missing answers remain missing.
 
+## repair-feasibility
+
+**When should a failed check trigger another agent edit?** — 2026-11-26 · completed
+
+A branch screen excluded 32 of 152 mutations and flagged none of 16 natural patches. A correct string patch prompted an audit of retry decisions. Across two tasks, literal equality issued two unnecessary repair calls costing 56.95 summed seconds and 8,232 tokens. The property judge still triggered repairs for both actual bugs.
+
+**Limits:** Two selected multiple-answer tasks, one constructed graph alternative, one native model alias. All final patches passed finite checked domains. The frequency of unnecessary production retries is unknown.
+
+Claims: [C128, C129, C130, C131](../../paper/claims.csv).
+
+Read first: [experiments/dependency_memory/results/repair_feasibility_2026-11-26/REPORT.md](../dependency_memory/results/repair_feasibility_2026-11-26/REPORT.md); [output/pdf/agent-retry-decisions-2026-11-26.pdf](../../output/pdf/agent-retry-decisions-2026-11-26.pdf).
+
+Implementation: [experiments/dependency_memory/repair_feasibility](../dependency_memory/repair_feasibility); [scripts/check_repair_site.py](../../scripts/check_repair_site.py); [scripts/audit_retry_gate.py](../../scripts/audit_retry_gate.py).
+
+Protocol: [experiments/dependency_memory/repair_feasibility/PROTOCOL.md](../dependency_memory/repair_feasibility/PROTOCOL.md); [experiments/dependency_memory/repair_feasibility/LAUNCH.md](../dependency_memory/repair_feasibility/LAUNCH.md); [experiments/dependency_memory/repair_feasibility/SELECTION.md](../dependency_memory/repair_feasibility/SELECTION.md); [experiments/dependency_memory/repair_feasibility/ORACLE.md](../dependency_memory/repair_feasibility/ORACLE.md).
+
+Saved results: [experiments/dependency_memory/results/repair_feasibility_2026-11-26](../dependency_memory/results/repair_feasibility_2026-11-26).
+
 ## review-search
 
 **Does starting from a review or failing test improve repository search?** — 2026-11-26 · completed

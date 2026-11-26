@@ -1,12 +1,12 @@
 # Working agent-tool list
 
-Updated 2026-11-24. Implemented codebase tools in this repository, not every built-in tool available in the host agent.
+Updated 2026-11-26. Implemented codebase tools in this repository, not every built-in tool available in the host agent.
 
 This is generated from [agent_tools.json](agent_tools.json). Update that catalog, then run
 `python scripts/build_agent_tools.py`; `--check` checks freshness and implementation links.
 
-We have **8 current capabilities**. The project setup exposes **3 MCP tools**:
-`code_map`, `code_read`, `code_state`. The other 5 are available through CLI commands
+We have **10 current capabilities**. The project setup exposes **3 MCP tools**:
+`code_map`, `code_read`, `code_state`. The other 7 are available through CLI commands
 using the agent's ordinary shell. Implemented does not mean proven useful in normal coding.
 
 [HTML view](agent-tools.html) · [Setup and usage](AGENT_TOOLS_SETUP.md) ·
@@ -22,6 +22,8 @@ using the agent's ordinary shell. Implemented does not mean proven useful in nor
 | [Shared-state inspector](#state) | Which methods touch the same instance fields without calling one another? | `code_state` + CLI |
 | [Decision-sensitive probe planner](#probes) | Which observation is worth making before choosing a repair? | CLI |
 | [Regression witness checker](#witness) | Does this test actually detect the original bug? | CLI |
+| [Conditional repair-site checker](#repair-site) | Can changing this one decision satisfy the supplied examples? | CLI |
+| [Retry decision auditor](#retry-gate) | Would this checker send a valid answer back or accept a known defect? | CLI |
 
 The underlying source-selection modes (`reader`, `cost`, `bundle`) are policies of
 the reader, not extra tools. `full_only` is a CLI escape policy; it is not an MCP server mode.
@@ -187,6 +189,46 @@ python scripts/check_regression_witness_raw.py --root ROOT --base BASE_COMMIT --
 ```
 
 [Guide](../experiments/dependency_memory/repair_witness/README.md) · [Implementation](../experiments/dependency_memory/repair_witness/raw_witness.py)
+
+<a id="repair-site"></a>
+
+## Conditional repair-site checker
+
+Traces a Python condition and tests both Boolean actions on full examples. Returns a concrete veto or an inconclusive result.
+
+**Availability:** Local CLI for small trusted deterministic Python functions and JSON examples.
+
+**Evidence:** On 14 challenge programs coverage and forcing excluded 32 mutations. It flagged zero of 16 unrestricted first proposals.
+
+**Limit:** A veto applies only to the declared pure single-branch edit. Re-entry and unsupported observations weaken the check.
+
+**Behavior:** Executes supplied functions locally under a line budget and prints evidence as JSON.
+
+```powershell
+python scripts/check_repair_site.py SOURCE.py --function NAME --line LINE --examples EXAMPLES.json --scope any
+```
+
+[Guide](../experiments/dependency_memory/results/repair_feasibility_2026-11-26/REPORT.md) · [Implementation](../experiments/dependency_memory/repair_feasibility/probe.py)
+
+<a id="retry-gate"></a>
+
+## Retry decision auditor
+
+Calls a trusted acceptance function on independently labeled control outputs. Separately counts unnecessary retries, accepted defects and undecided checks.
+
+**Availability:** Local CLI with two example checkers and nine labeled controls in the study.
+
+**Evidence:** The property checker accepted all four valid controls and rejected all five defective controls. Two real extra model calls were measured in the two-task routing experiment.
+
+**Limit:** Coverage depends on the controls and the correctness of their labels. Corpus prevalence requires representative sampling.
+
+**Behavior:** Imports and executes the supplied local checker. Prints per-control decisions and returns a failing exit code for a discrepancy.
+
+```powershell
+python scripts/audit_retry_gate.py CONTROLS.json --checker my_project.verification:accepts
+```
+
+[Guide](../experiments/dependency_memory/results/repair_feasibility_2026-11-26/REPORT.md) · [Implementation](../scripts/audit_retry_gate.py)
 
 ## Historical entry points
 

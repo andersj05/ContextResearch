@@ -1,0 +1,63 @@
+{
+  "id": "topological_ordering-alternative-exact",
+  "status": "answered",
+  "client": {
+    "version": "codex-cli 0.169.1",
+    "sha256": "f76f94d08b0793bfa129ae62c09341ee32ae96d57e69968ae6b8d7c71a20d8c4"
+  },
+  "effort": "low",
+  "utc": "2026-11-26T20:24:07.541135+00:00",
+  "usage": {
+    "inputTokens": 2804,
+    "cachedInputTokens": 0,
+    "outputTokens": 1565,
+    "reasoningOutputTokens": 1321,
+    "totalTokens": 4369
+  },
+  "prompt_sha256": "5a5f8740720888e0ece631995a70f3a10098624b945dd1e8b7d58f5574dae3f7",
+  "frozen_at": "2f3ff1d31630b7626e3d533191a382e93aed5e61",
+  "thread": "01a21987-a542-7993-9b88-b8468ed0b4aa",
+  "model": {
+    "provider": "openai",
+    "model": "gpt-5.6-luna",
+    "sign_in": "chatgpt",
+    "prior_turns": 0,
+    "active_mcp": 0,
+    "project_instructions": 0,
+    "common_instruction_sha256": "263fbf5f86b6338244e956ebe986e34e3aecafb5c061fe95d140a677b8d60714"
+  },
+  "setup_seconds": 2.4248074000061024,
+  "turn": "01a21987-a5f0-7560-ab5b-4d21d35525e7",
+  "usage_reported": {
+    "inputTokens": 2804,
+    "cachedInputTokens": 0,
+    "outputTokens": 1565,
+    "reasoningOutputTokens": 1321,
+    "totalTokens": 4369
+  },
+  "final_text": "{\"answer\":\"def topological_ordering(nodes):\\n    \\\"\\\"\\\"Return the supplied graph nodes in topological order.\\\"\\\"\\\"\\n    nodes = list(nodes)\\n    node_ids = {id(node) for node in nodes}\\n    indegree = {\\n        id(node): sum(1 for parent in node.incoming_nodes if id(parent) in node_ids)\\n        for node in nodes\\n    }\\n\\n    ready = [node for node in nodes if indegree[id(node)] == 0]\\n    ordered = []\\n    queued = {id(node) for node in ready}\\n\\n    while ready:\\n        node = ready.pop(0)\\n        ordered.append(node)\\n\\n        for neighbor in node.outgoing_nodes:\\n            neighbor_id = id(neighbor)\\n            if neighbor_id not in indegree:\\n                continue\\n            indegree[neighbor_id] -= 1\\n            if indegree[neighbor_id] == 0 and neighbor_id not in queued:\\n                ready.append(neighbor)\\n                queued.add(neighbor_id)\\n\\n    return ordered\"}",
+  "answer": "def topological_ordering(nodes):\n    \"\"\"Return the supplied graph nodes in topological order.\"\"\"\n    nodes = list(nodes)\n    node_ids = {id(node) for node in nodes}\n    indegree = {\n        id(node): sum(1 for parent in node.incoming_nodes if id(parent) in node_ids)\n        for node in nodes\n    }\n\n    ready = [node for node in nodes if indegree[id(node)] == 0]\n    ordered = []\n    queued = {id(node) for node in ready}\n\n    while ready:\n        node = ready.pop(0)\n        ordered.append(node)\n\n        for neighbor in node.outgoing_nodes:\n            neighbor_id = id(neighbor)\n            if neighbor_id not in indegree:\n                continue\n            indegree[neighbor_id] -= 1\n            if indegree[neighbor_id] == 0 and neighbor_id not in queued:\n                ready.append(neighbor)\n                queued.add(neighbor_id)\n\n    return ordered",
+  "completed": true,
+  "events": {
+    "remoteControl/status/changed": 1,
+    "account/updated": 1,
+    "thread/started": 1,
+    "warning": 1,
+    "thread/settings/updated": 1,
+    "thread/status/changed": 2,
+    "turn/started": 1,
+    "item/started": 5,
+    "item/completed": 5,
+    "item/agentMessage/delta": 232,
+    "turn/moderationMetadata": 1,
+    "thread/tokenUsage/updated": 1,
+    "account/rateLimits/updated": 1,
+    "turn/completed": 1
+  },
+  "message_phases": {
+    "final_answer": 1
+  },
+  "seconds": 29.766561500000535,
+  "wall_seconds": 32.25707510000211,
+  "finished_utc": "2026-11-26T20:24:39.798203+00:00"
+}

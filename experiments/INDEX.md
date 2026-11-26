@@ -12,10 +12,11 @@ this catalog; see [scope and maintenance](README.md).
 
 ## Model studies
 
-[Read all 57 summaries](summaries/model-studies.md).
+[Read all 58 summaries](summaries/model-studies.md).
 
 | Study | Evidence date | Status |
 |---|---|---|
+| [When should a failed check trigger another agent edit?](summaries/model-studies.md#repair-feasibility) | 2026-11-26 | completed |
 | [Does starting from a review or failing test improve repository search?](summaries/model-studies.md#review-search) | 2026-11-26 | completed |
 | [Showing, executing and reporting one historical example](summaries/model-studies.md#review-behavior-examples) | 2026-11-25 | completed |
 | [Fresh editors graded before and after the review decision](summaries/model-studies.md#formatting-review-editors) | 2026-11-24 | completed |
@@ -110,12 +111,11 @@ this catalog; see [scope and maintenance](README.md).
 
 ## Offline diagnostics and evidence replays
 
-[Read all 32 summaries](summaries/offline-diagnostics.md).
+[Read all 31 summaries](summaries/offline-diagnostics.md).
 
 | Study | Evidence date | Status |
 |---|---|---|
 | [Which two files should an agent reopen after review?](summaries/offline-diagnostics.md#review-paths) | 2026-11-26 | offline-complete |
-| [Can an agent rule out a proposed conditional edit?](summaries/offline-diagnostics.md#repair-feasibility) | 2026-11-26 | prepared |
 | [What did the review require before the test?](summaries/offline-diagnostics.md#review-contract-transfer) | 2026-11-24 | completed |
 | [Which repair checks survived code review?](summaries/offline-diagnostics.md#issue-checks) | 2026-11-24 | offline-complete |
 | [Which repairs could a better handoff have saved?](summaries/offline-diagnostics.md#patch-selection-replay) | 2026-11-24 | offline-complete |

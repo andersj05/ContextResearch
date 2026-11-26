@@ -1,0 +1,63 @@
+{
+  "id": "longest_common_subsequence-original-valid",
+  "status": "answered",
+  "client": {
+    "version": "codex-cli 0.169.1",
+    "sha256": "f76f94d08b0793bfa129ae62c09341ee32ae96d57e69968ae6b8d7c71a20d8c4"
+  },
+  "effort": "low",
+  "utc": "2026-11-26T20:24:39.845091+00:00",
+  "usage": {
+    "inputTokens": 2793,
+    "cachedInputTokens": 0,
+    "outputTokens": 382,
+    "reasoningOutputTokens": 64,
+    "totalTokens": 3175
+  },
+  "prompt_sha256": "708e0f39623af44f9f0cdff016d59e6a7c14ef1ec429757f28a6952402c5ac7b",
+  "frozen_at": "2f3ff1d31630b7626e3d533191a382e93aed5e61",
+  "thread": "01a21988-22ab-7451-9831-88340ff607d6",
+  "model": {
+    "provider": "openai",
+    "model": "gpt-5.6-luna",
+    "sign_in": "chatgpt",
+    "prior_turns": 0,
+    "active_mcp": 0,
+    "project_instructions": 0,
+    "common_instruction_sha256": "263fbf5f86b6338244e956ebe986e34e3aecafb5c061fe95d140a677b8d60714"
+  },
+  "setup_seconds": 2.236466400005156,
+  "turn": "01a21988-2363-7992-bf1c-b9fcde17ccc9",
+  "usage_reported": {
+    "inputTokens": 2793,
+    "cachedInputTokens": 0,
+    "outputTokens": 382,
+    "reasoningOutputTokens": 64,
+    "totalTokens": 3175
+  },
+  "final_text": "{\"answer\":\"\\\"\\\"\\\"\\nLongest Common Subsequence\\n\\nCalculates the longest subsequence common to two input strings.\\n\\\"\\\"\\\"\\n\\n\\ndef longest_common_subsequence(a, b):\\n    if not a or not b:\\n        return \\\"\\\"\\n\\n    rows = len(a) + 1\\n    cols = len(b) + 1\\n    lengths = [[0] * cols for _ in range(rows)]\\n\\n    for i in range(1, rows):\\n        for j in range(1, cols):\\n            if a[i - 1] == b[j - 1]:\\n                lengths[i][j] = lengths[i - 1][j - 1] + 1\\n            else:\\n                lengths[i][j] = max(lengths[i - 1][j], lengths[i][j - 1])\\n\\n    result = []\\n    i, j = len(a), len(b)\\n    while i and j:\\n        if a[i - 1] == b[j - 1]:\\n            result.append(a[i - 1])\\n            i -= 1\\n            j -= 1\\n        elif lengths[i - 1][j] >= lengths[i][j - 1]:\\n            i -= 1\\n        else:\\n            j -= 1\\n\\n    return \\\"\\\".join(reversed(result))\\n\"}",
+  "answer": "\"\"\"\nLongest Common Subsequence\n\nCalculates the longest subsequence common to two input strings.\n\"\"\"\n\n\ndef longest_common_subsequence(a, b):\n    if not a or not b:\n        return \"\"\n\n    rows = len(a) + 1\n    cols = len(b) + 1\n    lengths = [[0] * cols for _ in range(rows)]\n\n    for i in range(1, rows):\n        for j in range(1, cols):\n            if a[i - 1] == b[j - 1]:\n                lengths[i][j] = lengths[i - 1][j - 1] + 1\n            else:\n                lengths[i][j] = max(lengths[i - 1][j], lengths[i][j - 1])\n\n    result = []\n    i, j = len(a), len(b)\n    while i and j:\n        if a[i - 1] == b[j - 1]:\n            result.append(a[i - 1])\n            i -= 1\n            j -= 1\n        elif lengths[i - 1][j] >= lengths[i][j - 1]:\n            i -= 1\n        else:\n            j -= 1\n\n    return \"\".join(reversed(result))\n",
+  "completed": true,
+  "events": {
+    "remoteControl/status/changed": 1,
+    "account/updated": 1,
+    "thread/started": 1,
+    "warning": 1,
+    "thread/settings/updated": 1,
+    "thread/status/changed": 2,
+    "turn/started": 1,
+    "item/started": 3,
+    "item/completed": 3,
+    "item/agentMessage/delta": 306,
+    "turn/moderationMetadata": 1,
+    "thread/tokenUsage/updated": 1,
+    "account/rateLimits/updated": 1,
+    "turn/completed": 1
+  },
+  "message_phases": {
+    "final_answer": 1
+  },
+  "seconds": 8.346014499999,
+  "wall_seconds": 10.631737899995642,
+  "finished_utc": "2026-11-26T20:24:50.476827+00:00"
+}

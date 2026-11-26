@@ -1,0 +1,63 @@
+{
+  "id": "topological_ordering-original-valid",
+  "status": "answered",
+  "client": {
+    "version": "codex-cli 0.169.1",
+    "sha256": "f76f94d08b0793bfa129ae62c09341ee32ae96d57e69968ae6b8d7c71a20d8c4"
+  },
+  "effort": "low",
+  "utc": "2026-11-26T20:24:51.493446+00:00",
+  "usage": {
+    "inputTokens": 2826,
+    "cachedInputTokens": 0,
+    "outputTokens": 718,
+    "reasoningOutputTokens": 465,
+    "totalTokens": 3544
+  },
+  "prompt_sha256": "2187e79674cebf903338a98f1895003b5e796da7a44daf981d4e7ec37a22394c",
+  "frozen_at": "2f3ff1d31630b7626e3d533191a382e93aed5e61",
+  "thread": "01a21988-50d4-7202-b2f1-1762443029ed",
+  "model": {
+    "provider": "openai",
+    "model": "gpt-5.6-luna",
+    "sign_in": "chatgpt",
+    "prior_turns": 0,
+    "active_mcp": 0,
+    "project_instructions": 0,
+    "common_instruction_sha256": "263fbf5f86b6338244e956ebe986e34e3aecafb5c061fe95d140a677b8d60714"
+  },
+  "setup_seconds": 2.3549095999915153,
+  "turn": "01a21988-515b-75e2-8f7e-b5967806e4c1",
+  "usage_reported": {
+    "inputTokens": 2826,
+    "cachedInputTokens": 0,
+    "outputTokens": 718,
+    "reasoningOutputTokens": 465,
+    "totalTokens": 3544
+  },
+  "final_text": "{\"answer\":\"from collections import deque\\n\\n\\ndef topological_ordering(nodes):\\n    \\\"\\\"\\\"Return the supplied nodes in topological order.\\\"\\\"\\\"\\n    node_set = set(nodes)\\n    ordered_nodes = []\\n    indegree = {node: 0 for node in node_set}\\n    outgoing = {node: [] for node in node_set}\\n\\n    for node in node_set:\\n        for nextnode in node.outgoing_nodes:\\n            if nextnode in node_set:\\n                outgoing[node].append(nextnode)\\n                indegree[nextnode] += 1\\n\\n    ready = deque(node for node in nodes if node in node_set and indegree[node] == 0)\\n    queued = set(ready)\\n\\n    while ready:\\n        node = ready.popleft()\\n        ordered_nodes.append(node)\\n\\n        for nextnode in outgoing[node]:\\n            indegree[nextnode] -= 1\\n            if indegree[nextnode] == 0 and nextnode not in queued:\\n                ready.append(nextnode)\\n                queued.add(nextnode)\\n\\n    return ordered_nodes\"}",
+  "answer": "from collections import deque\n\n\ndef topological_ordering(nodes):\n    \"\"\"Return the supplied nodes in topological order.\"\"\"\n    node_set = set(nodes)\n    ordered_nodes = []\n    indegree = {node: 0 for node in node_set}\n    outgoing = {node: [] for node in node_set}\n\n    for node in node_set:\n        for nextnode in node.outgoing_nodes:\n            if nextnode in node_set:\n                outgoing[node].append(nextnode)\n                indegree[nextnode] += 1\n\n    ready = deque(node for node in nodes if node in node_set and indegree[node] == 0)\n    queued = set(ready)\n\n    while ready:\n        node = ready.popleft()\n        ordered_nodes.append(node)\n\n        for nextnode in outgoing[node]:\n            indegree[nextnode] -= 1\n            if indegree[nextnode] == 0 and nextnode not in queued:\n                ready.append(nextnode)\n                queued.add(nextnode)\n\n    return ordered_nodes",
+  "completed": true,
+  "events": {
+    "remoteControl/status/changed": 1,
+    "account/updated": 1,
+    "thread/started": 1,
+    "warning": 1,
+    "thread/settings/updated": 1,
+    "thread/status/changed": 2,
+    "turn/started": 1,
+    "item/started": 3,
+    "item/completed": 3,
+    "item/agentMessage/delta": 241,
+    "turn/moderationMetadata": 1,
+    "thread/tokenUsage/updated": 1,
+    "account/rateLimits/updated": 1,
+    "turn/completed": 1
+  },
+  "message_phases": {
+    "final_answer": 1
+  },
+  "seconds": 14.631219900009455,
+  "wall_seconds": 17.033499400000437,
+  "finished_utc": "2026-11-26T20:25:08.526948+00:00"
+}
