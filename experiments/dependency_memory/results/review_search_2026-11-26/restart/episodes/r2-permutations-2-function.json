@@ -1,0 +1,185 @@
+{
+  "id": "r2-permutations-2-function",
+  "case": "permutations",
+  "arm": "function",
+  "rep": 2,
+  "utc": "2026-11-26T17:47:59.491697+00:00",
+  "actions": [
+    {
+      "round": 1,
+      "prompt_sha256": "a103ff0612afd17734514279d0f84b3f44bab6b9b0329c65642d8ab142c81e88",
+      "seconds": 7.001720700005535,
+      "turn": "01a218f8-b6f6-7943-9369-30c0a4b90f03",
+      "usage": {
+        "inputTokens": 7324,
+        "cachedInputTokens": 3456,
+        "outputTokens": 190,
+        "reasoningOutputTokens": 88,
+        "totalTokens": 7514
+      },
+      "last": {
+        "inputTokens": 3703,
+        "cachedInputTokens": 3456,
+        "outputTokens": 154,
+        "reasoningOutputTokens": 76,
+        "totalTokens": 3857
+      }
+    },
+    {
+      "round": 2,
+      "prompt_sha256": "166bf2bd5f4253a38b88ba47129a291d5819b7c29919b84877e6e9a63be5404f",
+      "seconds": 3.718479099989054,
+      "turn": "01a218f8-d442-7043-969d-8d93edb555d8",
+      "usage": {
+        "inputTokens": 11312,
+        "cachedInputTokens": 5888,
+        "outputTokens": 340,
+        "reasoningOutputTokens": 189,
+        "totalTokens": 11652
+      },
+      "last": {
+        "inputTokens": 3988,
+        "cachedInputTokens": 2432,
+        "outputTokens": 150,
+        "reasoningOutputTokens": 101,
+        "totalTokens": 4138
+      }
+    },
+    {
+      "round": 3,
+      "prompt_sha256": "4d3057abf8568858ca8e5f0bb4f26cddc1f80692d4078be8c4e0a0390d752236",
+      "seconds": 4.0593308999959845,
+      "turn": "01a218f8-e32b-7ea0-b240-207ea4f08a18",
+      "usage": {
+        "inputTokens": 15780,
+        "cachedInputTokens": 9472,
+        "outputTokens": 480,
+        "reasoningOutputTokens": 257,
+        "totalTokens": 16260
+      },
+      "last": {
+        "inputTokens": 4468,
+        "cachedInputTokens": 3584,
+        "outputTokens": 140,
+        "reasoningOutputTokens": 68,
+        "totalTokens": 4608
+      }
+    }
+  ],
+  "submissions": [
+    {
+      "round": 1,
+      "applied": true,
+      "feedback": "Applied submitted edits.",
+      "paths": [
+        "more_itertools/more.py"
+      ],
+      "public": {
+        "rc": 0,
+        "detail": "Traceback (most recent call last):\n  File \"<public-example>\", line 4, in <module>\n  File \"<checkout>\\more_itertools\\more.py\", line 774, in <genexpr>\n    return algorithm(items) if sortable else (unique[index] for index in algorithm(indices))\n                                              ~~~~~~^^^^^^^\nTypeError: list indices must be integers or slices, not tuple",
+        "status": "exception",
+        "assertions": 1,
+        "frames": [],
+        "seconds": 0.334078
+      },
+      "submitted_seconds": 10.24585659999866,
+      "checked_seconds": 10.620531799999299,
+      "edits": [
+        {
+          "path": "more_itertools/more.py",
+          "start": 744,
+          "end": 749,
+          "text": "    items = list(iterable)\n    try:\n        items.sort()\n        sortable = True\n    except TypeError:\n        sortable = False"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "applied": true,
+      "feedback": "Applied submitted edits.",
+      "paths": [
+        "more_itertools/more.py"
+      ],
+      "public": {
+        "rc": 0,
+        "detail": "",
+        "status": "pass",
+        "assertions": 1,
+        "frames": [],
+        "seconds": 0.329888
+      },
+      "submitted_seconds": 18.592925500008278,
+      "checked_seconds": 18.961805700004334,
+      "edits": [
+        {
+          "path": "more_itertools/more.py",
+          "start": 774,
+          "end": 774,
+          "text": "        return algorithm(items) if sortable else (tuple(unique[index] for index in indices_tuple) for indices_tuple in algorithm(indices))"
+        }
+      ]
+    }
+  ],
+  "lookups": [
+    {
+      "op": "seed",
+      "paths": [
+        "README.rst",
+        "docs/api.rst",
+        "docs/versions.rst",
+        "more_itertools/more.py",
+        "more_itertools/more.pyi",
+        "tests/test_more.py"
+      ],
+      "query": "",
+      "seeds": [
+        [
+          "more_itertools/more.py",
+          655,
+          "distinct_permutations",
+          776
+        ]
+      ],
+      "round": 0
+    },
+    {
+      "round": 2,
+      "op": "read",
+      "path": "more_itertools/more.py",
+      "query": "",
+      "start": 751,
+      "end": 780,
+      "paths": [
+        "more_itertools/more.py"
+      ],
+      "seconds": 0.001324700002442114,
+      "observation_sha256": "4e3c2599815272bd1c336029ce6d205ef77e6649b752f209d086b092324076d7"
+    }
+  ],
+  "status": "submitted",
+  "starter_seconds": 0.6569961999921361,
+  "starter_sha256": "03d0842bf4de18a3cb6cbe2d958e5a6b337779788f6ee3184fcadcf283b5c22b",
+  "final_seconds": 18.96181050001178,
+  "transport": {
+    "id": "r2-permutations-2-function",
+    "client": {
+      "version": "codex-cli 0.169.1",
+      "sha256": "f76f94d08b0793bfa129ae62c09341ee32ae96d57e69968ae6b8d7c71a20d8c4"
+    },
+    "utc": "2026-11-26T17:48:00.272784+00:00",
+    "status": "completed",
+    "thread": "01a218f8-b65e-7b22-8caf-6ee4982a585c",
+    "route": {
+      "provider": "openai",
+      "model": "gpt-5.6-luna",
+      "sign_in": "chatgpt",
+      "prior_turns": 0,
+      "active_mcp": 0,
+      "project_instructions": 0,
+      "common_instruction_sha256": "263fbf5f86b6338244e956ebe986e34e3aecafb5c061fe95d140a677b8d60714"
+    },
+    "setup_seconds": 2.3825104999996256,
+    "seconds": 18.210466300006374
+  },
+  "freeze": "765ebf03831357f631b98f6931b835d4adb9cf8f"
+}

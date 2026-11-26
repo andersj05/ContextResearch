@@ -1,0 +1,221 @@
+{
+  "id": "r2-timestamp-2-ordinary",
+  "case": "timestamp",
+  "arm": "ordinary",
+  "rep": 2,
+  "utc": "2026-11-26T17:47:59.132286+00:00",
+  "actions": [
+    {
+      "round": 1,
+      "prompt_sha256": "f7ff372700ac4d459e63b1c6982adcfda41f29703cb18abd61c22b40c00d4fc1",
+      "seconds": 3.978244800004177,
+      "turn": "01a218f8-b608-7ba3-8a7e-fc625cde49b0",
+      "usage": {
+        "inputTokens": 3169,
+        "cachedInputTokens": 2176,
+        "outputTokens": 104,
+        "reasoningOutputTokens": 21,
+        "totalTokens": 3273
+      },
+      "last": {
+        "inputTokens": 3169,
+        "cachedInputTokens": 2176,
+        "outputTokens": 104,
+        "reasoningOutputTokens": 21,
+        "totalTokens": 3273
+      }
+    },
+    {
+      "round": 2,
+      "prompt_sha256": "a9f75cadd5e3bea9dd903578482cd9a57e415191cd9c691caa66199273835bac",
+      "seconds": 2.9160855999944033,
+      "turn": "01a218f8-c5f2-74e3-b781-85119a0af5bc",
+      "usage": {
+        "inputTokens": 6509,
+        "cachedInputTokens": 5120,
+        "outputTokens": 190,
+        "reasoningOutputTokens": 32,
+        "totalTokens": 6699
+      },
+      "last": {
+        "inputTokens": 3340,
+        "cachedInputTokens": 2944,
+        "outputTokens": 86,
+        "reasoningOutputTokens": 11,
+        "totalTokens": 3426
+      }
+    },
+    {
+      "round": 3,
+      "prompt_sha256": "539c7fb7a66a48e3171cc177ac6869f468cc8b40846585e5fe049f3fd13c4524",
+      "seconds": 4.703658800004632,
+      "turn": "01a218f8-d1b9-74c0-bea1-6a5375a11134",
+      "usage": {
+        "inputTokens": 16950,
+        "cachedInputTokens": 13312,
+        "outputTokens": 359,
+        "reasoningOutputTokens": 98,
+        "totalTokens": 17309
+      },
+      "last": {
+        "inputTokens": 5282,
+        "cachedInputTokens": 4992,
+        "outputTokens": 93,
+        "reasoningOutputTokens": 18,
+        "totalTokens": 5375
+      }
+    },
+    {
+      "round": 4,
+      "prompt_sha256": "138f94fb55ad25269cd58a08f1d60d97f0e13e23e58f9134b62ae45e0196b431",
+      "seconds": 8.287558299998636,
+      "turn": "01a218f8-e51a-72e1-8aaf-ed05bc775c52",
+      "usage": {
+        "inputTokens": 22403,
+        "cachedInputTokens": 18432,
+        "outputTokens": 773,
+        "reasoningOutputTokens": 284,
+        "totalTokens": 23176
+      },
+      "last": {
+        "inputTokens": 5453,
+        "cachedInputTokens": 5120,
+        "outputTokens": 414,
+        "reasoningOutputTokens": 186,
+        "totalTokens": 5867
+      }
+    }
+  ],
+  "submissions": [
+    {
+      "round": 4,
+      "applied": true,
+      "feedback": "Applied submitted edits.",
+      "paths": [
+        "src/marshmallow/fields.py"
+      ],
+      "public": {
+        "rc": 0,
+        "detail": "",
+        "status": "pass",
+        "assertions": 1,
+        "frames": [],
+        "seconds": 0.530121
+      },
+      "submitted_seconds": 23.738315800001146,
+      "checked_seconds": 24.29481000000669,
+      "edits": [
+        {
+          "path": "src/marshmallow/fields.py",
+          "start": 1287,
+          "end": 1297,
+          "text": "    def _deserialize(self, value, attr, data, **kwargs) -> dt.datetime:\n        data_format = self.format or self.DEFAULT_FORMAT\n        func = self.DESERIALIZATION_FUNCS.get(data_format)\n        try:\n            # ``bool`` is an ``int`` subclass, but booleans are not valid\n            # datetime values (in particular, ``False`` must not mean epoch 0).\n            if isinstance(value, bool):\n                raise TypeError(\"boolean is not a valid datetime value\")\n            if func:\n                return func(value)\n            return self._make_object_from_format(value, data_format)\n        except (TypeError, AttributeError, ValueError) as error:\n            raise self.make_error(\n                \"invalid\", input=value, obj_type=self.OBJ_TYPE\n            ) from error"
+        }
+      ]
+    }
+  ],
+  "lookups": [
+    {
+      "round": 1,
+      "op": "search",
+      "path": "src/marshmallow/fields.py",
+      "query": "class DateTime",
+      "start": 0,
+      "end": 0,
+      "paths": [
+        "src/marshmallow/fields.py"
+      ],
+      "seconds": 0.0014273999986471608,
+      "observation_sha256": "476930db546018e054c184685bf62a39fd4269fe75bf2d6f48ed2d28c4047e1d"
+    },
+    {
+      "round": 1,
+      "op": "search",
+      "path": "tests/test_deserialization.py",
+      "query": "test_invalid_datetime_deserialization",
+      "start": 0,
+      "end": 0,
+      "paths": [
+        "tests/test_deserialization.py"
+      ],
+      "seconds": 0.0005701000045519322,
+      "observation_sha256": "2e876685c4c29bcef8dd7769c77d0a4207639b8acf2636bd7b0b9b92bdee613e"
+    },
+    {
+      "round": 2,
+      "op": "read",
+      "path": "src/marshmallow/fields.py",
+      "query": "",
+      "start": 1210,
+      "end": 1305,
+      "paths": [
+        "src/marshmallow/fields.py"
+      ],
+      "seconds": 0.00014599999121855944,
+      "observation_sha256": "47eb2ddaa72b8296805eee53c176ce12739ffe317b4908b5b289f8bbdf08b80e"
+    },
+    {
+      "round": 2,
+      "op": "read",
+      "path": "tests/test_deserialization.py",
+      "query": "",
+      "start": 400,
+      "end": 445,
+      "paths": [
+        "tests/test_deserialization.py"
+      ],
+      "seconds": 4.539999645203352e-05,
+      "observation_sha256": "6b591b08e7b8b2c094b0b94303d24fde4361a467d9f0950efec9c6e36e911fed"
+    },
+    {
+      "round": 3,
+      "op": "search",
+      "path": "src/marshmallow",
+      "query": "def from_timestamp",
+      "start": 0,
+      "end": 0,
+      "paths": [
+        "src/marshmallow/utils.py"
+      ],
+      "seconds": 0.007449700002325699,
+      "observation_sha256": "0fed794d98100d356ef63a94f203c5270120a69408dc055069168d68dcfe3758"
+    },
+    {
+      "round": 3,
+      "op": "search",
+      "path": "tests",
+      "query": "format=\"timestamp\"",
+      "start": 0,
+      "end": 0,
+      "paths": [],
+      "seconds": 0.17663089999405202,
+      "observation_sha256": "d6572bd2e77380cece5ea9e23f3dcb01e208b8e872f46b4bb0a9f06e38b7a148"
+    }
+  ],
+  "status": "submitted",
+  "starter_seconds": 0.7102061000041431,
+  "starter_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "final_seconds": 24.294814699998824,
+  "transport": {
+    "id": "r2-timestamp-2-ordinary",
+    "client": {
+      "version": "codex-cli 0.169.1",
+      "sha256": "f76f94d08b0793bfa129ae62c09341ee32ae96d57e69968ae6b8d7c71a20d8c4"
+    },
+    "utc": "2026-11-26T17:48:00.176272+00:00",
+    "status": "completed",
+    "thread": "01a218f8-b571-7211-b2e8-988502c70bf3",
+    "route": {
+      "provider": "openai",
+      "model": "gpt-5.6-luna",
+      "sign_in": "chatgpt",
+      "prior_turns": 0,
+      "active_mcp": 0,
+      "project_instructions": 0,
+      "common_instruction_sha256": "263fbf5f86b6338244e956ebe986e34e3aecafb5c061fe95d140a677b8d60714"
+    },
+    "setup_seconds": 2.246460800000932,
+    "seconds": 23.355839600000763
+  },
+  "freeze": "765ebf03831357f631b98f6931b835d4adb9cf8f"
+}

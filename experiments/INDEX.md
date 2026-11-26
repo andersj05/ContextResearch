@@ -16,7 +16,7 @@ this catalog; see [scope and maintenance](README.md).
 
 | Study | Evidence date | Status |
 |---|---|---|
-| [Does starting from a review or failing test improve repository search?](summaries/model-studies.md#review-search) | 2026-11-26 | prepared |
+| [Does starting from a review or failing test improve repository search?](summaries/model-studies.md#review-search) | 2026-11-26 | completed |
 | [Showing, executing and reporting one historical example](summaries/model-studies.md#review-behavior-examples) | 2026-11-25 | completed |
 | [Fresh editors graded before and after the review decision](summaries/model-studies.md#formatting-review-editors) | 2026-11-24 | completed |
 | [Fresh editors at a NetworkX review decision](summaries/model-studies.md#networkx-review-editors) | 2026-11-24 | completed |

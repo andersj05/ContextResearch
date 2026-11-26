@@ -2984,3 +2984,7 @@ For these two formatting disputes, carrying the targeted output into the first p
 ## November 26, 2026 — Measure the room for a better file ranking before hiring editors
 
 Close the two-file ranking comparison after its prespecified February gate failed. The June repeat also failed to reproduce the claim that a third ordinary open beats every two-file choice. The next agent question is whether a charged repository search can find an existing file outside the incumbent diff early enough to reduce rework or improve patch quality. Keep a simple latest-anchor and diff-size handoff as the baseline. [Results and bounds](../experiments/dependency_memory/results/review_paths_2026-11-26/REPORT.md)
+
+## November 26, 2026 — Check whether the proposed edit site can satisfy the review
+
+Keep ordinary repository search as the agent baseline after the four-review trial. Function-guided search matched its patch grade on the three comparable reviews, and neither guided starter reduced rework or median elapsed time. Require a behavioral control when using a later outside-file edit as evidence of a necessary repair. On Marshmallow, measuring which distinct inputs became identical at a shared helper ruled out the attempted fix at that site. The next generalization question is whether this test predicts bad edit locations prospectively across independent reviews. [Editor study, timings and counterexample](../experiments/dependency_memory/results/review_search_2026-11-26/REPORT.md)

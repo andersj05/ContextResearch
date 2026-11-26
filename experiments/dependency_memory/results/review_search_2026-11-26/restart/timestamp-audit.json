@@ -1,0 +1,229 @@
+{
+  "stage": "post-hoc offline fixed-patch diagnostic",
+  "checks": {
+    "timestamp": "from datetime import datetime, timezone\nfrom marshmallow import fields, ValidationError\ntry:\n    fields.DateTime(format='timestamp').deserialize(False)\nexcept ValidationError:\n    rejected = True\nelse:\n    rejected = False\nassert rejected, 'boolean False must not be decoded as the Unix epoch'\n",
+    "timestamp_ms": "from datetime import datetime, timezone\nfrom marshmallow import fields, ValidationError\ntry:\n    fields.DateTime(format='timestamp_ms').deserialize(False)\nexcept ValidationError:\n    rejected = True\nelse:\n    rejected = False\nassert rejected, 'boolean False must not be decoded as the Unix epoch'\n"
+  },
+  "incumbent_traces": {
+    "timestamp": {
+      "rc": 0,
+      "detail": "Traceback (most recent call last):\n  File \"<public-example>\", line 9, in <module>\nAssertionError: boolean False must not be decoded as the Unix epoch",
+      "status": "assertion failed",
+      "assertions": 1,
+      "frames": [
+        [
+          "src/marshmallow/fields.py",
+          343,
+          "Field.deserialize",
+          369
+        ],
+        [
+          "src/marshmallow/fields.py",
+          266,
+          "Field._validate",
+          270
+        ],
+        [
+          "src/marshmallow/validate.py",
+          73,
+          "And.__call__",
+          90
+        ],
+        [
+          "src/marshmallow/fields.py",
+          272,
+          "Field._validate_all",
+          274
+        ],
+        [
+          "src/marshmallow/validate.py",
+          66,
+          "And.__init__",
+          68
+        ],
+        [
+          "src/marshmallow/fields.py",
+          1287,
+          "DateTime._deserialize",
+          1292
+        ],
+        [
+          "src/marshmallow/utils.py",
+          194,
+          "from_timestamp",
+          202
+        ],
+        [
+          "src/marshmallow/fields.py",
+          307,
+          "Field._validate_missing",
+          313
+        ]
+      ],
+      "seconds": 0.595073
+    },
+    "timestamp_ms": {
+      "rc": 0,
+      "detail": "Traceback (most recent call last):\n  File \"<public-example>\", line 9, in <module>\nAssertionError: boolean False must not be decoded as the Unix epoch",
+      "status": "assertion failed",
+      "assertions": 1,
+      "frames": [
+        [
+          "src/marshmallow/fields.py",
+          343,
+          "Field.deserialize",
+          369
+        ],
+        [
+          "src/marshmallow/fields.py",
+          266,
+          "Field._validate",
+          270
+        ],
+        [
+          "src/marshmallow/validate.py",
+          73,
+          "And.__call__",
+          90
+        ],
+        [
+          "src/marshmallow/fields.py",
+          272,
+          "Field._validate_all",
+          274
+        ],
+        [
+          "src/marshmallow/validate.py",
+          66,
+          "And.__init__",
+          68
+        ],
+        [
+          "src/marshmallow/fields.py",
+          1287,
+          "DateTime._deserialize",
+          1292
+        ],
+        [
+          "src/marshmallow/utils.py",
+          209,
+          "from_timestamp_ms",
+          211
+        ],
+        [
+          "src/marshmallow/utils.py",
+          194,
+          "from_timestamp",
+          202
+        ]
+      ],
+      "seconds": 0.632835
+    }
+  },
+  "shared_frames": [
+    "src/marshmallow/fields.py:DateTime._deserialize",
+    "src/marshmallow/fields.py:Field._validate",
+    "src/marshmallow/fields.py:Field._validate_all",
+    "src/marshmallow/fields.py:Field.deserialize",
+    "src/marshmallow/utils.py:from_timestamp",
+    "src/marshmallow/validate.py:And.__call__",
+    "src/marshmallow/validate.py:And.__init__"
+  ],
+  "patches": {
+    "r2-timestamp-1-function-s1": {
+      "paths": [
+        "src/marshmallow/fields.py"
+      ],
+      "outcomes": {
+        "timestamp": "pass",
+        "timestamp_ms": "pass"
+      },
+      "seconds": {
+        "timestamp": 0.92307,
+        "timestamp_ms": 0.737416
+      }
+    },
+    "r2-timestamp-1-ordinary-s1": {
+      "paths": [
+        "src/marshmallow/fields.py"
+      ],
+      "outcomes": {
+        "timestamp": "pass",
+        "timestamp_ms": "pass"
+      },
+      "seconds": {
+        "timestamp": 0.930756,
+        "timestamp_ms": 0.722881
+      }
+    },
+    "r2-timestamp-1-test-s1": {
+      "paths": [
+        "src/marshmallow/fields.py",
+        "tests/test_deserialization.py"
+      ],
+      "outcomes": {
+        "timestamp": "exception",
+        "timestamp_ms": "exception"
+      },
+      "seconds": {
+        "timestamp": 0.949628,
+        "timestamp_ms": 0.708513
+      }
+    },
+    "r2-timestamp-1-test-s2": {
+      "paths": [
+        "src/marshmallow/fields.py",
+        "tests/test_deserialization.py"
+      ],
+      "outcomes": {
+        "timestamp": "pass",
+        "timestamp_ms": "pass"
+      },
+      "seconds": {
+        "timestamp": 0.819075,
+        "timestamp_ms": 0.763552
+      }
+    },
+    "r2-timestamp-2-test-s1": {
+      "paths": [
+        "src/marshmallow/utils.py",
+        "tests/test_deserialization.py"
+      ],
+      "outcomes": {
+        "timestamp": "pass",
+        "timestamp_ms": "assertion failed"
+      },
+      "seconds": {
+        "timestamp": 0.835952,
+        "timestamp_ms": 0.820568
+      }
+    },
+    "r2-timestamp-2-ordinary-s1": {
+      "paths": [
+        "src/marshmallow/fields.py"
+      ],
+      "outcomes": {
+        "timestamp": "pass",
+        "timestamp_ms": "pass"
+      },
+      "seconds": {
+        "timestamp": 0.847546,
+        "timestamp_ms": 0.776054
+      }
+    },
+    "r2-timestamp-2-function-s1": {
+      "paths": [
+        "src/marshmallow/fields.py"
+      ],
+      "outcomes": {
+        "timestamp": "pass",
+        "timestamp_ms": "pass"
+      },
+      "seconds": {
+        "timestamp": 0.786232,
+        "timestamp_ms": 0.597107
+      }
+    }
+  },
+  "elapsed_seconds": 7.184283500013407
+}

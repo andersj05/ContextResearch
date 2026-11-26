@@ -91,7 +91,7 @@ def summaries(rows):
 
 
 def main():
-    start=monotonic(); archive_intake(); cases=read(OUT/'cases.json'); f=read(DEST/'freeze.json')
+    start=monotonic(); cases=read(OUT/'cases.json'); f=read(DEST/'freeze.json')
     schedule=[r for g in f['blocks'].values() for r in g]
     with ThreadPoolExecutor(3) as pool: results=list(pool.map(lambda r:score(r,cases[r['case']]),schedule))
     save(DEST/'grades.json',{name:g for name,g,_ in results})

@@ -1,0 +1,130 @@
+{
+  "id": "r2-permutations-1-ordinary",
+  "case": "permutations",
+  "arm": "ordinary",
+  "rep": 1,
+  "utc": "2026-11-26T17:46:57.889287+00:00",
+  "actions": [
+    {
+      "round": 1,
+      "prompt_sha256": "31aca2564a16bb751d3f59afd4f5fcc26d750f31336272b1f993877320a1c168",
+      "seconds": 10.082982699997956,
+      "turn": "01a218f7-bf6a-7423-aa8f-2f5b5d139d6c",
+      "usage": {
+        "inputTokens": 6437,
+        "cachedInputTokens": 2944,
+        "outputTokens": 283,
+        "reasoningOutputTokens": 88,
+        "totalTokens": 6720
+      },
+      "last": {
+        "inputTokens": 3297,
+        "cachedInputTokens": 2944,
+        "outputTokens": 151,
+        "reasoningOutputTokens": 73,
+        "totalTokens": 3448
+      }
+    },
+    {
+      "round": 2,
+      "prompt_sha256": "401a3f6805b78559b97c463b72b9b407928c688ec82a87b50b12748a38aaa6d3",
+      "seconds": 8.592797999997856,
+      "turn": "01a218f7-e86f-7070-b3bf-ada3d2a29490",
+      "usage": {
+        "inputTokens": 10016,
+        "cachedInputTokens": 6016,
+        "outputTokens": 711,
+        "reasoningOutputTokens": 459,
+        "totalTokens": 10727
+      },
+      "last": {
+        "inputTokens": 3579,
+        "cachedInputTokens": 3072,
+        "outputTokens": 428,
+        "reasoningOutputTokens": 371,
+        "totalTokens": 4007
+      }
+    }
+  ],
+  "submissions": [
+    {
+      "round": 1,
+      "applied": true,
+      "feedback": "Applied submitted edits.",
+      "paths": [
+        "more_itertools/more.py"
+      ],
+      "public": {
+        "rc": 0,
+        "detail": "Traceback (most recent call last):\n  File \"<public-example>\", line 4, in <module>\n  File \"<checkout>\\more_itertools\\more.py\", line 774, in <genexpr>\n    return algorithm(items) if sortable else (unique[index] for index in algorithm(indices))\n                                              ~~~~~~^^^^^^^\nTypeError: list indices must be integers or slices, not tuple",
+        "status": "exception",
+        "assertions": 1,
+        "frames": [],
+        "seconds": 0.316545
+      },
+      "submitted_seconds": 11.524174800011679,
+      "checked_seconds": 11.874306700003217,
+      "edits": [
+        {
+          "path": "more_itertools/more.py",
+          "start": 744,
+          "end": 749,
+          "text": "    items = list(iterable)\n    try:\n        items.sort()\n        sortable = True\n    except TypeError:\n        sortable = False"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "applied": false,
+      "feedback": "more_itertools/more.py: invalid SyntaxError. No changes applied.",
+      "paths": [
+        "more_itertools/more.py"
+      ],
+      "public": {
+        "rc": 0,
+        "detail": "Traceback (most recent call last):\n  File \"<public-example>\", line 4, in <module>\n  File \"<checkout>\\more_itertools\\more.py\", line 774, in <genexpr>\n    return algorithm(items) if sortable else (unique[index] for index in algorithm(indices))\n                                              ~~~~~~^^^^^^^\nTypeError: list indices must be integers or slices, not tuple",
+        "status": "exception",
+        "assertions": 1,
+        "frames": [],
+        "seconds": 0.29465
+      },
+      "submitted_seconds": 20.54787280000164,
+      "checked_seconds": 20.856626900000265,
+      "edits": [
+        {
+          "path": "more_itertools/more.py",
+          "start": 774,
+          "end": 774,
+          "text": "                                              ~unique[index] for index in algorithm(indices))"
+        }
+      ]
+    }
+  ],
+  "lookups": [],
+  "status": "submitted",
+  "starter_seconds": 0.3213263000070583,
+  "starter_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "final_seconds": 20.856633300005342,
+  "transport": {
+    "id": "r2-permutations-1-ordinary",
+    "client": {
+      "version": "codex-cli 0.169.1",
+      "sha256": "f76f94d08b0793bfa129ae62c09341ee32ae96d57e69968ae6b8d7c71a20d8c4"
+    },
+    "utc": "2026-11-26T17:46:58.356897+00:00",
+    "status": "completed",
+    "thread": "01a218f7-bee4-7572-9c3d-62ce9c7a48a2",
+    "route": {
+      "provider": "openai",
+      "model": "gpt-5.6-luna",
+      "sign_in": "chatgpt",
+      "prior_turns": 0,
+      "active_mcp": 0,
+      "project_instructions": 0,
+      "common_instruction_sha256": "263fbf5f86b6338244e956ebe986e34e3aecafb5c061fe95d140a677b8d60714"
+    },
+    "setup_seconds": 0.9321524999977555,
+    "seconds": 20.48523039999418
+  },
+  "freeze": "765ebf03831357f631b98f6931b835d4adb9cf8f"
+}

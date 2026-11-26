@@ -1,0 +1,212 @@
+{
+  "id": "r2-timestamp-1-test",
+  "case": "timestamp",
+  "arm": "test",
+  "rep": 1,
+  "utc": "2026-11-26T17:47:04.551919+00:00",
+  "actions": [
+    {
+      "round": 1,
+      "prompt_sha256": "1355626c0c01cf18fde5b08571da735d7abd20df5e23ec5728957b2dd017edf0",
+      "seconds": 18.65794749998895,
+      "turn": "01a218f7-df70-7ef1-a409-7ee23b9d0080",
+      "usage": {
+        "inputTokens": 3684,
+        "cachedInputTokens": 0,
+        "outputTokens": 913,
+        "reasoningOutputTokens": 639,
+        "totalTokens": 4597
+      },
+      "last": {
+        "inputTokens": 3684,
+        "cachedInputTokens": 0,
+        "outputTokens": 913,
+        "reasoningOutputTokens": 639,
+        "totalTokens": 4597
+      }
+    },
+    {
+      "round": 2,
+      "prompt_sha256": "4c828c7193d822bb759acbc3c7dcbcfd860cd39e9cb454b4d9ebbf4a72b6bd57",
+      "seconds": 3.0674903000035556,
+      "turn": "01a218f8-2b37-7e93-a071-bd60393d63e5",
+      "usage": {
+        "inputTokens": 8484,
+        "cachedInputTokens": 3456,
+        "outputTokens": 1046,
+        "reasoningOutputTokens": 703,
+        "totalTokens": 9530
+      },
+      "last": {
+        "inputTokens": 4800,
+        "cachedInputTokens": 3456,
+        "outputTokens": 133,
+        "reasoningOutputTokens": 64,
+        "totalTokens": 4933
+      }
+    }
+  ],
+  "submissions": [
+    {
+      "round": 1,
+      "applied": true,
+      "feedback": "Applied submitted edits.",
+      "paths": [
+        "src/marshmallow/fields.py",
+        "tests/test_deserialization.py"
+      ],
+      "public": {
+        "rc": 0,
+        "detail": "Traceback (most recent call last):\n  File \"<public-example>\", line 4, in <module>\n  File \"<checkout>\\src\\marshmallow\\fields.py\", line 367, in deserialize\n    output = self._deserialize(value, attr, data, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<checkout>\\src\\marshmallow\\fields.py\", line 1289, in _deserialize\n    raise self.make_error(\"invalid\", input=value)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<checkout>\\src\\marshmallow\\fields.py\", line 290, in make_error\n    msg = msg.format(**kwargs)\n          ^^^^^^^^^^^^^^^^^^^^\nKeyError: 'obj_type'",
+        "status": "exception",
+        "assertions": 0,
+        "frames": [],
+        "seconds": 0.55887
+      },
+      "submitted_seconds": 21.655636700001196,
+      "checked_seconds": 22.309911800010013,
+      "edits": [
+        {
+          "path": "src/marshmallow/fields.py",
+          "start": 1288,
+          "end": 1287,
+          "text": "        if isinstance(value, bool):\n            raise self.make_error(\"invalid\", input=value)"
+        },
+        {
+          "path": "tests/test_deserialization.py",
+          "start": 425,
+          "end": 425,
+          "text": "            False,"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "applied": true,
+      "feedback": "Applied submitted edits.",
+      "paths": [
+        "src/marshmallow/fields.py",
+        "tests/test_deserialization.py"
+      ],
+      "public": {
+        "rc": 0,
+        "detail": "",
+        "status": "pass",
+        "assertions": 1,
+        "frames": [],
+        "seconds": 0.571627
+      },
+      "submitted_seconds": 25.48404200001096,
+      "checked_seconds": 26.08574390001013,
+      "edits": [
+        {
+          "path": "src/marshmallow/fields.py",
+          "start": 1289,
+          "end": 1289,
+          "text": "            raise self.make_error(\"invalid\", input=value, obj_type=type(value).__name__)"
+        }
+      ]
+    }
+  ],
+  "lookups": [
+    {
+      "op": "seed",
+      "paths": [
+        "CHANGELOG.rst",
+        "docs/custom_fields.rst",
+        "docs/examples.rst",
+        "docs/extending.rst",
+        "docs/nesting.rst",
+        "docs/quickstart.rst",
+        "docs/upgrading.rst",
+        "examples/flask_example.py",
+        "examples/package_json_example.py",
+        "performance/benchmark.py",
+        "src/marshmallow/base.py",
+        "src/marshmallow/error_store.py",
+        "src/marshmallow/exceptions.py",
+        "src/marshmallow/fields.py",
+        "src/marshmallow/utils.py",
+        "src/marshmallow/validate.py"
+      ],
+      "query": "",
+      "seeds": [
+        [
+          "src/marshmallow/fields.py",
+          343,
+          "Field.deserialize",
+          369
+        ],
+        [
+          "src/marshmallow/fields.py",
+          266,
+          "Field._validate",
+          270
+        ],
+        [
+          "src/marshmallow/validate.py",
+          73,
+          "And.__call__",
+          90
+        ],
+        [
+          "src/marshmallow/fields.py",
+          272,
+          "Field._validate_all",
+          274
+        ],
+        [
+          "src/marshmallow/validate.py",
+          66,
+          "And.__init__",
+          68
+        ],
+        [
+          "src/marshmallow/fields.py",
+          1287,
+          "DateTime._deserialize",
+          1292
+        ],
+        [
+          "src/marshmallow/utils.py",
+          194,
+          "from_timestamp",
+          202
+        ],
+        [
+          "src/marshmallow/fields.py",
+          307,
+          "Field._validate_missing",
+          313
+        ]
+      ],
+      "round": 0
+    }
+  ],
+  "status": "submitted",
+  "starter_seconds": 1.6242921000084607,
+  "starter_sha256": "d8d4aff4bf2ee1952b168e183332cff7d65e33d8f68502293b5e35d39a0c1e5b",
+  "final_seconds": 26.08574990001216,
+  "transport": {
+    "id": "r2-timestamp-1-test",
+    "client": {
+      "version": "codex-cli 0.169.1",
+      "sha256": "f76f94d08b0793bfa129ae62c09341ee32ae96d57e69968ae6b8d7c71a20d8c4"
+    },
+    "utc": "2026-11-26T17:47:06.464457+00:00",
+    "status": "completed",
+    "thread": "01a218f7-deec-71d1-8978-c28f06186c3b",
+    "route": {
+      "provider": "openai",
+      "model": "gpt-5.6-luna",
+      "sign_in": "chatgpt",
+      "prior_turns": 0,
+      "active_mcp": 0,
+      "project_instructions": 0,
+      "common_instruction_sha256": "263fbf5f86b6338244e956ebe986e34e3aecafb5c061fe95d140a677b8d60714"
+    },
+    "setup_seconds": 1.0218719999975292,
+    "seconds": 24.25952179999149
+  },
+  "freeze": "765ebf03831357f631b98f6931b835d4adb9cf8f"
+}

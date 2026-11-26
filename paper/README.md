@@ -4,7 +4,7 @@ Working title: **Repeated Context Compression with Delayed Task Dependencies**. 
 
 ## Documents to edit
 
-The November 26 [decision summary](findings-draft.md#what-is-worth-doing-for-coding-agents) brings the engineering results, grading caveat and finite proof onto one page. The [four-project file-opening replay](../experiments/dependency_memory/results/review_paths_2026-11-26/REPORT.md) explains where a better selector could have changed the result.
+The November 26 [decision summary](findings-draft.md#what-is-worth-doing-for-coding-agents) brings the engineering results, grading caveat and finite proof together. The [fresh-editor brief](../output/pdf/review-search-2026-11-26.pdf) covers patch quality, rework, time and a shared function where normalization made the requested distinction impossible. The [four-project replay](../experiments/dependency_memory/results/review_paths_2026-11-26/REPORT.md) measures the earlier file-ranking ceiling.
 
 - [Manuscript](manuscript.md): the main paper entry point, including the finite example, locally audited scaling result, scripted recovery comparison, completed Luna studies, and limitations.
 - [Living findings draft](findings-draft.md): a short account of what we know, what the new results change, and the next milestone. Update it together with the claim register as evidence changes.

@@ -10,17 +10,19 @@ production or native-compaction gains. Missing answers remain missing.
 
 ## review-search
 
-**Does starting from a review or failing test improve repository search?** — 2026-11-26 · prepared
+**Does starting from a review or failing test improve repository search?** — 2026-11-26 · completed
 
-Four historical PRs, three search policies and two fresh editor blocks per PR. Includes timed ordinary search, reviewed-function and failing-example navigation.
+On three reviews with complete comparisons, ordinary and reviewed-function search passed four of six final patches and failing-example search passed three. Guided search surfaced an outside test without improving the wider grade. A second timestamp format exposed a repair site that had lost the required type distinction.
 
-**Limits:** Case selection enriches historical outside-file changes. Public examples and withheld checks are authored. No editor results at launch.
+**Limits:** Four purposively selected reviews. Two ordinary sessions on the same fourth review were unavailable. The original launch produced zero patches and is costed separately. No demonstrated general quality or time advantage.
 
-Read first: [experiments/dependency_memory/review_search/PROTOCOL.md](../dependency_memory/review_search/PROTOCOL.md).
+Claims: [C125, C126, C127](../../paper/claims.csv).
+
+Read first: [experiments/dependency_memory/results/review_search_2026-11-26/REPORT.md](../dependency_memory/results/review_search_2026-11-26/REPORT.md).
 
 Implementation: [experiments/dependency_memory/review_search](../dependency_memory/review_search).
 
-Protocol: [experiments/dependency_memory/review_search/PROTOCOL.md](../dependency_memory/review_search/PROTOCOL.md); [experiments/dependency_memory/review_search/LAUNCH.md](../dependency_memory/review_search/LAUNCH.md).
+Protocol: [experiments/dependency_memory/review_search/PROTOCOL.md](../dependency_memory/review_search/PROTOCOL.md); [experiments/dependency_memory/review_search/LAUNCH.md](../dependency_memory/review_search/LAUNCH.md); [experiments/dependency_memory/review_search/RESTART.md](../dependency_memory/review_search/RESTART.md); [experiments/dependency_memory/review_search/NECESSITY.md](../dependency_memory/review_search/NECESSITY.md).
 
 Saved results: [experiments/dependency_memory/results/review_search_2026-11-26](../dependency_memory/results/review_search_2026-11-26).
 
