@@ -1,0 +1,63 @@
+{
+  "id": "longest_common_subsequence-2",
+  "status": "answered",
+  "client": {
+    "version": "codex-cli 0.169.1",
+    "sha256": "f76f94d08b0793bfa129ae62c09341ee32ae96d57e69968ae6b8d7c71a20d8c4"
+  },
+  "effort": "low",
+  "utc": "2026-11-26T20:15:11.693569+00:00",
+  "usage": {
+    "inputTokens": 2853,
+    "cachedInputTokens": 0,
+    "outputTokens": 237,
+    "reasoningOutputTokens": 49,
+    "totalTokens": 3090
+  },
+  "prompt_sha256": "8f7f3a30b35a1bcb03b60528091b9dc1bae181311c4855998a67a3d061fe8f30",
+  "frozen_at": "44f9a8ca7cf44ba9baa31b8684d6bc9e36e0cbc1",
+  "thread": "01a2197f-7a28-7b71-be8d-5821279750bd",
+  "model": {
+    "provider": "openai",
+    "model": "gpt-5.6-luna",
+    "sign_in": "chatgpt",
+    "prior_turns": 0,
+    "active_mcp": 0,
+    "project_instructions": 0,
+    "common_instruction_sha256": "263fbf5f86b6338244e956ebe986e34e3aecafb5c061fe95d140a677b8d60714"
+  },
+  "setup_seconds": 3.0040742000128375,
+  "turn": "01a2197f-7b0d-7891-a6e6-ecc885b1c2de",
+  "usage_reported": {
+    "inputTokens": 2853,
+    "cachedInputTokens": 0,
+    "outputTokens": 237,
+    "reasoningOutputTokens": 49,
+    "totalTokens": 3090
+  },
+  "final_text": "{\"answer\":\"def longest_common_subsequence(a, b):\\n    if not a or not b:\\n        return ''\\n\\n    rows = len(a) + 1\\n    cols = len(b) + 1\\n    dp = [[\\\"\\\"] * cols for _ in range(rows)]\\n\\n    for i in range(1, rows):\\n        for j in range(1, cols):\\n            if a[i - 1] == b[j - 1]:\\n                dp[i][j] = dp[i - 1][j - 1] + a[i - 1]\\n            else:\\n                dp[i][j] = max(dp[i - 1][j], dp[i][j - 1], key=len)\\n\\n    return dp[-1][-1]\\n\"}",
+  "answer": "def longest_common_subsequence(a, b):\n    if not a or not b:\n        return ''\n\n    rows = len(a) + 1\n    cols = len(b) + 1\n    dp = [[\"\"] * cols for _ in range(rows)]\n\n    for i in range(1, rows):\n        for j in range(1, cols):\n            if a[i - 1] == b[j - 1]:\n                dp[i][j] = dp[i - 1][j - 1] + a[i - 1]\n            else:\n                dp[i][j] = max(dp[i - 1][j], dp[i][j - 1], key=len)\n\n    return dp[-1][-1]\n",
+  "completed": true,
+  "events": {
+    "remoteControl/status/changed": 1,
+    "account/updated": 1,
+    "thread/started": 1,
+    "warning": 1,
+    "thread/settings/updated": 1,
+    "thread/status/changed": 2,
+    "turn/started": 1,
+    "item/started": 3,
+    "item/completed": 3,
+    "item/agentMessage/delta": 176,
+    "turn/moderationMetadata": 1,
+    "thread/tokenUsage/updated": 1,
+    "account/rateLimits/updated": 1,
+    "turn/completed": 1
+  },
+  "message_phases": {
+    "final_answer": 1
+  },
+  "seconds": 6.480620000002091,
+  "wall_seconds": 9.594350500003202,
+  "finished_utc": "2026-11-26T20:15:21.287919+00:00"
+}

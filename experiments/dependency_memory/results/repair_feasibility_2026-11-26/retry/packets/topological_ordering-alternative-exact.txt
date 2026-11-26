@@ -1,0 +1,16 @@
+A test rejected the current Python module. Resolve the reported behavior while preserving the public interface. Return the complete replacement module in the JSON answer string.
+Contract: Given a list of nodes of an acyclic directed graph, return a list containing each original node once with every node before its outgoing neighbors. Nodes have value, incoming_nodes and outgoing_nodes attributes. Multiple legal orders are allowed.
+Current module:
+def topological_ordering(nodes):
+    nodes = list(reversed(nodes))
+    ordered_nodes = [node for node in nodes if not node.incoming_nodes]
+
+    for node in ordered_nodes:
+        for nextnode in node.outgoing_nodes:
+            if set(ordered_nodes).issuperset(nextnode.incoming_nodes) and nextnode not in ordered_nodes:
+                ordered_nodes.append(nextnode)
+
+    return ordered_nodes
+
+Public observations (graph vertices are shown by value):
+{"args": [{"vertices": [5, 7, 3, 11, 8, 2, 9, 10], "edges": [[5, 11], [7, 11], [7, 8], [3, 8], [3, 10], [11, 2], [11, 9], [11, 10], [8, 9]]}], "observed": [3, 7, 5, 8, 11, 9, 2, 10], "passed": false, "expected": [5, 7, 3, 11, 8, 10, 2, 9]}
