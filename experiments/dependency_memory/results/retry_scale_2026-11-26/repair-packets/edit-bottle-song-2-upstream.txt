@@ -1,0 +1,148 @@
+Implement the exercise in Python. Preserve the public names and interfaces in the starter. Return a complete Python module in the JSON answer string without Markdown fences.
+
+Exercise instructions
+# Instructions
+
+Recite the lyrics to that popular children's repetitive song: Ten Green Bottles.
+
+Note that not all verses are identical.
+
+```text
+Ten green bottles hanging on the wall,
+Ten green bottles hanging on the wall,
+And if one green bottle should accidentally fall,
+There'll be nine green bottles hanging on the wall.
+
+Nine green bottles hanging on the wall,
+Nine green bottles hanging on the wall,
+And if one green bottle should accidentally fall,
+There'll be eight green bottles hanging on the wall.
+
+Eight green bottles hanging on the wall,
+Eight green bottles hanging on the wall,
+And if one green bottle should accidentally fall,
+There'll be seven green bottles hanging on the wall.
+
+Seven green bottles hanging on the wall,
+Seven green bottles hanging on the wall,
+And if one green bottle should accidentally fall,
+There'll be six green bottles hanging on the wall.
+
+Six green bottles hanging on the wall,
+Six green bottles hanging on the wall,
+And if one green bottle should accidentally fall,
+There'll be five green bottles hanging on the wall.
+
+Five green bottles hanging on the wall,
+Five green bottles hanging on the wall,
+And if one green bottle should accidentally fall,
+There'll be four green bottles hanging on the wall.
+
+Four green bottles hanging on the wall,
+Four green bottles hanging on the wall,
+And if one green bottle should accidentally fall,
+There'll be three green bottles hanging on the wall.
+
+Three green bottles hanging on the wall,
+Three green bottles hanging on the wall,
+And if one green bottle should accidentally fall,
+There'll be two green bottles hanging on the wall.
+
+Two green bottles hanging on the wall,
+Two green bottles hanging on the wall,
+And if one green bottle should accidentally fall,
+There'll be one green bottle hanging on the wall.
+
+One green bottle hanging on the wall,
+One green bottle hanging on the wall,
+And if one green bottle should accidentally fall,
+There'll be no green bottles hanging on the wall.
+```
+
+
+Starter module
+def recite(start, take=1):
+    pass
+
+
+Public examples from the upstream test suite
+def test_last_generic_verse(self):
+        expected = [
+            "Three green bottles hanging on the wall,",
+            "Three green bottles hanging on the wall,",
+            "And if one green bottle should accidentally fall,",
+            "There'll be two green bottles hanging on the wall.",
+        ]
+        self.assertEqual(recite(start=3), expected)
+
+def test_first_two_verses(self):
+        expected = [
+            "Ten green bottles hanging on the wall,",
+            "Ten green bottles hanging on the wall,",
+            "And if one green bottle should accidentally fall,",
+            "There'll be nine green bottles hanging on the wall.",
+            "",
+            "Nine green bottles hanging on the wall,",
+            "Nine green bottles hanging on the wall,",
+            "And if one green bottle should accidentally fall,",
+            "There'll be eight green bottles hanging on the wall.",
+        ]
+        self.assertEqual(recite(start=10, take=2), expected)
+
+def test_last_three_verses(self):
+        expected = [
+            "Three green bottles hanging on the wall,",
+            "Three green bottles hanging on the wall,",
+            "And if one green bottle should accidentally fall,",
+            "There'll be two green bottles hanging on the wall.",
+            "",
+            "Two green bottles hanging on the wall,",
+            "Two green bottles hanging on the wall,",
+            "And if one green bottle should accidentally fall,",
+            "There'll be one green bottle hanging on the wall.",
+            "",
+            "One green bottle hanging on the wall,",
+            "One green bottle hanging on the wall,",
+            "And if one green bottle should accidentally fall,",
+            "There'll be no green bottles hanging on the wall.",
+        ]
+        self.assertEqual(recite(start=3, take=3), expected)
+
+The previous submission follows.
+def recite(start, take=1):
+    numbers = {
+        0: "no",
+        1: "one",
+        2: "two",
+        3: "three",
+        4: "four",
+        5: "five",
+        6: "six",
+        7: "seven",
+        8: "eight",
+        9: "nine",
+        10: "Ten",
+    }
+
+    verses = []
+    for count in range(start, start - take, -1):
+        current = numbers[count]
+        remaining = numbers[count - 1]
+        verses.extend([
+            f"{current} green bottles hanging on the wall,",
+            f"{current} green bottles hanging on the wall,",
+            "And if one green bottle should accidentally fall,",
+            f"There'll be {remaining} green bottles hanging on the wall.",
+        ])
+        if count > start - take + 1:
+            verses.append("")
+    return verses
+
+The public test suite rejected the module.
+BottleSongTest.test_last_generic_verse
+?   ^     'And if one green bottle should accidentally fall,',    "There'll be two green bottles hanging on the wall."]
+BottleSongTest.test_first_two_verses
+?   ^     'And if one green bottle should accidentally fall,',    "There'll be eight green bottles hanging on the wall."]
+BottleSongTest.test_last_three_verses
+'three green bottles hanging on the wall,' 'Three green bottles hanging on the wall,'  Diff is 1105 characters long. Set self.maxDiff to None to see it.
+Repair the submission as needed. Follow the task statement. Return the complete module.

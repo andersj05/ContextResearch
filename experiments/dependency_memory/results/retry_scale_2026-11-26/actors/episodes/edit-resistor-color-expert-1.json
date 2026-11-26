@@ -1,0 +1,63 @@
+{
+  "id": "edit-resistor-color-expert-1",
+  "status": "answered",
+  "client": {
+    "version": "codex-cli 0.169.1",
+    "sha256": "f76f94d08b0793bfa129ae62c09341ee32ae96d57e69968ae6b8d7c71a20d8c4"
+  },
+  "effort": "low",
+  "utc": "2026-11-26T21:09:35.128116+00:00",
+  "usage": {
+    "inputTokens": 3658,
+    "cachedInputTokens": 2048,
+    "outputTokens": 997,
+    "reasoningOutputTokens": 428,
+    "totalTokens": 4655
+  },
+  "prompt_sha256": "cd7d6ac23b43f38d8079207d4383b3c757759a3b8409e9eb007f0112807885a1",
+  "frozen_at": "4df7ed22bb9992b5236e7fe1a4298a7de6e9f823",
+  "thread": "01a219b1-446a-75f3-9d53-b0b19eb39b6f",
+  "model": {
+    "provider": "openai",
+    "model": "gpt-5.6-luna",
+    "sign_in": "chatgpt",
+    "prior_turns": 0,
+    "active_mcp": 0,
+    "project_instructions": 0,
+    "common_instruction_sha256": "263fbf5f86b6338244e956ebe986e34e3aecafb5c061fe95d140a677b8d60714"
+  },
+  "setup_seconds": 2.516487499990035,
+  "turn": "01a219b1-44ef-78e3-a967-7d8230ce6882",
+  "usage_reported": {
+    "inputTokens": 3658,
+    "cachedInputTokens": 2048,
+    "outputTokens": 997,
+    "reasoningOutputTokens": 428,
+    "totalTokens": 4655
+  },
+  "final_text": "{\"answer\":\"DIGITS = {\\n    \\\"black\\\": 0,\\n    \\\"brown\\\": 1,\\n    \\\"red\\\": 2,\\n    \\\"orange\\\": 3,\\n    \\\"yellow\\\": 4,\\n    \\\"green\\\": 5,\\n    \\\"blue\\\": 6,\\n    \\\"violet\\\": 7,\\n    \\\"grey\\\": 8,\\n    \\\"white\\\": 9,\\n}\\n\\nTOLERANCES = {\\n    \\\"grey\\\": \\\"0.05\\\",\\n    \\\"violet\\\": \\\"0.1\\\",\\n    \\\"blue\\\": \\\"0.25\\\",\\n    \\\"green\\\": \\\"0.5\\\",\\n    \\\"brown\\\": \\\"1\\\",\\n    \\\"red\\\": \\\"2\\\",\\n    \\\"gold\\\": \\\"5\\\",\\n    \\\"silver\\\": \\\"10\\\",\\n}\\n\\n\\ndef _format_value(value):\\n    if value >= 1_000_000:\\n        return _format_scaled(value, 1_000_000, \\\"megaohms\\\")\\n    if value >= 1_000:\\n        return _format_scaled(value, 1_000, \\\"kiloohms\\\")\\n    return f\\\"{value} ohms\\\"\\n\\n\\ndef _format_scaled(value, divisor, unit):\\n    whole, remainder = divmod(value, divisor)\\n    if remainder == 0:\\n        number = str(whole)\\n    else:\\n        number = f\\\"{whole + remainder / divisor:.3f}\\\".rstrip(\\\"0\\\").rstrip(\\\".\\\")\\n    return f\\\"{number} {unit}\\\"\\n\\n\\ndef resistor_label(colors):\\n    if len(colors) == 1:\\n        return \\\"0 ohms\\\"\\n\\n    if len(colors) == 4:\\n        significant = DIGITS[colors[0]] * 10 + DIGITS[colors[1]]\\n        multiplier = DIGITS[colors[2]]\\n        tolerance = colors[3]\\n    elif len(colors) == 5:\\n        significant = (\\n            DIGITS[colors[0]] * 100\\n            + DIGITS[colors[1]] * 10\\n            + DIGITS[colors[2]]\\n        )\\n        multiplier = DIGITS[colors[3]]\\n        tolerance = colors[4]\\n    else:\\n        raise ValueError(\\\"A resistor must have one, four, or five bands\\\")\\n\\n    value = significant * (10 ** multiplier)\\n    return f\\\"{_format_value(value)} ±{TOLERANCES[tolerance]}%\\\"\\n\"}",
+  "answer": "DIGITS = {\n    \"black\": 0,\n    \"brown\": 1,\n    \"red\": 2,\n    \"orange\": 3,\n    \"yellow\": 4,\n    \"green\": 5,\n    \"blue\": 6,\n    \"violet\": 7,\n    \"grey\": 8,\n    \"white\": 9,\n}\n\nTOLERANCES = {\n    \"grey\": \"0.05\",\n    \"violet\": \"0.1\",\n    \"blue\": \"0.25\",\n    \"green\": \"0.5\",\n    \"brown\": \"1\",\n    \"red\": \"2\",\n    \"gold\": \"5\",\n    \"silver\": \"10\",\n}\n\n\ndef _format_value(value):\n    if value >= 1_000_000:\n        return _format_scaled(value, 1_000_000, \"megaohms\")\n    if value >= 1_000:\n        return _format_scaled(value, 1_000, \"kiloohms\")\n    return f\"{value} ohms\"\n\n\ndef _format_scaled(value, divisor, unit):\n    whole, remainder = divmod(value, divisor)\n    if remainder == 0:\n        number = str(whole)\n    else:\n        number = f\"{whole + remainder / divisor:.3f}\".rstrip(\"0\").rstrip(\".\")\n    return f\"{number} {unit}\"\n\n\ndef resistor_label(colors):\n    if len(colors) == 1:\n        return \"0 ohms\"\n\n    if len(colors) == 4:\n        significant = DIGITS[colors[0]] * 10 + DIGITS[colors[1]]\n        multiplier = DIGITS[colors[2]]\n        tolerance = colors[3]\n    elif len(colors) == 5:\n        significant = (\n            DIGITS[colors[0]] * 100\n            + DIGITS[colors[1]] * 10\n            + DIGITS[colors[2]]\n        )\n        multiplier = DIGITS[colors[3]]\n        tolerance = colors[4]\n    else:\n        raise ValueError(\"A resistor must have one, four, or five bands\")\n\n    value = significant * (10 ** multiplier)\n    return f\"{_format_value(value)} ±{TOLERANCES[tolerance]}%\"\n",
+  "completed": true,
+  "events": {
+    "remoteControl/status/changed": 1,
+    "account/updated": 1,
+    "warning": 1,
+    "thread/started": 1,
+    "thread/settings/updated": 1,
+    "thread/status/changed": 2,
+    "turn/started": 1,
+    "item/started": 3,
+    "item/completed": 3,
+    "item/agentMessage/delta": 557,
+    "turn/moderationMetadata": 1,
+    "thread/tokenUsage/updated": 1,
+    "account/rateLimits/updated": 1,
+    "turn/completed": 1
+  },
+  "message_phases": {
+    "final_answer": 1
+  },
+  "seconds": 19.61890649999259,
+  "wall_seconds": 22.19089569999778,
+  "finished_utc": "2026-11-26T21:09:57.319012+00:00"
+}

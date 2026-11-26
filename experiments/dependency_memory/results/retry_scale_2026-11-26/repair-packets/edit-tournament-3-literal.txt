@@ -1,0 +1,162 @@
+Implement the exercise in Python. Preserve the public names and interfaces in the starter. Return a complete Python module in the JSON answer string without Markdown fences.
+
+Exercise instructions
+# Instructions
+
+Tally the results of a small football competition.
+
+Based on an input file containing which team played against which and what the outcome was, create a file with a table like this:
+
+```text
+Team                           | MP |  W |  D |  L |  P
+Devastating Donkeys            |  3 |  2 |  1 |  0 |  7
+Allegoric Alaskans             |  3 |  2 |  0 |  1 |  6
+Blithering Badgers             |  3 |  1 |  0 |  2 |  3
+Courageous Californians        |  3 |  0 |  1 |  2 |  1
+```
+
+What do those abbreviations mean?
+
+- MP: Matches Played
+- W: Matches Won
+- D: Matches Drawn (Tied)
+- L: Matches Lost
+- P: Points
+
+A win earns a team 3 points.
+A draw earns 1.
+A loss earns 0.
+
+The outcome is ordered by points, descending.
+In case of a tie, teams are ordered alphabetically.
+
+## Input
+
+Your tallying program will receive input that looks like:
+
+```text
+Allegoric Alaskans;Blithering Badgers;win
+Devastating Donkeys;Courageous Californians;draw
+Devastating Donkeys;Allegoric Alaskans;win
+Courageous Californians;Blithering Badgers;loss
+Blithering Badgers;Devastating Donkeys;loss
+Allegoric Alaskans;Courageous Californians;win
+```
+
+The result of the match refers to the first team listed.
+So this line:
+
+```text
+Allegoric Alaskans;Blithering Badgers;win
+```
+
+means that the Allegoric Alaskans beat the Blithering Badgers.
+
+This line:
+
+```text
+Courageous Californians;Blithering Badgers;loss
+```
+
+means that the Blithering Badgers beat the Courageous Californians.
+
+And this line:
+
+```text
+Devastating Donkeys;Courageous Californians;draw
+```
+
+means that the Devastating Donkeys and Courageous Californians tied.
+
+
+Starter module
+def tally(rows):
+    pass
+
+
+Public examples from the upstream test suite
+def test_a_win_can_also_be_expressed_as_a_loss(self):
+        results = ["Blithering Badgers;Allegoric Alaskans;loss"]
+        table = [
+            "Team                           | MP |  W |  D |  L |  P",
+            "Allegoric Alaskans             |  1 |  1 |  0 |  0 |  3",
+            "Blithering Badgers             |  1 |  0 |  0 |  1 |  0",
+        ]
+        self.assertEqual(tally(results), table)
+
+def test_a_different_team_can_win(self):
+        results = ["Blithering Badgers;Allegoric Alaskans;win"]
+        table = [
+            "Team                           | MP |  W |  D |  L |  P",
+            "Blithering Badgers             |  1 |  1 |  0 |  0 |  3",
+            "Allegoric Alaskans             |  1 |  0 |  0 |  1 |  0",
+        ]
+        self.assertEqual(tally(results), table)
+
+def test_ties_broken_alphabetically(self):
+        results = [
+            "Courageous Californians;Devastating Donkeys;win",
+            "Allegoric Alaskans;Blithering Badgers;win",
+            "Devastating Donkeys;Allegoric Alaskans;loss",
+            "Courageous Californians;Blithering Badgers;win",
+            "Blithering Badgers;Devastating Donkeys;draw",
+            "Allegoric Alaskans;Courageous Californians;draw",
+        ]
+        table = [
+            "Team                           | MP |  W |  D |  L |  P",
+            "Allegoric Alaskans             |  3 |  2 |  1 |  0 |  7",
+            "Courageous Californians        |  3 |  2 |  1 |  0 |  7",
+            "Blithering Badgers             |  3 |  0 |  1 |  2 |  1",
+            "Devastating Donkeys            |  3 |  0 |  1 |  2 |  1",
+        ]
+        self.assertEqual(tally(results), table)
+
+The previous submission follows.
+def tally(rows):
+    teams = {}
+
+    def ensure(team):
+        if team not in teams:
+            teams[team] = {"mp": 0, "w": 0, "d": 0, "l": 0, "p": 0}
+
+    for row in rows:
+        team1, team2, result = row.split(";")
+        ensure(team1)
+        ensure(team2)
+
+        teams[team1]["mp"] += 1
+        teams[team2]["mp"] += 1
+
+        if result == "draw":
+            teams[team1]["d"] += 1
+            teams[team2]["d"] += 1
+            teams[team1]["p"] += 1
+            teams[team2]["p"] += 1
+        elif result == "win":
+            teams[team1]["w"] += 1
+            teams[team2]["l"] += 1
+            teams[team1]["p"] += 3
+        elif result == "loss":
+            teams[team1]["l"] += 1
+            teams[team2]["w"] += 1
+            teams[team2]["p"] += 3
+
+    ordered = sorted(teams.items(), key=lambda item: (-item[1]["p"], item[0]))
+    table = ["Team                           | MP |  W |  D |  L |  P"]
+
+    for name, stats in ordered:
+        table.append(
+            f"{name:<30}| {stats['mp']:2} | {stats['w']:2} | "
+            f"{stats['d']:2} | {stats['l']:2} | {stats['p']:2}"
+        )
+
+    return table
+
+The public test suite rejected the module.
+TournamentTest.test_a_different_team_can_win
+-  'Allegoric Alaskans            |  1 |  0 |  0 |  1 |  0'] +  'Allegoric Alaskans             |  1 |  0 |  0 |  1 |  0'] ?                                 + 
+TournamentTest.test_a_win_can_also_be_expressed_as_a_loss
+-  'Blithering Badgers            |  1 |  0 |  0 |  1 |  0'] +  'Blithering Badgers             |  1 |  0 |  0 |  1 |  0'] ?                                 + 
+TournamentTest.test_ties_broken_alphabetically
+'Allegoric Alaskans            |  3 |  2 |  1 |  0 |  7' 'Allegoric Alaskans             |  3 |  2 |  1 |  0 |  7'  Diff is 702 characters long. Set self.maxDiff to None to see it.
+Repair the submission as needed. Follow the task statement. Return the complete module.

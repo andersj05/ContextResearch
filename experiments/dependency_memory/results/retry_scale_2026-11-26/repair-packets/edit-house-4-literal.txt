@@ -1,0 +1,199 @@
+Implement the exercise in Python. Preserve the public names and interfaces in the starter. Return a complete Python module in the JSON answer string without Markdown fences.
+
+Exercise instructions
+# Instructions
+
+Recite the nursery rhyme 'This is the House that Jack Built'.
+
+> [The] process of placing a phrase of clause within another phrase of clause is called embedding.
+> It is through the processes of recursion and embedding that we are able to take a finite number of forms (words and phrases) and construct an infinite number of expressions.
+> Furthermore, embedding also allows us to construct an infinitely long structure, in theory anyway.
+
+- [papyr.com][papyr]
+
+The nursery rhyme reads as follows:
+
+```text
+This is the house that Jack built.
+
+This is the malt
+that lay in the house that Jack built.
+
+This is the rat
+that ate the malt
+that lay in the house that Jack built.
+
+This is the cat
+that killed the rat
+that ate the malt
+that lay in the house that Jack built.
+
+This is the dog
+that worried the cat
+that killed the rat
+that ate the malt
+that lay in the house that Jack built.
+
+This is the cow with the crumpled horn
+that tossed the dog
+that worried the cat
+that killed the rat
+that ate the malt
+that lay in the house that Jack built.
+
+This is the maiden all forlorn
+that milked the cow with the crumpled horn
+that tossed the dog
+that worried the cat
+that killed the rat
+that ate the malt
+that lay in the house that Jack built.
+
+This is the man all tattered and torn
+that kissed the maiden all forlorn
+that milked the cow with the crumpled horn
+that tossed the dog
+that worried the cat
+that killed the rat
+that ate the malt
+that lay in the house that Jack built.
+
+This is the priest all shaven and shorn
+that married the man all tattered and torn
+that kissed the maiden all forlorn
+that milked the cow with the crumpled horn
+that tossed the dog
+that worried the cat
+that killed the rat
+that ate the malt
+that lay in the house that Jack built.
+
+This is the rooster that crowed in the morn
+that woke the priest all shaven and shorn
+that married the man all tattered and torn
+that kissed the maiden all forlorn
+that milked the cow with the crumpled horn
+that tossed the dog
+that worried the cat
+that killed the rat
+that ate the malt
+that lay in the house that Jack built.
+
+This is the farmer sowing his corn
+that kept the rooster that crowed in the morn
+that woke the priest all shaven and shorn
+that married the man all tattered and torn
+that kissed the maiden all forlorn
+that milked the cow with the crumpled horn
+that tossed the dog
+that worried the cat
+that killed the rat
+that ate the malt
+that lay in the house that Jack built.
+
+This is the horse and the hound and the horn
+that belonged to the farmer sowing his corn
+that kept the rooster that crowed in the morn
+that woke the priest all shaven and shorn
+that married the man all tattered and torn
+that kissed the maiden all forlorn
+that milked the cow with the crumpled horn
+that tossed the dog
+that worried the cat
+that killed the rat
+that ate the malt
+that lay in the house that Jack built.
+```
+
+[papyr]: https://papyr.com/hypertextbooks/grammar/ph_noun.htm
+
+
+Starter module
+def recite(start_verse, end_verse):
+    pass
+
+
+Public examples from the upstream test suite
+def test_verse_two_the_malt_that_lay(self):
+        self.assertEqual(
+            recite(2, 2), ["This is the malt that lay in the house that Jack built."]
+        )
+
+def test_verse_11_the_farmer_sowing_his_corn(self):
+        self.assertEqual(
+            recite(11, 11),
+            [
+                "This is the farmer sowing his corn that kept the rooster that crowed in the morn that woke the priest all shaven and shorn that married the man all tattered and torn that kissed the maiden all forlorn that milked the cow with the crumpled horn that tossed the dog that worried the cat that killed the rat that ate the malt that lay in the house that Jack built."
+            ],
+        )
+
+def test_full_rhyme(self):
+        self.assertEqual(
+            recite(1, 12),
+            [
+                "This is the house that Jack built.",
+                "This is the malt that lay in the house that Jack built.",
+                "This is the rat that ate the malt that lay in the house that Jack built.",
+                "This is the cat that killed the rat that ate the malt that lay in the house that Jack built.",
+                "This is the dog that worried the cat that killed the rat that ate the malt that lay in the house that Jack built.",
+                "This is the cow with the crumpled horn that tossed the dog that worried the cat that killed the rat that ate the malt that lay in the house that Jack built.",
+                "This is the maiden all forlorn that milked the cow with the crumpled horn that tossed the dog that worried the cat that killed the rat that ate the malt that lay in the house that Jack built.",
+                "This is the man all tattered and torn that kissed the maiden all forlorn that milked the cow with the crumpled horn that tossed the dog that worried the cat that killed the rat that ate the malt that lay in the house that Jack built.",
+                "This is the priest all shaven and shorn that married the man all tattered and torn that kissed the maiden all forlorn that milked the cow with the crumpled horn that tossed the dog that worried the cat that killed the rat that ate the malt that lay in the house that Jack built.",
+                "This is the rooster that crowed in the morn that woke the priest all shaven and shorn that married the man all tattered and torn that kissed the maiden all forlorn that milked the cow with the crumpled horn that tossed the dog that worried the cat that killed the rat that ate the malt that lay in the house that Jack built.",
+                "This is the farmer sowing his corn that kept the rooster that crowed in the morn that woke the priest all shaven and shorn that married the man all tattered and torn that kissed the maiden all forlorn that milked the cow with the crumpled horn that tossed the dog that worried the cat that killed the rat that ate the malt that lay in the house that Jack built.",
+                "This is the horse and the hound and the horn that belonged to the farmer sowing his corn that kept the rooster that crowed in the morn that woke the priest all shaven and shorn that married the man all tattered and torn that kissed the maiden all forlorn that milked the cow with the crumpled horn that tossed the dog that worried the cat that killed the rat that ate the malt that lay in the house that Jack built.",
+            ],
+        )
+
+The previous submission follows.
+def recite(start_verse, end_verse):
+    subjects = [
+        "the house that Jack built",
+        "the malt",
+        "the rat",
+        "the cat",
+        "the dog",
+        "the cow with the crumpled horn",
+        "the maiden all forlorn",
+        "the man all tattered and torn",
+        "the priest all shaven and shorn",
+        "the rooster",
+        "the farmer sowing his corn",
+        "the horse and the hound and the horn",
+    ]
+    actions = [
+        None,
+        "lay in",
+        "ate",
+        "killed",
+        "worried",
+        "tossed",
+        "milked",
+        "kissed",
+        "married",
+        "woke",
+        "kept",
+        "belonged to",
+    ]
+
+    verses = []
+    for verse in range(start_verse, end_verse + 1):
+        if verse == 1:
+            verses.append("This is the house that Jack built.")
+            continue
+
+        line = "This is " + subjects[verse - 1]
+        for number in range(verse - 1, 0, -1):
+            line += " that " + actions[number] + " " + subjects[number - 1]
+        line += "."
+        verses.append(line)
+
+    return verses
+
+The public test suite rejected the module.
+HouseTest.test_full_rhyme
+'This[16 chars]that woke the priest all shaven and shorn that[230 chars]ilt.' 'This[16 chars]that crowed in the morn that woke the priest a[254 chars]ilt.'  Diff is 3688 characters long. Set self.maxDiff to None to see it.
+HouseTest.test_verse_11_the_farmer_sowing_his_corn
+'This[53 chars]that woke the priest all shaven and shorn that[230 chars]ilt.' 'This[53 chars]that crowed in the morn that woke the priest a[254 chars]ilt.'  Diff is 935 characters long. Set self.maxDiff to None to see it.
+Repair the submission as needed. Follow the task statement. Return the complete module.

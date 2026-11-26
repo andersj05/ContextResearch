@@ -82,6 +82,7 @@ def contract(r):
         assert all(t[1]==value[(i+1)%len(value)][0] for i,t in enumerate(value))
         return 'permitted', 'Uses each supplied stone once and closes every adjacent pair, including the join to the first.'
     if name=='pythagorean-triplet':
+        assert type(value) is list and all(type(p) is list and all(type(a) is int for a in p) for p in value)
         n, = args
         triples=set()
         for a in range(1, n//3+1):
@@ -142,11 +143,21 @@ def main():
     for r in rows:
         stats[r['op']][r['verdict']]+=1
     by_pair=defaultdict(set)
+    repeated=defaultdict(list)
     for r in rows:
         by_pair[r['slug'],r['call'],r['output']].add(r['verdict'])
+        if r['verdict'] in ('pass','fail','error'):
+            repeated[r['slug'],r['call'],r['output']].append((r['method'],r['op'],r['verdict']=='pass'))
     accepted=audit(rows)
     save(OUT/'contract-audit.json',accepted)
-    result=dict(operations=len(rows),by_operation=dict(stats),distinct_pairs=len(by_pair),
+    conflicts=[]
+    for (slug,call,out),labels in repeated.items():
+        passes=sum(v[2] for v in labels)
+        if 0<passes<len(labels):
+            conflicts.append(dict(slug=slug,call=call,output=out,labels=labels,
+                                  minimum_disagreements=min(passes,len(labels)-passes)))
+    result=dict(operations=len(rows),by_operation=dict(stats),distinct_pairs=len(by_pair),conflicts=conflicts,
+        minimum_output_only_disagreements=sum(z['minimum_disagreements'] for z in conflicts),
         mixed_pass_fail=sum('pass' in s and bool({'error','fail'}&s) for s in by_pair.values()),
         independent_contracts=dict(Counter(a['verdict'] for a in accepted)),
         heldout_methods=evaluate(rows,'method'),heldout_calls=evaluate(rows,'call'))
