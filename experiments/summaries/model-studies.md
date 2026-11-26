@@ -8,6 +8,24 @@ contracts remain authoritative. Summaries describe the dated study scope.
 Reported costs and counts are study-specific. These studies do not establish
 production or native-compaction gains. Missing answers remain missing.
 
+## retry-scale
+
+**Which failed checks should send an agent back to the code?** — 2026-11-26 · completed
+
+169 fresh science turns, full-track checker interventions and cross-cohort review replay measure when a remembered failure detects a bug, improves a patch or spends a redundant turn.
+
+**Limits:** Selected recurring tasks and one fresh model alias. Real review replay narrowed to five distinct unseen methods. CI, command and native editor denominators differ.
+
+Claims: [C132, C133, C134, C135, C136, C137](../../paper/claims.csv).
+
+Read first: [experiments/dependency_memory/results/retry_scale_2026-11-26/REPORT.md](../dependency_memory/results/retry_scale_2026-11-26/REPORT.md); [output/pdf/agent-check-selection-2026-11-26.pdf](../../output/pdf/agent-check-selection-2026-11-26.pdf).
+
+Implementation: [experiments/dependency_memory/retry_scale](../dependency_memory/retry_scale).
+
+Protocol: [experiments/dependency_memory/retry_scale/PROTOCOL.md](../dependency_memory/retry_scale/PROTOCOL.md); [experiments/dependency_memory/retry_scale/LAUNCH.md](../dependency_memory/retry_scale/LAUNCH.md); [experiments/dependency_memory/retry_scale/NEXT_CHECK.md](../dependency_memory/retry_scale/NEXT_CHECK.md); [experiments/dependency_memory/retry_scale/REVIEW_REPLAY.md](../dependency_memory/retry_scale/REVIEW_REPLAY.md); [experiments/dependency_memory/retry_scale/WITNESS.md](../dependency_memory/retry_scale/WITNESS.md).
+
+Saved results: [experiments/dependency_memory/results/retry_scale_2026-11-26](../dependency_memory/results/retry_scale_2026-11-26).
+
 ## repair-feasibility
 
 **When should a failed check trigger another agent edit?** — 2026-11-26 · completed

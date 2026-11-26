@@ -10,17 +10,71 @@ TEST=re.compile(r'''(?ix)(?:^|&&|\|\||;|\n)\s*(?:\(\s*)?
     (?:(?:[A-Z_]\w*=\S+|env|timeout\s+\d+[smh]?|uv\s+run|poetry\s+run|pipenv\s+run|bundle\s+exec|npx|pnpm\s+exec)\s+)*
     (?:(?:[.\w/-]*python(?:3(?:\.\d+)?)?\s+-m\s+)?(?:[.\w/-]*/)?(pytest|unittest|tox|nox)\b|
        (cargo\s+test|go\s+test|npm\s+(?:run\s+)?test|yarn\s+(?:run\s+)?test|pnpm\s+(?:run\s+)?test|
-        node\s+--test|dotnet\s+test|(?:\./)?gradlew?\s+test|mvn[w]?\s+test|swift\s+test|mix\s+test|
-        (?:[.\w/-]*/)?(?:jest|vitest|rspec|phpunit|ctest)|make\s+(?:check|test))\b)''')
+        node\s+--test|dotnet\s+test|(?:\./)?gradlew?\s+(?:[\w:-]+:)?test|(?:\./)?mvn[w]?\s+test|swift\s+test|mix\s+test|
+        (?:[.\w/-]*/)?(?:jest|vitest|rspec|phpunit|ctest)|(?:make|task)\s+(?:check|test))\b)''')
 WRITES=re.compile(r'(?im)(?:^|[;&|\n])\s*(?:apply_patch|patch|rm|mv|cp|touch|mkdir|chmod|tee|sed\s+-[^\s]*i)\b|\.write_(?:text|bytes)\s*\(|open\([^\n)]*,\s*[\x27\x22][wax+]')
 REDIRECT=re.compile(r'(?<![>])(?:\d*>>?)\s*([^\s;|]+)')
 
 
 def may_write(command):
-    if WRITES.search(command):
+    if WRITES.search(command) or re.search(r'\b(?:gofmt\s+-w|git\s+(?:stash|checkout|restore|reset|clean|apply|switch)|edit\s+--file)\b',command):
         return True
     return any(target != '/dev/null' and not re.fullmatch(r'&\d+',target)
                for target in REDIRECT.findall(command))
+
+
+def visible_shell(command):
+    # Preserve the shell command after a here-document, excluding the embedded program.
+    if re.match(r'^(?:/bin/)?(?:ba)?sh\s+-[lc]+\s',command):
+        try:
+            words=shlex.split(command)
+            if len(words)==3:
+                command=words[2]
+        except ValueError:
+            pass
+    result=[]
+    sentinel=None
+    for line in command.splitlines():
+        if sentinel is not None:
+            if line.strip()==sentinel:
+                sentinel=None
+            continue
+        if line.lstrip().startswith('#'):
+            continue
+        result.append(line)
+        m=re.search(r"<<-?\s*['\"]?([A-Za-z_]\w*)['\"]?",line)
+        if m:
+            sentinel=m[1]
+    return '\n'.join(result)
+
+
+def solely_test(command):
+    if may_write(command) or re.search(r'<<|\$\(|\x60|(?:^|\s)-(?:delete|exec)\b',command):
+        return False
+    # Quoted grep expressions can contain pipe characters. Use a shell lexer so
+    # those characters do not split a filter into invented shell commands.
+    cleaned=re.sub(r'[012]?>&[12]|[012]?>\s*/dev/null\b','',command).replace('\n',' ; ')
+    try:
+        lex=shlex.shlex(cleaned,posix=True,punctuation_chars=';&|')
+        lex.whitespace_split=True
+        groups=[[]]
+        for token in lex:
+            if token in (';','&&','||','|'):
+                groups.append([])
+            elif token in ('&',';;','|&'):
+                return False
+            else:
+                groups[-1].append(token)
+    except ValueError:
+        return False
+    seen=0
+    for group in filter(None,groups):
+        segment=' '.join(group)
+        if TEST.match(segment):
+            seen+=1
+        elif not (READ.match(segment) or re.match(r'^export\s+[A-Z_]\w*=',segment)):
+            return False
+    return seen==1
 READ=re.compile(r'^(?:cat|ls|pwd|rg|grep|head|tail|wc|find|which|type|nl|diff|stat|file|sed\s+-n|git\s+(?:status|diff|show|log|ls-files)|cd)(?:\s|$)',re.I)
 EDIT_TOOL=re.compile(r'(^|[._/])(?:edit|write|apply_patch|replace|str_replace|create_file|multiedit)(?:$|_file)',re.I)
 READ_TOOL=re.compile(r'(^|[._/])(?:read|grep|glob|list_files|read_file|search|view)(?:$|_file)',re.I)
@@ -46,12 +100,12 @@ def classify_call(call):
     if not cmd:
         return ('edit' if EDIT_TOOL.search(tool) else 'read' if READ_TOOL.search(tool) else 'unknown'),None
     command=cmd.replace('\r\n','\n').strip()
-    visible=command.split('<<',1)[0] if '<<' in command else command
+    visible=visible_shell(command)
     found=TEST.search(visible)
     if found:
         fam=(found[1] or found[2]).lower()
         return 'test',dict(family=fam,command=sha(json.dumps([cwd,command],ensure_ascii=True).encode()),
-                           mixed_write=may_write(visible))
+                           mixed_write=not solely_test(visible))
     if may_write(visible) or EDIT_TOOL.search(tool):return 'edit',None
     parts=[s.strip() for s in re.split(r'&&|\|\||[;|\n]',visible) if s.strip()]
     if parts and all(READ.match(s) for s in parts) and not re.search(r'\s-(?:delete|exec)\b|\$\(|`',visible):return 'read',None
@@ -73,7 +127,7 @@ def classify_result(event):
     exits=EXPLICIT_EXIT.findall(c); exitcode=int(exits[-1]) if exits else None
     if exitcode is not None:evidence.append('exit '+str(exitcode))
     if numeric:evidence.extend(f'{n} {k}' for k,n in numeric.items())
-    if re.search(r'(?im)^FAILED\s+\(failures=[1-9]|^FAILED\s+\(errors=[1-9]|^test result: FAILED\b|^FAIL\s+\S+\s+\d+\.\d+s|Tests?:\s+[1-9]\d* failed',tail) or numeric.get('failed',0):
+    if re.search(r'(?im)^FAILED\s+\(failures=[1-9]|^FAILED\s+\(errors=[1-9]|^test result: FAILED\b|^FAIL\s+\S+\s+\d+\.\d+s|^\s*--- FAIL:\s+\S+|Tests?:\s+[1-9]\d* failed',tail) or numeric.get('failed',0):
         evidence+=['test failure summary']
         if re.search(r'AssertionError|assertion.*failed|assertion failed',c,re.I):evidence.append('assertion signature')
         return 'test_failure',evidence
@@ -81,12 +135,16 @@ def classify_result(event):
     if re.search(r'(?i)(?:module\s*not\s*found\s*error|no module named|cannot find module|command not found|not recognized as .*command|executable file not found|no such file or directory.*(?:pytest|unittest))',c):
         return 'dependency',evidence+['missing dependency or executable']
     if re.search(r'(?i)test timed out|command timed out|time limit exceeded|process timed out',tail):return 'timeout',evidence+['timeout diagnostic']
-    if re.search(r'(?i)no tests (?:ran|collected|found)|collected 0 items|ran 0 tests',tail):return 'no_tests',evidence+['zero tests']
+    go_ok=[s for s in lines if re.match(r'^ok\s+\S+',s)]
+    empty_go='no tests to run' in tail and not re.search(r'(?m)^\s*--- PASS:',c) and all('no tests to run' in s for s in go_ok)
+    if (empty_go or re.search(r'(?i)no tests (?:ran|collected|found)|collected 0 items|ran 0 tests',tail)) and not numeric.get('passed',0):
+        return 'no_tests',evidence+['zero tests diagnostic']
     if numeric.get('error',0) or numeric.get('errors',0):return 'test_error',evidence+['error summary']
     if (numeric.get('passed',0) or re.search(r'(?m)^OK\s*(?:\(skipped=\d+\))?\s*$|^test result: ok\. [1-9]\d* passed|^ok\s+\S+\s+\d+\.\d+s|Tests:\s+[1-9]\d* passed',tail)):
         if exitcode not in (None,0):return 'unknown',evidence+['conflicting exit']
         return 'pass',evidence+['passing test summary']
-    if exitcode not in (None,0) or event.get('status') in ('error','failed'):return 'command_failure',evidence+['failed command']
+    if exitcode not in (None,0) or event.get('status') in ('error','failed') or re.search(r'(?m)^BUILD FAILED\b',c):
+        return 'command_failure',evidence+['failed command']
     return 'unknown',evidence+['no conclusive runner summary']
 
 

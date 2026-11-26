@@ -66,6 +66,9 @@ def main():
     reruns=sum((r.get('run_attempt') or 0)>1 for r in runs)
     unknown=reruns-len(paired)+sum(r.get('run_attempt') is None or (r['run_attempt']==1 and not r['conclusion']) for r in runs)
     known=single+observed
+    weight=reruns/len(details) if details else None
+    weighted=(weight*flips/(single+weight*observed) if weight and len(paired)==len(details) and
+              single+weight*observed else None)
     audited=[]
     for r in paired:
         key=str(r['id'])
@@ -85,6 +88,7 @@ def main():
         paired=len(paired),paired_repos=len({r['repo'] for r in paired}),initial_failure_reruns=observed,
         transitions={' -> '.join(k):v for k,v in sorted(transitions.items())},singles_failed=single,
         unknown_initial_or_pair=unknown,confirmed_first_failures=known,confirmed_flips=flips,
+        hash_sample_weight=weight,estimated_recovery_fraction_among_initial_failures=weighted,
         observed_recovery_bounds=[flips/(known+unknown),(flips+unknown)/(known+unknown)] if known+unknown else None,
         jobs_requested=len(jobs),timed=len(audited),timed_initial_failures=len(fil),
         median_retry_job_seconds=median(j['seconds'] for j in fil) if fil else None,
