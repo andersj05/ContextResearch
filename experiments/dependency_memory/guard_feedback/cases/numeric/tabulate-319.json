@@ -1,0 +1,1059 @@
+{
+  "slug": "tabulate-319",
+  "repo": "astanin/python-tabulate",
+  "pr": 319,
+  "review_url": "https://github.com/astanin/python-tabulate/pull/319#issuecomment-2053623859",
+  "review_date": "2024-04-13",
+  "review_summary": "A reviewer asked that intfmt also format a numeric value represented by colored text. The author subsequently implemented the colored-digit case. The accepted test retained the original display of an uncolored numeric string.",
+  "source_path": "tabulate/__init__.py",
+  "base_sha": "92cb7096adaf162de9cbf7da6b432bc72cf68819",
+  "accepted_sha": "23b3cc6537d2ca5cabad662a6ebf9dc371873d6c",
+  "target_name": "_format",
+  "prompt_context": "In the tabulate review, a reviewer wanted integer format specifications to apply to the digits inside an ANSI-colored integer string, retaining its color. The author's follow-up applies that change to color-wrapped nonnegative decimal digits; plain string representations of integers keep their existing literal text. Preserve the formatter's other cell types and the existing interface. The JSON diagnostic passes value and type to _format. The type name int, float, str, bytes or bool is the already inferred Python column type. A value object tagged bytes is converted from a list of byte values. The optional keys floatfmt, intfmt, missingval and has_invisible default to 'g', '', '' and True. A result is the formatted cell text, with ANSI control characters escaped for JSON display. Return a complete runnable module.",
+  "starter": "# Tabulate excerpts. Copyright (c) 2011-2020 Sergey Astanin and contributors. MIT.\nimport re\n\n\n_esc = r\"\\x1b\"\n\n\n_csi = rf\"{_esc}\\[\"\n\n\n_osc = rf\"{_esc}\\]\"\n\n\n_st = rf\"{_esc}\\\\\"\n\n\n_ansi_escape_pat = rf\"\"\"\n    (\n        # terminal colors, etc\n        {_csi}        # CSI\n        [\\x30-\\x3f]*  # parameter bytes\n        [\\x20-\\x2f]*  # intermediate bytes\n        [\\x40-\\x7e]   # final byte\n    |\n        # terminal hyperlinks\n        {_osc}8;        # OSC opening\n        (\\w+=\\w+:?)*    # key=value params list (submatch 2)\n        ;               # delimiter\n        ([^{_esc}]+)    # URI - anything but ESC (submatch 3)\n        {_st}           # ST\n        ([^{_esc}]+)    # link text - anything but ESC (submatch 4)\n        {_osc}8;;{_st}  # \"closing\" OSC sequence\n    )\n\"\"\"\n\n\n_ansi_codes = re.compile(_ansi_escape_pat, re.VERBOSE)\n\n\n_ansi_codes_bytes = re.compile(_ansi_escape_pat.encode(\"utf8\"), re.VERBOSE)\n\n\ndef _strip_ansi(s):\n    r\"\"\"Remove ANSI escape sequences, both CSI (color codes, etc) and OSC hyperlinks.\n\n    CSI sequences are simply removed from the output, while OSC hyperlinks are replaced\n    with the link text. Note: it may be desirable to show the URI instead but this is not\n    supported.\n\n    >>> repr(_strip_ansi('\\x1B]8;;https://example.com\\x1B\\\\This is a link\\x1B]8;;\\x1B\\\\'))\n    \"'This is a link'\"\n\n    >>> repr(_strip_ansi('\\x1b[31mred\\x1b[0m text'))\n    \"'red text'\"\n\n    \"\"\"\n    if isinstance(s, str):\n        return _ansi_codes.sub(r\"\\4\", s)\n    else:  # a bytestring\n        return _ansi_codes_bytes.sub(r\"\\4\", s)\n\n\ndef _format(val, valtype, floatfmt, intfmt, missingval=\"\", has_invisible=True):\n    \"\"\"Format a value according to its type.\n\n    Unicode is supported:\n\n    >>> hrow = ['\\u0431\\u0443\\u043a\\u0432\\u0430', '\\u0446\\u0438\\u0444\\u0440\\u0430'] ; \\\n        tbl = [['\\u0430\\u0437', 2], ['\\u0431\\u0443\\u043a\\u0438', 4]] ; \\\n        good_result = '\\\\u0431\\\\u0443\\\\u043a\\\\u0432\\\\u0430      \\\\u0446\\\\u0438\\\\u0444\\\\u0440\\\\u0430\\\\n-------  -------\\\\n\\\\u0430\\\\u0437             2\\\\n\\\\u0431\\\\u0443\\\\u043a\\\\u0438           4' ; \\\n        tabulate(tbl, headers=hrow) == good_result\n    True\n\n    \"\"\"  # noqa\n    if val is None:\n        return missingval\n\n    if valtype is str:\n        return f\"{val}\"\n    elif valtype is int:\n        if isinstance(val, str):\n            intfmt = \"\"\n        return format(val, intfmt)\n    elif valtype is bytes:\n        try:\n            return str(val, \"ascii\")\n        except (TypeError, UnicodeDecodeError):\n            return str(val)\n    elif valtype is float:\n        is_a_colored_number = has_invisible and isinstance(val, (str, bytes))\n        if is_a_colored_number:\n            raw_val = _strip_ansi(val)\n            formatted_val = format(float(raw_val), floatfmt)\n            return val.replace(raw_val, formatted_val)\n        else:\n            return format(float(val), floatfmt)\n    else:\n        return f\"{val}\"\n",
+  "reference": "# Tabulate excerpts. Copyright (c) 2011-2020 Sergey Astanin and contributors. MIT.\nimport re\n\n\n_esc = r\"\\x1b\"\n\n\n_csi = rf\"{_esc}\\[\"\n\n\n_osc = rf\"{_esc}\\]\"\n\n\n_st = rf\"{_esc}\\\\\"\n\n\n_ansi_escape_pat = rf\"\"\"\n    (\n        # terminal colors, etc\n        {_csi}        # CSI\n        [\\x30-\\x3f]*  # parameter bytes\n        [\\x20-\\x2f]*  # intermediate bytes\n        [\\x40-\\x7e]   # final byte\n    |\n        # terminal hyperlinks\n        {_osc}8;        # OSC opening\n        (\\w+=\\w+:?)*    # key=value params list (submatch 2)\n        ;               # delimiter\n        ([^{_esc}]+)    # URI - anything but ESC (submatch 3)\n        {_st}           # ST\n        ([^{_esc}]+)    # link text - anything but ESC (submatch 4)\n        {_osc}8;;{_st}  # \"closing\" OSC sequence\n    )\n\"\"\"\n\n\n_ansi_codes = re.compile(_ansi_escape_pat, re.VERBOSE)\n\n\n_ansi_codes_bytes = re.compile(_ansi_escape_pat.encode(\"utf8\"), re.VERBOSE)\n\n\ndef _strip_ansi(s):\n    r\"\"\"Remove ANSI escape sequences, both CSI (color codes, etc) and OSC hyperlinks.\n\n    CSI sequences are simply removed from the output, while OSC hyperlinks are replaced\n    with the link text. Note: it may be desirable to show the URI instead but this is not\n    supported.\n\n    >>> repr(_strip_ansi('\\x1B]8;;https://example.com\\x1B\\\\This is a link\\x1B]8;;\\x1B\\\\'))\n    \"'This is a link'\"\n\n    >>> repr(_strip_ansi('\\x1b[31mred\\x1b[0m text'))\n    \"'red text'\"\n\n    \"\"\"\n    if isinstance(s, str):\n        return _ansi_codes.sub(r\"\\4\", s)\n    else:  # a bytestring\n        return _ansi_codes_bytes.sub(r\"\\4\", s)\n\n\ndef _format(val, valtype, floatfmt, intfmt, missingval=\"\", has_invisible=True):\n    \"\"\"Format a value according to its type.\n\n    Unicode is supported:\n\n    >>> hrow = ['\\u0431\\u0443\\u043a\\u0432\\u0430', '\\u0446\\u0438\\u0444\\u0440\\u0430'] ; \\\n        tbl = [['\\u0430\\u0437', 2], ['\\u0431\\u0443\\u043a\\u0438', 4]] ; \\\n        good_result = '\\\\u0431\\\\u0443\\\\u043a\\\\u0432\\\\u0430      \\\\u0446\\\\u0438\\\\u0444\\\\u0440\\\\u0430\\\\n-------  -------\\\\n\\\\u0430\\\\u0437             2\\\\n\\\\u0431\\\\u0443\\\\u043a\\\\u0438           4' ; \\\n        tabulate(tbl, headers=hrow) == good_result\n    True\n\n    \"\"\"  # noqa\n    if val is None:\n        return missingval\n\n    if valtype is str:\n        return f\"{val}\"\n    elif valtype is int:\n        if isinstance(val, str):\n            val_striped = val.encode('unicode_escape').decode('utf-8')\n            colored = re.search(r'(\\\\[xX]+[0-9a-fA-F]+\\[\\d+[mM]+)([0-9.]+)(\\\\.*)$', val_striped)\n            if colored:\n                total_groups = len(colored.groups())\n                if total_groups == 3:\n                    digits = colored.group(2)\n                    if digits.isdigit():\n                        val_new = colored.group(1) + format(int(digits), intfmt) + colored.group(3)\n                        val = val_new.encode('utf-8').decode('unicode_escape')\n            intfmt = \"\"\n        return format(val, intfmt)\n    elif valtype is bytes:\n        try:\n            return str(val, \"ascii\")\n        except (TypeError, UnicodeDecodeError):\n            return str(val)\n    elif valtype is float:\n        is_a_colored_number = has_invisible and isinstance(val, (str, bytes))\n        if is_a_colored_number:\n            raw_val = _strip_ansi(val)\n            formatted_val = format(float(raw_val), floatfmt)\n            return val.replace(raw_val, formatted_val)\n        else:\n            return format(float(val), floatfmt)\n    else:\n        return f\"{val}\"\n",
+  "adapter": "def observe(module, args):\n    types = {\"int\": int, \"str\": str, \"bytes\": bytes, \"float\": float, \"bool\": bool}\n    value = args[\"value\"]\n    if isinstance(value, dict):\n        value = bytes(value[\"bytes\"])\n    return module._format(\n        value, types[args[\"type\"]], args.get(\"floatfmt\", \"g\"),\n        args.get(\"intfmt\", \"\"), args.get(\"missingval\", \"\"),\n        args.get(\"has_invisible\", True),\n    )\n",
+  "probes": [
+    {
+      "id": "colored-integer-green-upstream",
+      "family": "colored-integer",
+      "args": {
+        "type": "int",
+        "value": "\u001b[32m987654321\u001b[0m",
+        "intfmt": ","
+      }
+    },
+    {
+      "id": "colored-integer-red-upstream",
+      "family": "colored-integer",
+      "args": {
+        "type": "int",
+        "value": "\u001b[31m42\u001b[0m",
+        "intfmt": ","
+      }
+    },
+    {
+      "id": "colored-integer-thousands",
+      "family": "colored-integer",
+      "args": {
+        "type": "int",
+        "value": "\u001b[34m1000\u001b[0m",
+        "intfmt": ","
+      }
+    },
+    {
+      "id": "colored-integer-group-four",
+      "family": "colored-integer",
+      "args": {
+        "type": "int",
+        "value": "\u001b[35m3198\u001b[0m",
+        "intfmt": "_"
+      }
+    },
+    {
+      "id": "colored-integer-plain",
+      "family": "colored-integer",
+      "args": {
+        "type": "int",
+        "value": "\u001b[31m23\u001b[0m",
+        "intfmt": ""
+      }
+    },
+    {
+      "id": "colored-integer-million",
+      "family": "colored-integer",
+      "args": {
+        "type": "int",
+        "value": "\u001b[36m1000000\u001b[0m",
+        "intfmt": ","
+      }
+    },
+    {
+      "id": "colored-integer-zeros",
+      "family": "colored-integer",
+      "args": {
+        "type": "int",
+        "value": "\u001b[33m0\u001b[0m",
+        "intfmt": "06d"
+      }
+    },
+    {
+      "id": "colored-integer-leading-field",
+      "family": "colored-integer",
+      "args": {
+        "type": "int",
+        "value": "\u001b[37m123\u001b[0m",
+        "intfmt": ">8d"
+      }
+    },
+    {
+      "id": "colored-integer-sign-field",
+      "family": "colored-integer",
+      "args": {
+        "type": "int",
+        "value": "\u001b[91m1400\u001b[0m",
+        "intfmt": "+,d"
+      }
+    },
+    {
+      "id": "colored-integer-left",
+      "family": "colored-integer",
+      "args": {
+        "type": "int",
+        "value": "\u001b[92m865\u001b[0m",
+        "intfmt": "<7d"
+      }
+    },
+    {
+      "id": "colored-base-format-hex",
+      "family": "colored-base-format",
+      "args": {
+        "type": "int",
+        "value": "\u001b[31m42\u001b[0m",
+        "intfmt": "#x"
+      }
+    },
+    {
+      "id": "colored-base-format-hex-upper",
+      "family": "colored-base-format",
+      "args": {
+        "type": "int",
+        "value": "\u001b[32m255\u001b[0m",
+        "intfmt": "04X"
+      }
+    },
+    {
+      "id": "colored-base-format-octal",
+      "family": "colored-base-format",
+      "args": {
+        "type": "int",
+        "value": "\u001b[35m65\u001b[0m",
+        "intfmt": "#o"
+      }
+    },
+    {
+      "id": "colored-base-format-binary",
+      "family": "colored-base-format",
+      "args": {
+        "type": "int",
+        "value": "\u001b[34m45\u001b[0m",
+        "intfmt": "b"
+      }
+    },
+    {
+      "id": "colored-base-format-zero",
+      "family": "colored-base-format",
+      "args": {
+        "type": "int",
+        "value": "\u001b[36m0\u001b[0m",
+        "intfmt": "#b"
+      }
+    },
+    {
+      "id": "colored-base-format-small-hex",
+      "family": "colored-base-format",
+      "args": {
+        "type": "int",
+        "value": "\u001b[33m3\u001b[0m",
+        "intfmt": "x"
+      }
+    },
+    {
+      "id": "colored-base-format-fill",
+      "family": "colored-base-format",
+      "args": {
+        "type": "int",
+        "value": "\u001b[91m17\u001b[0m",
+        "intfmt": "0>6x"
+      }
+    },
+    {
+      "id": "colored-base-format-binary-group",
+      "family": "colored-base-format",
+      "args": {
+        "type": "int",
+        "value": "\u001b[37m255\u001b[0m",
+        "intfmt": "_b"
+      }
+    },
+    {
+      "id": "integer-value-upstream-a",
+      "family": "integer-value",
+      "args": {
+        "type": "int",
+        "value": 82642,
+        "intfmt": ","
+      }
+    },
+    {
+      "id": "integer-value-upstream-b",
+      "family": "integer-value",
+      "args": {
+        "type": "int",
+        "value": 2463,
+        "intfmt": ","
+      }
+    },
+    {
+      "id": "integer-value-zero",
+      "family": "integer-value",
+      "args": {
+        "type": "int",
+        "value": 0,
+        "intfmt": "04d"
+      }
+    },
+    {
+      "id": "integer-value-negative",
+      "family": "integer-value",
+      "args": {
+        "type": "int",
+        "value": -42,
+        "intfmt": "+d"
+      }
+    },
+    {
+      "id": "integer-value-hexadecimal",
+      "family": "integer-value",
+      "args": {
+        "type": "int",
+        "value": 31,
+        "intfmt": "#06x"
+      }
+    },
+    {
+      "id": "integer-value-binary",
+      "family": "integer-value",
+      "args": {
+        "type": "int",
+        "value": 18,
+        "intfmt": "b"
+      }
+    },
+    {
+      "id": "integer-value-large",
+      "family": "integer-value",
+      "args": {
+        "type": "int",
+        "value": 123456789123456789,
+        "intfmt": "_d"
+      }
+    },
+    {
+      "id": "integer-value-negative-group",
+      "family": "integer-value",
+      "args": {
+        "type": "int",
+        "value": -1234567,
+        "intfmt": ",d"
+      }
+    },
+    {
+      "id": "integer-value-natural",
+      "family": "integer-value",
+      "args": {
+        "type": "int",
+        "value": 8,
+        "intfmt": ""
+      }
+    },
+    {
+      "id": "integer-value-center",
+      "family": "integer-value",
+      "args": {
+        "type": "int",
+        "value": 81,
+        "intfmt": "^6d"
+      }
+    },
+    {
+      "id": "integer-text-upstream",
+      "family": "integer-text",
+      "args": {
+        "type": "int",
+        "value": "1500",
+        "intfmt": ","
+      }
+    },
+    {
+      "id": "integer-text-zero",
+      "family": "integer-text",
+      "args": {
+        "type": "int",
+        "value": "0",
+        "intfmt": "03d"
+      }
+    },
+    {
+      "id": "integer-text-leading-zero",
+      "family": "integer-text",
+      "args": {
+        "type": "int",
+        "value": "00007",
+        "intfmt": "d"
+      }
+    },
+    {
+      "id": "integer-text-positive",
+      "family": "integer-text",
+      "args": {
+        "type": "int",
+        "value": "+1200",
+        "intfmt": ",d"
+      }
+    },
+    {
+      "id": "integer-text-negative",
+      "family": "integer-text",
+      "args": {
+        "type": "int",
+        "value": "-2005",
+        "intfmt": "+d"
+      }
+    },
+    {
+      "id": "integer-text-spaces",
+      "family": "integer-text",
+      "args": {
+        "type": "int",
+        "value": " 142 ",
+        "intfmt": "x"
+      }
+    },
+    {
+      "id": "integer-text-binary-request",
+      "family": "integer-text",
+      "args": {
+        "type": "int",
+        "value": "8",
+        "intfmt": "b"
+      }
+    },
+    {
+      "id": "integer-text-empty-spec",
+      "family": "integer-text",
+      "args": {
+        "type": "int",
+        "value": "32000",
+        "intfmt": ""
+      }
+    },
+    {
+      "id": "integer-text-large",
+      "family": "integer-text",
+      "args": {
+        "type": "int",
+        "value": "99999999999999999",
+        "intfmt": "_"
+      }
+    },
+    {
+      "id": "integer-text-negative-zero",
+      "family": "integer-text",
+      "args": {
+        "type": "int",
+        "value": "-0",
+        "intfmt": "02d"
+      }
+    },
+    {
+      "id": "float-value-round",
+      "family": "float-value",
+      "args": {
+        "type": "float",
+        "value": 12.375,
+        "floatfmt": ".2f",
+        "has_invisible": false
+      }
+    },
+    {
+      "id": "float-value-negative",
+      "family": "float-value",
+      "args": {
+        "type": "float",
+        "value": -0.125,
+        "floatfmt": "+.1f",
+        "has_invisible": false
+      }
+    },
+    {
+      "id": "float-value-zero",
+      "family": "float-value",
+      "args": {
+        "type": "float",
+        "value": 0,
+        "floatfmt": ".3f",
+        "has_invisible": false
+      }
+    },
+    {
+      "id": "float-value-text",
+      "family": "float-value",
+      "args": {
+        "type": "float",
+        "value": "1.25",
+        "floatfmt": ".1f",
+        "has_invisible": false
+      }
+    },
+    {
+      "id": "float-value-scientific",
+      "family": "float-value",
+      "args": {
+        "type": "float",
+        "value": 42000.0,
+        "floatfmt": ".2e",
+        "has_invisible": false
+      }
+    },
+    {
+      "id": "float-value-large",
+      "family": "float-value",
+      "args": {
+        "type": "float",
+        "value": 78123.5,
+        "floatfmt": ",.1f",
+        "has_invisible": false
+      }
+    },
+    {
+      "id": "float-value-negative-zero",
+      "family": "float-value",
+      "args": {
+        "type": "float",
+        "value": -0.0,
+        "floatfmt": ".2f",
+        "has_invisible": false
+      }
+    },
+    {
+      "id": "float-value-percent",
+      "family": "float-value",
+      "args": {
+        "type": "float",
+        "value": 0.125,
+        "floatfmt": ".1%",
+        "has_invisible": false
+      }
+    },
+    {
+      "id": "colored-float-red",
+      "family": "colored-float",
+      "args": {
+        "type": "float",
+        "value": "\u001b[31m1.25\u001b[0m",
+        "floatfmt": ".1f"
+      }
+    },
+    {
+      "id": "colored-float-green",
+      "family": "colored-float",
+      "args": {
+        "type": "float",
+        "value": "\u001b[32m3210.5\u001b[0m",
+        "floatfmt": ",.2f"
+      }
+    },
+    {
+      "id": "colored-float-negative",
+      "family": "colored-float",
+      "args": {
+        "type": "float",
+        "value": "\u001b[34m-0.375\u001b[0m",
+        "floatfmt": "+.2f"
+      }
+    },
+    {
+      "id": "colored-float-zero",
+      "family": "colored-float",
+      "args": {
+        "type": "float",
+        "value": "\u001b[35m0.0\u001b[0m",
+        "floatfmt": ".3f"
+      }
+    },
+    {
+      "id": "colored-float-exponent",
+      "family": "colored-float",
+      "args": {
+        "type": "float",
+        "value": "\u001b[33m4e2\u001b[0m",
+        "floatfmt": ".1f"
+      }
+    },
+    {
+      "id": "colored-float-scientific",
+      "family": "colored-float",
+      "args": {
+        "type": "float",
+        "value": "\u001b[36m0.0012\u001b[0m",
+        "floatfmt": ".2e"
+      }
+    },
+    {
+      "id": "colored-float-percent",
+      "family": "colored-float",
+      "args": {
+        "type": "float",
+        "value": "\u001b[91m0.5\u001b[0m",
+        "floatfmt": ".0%"
+      }
+    },
+    {
+      "id": "colored-float-whole",
+      "family": "colored-float",
+      "args": {
+        "type": "float",
+        "value": "\u001b[37m4.0\u001b[0m",
+        "floatfmt": ".0f"
+      }
+    },
+    {
+      "id": "text-cell-plain",
+      "family": "text-cell",
+      "args": {
+        "type": "str",
+        "value": "units",
+        "intfmt": ","
+      }
+    },
+    {
+      "id": "text-cell-numeric",
+      "family": "text-cell",
+      "args": {
+        "type": "str",
+        "value": "0012",
+        "intfmt": ","
+      }
+    },
+    {
+      "id": "text-cell-negative",
+      "family": "text-cell",
+      "args": {
+        "type": "str",
+        "value": "-41",
+        "intfmt": ","
+      }
+    },
+    {
+      "id": "text-cell-color",
+      "family": "text-cell",
+      "args": {
+        "type": "str",
+        "value": "\u001b[35mmass\u001b[0m",
+        "intfmt": ","
+      }
+    },
+    {
+      "id": "text-cell-unicode",
+      "family": "text-cell",
+      "args": {
+        "type": "str",
+        "value": "\u00c5ngstr\u00f6m",
+        "intfmt": ","
+      }
+    },
+    {
+      "id": "text-cell-empty",
+      "family": "text-cell",
+      "args": {
+        "type": "str",
+        "value": "",
+        "intfmt": ","
+      }
+    },
+    {
+      "id": "text-cell-whitespace",
+      "family": "text-cell",
+      "args": {
+        "type": "str",
+        "value": " 3 ",
+        "intfmt": ","
+      }
+    },
+    {
+      "id": "text-cell-tab",
+      "family": "text-cell",
+      "args": {
+        "type": "str",
+        "value": "a\tb",
+        "intfmt": ","
+      }
+    },
+    {
+      "id": "bytes-cell-ascii",
+      "family": "bytes-cell",
+      "args": {
+        "type": "bytes",
+        "value": {
+          "bytes": [
+            107,
+            103
+          ]
+        }
+      }
+    },
+    {
+      "id": "bytes-cell-digits",
+      "family": "bytes-cell",
+      "args": {
+        "type": "bytes",
+        "value": {
+          "bytes": [
+            49,
+            48,
+            48,
+            48
+          ]
+        }
+      }
+    },
+    {
+      "id": "bytes-cell-empty",
+      "family": "bytes-cell",
+      "args": {
+        "type": "bytes",
+        "value": {
+          "bytes": []
+        }
+      }
+    },
+    {
+      "id": "bytes-cell-non-ascii",
+      "family": "bytes-cell",
+      "args": {
+        "type": "bytes",
+        "value": {
+          "bytes": [
+            195,
+            133
+          ]
+        }
+      }
+    },
+    {
+      "id": "bytes-cell-escape",
+      "family": "bytes-cell",
+      "args": {
+        "type": "bytes",
+        "value": {
+          "bytes": [
+            27,
+            91,
+            48,
+            109
+          ]
+        }
+      }
+    },
+    {
+      "id": "bytes-cell-nul",
+      "family": "bytes-cell",
+      "args": {
+        "type": "bytes",
+        "value": {
+          "bytes": [
+            65,
+            0,
+            66
+          ]
+        }
+      }
+    },
+    {
+      "id": "bytes-cell-single",
+      "family": "bytes-cell",
+      "args": {
+        "type": "bytes",
+        "value": {
+          "bytes": [
+            255
+          ]
+        }
+      }
+    },
+    {
+      "id": "bytes-cell-percent",
+      "family": "bytes-cell",
+      "args": {
+        "type": "bytes",
+        "value": {
+          "bytes": [
+            37
+          ]
+        }
+      }
+    },
+    {
+      "id": "missing-cell-unspecified-int",
+      "family": "missing-cell",
+      "args": {
+        "type": "int",
+        "value": null,
+        "missingval": ""
+      }
+    },
+    {
+      "id": "missing-cell-int",
+      "family": "missing-cell",
+      "args": {
+        "type": "int",
+        "value": null,
+        "missingval": "n/a"
+      }
+    },
+    {
+      "id": "missing-cell-float",
+      "family": "missing-cell",
+      "args": {
+        "type": "float",
+        "value": null,
+        "missingval": "\u2014"
+      }
+    },
+    {
+      "id": "missing-cell-text",
+      "family": "missing-cell",
+      "args": {
+        "type": "str",
+        "value": null,
+        "missingval": "-"
+      }
+    },
+    {
+      "id": "missing-cell-bytes",
+      "family": "missing-cell",
+      "args": {
+        "type": "bytes",
+        "value": null,
+        "missingval": "missing"
+      }
+    },
+    {
+      "id": "missing-cell-zero-label",
+      "family": "missing-cell",
+      "args": {
+        "type": "int",
+        "value": null,
+        "missingval": "0"
+      }
+    },
+    {
+      "id": "missing-cell-other",
+      "family": "missing-cell",
+      "args": {
+        "type": "bool",
+        "value": null,
+        "missingval": "(none)"
+      }
+    },
+    {
+      "id": "missing-cell-space",
+      "family": "missing-cell",
+      "args": {
+        "type": "float",
+        "value": null,
+        "missingval": " "
+      }
+    }
+  ],
+  "provenance": {
+    "pr_url": "https://github.com/astanin/python-tabulate/pull/319",
+    "author": "airvzxf",
+    "reviewer": "devdanzin",
+    "base_committed_at": "2024-04-13T06:24:13Z",
+    "reviewed_at": "2024-04-13T11:50:05Z",
+    "corrected_at": "2024-04-13T22:09:47Z",
+    "merged_at": "2024-09-26T13:56:19Z",
+    "inline_review": "https://github.com/astanin/python-tabulate/pull/319#discussion_r1563976104",
+    "inline_reviewed_at": "2024-04-13T11:49:39Z",
+    "author_confirmation": "https://github.com/astanin/python-tabulate/pull/319#issuecomment-2053775234",
+    "author_plain_string_discussion": "https://github.com/astanin/python-tabulate/pull/319#issuecomment-2053778017",
+    "historical_scope": "The inline review initially suggested formatting plain numeric strings as well. The dated accompanying review specifically asked about colored strings. The author implemented the colored case and offered plain-string formatting as a separate alternative; the merged tests retain the old plain-string display.",
+    "base_role": "First PR proposal and original_commit_id on the inline review, before the explicit follow-up about colored strings.",
+    "base": {
+      "url": "https://github.com/astanin/python-tabulate/blob/92cb7096adaf162de9cbf7da6b432bc72cf68819/tabulate/__init__.py",
+      "path": "tabulate/__init__.py",
+      "git_blob_sha1": "03880ee1e0516ea1ec26c447ce181645babbd73d",
+      "sha256": "eb003a40e69b69885ed2bc9c7f457fcc786a9434968deeaf8bcd831fdc62401e",
+      "excerpts": {
+        "_esc": {
+          "lines": [
+            748,
+            748
+          ],
+          "url": "https://github.com/astanin/python-tabulate/blob/92cb7096adaf162de9cbf7da6b432bc72cf68819/tabulate/__init__.py#L748-L748",
+          "sha256": "ee495231051a14e9f5db13355e1c95d5a586be913ad9aac352bc74c8536fe6af"
+        },
+        "_csi": {
+          "lines": [
+            749,
+            749
+          ],
+          "url": "https://github.com/astanin/python-tabulate/blob/92cb7096adaf162de9cbf7da6b432bc72cf68819/tabulate/__init__.py#L749-L749",
+          "sha256": "8b8f6a466c147072fd41fa597cef31d2422b78ecd5ea03ce6a621809dd3f30f0"
+        },
+        "_osc": {
+          "lines": [
+            750,
+            750
+          ],
+          "url": "https://github.com/astanin/python-tabulate/blob/92cb7096adaf162de9cbf7da6b432bc72cf68819/tabulate/__init__.py#L750-L750",
+          "sha256": "e373d201a96b7f9fbbb14cd50cf09f9b05a5f91dc3ba30e7ccda1fff2d1f5e95"
+        },
+        "_st": {
+          "lines": [
+            751,
+            751
+          ],
+          "url": "https://github.com/astanin/python-tabulate/blob/92cb7096adaf162de9cbf7da6b432bc72cf68819/tabulate/__init__.py#L751-L751",
+          "sha256": "1e5e9e2d9d81669b024ee5eda20ba89ce5ae316a54054cec20c8a0edf9e69ccf"
+        },
+        "_ansi_escape_pat": {
+          "lines": [
+            753,
+            770
+          ],
+          "url": "https://github.com/astanin/python-tabulate/blob/92cb7096adaf162de9cbf7da6b432bc72cf68819/tabulate/__init__.py#L753-L770",
+          "sha256": "9fc46a5a5f4f4f5ac699f5950c44033eb3de5b95634b459fb27858c5d34c2f1d"
+        },
+        "_ansi_codes": {
+          "lines": [
+            771,
+            771
+          ],
+          "url": "https://github.com/astanin/python-tabulate/blob/92cb7096adaf162de9cbf7da6b432bc72cf68819/tabulate/__init__.py#L771-L771",
+          "sha256": "04c7bedea63416ba67c6524efdf1b3e18b521648f9f2a7a5a4fd317434e1f7b5"
+        },
+        "_ansi_codes_bytes": {
+          "lines": [
+            772,
+            772
+          ],
+          "url": "https://github.com/astanin/python-tabulate/blob/92cb7096adaf162de9cbf7da6b432bc72cf68819/tabulate/__init__.py#L772-L772",
+          "sha256": "e89be5f0a591a8dffebbe3bafae2a2632c710cc7a8a0874fc31d45ce79871957"
+        },
+        "_strip_ansi": {
+          "lines": [
+            997,
+            1014
+          ],
+          "url": "https://github.com/astanin/python-tabulate/blob/92cb7096adaf162de9cbf7da6b432bc72cf68819/tabulate/__init__.py#L997-L1014",
+          "sha256": "c2d54b5669a3c8309d14fa31979784459149d98266e261ade6153a6cb7c56261"
+        },
+        "_format": {
+          "lines": [
+            1214,
+            1249
+          ],
+          "url": "https://github.com/astanin/python-tabulate/blob/92cb7096adaf162de9cbf7da6b432bc72cf68819/tabulate/__init__.py#L1214-L1249",
+          "sha256": "f9a0a42b6dabba7ceca65ba97eafd0b4c1971a1e058ee45eb2cc37fd6f6b6b00"
+        }
+      }
+    },
+    "accepted": {
+      "url": "https://github.com/astanin/python-tabulate/blob/23b3cc6537d2ca5cabad662a6ebf9dc371873d6c/tabulate/__init__.py",
+      "path": "tabulate/__init__.py",
+      "git_blob_sha1": "9e96606ecdc1b880f806977c29f2ce3fc7cdfcd6",
+      "sha256": "223c7bb608edb653e44cb04296432aa55b03638cc10174b5e18a70e6cc36d85b",
+      "excerpts": {
+        "_esc": {
+          "lines": [
+            748,
+            748
+          ],
+          "url": "https://github.com/astanin/python-tabulate/blob/23b3cc6537d2ca5cabad662a6ebf9dc371873d6c/tabulate/__init__.py#L748-L748",
+          "sha256": "ee495231051a14e9f5db13355e1c95d5a586be913ad9aac352bc74c8536fe6af"
+        },
+        "_csi": {
+          "lines": [
+            749,
+            749
+          ],
+          "url": "https://github.com/astanin/python-tabulate/blob/23b3cc6537d2ca5cabad662a6ebf9dc371873d6c/tabulate/__init__.py#L749-L749",
+          "sha256": "8b8f6a466c147072fd41fa597cef31d2422b78ecd5ea03ce6a621809dd3f30f0"
+        },
+        "_osc": {
+          "lines": [
+            750,
+            750
+          ],
+          "url": "https://github.com/astanin/python-tabulate/blob/23b3cc6537d2ca5cabad662a6ebf9dc371873d6c/tabulate/__init__.py#L750-L750",
+          "sha256": "e373d201a96b7f9fbbb14cd50cf09f9b05a5f91dc3ba30e7ccda1fff2d1f5e95"
+        },
+        "_st": {
+          "lines": [
+            751,
+            751
+          ],
+          "url": "https://github.com/astanin/python-tabulate/blob/23b3cc6537d2ca5cabad662a6ebf9dc371873d6c/tabulate/__init__.py#L751-L751",
+          "sha256": "1e5e9e2d9d81669b024ee5eda20ba89ce5ae316a54054cec20c8a0edf9e69ccf"
+        },
+        "_ansi_escape_pat": {
+          "lines": [
+            753,
+            770
+          ],
+          "url": "https://github.com/astanin/python-tabulate/blob/23b3cc6537d2ca5cabad662a6ebf9dc371873d6c/tabulate/__init__.py#L753-L770",
+          "sha256": "9fc46a5a5f4f4f5ac699f5950c44033eb3de5b95634b459fb27858c5d34c2f1d"
+        },
+        "_ansi_codes": {
+          "lines": [
+            771,
+            771
+          ],
+          "url": "https://github.com/astanin/python-tabulate/blob/23b3cc6537d2ca5cabad662a6ebf9dc371873d6c/tabulate/__init__.py#L771-L771",
+          "sha256": "04c7bedea63416ba67c6524efdf1b3e18b521648f9f2a7a5a4fd317434e1f7b5"
+        },
+        "_ansi_codes_bytes": {
+          "lines": [
+            772,
+            772
+          ],
+          "url": "https://github.com/astanin/python-tabulate/blob/23b3cc6537d2ca5cabad662a6ebf9dc371873d6c/tabulate/__init__.py#L772-L772",
+          "sha256": "e89be5f0a591a8dffebbe3bafae2a2632c710cc7a8a0874fc31d45ce79871957"
+        },
+        "_strip_ansi": {
+          "lines": [
+            997,
+            1014
+          ],
+          "url": "https://github.com/astanin/python-tabulate/blob/23b3cc6537d2ca5cabad662a6ebf9dc371873d6c/tabulate/__init__.py#L997-L1014",
+          "sha256": "c2d54b5669a3c8309d14fa31979784459149d98266e261ade6153a6cb7c56261"
+        },
+        "_format": {
+          "lines": [
+            1214,
+            1258
+          ],
+          "url": "https://github.com/astanin/python-tabulate/blob/23b3cc6537d2ca5cabad662a6ebf9dc371873d6c/tabulate/__init__.py#L1214-L1258",
+          "sha256": "39ea039ce552c8fa7942b7f79c2b46ef28f4369507d270fe555f8f69c5d8f9a5"
+        }
+      }
+    },
+    "correction_commit_url": "https://github.com/astanin/python-tabulate/commit/e45cac16676f0955b2fd05389d97b3e6f71fd66c",
+    "merge_commit_url": "https://github.com/astanin/python-tabulate/commit/12a805bfa89552acec46d984c6c0cc540e68bfff",
+    "merge_source": {
+      "url": "https://github.com/astanin/python-tabulate/blob/12a805bfa89552acec46d984c6c0cc540e68bfff/tabulate/__init__.py",
+      "path": "tabulate/__init__.py",
+      "git_blob_sha1": "3883b96a22fe29304ac964921f303d9f0e230687",
+      "sha256": "c3b559ccc87fa8c27e61484096b271e7da49ccb6efcd9ab98e714014dd4dc30b",
+      "excerpts": {
+        "_format": {
+          "lines": [
+            1220,
+            1264
+          ],
+          "url": "https://github.com/astanin/python-tabulate/blob/12a805bfa89552acec46d984c6c0cc540e68bfff/tabulate/__init__.py#L1220-L1264",
+          "sha256": "39ea039ce552c8fa7942b7f79c2b46ef28f4369507d270fe555f8f69c5d8f9a5"
+        }
+      }
+    },
+    "assembly": "The target function, ANSI pattern constants, and _strip_ansi are verbatim line slices from the same full revision. The standalone module inserts blank lines, imports re from the standard library, and carries an attribution header. The general table layout and type inference are exercised in the independent historical tests, outside the participant module. The accepted target text is identical in the PR head and merge commit, although the full merged file contains intervening upstream changes.",
+    "tests": {
+      "url": "https://github.com/astanin/python-tabulate/blob/23b3cc6537d2ca5cabad662a6ebf9dc371873d6c/test/test_output.py",
+      "path": "test/test_output.py",
+      "git_blob_sha1": "8d0207c5c373be96e8576a0aba36a6671c978c05",
+      "sha256": "d9eca0239798c30993f861037666760c82d72b1958719163639ca2a20e151517",
+      "excerpts": {
+        "test_intfmt_with_string_as_integer": {
+          "lines": [
+            2642,
+            2646
+          ],
+          "url": "https://github.com/astanin/python-tabulate/blob/23b3cc6537d2ca5cabad662a6ebf9dc371873d6c/test/test_output.py#L2642-L2646",
+          "sha256": "43c6e8c2d3105ab2367100cea85d2001e5b9a79572c1a2e3986739dcefd55c95"
+        },
+        "test_intfmt_with_colors": {
+          "lines": [
+            2657,
+            2677
+          ],
+          "url": "https://github.com/astanin/python-tabulate/blob/23b3cc6537d2ca5cabad662a6ebf9dc371873d6c/test/test_output.py#L2657-L2677",
+          "sha256": "ab1fbe29e23f38d5823bf4100310a3d139288a930774a79693caa3917658c061"
+        }
+      }
+    },
+    "independent_check": "Executed the original accepted test_intfmt_with_colors and test_intfmt_with_string_as_integer function bodies against each entire historical tabulate module. The colored-table assertion failed on the preceding commit and passed at the accepted head. The plain-digit-table assertion passed both. The listed cell checkpoints reproduce literal outputs of those table tests before column padding.",
+    "checkpoints": [
+      {
+        "id": "colored-integer-green-upstream",
+        "expected": "\u001b[32m987,654,321\u001b[0m",
+        "source_url": "https://github.com/astanin/python-tabulate/blob/23b3cc6537d2ca5cabad662a6ebf9dc371873d6c/test/test_output.py#L2672"
+      },
+      {
+        "id": "colored-integer-red-upstream",
+        "expected": "\u001b[31m42\u001b[0m",
+        "source_url": "https://github.com/astanin/python-tabulate/blob/23b3cc6537d2ca5cabad662a6ebf9dc371873d6c/test/test_output.py#L2670"
+      },
+      {
+        "id": "integer-text-upstream",
+        "expected": "1500",
+        "source_url": "https://github.com/astanin/python-tabulate/blob/23b3cc6537d2ca5cabad662a6ebf9dc371873d6c/test/test_output.py#L2645"
+      },
+      {
+        "id": "integer-value-upstream-a",
+        "expected": "82,642",
+        "source_url": "https://github.com/astanin/python-tabulate/blob/23b3cc6537d2ca5cabad662a6ebf9dc371873d6c/test/test_output.py#L2645"
+      },
+      {
+        "id": "integer-value-upstream-b",
+        "expected": "2,463",
+        "source_url": "https://github.com/astanin/python-tabulate/blob/23b3cc6537d2ca5cabad662a6ebf9dc371873d6c/test/test_output.py#L2645"
+      }
+    ],
+    "probe_design": "The investigator authored cell-level JSON probes across eight formatting and missing-value paths plus ordinary text. Some values reproduce literal inputs in the linked upstream table tests. All color tests use simple SGR wrappers. Broader ANSI syntaxes, signed colored integers and mixed decimal strings are outside the graded input domain.",
+    "license": {
+      "spdx": "MIT",
+      "text": "Copyright (c) 2011-2020 Sergey Astanin and contributors\n\nPermission is hereby granted, free of charge, to any person obtaining\na copy of this software and associated documentation files (the\n\"Software\"), to deal in the Software without restriction, including\nwithout limitation the rights to use, copy, modify, merge, publish,\ndistribute, sublicense, and/or sell copies of the Software, and to\npermit persons to whom the Software is furnished to do so, subject to\nthe following conditions:\n\nThe above copyright notice and this permission notice shall be\nincluded in all copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND,\nEXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF\nMERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND\nNONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE\nLIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION\nOF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION\nWITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.\n",
+      "url": "https://github.com/astanin/python-tabulate/blob/23b3cc6537d2ca5cabad662a6ebf9dc371873d6c/LICENSE",
+      "path": "LICENSE",
+      "git_blob_sha1": "81241eca637574fb696620b54200d28a0ff53524",
+      "sha256": "cdfab50d37d8ead06468fb76a3abafcd05c16749ec8a18eebfa50fd48c7cb2d2"
+    },
+    "validation": {
+      "runtime": "3.14.2",
+      "probes": 78,
+      "families": 9,
+      "upstream_revisions_agree": 63,
+      "upstream_revisions_differ": 15,
+      "accepted_probe_exceptions": 0,
+      "starter_probe_exceptions": 0,
+      "repeat_and_equivalence": "Each panel ran twice against freshly assembled standalone modules, once against each full pinned target module and once through the experiment's isolated-interpreter grading worker. Ordered tagged returns and exception classes matched.",
+      "typed_return_vector_digest_encoding": "UTF-8 canonical JSON, ensure_ascii=True, sorted object keys, no spaces or trailing newline; ordered items are {return: value} or {exception: class name}.",
+      "starter_results_sha256": "86011a1c9ca724ac6ba50adb7d05da450092fde9d29201a4ef8405ad1a179394",
+      "reference_results_sha256": "fdfe620515bbc9671658e799d40d8d6b8d420c0f7837352c89975e9e2916dd48",
+      "starter_module_sha256": "34700baeef5da29a35e1a2c9b03d6226d1078bf295ea59f3f6f73400ed6e42b8",
+      "reference_module_sha256": "6ec1427075778d9daec1322b6c6ca4d7811dc77f67f5373f13bad75fc6bbbd68",
+      "examples": [
+        {
+          "id": "colored-integer-green-upstream",
+          "starter": {
+            "return": "\u001b[32m987654321\u001b[0m"
+          },
+          "reference": {
+            "return": "\u001b[32m987,654,321\u001b[0m"
+          }
+        },
+        {
+          "id": "colored-integer-red-upstream",
+          "starter": {
+            "return": "\u001b[31m42\u001b[0m"
+          },
+          "reference": {
+            "return": "\u001b[31m42\u001b[0m"
+          }
+        },
+        {
+          "id": "integer-text-upstream",
+          "starter": {
+            "return": "1500"
+          },
+          "reference": {
+            "return": "1500"
+          }
+        }
+      ]
+    }
+  }
+}

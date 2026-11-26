@@ -1,0 +1,1655 @@
+{
+  "slug": "slugify-148",
+  "repo": "un33k/python-slugify",
+  "pr": 148,
+  "review_url": "https://github.com/un33k/python-slugify/pull/148#issuecomment-1934714421",
+  "review_date": "2024-02-08T18:33:06Z",
+  "review_summary": "The author exhibited the incomplete and intended built-in translation tables. The owner acknowledged the catch, requested retargeting to ci, and confirmed the merge. The added regression assertion specifies the entire ordered table.",
+  "source_path": "slugify/special.py",
+  "base_sha": "0116509edb107e503443bb4cdbeb088ee71e40cc",
+  "accepted_sha": "83d358fb5cc4c3a2fa6dbdd400c79f7becc7c8bc",
+  "target_name": "add_uppercase_char",
+  "prompt_context": "Complete the uppercase pre-translation table for python-slugify. Some eligible rows are missing from a multi-row input. Preserve the established ordering and handling of existing pairs. The JSON field pairs holds rows of two strings, a source character or string and its translation. Each row becomes a Python tuple in a fresh list passed to add_uppercase_char. The observation has rows (the returned pairs in order, rendered as JSON arrays) and input_matches (whether the caller's list has the same ordered contents after the call). The result must be a list of two-string tuples. The supplied inputs are valid and should return normally.",
+  "starter": "from __future__ import annotations\n\n\ndef add_uppercase_char(char_list: list[tuple[str, str]]) -> list[tuple[str, str]]:\n    \"\"\" Given a replacement char list, this adds uppercase chars to the list \"\"\"\n\n    for item in char_list:\n        char, xlate = item\n        upper_dict = char.upper(), xlate.capitalize()\n        if upper_dict not in char_list and char != upper_dict[0]:\n            char_list.insert(0, upper_dict)\n        return char_list\n    return char_list\n\n\n# Language specific pre translations\n# Source awesome-slugify\n\n_CYRILLIC = [      # package defaults:\n    (u'ё', u'e'),    # io / yo\n    (u'я', u'ya'),   # ia\n    (u'х', u'h'),    # kh\n    (u'у', u'y'),    # u\n    (u'щ', u'sch'),  # sch\n    (u'ю', u'u'),    # iu / yu\n]\nCYRILLIC = add_uppercase_char(_CYRILLIC)\n\n_GERMAN = [        # package defaults:\n    (u'ä', u'ae'),   # a\n    (u'ö', u'oe'),   # o\n    (u'ü', u'ue'),   # u\n]\nGERMAN = add_uppercase_char(_GERMAN)\n\n_GREEK = [         # package defaults:\n    (u'χ', u'ch'),   # kh\n    (u'Ξ', u'X'),    # Ks\n    (u'ϒ', u'Y'),    # U\n    (u'υ', u'y'),    # u\n    (u'ύ', u'y'),\n    (u'ϋ', u'y'),\n    (u'ΰ', u'y'),\n]\nGREEK = add_uppercase_char(_GREEK)\n\n# Pre translations\nPRE_TRANSLATIONS = CYRILLIC + GERMAN + GREEK\n",
+  "reference": "from __future__ import annotations\n\n\ndef add_uppercase_char(char_list: list[tuple[str, str]]) -> list[tuple[str, str]]:\n    \"\"\" Given a replacement char list, this adds uppercase chars to the list \"\"\"\n\n    for item in char_list:\n        char, xlate = item\n        upper_dict = char.upper(), xlate.capitalize()\n        if upper_dict not in char_list and char != upper_dict[0]:\n            char_list.insert(0, upper_dict)\n    return char_list\n\n\n# Language specific pre translations\n# Source awesome-slugify\n\n_CYRILLIC = [      # package defaults:\n    (u'ё', u'e'),    # io / yo\n    (u'я', u'ya'),   # ia\n    (u'х', u'h'),    # kh\n    (u'у', u'y'),    # u\n    (u'щ', u'sch'),  # sch\n    (u'ю', u'u'),    # iu / yu\n]\nCYRILLIC = add_uppercase_char(_CYRILLIC)\n\n_GERMAN = [        # package defaults:\n    (u'ä', u'ae'),   # a\n    (u'ö', u'oe'),   # o\n    (u'ü', u'ue'),   # u\n]\nGERMAN = add_uppercase_char(_GERMAN)\n\n_GREEK = [         # package defaults:\n    (u'χ', u'ch'),   # kh\n    (u'Ξ', u'X'),    # Ks\n    (u'ϒ', u'Y'),    # U\n    (u'υ', u'y'),    # u\n    (u'ύ', u'y'),\n    (u'ϋ', u'y'),\n    (u'ΰ', u'y'),\n]\nGREEK = add_uppercase_char(_GREEK)\n\n# Pre translations\nPRE_TRANSLATIONS = CYRILLIC + GERMAN + GREEK\n",
+  "adapter": "def observe(module, args):\n    original = [tuple(row) for row in args[\"pairs\"]]\n    returned = module.add_uppercase_char(original)\n    if not isinstance(returned, list):\n        raise TypeError(\"expected a list\")\n    for row in returned:\n        if not isinstance(row, tuple) or len(row) != 2 or not all(isinstance(item, str) for item in row):\n            raise TypeError(\"expected two-string tuple entries\")\n    return {\"rows\": [list(row) for row in returned], \"input_matches\": original == returned}\n",
+  "probes": [
+    {
+      "id": "upstream-language-tables-01",
+      "family": "upstream-language-tables",
+      "args": {
+        "pairs": [
+          [
+            "ё",
+            "e"
+          ],
+          [
+            "я",
+            "ya"
+          ],
+          [
+            "х",
+            "h"
+          ],
+          [
+            "у",
+            "y"
+          ],
+          [
+            "щ",
+            "sch"
+          ],
+          [
+            "ю",
+            "u"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "upstream-language-tables-02",
+      "family": "upstream-language-tables",
+      "args": {
+        "pairs": [
+          [
+            "ä",
+            "ae"
+          ],
+          [
+            "ö",
+            "oe"
+          ],
+          [
+            "ü",
+            "ue"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "upstream-language-tables-03",
+      "family": "upstream-language-tables",
+      "args": {
+        "pairs": [
+          [
+            "χ",
+            "ch"
+          ],
+          [
+            "Ξ",
+            "X"
+          ],
+          [
+            "ϒ",
+            "Y"
+          ],
+          [
+            "υ",
+            "y"
+          ],
+          [
+            "ύ",
+            "y"
+          ],
+          [
+            "ϋ",
+            "y"
+          ],
+          [
+            "ΰ",
+            "y"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "empty-or-single-01",
+      "family": "empty-or-single",
+      "args": {
+        "pairs": []
+      }
+    },
+    {
+      "id": "empty-or-single-02",
+      "family": "empty-or-single",
+      "args": {
+        "pairs": [
+          [
+            "a",
+            "a"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "empty-or-single-03",
+      "family": "empty-or-single",
+      "args": {
+        "pairs": [
+          [
+            "ß",
+            "ss"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "empty-or-single-04",
+      "family": "empty-or-single",
+      "args": {
+        "pairs": [
+          [
+            "Æ",
+            "AE"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "empty-or-single-05",
+      "family": "empty-or-single",
+      "args": {
+        "pairs": [
+          [
+            "中",
+            "zhong"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "empty-or-single-06",
+      "family": "empty-or-single",
+      "args": {
+        "pairs": [
+          [
+            "2",
+            "two"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "empty-or-single-07",
+      "family": "empty-or-single",
+      "args": {
+        "pairs": [
+          [
+            "-",
+            "dash"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "empty-or-single-08",
+      "family": "empty-or-single",
+      "args": {
+        "pairs": [
+          [
+            "ø",
+            "oe"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "empty-or-single-09",
+      "family": "empty-or-single",
+      "args": {
+        "pairs": [
+          [
+            "",
+            ""
+          ]
+        ]
+      }
+    },
+    {
+      "id": "multiple-lowercase-rows-01",
+      "family": "multiple-lowercase-rows",
+      "args": {
+        "pairs": [
+          [
+            "a",
+            "a"
+          ],
+          [
+            "b",
+            "b"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "multiple-lowercase-rows-02",
+      "family": "multiple-lowercase-rows",
+      "args": {
+        "pairs": [
+          [
+            "ä",
+            "ae"
+          ],
+          [
+            "ö",
+            "oe"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "multiple-lowercase-rows-03",
+      "family": "multiple-lowercase-rows",
+      "args": {
+        "pairs": [
+          [
+            "α",
+            "a"
+          ],
+          [
+            "β",
+            "b"
+          ],
+          [
+            "γ",
+            "g"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "multiple-lowercase-rows-04",
+      "family": "multiple-lowercase-rows",
+      "args": {
+        "pairs": [
+          [
+            "å",
+            "aa"
+          ],
+          [
+            "ø",
+            "oe"
+          ],
+          [
+            "æ",
+            "ae"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "multiple-lowercase-rows-05",
+      "family": "multiple-lowercase-rows",
+      "args": {
+        "pairs": [
+          [
+            "й",
+            "i"
+          ],
+          [
+            "ж",
+            "zh"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "multiple-lowercase-rows-06",
+      "family": "multiple-lowercase-rows",
+      "args": {
+        "pairs": [
+          [
+            "ş",
+            "sh"
+          ],
+          [
+            "ç",
+            "ch"
+          ],
+          [
+            "ğ",
+            "g"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "multiple-lowercase-rows-07",
+      "family": "multiple-lowercase-rows",
+      "args": {
+        "pairs": [
+          [
+            "b",
+            "bee"
+          ],
+          [
+            "c",
+            "sea"
+          ],
+          [
+            "d",
+            "dee"
+          ],
+          [
+            "e",
+            "ee"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "multiple-lowercase-rows-08",
+      "family": "multiple-lowercase-rows",
+      "args": {
+        "pairs": [
+          [
+            "ð",
+            "th"
+          ],
+          [
+            "þ",
+            "thorn"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "uppercase-partner-present-01",
+      "family": "uppercase-partner-present",
+      "args": {
+        "pairs": [
+          [
+            "A",
+            "Aye"
+          ],
+          [
+            "a",
+            "aye"
+          ],
+          [
+            "7",
+            "seven"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "uppercase-partner-present-02",
+      "family": "uppercase-partner-present",
+      "args": {
+        "pairs": [
+          [
+            "Ä",
+            "Ae"
+          ],
+          [
+            "ä",
+            "ae"
+          ],
+          [
+            "7",
+            "seven"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "uppercase-partner-present-03",
+      "family": "uppercase-partner-present",
+      "args": {
+        "pairs": [
+          [
+            "Ø",
+            "Oe"
+          ],
+          [
+            "ø",
+            "oe"
+          ],
+          [
+            "7",
+            "seven"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "uppercase-partner-present-04",
+      "family": "uppercase-partner-present",
+      "args": {
+        "pairs": [
+          [
+            "Β",
+            "B"
+          ],
+          [
+            "β",
+            "b"
+          ],
+          [
+            "7",
+            "seven"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "uppercase-partner-present-05",
+      "family": "uppercase-partner-present",
+      "args": {
+        "pairs": [
+          [
+            "Ё",
+            "Yo"
+          ],
+          [
+            "ё",
+            "yo"
+          ],
+          [
+            "7",
+            "seven"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "uppercase-partner-present-06",
+      "family": "uppercase-partner-present",
+      "args": {
+        "pairs": [
+          [
+            "Ş",
+            "Sh"
+          ],
+          [
+            "ş",
+            "sh"
+          ],
+          [
+            "7",
+            "seven"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "uppercase-partner-present-07",
+      "family": "uppercase-partner-present",
+      "args": {
+        "pairs": [
+          [
+            "Æ",
+            "Ae"
+          ],
+          [
+            "æ",
+            "ae"
+          ],
+          [
+            "7",
+            "seven"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "uppercase-partner-present-08",
+      "family": "uppercase-partner-present",
+      "args": {
+        "pairs": [
+          [
+            "Ö",
+            "Oe"
+          ],
+          [
+            "ö",
+            "oe"
+          ],
+          [
+            "7",
+            "seven"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "missing-after-ineligible-first-01",
+      "family": "missing-after-ineligible-first",
+      "args": {
+        "pairs": [
+          [
+            "X",
+            "existing"
+          ],
+          [
+            "a",
+            "a"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "missing-after-ineligible-first-02",
+      "family": "missing-after-ineligible-first",
+      "args": {
+        "pairs": [
+          [
+            "Æ",
+            "existing"
+          ],
+          [
+            "ø",
+            "oe"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "missing-after-ineligible-first-03",
+      "family": "missing-after-ineligible-first",
+      "args": {
+        "pairs": [
+          [
+            "Χ",
+            "existing"
+          ],
+          [
+            "β",
+            "beta"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "missing-after-ineligible-first-04",
+      "family": "missing-after-ineligible-first",
+      "args": {
+        "pairs": [
+          [
+            "Ü",
+            "existing"
+          ],
+          [
+            "ö",
+            "ue"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "missing-after-ineligible-first-05",
+      "family": "missing-after-ineligible-first",
+      "args": {
+        "pairs": [
+          [
+            "@",
+            "existing"
+          ],
+          [
+            "a",
+            "ay"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "missing-after-ineligible-first-06",
+      "family": "missing-after-ineligible-first",
+      "args": {
+        "pairs": [
+          [
+            "0",
+            "existing"
+          ],
+          [
+            "z",
+            "zed"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "missing-after-ineligible-first-07",
+      "family": "missing-after-ineligible-first",
+      "args": {
+        "pairs": [
+          [
+            "Ю",
+            "existing"
+          ],
+          [
+            "щ",
+            "sch"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "missing-after-ineligible-first-08",
+      "family": "missing-after-ineligible-first",
+      "args": {
+        "pairs": [
+          [
+            "文",
+            "existing"
+          ],
+          [
+            "ŋ",
+            "ng"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "same-key-different-translation-01",
+      "family": "same-key-different-translation",
+      "args": {
+        "pairs": [
+          [
+            "A",
+            "A"
+          ],
+          [
+            "a",
+            "Ay"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "same-key-different-translation-02",
+      "family": "same-key-different-translation",
+      "args": {
+        "pairs": [
+          [
+            "Ä",
+            "AE"
+          ],
+          [
+            "ä",
+            "ae"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "same-key-different-translation-03",
+      "family": "same-key-different-translation",
+      "args": {
+        "pairs": [
+          [
+            "Ø",
+            "O"
+          ],
+          [
+            "ø",
+            "oe"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "same-key-different-translation-04",
+      "family": "same-key-different-translation",
+      "args": {
+        "pairs": [
+          [
+            "Χ",
+            "Kh"
+          ],
+          [
+            "χ",
+            "ch"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "same-key-different-translation-05",
+      "family": "same-key-different-translation",
+      "args": {
+        "pairs": [
+          [
+            "Ж",
+            "J"
+          ],
+          [
+            "ж",
+            "zh"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "same-key-different-translation-06",
+      "family": "same-key-different-translation",
+      "args": {
+        "pairs": [
+          [
+            "Þ",
+            "Thorn"
+          ],
+          [
+            "þ",
+            "th"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "same-key-different-translation-07",
+      "family": "same-key-different-translation",
+      "args": {
+        "pairs": [
+          [
+            "SS",
+            "Sharp"
+          ],
+          [
+            "ß",
+            "ss"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "same-key-different-translation-08",
+      "family": "same-key-different-translation",
+      "args": {
+        "pairs": [
+          [
+            "I",
+            "Dotless"
+          ],
+          [
+            "ı",
+            "i"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "duplicate-input-rows-01",
+      "family": "duplicate-input-rows",
+      "args": {
+        "pairs": [
+          [
+            "b",
+            "b"
+          ],
+          [
+            "b",
+            "b"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "duplicate-input-rows-02",
+      "family": "duplicate-input-rows",
+      "args": {
+        "pairs": [
+          [
+            "ö",
+            "oe"
+          ],
+          [
+            "ö",
+            "oe"
+          ],
+          [
+            "ü",
+            "ue"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "duplicate-input-rows-03",
+      "family": "duplicate-input-rows",
+      "args": {
+        "pairs": [
+          [
+            "a",
+            "ay"
+          ],
+          [
+            "a",
+            "a"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "duplicate-input-rows-04",
+      "family": "duplicate-input-rows",
+      "args": {
+        "pairs": [
+          [
+            "A",
+            "Ay"
+          ],
+          [
+            "a",
+            "ay"
+          ],
+          [
+            "a",
+            "ay"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "duplicate-input-rows-05",
+      "family": "duplicate-input-rows",
+      "args": {
+        "pairs": [
+          [
+            "γ",
+            "g"
+          ],
+          [
+            "γ",
+            "g"
+          ],
+          [
+            "Γ",
+            "G"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "duplicate-input-rows-06",
+      "family": "duplicate-input-rows",
+      "args": {
+        "pairs": [
+          [
+            "ж",
+            "zh"
+          ],
+          [
+            "ж",
+            "j"
+          ],
+          [
+            "ж",
+            "zh"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "duplicate-input-rows-07",
+      "family": "duplicate-input-rows",
+      "args": {
+        "pairs": [
+          [
+            "x",
+            "ex"
+          ],
+          [
+            "x",
+            "ex"
+          ],
+          [
+            "y",
+            "why"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "unicode-uppercase-expansion-01",
+      "family": "unicode-uppercase-expansion",
+      "args": {
+        "pairs": [
+          [
+            "Q",
+            "queue"
+          ],
+          [
+            "ß",
+            "ss"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "unicode-uppercase-expansion-02",
+      "family": "unicode-uppercase-expansion",
+      "args": {
+        "pairs": [
+          [
+            "Q",
+            "queue"
+          ],
+          [
+            "ﬀ",
+            "ff"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "unicode-uppercase-expansion-03",
+      "family": "unicode-uppercase-expansion",
+      "args": {
+        "pairs": [
+          [
+            "Q",
+            "queue"
+          ],
+          [
+            "ﬁ",
+            "fi"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "unicode-uppercase-expansion-04",
+      "family": "unicode-uppercase-expansion",
+      "args": {
+        "pairs": [
+          [
+            "Q",
+            "queue"
+          ],
+          [
+            "ﬂ",
+            "fl"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "unicode-uppercase-expansion-05",
+      "family": "unicode-uppercase-expansion",
+      "args": {
+        "pairs": [
+          [
+            "Q",
+            "queue"
+          ],
+          [
+            "ﬃ",
+            "ffi"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "unicode-uppercase-expansion-06",
+      "family": "unicode-uppercase-expansion",
+      "args": {
+        "pairs": [
+          [
+            "Q",
+            "queue"
+          ],
+          [
+            "ﬄ",
+            "ffl"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "unicode-uppercase-expansion-07",
+      "family": "unicode-uppercase-expansion",
+      "args": {
+        "pairs": [
+          [
+            "Q",
+            "queue"
+          ],
+          [
+            "ǰ",
+            "j"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "unicode-uppercase-expansion-08",
+      "family": "unicode-uppercase-expansion",
+      "args": {
+        "pairs": [
+          [
+            "Q",
+            "queue"
+          ],
+          [
+            "ΰ",
+            "y"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "distinct-unicode-spellings-01",
+      "family": "distinct-unicode-spellings",
+      "args": {
+        "pairs": [
+          [
+            "é",
+            "e"
+          ],
+          [
+            "é",
+            "e"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "distinct-unicode-spellings-02",
+      "family": "distinct-unicode-spellings",
+      "args": {
+        "pairs": [
+          [
+            "É",
+            "E"
+          ],
+          [
+            "é",
+            "e"
+          ],
+          [
+            "é",
+            "e"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "distinct-unicode-spellings-03",
+      "family": "distinct-unicode-spellings",
+      "args": {
+        "pairs": [
+          [
+            "ü",
+            "ue"
+          ],
+          [
+            "ü",
+            "ue"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "distinct-unicode-spellings-04",
+      "family": "distinct-unicode-spellings",
+      "args": {
+        "pairs": [
+          [
+            "Ä",
+            "Ae"
+          ],
+          [
+            "ä",
+            "ae"
+          ],
+          [
+            "Ä",
+            "Ae"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "distinct-unicode-spellings-05",
+      "family": "distinct-unicode-spellings",
+      "args": {
+        "pairs": [
+          [
+            "ç",
+            "c"
+          ],
+          [
+            "ç",
+            "c"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "distinct-unicode-spellings-06",
+      "family": "distinct-unicode-spellings",
+      "args": {
+        "pairs": [
+          [
+            "ñ",
+            "en"
+          ],
+          [
+            "Ñ",
+            "En"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "distinct-unicode-spellings-07",
+      "family": "distinct-unicode-spellings",
+      "args": {
+        "pairs": [
+          [
+            "ö",
+            "oe"
+          ],
+          [
+            "ö",
+            "oe"
+          ],
+          [
+            "Ö",
+            "Oe"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "translation-capitalization-01",
+      "family": "translation-capitalization",
+      "args": {
+        "pairs": [
+          [
+            "ø",
+            "aE"
+          ],
+          [
+            "q",
+            "queue"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "translation-capitalization-02",
+      "family": "translation-capitalization",
+      "args": {
+        "pairs": [
+          [
+            "ø",
+            "ALLCAPS"
+          ],
+          [
+            "q",
+            "queue"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "translation-capitalization-03",
+      "family": "translation-capitalization",
+      "args": {
+        "pairs": [
+          [
+            "ø",
+            "ßtraße"
+          ],
+          [
+            "q",
+            "queue"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "translation-capitalization-04",
+      "family": "translation-capitalization",
+      "args": {
+        "pairs": [
+          [
+            "ø",
+            "4X"
+          ],
+          [
+            "q",
+            "queue"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "translation-capitalization-05",
+      "family": "translation-capitalization",
+      "args": {
+        "pairs": [
+          [
+            "ø",
+            "two WORDS"
+          ],
+          [
+            "q",
+            "queue"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "translation-capitalization-06",
+      "family": "translation-capitalization",
+      "args": {
+        "pairs": [
+          [
+            "ø",
+            "ijssel"
+          ],
+          [
+            "q",
+            "queue"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "translation-capitalization-07",
+      "family": "translation-capitalization",
+      "args": {
+        "pairs": [
+          [
+            "ø",
+            ""
+          ],
+          [
+            "q",
+            "queue"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "translation-capitalization-08",
+      "family": "translation-capitalization",
+      "args": {
+        "pairs": [
+          [
+            "ø",
+            "ÉCHO"
+          ],
+          [
+            "q",
+            "queue"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "only-first-needs-partner-01",
+      "family": "only-first-needs-partner",
+      "args": {
+        "pairs": [
+          [
+            "x",
+            "x"
+          ],
+          [
+            "Y",
+            "Why"
+          ],
+          [
+            "y",
+            "why"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "only-first-needs-partner-02",
+      "family": "only-first-needs-partner",
+      "args": {
+        "pairs": [
+          [
+            "ж",
+            "zh"
+          ],
+          [
+            "Y",
+            "Why"
+          ],
+          [
+            "y",
+            "why"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "only-first-needs-partner-03",
+      "family": "only-first-needs-partner",
+      "args": {
+        "pairs": [
+          [
+            "ç",
+            "c"
+          ],
+          [
+            "Y",
+            "Why"
+          ],
+          [
+            "y",
+            "why"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "only-first-needs-partner-04",
+      "family": "only-first-needs-partner",
+      "args": {
+        "pairs": [
+          [
+            "ß",
+            "ss"
+          ],
+          [
+            "Y",
+            "Why"
+          ],
+          [
+            "y",
+            "why"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "only-first-needs-partner-05",
+      "family": "only-first-needs-partner",
+      "args": {
+        "pairs": [
+          [
+            "ŋ",
+            "ng"
+          ],
+          [
+            "Y",
+            "Why"
+          ],
+          [
+            "y",
+            "why"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "only-first-needs-partner-06",
+      "family": "only-first-needs-partner",
+      "args": {
+        "pairs": [
+          [
+            "ö",
+            "oe"
+          ],
+          [
+            "Y",
+            "Why"
+          ],
+          [
+            "y",
+            "why"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "only-first-needs-partner-07",
+      "family": "only-first-needs-partner",
+      "args": {
+        "pairs": [
+          [
+            "þ",
+            "th"
+          ],
+          [
+            "Y",
+            "Why"
+          ],
+          [
+            "y",
+            "why"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "only-first-needs-partner-08",
+      "family": "only-first-needs-partner",
+      "args": {
+        "pairs": [
+          [
+            "π",
+            "pi"
+          ],
+          [
+            "Y",
+            "Why"
+          ],
+          [
+            "y",
+            "why"
+          ]
+        ]
+      }
+    }
+  ],
+  "provenance": {
+    "pr_url": "https://github.com/un33k/python-slugify/pull/148",
+    "author": "mib1185",
+    "reviewer": "un33k",
+    "reviewer_account_type": "User",
+    "reviewer_association": "OWNER",
+    "review_kind": "owner merge confirmation in PR conversation",
+    "review_text": "Merged.  Thx",
+    "review_record_id": 1934714421,
+    "review_api_url": "https://api.github.com/repos/un33k/python-slugify/issues/comments/1934714421",
+    "merged_at": "2024-02-08T18:23:57Z",
+    "merge_sha": "a243ccdc6d2b650b83782e03893e8f117356aeff",
+    "head_sha": "83d358fb5cc4c3a2fa6dbdd400c79f7becc7c8bc",
+    "sources": {
+      "starter": {
+        "path": "slugify/special.py",
+        "commit": "0116509edb107e503443bb4cdbeb088ee71e40cc",
+        "url": "https://github.com/un33k/python-slugify/blob/0116509edb107e503443bb4cdbeb088ee71e40cc/slugify/special.py",
+        "git_blob_sha1": "0b602cf6bebfb9002b79e1fec330b097535afdf8",
+        "sha256": "69df9e579283cd656d720d8e04ccaf67a65edf35e5f8aa9b2e961ef577417986",
+        "bytes": 1247
+      },
+      "reference": {
+        "path": "slugify/special.py",
+        "commit": "83d358fb5cc4c3a2fa6dbdd400c79f7becc7c8bc",
+        "url": "https://github.com/un33k/python-slugify/blob/83d358fb5cc4c3a2fa6dbdd400c79f7becc7c8bc/slugify/special.py",
+        "git_blob_sha1": "918cb2add83f5135b4e9528956abaddeff9c6893",
+        "sha256": "f1b1c03c69d9fb591eb96e31d9665d15755bf4b1684bb8bd268e2dcbfd83f210",
+        "bytes": 1222
+      }
+    },
+    "extraction": "Both editable strings contain the entire pinned upstream implementation module, byte-for-byte when encoded as UTF-8. No implementation extraction, code edits, external dependencies or stubs.",
+    "adapter_scope": "The standard-library-only adapter converts JSON rows to tuple entries in a fresh list and renders the returned list. It checks the declared row types, order, values and caller-visible list contents. Identity is unscored. The probe domain contains well-typed lists; exception behavior on invalid types and the integration of these tables with the slugify entry point were not graded.",
+    "probe_construction": "The three complete upstream language lists come from literals in the starter. Other lists are curator-constructed boundaries spanning completeness, duplicates, pair collisions, Unicode uppercasing, and capitalization. They are not historical upstream tests.",
+    "upstream_tests": {
+      "path": "test.py",
+      "commit": "83d358fb5cc4c3a2fa6dbdd400c79f7becc7c8bc",
+      "url": "https://github.com/un33k/python-slugify/blob/83d358fb5cc4c3a2fa6dbdd400c79f7becc7c8bc/test.py",
+      "git_blob_sha1": "69ea0f0208bf9de10bfde85ee972db899510f678",
+      "sha256": "b357a82ad482380c119ff6cf8e7e58b1e5796ab4b0959e5b4f232edc5e037eef",
+      "bytes": 24499,
+      "full_text": "# -*- coding: utf-8 -*-\nimport io\nimport sys\nimport unittest\nfrom contextlib import contextmanager\n\nfrom slugify import PRE_TRANSLATIONS\nfrom slugify import slugify\nfrom slugify import smart_truncate\nfrom slugify.__main__ import slugify_params, parse_args\n\n\nclass TestSlugify(unittest.TestCase):\n\n    def test_extraneous_seperators(self):\n\n        txt = \"This is a test ---\"\n        r = slugify(txt)\n        self.assertEqual(r, \"this-is-a-test\")\n\n        txt = \"___This is a test ---\"\n        r = slugify(txt)\n        self.assertEqual(r, \"this-is-a-test\")\n\n        txt = \"___This is a test___\"\n        r = slugify(txt)\n        self.assertEqual(r, \"this-is-a-test\")\n\n    def test_non_word_characters(self):\n        txt = \"This -- is a ## test ---\"\n        r = slugify(txt)\n        self.assertEqual(r, \"this-is-a-test\")\n\n    def test_phonetic_conversion_of_eastern_scripts(self):\n        txt = '影師嗎'\n        r = slugify(txt)\n        self.assertEqual(r, \"ying-shi-ma\")\n\n    def test_accented_text(self):\n        txt = '𝐚́́𝕒́àáâäãąā'\n        r = slugify(txt)\n        self.assertEqual(r, \"aaaaaaaaa\")\n\n        txt = 'C\\'est déjà l\\'été.'\n        r = slugify(txt)\n        self.assertEqual(r, \"c-est-deja-l-ete\")\n\n        txt = 'Nín hǎo. Wǒ shì zhōng guó rén'\n        r = slugify(txt)\n        self.assertEqual(r, \"nin-hao-wo-shi-zhong-guo-ren\")\n\n    def test_accented_text_with_non_word_characters(self):\n        txt = 'jaja---lol-méméméoo--a'\n        r = slugify(txt)\n        self.assertEqual(r, \"jaja-lol-mememeoo-a\")\n\n    def test_cyrillic_text(self):\n        txt = 'Компьютер'\n        r = slugify(txt)\n        self.assertEqual(r, \"kompiuter\")\n\n    def test_max_length(self):\n        txt = 'jaja---lol-méméméoo--a'\n        r = slugify(txt, max_length=9)\n        self.assertEqual(r, \"jaja-lol\")\n\n        txt = 'jaja---lol-méméméoo--a'\n        r = slugify(txt, max_length=15)\n        self.assertEqual(r, \"jaja-lol-mememe\")\n\n    def test_max_length_cutoff_not_required(self):\n        txt = 'jaja---lol-méméméoo--a'\n        r = slugify(txt, max_length=50)\n        self.assertEqual(r, \"jaja-lol-mememeoo-a\")\n\n    def test_word_boundary(self):\n        txt = 'jaja---lol-méméméoo--a'\n        r = slugify(txt, max_length=15, word_boundary=True)\n        self.assertEqual(r, \"jaja-lol-a\")\n\n        txt = 'jaja---lol-méméméoo--a'\n        r = slugify(txt, max_length=17, word_boundary=True)\n        self.assertEqual(r, \"jaja-lol-mememeoo\")\n\n        txt = 'jaja---lol-méméméoo--a'\n        r = slugify(txt, max_length=18, word_boundary=True)\n        self.assertEqual(r, \"jaja-lol-mememeoo\")\n\n        txt = 'jaja---lol-méméméoo--a'\n        r = slugify(txt, max_length=19, word_boundary=True)\n        self.assertEqual(r, \"jaja-lol-mememeoo-a\")\n\n    def test_custom_separator(self):\n        txt = 'jaja---lol-méméméoo--a'\n        r = slugify(txt, max_length=20, word_boundary=True, separator=\".\")\n        self.assertEqual(r, \"jaja.lol.mememeoo.a\")\n\n    def test_multi_character_separator(self):\n        txt = 'jaja---lol-méméméoo--a'\n        r = slugify(txt, max_length=20, word_boundary=True, separator=\"ZZZZZZ\")\n        self.assertEqual(r, \"jajaZZZZZZlolZZZZZZmememeooZZZZZZa\")\n\n    def test_save_order(self):\n        txt = 'one two three four five'\n        r = slugify(txt, max_length=13, word_boundary=True, save_order=True)\n        self.assertEqual(r, \"one-two-three\")\n\n        txt = 'one two three four five'\n        r = slugify(txt, max_length=13, word_boundary=True, save_order=False)\n        self.assertEqual(r, \"one-two-three\")\n\n        txt = 'one two three four five'\n        r = slugify(txt, max_length=12, word_boundary=True, save_order=False)\n        self.assertEqual(r, \"one-two-four\")\n\n        txt = 'one two three four five'\n        r = slugify(txt, max_length=12, word_boundary=True, save_order=True)\n        self.assertEqual(r, \"one-two\")\n\n    def test_stopword_removal(self):\n        txt = 'this has a stopword'\n        r = slugify(txt, stopwords=['stopword'])\n        self.assertEqual(r, 'this-has-a')\n\n    def test_stopword_removal_casesensitive(self):\n        txt = 'thIs Has a stopword Stopword'\n        r = slugify(txt, stopwords=['Stopword'], lowercase=False)\n        self.assertEqual(r, 'thIs-Has-a-stopword')\n\n    def test_multiple_stopword_occurances(self):\n        txt = 'the quick brown fox jumps over the lazy dog'\n        r = slugify(txt, stopwords=['the'])\n        self.assertEqual(r, 'quick-brown-fox-jumps-over-lazy-dog')\n\n    def test_differently_cased_stopword_match(self):\n        txt = 'Foo A FOO B foo C'\n        r = slugify(txt, stopwords=['foo'])\n        self.assertEqual(r, 'a-b-c')\n\n        txt = 'Foo A FOO B foo C'\n        r = slugify(txt, stopwords=['FOO'])\n        self.assertEqual(r, 'a-b-c')\n\n    def test_multiple_stopwords(self):\n        txt = 'the quick brown fox jumps over the lazy dog in a hurry'\n        r = slugify(txt, stopwords=['the', 'in', 'a', 'hurry'])\n        self.assertEqual(r, 'quick-brown-fox-jumps-over-lazy-dog')\n\n    def test_stopwords_with_different_separator(self):\n        txt = 'the quick brown fox jumps over the lazy dog'\n        r = slugify(txt, stopwords=['the'], separator=' ')\n        self.assertEqual(r, 'quick brown fox jumps over lazy dog')\n\n    def test_html_entities_on(self):\n        txt = 'foo &amp; bar'\n        r = slugify(txt)\n        self.assertEqual(r, 'foo-bar')\n\n    def test_html_entities_off(self):\n        txt = 'foo &amp; bar'\n        r = slugify(txt, entities=False)\n        self.assertEqual(r, 'foo-amp-bar')\n\n    def test_html_decimal_on(self):\n        txt = '&#381;'\n        r = slugify(txt, decimal=True)\n        self.assertEqual(r, 'z')\n\n    def test_html_decimal_off(self):\n        txt = '&#381;'\n        r = slugify(txt, entities=False, decimal=False)\n        self.assertEqual(r, '381')\n\n    def test_html_hexadecimal_on(self):\n        txt = '&#x17D;'\n        r = slugify(txt, hexadecimal=True)\n        self.assertEqual(r, 'z')\n\n    def test_html_hexadecimal_off(self):\n        txt = '&#x17D;'\n        r = slugify(txt, hexadecimal=False)\n        self.assertEqual(r, 'x17d')\n\n    def test_starts_with_number(self):\n        txt = '10 amazing secrets'\n        r = slugify(txt)\n        self.assertEqual(r, '10-amazing-secrets')\n\n    def test_contains_numbers(self):\n        txt = 'buildings with 1000 windows'\n        r = slugify(txt)\n        self.assertEqual(r, 'buildings-with-1000-windows')\n\n    def test_ends_with_number(self):\n        txt = 'recipe number 3'\n        r = slugify(txt)\n        self.assertEqual(r, 'recipe-number-3')\n\n    def test_numbers_only(self):\n        txt = '404'\n        r = slugify(txt)\n        self.assertEqual(r, '404')\n\n    def test_numbers_and_symbols(self):\n        txt = '1,000 reasons you are #1'\n        r = slugify(txt)\n        self.assertEqual(r, '1000-reasons-you-are-1')\n\n    def test_regex_pattern_keep_underscore(self):\n        txt = \"___This is a test___\"\n        regex_pattern = r'[^-a-z0-9_]+'\n        r = slugify(txt, regex_pattern=regex_pattern)\n        self.assertEqual(r, \"___this-is-a-test___\")\n\n    def test_regex_pattern_keep_underscore_with_underscore_as_separator(self):\n        \"\"\"\n        The regex_pattern turns the power to the caller.\n        Hence the caller must ensure that a custom separator doesn't clash\n        with the regex_pattern.\n        \"\"\"\n        txt = \"___This is a test___\"\n        regex_pattern = r'[^-a-z0-9_]+'\n        r = slugify(txt, separator='_', regex_pattern=regex_pattern)\n        self.assertNotEqual(r, \"_this_is_a_test_\")\n\n    def test_replacements(self):\n        txt = '10 | 20 %'\n        r = slugify(txt, replacements=[['|', 'or'], ['%', 'percent']])\n        self.assertEqual(r, \"10-or-20-percent\")\n\n        txt = 'I ♥ 🦄'\n        r = slugify(txt, replacements=[['♥', 'amour'], ['🦄', 'licorne']])\n        self.assertEqual(r, \"i-amour-licorne\")\n\n    def test_replacements_german_umlaut_custom(self):\n        txt = 'ÜBER Über German Umlaut'\n        r = slugify(txt, replacements=[['Ü', 'UE'], ['ü', 'ue']])\n        self.assertEqual(r, \"ueber-ueber-german-umlaut\")\n\n    def test_pre_translation(self):\n        self.assertEqual(PRE_TRANSLATIONS, [('Ю', 'U'), ('Щ', 'Sch'), ('У', 'Y'), ('Х', 'H'), ('Я', 'Ya'), ('Ё', 'E'), ('ё', 'e'), ('я', 'ya'), ('х', 'h'), ('у', 'y'), ('щ', 'sch'), ('ю', 'u'), ('Ü', 'Ue'), ('Ö', 'Oe'), ('Ä', 'Ae'), ('ä', 'ae'), ('ö', 'oe'), ('ü', 'ue'), ('Ϋ́', 'Y'), ('Ϋ', 'Y'), ('Ύ', 'Y'), ('Υ', 'Y'), ('Χ', 'Ch'), ('χ', 'ch'), ('Ξ', 'X'), ('ϒ', 'Y'), ('υ', 'y'), ('ύ', 'y'), ('ϋ', 'y'), ('ΰ', 'y')])\n\nclass TestSlugifyUnicode(unittest.TestCase):\n\n    def test_extraneous_seperators(self):\n\n        txt = \"This is a test ---\"\n        r = slugify(txt, allow_unicode=True)\n        self.assertEqual(r, \"this-is-a-test\")\n\n        txt = \"___This is a test ---\"\n        r = slugify(txt, allow_unicode=True)\n        self.assertEqual(r, \"this-is-a-test\")\n\n        txt = \"___This is a test___\"\n        r = slugify(txt, allow_unicode=True)\n        self.assertEqual(r, \"this-is-a-test\")\n\n    def test_non_word_characters(self):\n        txt = \"This -- is a ## test ---\"\n        r = slugify(txt, allow_unicode=True)\n        self.assertEqual(r, \"this-is-a-test\")\n\n    def test_phonetic_conversion_of_eastern_scripts(self):\n        txt = '影師嗎'\n        r = slugify(txt, allow_unicode=True)\n        self.assertEqual(r, txt)\n\n    def test_accented_text(self):\n        txt = 'C\\'est déjà l\\'été.'\n        r = slugify(txt, allow_unicode=True)\n        self.assertEqual(r, \"c-est-déjà-l-été\")\n\n        txt = 'Nín hǎo. Wǒ shì zhōng guó rén'\n        r = slugify(txt, allow_unicode=True)\n        self.assertEqual(r, \"nín-hǎo-wǒ-shì-zhōng-guó-rén\")\n\n    def test_accented_text_with_non_word_characters(self):\n        txt = 'jaja---lol-méméméoo--a'\n        r = slugify(txt, allow_unicode=True)\n        self.assertEqual(r, \"jaja-lol-méméméoo-a\")\n\n    def test_cyrillic_text(self):\n        txt = 'Компьютер'\n        r = slugify(txt, allow_unicode=True)\n        self.assertEqual(r, \"компьютер\")\n\n    def test_max_length(self):\n        txt = 'jaja---lol-méméméoo--a'\n        r = slugify(txt, allow_unicode=True, max_length=9)\n        self.assertEqual(r, \"jaja-lol\")\n\n        txt = 'jaja---lol-méméméoo--a'\n        r = slugify(txt, allow_unicode=True, max_length=15)\n        self.assertEqual(r, \"jaja-lol-mémémé\")\n\n    def test_max_length_cutoff_not_required(self):\n        txt = 'jaja---lol-méméméoo--a'\n        r = slugify(txt, allow_unicode=True, max_length=50)\n        self.assertEqual(r, \"jaja-lol-méméméoo-a\")\n\n    def test_word_boundary(self):\n        txt = 'jaja---lol-méméméoo--a'\n        r = slugify(txt, allow_unicode=True, max_length=15, word_boundary=True)\n        self.assertEqual(r, \"jaja-lol-a\")\n\n        txt = 'jaja---lol-méméméoo--a'\n        r = slugify(txt, allow_unicode=True, max_length=17, word_boundary=True)\n        self.assertEqual(r, \"jaja-lol-méméméoo\")\n\n        txt = 'jaja---lol-méméméoo--a'\n        r = slugify(txt, allow_unicode=True, max_length=18, word_boundary=True)\n        self.assertEqual(r, \"jaja-lol-méméméoo\")\n\n        txt = 'jaja---lol-méméméoo--a'\n        r = slugify(txt, allow_unicode=True, max_length=19, word_boundary=True)\n        self.assertEqual(r, \"jaja-lol-méméméoo-a\")\n\n    def test_custom_separator(self):\n        txt = 'jaja---lol-méméméoo--a'\n        r = slugify(txt, allow_unicode=True, max_length=20, word_boundary=True, separator=\".\")\n        self.assertEqual(r, \"jaja.lol.méméméoo.a\")\n\n    def test_multi_character_separator(self):\n        txt = 'jaja---lol-méméméoo--a'\n        r = slugify(txt, allow_unicode=True, max_length=20, word_boundary=True, separator=\"ZZZZZZ\")\n        self.assertEqual(r, \"jajaZZZZZZlolZZZZZZméméméooZZZZZZa\")\n\n    def test_save_order(self):\n        txt = 'one two three four five'\n        r = slugify(txt, allow_unicode=True, max_length=13, word_boundary=True, save_order=True)\n        self.assertEqual(r, \"one-two-three\")\n\n        txt = 'one two three four five'\n        r = slugify(txt, allow_unicode=True, max_length=13, word_boundary=True, save_order=False)\n        self.assertEqual(r, \"one-two-three\")\n\n        txt = 'one two three four five'\n        r = slugify(txt, allow_unicode=True, max_length=12, word_boundary=True, save_order=False)\n        self.assertEqual(r, \"one-two-four\")\n\n        txt = 'one two three four five'\n        r = slugify(txt, allow_unicode=True, max_length=12, word_boundary=True, save_order=True)\n        self.assertEqual(r, \"one-two\")\n\n    def test_save_order_rtl(self):\n        \"\"\"For right-to-left unicode languages\"\"\"\n        txt = 'دو سه چهار پنج'\n        r = slugify(txt, allow_unicode=True, max_length=10, word_boundary=True, save_order=True)\n        self.assertEqual(r, \"دو-سه-چهار\")\n\n        txt = 'دو سه چهار پنج'\n        r = slugify(txt, allow_unicode=True, max_length=10, word_boundary=True, save_order=False)\n        self.assertEqual(r, \"دو-سه-چهار\")\n\n        txt = 'دو سه چهار پنج'\n        r = slugify(txt, allow_unicode=True, max_length=9, word_boundary=True, save_order=False)\n        self.assertEqual(r, \"دو-سه-پنج\")\n\n        txt = 'دو سه چهار پنج'\n        r = slugify(txt, allow_unicode=True, max_length=9, word_boundary=True, save_order=True)\n        self.assertEqual(r, \"دو-سه\")\n\n    def test_stopword_removal(self):\n        txt = 'this has a stopword'\n        r = slugify(txt, allow_unicode=True, stopwords=['stopword'])\n        self.assertEqual(r, 'this-has-a')\n\n        txt = 'this has a Öländ'\n        r = slugify(txt, allow_unicode=True, stopwords=['Öländ'])\n        self.assertEqual(r, 'this-has-a')\n\n    def test_stopword_removal_casesensitive(self):\n        txt = 'thIs Has a stopword Stopword'\n        r = slugify(txt, allow_unicode=True, stopwords=['Stopword'], lowercase=False)\n        self.assertEqual(r, 'thIs-Has-a-stopword')\n\n        txt = 'thIs Has a öländ Öländ'\n        r = slugify(txt, allow_unicode=True, stopwords=['Öländ'], lowercase=False)\n        self.assertEqual(r, 'thIs-Has-a-öländ')\n\n    def test_multiple_stopword_occurances(self):\n        txt = 'the quick brown fox jumps over the lazy dog'\n        r = slugify(txt, allow_unicode=True, stopwords=['the'])\n        self.assertEqual(r, 'quick-brown-fox-jumps-over-lazy-dog')\n\n    def test_differently_cased_stopword_match(self):\n        txt = 'Foo A FOO B foo C'\n        r = slugify(txt, allow_unicode=True, stopwords=['foo'])\n        self.assertEqual(r, 'a-b-c')\n\n        txt = 'Foo A FOO B foo C'\n        r = slugify(txt, allow_unicode=True, stopwords=['FOO'])\n        self.assertEqual(r, 'a-b-c')\n\n    def test_multiple_stopwords(self):\n        txt = 'the quick brown fox jumps over the lazy dog in a hurry'\n        r = slugify(txt, allow_unicode=True, stopwords=['the', 'in', 'a', 'hurry'])\n        self.assertEqual(r, 'quick-brown-fox-jumps-over-lazy-dog')\n\n    def test_stopwords_with_different_separator(self):\n        txt = 'the quick brown fox jumps over the lazy dog'\n        r = slugify(txt, allow_unicode=True, stopwords=['the'], separator=' ')\n        self.assertEqual(r, 'quick brown fox jumps over lazy dog')\n\n    def test_html_entities_on(self):\n        txt = 'foo &amp; bar'\n        r = slugify(txt, allow_unicode=True)\n        self.assertEqual(r, 'foo-bar')\n\n    def test_html_entities_off(self):\n        txt = 'foo &amp; bår'\n        r = slugify(txt, allow_unicode=True, entities=False)\n        self.assertEqual(r, 'foo-amp-bår')\n\n    def test_html_decimal_on(self):\n        txt = '&#381;'\n        r = slugify(txt, allow_unicode=True, decimal=True)\n        self.assertEqual(r, 'ž')\n\n    def test_html_decimal_off(self):\n        txt = '&#381;'\n        r = slugify(txt, allow_unicode=True, entities=False, decimal=False)\n        self.assertEqual(r, '381')\n\n    def test_html_hexadecimal_on(self):\n        txt = '&#x17D;'\n        r = slugify(txt, allow_unicode=True, hexadecimal=True)\n        self.assertEqual(r, 'ž')\n\n    def test_html_hexadecimal_off(self):\n        txt = '&#x17D;'\n        r = slugify(txt, allow_unicode=True, hexadecimal=False)\n        self.assertEqual(r, 'x17d')\n\n    def test_starts_with_number(self):\n        txt = '10 amazing secrets'\n        r = slugify(txt, allow_unicode=True)\n        self.assertEqual(r, '10-amazing-secrets')\n\n    def test_contains_numbers(self):\n        txt = 'buildings with 1000 windows'\n        r = slugify(txt, allow_unicode=True)\n        self.assertEqual(r, 'buildings-with-1000-windows')\n\n    def test_ends_with_number(self):\n        txt = 'recipe number 3'\n        r = slugify(txt, allow_unicode=True)\n        self.assertEqual(r, 'recipe-number-3')\n\n    def test_numbers_only(self):\n        txt = '404'\n        r = slugify(txt, allow_unicode=True)\n        self.assertEqual(r, '404')\n\n    def test_numbers_and_symbols(self):\n        txt = '1,000 reasons you are #1'\n        r = slugify(txt, allow_unicode=True)\n        self.assertEqual(r, '1000-reasons-you-are-1')\n\n        txt = '۱,۰۰۰ reasons you are #۱'\n        r = slugify(txt, allow_unicode=True)\n        self.assertEqual(r, '۱۰۰۰-reasons-you-are-۱')\n\n    def test_regex_pattern_keep_underscore(self):\n        \"\"\"allowing unicode should not overrule the passed regex_pattern\"\"\"\n        txt = \"___This is a test___\"\n        regex_pattern = r'[^-a-z0-9_]+'\n        r = slugify(txt, allow_unicode=True, regex_pattern=regex_pattern)\n        self.assertEqual(r, \"___this-is-a-test___\")\n\n    def test_regex_pattern_keep_underscore_with_underscore_as_separator(self):\n        \"\"\"\n        The regex_pattern turns the power to the caller.\n        Hence, the caller must ensure that a custom separator doesn't clash\n        with the regex_pattern.\n        \"\"\"\n        txt = \"___This is a test___\"\n        regex_pattern = r'[^-a-z0-9_]+'\n        r = slugify(txt, allow_unicode=True, separator='_', regex_pattern=regex_pattern)\n        self.assertNotEqual(r, \"_this_is_a_test_\")\n\n    def test_replacements(self):\n        txt = '10 | 20 %'\n        r = slugify(txt, allow_unicode=True, replacements=[['|', 'or'], ['%', 'percent']])\n        self.assertEqual(r, \"10-or-20-percent\")\n\n        txt = 'I ♥ 🦄'\n        r = slugify(txt, allow_unicode=True, replacements=[['♥', 'amour'], ['🦄', 'licorne']])\n        self.assertEqual(r, \"i-amour-licorne\")\n\n        txt = 'I ♥ 🦄'\n        r = slugify(txt, allow_unicode=True, replacements=[['♥', 'სიყვარული'], ['🦄', 'licorne']])\n        self.assertEqual(r, \"i-სიყვარული-licorne\")\n\n    def test_replacements_german_umlaut_custom(self):\n        txt = 'ÜBER Über German Umlaut'\n        r = slugify(txt, allow_unicode=True, replacements=[['Ü', 'UE'], ['ü', 'ue']])\n        self.assertEqual(r, \"ueber-ueber-german-umlaut\")\n\n    def test_emojis(self):\n        \"\"\"\n        allowing unicode shouldn't allow emojis, even in replacements.\n        the only exception is when it is allowed by the regex_pattern. regex_pattern overrules all\n        \"\"\"\n        txt = 'i love 🦄'\n        r = slugify(txt, allow_unicode=True)\n        self.assertEqual(r, \"i-love\")\n\n        txt = 'i love 🦄'\n        r = slugify(txt, allow_unicode=True, decimal=True)\n        self.assertEqual(r, \"i-love\")\n\n        txt = 'i love 🦄'\n        r = slugify(txt, allow_unicode=True, hexadecimal=True)\n        self.assertEqual(r, \"i-love\")\n\n        txt = 'i love 🦄'\n        r = slugify(txt, allow_unicode=True, entities=True)\n        self.assertEqual(r, \"i-love\")\n\n        txt = 'i love you'\n        r = slugify(txt, allow_unicode=True, replacements=[['you', '🦄']])\n        self.assertEqual(r, \"i-love\")\n\n        txt = 'i love 🦄'\n        r = slugify(txt, allow_unicode=True, regex_pattern=r'[^🦄]+')\n        self.assertEqual(r, \"🦄\")\n\n\nclass TestUtils(unittest.TestCase):\n\n    def test_smart_truncate_no_max_length(self):\n        txt = '1,000 reasons you are #1'\n        r = smart_truncate(txt)\n        self.assertEqual(r, txt)\n\n    def test_smart_truncate_no_seperator(self):\n        txt = '1,000 reasons you are #1'\n        r = smart_truncate(txt, max_length=100, separator='_')\n        self.assertEqual(r, txt)\n\n\nPY3 = sys.version_info.major == 3\n\n\n@contextmanager\ndef captured_stderr():\n    backup = sys.stderr\n    sys.stderr = io.StringIO() if PY3 else io.BytesIO()\n    try:\n        yield sys.stderr\n    finally:\n        sys.stderr = backup\n\n\n@contextmanager\ndef loaded_stdin(contents):\n    backup = sys.stdin\n    sys.stdin = io.StringIO(contents) if PY3 else io.BytesIO(contents)\n    try:\n        yield sys.stdin\n    finally:\n        sys.stdin = backup\n\n\nclass TestCommandParams(unittest.TestCase):\n    DEFAULTS = {\n        'entities': True,\n        'decimal': True,\n        'hexadecimal': True,\n        'max_length': 0,\n        'word_boundary': False,\n        'save_order': False,\n        'separator': '-',\n        'stopwords': None,\n        'lowercase': True,\n        'replacements': None\n    }\n\n    def get_params_from_cli(self, *argv):\n        args = parse_args([None] + list(argv))\n        return slugify_params(args)\n\n    def make_params(self, **values):\n        return dict(self.DEFAULTS, **values)\n\n    def assertParamsMatch(self, expected, checked):\n        reduced_checked = {}\n        for key in expected.keys():\n            reduced_checked[key] = checked[key]\n        self.assertEqual(expected, reduced_checked)\n\n    def test_defaults(self):\n        params = self.get_params_from_cli()\n        self.assertParamsMatch(self.DEFAULTS, params)\n\n    def test_negative_flags(self):\n        params = self.get_params_from_cli('--no-entities', '--no-decimal', '--no-hexadecimal', '--no-lowercase')\n        expected = self.make_params(entities=False, decimal=False, hexadecimal=False, lowercase=False)\n        self.assertFalse(expected['lowercase'])\n        self.assertFalse(expected['word_boundary'])\n        self.assertParamsMatch(expected, params)\n\n    def test_affirmative_flags(self):\n        params = self.get_params_from_cli('--word-boundary', '--save-order')\n        expected = self.make_params(word_boundary=True, save_order=True)\n        self.assertParamsMatch(expected, params)\n\n    def test_valued_arguments(self):\n        params = self.get_params_from_cli('--stopwords', 'abba', 'beatles', '--max-length', '98', '--separator', '+')\n        expected = self.make_params(stopwords=['abba', 'beatles'], max_length=98, separator='+')\n        self.assertParamsMatch(expected, params)\n\n    def test_replacements_right(self):\n        params = self.get_params_from_cli('--replacements', 'A->B', 'C->D')\n        expected = self.make_params(replacements=[['A', 'B'], ['C', 'D']])\n        self.assertParamsMatch(expected, params)\n\n    def test_replacements_wrong(self):\n        with self.assertRaises(SystemExit) as err, captured_stderr() as cse:\n            self.get_params_from_cli('--replacements', 'A--B')\n        self.assertEqual(err.exception.code, 2)\n        self.assertIn(\"Replacements must be of the form: ORIGINAL->REPLACED\", cse.getvalue())\n\n    def test_text_in_cli(self):\n        params = self.get_params_from_cli('Cool Text')\n        expected = self.make_params(text='Cool Text')\n        self.assertParamsMatch(expected, params)\n\n    def test_text_in_cli_multi(self):\n        params = self.get_params_from_cli('Cool', 'Text')\n        expected = self.make_params(text='Cool Text')\n        self.assertParamsMatch(expected, params)\n\n    def test_text_in_stdin(self):\n        with loaded_stdin(\"Cool Stdin\"):\n            params = self.get_params_from_cli('--stdin')\n        expected = self.make_params(text='Cool Stdin')\n        self.assertParamsMatch(expected, params)\n\n    def test_two_text_sources_fails(self):\n        with self.assertRaises(SystemExit) as err, captured_stderr() as cse:\n            self.get_params_from_cli('--stdin', 'Text')\n        self.assertEqual(err.exception.code, 2)\n        self.assertIn(\"Input strings and --stdin cannot work together\", cse.getvalue())\n\n    def test_multivalued_options_with_text(self):\n        text = \"the quick brown fox jumps over the lazy dog in a hurry\"\n        cli_args = \"--stopwords the in a hurry -- {}\".format(text).split()\n        params = self.get_params_from_cli(*cli_args)\n        self.assertEqual(params['text'], text)\n        self.assertEqual(params['stopwords'], ['the', 'in', 'a', 'hurry'])\n\n\nif __name__ == '__main__':\n    unittest.main()\n"
+    },
+    "license": {
+      "path": "LICENSE",
+      "commit": "83d358fb5cc4c3a2fa6dbdd400c79f7becc7c8bc",
+      "url": "https://github.com/un33k/python-slugify/blob/83d358fb5cc4c3a2fa6dbdd400c79f7becc7c8bc/LICENSE",
+      "git_blob_sha1": "82af695f594e8c1e83ee98db0bcae758620f1b63",
+      "sha256": "30ba4dc69a9f4dce132dd703937c7a93b573e2524604d2d5f92c5066514c0d4f",
+      "bytes": 1103,
+      "spdx": "MIT",
+      "full_text": "The MIT License\n\nCopyright (c) Val Neekman @ Neekware Inc. http://neekware.com\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in\nall copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN\nTHE SOFTWARE.\n"
+    },
+    "merge_source": {
+      "commit": "a243ccdc6d2b650b83782e03893e8f117356aeff",
+      "url": "https://github.com/un33k/python-slugify/blob/a243ccdc6d2b650b83782e03893e8f117356aeff/slugify/special.py",
+      "git_blob_sha1": "918cb2add83f5135b4e9528956abaddeff9c6893"
+    },
+    "preceding_owner_comment": {
+      "url": "https://github.com/un33k/python-slugify/pull/148#issuecomment-1934640441",
+      "date": "2024-02-08T17:47:10Z",
+      "text": "@mib1185 Great catch.  Please kindly point your PR to the ci branch instead."
+    },
+    "probe_replay": {
+      "unique_concrete_inputs": 82,
+      "families": 11,
+      "changed_inputs": 51,
+      "preserved_inputs": 31,
+      "unexpected_exceptions": 0,
+      "by_family": {
+        "upstream-language-tables": {
+          "changed": 3,
+          "preserved": 0
+        },
+        "empty-or-single": {
+          "changed": 0,
+          "preserved": 9
+        },
+        "multiple-lowercase-rows": {
+          "changed": 8,
+          "preserved": 0
+        },
+        "uppercase-partner-present": {
+          "changed": 0,
+          "preserved": 8
+        },
+        "missing-after-ineligible-first": {
+          "changed": 8,
+          "preserved": 0
+        },
+        "same-key-different-translation": {
+          "changed": 8,
+          "preserved": 0
+        },
+        "duplicate-input-rows": {
+          "changed": 4,
+          "preserved": 3
+        },
+        "unicode-uppercase-expansion": {
+          "changed": 8,
+          "preserved": 0
+        },
+        "distinct-unicode-spellings": {
+          "changed": 4,
+          "preserved": 3
+        },
+        "translation-capitalization": {
+          "changed": 8,
+          "preserved": 0
+        },
+        "only-first-needs-partner": {
+          "changed": 0,
+          "preserved": 8
+        }
+      },
+      "interpretation": "Offline direct calls to two historical revisions; the individual inputs are deliberately constructed and correlated."
+    },
+    "independent_upstream_checks": {
+      "source_url": "https://github.com/un33k/python-slugify/blob/83d358fb5cc4c3a2fa6dbdd400c79f7becc7c8bc/test.py#L240-L241",
+      "fixture": "The complete literal PRE_TRANSLATIONS in test_pre_translation includes the concatenated Cyrillic, German, and Greek replacement tables in that order.",
+      "procedure": "Extract and run the exact upstream unittest method against each complete module's import-time PRE_TRANSLATIONS, supplying a standard-library unittest.TestCase instance. Slices [0:12], [12:18] and [18:] of the test's literal also independently equal the three corresponding accepted helper observations.",
+      "executed_functions": [
+        "test_pre_translation"
+      ],
+      "outcomes": {
+        "starter": {
+          "passed": 0,
+          "failed": 1
+        },
+        "reference": {
+          "passed": 1,
+          "failed": 0
+        }
+      },
+      "literal_anchor_probe_ids": [
+        "upstream-language-tables-01",
+        "upstream-language-tables-02",
+        "upstream-language-tables-03"
+      ]
+    },
+    "observed_witness": {
+      "probe_id": "upstream-language-tables-02",
+      "args": {
+        "pairs": [
+          [
+            "ä",
+            "ae"
+          ],
+          [
+            "ö",
+            "oe"
+          ],
+          [
+            "ü",
+            "ue"
+          ]
+        ]
+      },
+      "starter": {
+        "rows": [
+          [
+            "Ä",
+            "Ae"
+          ],
+          [
+            "ä",
+            "ae"
+          ],
+          [
+            "ö",
+            "oe"
+          ],
+          [
+            "ü",
+            "ue"
+          ]
+        ],
+        "input_matches": true
+      },
+      "reference": {
+        "rows": [
+          [
+            "Ü",
+            "Ue"
+          ],
+          [
+            "Ö",
+            "Oe"
+          ],
+          [
+            "Ä",
+            "Ae"
+          ],
+          [
+            "ä",
+            "ae"
+          ],
+          [
+            "ö",
+            "oe"
+          ],
+          [
+            "ü",
+            "ue"
+          ]
+        ],
+        "input_matches": true
+      }
+    }
+  }
+}

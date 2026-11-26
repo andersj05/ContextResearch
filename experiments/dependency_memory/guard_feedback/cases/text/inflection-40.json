@@ -1,0 +1,917 @@
+{
+  "slug": "inflection-40",
+  "repo": "jpvanhal/inflection",
+  "pr": 40,
+  "review_url": "https://github.com/jpvanhal/inflection/pull/40#pullrequestreview-388518323",
+  "review_date": "2020-04-06T18:39:28Z",
+  "review_summary": "The author reported that passerby incorrectly pluralized as passerbies and requested the formal plural passersby. The owner approved the revision containing the forward and reverse rules and the literal dictionary example. The recorded approval itself is a thumbs-up.",
+  "source_path": "inflection.py",
+  "base_sha": "2d2d37951f6c8871d27a1c74a2c0c1fe6a9354fb",
+  "accepted_sha": "1969b3a06a9ff06d023863e388cf8af01978d297",
+  "target_name": "pluralize and singularize",
+  "prompt_context": "Support the formal plural of passerby and its reverse in Inflection, preserving existing noun and identifier handling. Each JSON object supplies method (pluralize or singularize) and word (a string). The named callable receives that string and returns its inflected spelling as one string. Capitalization, any prefix and every character of the returned spelling are observable. The supplied inputs are valid and should return normally.",
+  "starter": "# -*- coding: utf-8 -*-\n\"\"\"\n    inflection\n    ~~~~~~~~~~~~\n\n    A port of Ruby on Rails' inflector to Python.\n\n    :copyright: (c) 2012-2015 by Janne Vanhala\n\n    :license: MIT, see LICENSE for more details.\n\"\"\"\nimport re\nimport unicodedata\n\n__version__ = '0.3.1'\n\nPLURALS = [\n    (r\"(?i)(quiz)$\", r'\\1zes'),\n    (r\"(?i)^(oxen)$\", r'\\1'),\n    (r\"(?i)^(ox)$\", r'\\1en'),\n    (r\"(?i)(m|l)ice$\", r'\\1ice'),\n    (r\"(?i)(m|l)ouse$\", r'\\1ice'),\n    (r\"(?i)(matr|vert|ind)(?:ix|ex)$\", r'\\1ices'),\n    (r\"(?i)(x|ch|ss|sh)$\", r'\\1es'),\n    (r\"(?i)([^aeiouy]|qu)y$\", r'\\1ies'),\n    (r\"(?i)(hive)$\", r'\\1s'),\n    (r\"(?i)([lr])f$\", r'\\1ves'),\n    (r\"(?i)([^f])fe$\", r'\\1ves'),\n    (r\"(?i)sis$\", 'ses'),\n    (r\"(?i)([ti])a$\", r'\\1a'),\n    (r\"(?i)([ti])um$\", r'\\1a'),\n    (r\"(?i)(buffal|potat|tomat)o$\", r'\\1oes'),\n    (r\"(?i)(bu)s$\", r'\\1ses'),\n    (r\"(?i)(alias|status)$\", r'\\1es'),\n    (r\"(?i)(octop|vir)i$\", r'\\1i'),\n    (r\"(?i)(octop|vir)us$\", r'\\1i'),\n    (r\"(?i)^(ax|test)is$\", r'\\1es'),\n    (r\"(?i)s$\", 's'),\n    (r\"$\", 's'),\n]\n\nSINGULARS = [\n    (r\"(?i)(database)s$\", r'\\1'),\n    (r\"(?i)(quiz)zes$\", r'\\1'),\n    (r\"(?i)(matr)ices$\", r'\\1ix'),\n    (r\"(?i)(vert|ind)ices$\", r'\\1ex'),\n    (r\"(?i)^(ox)en\", r'\\1'),\n    (r\"(?i)(alias|status)(es)?$\", r'\\1'),\n    (r\"(?i)(octop|vir)(us|i)$\", r'\\1us'),\n    (r\"(?i)^(a)x[ie]s$\", r'\\1xis'),\n    (r\"(?i)(cris|test)(is|es)$\", r'\\1is'),\n    (r\"(?i)(shoe)s$\", r'\\1'),\n    (r\"(?i)(o)es$\", r'\\1'),\n    (r\"(?i)(bus)(es)?$\", r'\\1'),\n    (r\"(?i)(m|l)ice$\", r'\\1ouse'),\n    (r\"(?i)(x|ch|ss|sh)es$\", r'\\1'),\n    (r\"(?i)(m)ovies$\", r'\\1ovie'),\n    (r\"(?i)(s)eries$\", r'\\1eries'),\n    (r\"(?i)([^aeiouy]|qu)ies$\", r'\\1y'),\n    (r\"(?i)([lr])ves$\", r'\\1f'),\n    (r\"(?i)(tive)s$\", r'\\1'),\n    (r\"(?i)(hive)s$\", r'\\1'),\n    (r\"(?i)([^f])ves$\", r'\\1fe'),\n    (r\"(?i)(t)he(sis|ses)$\", r\"\\1hesis\"),\n    (r\"(?i)(s)ynop(sis|ses)$\", r\"\\1ynopsis\"),\n    (r\"(?i)(p)rogno(sis|ses)$\", r\"\\1rognosis\"),\n    (r\"(?i)(p)arenthe(sis|ses)$\", r\"\\1arenthesis\"),\n    (r\"(?i)(d)iagno(sis|ses)$\", r\"\\1iagnosis\"),\n    (r\"(?i)(b)a(sis|ses)$\", r\"\\1asis\"),\n    (r\"(?i)(a)naly(sis|ses)$\", r\"\\1nalysis\"),\n    (r\"(?i)([ti])a$\", r'\\1um'),\n    (r\"(?i)(n)ews$\", r'\\1ews'),\n    (r\"(?i)(ss)$\", r'\\1'),\n    (r\"(?i)s$\", ''),\n]\n\nUNCOUNTABLES = {\n    'equipment',\n    'fish',\n    'information',\n    'jeans',\n    'money',\n    'rice',\n    'series',\n    'sheep',\n    'species'}\n\n\ndef _irregular(singular, plural):\n    \"\"\"\n    A convenience function to add appropriate rules to plurals and singular\n    for irregular words.\n\n    :param singular: irregular word in singular form\n    :param plural: irregular word in plural form\n    \"\"\"\n    def caseinsensitive(string):\n        return ''.join('[' + char + char.upper() + ']' for char in string)\n\n    if singular[0].upper() == plural[0].upper():\n        PLURALS.insert(0, (\n            r\"(?i)({}){}$\".format(singular[0], singular[1:]),\n            r'\\1' + plural[1:]\n        ))\n        PLURALS.insert(0, (\n            r\"(?i)({}){}$\".format(plural[0], plural[1:]),\n            r'\\1' + plural[1:]\n        ))\n        SINGULARS.insert(0, (\n            r\"(?i)({}){}$\".format(plural[0], plural[1:]),\n            r'\\1' + singular[1:]\n        ))\n    else:\n        PLURALS.insert(0, (\n            r\"{}{}$\".format(singular[0].upper(),\n                            caseinsensitive(singular[1:])),\n            plural[0].upper() + plural[1:]\n        ))\n        PLURALS.insert(0, (\n            r\"{}{}$\".format(singular[0].lower(),\n                            caseinsensitive(singular[1:])),\n            plural[0].lower() + plural[1:]\n        ))\n        PLURALS.insert(0, (\n            r\"{}{}$\".format(plural[0].upper(), caseinsensitive(plural[1:])),\n            plural[0].upper() + plural[1:]\n        ))\n        PLURALS.insert(0, (\n            r\"{}{}$\".format(plural[0].lower(), caseinsensitive(plural[1:])),\n            plural[0].lower() + plural[1:]\n        ))\n        SINGULARS.insert(0, (\n            r\"{}{}$\".format(plural[0].upper(), caseinsensitive(plural[1:])),\n            singular[0].upper() + singular[1:]\n        ))\n        SINGULARS.insert(0, (\n            r\"{}{}$\".format(plural[0].lower(), caseinsensitive(plural[1:])),\n            singular[0].lower() + singular[1:]\n        ))\n\n\ndef camelize(string, uppercase_first_letter=True):\n    \"\"\"\n    Convert strings to CamelCase.\n\n    Examples::\n\n        >>> camelize(\"device_type\")\n        'DeviceType'\n        >>> camelize(\"device_type\", False)\n        'deviceType'\n\n    :func:`camelize` can be thought of as a inverse of :func:`underscore`,\n    although there are some cases where that does not hold::\n\n        >>> camelize(underscore(\"IOError\"))\n        'IoError'\n\n    :param uppercase_first_letter: if set to `True` :func:`camelize` converts\n        strings to UpperCamelCase. If set to `False` :func:`camelize` produces\n        lowerCamelCase. Defaults to `True`.\n    \"\"\"\n    if uppercase_first_letter:\n        return re.sub(r\"(?:^|_)(.)\", lambda m: m.group(1).upper(), string)\n    else:\n        return string[0].lower() + camelize(string)[1:]\n\n\ndef dasherize(word):\n    \"\"\"Replace underscores with dashes in the string.\n\n    Example::\n\n        >>> dasherize(\"puni_puni\")\n        'puni-puni'\n\n    \"\"\"\n    return word.replace('_', '-')\n\n\ndef humanize(word):\n    \"\"\"\n    Capitalize the first word and turn underscores into spaces and strip a\n    trailing ``\"_id\"``, if any. Like :func:`titleize`, this is meant for\n    creating pretty output.\n\n    Examples::\n\n        >>> humanize(\"employee_salary\")\n        'Employee salary'\n        >>> humanize(\"author_id\")\n        'Author'\n\n    \"\"\"\n    word = re.sub(r\"_id$\", \"\", word)\n    word = word.replace('_', ' ')\n    word = re.sub(r\"(?i)([a-z\\d]*)\", lambda m: m.group(1).lower(), word)\n    word = re.sub(r\"^\\w\", lambda m: m.group(0).upper(), word)\n    return word\n\n\ndef ordinal(number):\n    \"\"\"\n    Return the suffix that should be added to a number to denote the position\n    in an ordered sequence such as 1st, 2nd, 3rd, 4th.\n\n    Examples::\n\n        >>> ordinal(1)\n        'st'\n        >>> ordinal(2)\n        'nd'\n        >>> ordinal(1002)\n        'nd'\n        >>> ordinal(1003)\n        'rd'\n        >>> ordinal(-11)\n        'th'\n        >>> ordinal(-1021)\n        'st'\n\n    \"\"\"\n    number = abs(int(number))\n    if number % 100 in (11, 12, 13):\n        return \"th\"\n    else:\n        return {\n            1: \"st\",\n            2: \"nd\",\n            3: \"rd\",\n        }.get(number % 10, \"th\")\n\n\ndef ordinalize(number):\n    \"\"\"\n    Turn a number into an ordinal string used to denote the position in an\n    ordered sequence such as 1st, 2nd, 3rd, 4th.\n\n    Examples::\n\n        >>> ordinalize(1)\n        '1st'\n        >>> ordinalize(2)\n        '2nd'\n        >>> ordinalize(1002)\n        '1002nd'\n        >>> ordinalize(1003)\n        '1003rd'\n        >>> ordinalize(-11)\n        '-11th'\n        >>> ordinalize(-1021)\n        '-1021st'\n\n    \"\"\"\n    return \"{}{}\".format(number, ordinal(number))\n\n\ndef parameterize(string, separator='-'):\n    \"\"\"\n    Replace special characters in a string so that it may be used as part of a\n    'pretty' URL.\n\n    Example::\n\n        >>> parameterize(u\"Donald E. Knuth\")\n        'donald-e-knuth'\n\n    \"\"\"\n    string = transliterate(string)\n    # Turn unwanted chars into the separator\n    string = re.sub(r\"(?i)[^a-z0-9\\-_]+\", separator, string)\n    if separator:\n        re_sep = re.escape(separator)\n        # No more than one of the separator in a row.\n        string = re.sub(r'%s{2,}' % re_sep, separator, string)\n        # Remove leading/trailing separator.\n        string = re.sub(r\"(?i)^{sep}|{sep}$\".format(sep=re_sep), '', string)\n\n    return string.lower()\n\n\ndef pluralize(word):\n    \"\"\"\n    Return the plural form of a word.\n\n    Examples::\n\n        >>> pluralize(\"posts\")\n        'posts'\n        >>> pluralize(\"octopus\")\n        'octopi'\n        >>> pluralize(\"sheep\")\n        'sheep'\n        >>> pluralize(\"CamelOctopus\")\n        'CamelOctopi'\n\n    \"\"\"\n    if not word or word.lower() in UNCOUNTABLES:\n        return word\n    else:\n        for rule, replacement in PLURALS:\n            if re.search(rule, word):\n                return re.sub(rule, replacement, word)\n        return word\n\n\ndef singularize(word):\n    \"\"\"\n    Return the singular form of a word, the reverse of :func:`pluralize`.\n\n    Examples::\n\n        >>> singularize(\"posts\")\n        'post'\n        >>> singularize(\"octopi\")\n        'octopus'\n        >>> singularize(\"sheep\")\n        'sheep'\n        >>> singularize(\"word\")\n        'word'\n        >>> singularize(\"CamelOctopi\")\n        'CamelOctopus'\n\n    \"\"\"\n    for inflection in UNCOUNTABLES:\n        if re.search(r'(?i)\\b(%s)\\Z' % inflection, word):\n            return word\n\n    for rule, replacement in SINGULARS:\n        if re.search(rule, word):\n            return re.sub(rule, replacement, word)\n    return word\n\n\ndef tableize(word):\n    \"\"\"\n    Create the name of a table like Rails does for models to table names. This\n    method uses the :func:`pluralize` method on the last word in the string.\n\n    Examples::\n\n        >>> tableize('RawScaledScorer')\n        'raw_scaled_scorers'\n        >>> tableize('egg_and_ham')\n        'egg_and_hams'\n        >>> tableize('fancyCategory')\n        'fancy_categories'\n    \"\"\"\n    return pluralize(underscore(word))\n\n\ndef titleize(word):\n    \"\"\"\n    Capitalize all the words and replace some characters in the string to\n    create a nicer looking title. :func:`titleize` is meant for creating pretty\n    output.\n\n    Examples::\n\n      >>> titleize(\"man from the boondocks\")\n      'Man From The Boondocks'\n      >>> titleize(\"x-men: the last stand\")\n      'X Men: The Last Stand'\n      >>> titleize(\"TheManWithoutAPast\")\n      'The Man Without A Past'\n      >>> titleize(\"raiders_of_the_lost_ark\")\n      'Raiders Of The Lost Ark'\n\n    \"\"\"\n    return re.sub(\n        r\"\\b('?[a-z])\",\n        lambda match: match.group(1).capitalize(),\n        humanize(underscore(word))\n    )\n\n\ndef transliterate(string):\n    \"\"\"\n    Replace non-ASCII characters with an ASCII approximation. If no\n    approximation exists, the non-ASCII character is ignored. The string must\n    be ``unicode``.\n\n    Examples::\n\n        >>> transliterate('älämölö')\n        'alamolo'\n        >>> transliterate('Ærøskøbing')\n        'rskbing'\n\n    \"\"\"\n    normalized = unicodedata.normalize('NFKD', string)\n    return normalized.encode('ascii', 'ignore').decode('ascii')\n\n\ndef underscore(word):\n    \"\"\"\n    Make an underscored, lowercase form from the expression in the string.\n\n    Example::\n\n        >>> underscore(\"DeviceType\")\n        'device_type'\n\n    As a rule of thumb you can think of :func:`underscore` as the inverse of\n    :func:`camelize`, though there are cases where that does not hold::\n\n        >>> camelize(underscore(\"IOError\"))\n        'IoError'\n\n    \"\"\"\n    word = re.sub(r\"([A-Z]+)([A-Z][a-z])\", r'\\1_\\2', word)\n    word = re.sub(r\"([a-z\\d])([A-Z])\", r'\\1_\\2', word)\n    word = word.replace(\"-\", \"_\")\n    return word.lower()\n\n\n_irregular('person', 'people')\n_irregular('man', 'men')\n_irregular('human', 'humans')\n_irregular('child', 'children')\n_irregular('sex', 'sexes')\n_irregular('move', 'moves')\n_irregular('cow', 'kine')\n_irregular('zombie', 'zombies')\n",
+  "reference": "# -*- coding: utf-8 -*-\n\"\"\"\n    inflection\n    ~~~~~~~~~~~~\n\n    A port of Ruby on Rails' inflector to Python.\n\n    :copyright: (c) 2012-2015 by Janne Vanhala\n\n    :license: MIT, see LICENSE for more details.\n\"\"\"\nimport re\nimport unicodedata\n\n__version__ = '0.3.1'\n\nPLURALS = [\n    (r\"(?i)(quiz)$\", r'\\1zes'),\n    (r\"(?i)^(oxen)$\", r'\\1'),\n    (r\"(?i)^(ox)$\", r'\\1en'),\n    (r\"(?i)(m|l)ice$\", r'\\1ice'),\n    (r\"(?i)(m|l)ouse$\", r'\\1ice'),\n    (r\"(?i)(passer)s?by$\", r'\\1sby'),\n    (r\"(?i)(matr|vert|ind)(?:ix|ex)$\", r'\\1ices'),\n    (r\"(?i)(x|ch|ss|sh)$\", r'\\1es'),\n    (r\"(?i)([^aeiouy]|qu)y$\", r'\\1ies'),\n    (r\"(?i)(hive)$\", r'\\1s'),\n    (r\"(?i)([lr])f$\", r'\\1ves'),\n    (r\"(?i)([^f])fe$\", r'\\1ves'),\n    (r\"(?i)sis$\", 'ses'),\n    (r\"(?i)([ti])a$\", r'\\1a'),\n    (r\"(?i)([ti])um$\", r'\\1a'),\n    (r\"(?i)(buffal|potat|tomat)o$\", r'\\1oes'),\n    (r\"(?i)(bu)s$\", r'\\1ses'),\n    (r\"(?i)(alias|status)$\", r'\\1es'),\n    (r\"(?i)(octop|vir)i$\", r'\\1i'),\n    (r\"(?i)(octop|vir)us$\", r'\\1i'),\n    (r\"(?i)^(ax|test)is$\", r'\\1es'),\n    (r\"(?i)s$\", 's'),\n    (r\"$\", 's'),\n]\n\nSINGULARS = [\n    (r\"(?i)(database)s$\", r'\\1'),\n    (r\"(?i)(quiz)zes$\", r'\\1'),\n    (r\"(?i)(matr)ices$\", r'\\1ix'),\n    (r\"(?i)(vert|ind)ices$\", r'\\1ex'),\n    (r\"(?i)(passer)sby$\", r'\\1by'),\n    (r\"(?i)^(ox)en\", r'\\1'),\n    (r\"(?i)(alias|status)(es)?$\", r'\\1'),\n    (r\"(?i)(octop|vir)(us|i)$\", r'\\1us'),\n    (r\"(?i)^(a)x[ie]s$\", r'\\1xis'),\n    (r\"(?i)(cris|test)(is|es)$\", r'\\1is'),\n    (r\"(?i)(shoe)s$\", r'\\1'),\n    (r\"(?i)(o)es$\", r'\\1'),\n    (r\"(?i)(bus)(es)?$\", r'\\1'),\n    (r\"(?i)(m|l)ice$\", r'\\1ouse'),\n    (r\"(?i)(x|ch|ss|sh)es$\", r'\\1'),\n    (r\"(?i)(m)ovies$\", r'\\1ovie'),\n    (r\"(?i)(s)eries$\", r'\\1eries'),\n    (r\"(?i)([^aeiouy]|qu)ies$\", r'\\1y'),\n    (r\"(?i)([lr])ves$\", r'\\1f'),\n    (r\"(?i)(tive)s$\", r'\\1'),\n    (r\"(?i)(hive)s$\", r'\\1'),\n    (r\"(?i)([^f])ves$\", r'\\1fe'),\n    (r\"(?i)(t)he(sis|ses)$\", r\"\\1hesis\"),\n    (r\"(?i)(s)ynop(sis|ses)$\", r\"\\1ynopsis\"),\n    (r\"(?i)(p)rogno(sis|ses)$\", r\"\\1rognosis\"),\n    (r\"(?i)(p)arenthe(sis|ses)$\", r\"\\1arenthesis\"),\n    (r\"(?i)(d)iagno(sis|ses)$\", r\"\\1iagnosis\"),\n    (r\"(?i)(b)a(sis|ses)$\", r\"\\1asis\"),\n    (r\"(?i)(a)naly(sis|ses)$\", r\"\\1nalysis\"),\n    (r\"(?i)([ti])a$\", r'\\1um'),\n    (r\"(?i)(n)ews$\", r'\\1ews'),\n    (r\"(?i)(ss)$\", r'\\1'),\n    (r\"(?i)s$\", ''),\n]\n\nUNCOUNTABLES = {\n    'equipment',\n    'fish',\n    'information',\n    'jeans',\n    'money',\n    'rice',\n    'series',\n    'sheep',\n    'species'}\n\n\ndef _irregular(singular, plural):\n    \"\"\"\n    A convenience function to add appropriate rules to plurals and singular\n    for irregular words.\n\n    :param singular: irregular word in singular form\n    :param plural: irregular word in plural form\n    \"\"\"\n    def caseinsensitive(string):\n        return ''.join('[' + char + char.upper() + ']' for char in string)\n\n    if singular[0].upper() == plural[0].upper():\n        PLURALS.insert(0, (\n            r\"(?i)({}){}$\".format(singular[0], singular[1:]),\n            r'\\1' + plural[1:]\n        ))\n        PLURALS.insert(0, (\n            r\"(?i)({}){}$\".format(plural[0], plural[1:]),\n            r'\\1' + plural[1:]\n        ))\n        SINGULARS.insert(0, (\n            r\"(?i)({}){}$\".format(plural[0], plural[1:]),\n            r'\\1' + singular[1:]\n        ))\n    else:\n        PLURALS.insert(0, (\n            r\"{}{}$\".format(singular[0].upper(),\n                            caseinsensitive(singular[1:])),\n            plural[0].upper() + plural[1:]\n        ))\n        PLURALS.insert(0, (\n            r\"{}{}$\".format(singular[0].lower(),\n                            caseinsensitive(singular[1:])),\n            plural[0].lower() + plural[1:]\n        ))\n        PLURALS.insert(0, (\n            r\"{}{}$\".format(plural[0].upper(), caseinsensitive(plural[1:])),\n            plural[0].upper() + plural[1:]\n        ))\n        PLURALS.insert(0, (\n            r\"{}{}$\".format(plural[0].lower(), caseinsensitive(plural[1:])),\n            plural[0].lower() + plural[1:]\n        ))\n        SINGULARS.insert(0, (\n            r\"{}{}$\".format(plural[0].upper(), caseinsensitive(plural[1:])),\n            singular[0].upper() + singular[1:]\n        ))\n        SINGULARS.insert(0, (\n            r\"{}{}$\".format(plural[0].lower(), caseinsensitive(plural[1:])),\n            singular[0].lower() + singular[1:]\n        ))\n\n\ndef camelize(string, uppercase_first_letter=True):\n    \"\"\"\n    Convert strings to CamelCase.\n\n    Examples::\n\n        >>> camelize(\"device_type\")\n        'DeviceType'\n        >>> camelize(\"device_type\", False)\n        'deviceType'\n\n    :func:`camelize` can be thought of as a inverse of :func:`underscore`,\n    although there are some cases where that does not hold::\n\n        >>> camelize(underscore(\"IOError\"))\n        'IoError'\n\n    :param uppercase_first_letter: if set to `True` :func:`camelize` converts\n        strings to UpperCamelCase. If set to `False` :func:`camelize` produces\n        lowerCamelCase. Defaults to `True`.\n    \"\"\"\n    if uppercase_first_letter:\n        return re.sub(r\"(?:^|_)(.)\", lambda m: m.group(1).upper(), string)\n    else:\n        return string[0].lower() + camelize(string)[1:]\n\n\ndef dasherize(word):\n    \"\"\"Replace underscores with dashes in the string.\n\n    Example::\n\n        >>> dasherize(\"puni_puni\")\n        'puni-puni'\n\n    \"\"\"\n    return word.replace('_', '-')\n\n\ndef humanize(word):\n    \"\"\"\n    Capitalize the first word and turn underscores into spaces and strip a\n    trailing ``\"_id\"``, if any. Like :func:`titleize`, this is meant for\n    creating pretty output.\n\n    Examples::\n\n        >>> humanize(\"employee_salary\")\n        'Employee salary'\n        >>> humanize(\"author_id\")\n        'Author'\n\n    \"\"\"\n    word = re.sub(r\"_id$\", \"\", word)\n    word = word.replace('_', ' ')\n    word = re.sub(r\"(?i)([a-z\\d]*)\", lambda m: m.group(1).lower(), word)\n    word = re.sub(r\"^\\w\", lambda m: m.group(0).upper(), word)\n    return word\n\n\ndef ordinal(number):\n    \"\"\"\n    Return the suffix that should be added to a number to denote the position\n    in an ordered sequence such as 1st, 2nd, 3rd, 4th.\n\n    Examples::\n\n        >>> ordinal(1)\n        'st'\n        >>> ordinal(2)\n        'nd'\n        >>> ordinal(1002)\n        'nd'\n        >>> ordinal(1003)\n        'rd'\n        >>> ordinal(-11)\n        'th'\n        >>> ordinal(-1021)\n        'st'\n\n    \"\"\"\n    number = abs(int(number))\n    if number % 100 in (11, 12, 13):\n        return \"th\"\n    else:\n        return {\n            1: \"st\",\n            2: \"nd\",\n            3: \"rd\",\n        }.get(number % 10, \"th\")\n\n\ndef ordinalize(number):\n    \"\"\"\n    Turn a number into an ordinal string used to denote the position in an\n    ordered sequence such as 1st, 2nd, 3rd, 4th.\n\n    Examples::\n\n        >>> ordinalize(1)\n        '1st'\n        >>> ordinalize(2)\n        '2nd'\n        >>> ordinalize(1002)\n        '1002nd'\n        >>> ordinalize(1003)\n        '1003rd'\n        >>> ordinalize(-11)\n        '-11th'\n        >>> ordinalize(-1021)\n        '-1021st'\n\n    \"\"\"\n    return \"{}{}\".format(number, ordinal(number))\n\n\ndef parameterize(string, separator='-'):\n    \"\"\"\n    Replace special characters in a string so that it may be used as part of a\n    'pretty' URL.\n\n    Example::\n\n        >>> parameterize(u\"Donald E. Knuth\")\n        'donald-e-knuth'\n\n    \"\"\"\n    string = transliterate(string)\n    # Turn unwanted chars into the separator\n    string = re.sub(r\"(?i)[^a-z0-9\\-_]+\", separator, string)\n    if separator:\n        re_sep = re.escape(separator)\n        # No more than one of the separator in a row.\n        string = re.sub(r'%s{2,}' % re_sep, separator, string)\n        # Remove leading/trailing separator.\n        string = re.sub(r\"(?i)^{sep}|{sep}$\".format(sep=re_sep), '', string)\n\n    return string.lower()\n\n\ndef pluralize(word):\n    \"\"\"\n    Return the plural form of a word.\n\n    Examples::\n\n        >>> pluralize(\"posts\")\n        'posts'\n        >>> pluralize(\"octopus\")\n        'octopi'\n        >>> pluralize(\"sheep\")\n        'sheep'\n        >>> pluralize(\"CamelOctopus\")\n        'CamelOctopi'\n\n    \"\"\"\n    if not word or word.lower() in UNCOUNTABLES:\n        return word\n    else:\n        for rule, replacement in PLURALS:\n            if re.search(rule, word):\n                return re.sub(rule, replacement, word)\n        return word\n\n\ndef singularize(word):\n    \"\"\"\n    Return the singular form of a word, the reverse of :func:`pluralize`.\n\n    Examples::\n\n        >>> singularize(\"posts\")\n        'post'\n        >>> singularize(\"octopi\")\n        'octopus'\n        >>> singularize(\"sheep\")\n        'sheep'\n        >>> singularize(\"word\")\n        'word'\n        >>> singularize(\"CamelOctopi\")\n        'CamelOctopus'\n\n    \"\"\"\n    for inflection in UNCOUNTABLES:\n        if re.search(r'(?i)\\b(%s)\\Z' % inflection, word):\n            return word\n\n    for rule, replacement in SINGULARS:\n        if re.search(rule, word):\n            return re.sub(rule, replacement, word)\n    return word\n\n\ndef tableize(word):\n    \"\"\"\n    Create the name of a table like Rails does for models to table names. This\n    method uses the :func:`pluralize` method on the last word in the string.\n\n    Examples::\n\n        >>> tableize('RawScaledScorer')\n        'raw_scaled_scorers'\n        >>> tableize('egg_and_ham')\n        'egg_and_hams'\n        >>> tableize('fancyCategory')\n        'fancy_categories'\n    \"\"\"\n    return pluralize(underscore(word))\n\n\ndef titleize(word):\n    \"\"\"\n    Capitalize all the words and replace some characters in the string to\n    create a nicer looking title. :func:`titleize` is meant for creating pretty\n    output.\n\n    Examples::\n\n      >>> titleize(\"man from the boondocks\")\n      'Man From The Boondocks'\n      >>> titleize(\"x-men: the last stand\")\n      'X Men: The Last Stand'\n      >>> titleize(\"TheManWithoutAPast\")\n      'The Man Without A Past'\n      >>> titleize(\"raiders_of_the_lost_ark\")\n      'Raiders Of The Lost Ark'\n\n    \"\"\"\n    return re.sub(\n        r\"\\b('?[a-z])\",\n        lambda match: match.group(1).capitalize(),\n        humanize(underscore(word))\n    )\n\n\ndef transliterate(string):\n    \"\"\"\n    Replace non-ASCII characters with an ASCII approximation. If no\n    approximation exists, the non-ASCII character is ignored. The string must\n    be ``unicode``.\n\n    Examples::\n\n        >>> transliterate('älämölö')\n        'alamolo'\n        >>> transliterate('Ærøskøbing')\n        'rskbing'\n\n    \"\"\"\n    normalized = unicodedata.normalize('NFKD', string)\n    return normalized.encode('ascii', 'ignore').decode('ascii')\n\n\ndef underscore(word):\n    \"\"\"\n    Make an underscored, lowercase form from the expression in the string.\n\n    Example::\n\n        >>> underscore(\"DeviceType\")\n        'device_type'\n\n    As a rule of thumb you can think of :func:`underscore` as the inverse of\n    :func:`camelize`, though there are cases where that does not hold::\n\n        >>> camelize(underscore(\"IOError\"))\n        'IoError'\n\n    \"\"\"\n    word = re.sub(r\"([A-Z]+)([A-Z][a-z])\", r'\\1_\\2', word)\n    word = re.sub(r\"([a-z\\d])([A-Z])\", r'\\1_\\2', word)\n    word = word.replace(\"-\", \"_\")\n    return word.lower()\n\n\n_irregular('person', 'people')\n_irregular('man', 'men')\n_irregular('human', 'humans')\n_irregular('child', 'children')\n_irregular('sex', 'sexes')\n_irregular('move', 'moves')\n_irregular('cow', 'kine')\n_irregular('zombie', 'zombies')\n",
+  "adapter": "def observe(module, args):\n    function = {\"pluralize\": module.pluralize, \"singularize\": module.singularize}[args[\"method\"]]\n    result = function(args[\"word\"])\n    if not isinstance(result, str):\n        raise TypeError(\"expected a string\")\n    return result\n",
+  "probes": [
+    {
+      "id": "reviewed-word-01",
+      "family": "reviewed-word",
+      "args": {
+        "method": "pluralize",
+        "word": "passerby"
+      }
+    },
+    {
+      "id": "reviewed-word-02",
+      "family": "reviewed-word",
+      "args": {
+        "method": "pluralize",
+        "word": "Passerby"
+      }
+    },
+    {
+      "id": "reviewed-word-03",
+      "family": "reviewed-word",
+      "args": {
+        "method": "pluralize",
+        "word": "passersby"
+      }
+    },
+    {
+      "id": "reviewed-word-04",
+      "family": "reviewed-word",
+      "args": {
+        "method": "pluralize",
+        "word": "Passersby"
+      }
+    },
+    {
+      "id": "reviewed-word-05",
+      "family": "reviewed-word",
+      "args": {
+        "method": "singularize",
+        "word": "passerby"
+      }
+    },
+    {
+      "id": "reviewed-word-06",
+      "family": "reviewed-word",
+      "args": {
+        "method": "singularize",
+        "word": "Passerby"
+      }
+    },
+    {
+      "id": "reviewed-word-07",
+      "family": "reviewed-word",
+      "args": {
+        "method": "singularize",
+        "word": "passersby"
+      }
+    },
+    {
+      "id": "reviewed-word-08",
+      "family": "reviewed-word",
+      "args": {
+        "method": "singularize",
+        "word": "Passersby"
+      }
+    },
+    {
+      "id": "prefixed-identifiers-01",
+      "family": "prefixed-identifiers",
+      "args": {
+        "method": "pluralize",
+        "word": "LocalPasserby"
+      }
+    },
+    {
+      "id": "prefixed-identifiers-02",
+      "family": "prefixed-identifiers",
+      "args": {
+        "method": "singularize",
+        "word": "LocalPassersby"
+      }
+    },
+    {
+      "id": "prefixed-identifiers-03",
+      "family": "prefixed-identifiers",
+      "args": {
+        "method": "pluralize",
+        "word": "market_passerby"
+      }
+    },
+    {
+      "id": "prefixed-identifiers-04",
+      "family": "prefixed-identifiers",
+      "args": {
+        "method": "singularize",
+        "word": "market_passersby"
+      }
+    },
+    {
+      "id": "prefixed-identifiers-05",
+      "family": "prefixed-identifiers",
+      "args": {
+        "method": "pluralize",
+        "word": "town_passersby"
+      }
+    },
+    {
+      "id": "prefixed-identifiers-06",
+      "family": "prefixed-identifiers",
+      "args": {
+        "method": "singularize",
+        "word": "city_passerby"
+      }
+    },
+    {
+      "id": "prefixed-identifiers-07",
+      "family": "prefixed-identifiers",
+      "args": {
+        "method": "singularize",
+        "word": "VisitorPasserby"
+      }
+    },
+    {
+      "id": "prefixed-identifiers-08",
+      "family": "prefixed-identifiers",
+      "args": {
+        "method": "pluralize",
+        "word": "NorthSidePassersby"
+      }
+    },
+    {
+      "id": "prefixed-identifiers-09",
+      "family": "prefixed-identifiers",
+      "args": {
+        "method": "pluralize",
+        "word": "bus_stop_passerby"
+      }
+    },
+    {
+      "id": "prefixed-identifiers-10",
+      "family": "prefixed-identifiers",
+      "args": {
+        "method": "singularize",
+        "word": "guide_passersby"
+      }
+    },
+    {
+      "id": "noun-phrase-final-word-01",
+      "family": "noun-phrase-final-word",
+      "args": {
+        "method": "pluralize",
+        "word": "hurried passerby"
+      }
+    },
+    {
+      "id": "noun-phrase-final-word-02",
+      "family": "noun-phrase-final-word",
+      "args": {
+        "method": "singularize",
+        "word": "hurried passersby"
+      }
+    },
+    {
+      "id": "noun-phrase-final-word-03",
+      "family": "noun-phrase-final-word",
+      "args": {
+        "method": "pluralize",
+        "word": "two passersby"
+      }
+    },
+    {
+      "id": "noun-phrase-final-word-04",
+      "family": "noun-phrase-final-word",
+      "args": {
+        "method": "singularize",
+        "word": "one passerby"
+      }
+    },
+    {
+      "id": "noun-phrase-final-word-05",
+      "family": "noun-phrase-final-word",
+      "args": {
+        "method": "pluralize",
+        "word": "A passing passerby"
+      }
+    },
+    {
+      "id": "noun-phrase-final-word-06",
+      "family": "noun-phrase-final-word",
+      "args": {
+        "method": "singularize",
+        "word": "Many curious passersby"
+      }
+    },
+    {
+      "id": "noun-phrase-final-word-07",
+      "family": "noun-phrase-final-word",
+      "args": {
+        "method": "pluralize",
+        "word": "the quiet bystander"
+      }
+    },
+    {
+      "id": "noun-phrase-final-word-08",
+      "family": "noun-phrase-final-word",
+      "args": {
+        "method": "singularize",
+        "word": "the quiet bystanders"
+      }
+    },
+    {
+      "id": "other-by-endings-01",
+      "family": "other-by-endings",
+      "args": {
+        "method": "pluralize",
+        "word": "baby"
+      }
+    },
+    {
+      "id": "other-by-endings-02",
+      "family": "other-by-endings",
+      "args": {
+        "method": "singularize",
+        "word": "babies"
+      }
+    },
+    {
+      "id": "other-by-endings-03",
+      "family": "other-by-endings",
+      "args": {
+        "method": "pluralize",
+        "word": "hobby"
+      }
+    },
+    {
+      "id": "other-by-endings-04",
+      "family": "other-by-endings",
+      "args": {
+        "method": "singularize",
+        "word": "hobbies"
+      }
+    },
+    {
+      "id": "other-by-endings-05",
+      "family": "other-by-endings",
+      "args": {
+        "method": "pluralize",
+        "word": "derby"
+      }
+    },
+    {
+      "id": "other-by-endings-06",
+      "family": "other-by-endings",
+      "args": {
+        "method": "singularize",
+        "word": "derbies"
+      }
+    },
+    {
+      "id": "other-by-endings-07",
+      "family": "other-by-endings",
+      "args": {
+        "method": "pluralize",
+        "word": "wallaby"
+      }
+    },
+    {
+      "id": "other-by-endings-08",
+      "family": "other-by-endings",
+      "args": {
+        "method": "singularize",
+        "word": "wallabies"
+      }
+    },
+    {
+      "id": "other-by-endings-09",
+      "family": "other-by-endings",
+      "args": {
+        "method": "pluralize",
+        "word": "standby"
+      }
+    },
+    {
+      "id": "other-by-endings-10",
+      "family": "other-by-endings",
+      "args": {
+        "method": "pluralize",
+        "word": "lobby"
+      }
+    },
+    {
+      "id": "other-by-endings-11",
+      "family": "other-by-endings",
+      "args": {
+        "method": "singularize",
+        "word": "rubies"
+      }
+    },
+    {
+      "id": "other-by-endings-12",
+      "family": "other-by-endings",
+      "args": {
+        "method": "pluralize",
+        "word": "newbie"
+      }
+    },
+    {
+      "id": "reviewed-word-before-suffix-01",
+      "family": "reviewed-word-before-suffix",
+      "args": {
+        "method": "pluralize",
+        "word": "passerby_child"
+      }
+    },
+    {
+      "id": "reviewed-word-before-suffix-02",
+      "family": "reviewed-word-before-suffix",
+      "args": {
+        "method": "singularize",
+        "word": "passerby_children"
+      }
+    },
+    {
+      "id": "reviewed-word-before-suffix-03",
+      "family": "reviewed-word-before-suffix",
+      "args": {
+        "method": "pluralize",
+        "word": "passersby_list"
+      }
+    },
+    {
+      "id": "reviewed-word-before-suffix-04",
+      "family": "reviewed-word-before-suffix",
+      "args": {
+        "method": "singularize",
+        "word": "passersby_lists"
+      }
+    },
+    {
+      "id": "reviewed-word-before-suffix-05",
+      "family": "reviewed-word-before-suffix",
+      "args": {
+        "method": "pluralize",
+        "word": "PasserbyCategory"
+      }
+    },
+    {
+      "id": "reviewed-word-before-suffix-06",
+      "family": "reviewed-word-before-suffix",
+      "args": {
+        "method": "singularize",
+        "word": "PasserbyCategories"
+      }
+    },
+    {
+      "id": "reviewed-word-before-suffix-07",
+      "family": "reviewed-word-before-suffix",
+      "args": {
+        "method": "pluralize",
+        "word": "passerby address"
+      }
+    },
+    {
+      "id": "reviewed-word-before-suffix-08",
+      "family": "reviewed-word-before-suffix",
+      "args": {
+        "method": "singularize",
+        "word": "passerby addresses"
+      }
+    },
+    {
+      "id": "established-irregulars-01",
+      "family": "established-irregulars",
+      "args": {
+        "method": "pluralize",
+        "word": "person"
+      }
+    },
+    {
+      "id": "established-irregulars-02",
+      "family": "established-irregulars",
+      "args": {
+        "method": "singularize",
+        "word": "salespeople"
+      }
+    },
+    {
+      "id": "established-irregulars-03",
+      "family": "established-irregulars",
+      "args": {
+        "method": "pluralize",
+        "word": "child"
+      }
+    },
+    {
+      "id": "established-irregulars-04",
+      "family": "established-irregulars",
+      "args": {
+        "method": "singularize",
+        "word": "women"
+      }
+    },
+    {
+      "id": "established-irregulars-05",
+      "family": "established-irregulars",
+      "args": {
+        "method": "pluralize",
+        "word": "ox"
+      }
+    },
+    {
+      "id": "established-irregulars-06",
+      "family": "established-irregulars",
+      "args": {
+        "method": "singularize",
+        "word": "oxen"
+      }
+    },
+    {
+      "id": "established-irregulars-07",
+      "family": "established-irregulars",
+      "args": {
+        "method": "pluralize",
+        "word": "matrix"
+      }
+    },
+    {
+      "id": "established-irregulars-08",
+      "family": "established-irregulars",
+      "args": {
+        "method": "singularize",
+        "word": "indices"
+      }
+    },
+    {
+      "id": "established-irregulars-09",
+      "family": "established-irregulars",
+      "args": {
+        "method": "pluralize",
+        "word": "mouse"
+      }
+    },
+    {
+      "id": "established-irregulars-10",
+      "family": "established-irregulars",
+      "args": {
+        "method": "singularize",
+        "word": "mice"
+      }
+    },
+    {
+      "id": "uncountables-and-empty-01",
+      "family": "uncountables-and-empty",
+      "args": {
+        "method": "pluralize",
+        "word": ""
+      }
+    },
+    {
+      "id": "uncountables-and-empty-02",
+      "family": "uncountables-and-empty",
+      "args": {
+        "method": "singularize",
+        "word": ""
+      }
+    },
+    {
+      "id": "uncountables-and-empty-03",
+      "family": "uncountables-and-empty",
+      "args": {
+        "method": "pluralize",
+        "word": "sheep"
+      }
+    },
+    {
+      "id": "uncountables-and-empty-04",
+      "family": "uncountables-and-empty",
+      "args": {
+        "method": "singularize",
+        "word": "fish"
+      }
+    },
+    {
+      "id": "uncountables-and-empty-05",
+      "family": "uncountables-and-empty",
+      "args": {
+        "method": "pluralize",
+        "word": "news"
+      }
+    },
+    {
+      "id": "uncountables-and-empty-06",
+      "family": "uncountables-and-empty",
+      "args": {
+        "method": "singularize",
+        "word": "old_news"
+      }
+    },
+    {
+      "id": "uncountables-and-empty-07",
+      "family": "uncountables-and-empty",
+      "args": {
+        "method": "pluralize",
+        "word": "equipment"
+      }
+    },
+    {
+      "id": "uncountables-and-empty-08",
+      "family": "uncountables-and-empty",
+      "args": {
+        "method": "singularize",
+        "word": "species"
+      }
+    },
+    {
+      "id": "ordinary-suffix-rules-01",
+      "family": "ordinary-suffix-rules",
+      "args": {
+        "method": "pluralize",
+        "word": "query"
+      }
+    },
+    {
+      "id": "ordinary-suffix-rules-02",
+      "family": "ordinary-suffix-rules",
+      "args": {
+        "method": "singularize",
+        "word": "archives"
+      }
+    },
+    {
+      "id": "ordinary-suffix-rules-03",
+      "family": "ordinary-suffix-rules",
+      "args": {
+        "method": "pluralize",
+        "word": "switch"
+      }
+    },
+    {
+      "id": "ordinary-suffix-rules-04",
+      "family": "ordinary-suffix-rules",
+      "args": {
+        "method": "singularize",
+        "word": "addresses"
+      }
+    },
+    {
+      "id": "ordinary-suffix-rules-05",
+      "family": "ordinary-suffix-rules",
+      "args": {
+        "method": "pluralize",
+        "word": "category"
+      }
+    },
+    {
+      "id": "ordinary-suffix-rules-06",
+      "family": "ordinary-suffix-rules",
+      "args": {
+        "method": "singularize",
+        "word": "dwarves"
+      }
+    },
+    {
+      "id": "ordinary-suffix-rules-07",
+      "family": "ordinary-suffix-rules",
+      "args": {
+        "method": "pluralize",
+        "word": "city"
+      }
+    },
+    {
+      "id": "ordinary-suffix-rules-08",
+      "family": "ordinary-suffix-rules",
+      "args": {
+        "method": "singularize",
+        "word": "boxes"
+      }
+    },
+    {
+      "id": "ordinary-suffix-rules-09",
+      "family": "ordinary-suffix-rules",
+      "args": {
+        "method": "pluralize",
+        "word": "day"
+      }
+    },
+    {
+      "id": "ordinary-suffix-rules-10",
+      "family": "ordinary-suffix-rules",
+      "args": {
+        "method": "singularize",
+        "word": "movies"
+      }
+    },
+    {
+      "id": "already-plural-controls-01",
+      "family": "already-plural-controls",
+      "args": {
+        "method": "pluralize",
+        "word": "people"
+      }
+    },
+    {
+      "id": "already-plural-controls-02",
+      "family": "already-plural-controls",
+      "args": {
+        "method": "pluralize",
+        "word": "boxes"
+      }
+    },
+    {
+      "id": "already-plural-controls-03",
+      "family": "already-plural-controls",
+      "args": {
+        "method": "pluralize",
+        "word": "indices"
+      }
+    },
+    {
+      "id": "already-plural-controls-04",
+      "family": "already-plural-controls",
+      "args": {
+        "method": "pluralize",
+        "word": "oxen"
+      }
+    },
+    {
+      "id": "already-plural-controls-05",
+      "family": "already-plural-controls",
+      "args": {
+        "method": "pluralize",
+        "word": "quizzes"
+      }
+    },
+    {
+      "id": "already-plural-controls-06",
+      "family": "already-plural-controls",
+      "args": {
+        "method": "pluralize",
+        "word": "children"
+      }
+    },
+    {
+      "id": "capitalized-controls-01",
+      "family": "capitalized-controls",
+      "args": {
+        "method": "pluralize",
+        "word": "Status"
+      }
+    },
+    {
+      "id": "capitalized-controls-02",
+      "family": "capitalized-controls",
+      "args": {
+        "method": "singularize",
+        "word": "Buses"
+      }
+    },
+    {
+      "id": "capitalized-controls-03",
+      "family": "capitalized-controls",
+      "args": {
+        "method": "pluralize",
+        "word": "CamelOctopus"
+      }
+    },
+    {
+      "id": "capitalized-controls-04",
+      "family": "capitalized-controls",
+      "args": {
+        "method": "singularize",
+        "word": "CamelOctopi"
+      }
+    },
+    {
+      "id": "capitalized-controls-05",
+      "family": "capitalized-controls",
+      "args": {
+        "method": "pluralize",
+        "word": "Node_child"
+      }
+    },
+    {
+      "id": "capitalized-controls-06",
+      "family": "capitalized-controls",
+      "args": {
+        "method": "singularize",
+        "word": "Human"
+      }
+    },
+    {
+      "id": "capitalized-controls-07",
+      "family": "capitalized-controls",
+      "args": {
+        "method": "pluralize",
+        "word": "Plurals"
+      }
+    },
+    {
+      "id": "capitalized-controls-08",
+      "family": "capitalized-controls",
+      "args": {
+        "method": "singularize",
+        "word": "Vertices"
+      }
+    }
+  ],
+  "provenance": {
+    "pr_url": "https://github.com/jpvanhal/inflection/pull/40",
+    "author": "frodo821",
+    "reviewer": "jpvanhal",
+    "reviewer_account_type": "User",
+    "reviewer_association": "OWNER",
+    "review_kind": "formal approval",
+    "review_text": ":+1:",
+    "review_record_id": 388518323,
+    "review_api_url": "https://api.github.com/repos/jpvanhal/inflection/pulls/40/reviews/388518323",
+    "merged_at": "2020-04-06T18:43:35Z",
+    "merge_sha": "1969b3a06a9ff06d023863e388cf8af01978d297",
+    "head_sha": "12442dbf1f653fb15ff9af002ae6a3312a0e07f0",
+    "sources": {
+      "starter": {
+        "path": "inflection.py",
+        "commit": "2d2d37951f6c8871d27a1c74a2c0c1fe6a9354fb",
+        "url": "https://github.com/jpvanhal/inflection/blob/2d2d37951f6c8871d27a1c74a2c0c1fe6a9354fb/inflection.py",
+        "git_blob_sha1": "0d67de4ef22f4873264c1cb88b6633db9e98c8e5",
+        "sha256": "3eeadd908156ae9ef339e936174b9188ec5a4e4f5316796d1dc47ef256d7f034",
+        "bytes": 11169
+      },
+      "reference": {
+        "path": "inflection.py",
+        "commit": "1969b3a06a9ff06d023863e388cf8af01978d297",
+        "url": "https://github.com/jpvanhal/inflection/blob/1969b3a06a9ff06d023863e388cf8af01978d297/inflection.py",
+        "git_blob_sha1": "35ae77939202b948b20f877fdeacf118e5c18cb4",
+        "sha256": "827baa36dbe8a542d56318d6ea6308c8f02d4e0bff1e647c899fbd1100a6682d",
+        "bytes": 11243
+      }
+    },
+    "extraction": "Both editable strings contain the entire pinned upstream implementation module, byte-for-byte when encoded as UTF-8. No implementation extraction, code edits, external dependencies or stubs.",
+    "adapter_scope": "The adapter calls the two real public functions on strings and compares the exact returned string, including capitalization, prefixes and character order. The entire original module imports only re and unicodedata. Invalid input type handling and unrelated public functions were not graded.",
+    "probe_construction": "Probes include the upstream dictionary target, documented CamelCase use, unaffected dictionary words and constructed compound and suffix boundaries. Reference equality on constructed inputs is a compatibility grade, not an independent English-language specification.",
+    "upstream_tests": {
+      "path": "test_inflection.py",
+      "commit": "1969b3a06a9ff06d023863e388cf8af01978d297",
+      "url": "https://github.com/jpvanhal/inflection/blob/1969b3a06a9ff06d023863e388cf8af01978d297/test_inflection.py",
+      "git_blob_sha1": "2834747a11719e47cfc93b2d8872f42894afff91",
+      "sha256": "0ab1d5503a9ff28235fabbb2e6523a99f3a883527dfcaa6b0872879d462c74b5",
+      "bytes": 11952,
+      "full_text": "# -*- coding: utf-8 -*-\nimport pytest\n\nimport inflection\n\nSINGULAR_TO_PLURAL = (\n    (\"search\", \"searches\"),\n    (\"switch\", \"switches\"),\n    (\"fix\", \"fixes\"),\n    (\"box\", \"boxes\"),\n    (\"process\", \"processes\"),\n    (\"address\", \"addresses\"),\n    (\"case\", \"cases\"),\n    (\"stack\", \"stacks\"),\n    (\"wish\", \"wishes\"),\n    (\"fish\", \"fish\"),\n    (\"jeans\", \"jeans\"),\n    (\"funky jeans\", \"funky jeans\"),\n\n    (\"category\", \"categories\"),\n    (\"query\", \"queries\"),\n    (\"ability\", \"abilities\"),\n    (\"agency\", \"agencies\"),\n    (\"movie\", \"movies\"),\n\n    (\"archive\", \"archives\"),\n\n    (\"index\", \"indices\"),\n\n    (\"wife\", \"wives\"),\n    (\"safe\", \"saves\"),\n    (\"half\", \"halves\"),\n\n    (\"move\", \"moves\"),\n\n    (\"salesperson\", \"salespeople\"),\n    (\"person\", \"people\"),\n\n    (\"spokesman\", \"spokesmen\"),\n    (\"man\", \"men\"),\n    (\"woman\", \"women\"),\n\n    (\"basis\", \"bases\"),\n    (\"diagnosis\", \"diagnoses\"),\n    (\"diagnosis_a\", \"diagnosis_as\"),\n\n    (\"datum\", \"data\"),\n    (\"medium\", \"media\"),\n    (\"stadium\", \"stadia\"),\n    (\"analysis\", \"analyses\"),\n\n    (\"node_child\", \"node_children\"),\n    (\"child\", \"children\"),\n\n    (\"experience\", \"experiences\"),\n    (\"day\", \"days\"),\n\n    (\"comment\", \"comments\"),\n    (\"foobar\", \"foobars\"),\n    (\"newsletter\", \"newsletters\"),\n\n    (\"old_news\", \"old_news\"),\n    (\"news\", \"news\"),\n\n    (\"series\", \"series\"),\n    (\"species\", \"species\"),\n\n    (\"quiz\", \"quizzes\"),\n\n    (\"perspective\", \"perspectives\"),\n\n    (\"ox\", \"oxen\"),\n    (\"passerby\", \"passersby\"),\n    (\"photo\", \"photos\"),\n    (\"buffalo\", \"buffaloes\"),\n    (\"tomato\", \"tomatoes\"),\n    (\"potato\", \"potatoes\"),\n    (\"dwarf\", \"dwarves\"),\n    (\"elf\", \"elves\"),\n    (\"information\", \"information\"),\n    (\"equipment\", \"equipment\"),\n    (\"bus\", \"buses\"),\n    (\"status\", \"statuses\"),\n    (\"status_code\", \"status_codes\"),\n    (\"mouse\", \"mice\"),\n\n    (\"louse\", \"lice\"),\n    (\"house\", \"houses\"),\n    (\"octopus\", \"octopi\"),\n    (\"virus\", \"viri\"),\n    (\"alias\", \"aliases\"),\n    (\"portfolio\", \"portfolios\"),\n\n    (\"vertex\", \"vertices\"),\n    (\"matrix\", \"matrices\"),\n    (\"matrix_fu\", \"matrix_fus\"),\n\n    (\"axis\", \"axes\"),\n    (\"testis\", \"testes\"),\n    (\"crisis\", \"crises\"),\n\n    (\"rice\", \"rice\"),\n    (\"shoe\", \"shoes\"),\n\n    (\"horse\", \"horses\"),\n    (\"prize\", \"prizes\"),\n    (\"edge\", \"edges\"),\n\n    (\"cow\", \"kine\"),\n    (\"database\", \"databases\"),\n    (\"human\", \"humans\")\n)\n\nCAMEL_TO_UNDERSCORE = (\n    (\"Product\",               \"product\"),\n    (\"SpecialGuest\",          \"special_guest\"),\n    (\"ApplicationController\", \"application_controller\"),\n    (\"Area51Controller\",      \"area51_controller\"),\n)\n\nCAMEL_TO_UNDERSCORE_WITHOUT_REVERSE = (\n    (\"HTMLTidy\",              \"html_tidy\"),\n    (\"HTMLTidyGenerator\",     \"html_tidy_generator\"),\n    (\"FreeBSD\",               \"free_bsd\"),\n    (\"HTML\",                  \"html\"),\n)\n\nSTRING_TO_PARAMETERIZED = (\n    (u\"Donald E. Knuth\", \"donald-e-knuth\"),\n    (\n        u\"Random text with *(bad)* characters\",\n        \"random-text-with-bad-characters\"\n    ),\n    (u\"Allow_Under_Scores\", \"allow_under_scores\"),\n    (u\"Trailing bad characters!@#\", \"trailing-bad-characters\"),\n    (u\"!@#Leading bad characters\", \"leading-bad-characters\"),\n    (u\"Squeeze   separators\", \"squeeze-separators\"),\n    (u\"Test with + sign\", \"test-with-sign\"),\n    (u\"Test with malformed utf8 \\251\", \"test-with-malformed-utf8\"),\n)\n\nSTRING_TO_PARAMETERIZE_WITH_NO_SEPARATOR = (\n    (u\"Donald E. Knuth\", \"donaldeknuth\"),\n    (u\"With-some-dashes\", \"with-some-dashes\"),\n    (u\"Random text with *(bad)* characters\", \"randomtextwithbadcharacters\"),\n    (u\"Trailing bad characters!@#\", \"trailingbadcharacters\"),\n    (u\"!@#Leading bad characters\", \"leadingbadcharacters\"),\n    (u\"Squeeze   separators\", \"squeezeseparators\"),\n    (u\"Test with + sign\", \"testwithsign\"),\n    (u\"Test with malformed utf8 \\251\", \"testwithmalformedutf8\"),\n)\n\nSTRING_TO_PARAMETERIZE_WITH_UNDERSCORE = (\n    (u\"Donald E. Knuth\", \"donald_e_knuth\"),\n    (\n        u\"Random text with *(bad)* characters\",\n        \"random_text_with_bad_characters\"\n    ),\n    (u\"With-some-dashes\", \"with-some-dashes\"),\n    (u\"Retain_underscore\", \"retain_underscore\"),\n    (u\"Trailing bad characters!@#\", \"trailing_bad_characters\"),\n    (u\"!@#Leading bad characters\", \"leading_bad_characters\"),\n    (u\"Squeeze   separators\", \"squeeze_separators\"),\n    (u\"Test with + sign\", \"test_with_sign\"),\n    (u\"Test with malformed utf8 \\251\", \"test_with_malformed_utf8\"),\n)\n\nSTRING_TO_PARAMETERIZED_AND_NORMALIZED = (\n    (u\"Malmö\", \"malmo\"),\n    (u\"Garçons\", \"garcons\"),\n    (u\"Ops\\331\", \"opsu\"),\n    (u\"Ærøskøbing\", \"rskbing\"),\n    (u\"Aßlar\", \"alar\"),\n    (u\"Japanese: 日本語\", \"japanese\"),\n)\n\nUNDERSCORE_TO_HUMAN = (\n    (\"employee_salary\",       \"Employee salary\"),\n    (\"employee_id\",           \"Employee\"),\n    (\"underground\",           \"Underground\"),\n)\n\nMIXTURE_TO_TITLEIZED = (\n    ('active_record',         'Active Record'),\n    ('ActiveRecord',          'Active Record'),\n    ('action web service',    'Action Web Service'),\n    ('Action Web Service',    'Action Web Service'),\n    ('Action web service',    'Action Web Service'),\n    ('actionwebservice',      'Actionwebservice'),\n    ('Actionwebservice',      'Actionwebservice'),\n    (\"david's code\",          \"David's Code\"),\n    (\"David's code\",          \"David's Code\"),\n    (\"david's Code\",          \"David's Code\"),\n)\n\n\nORDINAL_NUMBERS = (\n    (\"-1\", \"-1st\"),\n    (\"-2\", \"-2nd\"),\n    (\"-3\", \"-3rd\"),\n    (\"-4\", \"-4th\"),\n    (\"-5\", \"-5th\"),\n    (\"-6\", \"-6th\"),\n    (\"-7\", \"-7th\"),\n    (\"-8\", \"-8th\"),\n    (\"-9\", \"-9th\"),\n    (\"-10\", \"-10th\"),\n    (\"-11\", \"-11th\"),\n    (\"-12\", \"-12th\"),\n    (\"-13\", \"-13th\"),\n    (\"-14\", \"-14th\"),\n    (\"-20\", \"-20th\"),\n    (\"-21\", \"-21st\"),\n    (\"-22\", \"-22nd\"),\n    (\"-23\", \"-23rd\"),\n    (\"-24\", \"-24th\"),\n    (\"-100\", \"-100th\"),\n    (\"-101\", \"-101st\"),\n    (\"-102\", \"-102nd\"),\n    (\"-103\", \"-103rd\"),\n    (\"-104\", \"-104th\"),\n    (\"-110\", \"-110th\"),\n    (\"-111\", \"-111th\"),\n    (\"-112\", \"-112th\"),\n    (\"-113\", \"-113th\"),\n    (\"-1000\", \"-1000th\"),\n    (\"-1001\", \"-1001st\"),\n    (\"0\", \"0th\"),\n    (\"1\", \"1st\"),\n    (\"2\", \"2nd\"),\n    (\"3\", \"3rd\"),\n    (\"4\", \"4th\"),\n    (\"5\", \"5th\"),\n    (\"6\", \"6th\"),\n    (\"7\", \"7th\"),\n    (\"8\", \"8th\"),\n    (\"9\", \"9th\"),\n    (\"10\", \"10th\"),\n    (\"11\", \"11th\"),\n    (\"12\", \"12th\"),\n    (\"13\", \"13th\"),\n    (\"14\", \"14th\"),\n    (\"20\", \"20th\"),\n    (\"21\", \"21st\"),\n    (\"22\", \"22nd\"),\n    (\"23\", \"23rd\"),\n    (\"24\", \"24th\"),\n    (\"100\", \"100th\"),\n    (\"101\", \"101st\"),\n    (\"102\", \"102nd\"),\n    (\"103\", \"103rd\"),\n    (\"104\", \"104th\"),\n    (\"110\", \"110th\"),\n    (\"111\", \"111th\"),\n    (\"112\", \"112th\"),\n    (\"113\", \"113th\"),\n    (\"1000\", \"1000th\"),\n    (\"1001\", \"1001st\"),\n)\n\nUNDERSCORES_TO_DASHES = (\n    (\"street\",                \"street\"),\n    (\"street_address\",        \"street-address\"),\n    (\"person_street_address\", \"person-street-address\"),\n)\n\nSTRING_TO_TABLEIZE = (\n    (\"person\", \"people\"),\n    (\"Country\", \"countries\"),\n    (\"ChildToy\", \"child_toys\"),\n    (\"_RecipeIngredient\", \"_recipe_ingredients\"),\n)\n\n\ndef test_pluralize_plurals():\n    assert \"plurals\" == inflection.pluralize(\"plurals\")\n    assert \"Plurals\" == inflection.pluralize(\"Plurals\")\n\n\ndef test_pluralize_empty_string():\n    assert \"\" == inflection.pluralize(\"\")\n\n\n@pytest.mark.parametrize(\n    (\"word\", ),\n    [(word,) for word in inflection.UNCOUNTABLES]\n)\ndef test_uncountability(word):\n    assert word == inflection.singularize(word)\n    assert word == inflection.pluralize(word)\n    assert inflection.pluralize(word) == inflection.singularize(word)\n\n\ndef test_uncountable_word_is_not_greedy():\n    uncountable_word = \"ors\"\n    countable_word = \"sponsor\"\n\n    inflection.UNCOUNTABLES.add(uncountable_word)\n    try:\n        assert uncountable_word == inflection.singularize(uncountable_word)\n        assert uncountable_word == inflection.pluralize(uncountable_word)\n        assert(\n            inflection.pluralize(uncountable_word) ==\n            inflection.singularize(uncountable_word)\n        )\n\n        assert \"sponsor\" == inflection.singularize(countable_word)\n        assert \"sponsors\" == inflection.pluralize(countable_word)\n        assert (\n            \"sponsor\" ==\n            inflection.singularize(inflection.pluralize(countable_word))\n        )\n    finally:\n        inflection.UNCOUNTABLES.remove(uncountable_word)\n\n\n@pytest.mark.parametrize((\"singular\", \"plural\"), SINGULAR_TO_PLURAL)\ndef test_pluralize_singular(singular, plural):\n    assert plural == inflection.pluralize(singular)\n    assert plural.capitalize() == inflection.pluralize(singular.capitalize())\n\n\n@pytest.mark.parametrize((\"singular\", \"plural\"), SINGULAR_TO_PLURAL)\ndef test_singularize_plural(singular, plural):\n    assert singular == inflection.singularize(plural)\n    assert singular.capitalize() == inflection.singularize(plural.capitalize())\n\n\n@pytest.mark.parametrize((\"singular\", \"plural\"), SINGULAR_TO_PLURAL)\ndef test_pluralize_plural(singular, plural):\n    assert plural == inflection.pluralize(plural)\n    assert plural.capitalize() == inflection.pluralize(plural.capitalize())\n\n\n@pytest.mark.parametrize((\"before\", \"titleized\"), MIXTURE_TO_TITLEIZED)\ndef test_titleize(before, titleized):\n    assert titleized == inflection.titleize(before)\n\n\n@pytest.mark.parametrize((\"camel\", \"underscore\"), CAMEL_TO_UNDERSCORE)\ndef test_camelize(camel, underscore):\n    assert camel == inflection.camelize(underscore)\n\n\ndef test_camelize_with_lower_downcases_the_first_letter():\n    assert 'capital' == inflection.camelize('Capital', False)\n\n\ndef test_camelize_with_underscores():\n    assert \"CamelCase\" == inflection.camelize('Camel_Case')\n\n\n@pytest.mark.parametrize(\n    (\"camel\", \"underscore\"),\n    CAMEL_TO_UNDERSCORE + CAMEL_TO_UNDERSCORE_WITHOUT_REVERSE\n)\ndef test_underscore(camel, underscore):\n    assert underscore == inflection.underscore(camel)\n\n\n@pytest.mark.parametrize(\n    (\"some_string\", \"parameterized_string\"),\n    STRING_TO_PARAMETERIZED\n)\ndef test_parameterize(some_string, parameterized_string):\n    assert parameterized_string == inflection.parameterize(some_string)\n\n\n@pytest.mark.parametrize(\n    (\"some_string\", \"parameterized_string\"),\n    STRING_TO_PARAMETERIZED_AND_NORMALIZED\n)\ndef test_parameterize_and_normalize(some_string, parameterized_string):\n    assert parameterized_string == inflection.parameterize(some_string)\n\n\n@pytest.mark.parametrize(\n    (\"some_string\", \"parameterized_string\"),\n    STRING_TO_PARAMETERIZE_WITH_UNDERSCORE\n)\ndef test_parameterize_with_custom_separator(some_string, parameterized_string):\n    assert parameterized_string == inflection.parameterize(some_string, '_')\n\n\n@pytest.mark.parametrize(\n    (\"some_string\", \"parameterized_string\"),\n    STRING_TO_PARAMETERIZED\n)\ndef test_parameterize_with_multi_character_separator(\n    some_string,\n    parameterized_string\n):\n    assert (\n        parameterized_string.replace('-', '__sep__') ==\n        inflection.parameterize(some_string, '__sep__')\n    )\n\n\n@pytest.mark.parametrize(\n    (\"some_string\", \"parameterized_string\"),\n    STRING_TO_PARAMETERIZE_WITH_NO_SEPARATOR\n)\ndef test_parameterize_with_no_separator(some_string, parameterized_string):\n    assert parameterized_string == inflection.parameterize(some_string, '')\n\n\n@pytest.mark.parametrize((\"underscore\", \"human\"), UNDERSCORE_TO_HUMAN)\ndef test_humanize(underscore, human):\n    assert human == inflection.humanize(underscore)\n\n\n@pytest.mark.parametrize((\"number\", \"ordinalized\"), ORDINAL_NUMBERS)\ndef test_ordinal(number, ordinalized):\n    assert ordinalized == number + inflection.ordinal(number)\n\n\n@pytest.mark.parametrize((\"number\", \"ordinalized\"), ORDINAL_NUMBERS)\ndef test_ordinalize(number, ordinalized):\n    assert ordinalized == inflection.ordinalize(number)\n\n\n@pytest.mark.parametrize((\"input\", \"expected\"), UNDERSCORES_TO_DASHES)\ndef test_dasherize(input, expected):\n    assert inflection.dasherize(input) == expected\n\n\n@pytest.mark.parametrize((\"string\", \"tableized\"), STRING_TO_TABLEIZE)\ndef test_tableize(string, tableized):\n    assert inflection.tableize(string) == tableized\n"
+    },
+    "license": {
+      "path": "LICENSE",
+      "commit": "1969b3a06a9ff06d023863e388cf8af01978d297",
+      "url": "https://github.com/jpvanhal/inflection/blob/1969b3a06a9ff06d023863e388cf8af01978d297/LICENSE",
+      "git_blob_sha1": "f4dd54947f8d2afbc29065c722ee51b4f576807e",
+      "sha256": "4a3f52ac1012a90db398e4c55f1d1bea501dddafef8a4b3adb7533b1d820e148",
+      "bytes": 1062,
+      "spdx": "MIT",
+      "full_text": "Copyright (C) 2012-2015 Janne Vanhala\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"
+    },
+    "probe_replay": {
+      "unique_concrete_inputs": 88,
+      "families": 10,
+      "changed_inputs": 19,
+      "preserved_inputs": 69,
+      "unexpected_exceptions": 0,
+      "by_family": {
+        "reviewed-word": {
+          "changed": 6,
+          "preserved": 2
+        },
+        "prefixed-identifiers": {
+          "changed": 8,
+          "preserved": 2
+        },
+        "noun-phrase-final-word": {
+          "changed": 5,
+          "preserved": 3
+        },
+        "other-by-endings": {
+          "changed": 0,
+          "preserved": 12
+        },
+        "reviewed-word-before-suffix": {
+          "changed": 0,
+          "preserved": 8
+        },
+        "established-irregulars": {
+          "changed": 0,
+          "preserved": 10
+        },
+        "uncountables-and-empty": {
+          "changed": 0,
+          "preserved": 8
+        },
+        "ordinary-suffix-rules": {
+          "changed": 0,
+          "preserved": 10
+        },
+        "already-plural-controls": {
+          "changed": 0,
+          "preserved": 6
+        },
+        "capitalized-controls": {
+          "changed": 0,
+          "preserved": 8
+        }
+      },
+      "interpretation": "Offline direct calls to two historical revisions; the individual inputs are deliberately constructed and correlated."
+    },
+    "independent_upstream_checks": {
+      "literal_fixture_url": "https://github.com/jpvanhal/inflection/blob/1969b3a06a9ff06d023863e388cf8af01978d297/test_inflection.py#L6-L112",
+      "checks_url": "https://github.com/jpvanhal/inflection/blob/1969b3a06a9ff06d023863e388cf8af01978d297/test_inflection.py#L317-L332",
+      "fixture": "SINGULAR_TO_PLURAL includes the literal (passerby, passersby), consumed by three upstream parametrized functions. Both lowercase and capitalized spellings are asserted in each function.",
+      "procedure": "Read the literal table with ast.literal_eval, extract the exact three test function bodies, bind their global inflection to one original module and call every function on every table row. The pytest parameter decorators are bypassed; all assertions and input rows are unchanged. A call stops at its first failed assertion.",
+      "parameter_pairs": 82,
+      "executed_functions": [
+        "test_pluralize_singular",
+        "test_singularize_plural",
+        "test_pluralize_plural"
+      ],
+      "outcomes": {
+        "starter": {
+          "passed": 243,
+          "failed": 3,
+          "failed_calls": [
+            [
+              "test_pluralize_singular",
+              "passerby",
+              "passersby"
+            ],
+            [
+              "test_singularize_plural",
+              "passerby",
+              "passersby"
+            ],
+            [
+              "test_pluralize_plural",
+              "passerby",
+              "passersby"
+            ]
+          ]
+        },
+        "reference": {
+          "passed": 246,
+          "failed": 0,
+          "failed_calls": []
+        }
+      },
+      "literal_anchor_probe_ids": [
+        "reviewed-word-01",
+        "reviewed-word-02",
+        "reviewed-word-03",
+        "reviewed-word-04",
+        "reviewed-word-07",
+        "reviewed-word-08",
+        "established-irregulars-01",
+        "established-irregulars-02",
+        "established-irregulars-03",
+        "established-irregulars-04",
+        "established-irregulars-05",
+        "established-irregulars-06",
+        "established-irregulars-07",
+        "established-irregulars-08",
+        "established-irregulars-09",
+        "established-irregulars-10",
+        "uncountables-and-empty-04",
+        "uncountables-and-empty-05",
+        "uncountables-and-empty-06",
+        "uncountables-and-empty-07",
+        "uncountables-and-empty-08",
+        "ordinary-suffix-rules-01",
+        "ordinary-suffix-rules-02",
+        "ordinary-suffix-rules-03",
+        "ordinary-suffix-rules-04",
+        "ordinary-suffix-rules-05",
+        "ordinary-suffix-rules-06",
+        "ordinary-suffix-rules-08",
+        "ordinary-suffix-rules-09",
+        "ordinary-suffix-rules-10",
+        "already-plural-controls-01",
+        "already-plural-controls-02",
+        "already-plural-controls-03",
+        "already-plural-controls-04",
+        "already-plural-controls-05",
+        "already-plural-controls-06",
+        "capitalized-controls-01",
+        "capitalized-controls-02",
+        "capitalized-controls-05",
+        "capitalized-controls-08"
+      ]
+    },
+    "observed_witness": {
+      "probe_id": "reviewed-word-01",
+      "args": {
+        "method": "pluralize",
+        "word": "passerby"
+      },
+      "starter": "passerbies",
+      "reference": "passersby"
+    }
+  }
+}

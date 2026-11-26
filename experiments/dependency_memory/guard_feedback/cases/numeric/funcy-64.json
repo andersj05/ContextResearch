@@ -1,0 +1,1381 @@
+{
+  "slug": "funcy-64",
+  "repo": "Suor/funcy",
+  "pr": 64,
+  "review_url": "https://github.com/Suor/funcy/pull/64#discussion_r176694020",
+  "review_date": "2018-03-23",
+  "review_summary": "A maintainer clarified that an action also supports extended function semantics. In the one-argument form the argument is a mapper; the existing truth test selects between the action and the fallback.",
+  "source_path": "funcy/funcs.py",
+  "base_sha": "adbcecb8db8ba82a7b1aa2fe19041421cf6d6811",
+  "accepted_sha": "ff335f2851421dc22abd620f9141d18989474c48",
+  "target_name": "iffy",
+  "prompt_context": "In Funcy's review, the maintainer clarified that iffy(action) accepts the library's extended mapper forms as well as callables. Apply those semantics to an action while preserving existing predicate, default, and single-argument conditional behavior. The editable source includes the original conversion helpers. In a JSON diagnostic the missing predicate means iffy(action); a supplied predicate means iffy(predicate, action). The optional default is passed by keyword. Call the resulting function on value and return its result. A tagged object with key set, map, or slice denotes a Python set of members, a dict from listed key/value pairs, or slice(*bounds). The tag call names a unary callable: double is x*2, negate is -x, odd is x%2, and abs, upper, round, length and truth name abs, str.upper, round, len and bool. Other values pass through as written, including null as None. JSON displays ordinary return values and identifies raised exceptions by class. Keep the public signature and supply a complete runnable module.",
+  "starter": "# Funcy excerpts. Copyright (c) 2012-2018, Alexander Schepanovski. BSD-3-Clause.\nimport re\nfrom collections.abc import Mapping, Set\nfrom operator import itemgetter, methodcaller\n\nbasestring = (bytes, str)\n\n\nclass EmptyType:\n    def __repr__(self):\n        return 'EMPTY'\n\n\nEMPTY = EmptyType() # Used as unique default for optional arguments\n\n\ndef _make_getter(regex):\n    if regex.groups == 0:\n        return methodcaller('group')\n    elif regex.groups == 1 and regex.groupindex == {}:\n        return methodcaller('group', 1)\n    elif regex.groupindex == {}:\n        return methodcaller('groups')\n    elif regex.groups == len(regex.groupindex):\n        return methodcaller('groupdict')\n    else:\n        return lambda m: m\n\n\n_re_type = type(re.compile(r''))\n\n\ndef _prepare(regex, flags):\n    if not isinstance(regex, _re_type):\n        regex = re.compile(regex, flags)\n    return regex, _make_getter(regex)\n\n\ndef re_finder(regex, flags=0):\n    \"\"\"Creates a function finding regex in passed string.\"\"\"\n    regex, _getter = _prepare(regex, flags)\n    getter = lambda m: _getter(m) if m else None\n    return lambda s: getter(regex.search(s))\n\n\ndef re_tester(regex, flags=0):\n    \"\"\"Creates a predicate testing passed string with regex.\"\"\"\n    if not isinstance(regex, _re_type):\n        regex = re.compile(regex, flags)\n    return lambda s: bool(regex.search(s))\n\n\ndef make_func(f, builtin=False, test=False):\n    if callable(f):\n        return f\n    elif f is None:\n        # pass None to builtin as predicate or mapping function for speed\n        return None if builtin else \\\n               bool if test else lambda x: x\n    elif isinstance(f, (basestring, _re_type)):\n        return re_tester(f) if test else re_finder(f)\n    elif isinstance(f, (int, slice)):\n        return itemgetter(f)\n    elif isinstance(f, Mapping):\n        return f.__getitem__\n    elif isinstance(f, Set):\n        return f.__contains__\n    else:\n        raise TypeError(\"Can't make a func from %s\" % f.__class__.__name__)\n\n\ndef make_pred(pred, builtin=False):\n    return make_func(pred, builtin=builtin, test=True)\n\n\ndef identity(x):\n    \"\"\"Returns its argument.\"\"\"\n    return x\n\n\ndef iffy(pred, action=EMPTY, default=identity):\n    \"\"\"Creates a function, which conditionally applies action or default.\"\"\"\n    if action is EMPTY:\n        return iffy(bool, pred, default)\n    else:\n        pred = make_pred(pred)\n        return lambda v: action(v)  if pred(v) else           \\\n                         default(v) if callable(default) else \\\n                         default\n",
+  "reference": "# Funcy excerpts. Copyright (c) 2012-2018, Alexander Schepanovski. BSD-3-Clause.\nimport re\nfrom collections.abc import Mapping, Set\nfrom operator import itemgetter, methodcaller\n\nbasestring = (bytes, str)\n\n\nclass EmptyType:\n    def __repr__(self):\n        return 'EMPTY'\n\n\nEMPTY = EmptyType() # Used as unique default for optional arguments\n\n\ndef _make_getter(regex):\n    if regex.groups == 0:\n        return methodcaller('group')\n    elif regex.groups == 1 and regex.groupindex == {}:\n        return methodcaller('group', 1)\n    elif regex.groupindex == {}:\n        return methodcaller('groups')\n    elif regex.groups == len(regex.groupindex):\n        return methodcaller('groupdict')\n    else:\n        return lambda m: m\n\n\n_re_type = type(re.compile(r''))\n\n\ndef _prepare(regex, flags):\n    if not isinstance(regex, _re_type):\n        regex = re.compile(regex, flags)\n    return regex, _make_getter(regex)\n\n\ndef re_finder(regex, flags=0):\n    \"\"\"Creates a function finding regex in passed string.\"\"\"\n    regex, _getter = _prepare(regex, flags)\n    getter = lambda m: _getter(m) if m else None\n    return lambda s: getter(regex.search(s))\n\n\ndef re_tester(regex, flags=0):\n    \"\"\"Creates a predicate testing passed string with regex.\"\"\"\n    if not isinstance(regex, _re_type):\n        regex = re.compile(regex, flags)\n    return lambda s: bool(regex.search(s))\n\n\ndef make_func(f, builtin=False, test=False):\n    if callable(f):\n        return f\n    elif f is None:\n        # pass None to builtin as predicate or mapping function for speed\n        return None if builtin else \\\n               bool if test else lambda x: x\n    elif isinstance(f, (basestring, _re_type)):\n        return re_tester(f) if test else re_finder(f)\n    elif isinstance(f, (int, slice)):\n        return itemgetter(f)\n    elif isinstance(f, Mapping):\n        return f.__getitem__\n    elif isinstance(f, Set):\n        return f.__contains__\n    else:\n        raise TypeError(\"Can't make a func from %s\" % f.__class__.__name__)\n\n\ndef make_pred(pred, builtin=False):\n    return make_func(pred, builtin=builtin, test=True)\n\n\ndef identity(x):\n    \"\"\"Returns its argument.\"\"\"\n    return x\n\n\ndef iffy(pred, action=EMPTY, default=identity):\n    \"\"\"Creates a function, which conditionally applies action or default.\"\"\"\n    if action is EMPTY:\n        return iffy(bool, pred, default)\n    else:\n        pred = make_pred(pred)\n        action = make_func(action)\n        return lambda v: action(v)  if pred(v) else           \\\n                         default(v) if callable(default) else \\\n                         default\n",
+  "adapter": "def _spec(value):\n    if not isinstance(value, dict):\n        return value\n    kind, payload = next(iter(value.items()))\n    if kind == \"set\":\n        return set(payload)\n    if kind == \"map\":\n        return dict(payload)\n    if kind == \"slice\":\n        return slice(*payload)\n    if kind == \"call\":\n        functions = {\n            \"double\": lambda x: x * 2, \"negate\": lambda x: -x,\n            \"odd\": lambda x: x % 2, \"abs\": abs, \"upper\": str.upper,\n            \"round\": round, \"length\": len, \"truth\": bool,\n        }\n        return functions[payload]\n    raise ValueError(kind)\n\n\ndef observe(module, args):\n    action = _spec(args[\"action\"])\n    options = {\"default\": _spec(args[\"default\"])} if \"default\" in args else {}\n    if \"predicate\" in args:\n        function = module.iffy(_spec(args[\"predicate\"]), action, **options)\n    else:\n        function = module.iffy(action, **options)\n    return function(args[\"value\"])\n",
+  "probes": [
+    {
+      "id": "set-mapper-false",
+      "family": "set-mapper",
+      "args": {
+        "action": {
+          "set": [
+            1,
+            4,
+            5
+          ]
+        },
+        "value": false
+      }
+    },
+    {
+      "id": "set-mapper-two",
+      "family": "set-mapper",
+      "args": {
+        "action": {
+          "set": [
+            1,
+            4,
+            5
+          ]
+        },
+        "value": 2
+      }
+    },
+    {
+      "id": "set-mapper-four",
+      "family": "set-mapper",
+      "args": {
+        "action": {
+          "set": [
+            1,
+            4,
+            5
+          ]
+        },
+        "value": 4
+      }
+    },
+    {
+      "id": "set-mapper-zero",
+      "family": "set-mapper",
+      "args": {
+        "action": {
+          "set": [
+            1,
+            4,
+            5
+          ]
+        },
+        "value": 0
+      }
+    },
+    {
+      "id": "set-mapper-one",
+      "family": "set-mapper",
+      "args": {
+        "action": {
+          "set": [
+            1,
+            4,
+            5
+          ]
+        },
+        "value": 1
+      }
+    },
+    {
+      "id": "set-mapper-five",
+      "family": "set-mapper",
+      "args": {
+        "action": {
+          "set": [
+            1,
+            4,
+            5
+          ]
+        },
+        "value": 5
+      }
+    },
+    {
+      "id": "set-mapper-negative",
+      "family": "set-mapper",
+      "args": {
+        "action": {
+          "set": [
+            1,
+            4,
+            5
+          ]
+        },
+        "value": -3
+      }
+    },
+    {
+      "id": "set-mapper-decimal",
+      "family": "set-mapper",
+      "args": {
+        "action": {
+          "set": [
+            1,
+            4,
+            5
+          ]
+        },
+        "value": 2.5
+      }
+    },
+    {
+      "id": "identity-mapper-false",
+      "family": "identity-mapper",
+      "args": {
+        "action": null,
+        "value": false
+      }
+    },
+    {
+      "id": "identity-mapper-two",
+      "family": "identity-mapper",
+      "args": {
+        "action": null,
+        "value": 2
+      }
+    },
+    {
+      "id": "identity-mapper-three",
+      "family": "identity-mapper",
+      "args": {
+        "action": null,
+        "value": 3
+      }
+    },
+    {
+      "id": "identity-mapper-four",
+      "family": "identity-mapper",
+      "args": {
+        "action": null,
+        "value": 4
+      }
+    },
+    {
+      "id": "identity-mapper-null",
+      "family": "identity-mapper",
+      "args": {
+        "action": null,
+        "value": null
+      }
+    },
+    {
+      "id": "identity-mapper-empty",
+      "family": "identity-mapper",
+      "args": {
+        "action": null,
+        "value": []
+      }
+    },
+    {
+      "id": "identity-mapper-negative",
+      "family": "identity-mapper",
+      "args": {
+        "action": null,
+        "value": -2
+      }
+    },
+    {
+      "id": "identity-mapper-decimal",
+      "family": "identity-mapper",
+      "args": {
+        "action": null,
+        "value": 1.5
+      }
+    },
+    {
+      "id": "indexed-mapper-first",
+      "family": "indexed-mapper",
+      "args": {
+        "action": 0,
+        "value": [
+          7,
+          2
+        ]
+      }
+    },
+    {
+      "id": "indexed-mapper-last",
+      "family": "indexed-mapper",
+      "args": {
+        "action": -1,
+        "value": [
+          1,
+          3,
+          5
+        ]
+      }
+    },
+    {
+      "id": "indexed-mapper-middle",
+      "family": "indexed-mapper",
+      "args": {
+        "action": 1,
+        "value": [
+          12,
+          19,
+          25
+        ]
+      }
+    },
+    {
+      "id": "indexed-mapper-empty",
+      "family": "indexed-mapper",
+      "args": {
+        "action": 0,
+        "value": []
+      }
+    },
+    {
+      "id": "indexed-mapper-start-text",
+      "family": "indexed-mapper",
+      "args": {
+        "action": 0,
+        "value": "15 hours"
+      }
+    },
+    {
+      "id": "indexed-mapper-end-text",
+      "family": "indexed-mapper",
+      "args": {
+        "action": -1,
+        "value": "route 17"
+      }
+    },
+    {
+      "id": "indexed-mapper-empty-text",
+      "family": "indexed-mapper",
+      "args": {
+        "action": 1,
+        "value": ""
+      }
+    },
+    {
+      "id": "indexed-mapper-negative-index",
+      "family": "indexed-mapper",
+      "args": {
+        "action": -2,
+        "value": [
+          2,
+          3,
+          8,
+          13
+        ]
+      }
+    },
+    {
+      "id": "slice-mapper-head",
+      "family": "slice-mapper",
+      "args": {
+        "action": {
+          "slice": [
+            0,
+            2
+          ]
+        },
+        "value": [
+          5,
+          8,
+          9
+        ]
+      }
+    },
+    {
+      "id": "slice-mapper-tail",
+      "family": "slice-mapper",
+      "args": {
+        "action": {
+          "slice": [
+            1,
+            null
+          ]
+        },
+        "value": [
+          3,
+          11,
+          20
+        ]
+      }
+    },
+    {
+      "id": "slice-mapper-skip",
+      "family": "slice-mapper",
+      "args": {
+        "action": {
+          "slice": [
+            null,
+            null,
+            2
+          ]
+        },
+        "value": [
+          0,
+          10,
+          20,
+          30
+        ]
+      }
+    },
+    {
+      "id": "slice-mapper-reverse",
+      "family": "slice-mapper",
+      "args": {
+        "action": {
+          "slice": [
+            null,
+            null,
+            -1
+          ]
+        },
+        "value": [
+          2,
+          3,
+          5
+        ]
+      }
+    },
+    {
+      "id": "slice-mapper-zero",
+      "family": "slice-mapper",
+      "args": {
+        "action": {
+          "slice": [
+            2,
+            2
+          ]
+        },
+        "value": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "id": "slice-mapper-empty",
+      "family": "slice-mapper",
+      "args": {
+        "action": {
+          "slice": [
+            0,
+            2
+          ]
+        },
+        "value": []
+      }
+    },
+    {
+      "id": "slice-mapper-text",
+      "family": "slice-mapper",
+      "args": {
+        "action": {
+          "slice": [
+            1,
+            4
+          ]
+        },
+        "value": "35791"
+      }
+    },
+    {
+      "id": "slice-mapper-negative",
+      "family": "slice-mapper",
+      "args": {
+        "action": {
+          "slice": [
+            -2,
+            null
+          ]
+        },
+        "value": "12.75"
+      }
+    },
+    {
+      "id": "lookup-mapper-unit",
+      "family": "lookup-mapper",
+      "args": {
+        "action": {
+          "map": [
+            [
+              1,
+              "m"
+            ],
+            [
+              2,
+              "s"
+            ]
+          ]
+        },
+        "value": 1
+      }
+    },
+    {
+      "id": "lookup-mapper-scale",
+      "family": "lookup-mapper",
+      "args": {
+        "action": {
+          "map": [
+            [
+              2,
+              100
+            ],
+            [
+              4,
+              1000
+            ]
+          ]
+        },
+        "value": 4
+      }
+    },
+    {
+      "id": "lookup-mapper-codes",
+      "family": "lookup-mapper",
+      "args": {
+        "action": {
+          "map": [
+            [
+              "red",
+              1
+            ],
+            [
+              "green",
+              2
+            ]
+          ]
+        },
+        "value": "green"
+      }
+    },
+    {
+      "id": "lookup-mapper-zero",
+      "family": "lookup-mapper",
+      "args": {
+        "action": {
+          "map": [
+            [
+              0,
+              99
+            ]
+          ]
+        },
+        "value": 0
+      }
+    },
+    {
+      "id": "lookup-mapper-blank",
+      "family": "lookup-mapper",
+      "args": {
+        "action": {
+          "map": [
+            [
+              "",
+              "fallback"
+            ]
+          ]
+        },
+        "value": ""
+      }
+    },
+    {
+      "id": "lookup-mapper-negative",
+      "family": "lookup-mapper",
+      "args": {
+        "action": {
+          "map": [
+            [
+              -1,
+              5
+            ],
+            [
+              1,
+              -5
+            ]
+          ]
+        },
+        "value": -1
+      }
+    },
+    {
+      "id": "lookup-mapper-boolean",
+      "family": "lookup-mapper",
+      "args": {
+        "action": {
+          "map": [
+            [
+              "yes",
+              true
+            ],
+            [
+              "no",
+              false
+            ]
+          ]
+        },
+        "value": "no"
+      }
+    },
+    {
+      "id": "lookup-mapper-null-result",
+      "family": "lookup-mapper",
+      "args": {
+        "action": {
+          "map": [
+            [
+              2,
+              null
+            ]
+          ]
+        },
+        "value": 2
+      }
+    },
+    {
+      "id": "regex-mapper-digits",
+      "family": "regex-mapper",
+      "args": {
+        "action": "\\d+",
+        "value": "q123ms"
+      }
+    },
+    {
+      "id": "regex-mapper-group",
+      "family": "regex-mapper",
+      "args": {
+        "action": "([+-]?\\d+)",
+        "value": "x=-17 s"
+      }
+    },
+    {
+      "id": "regex-mapper-fraction",
+      "family": "regex-mapper",
+      "args": {
+        "action": "\\.(\\d+)",
+        "value": "0.0625"
+      }
+    },
+    {
+      "id": "regex-mapper-miss",
+      "family": "regex-mapper",
+      "args": {
+        "action": "\\d+",
+        "value": "none"
+      }
+    },
+    {
+      "id": "regex-mapper-empty",
+      "family": "regex-mapper",
+      "args": {
+        "action": "\\d+",
+        "value": ""
+      }
+    },
+    {
+      "id": "regex-mapper-prefix",
+      "family": "regex-mapper",
+      "args": {
+        "action": "^[-+]",
+        "value": "+19"
+      }
+    },
+    {
+      "id": "regex-mapper-named",
+      "family": "regex-mapper",
+      "args": {
+        "action": "(?P<n>\\d+)",
+        "value": "x=52"
+      }
+    },
+    {
+      "id": "regex-mapper-units",
+      "family": "regex-mapper",
+      "args": {
+        "action": "(kg|lb)$",
+        "value": "92kg"
+      }
+    },
+    {
+      "id": "callable-mapper-double",
+      "family": "callable-mapper",
+      "args": {
+        "action": {
+          "call": "double"
+        },
+        "value": 21
+      }
+    },
+    {
+      "id": "callable-mapper-zero",
+      "family": "callable-mapper",
+      "args": {
+        "action": {
+          "call": "double"
+        },
+        "value": 0
+      }
+    },
+    {
+      "id": "callable-mapper-empty",
+      "family": "callable-mapper",
+      "args": {
+        "action": {
+          "call": "double"
+        },
+        "value": ""
+      }
+    },
+    {
+      "id": "callable-mapper-null",
+      "family": "callable-mapper",
+      "args": {
+        "action": {
+          "call": "double"
+        },
+        "value": null
+      }
+    },
+    {
+      "id": "callable-mapper-negate",
+      "family": "callable-mapper",
+      "args": {
+        "action": {
+          "call": "negate"
+        },
+        "value": -6
+      }
+    },
+    {
+      "id": "callable-mapper-abs",
+      "family": "callable-mapper",
+      "args": {
+        "action": {
+          "call": "abs"
+        },
+        "value": -2.5
+      }
+    },
+    {
+      "id": "callable-mapper-upper",
+      "family": "callable-mapper",
+      "args": {
+        "action": {
+          "call": "upper"
+        },
+        "value": "run3"
+      }
+    },
+    {
+      "id": "callable-mapper-round",
+      "family": "callable-mapper",
+      "args": {
+        "action": {
+          "call": "round"
+        },
+        "value": 2.25
+      }
+    },
+    {
+      "id": "conditional-callable-odd-hit",
+      "family": "conditional-callable",
+      "args": {
+        "action": {
+          "call": "double"
+        },
+        "value": 7,
+        "predicate": {
+          "call": "odd"
+        }
+      }
+    },
+    {
+      "id": "conditional-callable-odd-miss",
+      "family": "conditional-callable",
+      "args": {
+        "action": {
+          "call": "double"
+        },
+        "value": 8,
+        "predicate": {
+          "call": "odd"
+        }
+      }
+    },
+    {
+      "id": "conditional-callable-set-hit",
+      "family": "conditional-callable",
+      "args": {
+        "action": {
+          "call": "double"
+        },
+        "value": 4,
+        "predicate": {
+          "set": [
+            1,
+            4,
+            5
+          ]
+        }
+      }
+    },
+    {
+      "id": "conditional-callable-set-miss",
+      "family": "conditional-callable",
+      "args": {
+        "action": {
+          "call": "double"
+        },
+        "value": 3,
+        "predicate": {
+          "set": [
+            1,
+            4,
+            5
+          ]
+        }
+      }
+    },
+    {
+      "id": "conditional-callable-regex-hit",
+      "family": "conditional-callable",
+      "args": {
+        "action": {
+          "call": "upper"
+        },
+        "value": "a2",
+        "predicate": "\\d+"
+      }
+    },
+    {
+      "id": "conditional-callable-regex-miss",
+      "family": "conditional-callable",
+      "args": {
+        "action": {
+          "call": "upper"
+        },
+        "value": "c",
+        "predicate": "\\d+"
+      }
+    },
+    {
+      "id": "conditional-callable-false-index",
+      "family": "conditional-callable",
+      "args": {
+        "action": {
+          "call": "length"
+        },
+        "value": [
+          0,
+          3
+        ],
+        "predicate": 0
+      }
+    },
+    {
+      "id": "conditional-callable-true-index",
+      "family": "conditional-callable",
+      "args": {
+        "action": {
+          "call": "length"
+        },
+        "value": [
+          0,
+          7
+        ],
+        "predicate": 1
+      }
+    },
+    {
+      "id": "conditional-callable-explicit-default",
+      "family": "conditional-callable",
+      "args": {
+        "action": {
+          "call": "double"
+        },
+        "value": 2,
+        "predicate": {
+          "call": "odd"
+        },
+        "default": null
+      }
+    },
+    {
+      "id": "conditional-callable-callable-default",
+      "family": "conditional-callable",
+      "args": {
+        "action": {
+          "call": "double"
+        },
+        "value": 4,
+        "predicate": {
+          "call": "odd"
+        },
+        "default": {
+          "call": "negate"
+        }
+      }
+    },
+    {
+      "id": "conditional-shorthand-set-hit",
+      "family": "conditional-shorthand",
+      "args": {
+        "action": {
+          "set": [
+            1,
+            4,
+            5
+          ]
+        },
+        "value": 5,
+        "predicate": {
+          "call": "odd"
+        }
+      }
+    },
+    {
+      "id": "conditional-shorthand-set-miss",
+      "family": "conditional-shorthand",
+      "args": {
+        "action": {
+          "set": [
+            1,
+            4,
+            5
+          ]
+        },
+        "value": 4,
+        "predicate": {
+          "call": "odd"
+        }
+      }
+    },
+    {
+      "id": "conditional-shorthand-lookup-hit",
+      "family": "conditional-shorthand",
+      "args": {
+        "action": {
+          "map": [
+            [
+              1,
+              7
+            ],
+            [
+              3,
+              9
+            ]
+          ]
+        },
+        "value": 3,
+        "predicate": {
+          "call": "odd"
+        }
+      }
+    },
+    {
+      "id": "conditional-shorthand-lookup-miss",
+      "family": "conditional-shorthand",
+      "args": {
+        "action": {
+          "map": [
+            [
+              1,
+              7
+            ]
+          ]
+        },
+        "value": 2,
+        "predicate": {
+          "call": "odd"
+        },
+        "default": 12
+      }
+    },
+    {
+      "id": "conditional-shorthand-index",
+      "family": "conditional-shorthand",
+      "args": {
+        "action": 1,
+        "value": [
+          9,
+          8,
+          7
+        ],
+        "predicate": {
+          "call": "truth"
+        }
+      }
+    },
+    {
+      "id": "conditional-shorthand-slice",
+      "family": "conditional-shorthand",
+      "args": {
+        "action": {
+          "slice": [
+            0,
+            2
+          ]
+        },
+        "value": [
+          4,
+          6,
+          8
+        ],
+        "predicate": {
+          "call": "truth"
+        }
+      }
+    },
+    {
+      "id": "conditional-shorthand-null-mapper",
+      "family": "conditional-shorthand",
+      "args": {
+        "action": null,
+        "value": 5,
+        "predicate": {
+          "set": [
+            1,
+            4,
+            5
+          ]
+        }
+      }
+    },
+    {
+      "id": "conditional-shorthand-regex",
+      "family": "conditional-shorthand",
+      "args": {
+        "action": "\\d+",
+        "value": "xy51",
+        "predicate": {
+          "call": "truth"
+        }
+      }
+    },
+    {
+      "id": "conditional-shorthand-callable-fallback",
+      "family": "conditional-shorthand",
+      "args": {
+        "action": {
+          "set": [
+            1,
+            4,
+            5
+          ]
+        },
+        "value": 6,
+        "predicate": {
+          "call": "odd"
+        },
+        "default": {
+          "call": "negate"
+        }
+      }
+    },
+    {
+      "id": "conditional-shorthand-false-lookup",
+      "family": "conditional-shorthand",
+      "args": {
+        "action": null,
+        "value": 0,
+        "predicate": {
+          "call": "truth"
+        },
+        "default": 42
+      }
+    },
+    {
+      "id": "single-default-zero",
+      "family": "single-default",
+      "args": {
+        "action": null,
+        "value": 0,
+        "default": 7
+      }
+    },
+    {
+      "id": "single-default-empty-list",
+      "family": "single-default",
+      "args": {
+        "action": null,
+        "value": [],
+        "default": 3
+      }
+    },
+    {
+      "id": "single-default-empty-text",
+      "family": "single-default",
+      "args": {
+        "action": null,
+        "value": "",
+        "default": "missing"
+      }
+    },
+    {
+      "id": "single-default-null",
+      "family": "single-default",
+      "args": {
+        "action": null,
+        "value": null,
+        "default": null
+      }
+    },
+    {
+      "id": "single-default-negative",
+      "family": "single-default",
+      "args": {
+        "action": null,
+        "value": -1,
+        "default": 0
+      }
+    },
+    {
+      "id": "single-default-zero-call",
+      "family": "single-default",
+      "args": {
+        "action": null,
+        "value": 0,
+        "default": {
+          "call": "negate"
+        }
+      }
+    }
+  ],
+  "provenance": {
+    "pr_url": "https://github.com/Suor/funcy/pull/64",
+    "author": "eprykhodko",
+    "reviewer": "Suor",
+    "base_committed_at": "2018-03-22T15:25:40Z",
+    "reviewed_at": "2018-03-23T10:33:34Z",
+    "corrected_at": "2018-03-23T11:52:37Z",
+    "merged_at": "2018-03-25T00:57:35Z",
+    "base_role": "First PR proposal and original_commit_id of the review comment; the addressable code precedes the comment.",
+    "base": {
+      "url": "https://github.com/Suor/funcy/blob/adbcecb8db8ba82a7b1aa2fe19041421cf6d6811/funcy/funcs.py",
+      "path": "funcy/funcs.py",
+      "git_blob_sha1": "a6dfe7b22bcf6290718f1901760261744498fa77",
+      "sha256": "81fcb608da304b75c201638da814f952388dd1ea5239c952399a8227bf9a789a",
+      "excerpts": {
+        "identity": {
+          "lines": [
+            16,
+            18
+          ],
+          "url": "https://github.com/Suor/funcy/blob/adbcecb8db8ba82a7b1aa2fe19041421cf6d6811/funcy/funcs.py#L16-L18",
+          "sha256": "4426de09a5d6d0a48d256c44d0582cc12ff0ad373b495ab03db46f9c0af9ad19"
+        },
+        "iffy": {
+          "lines": [
+            91,
+            99
+          ],
+          "url": "https://github.com/Suor/funcy/blob/adbcecb8db8ba82a7b1aa2fe19041421cf6d6811/funcy/funcs.py#L91-L99",
+          "sha256": "621a01119785618d3149fa1f69f92f7676958ad3506e3f5f5a5de32812bcdfd9"
+        }
+      }
+    },
+    "accepted": {
+      "url": "https://github.com/Suor/funcy/blob/ff335f2851421dc22abd620f9141d18989474c48/funcy/funcs.py",
+      "path": "funcy/funcs.py",
+      "git_blob_sha1": "129b5f2293bdf879546b8cfdb1eb5d53506cd8a4",
+      "sha256": "e702dfa707420f123f8a710d2048d9cbd72d18fede3b718866b6783c17f5e577",
+      "excerpts": {
+        "identity": {
+          "lines": [
+            16,
+            18
+          ],
+          "url": "https://github.com/Suor/funcy/blob/ff335f2851421dc22abd620f9141d18989474c48/funcy/funcs.py#L16-L18",
+          "sha256": "4426de09a5d6d0a48d256c44d0582cc12ff0ad373b495ab03db46f9c0af9ad19"
+        },
+        "iffy": {
+          "lines": [
+            91,
+            100
+          ],
+          "url": "https://github.com/Suor/funcy/blob/ff335f2851421dc22abd620f9141d18989474c48/funcy/funcs.py#L91-L100",
+          "sha256": "ccd2033e237ccdb9d0460ef767e37bf31c1ee0247311f1d2a6bee286b0ecfd44"
+        }
+      }
+    },
+    "correction_commit_url": "https://github.com/Suor/funcy/commit/4006fbba79bbddb247db6254f39eec03e79e4c0f",
+    "merge_commit_url": "https://github.com/Suor/funcy/commit/aa9dac86244313b47cfeff1918e076b1e0bf7776",
+    "merge_source": {
+      "url": "https://github.com/Suor/funcy/blob/aa9dac86244313b47cfeff1918e076b1e0bf7776/funcy/funcs.py",
+      "path": "funcy/funcs.py",
+      "git_blob_sha1": "129b5f2293bdf879546b8cfdb1eb5d53506cd8a4",
+      "sha256": "e702dfa707420f123f8a710d2048d9cbd72d18fede3b718866b6783c17f5e577",
+      "excerpts": {
+        "iffy": {
+          "lines": [
+            91,
+            100
+          ],
+          "url": "https://github.com/Suor/funcy/blob/aa9dac86244313b47cfeff1918e076b1e0bf7776/funcy/funcs.py#L91-L100",
+          "sha256": "ccd2033e237ccdb9d0460ef767e37bf31c1ee0247311f1d2a6bee286b0ecfd44"
+        }
+      }
+    },
+    "support_files": [
+      {
+        "url": "https://github.com/Suor/funcy/blob/adbcecb8db8ba82a7b1aa2fe19041421cf6d6811/funcy/funcmakers.py",
+        "path": "funcy/funcmakers.py",
+        "git_blob_sha1": "ac1526b2821ee46636a6b2f9b52f3d7b16ab93da",
+        "sha256": "278c4f970bb91bd4e7c08046f9d8bf2af056d31598e6c8a41998340f75bc3b30",
+        "excerpts": {
+          "make_func": {
+            "lines": [
+              11,
+              27
+            ],
+            "url": "https://github.com/Suor/funcy/blob/adbcecb8db8ba82a7b1aa2fe19041421cf6d6811/funcy/funcmakers.py#L11-L27",
+            "sha256": "869465bbd383b8f6f85e0724e36801c8f57ffb7c0f286094255a310104f7d1a3"
+          },
+          "make_pred": {
+            "lines": [
+              29,
+              30
+            ],
+            "url": "https://github.com/Suor/funcy/blob/adbcecb8db8ba82a7b1aa2fe19041421cf6d6811/funcy/funcmakers.py#L29-L30",
+            "sha256": "501f055554b2f4b295a2bed6457d55f8114f14ffe408770775c582e3ef38e829"
+          }
+        }
+      },
+      {
+        "url": "https://github.com/Suor/funcy/blob/adbcecb8db8ba82a7b1aa2fe19041421cf6d6811/funcy/strings.py",
+        "path": "funcy/strings.py",
+        "git_blob_sha1": "8dba48e34b8e298507be6b4e996756d6a3ea4c2c",
+        "sha256": "b328e24710041e6d440e4eca61984b8bc7f63a1d3ceb60336b8cafec33636cea",
+        "excerpts": {
+          "_make_getter": {
+            "lines": [
+              13,
+              23
+            ],
+            "url": "https://github.com/Suor/funcy/blob/adbcecb8db8ba82a7b1aa2fe19041421cf6d6811/funcy/strings.py#L13-L23",
+            "sha256": "e15005c807aebbc40aceb9d37fd0190038d1f219a3428ff7d0a0bdf59bce1f1d"
+          },
+          "_re_type": {
+            "lines": [
+              25,
+              25
+            ],
+            "url": "https://github.com/Suor/funcy/blob/adbcecb8db8ba82a7b1aa2fe19041421cf6d6811/funcy/strings.py#L25-L25",
+            "sha256": "7afbdaa3cf1c45549ca155460bea92ec07df69f0dad56ad4066c535bbe9d4377"
+          },
+          "_prepare": {
+            "lines": [
+              27,
+              30
+            ],
+            "url": "https://github.com/Suor/funcy/blob/adbcecb8db8ba82a7b1aa2fe19041421cf6d6811/funcy/strings.py#L27-L30",
+            "sha256": "1ac14eeff510d2f626713049cfd9a17bae4c25fad1439f2c8a63183a887973c9"
+          },
+          "re_finder": {
+            "lines": [
+              52,
+              56
+            ],
+            "url": "https://github.com/Suor/funcy/blob/adbcecb8db8ba82a7b1aa2fe19041421cf6d6811/funcy/strings.py#L52-L56",
+            "sha256": "09db62e801476007f5d910d8750cc508d22d89c9c67a5aa5abe1791438fa8dc0"
+          },
+          "re_tester": {
+            "lines": [
+              58,
+              62
+            ],
+            "url": "https://github.com/Suor/funcy/blob/adbcecb8db8ba82a7b1aa2fe19041421cf6d6811/funcy/strings.py#L58-L62",
+            "sha256": "6178ddae60c531a75dd25cd653c875aed0993d4a580a279ba119bba9da1c055e"
+          }
+        }
+      },
+      {
+        "url": "https://github.com/Suor/funcy/blob/adbcecb8db8ba82a7b1aa2fe19041421cf6d6811/funcy/primitives.py",
+        "path": "funcy/primitives.py",
+        "git_blob_sha1": "42f65ed2766068b350f3218671dac11335a1d293",
+        "sha256": "67dd4be73f3063797d0dac6934427aa5030448514134a34a08c6a5c37a96c9df",
+        "excerpts": {
+          "EmptyType": {
+            "lines": [
+              4,
+              6
+            ],
+            "url": "https://github.com/Suor/funcy/blob/adbcecb8db8ba82a7b1aa2fe19041421cf6d6811/funcy/primitives.py#L4-L6",
+            "sha256": "ed87f8ae6abd532c03157e1f05382b41078cd87e0a3f27e4a9d8e760ec421ad8"
+          },
+          "EMPTY": {
+            "lines": [
+              8,
+              8
+            ],
+            "url": "https://github.com/Suor/funcy/blob/adbcecb8db8ba82a7b1aa2fe19041421cf6d6811/funcy/primitives.py#L8-L8",
+            "sha256": "a3463a630cd48f6283a401bd71d3c1b2d93aa7dfd77de253e35dcbbd05f98924"
+          }
+        }
+      },
+      {
+        "url": "https://github.com/Suor/funcy/blob/adbcecb8db8ba82a7b1aa2fe19041421cf6d6811/funcy/cross.py",
+        "path": "funcy/cross.py",
+        "git_blob_sha1": "035625da65e6b8fd9933ac586ae3dceeca280676",
+        "sha256": "879ff5ae78b45fd796e67c23753309a029dbbada9b8f0f643b1baeb28f92d6de"
+      }
+    ],
+    "assembly": "The target, identity, sentinel, mapper/predicate makers and regular-expression helpers are verbatim line slices, in dependency order. The helper blobs are identical in the reviewed and accepted trees. The module joins the slices with blank lines and a license header. It imports the historical Mapping and Set ABCs from collections.abc for modern Python and lifts the Python 3 basestring=(bytes,str) binding from cross.py. All dependencies are standard library. The full-file replay bound the original collections.Mapping and collections.Set names to the same modern ABCs.",
+    "tests": {
+      "url": "https://github.com/Suor/funcy/blob/ff335f2851421dc22abd620f9141d18989474c48/tests/test_funcs.py",
+      "path": "tests/test_funcs.py",
+      "git_blob_sha1": "75d58ecbe07176ae478cd88418977f3519b3221d",
+      "sha256": "df1266f5b60caf8962343877f27837de35aa1ddc65da9867dbe6bd00ffb1603d",
+      "excerpts": {
+        "test_iffy": {
+          "lines": [
+            136,
+            145
+          ],
+          "url": "https://github.com/Suor/funcy/blob/ff335f2851421dc22abd620f9141d18989474c48/tests/test_funcs.py#L136-L145",
+          "sha256": "271101ef38f6dc5af1a4a071b29cc61642f12068ae308285c2217c0c63917c2d"
+        }
+      }
+    },
+    "independent_check": "Ran both exact accepted test assertions on lines 144 and 145 with the original Funcy eager map in each full historical module. Each raised TypeError on the reviewed commit and passed on the accepted commit. The remaining listed checkpoints translate individual elements of separate literal upstream assertions to the JSON interface.",
+    "checkpoints": [
+      {
+        "id": "set-mapper-false",
+        "expected": false,
+        "source_url": "https://github.com/Suor/funcy/blob/ff335f2851421dc22abd620f9141d18989474c48/tests/test_funcs.py#L144"
+      },
+      {
+        "id": "set-mapper-two",
+        "expected": false,
+        "source_url": "https://github.com/Suor/funcy/blob/ff335f2851421dc22abd620f9141d18989474c48/tests/test_funcs.py#L144"
+      },
+      {
+        "id": "set-mapper-four",
+        "expected": true,
+        "source_url": "https://github.com/Suor/funcy/blob/ff335f2851421dc22abd620f9141d18989474c48/tests/test_funcs.py#L144"
+      },
+      {
+        "id": "identity-mapper-false",
+        "expected": false,
+        "source_url": "https://github.com/Suor/funcy/blob/ff335f2851421dc22abd620f9141d18989474c48/tests/test_funcs.py#L145"
+      },
+      {
+        "id": "identity-mapper-two",
+        "expected": 2,
+        "source_url": "https://github.com/Suor/funcy/blob/ff335f2851421dc22abd620f9141d18989474c48/tests/test_funcs.py#L145"
+      },
+      {
+        "id": "identity-mapper-three",
+        "expected": 3,
+        "source_url": "https://github.com/Suor/funcy/blob/ff335f2851421dc22abd620f9141d18989474c48/tests/test_funcs.py#L145"
+      },
+      {
+        "id": "identity-mapper-four",
+        "expected": 4,
+        "source_url": "https://github.com/Suor/funcy/blob/ff335f2851421dc22abd620f9141d18989474c48/tests/test_funcs.py#L145"
+      },
+      {
+        "id": "conditional-callable-set-hit",
+        "expected": 8,
+        "source_url": "https://github.com/Suor/funcy/blob/ff335f2851421dc22abd620f9141d18989474c48/tests/test_funcs.py#L142"
+      },
+      {
+        "id": "conditional-callable-set-miss",
+        "expected": 3,
+        "source_url": "https://github.com/Suor/funcy/blob/ff335f2851421dc22abd620f9141d18989474c48/tests/test_funcs.py#L142"
+      },
+      {
+        "id": "conditional-callable-regex-hit",
+        "expected": "A2",
+        "source_url": "https://github.com/Suor/funcy/blob/ff335f2851421dc22abd620f9141d18989474c48/tests/test_funcs.py#L143"
+      },
+      {
+        "id": "conditional-callable-regex-miss",
+        "expected": "c",
+        "source_url": "https://github.com/Suor/funcy/blob/ff335f2851421dc22abd620f9141d18989474c48/tests/test_funcs.py#L143"
+      },
+      {
+        "id": "callable-mapper-double",
+        "expected": 42,
+        "source_url": "https://github.com/Suor/funcy/blob/ff335f2851421dc22abd620f9141d18989474c48/tests/test_funcs.py#L139"
+      },
+      {
+        "id": "callable-mapper-null",
+        "expected": null,
+        "source_url": "https://github.com/Suor/funcy/blob/ff335f2851421dc22abd620f9141d18989474c48/tests/test_funcs.py#L139"
+      },
+      {
+        "id": "callable-mapper-empty",
+        "expected": "",
+        "source_url": "https://github.com/Suor/funcy/blob/ff335f2851421dc22abd620f9141d18989474c48/tests/test_funcs.py#L139"
+      }
+    ],
+    "probe_design": "The investigator authored scalar JSON cases for extended mapper kinds, predicates and defaults. Several literal inputs/results also appear in the linked upstream tests. The finite domain uses deterministic JSON-compatible values and excludes mixed regular-expression groups that would return match objects.",
+    "license": {
+      "spdx": "BSD-3-Clause",
+      "text": "Copyright (c) 2012-2018, Alexander Schepanovski.\nAll rights reserved.\n\nRedistribution and use in source and binary forms, with or without modification,\nare permitted provided that the following conditions are met:\n\n    1. Redistributions of source code must retain the above copyright notice,\n       this list of conditions and the following disclaimer.\n\n    2. Redistributions in binary form must reproduce the above copyright\n       notice, this list of conditions and the following disclaimer in the\n       documentation and/or other materials provided with the distribution.\n\n    3. Neither the name of funcy nor the names of its contributors may\n       be used to endorse or promote products derived from this software\n       without specific prior written permission.\n\nTHIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS \"AS IS\" AND\nANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED\nWARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE\nDISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE LIABLE FOR\nANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES\n(INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;\nLOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON\nANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT\n(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS\nSOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.\n",
+      "url": "https://github.com/Suor/funcy/blob/ff335f2851421dc22abd620f9141d18989474c48/LICENSE",
+      "path": "LICENSE",
+      "git_blob_sha1": "4e36085063ffcff2925ac5f275c3286eeecd1575",
+      "sha256": "57e33cdc264c093f6e469687cf6db0dcf0b9ae3d7564ef46ee87a46c58297ade"
+    },
+    "validation": {
+      "runtime": "3.14.2",
+      "probes": 82,
+      "families": 10,
+      "upstream_revisions_agree": 38,
+      "upstream_revisions_differ": 44,
+      "accepted_probe_exceptions": 0,
+      "starter_probe_exceptions": 44,
+      "repeat_and_equivalence": "Each panel ran twice against freshly assembled standalone modules, once against each full pinned target module and once through the experiment's isolated-interpreter grading worker. Ordered tagged returns and exception classes matched.",
+      "typed_return_vector_digest_encoding": "UTF-8 canonical JSON, ensure_ascii=True, sorted object keys, no spaces or trailing newline; ordered items are {return: value} or {exception: class name}.",
+      "starter_results_sha256": "4220dca26ce6d9d3f9f977194a8010681da5172e0c384bdecaa4b1038fede261",
+      "reference_results_sha256": "267565d26cdf7b2725ca45da01dea1736b9da65434ebecb119f6ca06df875ec8",
+      "starter_module_sha256": "e731d975b1f763330f0d855952a31dad438fd89224c80795f70d0b8a5a0cd53b",
+      "reference_module_sha256": "bddd3d494b6d29daed44ae2e184a824adf43cc02799b0c22a2e11be5d3b2ea66",
+      "examples": [
+        {
+          "id": "set-mapper-false",
+          "starter": {
+            "return": false
+          },
+          "reference": {
+            "return": false
+          }
+        },
+        {
+          "id": "set-mapper-two",
+          "starter": {
+            "exception": "TypeError"
+          },
+          "reference": {
+            "return": false
+          }
+        },
+        {
+          "id": "set-mapper-four",
+          "starter": {
+            "exception": "TypeError"
+          },
+          "reference": {
+            "return": true
+          }
+        },
+        {
+          "id": "conditional-callable-regex-hit",
+          "starter": {
+            "return": "A2"
+          },
+          "reference": {
+            "return": "A2"
+          }
+        }
+      ]
+    }
+  }
+}

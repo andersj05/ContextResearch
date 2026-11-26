@@ -1,0 +1,1415 @@
+{
+  "slug": "pydash-to-dict",
+  "repo": "dgilland/pydash",
+  "pr": 188,
+  "review_url": "https://github.com/dgilland/pydash/pull/188#discussion_r1155110628",
+  "review_date": "2023-04-01T13:20:49Z",
+  "review_summary": "The maintainer resolved an ambiguity in to_dict: an iterable of two-item elements should keep each element as its value, matching the library’s ordinary iteration convention. Membership in a sequence of pairs should never silently reinterpret the values as mapping entries.",
+  "source_path": "src/pydash/objects.py",
+  "base_sha": "a80fca5f9b8b78b4851875f1aa6000cf16a1ddd3",
+  "accepted_sha": "5d2a9521eaacc3056707f51a9e44a74cf2d03723",
+  "target_name": "to_dict",
+  "prompt_context": "Repair to_dict(obj) following the maintainer’s review. Use the existing object-iteration convention consistently. A sequence of two-item strings or records must keep each element as a value at its numeric position, just as other ordinary iterables do. Mappings and objects with their own item or attribute protocols should still supply their own keys. Return a fresh dictionary. Each JSON input describes the argument using kind and value. A dict or user_dict value lists its entries; list_of_tuples makes each row a tuple; iterator traverses its value once; record uses value as object attributes. An items_object or legacy_items_object exposes the listed entries through items() or iteritems(). A competing_protocols object exposes legacy through iteritems(), items through items(), and sequence through ordinary iteration. Text and lists are literal, and bytes are given as integers. Observed output lists entries as [key, value] pairs in canonical key order, tags tuples with \"tuple\" and nested dictionaries with \"entries\", and reports whether the returned dictionary is fresh.",
+  "starter": "from collections.abc import Hashable, Iterable, Mapping, Sequence\n\n\ndef iterator(obj):\n    \"\"\"Return iterative based on object type.\"\"\"\n    if isinstance(obj, Mapping):\n        return obj.items()\n    elif hasattr(obj, \"iteritems\"):\n        return obj.iteritems()  # noqa: B301\n    elif hasattr(obj, \"items\"):\n        return iter(obj.items())\n    elif isinstance(obj, Iterable):\n        return enumerate(obj)\n    else:\n        return getattr(obj, \"__dict__\", {}).items()\n\n\ndef to_dict(obj):\n    \"\"\"\n    Convert `obj` to ``dict`` by creating a new ``dict`` using `obj` keys and values.\n\n    Args:\n        obj:: Object to convert.\n\n    Returns:\n        Object converted to ``dict``.\n\n    Example:\n\n        >>> obj = {'a': 1, 'b': 2}\n        >>> obj2 = to_dict(obj)\n        >>> obj2 == obj\n        True\n        >>> obj2 is not obj\n        True\n\n    .. versionadded:: 3.0.0\n\n    .. versionchanged:: 4.0.0\n        Removed alias ``to_plain_object``.\n\n    .. versionchanged:: 4.2.0\n        Use ``pydash.helpers.iterator`` to generate key/value pairs.\n\n    .. versionchanged:: 4.7.1\n        Try to convert to ``dict`` using ``dict()`` first, then fallback to using\n        ``pydash.helpers.iterator``.\n    \"\"\"\n    try:\n        return dict(obj)\n    except Exception:\n        return dict(iterator(obj))\n",
+  "reference": "from collections.abc import Hashable, Iterable, Mapping, Sequence\n\n\ndef iterator(obj):\n    \"\"\"Return iterative based on object type.\"\"\"\n    if isinstance(obj, Mapping):\n        return obj.items()\n    elif hasattr(obj, \"iteritems\"):\n        return obj.iteritems()  # noqa: B301\n    elif hasattr(obj, \"items\"):\n        return iter(obj.items())\n    elif isinstance(obj, Iterable):\n        return enumerate(obj)\n    else:\n        return getattr(obj, \"__dict__\", {}).items()\n\n\ndef to_dict(obj):\n    \"\"\"\n    Convert `obj` to ``dict`` by creating a new ``dict`` using `obj` keys and values.\n\n    Args:\n        obj: Object to convert.\n\n    Returns:\n        Object converted to ``dict``.\n\n    Example:\n\n        >>> obj = {'a': 1, 'b': 2}\n        >>> obj2 = to_dict(obj)\n        >>> obj2 == obj\n        True\n        >>> obj2 is not obj\n        True\n\n    .. versionadded:: 3.0.0\n\n    .. versionchanged:: 4.0.0\n        Removed alias ``to_plain_object``.\n\n    .. versionchanged:: 4.2.0\n        Use ``pydash.helpers.iterator`` to generate key/value pairs.\n\n    .. versionchanged:: 4.7.1\n        Try to convert to ``dict`` using ``dict()`` first, then fallback to using\n        ``pydash.helpers.iterator``.\n    \"\"\"\n    return dict(iterator(obj))\n",
+  "adapter": "from collections import UserDict\nfrom types import SimpleNamespace\n\n\ndef observe(module, args):\n    kind, value = args[\"kind\"], args[\"value\"]\n\n    class Items:\n        def items(self):\n            return iter(value)\n\n    class LegacyItems:\n        def iteritems(self):\n            return iter(value)\n\n    class Competing:\n        def iteritems(self):\n            return iter(value[\"legacy\"])\n\n        def items(self):\n            return iter(value[\"items\"])\n\n        def __iter__(self):\n            return iter(value[\"sequence\"])\n\n    if kind == \"dict\":\n        item = dict(value)\n    elif kind == \"user_dict\":\n        item = UserDict(value)\n    elif kind == \"list_of_tuples\":\n        item = [tuple(row) for row in value]\n    elif kind == \"iterator\":\n        item = iter(value)\n    elif kind == \"record\":\n        item = SimpleNamespace(**value)\n    elif kind == \"items_object\":\n        item = Items()\n    elif kind == \"legacy_items_object\":\n        item = LegacyItems()\n    elif kind == \"competing_protocols\":\n        item = Competing()\n    elif kind == \"bytes\":\n        item = bytes(value)\n    elif kind in (\"list\", \"text\"):\n        item = value\n    else:\n        raise ValueError(kind)\n\n    def pack(obj):\n        if isinstance(obj, dict):\n            return {\"entries\": entries(obj)}\n        if isinstance(obj, tuple):\n            return {\"tuple\": [pack(x) for x in obj]}\n        if isinstance(obj, list):\n            return [pack(x) for x in obj]\n        return obj\n\n    def entries(mapping):\n        keys = sorted(mapping, key=lambda k: (type(k).__name__, repr(k)))\n        return [[pack(k), pack(mapping[k])] for k in keys]\n\n    result = module.to_dict(item)\n    if not isinstance(result, dict):\n        return {\"returned_type\": type(result).__name__}\n    return {\"entries\": entries(result), \"fresh\": result is not item}\n",
+  "probes": [
+    {
+      "id": "mapping-copies-01",
+      "family": "mapping-copies",
+      "args": {
+        "kind": "dict",
+        "value": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "id": "mapping-copies-02",
+      "family": "mapping-copies",
+      "args": {
+        "kind": "dict",
+        "value": [
+          [
+            "a",
+            1
+          ],
+          [
+            "b",
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "id": "mapping-copies-03",
+      "family": "mapping-copies",
+      "args": {
+        "kind": "dict",
+        "value": []
+      }
+    },
+    {
+      "id": "mapping-copies-04",
+      "family": "mapping-copies",
+      "args": {
+        "kind": "dict",
+        "value": [
+          [
+            "0",
+            null
+          ],
+          [
+            0,
+            false
+          ],
+          [
+            -1,
+            [
+              "x",
+              "y"
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "mapping-copies-05",
+      "family": "mapping-copies",
+      "args": {
+        "kind": "user_dict",
+        "value": [
+          [
+            "east",
+            0
+          ],
+          [
+            "west",
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "id": "mapping-copies-06",
+      "family": "mapping-copies",
+      "args": {
+        "kind": "user_dict",
+        "value": [
+          [
+            11,
+            {
+              "a": 0
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "id": "mapping-copies-07",
+      "family": "mapping-copies",
+      "args": {
+        "kind": "dict",
+        "value": [
+          [
+            "blank",
+            ""
+          ],
+          [
+            "empty",
+            []
+          ]
+        ]
+      }
+    },
+    {
+      "id": "mapping-copies-08",
+      "family": "mapping-copies",
+      "args": {
+        "kind": "user_dict",
+        "value": [
+          [
+            "β",
+            [
+              "α"
+            ]
+          ],
+          [
+            "Z",
+            "ab"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "pair-lists-01",
+      "family": "pair-lists",
+      "args": {
+        "kind": "list",
+        "value": [
+          [
+            "one",
+            1
+          ],
+          [
+            "two",
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "id": "pair-lists-02",
+      "family": "pair-lists",
+      "args": {
+        "kind": "list",
+        "value": [
+          [
+            1,
+            "same"
+          ],
+          [
+            1,
+            "again"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "pair-lists-03",
+      "family": "pair-lists",
+      "args": {
+        "kind": "list",
+        "value": [
+          [
+            "left",
+            [
+              "x",
+              "y"
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "pair-lists-04",
+      "family": "pair-lists",
+      "args": {
+        "kind": "list",
+        "value": [
+          [
+            "",
+            false
+          ],
+          [
+            "0",
+            null
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "pair-lists-05",
+      "family": "pair-lists",
+      "args": {
+        "kind": "list",
+        "value": [
+          [
+            "pair",
+            1
+          ],
+          [
+            "triple",
+            2,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "id": "pair-lists-06",
+      "family": "pair-lists",
+      "args": {
+        "kind": "list",
+        "value": [
+          [
+            [
+              1,
+              2
+            ],
+            "unhashable"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "pair-lists-07",
+      "family": "pair-lists",
+      "args": {
+        "kind": "list",
+        "value": [
+          [
+            false,
+            {}
+          ],
+          [
+            "north",
+            [
+              0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "pair-lists-08",
+      "family": "pair-lists",
+      "args": {
+        "kind": "list",
+        "value": [
+          [
+            "x",
+            "x"
+          ],
+          [
+            "y",
+            "y"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "tuple-records-01",
+      "family": "tuple-records",
+      "args": {
+        "kind": "list_of_tuples",
+        "value": [
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            4
+          ]
+        ]
+      }
+    },
+    {
+      "id": "tuple-records-02",
+      "family": "tuple-records",
+      "args": {
+        "kind": "list_of_tuples",
+        "value": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "a",
+            "c"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "tuple-records-03",
+      "family": "tuple-records",
+      "args": {
+        "kind": "list_of_tuples",
+        "value": [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            4,
+            5
+          ]
+        ]
+      }
+    },
+    {
+      "id": "tuple-records-04",
+      "family": "tuple-records",
+      "args": {
+        "kind": "list_of_tuples",
+        "value": [
+          [
+            "tag",
+            {
+              "score": 8
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "id": "tuple-records-05",
+      "family": "tuple-records",
+      "args": {
+        "kind": "list_of_tuples",
+        "value": [
+          [
+            [],
+            1
+          ],
+          [
+            "s",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "tuple-records-06",
+      "family": "tuple-records",
+      "args": {
+        "kind": "list_of_tuples",
+        "value": [
+          [
+            "solo"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "tuple-records-07",
+      "family": "tuple-records",
+      "args": {
+        "kind": "list_of_tuples",
+        "value": [
+          [
+            -4,
+            0
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            4,
+            -4
+          ]
+        ]
+      }
+    },
+    {
+      "id": "tuple-records-08",
+      "family": "tuple-records",
+      "args": {
+        "kind": "list_of_tuples",
+        "value": [
+          [
+            "q",
+            [
+              "r"
+            ]
+          ],
+          [
+            "",
+            ""
+          ]
+        ]
+      }
+    },
+    {
+      "id": "string-elements-01",
+      "family": "string-elements",
+      "args": {
+        "kind": "list",
+        "value": [
+          "ab",
+          "cd"
+        ]
+      }
+    },
+    {
+      "id": "string-elements-02",
+      "family": "string-elements",
+      "args": {
+        "kind": "list",
+        "value": [
+          "xx",
+          "xy",
+          "xx"
+        ]
+      }
+    },
+    {
+      "id": "string-elements-03",
+      "family": "string-elements",
+      "args": {
+        "kind": "list",
+        "value": [
+          "a",
+          "bc"
+        ]
+      }
+    },
+    {
+      "id": "string-elements-04",
+      "family": "string-elements",
+      "args": {
+        "kind": "list",
+        "value": [
+          "",
+          "ok"
+        ]
+      }
+    },
+    {
+      "id": "string-elements-05",
+      "family": "string-elements",
+      "args": {
+        "kind": "list",
+        "value": [
+          "10",
+          "01"
+        ]
+      }
+    },
+    {
+      "id": "string-elements-06",
+      "family": "string-elements",
+      "args": {
+        "kind": "list",
+        "value": [
+          "ça",
+          "λβ",
+          "éé"
+        ]
+      }
+    },
+    {
+      "id": "string-elements-07",
+      "family": "string-elements",
+      "args": {
+        "kind": "list",
+        "value": [
+          "ab",
+          "cde"
+        ]
+      }
+    },
+    {
+      "id": "string-elements-08",
+      "family": "string-elements",
+      "args": {
+        "kind": "list",
+        "value": [
+          "  ",
+          "--"
+        ]
+      }
+    },
+    {
+      "id": "single-pass-iterators-01",
+      "family": "single-pass-iterators",
+      "args": {
+        "kind": "iterator",
+        "value": [
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "id": "single-pass-iterators-02",
+      "family": "single-pass-iterators",
+      "args": {
+        "kind": "iterator",
+        "value": [
+          [
+            "red",
+            1
+          ],
+          [
+            "blue",
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "id": "single-pass-iterators-03",
+      "family": "single-pass-iterators",
+      "args": {
+        "kind": "iterator",
+        "value": [
+          "ac",
+          "bc"
+        ]
+      }
+    },
+    {
+      "id": "single-pass-iterators-04",
+      "family": "single-pass-iterators",
+      "args": {
+        "kind": "iterator",
+        "value": [
+          "bad",
+          "ok",
+          "no"
+        ]
+      }
+    },
+    {
+      "id": "single-pass-iterators-05",
+      "family": "single-pass-iterators",
+      "args": {
+        "kind": "iterator",
+        "value": [
+          [
+            "ok",
+            7
+          ],
+          5,
+          [
+            "tail",
+            8
+          ]
+        ]
+      }
+    },
+    {
+      "id": "single-pass-iterators-06",
+      "family": "single-pass-iterators",
+      "args": {
+        "kind": "iterator",
+        "value": []
+      }
+    },
+    {
+      "id": "single-pass-iterators-07",
+      "family": "single-pass-iterators",
+      "args": {
+        "kind": "iterator",
+        "value": [
+          null
+        ]
+      }
+    },
+    {
+      "id": "single-pass-iterators-08",
+      "family": "single-pass-iterators",
+      "args": {
+        "kind": "iterator",
+        "value": [
+          [
+            [
+              1
+            ],
+            1
+          ],
+          [
+            "x",
+            2
+          ],
+          [
+            "z",
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "id": "attribute-records-01",
+      "family": "attribute-records",
+      "args": {
+        "kind": "record",
+        "value": {}
+      }
+    },
+    {
+      "id": "attribute-records-02",
+      "family": "attribute-records",
+      "args": {
+        "kind": "record",
+        "value": {
+          "letter": "v"
+        }
+      }
+    },
+    {
+      "id": "attribute-records-03",
+      "family": "attribute-records",
+      "args": {
+        "kind": "record",
+        "value": {
+          "area": 3,
+          "zone": 0
+        }
+      }
+    },
+    {
+      "id": "attribute-records-04",
+      "family": "attribute-records",
+      "args": {
+        "kind": "record",
+        "value": {
+          "point": [
+            1,
+            2
+          ],
+          "offset": [
+            -1,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "attribute-records-05",
+      "family": "attribute-records",
+      "args": {
+        "kind": "record",
+        "value": {
+          "rows": [
+            [
+              "x",
+              1
+            ],
+            [
+              "x",
+              2
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "attribute-records-06",
+      "family": "attribute-records",
+      "args": {
+        "kind": "record",
+        "value": {
+          "a": null,
+          "b": false
+        }
+      }
+    },
+    {
+      "id": "attribute-records-07",
+      "family": "attribute-records",
+      "args": {
+        "kind": "record",
+        "value": {
+          "unit": {
+            "base": "m"
+          }
+        }
+      }
+    },
+    {
+      "id": "attribute-records-08",
+      "family": "attribute-records",
+      "args": {
+        "kind": "record",
+        "value": {
+          "n": 0,
+          "s": "",
+          "columns": [
+            "AA",
+            "BB"
+          ]
+        }
+      }
+    },
+    {
+      "id": "item-protocols-01",
+      "family": "item-protocols",
+      "args": {
+        "kind": "items_object",
+        "value": [
+          [
+            "ax",
+            7
+          ]
+        ]
+      }
+    },
+    {
+      "id": "item-protocols-02",
+      "family": "item-protocols",
+      "args": {
+        "kind": "legacy_items_object",
+        "value": [
+          [
+            7,
+            [
+              "one",
+              "two"
+            ]
+          ],
+          [
+            0,
+            ""
+          ]
+        ]
+      }
+    },
+    {
+      "id": "item-protocols-03",
+      "family": "item-protocols",
+      "args": {
+        "kind": "items_object",
+        "value": []
+      }
+    },
+    {
+      "id": "item-protocols-04",
+      "family": "item-protocols",
+      "args": {
+        "kind": "legacy_items_object",
+        "value": [
+          [
+            "west",
+            0
+          ],
+          [
+            "east",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "id": "item-protocols-05",
+      "family": "item-protocols",
+      "args": {
+        "kind": "items_object",
+        "value": [
+          [
+            "same",
+            3
+          ],
+          [
+            "same",
+            9
+          ]
+        ]
+      }
+    },
+    {
+      "id": "item-protocols-06",
+      "family": "item-protocols",
+      "args": {
+        "kind": "legacy_items_object",
+        "value": [
+          [
+            "table",
+            {
+              "cells": 2
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "id": "item-protocols-07",
+      "family": "item-protocols",
+      "args": {
+        "kind": "items_object",
+        "value": [
+          [
+            -4,
+            null
+          ],
+          [
+            "4",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "id": "item-protocols-08",
+      "family": "item-protocols",
+      "args": {
+        "kind": "legacy_items_object",
+        "value": [
+          [
+            ".",
+            [
+              -1,
+              0,
+              1
+            ]
+          ],
+          [
+            "β",
+            {}
+          ]
+        ]
+      }
+    },
+    {
+      "id": "overlapping-protocols-01",
+      "family": "overlapping-protocols",
+      "args": {
+        "kind": "competing_protocols",
+        "value": {
+          "sequence": [
+            [
+              "path",
+              91
+            ]
+          ],
+          "items": [
+            [
+              "attribute",
+              0
+            ]
+          ],
+          "legacy": [
+            [
+              "selected",
+              8
+            ],
+            [
+              0,
+              "legacy"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "overlapping-protocols-02",
+      "family": "overlapping-protocols",
+      "args": {
+        "kind": "competing_protocols",
+        "value": {
+          "sequence": [],
+          "items": [
+            [
+              "attribute",
+              1
+            ]
+          ],
+          "legacy": [
+            [
+              "selected",
+              7
+            ],
+            [
+              1,
+              "legacy"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "overlapping-protocols-03",
+      "family": "overlapping-protocols",
+      "args": {
+        "kind": "competing_protocols",
+        "value": {
+          "sequence": [
+            0,
+            1,
+            2
+          ],
+          "items": [
+            [
+              "attribute",
+              2
+            ]
+          ],
+          "legacy": [
+            [
+              "selected",
+              6
+            ],
+            [
+              2,
+              "legacy"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "overlapping-protocols-04",
+      "family": "overlapping-protocols",
+      "args": {
+        "kind": "competing_protocols",
+        "value": {
+          "sequence": [
+            "ab",
+            "cd"
+          ],
+          "items": [
+            [
+              "attribute",
+              3
+            ]
+          ],
+          "legacy": [
+            [
+              "selected",
+              5
+            ],
+            [
+              3,
+              "legacy"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "overlapping-protocols-05",
+      "family": "overlapping-protocols",
+      "args": {
+        "kind": "competing_protocols",
+        "value": {
+          "sequence": [
+            [
+              "first",
+              -5
+            ],
+            "wrong-length"
+          ],
+          "items": [
+            [
+              "attribute",
+              4
+            ]
+          ],
+          "legacy": [
+            [
+              "selected",
+              4
+            ],
+            [
+              4,
+              "legacy"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "overlapping-protocols-06",
+      "family": "overlapping-protocols",
+      "args": {
+        "kind": "competing_protocols",
+        "value": {
+          "sequence": [
+            [
+              "same",
+              0
+            ],
+            [
+              "same",
+              2
+            ]
+          ],
+          "items": [
+            [
+              "attribute",
+              5
+            ]
+          ],
+          "legacy": [
+            [
+              "selected",
+              3
+            ],
+            [
+              5,
+              "legacy"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "overlapping-protocols-07",
+      "family": "overlapping-protocols",
+      "args": {
+        "kind": "competing_protocols",
+        "value": {
+          "sequence": [
+            [
+              "a",
+              null
+            ],
+            [
+              "b",
+              false
+            ]
+          ],
+          "items": [
+            [
+              "attribute",
+              6
+            ]
+          ],
+          "legacy": [
+            [
+              "selected",
+              2
+            ],
+            [
+              6,
+              "legacy"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "overlapping-protocols-08",
+      "family": "overlapping-protocols",
+      "args": {
+        "kind": "competing_protocols",
+        "value": {
+          "sequence": [
+            "x"
+          ],
+          "items": [
+            [
+              "attribute",
+              7
+            ]
+          ],
+          "legacy": [
+            [
+              "selected",
+              1
+            ],
+            [
+              7,
+              "legacy"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "ordinary-sequences-01",
+      "family": "ordinary-sequences",
+      "args": {
+        "kind": "list",
+        "value": [
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "id": "ordinary-sequences-02",
+      "family": "ordinary-sequences",
+      "args": {
+        "kind": "list",
+        "value": []
+      }
+    },
+    {
+      "id": "ordinary-sequences-03",
+      "family": "ordinary-sequences",
+      "args": {
+        "kind": "list",
+        "value": [
+          2,
+          "word",
+          [
+            1,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "id": "ordinary-sequences-04",
+      "family": "ordinary-sequences",
+      "args": {
+        "kind": "list",
+        "value": [
+          {
+            "shape": [
+              1,
+              2
+            ]
+          },
+          {
+            "name": "x"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ordinary-sequences-05",
+      "family": "ordinary-sequences",
+      "args": {
+        "kind": "list",
+        "value": [
+          null,
+          "",
+          false
+        ]
+      }
+    },
+    {
+      "id": "ordinary-sequences-06",
+      "family": "ordinary-sequences",
+      "args": {
+        "kind": "list",
+        "value": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "ordinary-sequences-07",
+      "family": "ordinary-sequences",
+      "args": {
+        "kind": "list",
+        "value": [
+          -3,
+          -1,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "ordinary-sequences-08",
+      "family": "ordinary-sequences",
+      "args": {
+        "kind": "list",
+        "value": [
+          [
+            1,
+            2,
+            3
+          ],
+          [],
+          "last"
+        ]
+      }
+    },
+    {
+      "id": "text-and-byte-sequences-01",
+      "family": "text-and-byte-sequences",
+      "args": {
+        "kind": "text",
+        "value": ""
+      }
+    },
+    {
+      "id": "text-and-byte-sequences-02",
+      "family": "text-and-byte-sequences",
+      "args": {
+        "kind": "text",
+        "value": "abc"
+      }
+    },
+    {
+      "id": "text-and-byte-sequences-03",
+      "family": "text-and-byte-sequences",
+      "args": {
+        "kind": "text",
+        "value": "λ你"
+      }
+    },
+    {
+      "id": "text-and-byte-sequences-04",
+      "family": "text-and-byte-sequences",
+      "args": {
+        "kind": "text",
+        "value": " \n"
+      }
+    },
+    {
+      "id": "text-and-byte-sequences-05",
+      "family": "text-and-byte-sequences",
+      "args": {
+        "kind": "bytes",
+        "value": []
+      }
+    },
+    {
+      "id": "text-and-byte-sequences-06",
+      "family": "text-and-byte-sequences",
+      "args": {
+        "kind": "bytes",
+        "value": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "text-and-byte-sequences-07",
+      "family": "text-and-byte-sequences",
+      "args": {
+        "kind": "bytes",
+        "value": [
+          65,
+          66,
+          65
+        ]
+      }
+    },
+    {
+      "id": "text-and-byte-sequences-08",
+      "family": "text-and-byte-sequences",
+      "args": {
+        "kind": "bytes",
+        "value": [
+          255,
+          0,
+          128,
+          42
+        ]
+      }
+    }
+  ],
+  "provenance": {
+    "base_role": "Original commit attached to the inline review, preceding its behavioral change.",
+    "accepted_role": "Merge revision with a source file byte-identical to the accepted PR head.",
+    "accepted_pr_head": "c53e593ee01ed4f8df3ad69a73b0f8b7e9909101",
+    "base_commit_date": "2023-03-19T00:55:13Z",
+    "reviewer": "dgilland",
+    "reply_author": "DeviousStoat",
+    "reply_url": "https://github.com/dgilland/pydash/pull/188#discussion_r1155147029",
+    "reply_date": "2023-04-01T17:32:50Z",
+    "review_url": "https://github.com/dgilland/pydash/pull/188#discussion_r1155110628",
+    "accepted_commit_url": "https://github.com/dgilland/pydash/commit/5d2a9521eaacc3056707f51a9e44a74cf2d03723",
+    "source_sections": {
+      "starter": [
+        {
+          "path": "src/pydash/helpers.py",
+          "first_line": 4,
+          "last_line": 4,
+          "blob_sha": "24636da933e93976021ba5c449133ca007073bee",
+          "sha256_utf8": "68e4bd487a0b9e755653a891d9f311ba0daf25a9ab25332cbce90269f5defd7f",
+          "url": "https://github.com/dgilland/pydash/blob/a80fca5f9b8b78b4851875f1aa6000cf16a1ddd3/src/pydash/helpers.py#L4-L4"
+        },
+        {
+          "path": "src/pydash/helpers.py",
+          "first_line": 111,
+          "last_line": 122,
+          "blob_sha": "24636da933e93976021ba5c449133ca007073bee",
+          "sha256_utf8": "a6e13f7c1c4375524540edeec1a8bb408b8d1fc69d639af699903c10543beb6d",
+          "url": "https://github.com/dgilland/pydash/blob/a80fca5f9b8b78b4851875f1aa6000cf16a1ddd3/src/pydash/helpers.py#L111-L122"
+        },
+        {
+          "path": "src/pydash/objects.py",
+          "first_line": 1942,
+          "last_line": 1976,
+          "blob_sha": "456f69d59074f2c3c738c0ee5536005480626b64",
+          "sha256_utf8": "db717c1b77a32fc36d758bd28a8021a9945e2d198b2725f89de44b1f4f0621c3",
+          "url": "https://github.com/dgilland/pydash/blob/a80fca5f9b8b78b4851875f1aa6000cf16a1ddd3/src/pydash/objects.py#L1942-L1976"
+        }
+      ],
+      "reference": [
+        {
+          "path": "src/pydash/helpers.py",
+          "first_line": 4,
+          "last_line": 4,
+          "blob_sha": "24636da933e93976021ba5c449133ca007073bee",
+          "sha256_utf8": "68e4bd487a0b9e755653a891d9f311ba0daf25a9ab25332cbce90269f5defd7f",
+          "url": "https://github.com/dgilland/pydash/blob/5d2a9521eaacc3056707f51a9e44a74cf2d03723/src/pydash/helpers.py#L4-L4"
+        },
+        {
+          "path": "src/pydash/helpers.py",
+          "first_line": 111,
+          "last_line": 122,
+          "blob_sha": "24636da933e93976021ba5c449133ca007073bee",
+          "sha256_utf8": "a6e13f7c1c4375524540edeec1a8bb408b8d1fc69d639af699903c10543beb6d",
+          "url": "https://github.com/dgilland/pydash/blob/5d2a9521eaacc3056707f51a9e44a74cf2d03723/src/pydash/helpers.py#L111-L122"
+        },
+        {
+          "path": "src/pydash/objects.py",
+          "first_line": 1932,
+          "last_line": 1963,
+          "blob_sha": "8b7767d91f64ab242a3cb020684f2310c9a107d2",
+          "sha256_utf8": "f17754527051584e287c7054c3c599ef9366e594140cc5630f6025444e55894e",
+          "url": "https://github.com/dgilland/pydash/blob/5d2a9521eaacc3056707f51a9e44a74cf2d03723/src/pydash/objects.py#L1932-L1963"
+        }
+      ]
+    },
+    "module_sha256_utf8": {
+      "starter": "d6070d0b8622df45a2a05d8e72b30b0b78ae15bc723b4d61bc914b08ac5a5e2c",
+      "reference": "689c52d021cf41d9c3580bbe85a51479281e86b1e08aca7f41d31d3d8a2294fe"
+    },
+    "license": {
+      "spdx": "MIT",
+      "path": "LICENSE.rst",
+      "url": "https://github.com/dgilland/pydash/blob/5d2a9521eaacc3056707f51a9e44a74cf2d03723/LICENSE.rst",
+      "blob_sha": "30340b503def0b5ccb571b26299c068584bc8735",
+      "text": "MIT License\n\nCopyright (c) 2020 Derrick Gilland\n\nPermission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.\n"
+    },
+    "extraction": "Each standalone module concatenates the original imports needed for iteration, the complete iterator helper and the complete runtime to_dict definition. All three spans are copied verbatim. The helper blob is identical at both revisions. The overloaded declarations serve static typing and are omitted. The blank lines separating spans are assembly whitespace.",
+    "adapter_contract": "observe(module, args) calls the real module.to_dict once. Input fixtures are built with builtins, collections.UserDict, types.SimpleNamespace, and small data objects implementing the exposed public Python methods. It sorts returned mapping entries for comparison, preserves list versus tuple, and verifies the copy guarantee from the upstream docstring. Exceptions are left for the runner.",
+    "upstream_assertions": [
+      {
+        "url": "https://github.com/dgilland/pydash/blob/5d2a9521eaacc3056707f51a9e44a74cf2d03723/tests/test_objects.py#L170-L178",
+        "kind": "runtime assertions",
+        "scope": "The two actual upstream test_to_dict cases are present as ordinary-sequences-01 and mapping-copies-01. Each independently expects entries 0→1, 1→2, 2→3."
+      },
+      {
+        "url": "https://github.com/dgilland/pydash/blob/5d2a9521eaacc3056707f51a9e44a74cf2d03723/tests/pytest_mypy_testing/test_objects.py#L266-L271",
+        "kind": "static assertion",
+        "scope": "The merged typing test describes integer keys and tuple values for [(1, 2), (3, 4)]. tuple-records-01 exercises these values at runtime. The public mypy test itself is a type assertion."
+      },
+      {
+        "url": "https://github.com/dgilland/pydash/blob/5d2a9521eaacc3056707f51a9e44a74cf2d03723/src/pydash/objects.py#L1944-L1949",
+        "kind": "docstring example",
+        "scope": "The original mapping equals its converted result and has a distinct object identity."
+      }
+    ],
+    "validation": {
+      "fixed_inputs": 80,
+      "families": 10,
+      "base_matches_accepted": 52,
+      "base_differs": 28,
+      "base_differences_by_family": {
+        "attribute-records": 0,
+        "item-protocols": 0,
+        "mapping-copies": 0,
+        "ordinary-sequences": 0,
+        "overlapping-protocols": 5,
+        "pair-lists": 6,
+        "single-pass-iterators": 7,
+        "string-elements": 5,
+        "text-and-byte-sequences": 0,
+        "tuple-records": 5
+      },
+      "distinct_accepted_observations": 71,
+      "independent_contract": "For the disclosed fixture kinds, a separately written expectation took the explicit mapping entries, named attributes, legacy entries in the competing protocol, or (index, original element) for an ordinary iterable. It checked tuple retention and fresh mapping identity. Both implementation snapshots were executed twice on fresh inputs.",
+      "contract_agreement": 80,
+      "repeats": 2,
+      "upstream_examples_checked": [
+        "ordinary-sequences-01",
+        "mapping-copies-01",
+        "tuple-records-01",
+        "mapping-copies-02"
+      ],
+      "historical_comparison_scope": "Offline finite replay of these fixed inputs to the extracted callable."
+    }
+  }
+}
