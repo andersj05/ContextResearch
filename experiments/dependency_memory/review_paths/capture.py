@@ -37,11 +37,12 @@ def request(project, route, params=()):
             time.sleep(2 ** (attempt + 1))
 
 
-def frame(project):
-    path = CACHE / project / "frame.json.gz"
+def frame(project, cache, period):
+    path = cache / project / "frame.json.gz"
     if path.exists():
         return read(path)
-    query = "status:merged after:2024-02-01 before:2024-03-01 project:" + PROJECTS[project][1]
+    dates = "after:2024-02-01 before:2024-03-01" if period == "february" else "after:2024-06-01 before:2024-07-01"
+    query = "status:merged " + dates + " project:" + PROJECTS[project][1]
     changes, receipts = [], []
     while len(changes) < 80:
         page, receipt = request(project, "/changes/", {"q": query, "n": 80-len(changes), "S": len(changes),
@@ -106,15 +107,15 @@ def after(project, change, prediction):
             "scored" if any(not p.startswith("/") for p in rows) else "empty_delta"}
 
 
-def per_project(project, stage, frames, predictions):
+def per_project(project, stage, frames, predictions, cache, period):
     if stage == "frame":
-        result = frame(project)
+        result = frame(project, cache, period)
         print(project, len(result["changes"]), "frame", flush=True)
         return project, result
     rows = {}
     for i, c in enumerate(frames[project]["changes"], 1):
         key = str(c["change"])
-        path = CACHE / project / stage / (key + ".json.gz")
+        path = cache / project / stage / (key + ".json.gz")
         if path.exists():
             info = read(path)
         else:
@@ -129,16 +130,26 @@ def per_project(project, stage, frames, predictions):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("stage", choices=["frame", "before", "after"])
-    stage = parser.parse_args().stage
-    frames = read(OUT/"frame.json.gz") if stage != "frame" else {}
-    preds = read(OUT/"predictions.json.gz") if stage == "after" else {}
+    parser.add_argument("--period", choices=["february", "june"], default="february")
+    args = parser.parse_args()
+    stage, period = args.stage, args.period
+    out = OUT if period == "february" else OUT/"june"
+    cache = CACHE if period == "february" else CACHE/"june"
+    frames = read(out/"frame.json.gz") if stage != "frame" else {}
+    preds = read(out/"predictions.json.gz") if stage == "after" else {}
     with ThreadPoolExecutor(max_workers=4) as pool:
-        result = dict(pool.map(lambda p: per_project(p, stage, frames, preds), PROJECTS))
-    save(OUT/(stage+".json.gz"), result)
+        result = dict(pool.map(lambda p: per_project(p, stage, frames, preds, cache, period), PROJECTS))
+    if stage == "frame" and period == "june":
+        original = read(OUT/"frame.json.gz")
+        for project in PROJECTS:
+            a, b = (set(c["change"] for c in batch[project]["changes"]) for batch in (original, result))
+            if a & b:
+                raise ValueError(f"Overlapping period frames in {project}")
+    save(out/(stage+".json.gz"), result)
     if stage == "before":
         pred = {p: {str(c["change"]):predict(c, result[p][str(c["change"])]) for c in fr["changes"]}
                 for p, fr in frames.items()}
-        save(OUT/"predictions.json.gz", pred)
+        save(out/"predictions.json.gz", pred)
 
 
 if __name__ == "__main__":
