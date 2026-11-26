@@ -1,0 +1,138 @@
+Implement the exercise in Python. Preserve the public names and interfaces in the starter. Return a complete Python module in the JSON answer string without Markdown fences.
+
+Exercise instructions
+# Instructions
+
+Implement basic list operations.
+
+In functional languages list operations like `length`, `map`, and `reduce` are very common.
+Implement a series of basic list operations, without using existing functions.
+
+The precise number and names of the operations to be implemented will be track dependent to avoid conflicts with existing names, but the general operations you will implement include:
+
+- `append` (_given two lists, add all items in the second list to the end of the first list_);
+- `concatenate` (_given a series of lists, combine all items in all lists into one flattened list_);
+- `filter` (_given a predicate and a list, return the list of all items for which `predicate(item)` is True_);
+- `length` (_given a list, return the total number of items within it_);
+- `map` (_given a function and a list, return the list of the results of applying `function(item)` on all items_);
+- `foldl` (_given a function, a list, and initial accumulator, fold (reduce) each item into the accumulator from the left_);
+- `foldr` (_given a function, a list, and an initial accumulator, fold (reduce) each item into the accumulator from the right_);
+- `reverse` (_given a list, return a list with all the original items, but in reversed order_).
+
+Note, the ordering in which arguments are passed to the fold functions (`foldl`, `foldr`) is significant.
+
+
+Starter module
+def append(list1, list2):
+    pass
+
+
+def concat(lists):
+    pass
+
+
+def filter(function, list):
+    pass
+
+
+def length(list):
+    pass
+
+
+def map(function, list):
+    pass
+
+
+def foldl(function, list, initial):
+    pass
+
+
+def foldr(function, list, initial):
+    pass
+
+
+def reverse(list):
+    pass
+
+
+Public examples from the upstream test suite
+def test_append_list_to_empty_list(self):
+        self.assertEqual(append([], [1, 2, 3, 4]), [1, 2, 3, 4])
+
+def test_append_empty_list_to_list(self):
+        self.assertEqual(append([1, 2, 3, 4], []), [1, 2, 3, 4])
+
+def test_reverse_empty_list(self):
+        self.assertEqual(reverse([]), [])
+
+
+Current submitted module:
+def append(list1, list2):
+    result = []
+    for item in list1:
+        result.append(item)
+    for item in list2:
+        result.append(item)
+    return result
+
+
+def concat(lists):
+    result = []
+    for current in lists:
+        for item in current:
+            result.append(item)
+    return result
+
+
+def filter(function, list):
+    result = []
+    for item in list:
+        if function(item):
+            result.append(item)
+    return result
+
+
+def length(list):
+    count = 0
+    for item in list:
+        count += 1
+    return count
+
+
+def map(function, list):
+    result = []
+    for item in list:
+        result.append(function(item))
+    return result
+
+
+def foldl(function, list, initial):
+    accumulator = initial
+    for item in list:
+        accumulator = function(accumulator, item)
+    return accumulator
+
+
+def foldr(function, list, initial):
+    accumulator = initial
+    index = length(list) - 1
+    while index >= 0:
+        accumulator = function(list[index], accumulator)
+        index -= 1
+    return accumulator
+
+
+def reverse(list):
+    result = []
+    index = length(list) - 1
+    while index >= 0:
+        result.append(list[index])
+        index -= 1
+    return result
+
+An additional regression check failed on this exact submission. Repair the implementation while preserving the behavior requested above.
+
+def test_foldr_direction_dependent_function_applied_to_non_empty_list(self):
+        self.assertEqual(foldr(lambda acc, el: el / acc, [1, 2, 3, 4], 24), 9)
+Observed on this submission:
+Traceback (most recent call last):   File "<exercise-tests>", line 78, in test_foldr_direction_dependent_function_applied_to_non_empty_list AssertionError: 1.0 != 9
