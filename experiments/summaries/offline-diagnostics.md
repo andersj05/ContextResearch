@@ -23,6 +23,22 @@ Protocol: [experiments/dependency_memory/review_paths/PROTOCOL.md](../dependency
 
 Saved results: [experiments/dependency_memory/results/review_paths_2026-11-26](../dependency_memory/results/review_paths_2026-11-26).
 
+## retry-scale
+
+**Which failed checks should send an agent back to the code?** — 2026-11-26 · prepared
+
+Frozen full-track checker interventions, published coding trajectories, agent-pull-request CI metadata and a scaled fresh-editor allocation.
+
+**Limits:** Separate populations for benchmark tests, recorded commands, public CI reruns and new native editors.
+
+Read first: [experiments/dependency_memory/retry_scale/PROTOCOL.md](../dependency_memory/retry_scale/PROTOCOL.md).
+
+Implementation: [experiments/dependency_memory/retry_scale](../dependency_memory/retry_scale).
+
+Protocol: [experiments/dependency_memory/retry_scale/PROTOCOL.md](../dependency_memory/retry_scale/PROTOCOL.md).
+
+Saved results: [experiments/dependency_memory/results/retry_scale_2026-11-26](../dependency_memory/results/retry_scale_2026-11-26).
+
 ## review-contract-transfer
 
 **What did the review require before the test?** — 2026-11-24 · completed
