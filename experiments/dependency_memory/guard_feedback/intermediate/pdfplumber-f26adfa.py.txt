@@ -1,0 +1,59 @@
+from operator import itemgetter
+import itertools
+
+
+def cells_to_tables(cells):
+    """
+    Given a list of bounding boxes (`cells`), return a list of tables that
+    hold those cells most simply (and contiguously).
+    """
+
+    def bbox_to_corners(bbox):
+        x0, top, x1, bottom = bbox
+        return list(itertools.product((x0, x1), (top, bottom)))
+
+    cells = [
+        {"available": True, "bbox": bbox, "corners": bbox_to_corners(bbox)}
+        for bbox in cells
+    ]
+
+    # Iterate through the cells found above, and assign them
+    # to contiguous tables
+
+    def init_new_table():
+        return {"corners": set([]), "cells": []}
+
+    def assign_cell(cell, table):
+        table["corners"] = table["corners"].union(set(cell["corners"]))
+        table["cells"].append(cell["bbox"])
+        cell["available"] = False
+
+    n_cells = len(cells)
+    n_assigned = 0
+    tables = []
+    current_table = init_new_table()
+    while True:
+        initial_cell_count = len(current_table["cells"])
+        for i, cell in enumerate(filter(itemgetter("available"), cells)):
+            if len(current_table["cells"]) == 0:
+                assign_cell(cell, current_table)
+                n_assigned += 1
+            else:
+                corner_count = sum(
+                    c in current_table["corners"] for c in cell["corners"]
+                )
+                if corner_count > 0 and cell["available"]:
+                    assign_cell(cell, current_table)
+                    n_assigned += 1
+        if n_assigned == n_cells:
+            break
+        if len(current_table["cells"]) == initial_cell_count:
+            tables.append(current_table)
+            current_table = init_new_table()
+
+    if len(current_table["cells"]):
+        tables.append(current_table)
+
+    _sorted = sorted(tables, key=lambda t: min(t["corners"]))
+    filtered = [t["cells"] for t in _sorted if len(t["cells"]) > 1]
+    return filtered

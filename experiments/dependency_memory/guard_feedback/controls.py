@@ -1,6 +1,6 @@
 """Select one controlled hidden-input-blind regression opportunity per review."""
 import ast
-from .common import OUT, cases, literal, rank, read, sealed, sha
+from .common import OUT, PACKAGE, cases, literal, rank, read, sealed, sha
 from .referee import failed, get_answer, observations
 
 
@@ -67,6 +67,11 @@ def main():
         taken={v.get('source_sha256') for v in natural['rows'].values() if v['slug']==slug}
         screen[slug]=[]
         hist=[(v['description'],v['source']) for v in c.get('intermediate_sources',[])]
+        if slug=='pdfplumber-table-order':
+            src=(PACKAGE/'intermediate/pdfplumber-f26adfa.py.txt').read_bytes()
+            if sha(src)!='fb27c4fa6044590c23b29bc561b887e2cac6c4a6108c1c5d1298a91a143defd2':
+                raise ValueError('Historical source differs')
+            hist.append(('PR 338 intermediate f26adfa, extracted cells_to_tables',src.decode()))
         acq=[]
         for i in (1,2):
             name=f'{slug}-a{i}'
