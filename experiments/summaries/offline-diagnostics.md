@@ -19,6 +19,8 @@ Implementation: [experiments/dependency_memory/review_paths](../dependency_memor
 
 Protocol: [experiments/dependency_memory/review_paths/PROTOCOL.md](../dependency_memory/review_paths/PROTOCOL.md).
 
+Saved results: [experiments/dependency_memory/results/review_paths_2026-11-26](../dependency_memory/results/review_paths_2026-11-26).
+
 ## review-contract-transfer
 
 **What did the review require before the test?** — 2026-11-24 · completed
