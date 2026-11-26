@@ -1274,6 +1274,17 @@ def main() -> int:
     except (AssertionError, ValueError, OSError, KeyError, TypeError) as exc:
         errors.append(f"Historical-example study differs from its frozen evidence: {exc}")
 
+    from experiments.dependency_memory.review_paths import audit as review_clock_audit, comparison, mentions, trees
+    from experiments.dependency_memory.review_paths.records import OUT as path_evidence
+    try:
+        path_results = comparison.verify()
+        counts["review_path_cases"] = {p:path_results[p]["totals"]["cases"] for p in ("february","june")}
+        counts["review_path_tree_checks"] = [trees.verify(d) for d in (path_evidence,path_evidence/"june")]
+        counts["review_path_literal_evidence"] = mentions.verify()["periods"]
+        counts["review_path_clock_recount"] = review_clock_audit.verify()
+    except (AssertionError, ValueError, OSError, KeyError, TypeError) as exc:
+        errors.append(f"Review file-opening evidence failed to reconcile: {exc}")
+
     print(json.dumps({"status": "FAIL" if errors else "PASS", "checks": counts, "errors": errors}, indent=2))
     return bool(errors)
 

@@ -7,17 +7,19 @@ contracts remain authoritative. Summaries describe the dated study scope.
 
 ## review-paths
 
-**Which two files should an agent reopen after review?** — 2026-11-26 · prepared
+**Which two files should an agent reopen after review?** — 2026-11-26 · offline-complete
 
-Fixed four-project retrospective frame comparing two file opens chosen by diff size, latest review anchor or distinct review anchors.
+Across two periods and four projects, 69 of 640 reviews yielded a graded next patch. The latest reviewer anchor plus diff size covered 47 with two opens. Even perfect choice of two current-diff files could cover only 51. A simple third open exceeded that limit in February and fell short in June.
 
-**Limits:** Next human revision is a file-location proxy. No results at protocol freeze.
+**Limits:** Retrospective localization on nonempty consecutive same-parent revisions. June has only one Chromium case. File opens measure neither useful source reads nor live agent performance. Comment-name audit follows the grades.
 
-Read first: [experiments/dependency_memory/review_paths/PROTOCOL.md](../dependency_memory/review_paths/PROTOCOL.md).
+Claims: [C121, C122, C123, C124](../../paper/claims.csv).
+
+Read first: [experiments/dependency_memory/results/review_paths_2026-11-26/REPORT.md](../dependency_memory/results/review_paths_2026-11-26/REPORT.md); [output/pdf/agent-research-decisions-2026-11-26.pdf](../../output/pdf/agent-research-decisions-2026-11-26.pdf).
 
 Implementation: [experiments/dependency_memory/review_paths](../dependency_memory/review_paths).
 
-Protocol: [experiments/dependency_memory/review_paths/PROTOCOL.md](../dependency_memory/review_paths/PROTOCOL.md).
+Protocol: [experiments/dependency_memory/review_paths/PROTOCOL.md](../dependency_memory/review_paths/PROTOCOL.md); [experiments/dependency_memory/review_paths/TRANSFER.md](../dependency_memory/review_paths/TRANSFER.md); [experiments/dependency_memory/review_paths/MENTIONS.md](../dependency_memory/review_paths/MENTIONS.md).
 
 Saved results: [experiments/dependency_memory/results/review_paths_2026-11-26](../dependency_memory/results/review_paths_2026-11-26).
 

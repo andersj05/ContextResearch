@@ -2980,3 +2980,7 @@ For a historical review handoff, record the binding review text, incumbent code 
 ## November 25, 2026 — Execute the historical example on the proposed patch
 
 For these two formatting disputes, carrying the targeted output into the first prompt produced no patch passing the review checks and all 48 primary inputs. Executing that call identified a specific wrong output on 32 of 33 public-passing first patches. Keep the date and source of the expected behavior with the check. Include direct restoration from version history when the request is a reversion. In a field test, select an example using only pre-handoff evidence, allow abstention, and account for finding and running it. [First edits, patch checks and second edits](../experiments/dependency_memory/results/review_examples_2026-11-25/REPORT.md)
+
+## November 26, 2026 — Measure the room for a better file ranking before hiring editors
+
+Close the two-file ranking comparison after its prespecified February gate failed. The June repeat also failed to reproduce the claim that a third ordinary open beats every two-file choice. The next agent question is whether a charged repository search can find an existing file outside the incumbent diff early enough to reduce rework or improve patch quality. Keep a simple latest-anchor and diff-size handoff as the baseline. [Results and bounds](../experiments/dependency_memory/results/review_paths_2026-11-26/REPORT.md)

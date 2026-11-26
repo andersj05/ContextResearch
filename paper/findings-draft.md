@@ -1,6 +1,21 @@
 # Before an agent forgets: inspect, retain, or recover?
 
-Living findings draft v0.62 — November 25, 2026. The [one-page research brief](../output/pdf/patch-handoff-research-brief.pdf) summarizes the review experiments. The [manuscript](manuscript.md) gives the complete argument. The [claim register](claims.csv) links each substantive statement to its evidence.
+Living findings draft v0.63 — November 26, 2026. Start with the [one-page decision brief](../output/pdf/agent-research-decisions-2026-11-26.pdf). The [manuscript](manuscript.md) and [claim register](claims.csv) link the full argument to its evidence.
+
+## What is worth doing for coding agents?
+
+**A better ranking of the same two files has little room to help on the reviews we tested.** We screened 640 changes from four unfamiliar review projects and could score 69. Opening the latest reviewer’s file and filling from the current diff covered every file the next contributor edited on 47 changes. A chooser with perfect knowledge of the future could cover only 51 under the same rule of two slots and current-diff files. Of the 22 misses, four were ordering mistakes, eight needed more than two in-diff files and ten reached outside the diff. [C121] [C122] [Results by project and month](../experiments/dependency_memory/results/review_paths_2026-11-26/REPORT.md)
+
+| Decision | What has earned its place |
+| --- | --- |
+| How should we save an agent’s time? | On 32 functions with authored bugs and all edit requests known up front, batching same-file edits with full source cut reported tokens 35.97% and preserved all 32 passing suites. In 72 separate bounded command handoffs, a plain log answered 18/36 without reruns, versus 9/36 for a rule that kept slower commands. Use these ordinary baselines when testing an agent. [Batching study](../experiments/dependency_memory/results/batched_context_2026-10-23/README.md) · [Command handoffs](../experiments/dependency_memory/results/handoff_model_2026-11-18/REPORT.md) |
+| Can we trust the score? | On the same 18 SymPy patches, grading against an old expectation rewarded hiding the reviewer’s decision. The revised expectation rewarded showing it. This is worth a reproducible technical note. All three earlier decisions happened to be the last message. [Dated tests](../experiments/dependency_memory/results/review_transfer_2026-11-24/REPORT.md) |
+| What did the math establish? | In the specified uniform four-bit example, an irreversible two-bit then one-bit handoff has exact error 9/32. A three-bit first handoff reaches 1/4. This is an existence result about timing and capacity. Applying it to editor tokens would require a separate model. [Exact finite result](../research/EXACT_CHAIN_OPTIMUM_2026-09-19.md) |
+| Where is there room for a better tool? | Fourteen of the 15 outside-diff file occurrences already existed. The visible inline prose named two by basename and zero by full path. A search could in principle recover an existing file even when every current-diff ranking misses it. [C124] [Literal-name audit](../experiments/dependency_memory/results/review_paths_2026-11-26/mention-summary.json) |
+
+The independent June test also rules out an appealing shortcut. A third open with the latest-anchor rule beat the best possible two-file ordering 33 to 32 in February and fell short 18 to 19 in June. Relative to the actual two-open rule, the third slot cost 26 extra opens for three more complete lists and ten for one. These are file opens. We have yet to measure an agent’s search time, rework, or patch quality from this policy. [C123] [Budget comparison](../experiments/dependency_memory/results/review_paths_2026-11-26/comparison.json)
+
+**Research decision.** Close the two-file ranking experiment. The next live question is whether a cheap repository search from a reviewed symbol or failing test finds an omitted existing file early enough to improve the patch or save rework. Include ordinary search in both conditions, charge the discovery cost, and grade the final patch. In our earlier 64-patch audit, ten of 13 failing agent patches already touched every production file changed upstream. [Why file coverage is an intermediate outcome](../research/CODEBASE_MODEL.md)
 
 ## Which test was the editor supposed to satisfy?
 
@@ -18,7 +33,7 @@ Across 38 previously unexamined PRs we found two new exception assertions in 40 
 
 The revised test also missed a regression. All 12 SymPy patches that saw the decision fixed ten of the incumbent's errors on a 48-input grid and broke the same five previously working integer reciprocals. Each matched 43/48. A one-condition change informed by these failures brought the first decision patch to 48/48 and 30/30 on additional inputs. All 13 Click patches that passed the public checks kept the incumbent's duplicate handling. The actual reversion restored an earlier method that printed repeated visible choices, which differed on eight grid inputs. [C115] [Input-level results and offline repair](../experiments/dependency_memory/results/review_transfer_2026-11-24/REPORT.md)
 
-We would submit these cases as a short empirical paper with a runnable artifact. A benchmark can reward discarding a decisive review message when it grades against an obsolete expectation. The contribution is an executable demonstration with the editor's information held fixed. A general policy for compressing reviews still needs automatic selection on unseen PRs, selection costs and more than one model. [Related work](related-work.md)
+The case supports a short technical note with a runnable example. Grading with an obsolete expectation can reward discarding a decisive review message. Estimating how often this changes an agent evaluation requires an independently chosen population of reviews. [Related work](related-work.md)
 
 ## What did one observed output buy the next editor?
 
