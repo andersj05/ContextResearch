@@ -1,0 +1,106 @@
+Implement the exercise in Python. Preserve the public names and interfaces in the starter. Return a complete Python module in the JSON answer string without Markdown fences.
+
+Exercise instructions
+# Instructions
+
+Count the rectangles in an ASCII diagram like the one below.
+
+```text
+   +--+
+  ++  |
++-++--+
+|  |  |
++--+--+
+```
+
+The above diagram contains these 6 rectangles:
+
+```text
+
+
++-----+
+|     |
++-----+
+```
+
+```text
+   +--+
+   |  |
+   |  |
+   |  |
+   +--+
+```
+
+```text
+   +--+
+   |  |
+   +--+
+
+
+```
+
+```text
+
+
+   +--+
+   |  |
+   +--+
+```
+
+```text
+
+
++--+
+|  |
++--+
+```
+
+```text
+
+  ++
+  ++
+
+
+```
+
+You may assume that the input is always a proper rectangle (i.e. the length of every line equals the length of the first line).
+
+
+Starter module
+def rectangles(strings):
+    pass
+
+
+Public examples from the upstream test suite
+def test_only_complete_rectangles_are_counted(self):
+        self.assertEqual(rectangles(["  +-+", "    |", "+-+-+", "| | -", "+-+-+"]), 1)
+
+def test_rectangles_can_be_of_different_sizes(self):
+        self.assertEqual(
+            rectangles(
+                [
+                    "+------+----+",
+                    "|      |    |",
+                    "+---+--+    |",
+                    "|   |       |",
+                    "+---+-------+",
+                ]
+            ),
+            3,
+        )
+
+def test_rectangles_must_have_four_sides(self):
+        self.assertEqual(
+            rectangles(
+                [
+                    "+-+ +-+",
+                    "| | | |",
+                    "+-+-+-+",
+                    "  | |  ",
+                    "+-+-+-+",
+                    "| | | |",
+                    "+-+ +-+",
+                ]
+            ),
+            5,
+        )

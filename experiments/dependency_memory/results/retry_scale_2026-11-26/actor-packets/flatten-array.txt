@@ -1,0 +1,50 @@
+Implement the exercise in Python. Preserve the public names and interfaces in the starter. Return a complete Python module in the JSON answer string without Markdown fences.
+
+Exercise instructions
+# Introduction
+
+A shipment of emergency supplies has arrived, but there's a problem.
+To protect from damage, the items — flashlights, first-aid kits, blankets — are packed inside boxes, and some of those boxes are nested several layers deep inside other boxes!
+
+To be prepared for an emergency, everything must be easily accessible in one box.
+Can you unpack all the supplies and place them into a single box, so they're ready when needed most?
+
+
+# Instructions
+
+Take a nested array of any depth and return a fully flattened array.
+
+Note that some language tracks may include null-like values in the input array, and the way these values are represented varies by track.
+Such values should be excluded from the flattened array.
+
+Additionally, the input may be of a different data type and contain different types, depending on the track.
+
+Check the test suite for details.
+
+## Example
+
+input: `[1, [2, 6, null], [[null, [4]], 5]]`
+
+output: `[1, 2, 6, 4, 5]`
+
+
+Starter module
+def flatten(iterable):
+    pass
+
+
+Public examples from the upstream test suite
+def test_no_nesting(self):
+        inputs = [0, 1, 2]
+        expected = [0, 1, 2]
+        self.assertEqual(flatten(inputs), expected)
+
+def test_6_level_nested_array_with_null_values(self):
+        inputs = [0, 2, [[2, 3], 8, [[100]], None, [[None]]], -2]
+        expected = [0, 2, 2, 3, 8, 100, -2]
+        self.assertEqual(flatten(inputs), expected)
+
+def test_all_values_in_nested_array_are_null(self):
+        inputs = [None, [[[None]]], None, None, [[None, None], None], None]
+        expected = []
+        self.assertEqual(flatten(inputs), expected)
