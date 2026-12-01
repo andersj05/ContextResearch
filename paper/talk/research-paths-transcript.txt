@@ -1,0 +1,163 @@
+RESEARCH PATHS
+Reading transcript of the nine photographs supplied by Anders Jensen
+
+The photographs are in upload order. The blue numbering runs from 1 to 8.
+The three red sheets after point 5 all carry the number 5.5. Line wrapping,
+punctuation, spelling and capitalization are lightly regularized. Brackets
+mark handwriting uncertainty, crossed-out text, or a description of a drawing.
+Statements about experiments and proposed results are preserved as written.
+The presentation checks them against the study records.
+
+PHOTO 1 — Research Paths — points 1, 2 and 3
+
+1) We were first interested in harness engineering.
+   • Want to show slides what we figured out and found from here in papers
+     and DeepSeek papers & stuff.
+   • We did the AutoHarness repository on my GitHub but kinda gave up on that.
+   • Also the Recursive Research repo but that was not that crazy.
+
+2) I was then proposing: can an agent learn better ways to manage its own
+   context?
+
+3) Then I was like: well, let me figure out how context compaction works.
+   • We looked at removing tools.
+   • Compressing and encoding context (we looked into how OpenAI did this).
+   • It was kind of like hill climbing on recovery rate.
+   • Include the research we did on this.
+   • Sadly this was pretty much solved.
+
+PHOTO 2 — Research Paths — point 4
+
+4) We thought we were able to settle on a core question:
+   “How should an AI agent decide what to remember [crossed out] before it
+   knows what it will need later?”
+   • This is when we got the simple mathematical example where compressing
+     information too early can create an unavoidable increase in later errors.
+   • Did a simple experiment with 5.6 Luna and system prompts had no effect
+     on the model choosing the best retention choice.
+   • We then wanted to create more complex workflows with AI agents so it
+     would make memory decisions at multiple stages.
+   • Started working out of the /ContextResearch repository.
+
+PHOTO 3 — Research Paths — point 5
+
+5) Then I went to NYC — we made some progress with understanding how AI
+   agents can lose useful information when they repeatedly shorten it with
+   compaction.
+   • Small mathematical model to balance memory size and mistakes.
+   • Ran more experiments with GPT-6 Luna. We found that agents can sometimes
+     keep the right information but use it incorrectly.
+   • Next I thought I may test my own context compression algorithms on actual
+     workflows.
+   • I was confused. I didn’t have an exact problem to solve; I was trying
+     to improve context management.
+   • Met with a friend at Jane Street and all the work had changed to
+     orchestrating agents performing experiments and research.
+   • I was not sure how I could contribute something useful in this area.
+
+PHOTO 4 — point 5.5 — repeated compaction
+
+[Unclear red mark beneath “5.5.”]
+– How agents can lose useful information over repeated compaction.
+  • Experiments have been run with compression of bits, finding results may
+    not yield any improvement for compressing natural language.
+– Better memory may not solve the underlying problem. There are alternatives.
+– Test context compression on actual workflows?
+
+PHOTO 5 — point 5.5 — natural language and traces
+
+– Experiments have been run on compressing natural language.
+  • Summarizer LLM, “hill climb on retrieval/accuracy.”
+  • Accuracy depends on LLM, (probabilistic)?
+    □ System prompt is negligible, model size is important.
+    □ Compression ⇒ intelligence ⇒ # params ↑.
+– We know:
+  • Context length grows too much.
+  • There is a “reasonable” amount of tokens unrelated to the “solution,”
+    like tool outputs.
+– The beauty of the solution may lie in hidden text patterns unrecognizable
+  to humans and “compressing” such thinking traces could inadvertently
+  deteriorate the model’s capability to solving complex, multistep problems.
+  • If we truly believe that LLMs recognize text patterns in a far superior
+    nature to humans we must allow LLMs to manage their context.
+  • This [overwritten mark] is not clear and a summarizer LLM hill climbing
+    is now trivial. [“Trivial” is underlined.]
+– It still works in a linear way to predict the next token.
+
+PHOTO 6 — point 5.5 — BackTracking Is All You Need
+
+Abstract: LLMs generate tokens in a probabilistic autoregressive manner.
+They are far superior to humans when recognizing hidden patterns in text.
+A human is far [word missing or unclear] to LLMs in critical reasoning given
+the ability to backtrack. When humans discover something new they can roll
+back their thinking process and insert the fact they now have, solving the
+problem efficiently. LLMs however append the new fact to their growing context
+window. This growing context window is uncompressed and contaminated with
+thinking traces that may not have turned to become true. We grant LLMs the
+ability to step backward and fix their own context. An ability to backtrack
+will substantially improve complex problem solving skills.
+
+[Drawing headed “solution space visualization.” Two branching trees sit
+side by side, labeled “Previous” and “New.” Levels on the central divider
+read 0, 1 and 2. On the left, the marked route descends a branch and then
+continues into a second level. On the right, a branch is marked off and a
+different path reaches a checked endpoint at the first level. Both outcomes
+have check marks.]
+  • Requires shifting memory.
+  • ½ as much context.
+  • Removes unnecessary tokens exploring wrong part of solution space.
+
+PHOTO 7 — Research Paths — point 6
+
+6) Still had issues trying to narrow down a specific path. It’s so easy to
+   prototype and run experiments with LLMs that any questions you come up
+   with can be answered so quickly.
+   • I found that the problem was I did not have judgement and research taste
+     in this area so it was that the questions I was asking didn’t make a
+     whole lot of sense.
+   • I then was working on the design of coding agents, how they should decide
+     what to inspect, how much information it should get, how to repair code
+     effectively.
+     □ Was hoping to connect information theory in this area, was optimistic
+       to connect the relationship with mathematical models.
+
+PHOTO 8 — Research Paths — point 7
+
+7) We then did all this testing on LLM tools and tried to grind that out —
+   some of the results were not that interesting.
+   • Not sure if this is even applied at all……
+
+PHOTO 9 — Research Paths — point 8
+
+8) While this was happening I put a ton of work into the /ResearchChain
+   repository.
+   • This is an area where I have so much judgement.
+   • I was able to understand all the issues that LLMs have. Look through my
+     Notion and all the notes we took.
+   • We were able to find something decently interesting here with getting
+     expert feedback into agents effectively for “insightful” reports.
+
+RELATED BUT SEPARATE NOTEBOOK
+
+The nine photographs above are the Research Paths notes. The ResearchChain
+“Thinking notebook” in Notion contains a different nine sheets. Its first
+two sheets are dated November 21, 2026. The presentation also draws on that
+notebook’s five-agent diagram, the account of how a weekly research idea
+forms, and the later sketch about intuition. The Notion source is
+https://app.notion.com/p/4228eaaeed80812bb9bbda5fae074c0e
+
+WHERE THE PHOTOGRAPHS ENTER THE PRESENTATION
+
+Photo 1         Slides 2–8. Harness engineering, the two prototypes, compaction.
+Photo 2         Slides 9–15. Delayed relevance, four bits and the Luna prompt study.
+Photo 3         Slides 16–19. New York, the conversation and the workflow failures.
+Photo 4         Slides 17–20. Real decisions and the limits of the bit analogy.
+Photo 5         Slides 19–21. Sufficient evidence, natural language and failed traces.
+Photo 6         Slides 21–24. The branch drawing, the rollback flaw and the retries.
+Photo 7         Slides 25–29. Research taste, coding agents and inspection costs.
+Photo 8         Slides 27–32. Tool adoption and results whose practical value varied.
+Photo 9         Slides 32–40. ResearchChain, the separate Notion notebook and expert input.
+
+Slides 41–45 cover the finite search, the constructed policy checks, a
+mathematical formulation of the expert question, the cited papers, and what
+each kind of result establishes.

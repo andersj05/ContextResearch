@@ -1,0 +1,1275 @@
+% !TeX program = pdflatex
+% Standalone Beamer source. The ZIP includes the ResearchChain figure and the
+% nine-photo transcript. With this .tex alone, the workflow figure has a text fallback.
+% For a presenter copy, change "hide notes" below to "show notes" or "show only notes".
+% Source paths in comments are relative to the named repository root.
+\documentclass[aspectratio=169,11pt]{beamer}
+\usetheme{Madrid}
+\usefonttheme{professionalfonts}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,booktabs,array,graphicx,tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\setbeameroption{hide notes}
+\definecolor{ink}{HTML}{243D5B}
+\definecolor{accent}{HTML}{9D4138}
+\definecolor{quiet}{HTML}{4B5B67}
+\definecolor{wash}{HTML}{F0F3F5}
+\setbeamercolor{structure}{fg=ink}
+\setbeamercolor{frametitle}{fg=white,bg=ink}
+\setbeamercolor{title}{fg=white,bg=ink}
+\setbeamercolor{alerted text}{fg=accent}
+\setbeamercolor{block title}{bg=ink,fg=white}
+\setbeamercolor{block body}{bg=wash,fg=black}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{title page}[default][colsep=-4bp,rounded=true,shadow=false]
+\setbeamertemplate{blocks}[rounded][shadow=false]
+\setbeamersize{text margin left=8mm,text margin right=8mm}
+\setbeamertemplate{headline}{}
+\setbeamertemplate{footline}{}
+\newcommand{\refnameweb}[2]{\href{#1}{\textcolor{ink}{\underline{#2}}}}
+\newcommand{\rcnote}{\refnameweb{https://app.notion.com/p/4228eaaeed80812bb9bbda5fae074c0e}{ResearchChain thinking notebook}}
+\newcommand{\rcmethod}{\refnameweb{https://github.com/andersj05/ResearchChain/blob/5289fdc0f9fefdcfede1568c7f87a03b3febb38d/apps/web/src/components/research-methodology.tsx}{ResearchChain methodology}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\term}[1]{\textbf{\color{ink}#1}}
+\tikzset{
+  stage/.style={draw=ink,rounded corners=2pt,inner xsep=5pt,inner ysep=6pt,
+         align=center,font=\small,text=ink,fill=wash},
+  arrival/.style={stage,fill=accent!7,draw=accent},
+  pointlabel/.style={font=\small,text=ink},
+  arrow/.style={-{Stealth[length=2.1mm]},thick,draw=ink},
+  tissue/.style={draw=quiet!52,line width=.7pt},
+  route/.style={draw=accent,line width=2pt,line cap=round}}
+\title[Research paths]{What should an agent carry forward?}
+\subtitle{From four bits of memory to a researcher's next question}
+\author[Anders Jensen]{Anders Jensen}
+\date{Research retrospective \quad August--November 2026}
+
+\begin{document}
+\section{Harness engineering}
+
+\begin{frame}[plain]
+  \titlepage
+  \note{My notebook starts with harness engineering and ends with a question
+  about financial research. In between there is an exact mathematical answer,
+  a backtracking idea I liked, and several experiments that changed my mind
+  about what was worth testing.}
+\end{frame}
+
+% Notebook photos 1, 2, 7 and 9.
+\begin{frame}{What would you need to know before retrying a job?}
+  \begin{center}
+    \begin{tikzpicture}[node distance=1.0cm]
+      \node[stage,text width=3.25cm] (log) {Saved record\\\texttt{request failed}};
+      \node[arrival,right=of log,text width=3.25cm] (decide) {Next decision\\Send it again?};
+      \draw[arrow] (log)--(decide);
+    \end{tikzpicture}
+  \end{center}
+  A request might fail before any work starts. It might also finish, incur a
+  charge, and lose its reply. The same two words fit both histories.
+
+  \bigskip
+  I began by trying to build an agent that could improve its own software.
+  I ended up asking a smaller question. \alert{Which distinction must survive
+  until the next decision?}
+  \note{The first two questions came out of a coding and context-management
+  project. The third came from a financial research tool I was building
+  alongside it. The projects overlap in time. The order here follows the
+  handwritten Research Paths notes.}
+\end{frame}
+
+% HarnessResearch: synthesis/02-architecture-and-design-patterns.md
+% RecursiveResearch: docs/architecture/RESEARCH_HARNESS.md
+\begin{frame}{How an agent gets from one decision to the next}
+  An \term{agent} pairs a large language model (LLM) with software that can run tools.
+  That software, the \term{harness}, controls the loop.
+
+  \bigskip
+  \centering
+  \begin{tikzpicture}[node distance=6mm]
+    \node[stage,text width=2.45cm] (ctx) {Assemble the\\visible context};
+    \node[stage,right=of ctx,text width=2.35cm] (m) {Model proposes\\a tool action};
+    \node[stage,right=of m,text width=2.35cm] (tool) {Execute it and\\record the result};
+    \node[stage,right=of tool,text width=2.45cm] (check) {Check, continue\\or stop};
+    \draw[arrow] (ctx)--(m); \draw[arrow] (m)--(tool); \draw[arrow] (tool)--(check);
+    \draw[arrow] (check.south) -- ++(0,-.65) -| (ctx.south);
+  \end{tikzpicture}
+
+  \vspace{.55cm}
+  \begin{minipage}{.91\linewidth}\raggedright
+    The \term{context} is what the model can read on its next call.
+    After a test fails, that might include the whole log or just the failing
+    assertion. An archive is another way to recover the log later.
+  \end{minipage}
+  \note{The model proposes an action. The surrounding program owns the tool,
+  the state and the stopping rule. A researcher can change any of those while
+  using the same model. This is why the harness looked like an attractive
+  research object.}
+\end{frame}
+
+% HarnessResearch: README.md
+% HarnessResearch: paper-notes/zhou-2026-hsi.md
+\begin{frame}{Three ways earlier researchers changed the agent loop}
+  \begin{tabular}{@{}L{.23\linewidth}L{.69\linewidth}@{}}
+    \toprule
+    Study & What the model could do differently \\ \midrule
+    \term{ReAct} & Take an action, observe the result, then reason about the next action. \\[6pt]
+    \term{SWE-agent} & Search a repository, inspect and edit files, and run tests through an interface designed for those tasks. \\[6pt]
+    \term{Hierarchical Self-Improvement} & Use task scores to revise the harness while the underlying DeepSeek model stayed fixed. \\ \bottomrule
+  \end{tabular}
+
+  \bigskip
+  The third study was closest to my starting idea. Its authors reported gains
+  on two game environments, BabyAI and Crafter. On NetHack they saw no gain.
+  \note{The September HarnessResearch snapshot cataloged 171 academic PDFs and
+  32 version-pinned harness implementations. These three papers study changes
+  to observation, interface design and selection across attempts. In Zhou's
+  experiment the same frozen DeepSeek-V4-Flash-Preview model participated in
+  execution, editing and meta-editing.
+  \par\smallskip {\scriptsize \refnameweb{https://arxiv.org/abs/2210.03629}{Yao et al.} \quad
+       \refnameweb{https://arxiv.org/abs/2405.15793}{Yang et al.} \quad
+       \refnameweb{https://arxiv.org/abs/2608.08466}{Zhou, 2026 preprint}}}
+\end{frame}
+
+% CortexHarness: docs/architecture.md
+\begin{frame}{What I took from the DeepSeek examples}
+  \begin{itemize}
+    \setlength{\itemsep}{.85em}
+    \item \term{DeepSeek-R1-Zero changed the model.} During reinforcement
+          learning it developed behaviors such as revisiting an earlier step.
+    \item \term{DeepSeek-Prover-V2 changed the training examples.} It split
+          problems into subgoals and assembled subproofs that Lean, a proof
+          assistant, could check.
+    \item \term{DeepSeek Harness made a run inspectable.} Its event log showed
+          which tool result the model had seen before each action. I used that
+          idea when designing a viewer for our own runs.
+  \end{itemize}
+  \note{The notebook says ``DeepSeek papers'' without naming titles. R1 and
+  Prover-V2 are examples selected for this comparison. The link to the ledger
+  is documented directly in CortexHarness. A recorded tool event is
+  observable. A model's private internal reasoning is a different object.
+  Lean gives one unusually clear example of a grader for a narrowly specified task.
+  \par\smallskip {\scriptsize \refnameweb{https://github.com/deepseek-ai/DeepSeek-R1}{DeepSeek-R1} \quad
+       \refnameweb{https://arxiv.org/abs/2504.21801}{DeepSeek-Prover-V2} \quad
+       \refnameweb{https://github.com/deepseek-ai/deepseek-harness/blob/99f6f02fecdb7dff40c3fbc9470f5907c29f74ca/.agents/notes/implemented/feature/2026-07-27-trajectory-inspection-ledger.md}{Pinned ledger design}}}
+\end{frame}
+
+% AutoHarness: README.md
+% RecursiveResearch: docs/architecture/RESEARCH_HARNESS.md
+\begin{frame}{Two systems I built and then set aside}
+  \begin{columns}[T,onlytextwidth]
+    \column{.48\textwidth}
+    \begin{block}{AutoHarness}
+      I built a runtime that recorded sessions, controlled tools and budgets,
+      and resumed work after a restart. I still needed a test for deciding
+      which proposed changes to keep.
+    \end{block}
+    \column{.48\textwidth}
+    \begin{block}{RecursiveResearch}
+      I built a planner that assigned questions to researchers and skeptics.
+      Their answers could trigger another round. Independent citation
+      checking was still an open task.
+    \end{block}
+  \end{columns}
+  \medskip
+  I had software I could run. I still couldn't say which particular decision
+  I expected it to make better.
+  \note{My note says I ``kinda gave up'' on AutoHarness and that RecursiveResearch
+  was ``not that crazy.'' I moved on from these as the main research direction.
+  Building the execution loop taught me where the state lived and how a
+  follow-up question gets admitted.
+  \par\smallskip {\scriptsize \refnameweb{https://github.com/andersj05/AutoHarness/blob/4039f4c6da225f11b77552b654c84fc7c5f9e91f/README.md}{AutoHarness runtime} \quad
+       \refnameweb{https://github.com/andersj05/RecursiveResearch/blob/5e6fe4b/docs/architecture/RESEARCH_HARNESS.md}{RecursiveResearch execution graph}}}
+\end{frame}
+
+% ContextResearch: research/CONTEXT_COMPILER_STARTER_PLAN.md
+% ContextResearch: research/CONTEXT_MANAGEMENT_SURVEY_2026-09-16.md
+\section{Choosing a memory}
+
+\begin{frame}{Could an agent learn what to keep?}
+  My first candidate was a summarizer. I would give it a fixed space budget,
+  ask it questions about the original run, and revise its instructions
+  whenever the summary lost an answer.
+
+  \bigskip
+  Two papers changed the experiment I wanted to run.
+  \begin{itemize}
+    \setlength{\itemsep}{.55em}
+    \item ACON already used failures under compression to revise the
+          instructions for writing the next summary.
+    \item In a SWE-agent study on real software issues, hiding older tool
+          outputs roughly halved cost versus keeping the full history. Its
+          solve rate matched or slightly exceeded the summarizer's.
+  \end{itemize}
+  \note{I wrote ``pretty much solved.'' What had become hard to justify was a
+  contribution consisting only of tuning a summarizer on recall. The papers
+  gave me a strong cheap comparison. A high recovery score still leaves open
+  whether a forgotten fact would change the next action.
+  \par\smallskip {\scriptsize \refnameweb{https://arxiv.org/abs/2510.00615}{ACON} \quad
+       \refnameweb{https://arxiv.org/abs/2508.21433}{The Complexity Trap}}}
+\end{frame}
+
+% ContextResearch: research/COMPACTION_FRONTIER_REVERSE_ENGINEERING.md
+% ContextResearch: research/CONTEXT_MANAGEMENT_SURVEY_2026-09-16.md
+\begin{frame}{When the history shrinks, what can the model still read?}
+  \term{Compaction} replaces part of a growing history with a shorter record.
+  For a long test log, the next call might receive any of these.
+  \begin{center}
+    \begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+      \node[stage,text width=2.1cm] (log) at (0,0) {Original\\test log};
+      \foreach \y/\key/\labeltext in {
+        .94/excerpt/{An excerpt from the log},
+        0/summary/{A summary of the run},
+        -.94/pointer/{A pointer to an archive}}{
+          \node[anchor=west,pointlabel] (\key) at (3.1,\y) {\labeltext};
+          \draw[arrow] (log.east) -- ++(.42,0) |- (\key.west);
+      }
+    \end{tikzpicture}
+  \end{center}
+  We inspected 2,061 supplied compaction records. They included proposed
+  readings of the hidden text whose accuracy remains unknown. In the game
+  that follows, only the encoder's message survives.
+  \note{In the client survey, Pi's pinned implementation exposed its summary
+  prompt and boundary logic. Codex had local and remote compaction paths.
+  Seeing the client send or reuse an opaque item tells me about data flow.
+  The public evidence leaves the private training objective open. The 2,061
+  records were inspected offline. A recoverable archive also changes the
+  mathematical experiment.
+  \par\smallskip {\scriptsize ContextResearch compaction data inspection, Sept.\ 11, and pinned client survey, Sept.\ 16.}}
+\end{frame}
+
+% ContextResearch: research/LIVE_DEPENDENCY_RESEARCH_PROPOSAL_2026-09-16.md
+\begin{frame}{The question I could finally write down}
+  \begin{center}
+  \begin{minipage}{.87\linewidth}
+    \Large\color{ink}
+    ``How should an AI agent decide what to remember before it knows what
+    it will need later?''
+  \end{minipage}
+  \end{center}
+  \vspace{.45cm}
+  To make the question solvable, I fixed a distribution on future questions,
+  a memory budget in bits, and a loss of one for a wrong answer. Then I could
+  ask how well \emph{any} encoder could do.
+  \note{The distinction is between learning a clever policy and proving that
+  the first memory decision costs something even under optimal play. A small
+  problem makes it possible to vary the time of that decision and account for
+  every channel by which the answer could survive.
+  \par\smallskip {\scriptsize Research Paths, photo 2. ContextResearch proposal, Sept.\ 16.}}
+\end{frame}
+
+% ContextResearch: research/EXACT_CHAIN_OPTIMUM_2026-09-19.md
+\begin{frame}{Four coin flips and two chances to forget}
+  Four independent fair coins give \(X=(X_0,X_1,X_2,X_3)\). The task is to
+  predict the value of one coin. Two clues arrive at different times.
+
+  \begin{center}
+    \begin{tikzpicture}[node distance=.32cm]
+      \node[stage,text width=2.58cm] (x) {See all four flips\\keep \(M\), two bits};
+      \node[arrival,right=of x,text width=2.46cm] (o) {Learn \(O\)\\one position ruled out};
+      \node[stage,right=of o,text width=2.55cm] (z) {Use \(M,O\)\\keep \(Z\), one bit};
+      \node[arrival,right=of z,text width=2.45cm] (j) {Learn \(J\)\\the queried coin};
+      \draw[arrow] (x)--(o); \draw[arrow] (o)--(z); \draw[arrow] (z)--(j);
+    \end{tikzpicture}
+  \end{center}
+  \(O\) is uniform on four positions. Given \(O\), \(J\) is uniform on the
+  other three. The decoder sees only \(Z,O,J\).
+
+  \bigskip
+  \alert{What should the encoder write before it knows which coin is ruled out?}
+  \note{The omitted coordinate is independent of the source. The decoder sees
+  the omission as well as the queried coordinate. The old memory, source,
+  session history and archive are inaccessible after their respective
+  boundaries. Give the audience a few seconds. Keeping two particular
+  positions is legal, but arbitrary Boolean encodings are allowed.
+  \par\smallskip {\scriptsize Exact finite game, Sept.\ 19. The codebooks are public and fixed.}}
+\end{frame}
+
+% ContextResearch: research/EXACT_CHAIN_OPTIMUM_2026-09-19.md
+\begin{frame}{If you know the omission first, one bit gets 3 out of 4 right}
+  With three surviving flips in hand, send their majority. For each possible
+  triple, the decoder predicts the same bit at all three positions.
+
+  \begin{center}
+    \begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+      \node[anchor=east,text=ink] at (0,.48) {Send \(0\)};
+      \node[anchor=east,text=ink] at (0,-.48) {Send \(1\)};
+      \foreach \x/\a/\b in {1/000/111,3/001/110,5/010/101,7/100/011}{
+        \node[stage,minimum width=1.57cm] at (\x,.48) {\texttt{\a}};
+        \node[stage,minimum width=1.57cm] at (\x,-.48) {\texttt{\b}};
+      }
+      \node[below,font=\footnotesize,text=ink] at (1,-.91) {all correct};
+      \draw[tissue] (2.23,-.94) -- (7.77,-.94);
+      \node[below,font=\footnotesize,text=ink] at (5,-.99) {one wrong position per triple};
+    \end{tikzpicture}
+  \end{center}
+  Error \(=6/(8\cdot3)=\alert{1/4}\). One bit selects between two prediction
+  words. At most two triples can match a word exactly, so every code makes
+  at least six errors.
+  \note{For a fixed omission, each bit value fixes one three-coordinate
+  prediction vector. Majority attains the lower bound with decoder words
+  000 and 111. This gives the benchmark the earlier memory has to support
+  for every possible omission.}
+\end{frame}
+
+% ContextResearch: research/EXACT_CHAIN_OPTIMUM_2026-09-19.md
+\begin{frame}{Three early bits can store every answer to the omission clue}
+  For each possible omission \(o\), compute
+  \(b_o(X)=\operatorname{maj}(X_j:j\ne o)\). For example, let \(X=1100\).
+
+  \begin{center}
+    \begin{tabular}{@{}lcccc@{}}\toprule
+      Omitted position \(o\) & 0 & 1 & 2 & 3 \\ \midrule
+      Surviving triple & \texttt{100} & \texttt{100} & \texttt{110} & \texttt{110} \\
+      Majority \(b_o\) & \alert{0} & \alert{0} & \alert{1} & \alert{1} \\ \bottomrule
+    \end{tabular}
+  \end{center}
+  Across all 16 inputs, only eight majority vectors occur. Inputs with at
+  most one \(1\) give \(0000\). Those with at least three give \(1111\).
+  The six balanced inputs each give their own complement.
+
+  \medskip
+  A three-bit index names any of these eight vectors. Once \(O\) arrives,
+  send \(b_O\) and recover the \(1/4\) error rate.
+  \note{Try 1100. Omitting either 1 makes the remaining majority 0.
+  Omitting either 0 makes it 1. Counting these particular vectors alone
+  leaves open whether a different two-bit code could do just as well. That
+  requires the next calculation.}
+\end{frame}
+
+% ContextResearch: research/EXACT_CHAIN_OPTIMUM_2026-09-19.md
+\begin{frame}{Two early bits cost exactly six more wrong answers}
+  A two-bit code stores \(m=\operatorname{maj}(X_0,X_1,X_2)\) and the
+  four-coin majority \(h\), breaking ties with \(X_3\). Send \(m\) if
+  \(O=3\), and \(h\) otherwise. Predict the bit sent.
+
+  \begin{center}
+    \begin{tabular}{@{}lccccr@{}}
+      \toprule
+      Wrong predictions & \(O=0\) & \(O=1\) & \(O=2\) & \(O=3\) & Total \\ \midrule
+      Three early bits & 12 & 12 & 12 & 12 & 48 \\
+      Two early bits   & \alert{14} & \alert{14} & \alert{14} & 12 & 54 \\ \bottomrule
+    \end{tabular}
+  \end{center}
+  Each omission has \(16\cdot3=48\) equally likely input--query pairs.
+  Exhaustive search over partitions proves that no two-bit code does better.
+  \[
+    D^*_{2\to1}=\frac{54}{192}=\alert{\frac{9}{32}},
+    \qquad D^*_{2\to1}-\frac14=\frac1{32}.
+  \]
+  \note{The witness proves attainability. Exact optimality comes from the
+  exhaustive computation. The September 18 certificate gave only a conservative
+  lower bound. The excess is 3.125 percentage points for this four-bit game.
+  The theorem leaves natural-language summarization as an empirical question.
+  \par\smallskip {\scriptsize Checked finite optimum, Sept.\ 19. The search reduction is in the appendix.}}
+\end{frame}
+
+% ContextResearch: docs/TRANSFER_STUDY.md
+% ContextResearch: research/TRANSFER_LUNA_FINDINGS_2026-09-19.md
+\begin{frame}{Would telling a model to think ahead help it choose records?}
+  Before it knew which job would matter, GPT-5.6 Luna could save two job
+  records. We scored each choice by the chance the eventual target's record
+  would be available. The same 128 cases received both instructions.
+
+  \begin{center}
+    \begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+      \fill[accent] (0,0) rectangle (.84,.48);
+      \fill[quiet!28] (.84,0) rectangle (10.78,.48);
+      \fill[ink] (10.78,0) rectangle (12,.48);
+      \draw[quiet] (0,0) rectangle (12,.48);
+      \node[anchor=north west,align=left] at (0,-.09) {Generic instruction\\better in 9};
+      \node[anchor=north] at (6,-.09) {106 ties};
+      \node[anchor=north east,align=right] at (12,-.09) {Think-ahead instruction\\better in 13};
+    \end{tikzpicture}
+  \end{center}
+  The generic instruction chose an optimal pair in 114/128 cases, the
+  think-ahead instruction in 118/128. The estimated reduction in normalized
+  loss from a suboptimal choice was \(0.021\). Its descriptive 95\% interval
+  \([-0.020,0.061]\) includes zero.
+  \note{My note says the system prompt had ``no effect.'' That was my impression.
+  The interval leaves room for effects in either direction. This primary
+  comparison is a subset of 1,536 dispatched requests, with 1,533 valid
+  selections across the full factorial design. The earlier 96-request workflow
+  and 24-request diagnostic were separate. These were record slots, not bits.
+  The study varied instructions within one mutable model alias. It cannot
+  tell us what parameter count does.
+  \par\smallskip {\scriptsize Luna transfer study, Sept.\ 19.}}
+\end{frame}
+
+% ContextResearch: research/JOINT_BLOCK_CODING_2026-09-21.md
+% ContextResearch: research/UNRESTRICTED_RATE_CURVE_2026-10-02.md
+\begin{frame}{What changes if the encoder can mix two independent blocks?}
+  Take two independent four-coin blocks. The encoder gets four bits for all
+  eight flips. Only then does it learn which block and omission matter, and
+  write its one-bit message. The final coordinate is still unknown.
+  \[
+      \begin{array}{ll}
+        \text{Encode each block separately} & 9/32 = 288/1024 \\[2pt]
+        \text{An explicit joint code} & 283/1024
+      \end{array}
+  \]
+  The joint code makes fewer errors. Its exact optimum is open. Even this
+  small example shows why adding the single-block penalties would give the
+  wrong lower bound.
+
+  \medskip
+  By then I also wanted to know what happened in a workflow where an agent
+  could look something up again.
+  \note{In this game the block is uniformly random and disclosed to both the
+  updater and final decoder. The later local rate--distortion analysis put
+  the unrestricted asymptotic error at about 26.189898 percent at two parent
+  bits per block. External mathematical review and priority assessment
+  remain open. In parallel we turned to recoverable handoffs.
+  \par\smallskip {\scriptsize Two-block construction, Sept.\ 21.}}
+\end{frame}
+
+% Notebook photos 3 and 4.
+% ContextResearch: research/COMPACTION_COLLISION_AUDIT_2026-09-21.md
+\section{New York and the workflow question}
+
+\begin{frame}{In New York I still couldn't name the problem I was solving}
+  I had a model of memory size and error. I was thinking about testing my
+  own compression algorithms on real workflows. ``Improve context management''
+  still left the workflow and the failure unspecified.
+
+  \bigskip
+  A friend at Jane Street described work shifting toward orchestrating agents
+  that ran experiments and did research. I came away wondering where I
+  could contribute something useful.
+
+  \bigskip
+  A smaller question seemed answerable. \alert{Can I point to a specific
+  later decision that changes when a fact goes missing?}
+  \note{This is my recollection of a conversation, scoped to what my friend
+  described. The notebook places it here without a calendar date. In the
+  September 21 research notes I explicitly asked to move beyond sharpening
+  the four-bit bound and look for a consequence in an agent handoff.
+  \par\smallskip {\scriptsize Research Paths, photos 3--4.}}
+\end{frame}
+
+% ContextResearch: research/HISTORICAL_WORKFLOW_REPLAY_2026-09-22.md
+\begin{frame}{Four failed requests needed two different decisions}
+  Our job logs gave four final attempts the same status. We reconstructed
+  what had happened from the underlying events.
+
+  \begin{center}
+    \begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+      \node[stage,text width=2.74cm] (failure) at (0,0) {All four logged\\a transport failure};
+      \node[stage,text width=3.4cm] (ran) at (4.3,.86) {3 jobs ran\\billed, reply lost};
+      \node[stage,text width=3.4cm] (never) at (4.3,-.86) {1 request stopped\\before dispatch};
+      \node[anchor=west,pointlabel] (hold) at (7.15,.86) {Mark as already run};
+      \node[anchor=west,pointlabel] (dispatch) at (7.15,-.86) {Eligible for first dispatch};
+      \draw[arrow] (failure.east) -- ++(.32,0) |- (ran.west);
+      \draw[arrow] (failure.east) -- ++(.32,0) |- (never.west);
+      \draw[arrow] (ran)--(hold); \draw[arrow] (never)--(dispatch);
+    \end{tikzpicture}
+  \end{center}
+  In an offline replay, retrying every failure repeated three spent cases.
+  Holding every failure missed the one eligible request.
+  \note{These four events came from real logs. The shortened record and the
+  retry policies were imposed later offline. No requests were resent. The
+  logs show what the summary would lose, while the original transport failures
+  have their own causes. Identity and settled or reserved budget also matter
+  to an executable plan.
+  \par\smallskip {\scriptsize Historical workflow replay, Sept.\ 22.}}
+\end{frame}
+
+% ContextResearch: research/LUNA6_DELAYED_FAILURES_2026-09-22.md
+\begin{frame}{A 440-byte cutoff changed a release decision}
+  In a simulated release, the first memory had a 900-byte budget and retained
+  an open blocker. When the field narrowed to two candidate jobs, GPT-6 Luna
+  proposed this 545-byte update for a 440-byte budget.
+
+  \begin{center}
+    \begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+      \fill[ink] (0,0) rectangle (9.69,.66);
+      \fill[accent!17] (9.69,0) rectangle (12,.66);
+      \draw[quiet] (0,0) rectangle (12,.66);
+      \node[text=white] at (4.85,.33) {440 bytes admitted};
+      \node[text=accent] at (10.85,.33) {105 cut};
+      \draw[accent,thick] (9.69,-.12) -- (9.69,.91);
+      \node[anchor=north east] at (9.63,-.13) {Passing tests visible};
+      \node[anchor=north west,text=accent] at (9.72,-.13) {\texttt{REL-543e} lost};
+    \end{tikzpicture}
+  \end{center}
+  The final agent chose \textbf{release}. The public rule required
+  \alert{hold} while that blocker was open. Copying the dependency row
+  directly preserved the blocker and gave the right decision.
+  \note{Four source histories were reused across sixteen continuations per method.
+  Prose had 12/16 exact, structured 8/16, and direct rows, indexed recovery and
+  full history each had 16/16. Indexed recovery read an archive. All four
+  structured child proposals exceeded the cap. A useful control here was
+  simply keeping the known fields. This was a simulated release.
+  \par\smallskip {\scriptsize GPT-6 Luna delayed-failure pilot, Sept.\ 22.}}
+\end{frame}
+
+% ContextResearch: research/EVIDENCE_USE_AUDIT_2026-10-01.md
+\begin{frame}{What if the correct evidence actually survived?}
+  A 203-byte receipt named the test run and recorded success. The public
+  rule gave \texttt{ready}. The agent asked to run the test again.
+
+  \medskip
+  We audited 319 earlier final answers. Of the 53 errors, how many could
+  we diagnose from what the agent had been given?
+
+  \begin{center}
+    \begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+      \foreach \y/\labeltext/\lengthbar/\value/\shade in {
+          1.2/{Correct answer recoverable from saved fields}/4.96/31/ink,
+          .6/{No task-specific record survived}/2.72/17/accent,
+          0/{Other or unclear}/.80/5/quiet}{
+        \node[anchor=east] at (-.14,\y) {\labeltext};
+        \fill[\shade] (0,\y-.16) rectangle (\lengthbar,\y+.16);
+        \node[anchor=west,text=ink] at (\lengthbar+.08,\y) {\value};
+      }
+      \draw[quiet] (0,-.22)--(0,1.42);
+    \end{tikzpicture}
+  \end{center}
+  In the largest group, a mechanical reading of the retained fields would
+  already have produced the right answer.
+  \note{The other five errors were one retained prose obligation misused,
+  one incorrect retained state, and three representations the parser could
+  not assess. These are correlated cases from three selected development
+  studies, not estimates of how often real agents fail. The audit ran no
+  new model sessions. It let me inspect the evidence actually visible to the
+  final actor.
+  \par\smallskip {\scriptsize Retained-evidence audit, Oct.\ 1. The examples reuse earlier trajectories.}}
+\end{frame}
+
+% Notebook photos 4 and 5.
+\section{The backtracking detour}
+
+\begin{frame}{Why I began to doubt the summarizer idea}
+  After the release task I wanted to keep more history. Then I began to
+  wonder about the cost of showing the model a failed first attempt.
+  \begin{columns}[T,onlytextwidth]
+    \column{.48\textwidth}
+    \begin{block}{A reason to cut}
+      A long tool result can dwarf the one assertion that matters. Failed
+      attempts can keep steering a retry toward the wrong idea.
+    \end{block}
+    \column{.48\textwidth}
+    \begin{block}{A reason to keep}
+      A line that looks incidental to me might cue a later step. A failed
+      attempt can also explain why an attractive approach has already failed.
+    \end{block}
+  \end{columns}
+  \medskip
+  I wondered if a larger model would know what to preserve. Our prompt study varied
+  instructions within a single model. The model-size question was still open.
+  \note{The notes speculate about hidden patterns, parameter count and
+  intelligence, and describe next-token prediction as linear. Autoregressive
+  generation is sequential. The predictor itself can be highly nonlinear.
+  What we could manipulate was the visible task record given to a fresh
+  actor. We never observed or edited private model reasoning. Those distinctions
+  made a notebook hunch into a feasible experiment.
+  \par\smallskip {\scriptsize Research Paths, photos 4--5.}}
+\end{frame}
+
+% Notebook photo 6. The drawing below is an interpretation of its two trees.
+\begin{frame}{``Backtracking Is All You Need''}
+  My notebook title for a conjecture. On finding a mistake, return to the
+  earlier decision and replace the failed branch in the next prompt.
+  \begin{center}
+  \begin{tikzpicture}[x=.85cm,y=.72cm,font=\small]
+    \node[anchor=south,text=ink] at (2,2.8) {Append the correction};
+    \node[anchor=south,text=ink] at (9.2,2.8) {Return to the decision};
+    \draw[tissue] (2,2.55)--(.6,1.45) (2,2.55)--(2,1.45) (2,2.55)--(3.6,1.45);
+    \draw[tissue] (3.6,1.45)--(2.6,.35) (3.6,1.45)--(3.6,.35) (3.6,1.45)--(4.7,.35);
+    \draw[route] (2,2.55)--(3.6,1.45)--(2.6,.35);
+    \fill[ink] (2,2.55) circle (2pt); \fill[accent] (2.6,.35) circle (2pt);
+    \node[below] at (2.6,.30) {corrected answer};
+    \draw[tissue] (9.2,2.55)--(7.7,1.45) (9.2,2.55)--(9.2,1.45);
+    \draw[tissue,dashed] (9.2,2.55)--(10.8,1.45);
+    \draw[route] (9.2,2.55)--(7.7,1.45);
+    \fill[ink] (9.2,2.55) circle (2pt); \fill[accent] (7.7,1.45) circle (2pt);
+    \node[below] at (7.7,1.4) {new path};
+    \node[below,text=quiet] at (10.8,1.4) {failed path};
+  \end{tikzpicture}
+  \end{center}
+  \note{I was borrowing an intuition from mathematical work. When a premise
+  fails, I go back to the step that used it. In a model call the harness can
+  implement an analogue by constructing a different visible input for the
+  retry. It cannot rewind the model's internal computations. The drawing
+  motivated a comparison. The advertised savings and the benefit to complex
+  reasoning were hypotheses.
+  \par\smallskip {\scriptsize Redrawn from photo 6. Its annotation ``\(\tfrac12\) as much context'' was a sketch estimate.}}
+\end{frame}
+
+% ContextResearch: research/ROLLBACK_INFORMATION_BOUNDARY_2026-10-13.md
+\begin{frame}{Deleting a failed attempt also deleted facts the retry needed}
+  Two histories give the same saved balance. Then a new instruction arrives.
+
+  \begin{center}
+    \begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+      \node[stage] (a) at (0,.8) {\(T_1=10,\ T_2=20\)};
+      \node[stage] (b) at (0,-.8) {\(T_1=15,\ T_2=15\)};
+      \node[stage,text width=2.2cm] (m) at (3.35,0) {Saved total\\\(30\)};
+      \node[arrival,text width=1.85cm] (clue) at (6.3,0) {Void \(T_1\)};
+      \node[anchor=west,pointlabel] (aa) at (8.25,.68) {First history needs \(20\)};
+      \node[anchor=west,pointlabel] (bb) at (8.25,-.68) {Second needs \(15\)};
+      \draw[arrow] (a.east)--(m.west); \draw[arrow] (b.east)--(m.west);
+      \draw[arrow] (m)--(clue); \draw[arrow] (clue.east)--(aa.west);
+      \draw[arrow] (clue.east)--(bb.west);
+    \end{tikzpicture}
+  \end{center}
+  Keeping the history solved 122/254 episodes with known outcomes.
+  Deleting the failed work \emph{and} its transaction records solved 64/258.
+  For the next test, both groups got the same facts. We varied whether the
+  retry could read its first attempt.
+  \note{The first scores are for whole policies with different information
+  sets. Eight outcomes were missing across them. In the corrected pilot both
+  arms also saw a lesson, which reproduced the whole wrong balance vector
+  in fifteen of sixteen inspected lessons. Even the corrected manipulation
+  often kept a route back to the failed answer.
+  \par\smallskip {\scriptsize Rollback information-boundary audit, Oct.\ 13. The table is a constructed illustration.}}
+\end{frame}
+
+% ContextResearch: experiments/dependency_memory/results/inspectable_review_2026-10-19/README.md
+% ContextResearch: experiments/dependency_memory/results/inspectable_math_batch_2026-10-16/manifest.json
+\begin{frame}{A failed derivation turned a subset into a multiset}
+  Choose four nonconsecutive integers \(x_1<\cdots<x_4\) from
+  \(\{1,\ldots,11\}\) with \(\sum x_i\equiv4\pmod6\).
+  Setting \(y_i=x_i-(i-1)\) leaves the \(y_i\) \emph{strictly} increasing.
+  The correct count is 13. Allowing ties gives 57.
+
+  \medskip
+  The first attempt answered 38. We gave the same problem to six fresh
+  retries under each condition.
+  \begin{center}
+    \begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+      \node[anchor=east] at (-.68,.39) {Show failed work};
+      \node[anchor=east] at (-.68,-.39) {Remove failed work};
+      \foreach \x/\answer in {0/51,1/57,2/57,3/57,4/57,5/57}{
+        \node[draw=accent,fill=accent!8,minimum width=.83cm,minimum height=.54cm] at (\x,.39) {\answer};
+        \node[draw=ink,fill=wash,minimum width=.83cm,minimum height=.54cm] at (\x,-.39) {13};
+      }
+    \end{tikzpicture}
+  \end{center}
+  Five retries with the failed work reproduced the multiset count. All six
+  retries without it recovered the subset count.
+  \note{This is why I cared about the wording of a failed derivation.
+  Copying 38 cannot account for five answers of 57. Direct enumeration gives
+  13 for strict coordinates and 57 for weak ones. These six retries per
+  condition revisit one selected problem. They do not identify a general
+  mechanism for model reasoning.
+
+  \par\smallskip {\scriptsize Selected GPT-5.6 Luna example, October. The initial wrong numerical answer was 38.}}
+\end{frame}
+
+% ContextResearch: experiments/dependency_memory/results/inspectable_review_2026-10-19/README.md
+% ContextResearch: experiments/dependency_memory/results/natural_derivation_continuation_2026-10-19/README.md
+\begin{frame}{Did removing failed work help on other problems?}
+  In a batch of 120 math problems, 55 first attempts failed. Keeping the
+  failed work gave 17 correct retries out of 55. Removing it gave 20.
+  The paired comparison was inconclusive.
+
+  \bigskip
+  We then looked for similar errors in fresh attempts at counting problems.
+  \begin{center}
+    \begin{tikzpicture}[node distance=.40cm]
+      \node[stage,text width=2.3cm] (all) {\textbf{768}\\first attempts};
+      \node[stage,right=of all,text width=2.24cm] (wrong) {\textbf{306}\\valid wrong answers};
+      \node[stage,right=of wrong,text width=2.15cm] (flag) {\textbf{14}\\screen matches};
+      \node[arrival,right=of flag,text width=2.25cm] (audit) {\textbf{12}\\verified examples};
+      \draw[arrow] (all)--(wrong); \draw[arrow] (wrong)--(flag); \draw[arrow] (flag)--(audit);
+    \end{tikzpicture}
+  \end{center}
+  The protocol required 40 screen matches to test whether editing a flawed
+  step helped the retry. With 14 matches, the evidence remained exploratory.
+  \note{In a separate authored-record probe the same wrong number paired
+  with a valid derivation gave 33/48 correct repairs, versus 20/48 with a
+  flawed derivation. Designing the failure and waiting for a model to
+  generate that failure are different sampling procedures. Two screen
+  matches in the fresh set were actually false positives. The general
+  recommendation to delete or rewrite failed work remained open.
+  \par\smallskip {\scriptsize Inspectable repairs and natural-derivation follow-up, Oct.\ 16--19.}}
+\end{frame}
+
+% Notebook photos 7 and 8.
+% ContextResearch: research/CODEBASE_POLICY_FINDINGS_2026-11-06.md
+\section{What should a coding agent inspect?}
+
+\begin{frame}{I could build another tool faster than I could judge it}
+  \begin{quote}
+  ``It's so easy to prototype and run experiments with LLMs that any
+  questions you come up with can be answered so quickly.''
+  \end{quote}
+  The harder part, I wrote, was developing research taste in this area. I
+  narrowed the task to a coding agent deciding what to read before a repair.
+
+  \medskip
+  A source definition, its callers, and its tests cost different amounts to
+  inspect. Which one could change the proposed edit? Now I could measure the
+  work of obtaining evidence \emph{and} run the patch.
+  \note{A search result is an observation with a cost, much like the optional
+  recovery step in the memory problem. A fixed quiz question has a clean
+  loss function. With a patch, I had to specify the preservation tests too.
+  The next results are places where the choice of comparison changed my
+  interpretation.
+  \par\smallskip {\scriptsize Research Paths, photo 7.}}
+\end{frame}
+
+% ContextResearch: experiments/dependency_memory/results/batched_context_2026-10-23/README.md
+\begin{frame}{Grouping repairs saved more tokens than selecting source code}
+  We introduced small bugs into 32 real functions. All three policies passed all
+  32 test suites. We counted tokens, the units of text the model reads and writes.
+
+  \begin{center}
+    \begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+      \foreach \y/\labeltext/\lengthbar/\value/\shade in {
+        1.6/{One at a time, full source}/6.38/{182,220}/ink,
+        .8/{Grouped, full source}/4.08/{116,670}/ink,
+        0/{Grouped, selected source}/3.50/{99,991}/accent}{
+        \node[anchor=east] at (-.13,\y) {\labeltext};
+        \fill[\shade] (0,\y-.17) rectangle (\lengthbar,\y+.17);
+        \node[anchor=west] at (\lengthbar+.07,\y) {\value};
+      }
+      \draw[quiet] (0,-.23)--(0,1.85);
+      \node[below,text=quiet,font=\footnotesize] at (0,-.23) {0};
+    \end{tikzpicture}
+  \end{center}
+  Grouping brought the call count from 34 to 21 and saved \(36.0\%\).
+  Holding the groups fixed and selecting which source to show saved a
+  further \(14.3\%\) of the grouped total.
+  \note{The earlier single-function study saved 12.99 percent, short of our
+  15 percent target. The grouped comparison deliberately reused exactly those
+  functions. Reducing the number of calls removed much of the repeated input.
+  These token figures count input and output in the benchmark. They are not
+  a production dollar estimate.
+  The 32 functions formed 12 disjoint pairs and eight singletons, or 20 grouped jobs. The reductions on the unrounded counts were 35.97 percent, 14.30 percent, and 45.13 percent relative to the serial full-source total for the combined change.
+  \par\smallskip {\scriptsize Fixed-benchmark grouped repairs, Oct.\ 23. All three policies also passed 20/20 whole jobs.}}
+\end{frame}
+
+% ContextResearch: research/DECISION_TOOLS_FINDINGS_2026-11-07.md
+% ContextResearch: research/MCP_POLICY_TRANSFER_FINDINGS_2026-11-16.md
+\begin{frame}{Offering the source-selection tool was different from using it}
+  The helper returned a requested function with selected callers, callees
+  and tests. We ran two pilots on different sets of 16 repairs.
+
+  \begin{center}
+    \begin{tabular}{@{}L{.27\linewidth}ccL{.33\linewidth}@{}}
+      \toprule
+      Pilot & Helper arm & Comparison & What the run log showed \\ \midrule
+      Prescribed reader & 15/16 passed & 13/16 passed & Both additional passes came from TOMLKit. \\[7pt]
+      Optional tool & 14/16 passed & 12/16 passed & \alert{0 of 16} agents called the helper. \\ \bottomrule
+    \end{tabular}
+  \end{center}
+  Counting actual calls changed what I could infer. The optional group
+  passed two more repairs while doing all of its work with other tools.
+  \note{The November 7 reader kept the full requested root and optimized the
+  support packet against a hand-weighted cost. The optional pilot also
+  missed the prespecified joint quality/resource criterion. Across 48
+  helper-enabled sessions only one, in the reader arm, used it. The note
+  on photo 8 asks whether this was applied at all. Counting calls was one
+  way to take that doubt literally.
+  \par\smallskip {\scriptsize Decision-tools study and optional-tool transfer pilot.}}
+\end{frame}
+
+% ContextResearch: experiments/dependency_memory/results/handoff_reuse_2026-11-18/REPORT.md
+% ContextResearch: experiments/dependency_memory/results/handoff_model_2026-11-18/REPORT.md
+\begin{frame}{Rerunning a command or reading its saved answer}
+  We tried saving only results that had taken at least two milliseconds to
+  compute. A fresh process could reuse an exact match or rerun the command.
+  All three policies answered the same 648 requests correctly.
+  \begin{center}
+    \begin{tabular}{@{}lrrr@{}}
+      \toprule
+      Policy & Time (s) & Reruns & Log bytes \\ \midrule
+      Always rerun & 55.811 & 648 & 0 \\
+      Plain indexed log & \alert{52.934} & 378 & 91,542 \\
+      Selective log & 54.715 & 540 & 72,180 \\ \bottomrule
+    \end{tabular}
+  \end{center}
+  The plain log was fastest on these three repositories. The selective rule
+  kept a smaller file and saved fewer reruns. In the
+  separate 72-decision model handoff, matching the command's exact key reproduced all 72
+  decisions to reuse an answer or rerun.
+  \note{The seconds include retention and the receiving process. Common
+  prior capture is separate. These were local measurements on more-itertools,
+  toolz and sortedcontainers. Plain logging was fastest in two of the three
+  and overall. In the model experiment every rerun was actually executed.
+  An exact lookup was a sobering baseline for my more elaborate proposal.
+  \par\smallskip {\scriptsize Held-out command timing and bounded GPT-5.6 Luna handoffs, Nov.\ 18.}}
+\end{frame}
+
+% ContextResearch: research/LATE_REFERENCE_TEST_SCOPE_2026-11-23.md
+\begin{frame}{How many bits guarantee the right answer about a test group?}
+  The sender sees a vector of 1,215 binary test verdicts. The receiver has
+  a reference vector and can ask whether any verdict changed in a chosen one
+  of ten public groups. Only the receiver knows the reference. The sender
+  writes one message, and the receiver has no access to the original run.
+  \begin{center}
+    \begin{tabular}{@{}lr@{}}
+      \toprule
+      Promise about possible changes & Exact worst-case message size \\ \midrule
+      At most one verdict flips & 4 bits \\
+      Any number flip within at most one group & 881 bits \\
+      Any groups may change & 1,215 bits \\ \bottomrule
+    \end{tabular}
+  \end{center}
+  Why four bits in the first row? Give each group a distinct nonzero
+  four-bit label. For each run, XOR the labels of its failing tests.
+  Comparing the two checksums by XOR reveals the one changed group, or
+  zero if all verdicts agree.
+  \note{In the first row a four-bit checksum can identify a changed group
+  among ten plus the no-change case. In the middle row the two largest
+  groups determine the bound for this dictionary. These are exact payload
+  sizes for a specified model. Obtaining the reference run, aligning test
+  IDs and choosing which group to protect have costs outside the theorem.
+  This was the link to information theory I had hoped to make.
+  \par\smallskip {\scriptsize TOMLKit test dictionary and zero-error derivation, Nov.\ 23.}}
+\end{frame}
+
+% ContextResearch: experiments/dependency_memory/results/review_editors_2026-11-24/REPORT.md
+\begin{frame}{Eight editors received each version of one code review}
+  A NetworkX maintainer explained which graph-conversion options to reject.
+  We changed the text a fresh editor could read. Each circle is one editor.
+  A filled circle means its patch rejected the specified options correctly.
+
+  \begin{center}
+    \begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+      \foreach \y/\labeltext/\passes in {
+        1.42/{Maintainer's final decision}/8,
+        .71/{Whole thread, including decision}/3,
+        0/{Thread with decision withheld}/0}{
+        \node[anchor=east] at (-.30,\y) {\labeltext};
+        \foreach \i in {1,...,8}{
+          \ifnum\i>\passes\relax
+            \draw[quiet,line width=.8pt] ({(\i-1)*.43},\y) circle (.12);
+          \else
+            \filldraw[ink] ({(\i-1)*.43},\y) circle (.12);
+          \fi
+        }
+        \node[anchor=west,text=ink] at (3.34,\y) {\passes/8};
+      }
+    \end{tikzpicture}
+  \end{center}
+  None of the 24 patches passed the full 39-case suite. It also required a
+  particular exception class and message.
+  \note{The correct behavior was to preserve ordinary graph conversion and
+  reject explicitly unsupported options. The human who selected the message
+  already knew where the decision was. This was one historical review,
+  repeated across eight editors per condition. We also asked what an editor
+  could do with a single concrete counterexample to its patch.
+  \par\smallskip {\scriptsize Historical NetworkX review, fresh editor study, Nov.\ 24.}}
+\end{frame}
+
+% ContextResearch: experiments/dependency_memory/results/retry_scale_2026-11-26/REPORT.md
+\begin{frame}{One patch fixed 48 inputs and broke 48 others}
+  Seven failing implementations each went to two fresh editors. Seeing the
+  input and its expected and actual outputs helped fix the selected example
+  in 6/7 cases, versus 1/7 with a failure notice alone.
+
+  \begin{center}
+    \begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+      \node at (1.10,1.88) {Passed after};
+      \node at (3.42,1.88) {Failed after};
+      \node[anchor=east] at (-.18,1.07) {Passed before};
+      \node[anchor=east] at (-.18,.13) {Failed before};
+      \foreach \x/\y/\count/\fillcolor in {
+          1.10/1.07/48/wash,3.42/1.07/48/accent!22,
+          1.10/.13/48/ink!18,3.42/.13/0/wash}{
+        \fill[\fillcolor] (\x-1.09,\y-.44) rectangle (\x+1.09,\y+.44);
+        \node[font=\large\bfseries,text=ink] at (\x,\y) {\count};
+      }
+      \node[anchor=west,text width=4.5cm,align=left,text=ink] at (5.04,.65)
+        {One Click edit, 144 inputs.\\[3pt]
+         Before and after, the total was 48 failures. Every failing input changed.};
+    \end{tikzpicture}
+  \end{center}
+  Across all seven implementations, the full test suite passed in 2/7 cases
+  with a concrete example and 0/7 with the notice alone.
+  \note{The seven starting points were selected failing implementations, not
+  seven randomly sampled repositories. On the Click examples the exposed
+  input improved and the complete requirement still failed. That gave me a
+  precise meaning for useful feedback. In the other project I was building,
+  a researcher could also point to a comparison that was missing.
+  \par\smallskip {\scriptsize Matched retry study, Nov.\ 26. Both full passes were on List Ops.}}
+\end{frame}
+
+% Notebook photos 7--9. ResearchChain developed in parallel with the November coding studies.
+% ResearchChain: docs/hypothesis-research.md
+\section{ResearchChain and expert judgment}
+
+\begin{frame}{Meanwhile I was building something I knew how to judge}
+  By November I was spending a lot of time on ResearchChain, a workbench
+  for financial research. The coding experiments were still running.
+
+  \medskip
+  When a coding tool saved a read, I often struggled to tell whether I had
+  solved an important problem. When I read a market report, I could usually
+  name the missing comparison, the claim the evidence didn't support, or
+  the question I would ask the analyst next.
+
+  \bigskip
+  What would let that judgment change the research \alert{while there was
+  still time to run another test}?
+  \note{I want to keep the contrast in my handwritten notes. I felt unsure
+  about my own research taste in coding-agent design. With financial research
+  I could recognize a fluent paragraph that fell short and explain why.
+  ResearchChain was already under development by November 14. It grew in
+  parallel with the coding work discussed on the previous slides.
+  \par\smallskip {\scriptsize Research Paths, photos 8--9. \rcnote.}}
+\end{frame}
+
+% ResearchChain: docs/hypothesis-research.md
+\begin{frame}{A pilot could verify the covariance calculation}
+  A November research run asked whether rising correlation could raise
+  portfolio risk and lead managers to sell. For equally weighted assets
+  with the same volatility \(\sigma\), the first step is an identity.
+
+  \begin{columns}[c,onlytextwidth]
+    \column{.47\textwidth}
+    \[
+      \operatorname{Var}\!\left(\tfrac{R_1+R_2}{2}\right)
+      =\tfrac{\sigma^2}{2}(1+\rho).
+    \]
+    \column{.51\textwidth}
+    \begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize]
+      \node[anchor=west,text=ink] at (-.14,2.29) {Variance in units of \(\sigma^2\)};
+      \draw[arrow] (0,0)--(4.55,0);
+      \draw[arrow] (0,0)--(0,2.18);
+      \draw[quiet,dashed] (0,1.83)--(3.9,1.83);
+      \draw[route] (0,0)--(3.9,1.83);
+      \foreach \x/\labeltext in {0/-1,1.95/0,3.9/1}{
+        \draw[quiet] (\x,0)--(\x,-.075);
+        \node[below] at (\x,-.08) {\(\labeltext\)};
+      }
+      \node[left] at (0,1.83) {\(1\)};
+      \node[below] at (1.95,-.43) {Correlation \(\rho\)};
+    \end{tikzpicture}
+  \end{columns}
+  \medskip
+  The pilot checked the identity with synthetic numbers. To establish that
+  managers sold, it would also need evidence on positions, constraints or
+  flows. The report left that question open.
+  \note{The identity illustrates the mechanism. The owner's EquityCats article
+  was withheld from generation and compared afterward as a development
+  reference. The three recorded outputs passed source, quotation and identity
+  checks. The run paused for owner review. This was one unblinded development
+  comparison, and the mechanism alone cannot establish what investors did.
+  That distinction is something I would care about in my own writing.
+  \par\smallskip {\scriptsize \refnameweb{https://github.com/andersj05/ResearchChain/blob/5289fdc0f9fefdcfede1568c7f87a03b3febb38d/docs/hypothesis-research.md}{ResearchChain development validation}, Nov.\ 14.}}
+\end{frame}
+
+% Notion: ResearchChain thinking notebook, sections 01--03.
+% ResearchChain: docs/research-sessions.md
+\begin{frame}{My five-agent sketch had no test for insight}
+  \begin{center}
+  \begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+    \node[stage] (p) at (0,0) {Prompt};
+    \node[stage] (l) at (1.9,0) {Lead};
+    \foreach \y in {-0.86,-0.43,0,0.43,0.86}{
+       \draw[tissue] (2.45,0)--(3.65,\y)--(5.0,0);
+       \fill[ink] (3.65,\y) circle (2.1pt);
+    }
+    \node[above,text=quiet] at (3.65,.88) {five assignments};
+    \node[stage] (h) at (5.9,0) {Handoffs};
+    \node[stage] (w) at (8.0,0) {Writer};
+    \node[stage] (r) at (10.1,0) {Report};
+    \draw[arrow] (p)--(l); \draw[arrow] (h)--(w); \draw[arrow] (w)--(r);
+    \draw[arrow] (h.south) -- ++(0,-1.05) -| (l.south);
+  \end{tikzpicture}
+  \end{center}
+  The process was orderly and reproducible. My complaint on the page was
+  that the reports could converge on a plausible, generic explanation.
+  The diagram had nowhere to record why one rival explanation
+  \emph{deserved} the next assignment.
+  \note{I considered adding a model judge for actionability and insight,
+  asking for lower-probability scenarios, or making the workflow more rigid.
+  Those were ideas in the notebook. A judge would still need examples of
+  what I mean by insight. The five-worker figure is the early notebook
+  sketch, not a claim about the production workbench's worker count.
+  \par\smallskip {\scriptsize \rcnote, pp.\ 1--3. The two dated sheets read Nov.\ 21.}}
+\end{frame}
+
+% Notion: ResearchChain thinking notebook, sections 04--09.
+\begin{frame}{Where a financial research question actually started for me}
+  I first tried to work backward from the ``Bottom Line'' I write at the end
+  of a report. That skipped the activity that had given me the idea.
+
+  \begin{center}
+    \begin{tabular}{@{}lL{.70\linewidth}@{}}
+      \toprule
+      What I had seen & What it contributed \\ \midrule
+      An event & A new release or decision suggested a mechanism. \\
+      Data over time & Prices, volatility or positioning made that mechanism puzzling. \\
+      Other opinions & A conversation exposed a rival reading of the same evidence. \\ \bottomrule
+    \end{tabular}
+  \end{center}
+  The brief already contained a choice about whose opinion mattered,
+  which window to compare, and what observation might change my mind.
+  \note{On page 5 I wrote that I had accidentally started in the middle.
+  Page 7 adds expert judgment before the research idea. Page 8 asks what
+  happens if we simply put everything into a context window. Page 9 draws
+  intuition feeding both the goal and the research loop. Its curves have
+  no axes. I read it as a process sketch, not a probabilistic model.
+  \par\smallskip {\scriptsize \rcnote, pp.\ 4--9.}}
+\end{frame}
+
+% ResearchChain: docs/research-sessions.md
+% ResearchChain: docs/screenshots/methodology.png
+\begin{frame}{Where the expert enters the workflow}
+  \centering
+  \IfFileExists{researchchain-methodology.png}{%
+    \includegraphics[width=.99\linewidth,height=.66\textheight,keepaspectratio]{researchchain-methodology.png}%
+  }{%
+    \begin{minipage}{.9\linewidth}
+      \begin{enumerate}
+        \item The lead reads the pinned sources and proposes a working sentence.
+              The expert can revise, commission or park it.
+        \item Researchers test competing explanations. A lead brings findings to
+              an expert check-in and can issue a different follow-up assignment.
+        \item The expert weighs the evidence before the editor drafts the report.
+      \end{enumerate}
+    \end{minipage}%
+  }
+
+  \medskip
+  \begin{minipage}{.92\linewidth}
+  The expert can change the working sentence, redirect a test after findings
+  arrive, and qualify the claim before the editor writes.
+  \end{minipage}
+  \note{You pin dated charts, releases or conversations. A lead returns a first
+  reading, a rival explanation and a possible check. You can park the idea,
+  commission it or change it. At a check-in the lead receives the expert's
+  answer before continuing. Later researchers and the editor can see which
+  judgment shaped the work. The figure is taken from the November 28
+  ResearchChain repository snapshot.
+  \par\smallskip {\scriptsize \rcmethod. The repository's workbench illustration uses synthetic material.}}
+\end{frame}
+
+% ResearchChain: apps/web/src/components/research-methodology.tsx
+% ResearchChain: README.md
+\begin{frame}{What could explain an index rally when the median stock is flat?}
+  In our synthetic example, the index rises and the median stock barely
+  moves. A few large winners could explain the gap. So could sector
+  composition.
+
+  \medskip
+  For a fixed-weight single period, let \(r_i\) be each stock's return and \(w_i\)
+  its starting index weight. The gap between the two weighted averages is
+  \[
+      R_{\mathrm{cap}}-R_{\mathrm{equal}}
+          =\sum_{i=1}^{n}\left(w_i-\tfrac1n\right)r_i .
+  \]
+  A positive gap alone leaves both stories alive. The expert asks whether
+  the gap persists \alert{within sectors}. The lead sends researchers to
+  compare peers over the same week.
+  \note{The median statistic first suggests concentration. The displayed
+  equation compares two different averages and does not equate the median
+  to an equally weighted return. Differences can come from weights across
+  sectors or the distribution of returns within sectors. This is the
+  workbench's synthetic study. No market finding is being claimed.
+  \par\smallskip {\scriptsize \rcmethod, market-breadth example. The equation illustrates the comparison.}}
+\end{frame}
+
+% ResearchChain: apps/web/src/components/research-methodology.tsx
+\begin{frame}{One expert comment changed the comparison the team would run}
+  In the synthetic refinancing example, the initial plan grouped firms by
+  their next debt maturity. The expert pointed out that a firm may have
+  already raised the money to repay it.
+
+  \begin{center}
+    \begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+      \node[stage,text width=2.75cm] (m) at (0,0) {Same near-term\\debt maturity};
+      \node[stage,text width=3.00cm] (funded) at (4.25,.77) {Already pre-funded};
+      \node[arrival,text width=3.00cm] (exposed) at (4.25,-.77) {Still has to refinance};
+      \node[anchor=west,text width=3.65cm,align=left] at (6.69,0)
+        {Compare the two groups in the same sector and time window.};
+      \draw[arrow] (m.east) -- ++(.45,0) |- (funded.west);
+      \draw[arrow] (m.east) -- ++(.45,0) |- (exposed.west);
+      \draw[tissue] (6.27,.77)--(6.47,.77)--(6.47,-.77)--(6.27,-.77);
+    \end{tikzpicture}
+  \end{center}
+  The revised question was when each firm's funding cost would reset. That
+  change is visible in the next assignment the researcher receives.
+  \note{This is a documented demonstration in the workbench. It supplies a
+  concrete meaning for the phrase ``expert feedback into agents'' on photo 9.
+  The feedback changes how the team constructs the exposure variable.
+  The example establishes what the interface can express. Measuring whether
+  such interventions improve real reports remains empirical work.
+  \par\smallskip {\scriptsize \rcmethod, refinancing-exposure example.}}
+\end{frame}
+
+% ResearchChain: docs/evaluations.md
+% ResearchChain: docs/evaluation-study.md
+\begin{frame}{A proposed test of when to ask the expert}
+  Freeze the same initial findings and one expert response for both teams.
+  Match model settings and research budgets. Vary when the teams get the
+  response.
+
+  \begin{center}
+    \begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+      \node[anchor=east] at (-.12,.63) {Early feedback};
+      \node[anchor=east] at (-.12,-.63) {Late feedback};
+      \node[arrival,minimum width=2.76cm] (ae) at (1.47,.63) {Expert response};
+      \node[stage,minimum width=2.76cm] (at) at (4.92,.63) {Choose next test};
+      \node[stage,minimum width=2.76cm] (be) at (1.47,-.63) {Choose next test};
+      \node[arrival,minimum width=2.76cm] (bt) at (4.92,-.63) {Expert response};
+      \node[stage,minimum width=2.22cm] (ar) at (8.12,.63) {Edit report};
+      \node[stage,minimum width=2.22cm] (br) at (8.12,-.63) {Edit report};
+      \draw[arrow] (ae)--(at); \draw[arrow] (at)--(ar);
+      \draw[arrow] (be)--(bt); \draw[arrow] (bt)--(br);
+    \end{tikzpicture}
+  \end{center}
+  A blind reviewer would judge whether the next test distinguishes the rival
+  explanations and whether the report supports its claims. We would also
+  record expert and editing time. This comparison is still open.
+  \note{The repository distinguishes a same-evidence writing comparison from
+  a full-research evaluation that permits new evidence. The timed experiment
+  described here needs the latter. Match initial source versions and equal
+  resource limits. Preserve commissioned, parked and failed attempts.
+  A different follow-up test may legitimately produce different later
+  evidence. A pilot against my own article cannot validate an independent
+  quality gain.
+  The workbench can freeze source packets, withhold reference writing from generation, randomize a blind display, and record a reviewer's reasons and exact edits.
+  \par\smallskip {\scriptsize \refnameweb{https://github.com/andersj05/ResearchChain/issues/7}{Evaluation work and outstanding empirical questions}. The timing contrast is proposed here.}}
+\end{frame}
+
+% Notebook photos 2, 7 and 9. Proposed decision-theoretic framing.
+\begin{frame}{The question I would bring back to this room}
+  In the coin game we specified the future query, its distribution and the
+  loss. In code repair we had to decide which behaviors to protect. In
+  research, an expert can change the question while the work is under way.
+
+  \bigskip
+  \begin{center}
+    \begin{minipage}{.88\linewidth}\Large\color{ink}
+    When is it worth spending one question on an expert \emph{before}
+    the agent chooses its next experiment?
+    \end{minipage}
+  \end{center}
+  \bigskip
+  I would start with a pair of rival explanations, one consequential
+  check-in, and a record of the test the agent chose on either side of it.
+  \note{This is where the two projects meet for me. For four coins I can
+  enumerate every future. In a research conversation I can at least name
+  two explanations I care about and recognize an experiment that separates
+  them. I would like to hear which assumptions would make the value of that
+  intervention identifiable, and what evidence would persuade this room
+  that it helped. This is the end of the spoken talk.}
+\end{frame}
+
+\appendix
+\section{Appendix}
+
+% ContextResearch: research/EXACT_CHAIN_OPTIMUM_2026-09-19.md
+\begin{frame}{Why no two-bit encoder can beat 54 errors}
+  A two-bit encoder partitions the 16 sources into at most four cells.
+  Refining to four preserves every policy with fewer cells. For a fixed
+  omission \(o\), sending one bit corresponds to choosing a union \(U\) of
+  cells. Only eight cuts remain up to exchanging the two labels.
+
+  \medskip
+  For coordinate \(j\), write
+  \(v_j(U)=\#\{x\in U:x_j=1\}-\#\{x\in U:x_j=0\}\).
+  Each coordinate has eight zeros and eight ones in the full universe, so
+  majority decoding incurs \(8-|v_j(U)|\) errors on that coordinate.
+  \[
+    \min_P\left[96-\sum_o\max_{U\text{ union of cells of }P}
+                     \sum_{j\ne o}|v_j(U)|\right]=54 .
+  \]
+  The search visits all \(S(16,4)=171{,}798{,}901\) unlabeled partitions.
+  \note{A deterministic parent is shared across the four omissions. Once the
+  parent is fixed, each omission can choose its own cut because the
+  omission is public to updater and decoder. Randomization independent of
+  the source cannot beat the best fixed choice. The maximum total gain is
+  42, so 96 minus 42 gives 54 errors over 192 equiprobable triples of
+  source, omission and query.
+  \par\smallskip {\scriptsize Exact chain optimum and independently graded attaining witness, Sept.\ 19.}}
+\end{frame}
+
+% ContextResearch: research/LIVE_DEPENDENCY_RESEARCH_PROPOSAL_2026-09-16.md
+% ContextResearch: research/CODEBASE_POLICY_FINDINGS_2026-11-06.md
+\begin{frame}{Two deterministic checks we could solve without a model}
+  \term{A retention baseline.} In a grid of 810 constructed record-policy
+  configurations, the rule that retained live dependencies answered all
+  queries in each of 270 applicable cases with sufficient slots. Keeping
+  the most recent values missed a query in every corresponding case.
+
+  \medskip
+  \term{An inspection baseline.} On three authored code families with a
+  declared query menu, an optimal inspection policy saved 21.49\%,
+  19.65\%, and 0\% in the specified reading-cost measure versus the default
+  reader. Both methods repaired all 72 versions.
+
+  \medskip
+  These checks made the comparison and its costs explicit. The configurations
+  are deterministic. Live tool adoption had to be measured separately.
+  \note{In the retention construction a competent structured dictionary is
+  already a strong baseline. In the inspection study the available queries,
+  source families and call overhead are part of the model. The cost reductions
+  are neither measured token savings nor 72 independent developer outcomes.
+  \par\smallskip {\scriptsize Live-dependency diagnostics, Sept.\ 16. Optimal-inspection study, Nov.\ 6.}}
+\end{frame}
+
+\begin{frame}{A mathematical version of the final question}
+  Let \(\theta\in\{\theta_1,\theta_2\}\) index two rival explanations. Fix a
+  menu of tests \(a\), evidence \(H\), and a loss \(L(a,\theta)\) for spending the next test on
+  an uninformative comparison. An expert can send a signal \(E\) at cost \(c\),
+  measured in the same loss units.
+  \[
+  \begin{aligned}
+   R(H) &= \min_a\ \mathbb E[L(a,\theta)\mid H],\\
+   V(E\mid H) &= R(H)-
+       \mathbb E\!\left[\min_a\mathbb E[L(a,\theta)\mid H,E]\ \middle|\ H\right].
+  \end{aligned}
+  \]
+  With a fixed goal and calibrated beliefs, ask when \(V(E\mid H)>c\).
+  In the refinancing example, the eligible firm groups themselves changed.
+  To apply the formula one must specify the rival tests and whose loss counts.
+  \note{There is no fitted distribution or empirical estimate of this quantity
+  in ResearchChain. The minimum sits inside the expectation after the signal
+  because the choice of test can respond to it. The receiver can always ignore
+  the signal under a fixed goal, so its gross value is nonnegative. When the
+  expert helps define the loss or expands the action set, say so and model
+  that extra role explicitly.
+  \par\smallskip {\scriptsize Classical value-of-information formulation, offered as a discussion model.}}
+\end{frame}
+
+\begin{frame}{Papers behind the discussion}
+  \small
+  \begin{itemize}
+    \setlength{\itemsep}{.32em}
+    \item Yao et al., \refnameweb{https://arxiv.org/abs/2210.03629}{ReAct}.
+          Reasoning and acting inside an observation loop.
+    \item Yang et al., \refnameweb{https://arxiv.org/abs/2405.15793}{SWE-agent}.
+          The interface a repository agent uses to act.
+    \item Zhou, \refnameweb{https://arxiv.org/abs/2608.08466}{Hierarchical Self-Improvement}.
+          Harness revision with a frozen model and environmental scores.
+    \item DeepSeek-AI, \refnameweb{https://github.com/deepseek-ai/DeepSeek-R1}{DeepSeek-R1}
+          and \refnameweb{https://arxiv.org/abs/2504.21801}{DeepSeek-Prover-V2}.
+          Model training and verifiable mathematical subproblems.
+    \item \refnameweb{https://arxiv.org/abs/2508.21433}{The Complexity Trap}
+          and \refnameweb{https://arxiv.org/abs/2510.00615}{ACON}.
+          Masking as a baseline and optimizing compression instructions.
+    \item Equitz and Cover,
+          \refnameweb{https://isl.stanford.edu/~cover/papers/paper94.pdf}{Successive Refinement of Information}.
+          A classical reference on compatibility across rate constraints.
+  \end{itemize}
+  \note{Successive refinement asks about compatible descriptions as more
+  information is transmitted. Our game shrinks the message after public
+  side information arrives. The connection motivates the question. The
+  established literature has priority for the general principles of
+  rate--distortion and successive refinement.}
+\end{frame}
+
+\begin{frame}{What each result lets us conclude}
+  \begin{tabular}{@{}L{.25\linewidth}L{.65\linewidth}@{}}
+    \toprule
+    Result & Scope of the claim \\ \midrule
+    Four fair coins & The minimum error is exactly \(9/32\) for the specified two-bit-then-one-bit game. \\[6pt]
+    Failed requests & An offline replay shows what the common status label erased in four recorded jobs. \\[6pt]
+    Math retries & Removing the failed attempt recovered one subset count. The 55 paired retries left the broader effect open. \\[6pt]
+    ResearchChain & The worked refinancing example changes the next assignment. The value of earlier expert feedback still needs a paired experiment. \\ \bottomrule
+  \end{tabular}
+  \note{The local ContextResearch checkout for this talk had base revision
+  \texttt{c72bd77f}, plus the locally held November 16 optional-tool findings.
+  Slide comments name the evidence files. The Notion notebook is the separate
+  nine-page financial research notebook. The transcript supplied with this
+  talk covers the nine Research Paths photographs.
+  The early projects were \refnameweb{https://github.com/andersj05/HarnessResearch}{HarnessResearch}, \refnameweb{https://github.com/andersj05/AutoHarness}{AutoHarness}, \refnameweb{https://github.com/andersj05/RecursiveResearch}{RecursiveResearch} and \refnameweb{https://github.com/andersj05/CortexHarness}{CortexHarness}. The financial work is documented in the \rcnote, the \refnameweb{https://github.com/andersj05/ResearchChain/tree/5289fdc0f9fefdcfede1568c7f87a03b3febb38d}{November 28 repository snapshot}, and its \refnameweb{https://github.com/andersj05/ResearchChain/issues/7}{evaluation record}.}
+\end{frame}
+\end{document}
