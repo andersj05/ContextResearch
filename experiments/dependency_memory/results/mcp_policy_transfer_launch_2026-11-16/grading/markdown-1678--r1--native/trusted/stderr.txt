@@ -1,0 +1,44 @@
+................................................................................................................................s................................................................................ssssssssssssssssssssssssssssssssssssssssssssss.............................................................................ss..................................................................................................................................................................................................................F...................ss.................................................................sssssssssssssssssssssssssssssssssssssssss............................sssssssssssssssssss...F................................................................................................................................................................................................................................................................................................................................................................................................................................................................................
+======================================================================
+FAIL: test_indented_reference_definitions_short_tab_length (test_syntax.blocks.test_reference_links.TestReferenceLinks.test_indented_reference_definitions_short_tab_length)
+A definition indented by `tab_length` spaces directly after another
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\jense\AppData\Local\ContextResearch\pilot-20261116\grading\markdown-1678--r1--native\trusted\tests\test_syntax\blocks\test_reference_links.py", line 147, in test_indented_reference_definitions_short_tab_length
+    self.assertMarkdownRenders(
+  File "C:\Users\jense\AppData\Local\ContextResearch\pilot-20261116\grading\markdown-1678--r1--native\trusted\markdown\test_tools.py", line 77, in assertMarkdownRenders
+    self.assertMultiLineEqual(output, expected)
+AssertionError: '<pre><code>[b]: http://example.com/b\n</code></pre>' != ''
+- <pre><code>[b]: http://example.com/b
+- </code></pre>
+
+
+======================================================================
+FAIL: test_consecutive_footnotes_before_setext_underline (test_syntax.extensions.test_footnotes.TestFootnotes.test_consecutive_footnotes_before_setext_underline)
+A setext underline after consecutive footnotes is a lazily indented line
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\jense\AppData\Local\ContextResearch\pilot-20261116\grading\markdown-1678--r1--native\trusted\tests\test_syntax\extensions\test_footnotes.py", line 372, in test_consecutive_footnotes_before_setext_underline
+    self.assertMarkdownRenders(
+  File "C:\Users\jense\AppData\Local\ContextResearch\pilot-20261116\grading\markdown-1678--r1--native\trusted\markdown\test_tools.py", line 77, in assertMarkdownRenders
+    self.assertMultiLineEqual(output, expected)
+AssertionError: '<h1>[^2]: Footnote 2</h1>\n<div class="foo[179 chars]div>' != '<div class="footnote">\n<hr />\n<ol>\n<li [304 chars]div>'
+- <h1>[^2]: Footnote 2</h1>
+  <div class="footnote">
+  <hr />
+  <ol>
+  <li id="fn:1">
+  <p>Footnote 1&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+  </li>
++ <li id="fn:2">
++ <h1>Footnote 2</h1>
++ <p><a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
++ </li>
+  </ol>
+  </div>
+
+
+----------------------------------------------------------------------
+Ran 1187 tests in 145.904s
+
+FAILED (failures=2, skipped=111)

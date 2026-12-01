@@ -1,0 +1,96 @@
+........................................................................ [ 19%]
+..........................................F............................. [ 39%]
+........................................................................ [ 59%]
+........................................................................ [ 79%]
+................................................................ [ 97%]
+..........                                                               [100%]
+================================== FAILURES ===================================
+____________________ UnboundMethodTest.test_autospec_call _____________________
+
+self = <tests.test_cachedmethod.UnboundMethodTest testMethod=test_autospec_call>
+
+    def test_autospec_call(self):
+        import unittest.mock
+    
+        mock = unittest.mock.create_autospec(Cached, instance=True)
+        mock.get.return_value = 42
+>       self.assertEqual(mock.get(1), 42)
+                         ^^^^^^^^^^^
+
+tests\test_cachedmethod.py:811: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Python312\Lib\unittest\mock.py:1132: in __call__
+    self._mock_check_sig(*args, **kwargs)
+C:\Python312\Lib\unittest\mock.py:131: in checksig
+    sig.bind(*args, **kwargs)
+C:\Python312\Lib\inspect.py:3267: in bind
+    return self._bind(args, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <Signature (self, value)>, args = (1,), kwargs = {}, partial = False
+
+    def _bind(self, args, kwargs, *, partial=False):
+        """Private method. Don't use directly."""
+    
+        arguments = {}
+    
+        parameters = iter(self.parameters.values())
+        parameters_ex = ()
+        arg_vals = iter(args)
+    
+        pos_only_param_in_kwargs = []
+    
+        while True:
+            # Let's iterate through the positional arguments and corresponding
+            # parameters
+            try:
+                arg_val = next(arg_vals)
+            except StopIteration:
+                # No more positional arguments
+                try:
+                    param = next(parameters)
+                except StopIteration:
+                    # No more parameters. That's it. Just need to check that
+                    # we have no `kwargs` after this while loop
+                    break
+                else:
+                    if param.kind == _VAR_POSITIONAL:
+                        # That's OK, just empty *args.  Let's start parsing
+                        # kwargs
+                        break
+                    elif param.name in kwargs:
+                        if param.kind == _POSITIONAL_ONLY:
+                            # Raise a TypeError once we are sure there is no
+                            # **kwargs param later.
+                            pos_only_param_in_kwargs.append(param)
+                            continue
+                        parameters_ex = (param,)
+                        break
+                    elif (param.kind == _VAR_KEYWORD or
+                                                param.default is not _empty):
+                        # That's fine too - we have a default value for this
+                        # parameter.  So, lets start parsing `kwargs`, starting
+                        # with the current parameter
+                        parameters_ex = (param,)
+                        break
+                    else:
+                        # No default, not VAR_KEYWORD, not VAR_POSITIONAL,
+                        # not in `kwargs`
+                        if partial:
+                            parameters_ex = (param,)
+                            break
+                        else:
+                            if param.kind == _KEYWORD_ONLY:
+                                argtype = ' keyword-only'
+                            else:
+                                argtype = ''
+                            msg = 'missing a required{argtype} argument: {arg!r}'
+                            msg = msg.format(arg=param.name, argtype=argtype)
+>                           raise TypeError(msg) from None
+E                           TypeError: missing a required argument: 'value'
+
+C:\Python312\Lib\inspect.py:3180: TypeError
+=========================== short test summary info ===========================
+FAILED tests/test_cachedmethod.py::UnboundMethodTest::test_autospec_call - Ty...
+1 failed, 361 passed, 8 subtests passed in 1.44s

@@ -16,17 +16,26 @@ Use [current status](../docs/STATUS.md) for direction and the
 the detailed derivations, findings and interpretations those summaries cite.
 Read by topic rather than loading every dated note.
 
-The [ordinary-tool transfer study](NATIVE_TOOL_TRANSFER_FINDINGS_2026-11-08.md)
-closed with no recorded helper use and incomplete cost accounting. The active
-follow-up is qualified MCP delivery, a frozen authored smoke awaiting explicit
-egress approval, and the [next comparison plan](MCP_TOOL_COMPARISON_PLAN_2026-11-08.md).
+The [November 14 model 0.4](CODEBASE_MODEL_DRAFT_0_4_2026-11-14.md) focuses on the exact
+cost of incomplete evidence probing with reliable recovery. Its
+[finite package](../experiments/dependency_memory/codebase_recovery_model/README.md)
+and [source review](../sources/CODEBASE_RECOVERY_SOURCES_2026-11-14.md) distinguish
+classical methods, authored checks and unmeasured practical assumptions. The
+[0.3 snapshot](CODEBASE_MODEL_DRAFT_0_3_2026-11-14.md), contracts and walkthroughs
+retain the general relational framework and original C82 scope. The
+[ordinary-tool transfer study](NATIVE_TOOL_TRANSFER_FINDINGS_2026-11-08.md)
+closed with no recorded helper use and incomplete cost accounting. The separate
+[completed 64-run MCP pilot](MCP_POLICY_TRANSFER_FINDINGS_2026-11-16.md) now has
+complete accounting: bundle 14/16 versus native/reader 12/16, but the joint
+primary and selector-use gates fail. No bundle identity calls the helper.
 The separate [offline objective diagnostic](../experiments/dependency_memory/results/quality_objective_diagnostic_2026-11-08/README.md)
 measures changed source choices on old requests, not new repair outcomes.
 
 | Topic | Entry points |
 |---|---|
 | Question and intuition | [Plain-language guide](PLAIN_LANGUAGE_GUIDE_2026-09-19.md), [formal proposal](LIVE_DEPENDENCY_RESEARCH_PROPOSAL_2026-09-16.md) |
-| Codebase tool policies | [Complete-root source-bundle findings](DECISION_TOOLS_FINDINGS_2026-11-07.md), [fine views and repair-evidence findings](CONTEXT_CONTROLLER_V2_FINDINGS_2026-11-06.md), [earlier native controller findings](CONTEXT_CONTROLLER_FINDINGS_2026-11-06.md), [decision and information theory design](DECISION_THEORY_FOR_CODEBASE_TOOLS_2026-11-06.md), [exact finite comparison](CODEBASE_POLICY_FINDINGS_2026-11-06.md), [model and optimality scope](../experiments/dependency_memory/codebase_policy/MODEL.md) |
+| Mathematical model of codebase tools | [Exact recovery model 0.4](CODEBASE_MODEL_DRAFT_0_4_2026-11-14.md), [relational draft 0.3](CODEBASE_MODEL_DRAFT_0_3_2026-11-14.md), [tool contracts](CODEBASE_MODEL_TOOL_CONTRACTS.md), [source walkthroughs](CODEBASE_MODEL_WALKTHROUGHS.md), [assumption review](CODEBASE_MODEL_REVIEW_2026-11-14.md), [foundation v0.1](CODEBASE_EVIDENCE_MODEL_2026-11-13.md), [bounded literature and CodeGraph review](../sources/CODEBASE_MODEL_SOURCES_2026-11-13.md), [relational sources](../sources/CODEBASE_RELATIONAL_MODEL_SOURCES_2026-11-14.md) |
+| Codebase tool policies | [Completed optional-MCP pilot](MCP_POLICY_TRANSFER_FINDINGS_2026-11-16.md), [Complete-root source-bundle findings](DECISION_TOOLS_FINDINGS_2026-11-07.md), [fine views and repair-evidence findings](CONTEXT_CONTROLLER_V2_FINDINGS_2026-11-06.md), [earlier native controller findings](CONTEXT_CONTROLLER_FINDINGS_2026-11-06.md), [decision and information theory design](DECISION_THEORY_FOR_CODEBASE_TOOLS_2026-11-06.md), [exact finite comparison](CODEBASE_POLICY_FINDINGS_2026-11-06.md), [model and optimality scope](../experiments/dependency_memory/codebase_policy/MODEL.md) |
 | Rollback experiments | [Information loss and what the experiments measure](ROLLBACK_INFORMATION_BOUNDARY_2026-10-13.md), [completed staged-development allocation and verified replay](ROLLBACK_STAGED_CONTINUATION_2026-10-09.md), [immutable first phase](ROLLBACK_STAGED_DEVELOPMENT_2026-10-08.md), [completed mathematical follow-up](ROLLBACK_MATH_FOLLOWUP_2026-10-08.md), [continuation protocol](../experiments/dependency_memory/rollback_development_v5_continuation/PROTOCOL.md), [October 7 prior-art review](ROLLBACK_PILOT_DESIGN_2026-10-07.md), [original pilot and suite](../experiments/dependency_memory/rollback_pilot/README.md) |
 | Mathematical results and certificates | [All mathematical summaries](../experiments/summaries/mathematical-checks.md), [proof audit](PROOF_AUDIT_2026-09-18.md), [full rate curve](UNRESTRICTED_RATE_CURVE_2026-10-02.md) |
 | Finite code improvements | [Latest priced construction](EXACT_PRICED_GROUP_CODE_2026-10-02.md), [loss-weighted control](LOSS_WEIGHTED_OVERFLOW_2026-10-02.md), [formal convergence and finite limits](DETERMINISTIC_NEAR_LIMIT_CODE_2026-10-02.md) |

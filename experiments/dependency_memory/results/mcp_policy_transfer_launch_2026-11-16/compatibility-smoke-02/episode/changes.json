@@ -1,0 +1,7 @@
+[
+  {
+    "path": "decoder.py",
+    "before": "from normalization import normalize_token\n\ndef decode_switch(value):\n    \"\"\"Return a boolean for on/off, accepting whitespace and case variants.\"\"\"\n    if not isinstance(value, str):\n        raise TypeError(\"token must be a string\")\n    if value == \"on\":\n        return True\n    if value == \"off\":\n        return False\n    raise ValueError(\"unknown switch token\")\n",
+    "after": "from normalization import normalize_token\n\ndef decode_switch(value):\n    \"\"\"Return a boolean for on/off, accepting whitespace and case variants.\"\"\"\n    token = normalize_token(value)\n    if token == \"on\":\n        return True\n    if token == \"off\":\n        return False\n    raise ValueError(\"unknown switch token\")\n"
+  }
+]

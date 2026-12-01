@@ -12,7 +12,7 @@ this catalog; see [scope and maintenance](README.md).
 
 ## Model studies
 
-[Read all 60 summaries](summaries/model-studies.md).
+[Read all 62 summaries](summaries/model-studies.md).
 
 | Study | Evidence date | Status |
 |---|---|---|
@@ -26,6 +26,8 @@ this catalog; see [scope and maintenance](README.md).
 | [Tracing a failing example on fresh repair issues](summaries/model-studies.md#trace-repair) | 2026-11-24 | closed-with-gaps |
 | [When a failing test would undo a correct repair](summaries/model-studies.md#repair-check-pilot) | 2026-11-23 | completed |
 | [Model decisions after two bounded coding handoffs](summaries/model-studies.md#handoff-model) | 2026-11-18 | completed |
+| [One authored required-use native MCP repair smoke](summaries/model-studies.md#navigation-mcp-smoke) | 2026-11-16 | checkpoint |
+| [Fresh optional source policies through native MCP](summaries/model-studies.md#mcp-policy-transfer) | 2026-11-16 | completed |
 | [Optional source tools against an ordinary native tool baseline](summaries/model-studies.md#native-tool-transfer) | 2026-11-08 | closed-with-gaps |
 | [Fresh comparison of complete roots with selected support](summaries/model-studies.md#decision-tools-fresh) | 2026-11-07 | completed |
 | [Fine source views and repair-evidence controller on fresh tasks](summaries/model-studies.md#context-controller-v2-fresh) | 2026-11-06 | closed-with-gaps |
@@ -151,12 +153,10 @@ this catalog; see [scope and maintenance](README.md).
 
 ## Prepared studies and unperformed evaluations
 
-[Read all 6 summaries](summaries/planned-studies.md).
+[Read all 4 summaries](summaries/planned-studies.md).
 
 | Study | Evidence date | Status |
 |---|---|---|
-| [One authored required-use native MCP repair smoke](summaries/planned-studies.md#navigation-mcp-smoke) | 2026-11-08 | prepared |
-| [Fresh optional source policies through native MCP](summaries/planned-studies.md#mcp-policy-transfer) | 2026-11-08 | prepared |
 | [Luna rollback experiment design and review](summaries/planned-studies.md#rollback-pilot) | 2026-10-08 | prepared |
 | [Prospective workflow method v1](summaries/planned-studies.md#prospective-method) | 2026-10-01 | prepared |
 | [Observed-workflow evaluation packet](summaries/planned-studies.md#workflow-evaluation-plan) | 2026-09-29 | prepared |

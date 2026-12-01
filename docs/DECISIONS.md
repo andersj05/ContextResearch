@@ -2882,6 +2882,206 @@ all frozen allocations and source policies unchanged. A future evaluator must
 disable inherited development servers unless its access contract includes them.
 Connection checks and the catalog do not establish model adoption or efficacy.
 
+## November 13, 2026 — Build an iterative mathematical foundation for codebase tools
+
+The user requested sustained formalization of codebase representations and tool
+behavior. Begin with [foundation v0.1](../research/CODEBASE_EVIDENCE_MODEL_2026-11-13.md),
+separating semantic worlds and acceptable decisions from extracted graphs,
+available observations, agent memory and costs. Preserve multiple valid repairs
+and every information channel. Treat discovery of sufficient evidence as a cost,
+not as a free oracle supplied to a retrieval policy.
+
+Use elementary restricted propositions to establish the language and its limits:
+common acceptable actions, certificate/discovery gaps, adaptive routing, ideal
+simulation and a stipulated restart-walk task law. Register C81 as a draft with
+written proofs, without novelty, independent certification or empirical gains.
+The CodeGraph mapping is pinned to commit
+`f72c9d2efb14454ff4f9fd7b8460abd82f19a287`; source scopes and prior work remain
+explicit in the [review](../sources/CODEBASE_MODEL_SOURCES_2026-11-13.md).
+
+Next review the proofs and finite examples, then introduce imperfect graphs and
+batched access before mapping assumptions to real tasks. No new agent experiment,
+provider call, tool installation or restart of a closed allocation follows from
+this mathematical development. Existing source policies, tool catalog readiness,
+frozen evidence and empirical conclusions retain their current scope.
+
+## November 14, 2026 — Specify graph meaning before extending speedup claims
+
+The user redirects the next mathematical iteration toward the codebase graph
+itself and visual examples. Add a
+[graph specification companion](../research/CODEBASE_GRAPH_CONTRACT_2026-11-14.md)
+with separate declaration, occurrence and storage identities; typed assertions
+with provenance and scope; and distinct source, candidate and execution views.
+Keep callable/file projections and witness compatibility explicit. Use authored
+dispatch, shared-map and coarsening examples to make the choices inspectable.
+
+These are proposed definitions and explanatory objects, not extracted CodeGraph
+results or a new efficacy finding. Retain C81 and the v0.1 proofs without upgrading
+their verification status. The next milestone is a declared conformance fixture
+before extractor implementation or further speedup arguments. Add bounded CPG
+and CodeQL source notes; preserve the earlier pinned CodeGraph source mapping.
+No experiment launch, provider call, catalog treatment or agent-tool interface
+change follows from this documentation iteration.
+
+## November 14, 2026 — Connect the graph to agent investigation
+
+The user clarifies that relationships should help agents understand and navigate
+codebases and requests an audit of the current direction. The
+[navigation-model audit](../research/CODEBASE_NAVIGATION_MODEL_AUDIT_2026-11-14.md)
+keeps v0.2's semantic distinctions while making agent questions, relation queries
+and source evidence the organizing workflow. Coarse or candidate links can guide
+inspection without certifying execution. Exact structural links may be irrelevant
+to a particular task, as the worked Jinja source comparison illustrates.
+
+Broaden the proposed relationship inventory to include types/implementations,
+wiring/configuration and test evidence, with explicit scopes. First write three
+source-grounded navigation walkthroughs, then freeze the minimal query contract
+and its conformance examples. Keep extraction fidelity, useful evidence,
+voluntary adoption and downstream outcomes separate. Preserve the closed C80
+allocation, all saved packets and C81's proof status. No tool interface changes,
+new model calls or measured speedup follow from this design audit.
+
+## November 14, 2026 — Centralize relations, evidence and agent queries
+
+The user requests sustained development of a general codebase model from which
+tool designs can be derived. Make [CODEBASE_MODEL.md](../research/CODEBASE_MODEL.md)
+the canonical model, retaining the dated foundation and graph/audit drafts as
+bounded context. Use typed n-ary relations with graph views so registrations,
+resource roles and conditions retain their associations. Separate source
+assertions, candidate analysis, certified bounds and runtime evidence.
+
+Specify common tool response obligations, source-grounded navigation questions
+and explicit unsupported features before implementing a broader extractor.
+Add a small offline finite semantics core and frozen enumeration protocol;
+register its saved report and claim C82. Its checked cases support representation
+and query contracts, not extraction completeness or agent efficacy. Keep
+positive and negative dependencies explicit for future incremental maintenance,
+and preserve ordinary indexed baselines in any future speedup comparison.
+
+Current agent interfaces, C81's proof status, historical outcomes and closed
+model allocations are unchanged. Full integration validation accompanies this
+scientific-code addition. No model/provider calls are authorized or made by
+the finite mathematical checks.
+
+## November 14, 2026 — Focus draft 0.4 on incomplete evidence and recovery cost
+
+Following the audit, the user requests draft 0.4 with the missing literature
+and one concrete result linking incomplete evidence, recovery and task cost.
+Make [the canonical model](../research/CODEBASE_MODEL.md) a focused exact
+decision problem. Preserve the original relational draft byte-for-byte in
+[the 0.3 snapshot](../research/CODEBASE_MODEL_DRAFT_0_3_2026-11-14.md), and retain
+the C81/C82 proofs, code, frozen protocols and evidence without upgrading them.
+
+Use a supplied all-required parity checklist, independent exact-or-erased
+probes and reliable complete recovery at a fixed incremental price. Prove
+the exact expected-cost optimum over adaptive zero-error policies, including
+immediate recovery, and show the precise regime in which probes save cost.
+Attribute the probe ordering to classical sequential series testing. Include
+correlation, silent errors and separately priced recovery as boundary controls;
+do not represent supplied requirements or probabilities as extracted facts.
+
+Register C83, its frozen offline protocol and rational finite checks. Add the
+bounded primary-source comparison covering LocAgent, CodexGraph, GraphCoder,
+CodePlan, code property graphs, demand analysis and information states.
+The current result is an elementary specialization with reproducible checks,
+not a priority claim, calibrated extractor or practical-agent improvement.
+No provider call, tool installation, model launch or reopening of a closed
+allocation follows from this development. Full repository validation is
+recorded with the new result, preserving any environment-dependent failures.
+
+## November 16, 2026 — Freeze the bounded source-tool pilot before launch work
+
+The user asks to prepare the discussed 64-run pilot, freeze its protocol and
+success criteria, and identify remaining launch requirements. Preserve the
+November 8 intake/protocol/source bindings and eight-task selection. Add a
+[dated design amendment](../experiments/dependency_memory/mcp_policy_transfer/design_2026-11-16/PROTOCOL.md),
+machine-readable criteria, explicit balanced schedule and hash manifest.
+This is preparation authorization, not a model-launch instruction.
+
+Require bundle to pass one common quality or efficiency route against both
+ordinary tools and reader. Quality needs at least two extra passes out of 16
+against each, gains across two repositories, at most 10% more tokens/time and
+no task 2/2-to-0/2 reversal. Efficiency needs at least 15% fewer reported tokens,
+no task-level quality loss and at most 10% more time. Preserve complete-accounting,
+independent-replay and source/access gates; require eight bundle identities with
+actual support selection for selector attribution. Bundle versus cost remains
+the separate heuristic-penalty contrast and cannot rescue the primary result.
+
+The existing bundle does not implement draft 0.4's exact recovery policy.
+Keep tool replication and theoretical-policy validation as separate decisions.
+The eight selected tasks do not identify a repository-size scaling law, and
+two attempts per task do not create sixteen independent tasks.
+
+Offline audits confirm unchanged intake bindings and selected archives and
+reconcile saved source/test records. The old smoke staging has 2,124 missing
+bound paths; retain that audit and rebuild under a separate compatibility
+amendment before a new executable freeze. Real-task runner/analysis, exact actor
+prompts, runtime/model and boundary qualification remain outstanding. Preserve
+the old automatic egress rejection; request approval only after the rebuilt
+concrete payload is reviewable. No model calls, tool changes or claim upgrades.
+
+## November 16, 2026: preserve failed launch and review compatibility changes
+
+The user subsequently authorizes the remaining preparation and all original
+model runs. Record that authorization in the
+[execution amendment](../experiments/dependency_memory/mcp_policy_transfer/launch_2026_11_16/AMENDMENT.md),
+without reopening any earlier completed study. Restore the pinned runtime,
+prepare the 64 identities and review exact prompts, independent grading,
+accounting and source/access checks before admission.
+
+Keep two discovered compatibility problems distinct. Boltons' original public
+socket tests cannot run inside the network-disabled Windows actor profile,
+although all full evaluator controls reproduce. A separately checked
+[proposal](../experiments/dependency_memory/results/mcp_policy_transfer_launch_2026-11-16/PUBLIC_TEST_AMENDMENT_PROPOSAL.md)
+omits 12 socket/asyncio cases only from actor public execution; every trusted
+grading case remains. It changes the frozen public-test contract and remains
+unadopted pending the user's decision.
+
+The original authored smoke is admitted once and exits in CLI configuration
+before a model turn. Preserve its unknown usage, failed unchanged patch and
+matching 19-case grade/replay. Do not retry or relabel it unadmitted. The current
+CLI requires transport fields even in disabled MCP tables when user configuration
+is ignored. Configuration-only checks pass with complete disabled tables.
+Prepare and freeze a separate
+[additional-smoke proposal](../experiments/dependency_memory/mcp_policy_transfer/compatibility_2026_11_16/PROPOSAL.md)
+with a new identity and 300-second allowance; do not launch it without adoption.
+
+All 64 efficacy identities remain unadmitted. Success criteria, task population,
+source policies and original evidence are unchanged. Keep original full-suite
+failures alongside successful scoped rechecks: four historical-runtime failures
+and two source-binding errors during concurrent development. The
+[readiness report](../experiments/dependency_memory/results/mcp_policy_transfer_launch_2026-11-16/README.md)
+is a preparation and failure disposition, not a new benefit or mathematical claim.
+
+The user then explicitly adopts the checked public-test amendment and authorizes
+the additional smoke. The separate second identity completes with full native
+MCP/journal matching and two passing 19-case grades. Record this adoption in
+[ADOPTION.md](../experiments/dependency_memory/mcp_policy_transfer/execution_2026_11_16/ADOPTION.md),
+retain all earlier frozen statuses, and begin the unchanged 64-run schedule only
+after the new 112-role boundary qualification, both amended public controls,
+24 full controls, 35 focused checks and final 13,499-binding manifest pass.
+No interim outcome changes the order, policies, criteria or allocation.
+
+
+## November 16, 2026: close the complete optional-MCP allocation
+
+Complete all 64 identities without retries or interim adaptation. The common
+validity gate passes: all usage and grades are known, 64 session IDs are distinct,
+and 49,200 named case outcomes match independent replay. Native/reader/cost/bundle
+pass 12/12/13/14 of 16. Bundle's two gains over native are concentrated in one
+Cachetools task; its token/time ratios are 1.065080/1.067737. The joint primary
+gate fails. Reader-only quality and cost-only efficiency results cannot rescue it.
+
+Only one of 48 helper-enabled identities calls the helper; no cost or bundle
+identity does. Selector exposure is 0/16, below 8/16. Do not expand the selector
+on this evidence; at most propose one bounded interface/adoption follow-up,
+with no new allocation authorized by this closeout. Preserve the approved
+amendments, original smoke failure, all 13 incorrect repairs and prior validation
+failures. Keep the mathematical recovery model and its missing empirical bridge
+separate from these selected observations. See the
+[findings](../research/MCP_POLICY_TRANSFER_FINDINGS_2026-11-16.md) and
+[complete report](../experiments/dependency_memory/results/mcp_policy_transfer_launch_2026-11-16/REPORT.md).
+
 ## November 18, 2026 — Retain the plain command log as the handoff baseline
 
 The same-scope log saved 2.877 seconds relative to direct execution across

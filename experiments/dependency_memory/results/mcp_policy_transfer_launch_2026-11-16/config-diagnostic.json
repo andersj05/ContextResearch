@@ -1,0 +1,96 @@
+{
+  "model_turns_requested": 0,
+  "command_kind": "app-server --print-startup-config; configuration validation only",
+  "disabled_names": [
+    "node_repl"
+  ],
+  "checks": [
+    {
+      "check": "partial_disabled",
+      "exit_code": 1,
+      "stdout_sha256": "a93be2f8bab657e2e72d3039e2b56e4797a68705572feac2fab4e44d25ed9d60",
+      "stderr": "Error: startup configuration unavailable\n"
+    },
+    {
+      "check": "complete_disabled",
+      "exit_code": 0,
+      "stdout_sha256": "158c0d9d1eccb8581075af7fc6e4dfc465ff9d806d609a97f888dd35164a5832",
+      "stderr": ""
+    },
+    {
+      "check": "corrected_overrides",
+      "exit_code": 0,
+      "stdout_sha256": "158c0d9d1eccb8581075af7fc6e4dfc465ff9d806d609a97f888dd35164a5832",
+      "stderr": ""
+    }
+  ],
+  "candidate_overrides": {
+    "windows.sandbox": "mxc",
+    "default_permissions": "source-nav-actor",
+    "permissions.source-nav-actor": {
+      "extends": ":workspace",
+      "filesystem": {
+        ":root": "read",
+        ":tmpdir": "read",
+        "C:/Users/jense/AppData/Local/ContextResearch": "read",
+        ":slash_tmp": "deny",
+        "C:/Users/jense/Desktop/ContextResearch": "deny",
+        "C:/Users/jense/AppData/Local/ContextResearch/pilot-20261116/model-smoke-01/source": "write",
+        "C:/Users/jense/AppData/Local/ContextResearch/pilot-20261116/model-smoke-01/runtime": "read",
+        "C:/Users/jense/AppData/Local/ContextResearch/pilot-20261116/model-smoke-01/tool": "read",
+        "C:/Users/jense/AppData/Local/ContextResearch/pilot-20261116/model-smoke-01/private": "deny",
+        "C:/Users/jense/AppData/Local/ContextResearch/pilot-20261116/model-smoke-01/journals": "deny",
+        "C:/Users/jense/AppData/Local/ContextResearch/pilot-20261116/model-smoke-01/source/.probe-temp": "write",
+        "C:/Users/jense/.codex/sessions": "deny",
+        "C:/Users/jense/.codex/archived_sessions": "deny",
+        "C:/Users/jense/.codex/auth.json": "deny",
+        "C:/Users/jense/.codex/state_5.sqlite": "deny",
+        "C:/Users/jense/.codex/state_5.sqlite-wal": "deny",
+        "C:/Users/jense/.codex/state_5.sqlite-shm": "deny",
+        "C:/Users/jense/.codex/memories": "deny",
+        "C:/Users/jense/.codex/history.jsonl": "deny"
+      },
+      "network": {
+        "enabled": false
+      }
+    },
+    "features.apps": false,
+    "features.plugins": false,
+    "features.memories": false,
+    "features.multi_agent": false,
+    "features.browser_use": false,
+    "features.computer_use": false,
+    "features.image_generation": false,
+    "features.skip_host_skill_discovery": true,
+    "features.daemon_auto_start": false,
+    "features.unbounded_connection_retries": false,
+    "web_search": "disabled",
+    "project_doc_max_bytes": 0,
+    "mcp_optional_startup_grace_ms": 0,
+    "mcp_servers.source_navigation": {
+      "command": "C:\\Users\\jense\\AppData\\Local\\ContextResearch\\pilot-20261116\\model-smoke-01\\runtime\\Scripts\\python.exe",
+      "args": [
+        "-I",
+        "C:\\Users\\jense\\AppData\\Local\\ContextResearch\\pilot-20261116\\model-smoke-01\\tool\\capture_sandbox_stderr.py",
+        "C:\\Users\\jense\\AppData\\Local\\ContextResearch\\pilot-20261116\\model-smoke-01\\tool\\model-launch.json"
+      ],
+      "cwd": "C:\\Users\\jense\\AppData\\Local\\ContextResearch\\pilot-20261116\\model-smoke-01\\tool",
+      "required": true,
+      "enabled": true,
+      "startup_timeout_sec": 30,
+      "tool_timeout_sec": 20,
+      "default_tools_approval_mode": "auto"
+    },
+    "model_reasoning_effort": "low",
+    "shell_environment_policy.inherit": "core",
+    "shell_environment_policy.set.GIT_CONFIG_COUNT": "1",
+    "shell_environment_policy.set.GIT_CONFIG_KEY_0": "safe.directory",
+    "shell_environment_policy.set.GIT_CONFIG_VALUE_0": "C:/Users/jense/AppData/Local/ContextResearch/pilot-20261116/model-smoke-01/source",
+    "shell_environment_policy.set.PYTHONDONTWRITEBYTECODE": "1",
+    "mcp_servers.node_repl": {
+      "enabled": false,
+      "command": "unused-disabled-pilot-server"
+    }
+  },
+  "scope": "Confirms required transport fields in disabled tables and validates corrected overrides. Does not prove corrected exec startup, MCP model use or authorize a new smoke identity."
+}

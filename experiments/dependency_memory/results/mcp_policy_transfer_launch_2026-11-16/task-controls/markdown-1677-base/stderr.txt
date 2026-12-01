@@ -1,0 +1,40 @@
+........................E.E.....................................................................................................s................................................................................sssssssssssssssssssssssssssssssssssssssssssssss............................................................................ss......................................................................................................................................................................................................................ss........F........................................................sssssssssssssssssssssssssssssssssssssssss............................sssssssssssssssssss.............................................................................................................................................................................................................................................................................................................................................................................................................................................................................
+======================================================================
+ERROR: testExtensionConfigOption (test_apis.TestCliOptionParsing.testExtensionConfigOption)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\jense\AppData\Local\ContextResearch\pilot-20261116\task-controls\markdown-1677-base\source\tests\test_apis.py", line 893, in testExtensionConfigOption
+    self.create_config_file(config)
+  File "C:\Users\jense\AppData\Local\ContextResearch\pilot-20261116\task-controls\markdown-1677-base\source\tests\test_apis.py", line 877, in create_config_file
+    config = yaml.dump(config)
+             ^^^^^^^^^
+AttributeError: module 'yaml' has no attribute 'dump'
+
+======================================================================
+ERROR: testExtensionConfigOptionBadFormat (test_apis.TestCliOptionParsing.testExtensionConfigOptionBadFormat)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\jense\AppData\Local\ContextResearch\pilot-20261116\task-controls\markdown-1677-base\source\tests\test_apis.py", line 937, in testExtensionConfigOptionBadFormat
+    self.assertRaises(yaml.YAMLError, parse_options, ['-c', self.tempfile])
+                      ^^^^^^^^^^^^^^
+AttributeError: module 'yaml' has no attribute 'YAMLError'
+
+======================================================================
+FAIL: test_abbr_glossary_empty_definition (test_syntax.extensions.test_abbr.TestAbbr.test_abbr_glossary_empty_definition)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\jense\AppData\Local\ContextResearch\pilot-20261116\task-controls\markdown-1677-base\source\tests\test_syntax\extensions\test_abbr.py", line 182, in test_abbr_glossary_empty_definition
+    self.assertMarkdownRenders(
+  File "C:\Users\jense\AppData\Local\ContextResearch\pilot-20261116\task-controls\markdown-1677-base\source\markdown\test_tools.py", line 77, in assertMarkdownRenders
+    self.assertMultiLineEqual(output, expected)
+AssertionError: '<p>H[69 chars]/em> <abbr title="">HTML</abbr> <abbr title="W[63 chars]</p>' != '<p>H[69 chars]/em> HTML <abbr title="World Wide Web Consorti[19 chars]</p>'
+- <p>HTML <abbr title="World Wide Web Consortium">W3C</abbr> HTML <em>word</em> <abbr title="">HTML</abbr> <abbr title="World Wide Web Consortium">W3C</abbr> <abbr title="">HTML</abbr></p>
+?                                                                                    ---------------------------                                              ---------------      -------
++ <p>HTML <abbr title="World Wide Web Consortium">W3C</abbr> HTML <em>word</em> HTML <abbr title="World Wide Web Consortium">W3C</abbr> HTML</p>
+?                                                                               +++++
+
+
+----------------------------------------------------------------------
+Ran 1164 tests in 8.397s
+
+FAILED (failures=1, errors=2, skipped=112)

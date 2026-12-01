@@ -1,0 +1,100 @@
+{
+  "identity": "authored-required-mcp-02",
+  "authored_required_use_only": true,
+  "complete_native_accounting": true,
+  "reported_usage": {
+    "input_tokens": 132535,
+    "cached_input_tokens": 115584,
+    "output_tokens": 1833,
+    "reasoning_output_tokens": 209,
+    "cache_write_input_tokens": 0,
+    "total_tokens": 134368,
+    "uncached_input_plus_output": 18784
+  },
+  "native_seconds": 72.74994309998874,
+  "native_mcp_calls": [
+    {
+      "id": "item_2",
+      "type": "mcp_tool_call",
+      "server": "source_navigation",
+      "tool": "code_map",
+      "arguments": {
+        "query": "decode_switch normalization decoder",
+        "max_bytes": 200000
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"version\":\"code-navigation-v1\",\"command\":\"map\",\"snapshot_sha256\":\"7205e8c3b2a354bab91ba5267a9382512cbbbb496b2efe54b398de92813a8f84\",\"index\":{\"python_files\":5,\"symbols\":14,\"source_bytes\":2243,\"seconds\":0.261355,\"enumeration\":\"git tracked and untracked nonignored files\",\"limit_hit\":false,\"skipped_count\":0,\"skipped\":[]},\"scope\":\"Python static navigation candidates. Dynamic dispatch, aliases, runtime imports and external packages can be unresolved. Source is not executed.\",\"items\":[{\"id\":\"decoder.py:decode_switch@3\",\"path\":\"decoder.py\",\"name\":\"decode_switch\",\"lines\":[3,11],\"signature\":\"def decode_switch(value)\",\"source_sha256\":\"4848ce70340d16f66494b76f61f7bb02b152dede7351a4d03500a28a9db07b6b\",\"warnings\":[],\"score\":47,\"doc\":\"Return a boolean for on/off, accepting whitespace and case variants.\",\"matched_terms\":[\"decode\",\"decoder\",\"switch\"]},{\"id\":\"normalization.py:normalize_token@1\",\"path\":\"normalization.py\",\"name\":\"normalize_token\",\"lines\":[1,5],\"signature\":\"def normalize_token(value)\",\"source_sha256\":\"87f8de698dbb8a9704e82cfc6395dabf21304a55466447016473ea22c734731e\",\"warnings\":[],\"score\":5,\"doc\":\"Normalize a string token, rejecting nonstrings.\",\"matched_terms\":[\"normalization\"]}],\"omitted_items\":0,\"query\":\"decode_switch normalization decoder\",\"ranking\":\"lexical name/path/doc/body matches; not semantic search\",\"total_matches\":2,\"offset\":0,\"next_offset\":null,\"budget_bytes\":200000,\"response_bytes\":1439,\"truncated\":false}\n"
+          }
+        ],
+        "structured_content": null
+      },
+      "error": null,
+      "status": "completed"
+    },
+    {
+      "id": "item_3",
+      "type": "mcp_tool_call",
+      "server": "source_navigation",
+      "tool": "code_read",
+      "arguments": {
+        "targets": [
+          "decoder.py:decode_switch@3",
+          "normalization.py:normalize_token@1"
+        ],
+        "question": "Inspect how switch values are normalized and decoded, including type checks, whitespace, case handling, token validation, and exceptions.",
+        "detail": "full",
+        "support": "auto",
+        "max_bytes": 200000
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"version\":\"decision-bundle-v1\",\"command\":\"context\",\"snapshot_sha256\":\"7205e8c3b2a354bab91ba5267a9382512cbbbb496b2efe54b398de92813a8f84\",\"roots\":[\"decoder.py:decode_switch@3\",\"normalization.py:normalize_token@1\"],\"views\":[{\"symbol\":\"decoder.py:decode_switch@3\",\"role\":\"requested\",\"view\":\"full\"},{\"symbol\":\"normalization.py:normalize_token@1\",\"role\":\"requested\",\"view\":\"full\"},{\"symbol\":\"tests/test_decoder.py:PublicTests.test_unknown_token@8\",\"role\":\"public_test\",\"view\":\"full\"},{\"symbol\":\"tests/test_decoder.py:PublicTests.test_canonical_tokens@5\",\"role\":\"public_test\",\"view\":\"full\"},{\"symbol\":\"tests/test_decoder.py:PublicTests.test_nonstring@11\",\"role\":\"public_test\",\"view\":\"full\"}],\"items\":[{\"path\":\"decoder.py\",\"start_line\":3,\"end_line\":11,\"source_sha256\":\"4848ce70340d16f66494b76f61f7bb02b152dede7351a4d03500a28a9db07b6b\",\"text\":\"def decode_switch(value):\\n    \\\"\\\"\\\"Return a boolean for on/off, accepting whitespace and case variants.\\\"\\\"\\\"\\n    if not isinstance(value, str):\\n        raise TypeError(\\\"token must be a string\\\")\\n    if value == \\\"on\\\":\\n        return True\\n    if value == \\\"off\\\":\\n        return False\\n    raise ValueError(\\\"unknown switch token\\\")\\n\"},{\"path\":\"normalization.py\",\"start_line\":1,\"end_line\":5,\"source_sha256\":\"87f8de698dbb8a9704e82cfc6395dabf21304a55466447016473ea22c734731e\",\"text\":\"def normalize_token(value):\\n    \\\"\\\"\\\"Normalize a string token, rejecting nonstrings.\\\"\\\"\\\"\\n    if not isinstance(value, str):\\n        raise TypeError(\\\"token must be a string\\\")\\n    return value.strip().casefold()\\n\"},{\"path\":\"tests/test_decoder.py\",\"start_line\":2,\"end_line\":2,\"source_sha256\":\"2fe2743b16631564b97f0197296351017cd5778397fa5f7680de159dacab9369\",\"text\":\"from decoder import decode_switch\\n\"},{\"path\":\"tests/test_decoder.py\",\"start_line\":4,\"end_line\":13,\"source_sha256\":\"2fe2743b16631564b97f0197296351017cd5778397fa5f7680de159dacab9369\",\"text\":\"class PublicTests(unittest.TestCase):\\n    def test_canonical_tokens(self):\\n        self.assertIs(decode_switch(\\\"on\\\"), True)\\n        self.assertIs(decode_switch(\\\"off\\\"), False)\\n    def test_unknown_token(self):\\n        with self.assertRaises(ValueError):\\n            decode_switch(\\\"perhaps\\\")\\n    def test_nonstring(self):\\n        with self.assertRaises(TypeError):\\n            decode_switch(None)\\n\"}],\"deferred\":[],\"budget_bytes\":200000,\"response_bytes\":3236,\"root_complete\":true,\"support_complete\":true,\"note\":\"Requested definitions are complete. Supporting slices may omit gaps. Static links and evidence scores are fallible. Read a deferred symbol directly for its full source.\",\"unresolved\":[{\"symbol\":\"decoder.py:decode_switch@3\",\"references\":[{\"expression\":\"isinstance\",\"line\":5,\"reason\":\"not_statically_resolved\"},{\"expression\":\"TypeError\",\"line\":6,\"reason\":\"not_statically_resolved\"},{\"expression\":\"ValueError\",\"line\":11,\"reason\":\"not_statically_resolved\"}]},{\"symbol\":\"normalization.py:normalize_token@1\",\"references\":[{\"expression\":\"isinstance\",\"line\":3,\"reason\":\"not_statically_resolved\"},{\"expression\":\"TypeError\",\"line\":4,\"reason\":\"not_statically_resolved\"},{\"expression\":\"value.strip\",\"line\":5,\"reason\":\"not_statically_resolved\"}]}],\"limits\":{\"candidate_limit_hit\":false,\"index_limit_hit\":false,\"skipped_files\":0}}\n"
+          }
+        ],
+        "structured_content": null
+      },
+      "error": null,
+      "status": "completed"
+    }
+  ],
+  "active_journal_instances": [
+    "server-24272-e7ce59de48044bcdb3bc9b5ed99fdf38.jsonl"
+  ],
+  "journal_inspections": {
+    "server-24272-e7ce59de48044bcdb3bc9b5ed99fdf38.jsonl": {
+      "records": 5,
+      "requests": 2,
+      "responses": 2,
+      "errors": 0,
+      "pending_request_ids": [],
+      "gracefully_closed": false,
+      "all_started_requests_reconciled": true,
+      "delivery_verified": false
+    }
+  },
+  "journal_commands": [
+    "code_map",
+    "code_read"
+  ],
+  "native_packets_exactly_match_journal": true,
+  "all_source_packets_within_bytes": true,
+  "first_read_pristine_source_errors": [],
+  "first_read_complete": true,
+  "first_read_optimizer_states": 64,
+  "changed_bindings_at_analysis": [],
+  "connection_observed": true,
+  "grade": {
+    "quality_passed": true,
+    "all_case_outcomes_match": true,
+    "cases_per_execution": [
+      19,
+      19
+    ]
+  },
+  "scope": "One authored prescribed-use fixture; no comparison or practical-gain estimate."
+}

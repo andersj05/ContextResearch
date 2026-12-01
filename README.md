@@ -44,7 +44,14 @@ in a 72-call online pilot. [Offline evidence](experiments/dependency_memory/resu
 and [model evidence](experiments/dependency_memory/results/handoff_model_2026-11-18/REPORT.md)
 give the comparisons and their scope.
 
-The scientific checkpoint is November 8, 2026: C80, living draft v0.47. The local
+The November 14 mathematical result is in [codebase model draft 0.4](research/CODEBASE_MODEL_DRAFT_0_4_2026-11-14.md):
+an exact restricted cost result for incomplete evidence probing and reliable
+recovery, with classical sequential-testing attribution, adverse controls and
+independent finite formulations. C83, living draft v0.50, records its scope;
+there is no new extractor or agent-benefit result. The
+[0.3 snapshot](research/CODEBASE_MODEL_DRAFT_0_3_2026-11-14.md), tool contracts,
+source walkthroughs and checked relational core retain their C82 scope.
+The empirical checkpoint remains November 8, 2026, C80. The local
 theory includes the exact four-bit chain optimum **9/32**, the full asymptotic
 rate curve, finite coding constructions and an exact restricted
 [codebase inspection experiment](research/CODEBASE_POLICY_FINDINGS_2026-11-06.md).

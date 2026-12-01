@@ -96,25 +96,60 @@ nine. One cut reproduces both scripted cuts. The next research question
 is whether finding an executable counterexample from an original issue
 changes an independently graded repair. [Online study](../experiments/dependency_memory/results/handoff_model_2026-11-18/REPORT.md)
 
+November 14 mathematical development: [codebase model draft 0.4](../research/CODEBASE_MODEL_DRAFT_0_4_2026-11-14.md)
+now centers an exact result connecting incomplete evidence to reliable recovery
+and task cost. Under a supplied all-required checklist, independent detectable
+erasures and fixed-price complete recovery, the optimum is
+`min(F, b + G + (1-P)F)`; cheap probing wins exactly when `b + G < PF`.
+The probe order is established sequential-testing theory, explicitly attributed
+in the [expanded source review](../sources/CODEBASE_RECOVERY_SOURCES_2026-11-14.md).
+C83 and living draft v0.50 record this elementary specialization and its limits.
+
+The [new finite package](../experiments/dependency_memory/codebase_recovery_model/README.md)
+passes 12 focused tests. Exact arithmetic compares 9,324 cost configurations,
+97,434 permutation costs and 336 full-world decision problems. Controls retain
+correlated failures, false evidence and a changed recovery interface.
+[Integration validation](../experiments/dependency_memory/results/codebase_recovery_model_2026-11-14/VALIDATION.md)
+records 1,438 passed tests, 43 skips and one unresolved historical-runtime
+failure after scoped rechecks. The full scientific validator passes 270
+categories, and the paper builds with 58 cited sources. These are authored
+mathematical checks, not calibrated extraction,
+agent trials or demonstrated savings. The next gate is one source profile with
+literal evidence, detectable failure and measured recovery/search alternatives.
+
+The [0.3 snapshot](../research/CODEBASE_MODEL_DRAFT_0_3_2026-11-14.md), its finite
+relation/query core and C82 remain intact. [Foundation v0.1](../research/CODEBASE_EVIDENCE_MODEL_2026-11-13.md)
+and C81 retain their original proof status. The earlier stopped empirical checkpoint is
+C80; the completed pilot below adds fully accounted observations without
+establishing a practical selector or native-compaction gain.
+
 The [working agent-tool list](AGENT_TOOLS.md) now separates eight implemented
 capabilities from their delivery and evidence: three MCP interfaces and five
 additional CLI capabilities. [Local setup](AGENT_TOOLS_SETUP.md) is ordinary
-development integration, with no model experiment launched. The
-[HTML findings report](coding-tools-findings-2026-11-08.html) gives the current
-practical-gain assessment. No gain over an ordinary coding workflow is established.
+development integration; experiments use separately qualified profiles. The
+November 8 [HTML findings report](coding-tools-findings-2026-11-08.html) preserves
+the earlier practical-gain assessment. No gain over an ordinary coding workflow is established.
 
-November 8 UTC preparation: a [new MCP comparison cohort](../experiments/dependency_memory/results/mcp_policy_transfer_2026-11-08/README.md)
-now contains eight qualified historical repairs from four repositories, including
-two new repositories and five dependency-bearing tasks. Ordered discovery and
-the source policies were frozen before search; no model or selector screened the
-tasks. Original suites pass, target regressions fail base and upstream repairs
-pass. All failed controls and Windows compatibility corrections remain retained.
-The proposed 64 model identities are unadmitted. The separate authored smoke
-still awaits the explicit egress approval below; actor-boundary qualification and
-final launch freeze also remain open. This preparation is not an efficacy result.
-Its [verification](../experiments/dependency_memory/results/mcp_policy_transfer_2026-11-08/VERIFICATION.md)
-passes 266 scientific check categories and reconciles 1,455 offline IDs: 1,412
-pass (eight after a retained environment recheck) and 43 declared skips.
+November 16: the [completed 64-run MCP pilot](../research/MCP_POLICY_TRANSFER_FINDINGS_2026-11-16.md)
+passes its common validity gate but fails the joint primary and selector-use
+continuation gates. Native and reader pass 12/16 repairs, cost 13/16 and bundle
+14/16. Bundle uses 6.508% more reported tokens and 6.774% more native time than
+native; both gains over native occur on one task in one repository. The separate
+reader quality and cost efficiency contrasts do not rescue the joint decision.
+Only one of 48 helper-enabled identities calls the helper; bundle use is 0/16.
+Do not expand this selector on this evidence. At most propose one bounded
+interface/adoption follow-up; no new allocation is launched.
+
+All 64 runs have known usage, trusted grades and matching independent replays
+of 49,200 named case outcomes, with no timeouts. The
+[closeout audit](../experiments/dependency_memory/results/mcp_policy_transfer_launch_2026-11-16/closeout-audit.json)
+reproduces the frozen analysis and verifies 13,499 bindings and 64 distinct native
+session IDs. The approved Boltons exclusions affect public actor commands only;
+full trusted suites remain. The separately authorized second smoke passes,
+while the original failed smoke and unknown usage remain retained. The
+[report](../experiments/dependency_memory/results/mcp_policy_transfer_launch_2026-11-16/REPORT.md)
+separates efficacy costs, smoke, controls and grading. This selected pilot does
+not validate draft 0.4 or identify repository-size scaling.
 
 November 8 UTC: the
 [optional-tool transfer allocation](../experiments/dependency_memory/native_tool_transfer/PROTOCOL.md)
@@ -153,14 +188,17 @@ deployment, journals and a blocking stdio entry point. Its
 passes five actor/server access inspections and four native source calls with
 network disabled. Nine failed isolation attempts remain retained. The new
 stdio loop resolves an observed event-loop socket-pair stall; source policies
-remain unchanged. Native model adoption and efficacy remain untested, and this
-work is separate from the closed 64-identity allocation. A single authored
+remain unchanged. At that November 8 preflight, native model adoption and
+efficacy remained untested; the separately authorized November 16 comparison
+now measures voluntary use. The earlier allocation remains closed. A single authored
 [required-use smoke](../experiments/dependency_memory/navigation_mcp_smoke/PROTOCOL.md)
 is frozen with 2,209 input bindings, 39 passing SDK/fixture checks and all 266
 scientific validation categories passing. Automatic approval review rejected
-the model launch for repository-code egress; explicit approval of the concrete
-one-run payload is pending and no episode has been admitted. Its success would
-establish connection and fixture behavior only. The
+the original model launch for repository-code egress; that dated record preserves
+the then-pending approval and zero admissions. The November 16 execution ledger
+above records the later explicit authorizations, retained failed first identity,
+and passing separately authorized second smoke. Smoke success establishes
+connection and fixture behavior only. The
 [next comparison plan](../research/MCP_TOOL_COMPARISON_PLAN_2026-11-08.md) separates
 reader, quality-term and ordinary-native contrasts; it is not a new allocation.
 The separate [offline objective diagnostic](../experiments/dependency_memory/results/quality_objective_diagnostic_2026-11-08/README.md)

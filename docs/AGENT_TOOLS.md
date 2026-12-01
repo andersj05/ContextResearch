@@ -38,7 +38,7 @@ Ranks Python definitions by lexical matches in names, paths, docstrings and bodi
 
 **Availability:** Implemented; CLI and MCP interface checks exist.
 
-**Evidence:** No isolated practical-gain result for mapping.
+**Evidence:** No isolated practical-gain result for mapping. The November 16 required-use smoke passes. In the completed 64-run optional-MCP pilot, one of 48 helper-enabled identities uses the helper (two maps and two full reader calls). The joint primary continuation gate fails.
 
 **Limit:** Python only. Lexical ranking and a bounded index can miss relevant code; follow pagination and inspect skipped-file limits.
 
@@ -58,7 +58,7 @@ Keeps requested definitions complete when they fit and chooses supporting caller
 
 **Availability:** Implemented; bundle is the ordinary-use setup policy. Reader and cost-only policies remain comparison options.
 
-**Evidence:** Candidate result against our custom reader: 15/16 versus 13/16 repairs, with 2.08% more total tokens. Prescribed use; not a proven normal-workflow gain.
+**Evidence:** Earlier prescribed-use candidate: 15/16 versus reader 13/16 with 2.08% more tokens. The completed November 16 optional-MCP pilot has bundle 14/16, native 12/16, reader 12/16 and cost 13/16. Bundle uses 6.508% more tokens and 6.774% more time than native; gains over native occur in one repository. Joint primary and selector-use gates fail: no bundle identity calls the helper. No practical selector gain is established.
 
 **Limit:** Hand-set repair-evidence proxy; static dependencies are incomplete. An 80-state beam is not a global optimum. Follow explicit fallback/continuation markers.
 

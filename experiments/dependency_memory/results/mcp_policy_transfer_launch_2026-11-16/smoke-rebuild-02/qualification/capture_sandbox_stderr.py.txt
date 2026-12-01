@@ -1,0 +1,6 @@
+import json,os,subprocess,sys
+from pathlib import Path
+config=json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+with (Path(config["journals"])/("sandbox-"+str(os.getpid())+"-stderr.txt")).open("x",encoding="utf-8") as stderr:
+    raise SystemExit(subprocess.call(config["command"],cwd=config["source"],stderr=stderr,
+        env=config["environment"],creationflags=getattr(subprocess,"CREATE_NO_WINDOW",0)))

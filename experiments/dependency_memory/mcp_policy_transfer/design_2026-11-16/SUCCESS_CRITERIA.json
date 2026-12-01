@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "freeze_date": "2026-11-16",
+  "status": "frozen_design_not_executable_analysis",
+  "study": "mcp-policy-transfer",
+  "scheduled_identities": 64,
+  "per_arm": 16,
+  "task_count": 8,
+  "repetitions": 2,
+  "arms": [
+    "native",
+    "reader",
+    "cost",
+    "bundle"
+  ],
+  "primary_treatment": "bundle",
+  "primary_comparators": [
+    "native",
+    "reader"
+  ],
+  "primary_route_combination": "quality_against_both_OR_efficiency_against_both; no mixed-route rescue",
+  "common_validity_requirements": [
+    "all_64_terminal_dispositions",
+    "all_64_trusted_patch_grades_known",
+    "all_64_usage_known",
+    "source_and_access_integrity",
+    "native_packets_match_all_server_journals",
+    "all_patch_grades_independently_replayed"
+  ],
+  "quality": {
+    "minimum_total_additional_passes": 2,
+    "maximum_total_token_ratio": {
+      "numerator": 11,
+      "denominator": 10
+    },
+    "maximum_total_time_ratio": {
+      "numerator": 11,
+      "denominator": 10
+    },
+    "prohibit_task_2_to_0_reversal": true,
+    "minimum_repositories_with_positive_net_pass_gain": 2,
+    "repository_spread_applies_separately_to_each_comparator": true
+  },
+  "efficiency": {
+    "maximum_total_token_ratio": {
+      "numerator": 85,
+      "denominator": 100
+    },
+    "maximum_total_time_ratio": {
+      "numerator": 11,
+      "denominator": 10
+    },
+    "require_no_task_level_pass_count_decrease": true
+  },
+  "comparison_arithmetic": "inclusive inequalities; compare raw totals, no rounded ratios",
+  "selector_attribution": {
+    "minimum_bundle_identities_with_actual_support_selection": 8,
+    "exclude": [
+      "map_only",
+      "oversized_root_fallback",
+      "support_disabled",
+      "mere_availability"
+    ]
+  },
+  "secondary_penalty_comparator": "cost",
+  "secondary_uses_same_pairwise_rules": true,
+  "report_all_six_pairwise_comparisons": true,
+  "secondary_can_rescue_primary": false,
+  "missingness": "unassessable gate; report known outcomes and bounds; never impute zero usage or omit nonadopters",
+  "quality_definition": "independently replayed trusted-suite passing production patch; native completion reported separately",
+  "timeout_definition": "keep patch grade and known usage; ordinary timeout does not halt remaining slots; never retry identity",
+  "cost_definition": "total reported input plus output tokens; cached input counted once; all attempts included",
+  "time_definition": "native elapsed seconds including in-episode startup and selection; external preparation/grading reported separately",
+  "scope": "selected development investment gate, not significance, equivalence, deployment or validation of Proposition 9",
+  "requested_model": "gpt-5.6-luna",
+  "reasoning_effort": "low",
+  "route": "native Codex subscription",
+  "workers": 1,
+  "episode_time_limit_seconds": 600,
+  "episode_allocation_limit_seconds": 38400,
+  "separate_smoke_limit_seconds": 300,
+  "hard_token_cap": null,
+  "hard_dollar_cap": null,
+  "provider_revision": null,
+  "provider_sampling_seed": null,
+  "model_availability_reverification_required": true
+}

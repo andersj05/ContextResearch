@@ -1,0 +1,16 @@
+--- a/decoder.py
++++ b/decoder.py
+@@ -2,10 +2,9 @@
+ 
+ def decode_switch(value):
+     """Return a boolean for on/off, accepting whitespace and case variants."""
+-    if not isinstance(value, str):
+-        raise TypeError("token must be a string")
+-    if value == "on":
++    token = normalize_token(value)
++    if token == "on":
+         return True
+-    if value == "off":
++    if token == "off":
+         return False
+     raise ValueError("unknown switch token")

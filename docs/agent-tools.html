@@ -11,7 +11,7 @@
 <h2>Repository map</h2><p class="question">Where should I start looking?</p>
 <p>Ranks Python definitions by lexical matches in names, paths, docstrings and bodies; returns exact symbol identifiers and snapshot hashes.</p><dl>
 <dt>Readiness</dt><dd>Implemented; CLI and MCP interface checks exist.</dd>
-<dt>Evidence</dt><dd>No isolated practical-gain result for mapping.</dd>
+<dt>Evidence</dt><dd>No isolated practical-gain result for mapping. The November 16 required-use smoke passes. In the completed 64-run optional-MCP pilot, one of 48 helper-enabled identities uses the helper (two maps and two full reader calls). The joint primary continuation gate fails.</dd>
 <dt>Limit</dt><dd>Python only. Lexical ranking and a bounded index can miss relevant code; follow pagination and inspect skipped-file limits.</dd>
 <dt>Behavior</dt><dd>Reads and parses source; does not import or execute the target repository.</dd></dl>
 <pre><code>python scripts/decision_context.py --root ROOT map --query &quot;behavior or symbol&quot;</code></pre>
@@ -20,7 +20,7 @@
 <h2>Context reader / source bundle</h2><p class="question">What code and supporting evidence should I read?</p>
 <p>Keeps requested definitions complete when they fit and chooses supporting callers, callees and public tests using bounded source views.</p><dl>
 <dt>Readiness</dt><dd>Implemented; bundle is the ordinary-use setup policy. Reader and cost-only policies remain comparison options.</dd>
-<dt>Evidence</dt><dd>Candidate result against our custom reader: 15/16 versus 13/16 repairs, with 2.08% more total tokens. Prescribed use; not a proven normal-workflow gain.</dd>
+<dt>Evidence</dt><dd>Earlier prescribed-use candidate: 15/16 versus reader 13/16 with 2.08% more tokens. The completed November 16 optional-MCP pilot has bundle 14/16, native 12/16, reader 12/16 and cost 13/16. Bundle uses 6.508% more tokens and 6.774% more time than native; gains over native occur in one repository. Joint primary and selector-use gates fail: no bundle identity calls the helper. No practical selector gain is established.</dd>
 <dt>Limit</dt><dd>Hand-set repair-evidence proxy; static dependencies are incomplete. An 80-state beam is not a global optimum. Follow explicit fallback/continuation markers.</dd>
 <dt>Behavior</dt><dd>Reads source only. CLI is normally stateless; MCP retains helper-returned ranges in process memory, not agent knowledge.</dd></dl>
 <pre><code>python scripts/decision_context.py --root ROOT --mode bundle read SYMBOL --question &quot;behavior being repaired&quot; --detail full</code></pre>

@@ -1,0 +1,588 @@
+........................................................................ [  8%]
+...................ssF........................FFFF...................... [ 16%]
+.......FF......FFF...................................................... [ 24%]
+........................................................................ [ 32%]
+........................................................................ [ 40%]
+........................................................................ [ 49%]
+........................................................................ [ 57%]
+........................................................................ [ 65%]
+........................................................................ [ 73%]
+........................................................................ [ 81%]
+........................................................................ [ 89%]
+........................................................................ [ 98%]
+.................                                                        [100%]
+================================== FAILURES ===================================
+__________________________________ test_i18n __________________________________
+
+    @freeze_time("2020-02-02")
+    def test_i18n() -> None:
+        three_seconds = NOW - dt.timedelta(seconds=3)
+        one_min_three_seconds = dt.timedelta(milliseconds=67_000)
+    
+        assert humanize.naturaltime(three_seconds) == "3 seconds ago"
+        assert humanize.ordinal(5) == "5th"
+        assert humanize.precisedelta(one_min_three_seconds) == "1 minute and 7 seconds"
+    
+        try:
+            humanize.i18n.activate("lv")
+            assert humanize.naturaltime(three_seconds) == "pirms 3 sekund\u0113m"
+            assert humanize.ordinal(5) == "5."
+    
+            humanize.i18n.activate("ru_RU")
+            assert humanize.naturaltime(three_seconds) == "3 \u0441\u0435\u043a\u0443\u043d\u0434\u044b \u043d\u0430\u0437\u0430\u0434"
+            assert humanize.ordinal(5) == "5\u044b\u0439"
+            assert humanize.precisedelta(one_min_three_seconds) == "1 \u043c\u0438\u043d\u0443\u0442\u0430 \u0438 7 \u0441\u0435\u043a\u0443\u043d\u0434"
+    
+            humanize.i18n.activate("si_LK")
+            assert humanize.naturaltime(three_seconds) == "\u0dad\u0dad\u0dca\u0db4\u0dbb 3\u0d9a\u0da7 \u0db4\u0dd9\u0dbb"
+            assert humanize.precisedelta(one_min_three_seconds) == "\u0dc0\u0dd2\u0db1\u0dcf\u0da9\u0dd2 1\u0dba\u0dd2 \u0dad\u0dad\u0dca\u0db4\u0dbb 7\u0d9a\u0dca"
+    
+            humanize.i18n.activate("bn_BD")
+            assert humanize.naturaltime(three_seconds) == "3 \u09b8\u09c7\u0995\u09c7\u09a8\u09cd\u09a1 \u09b8\u09ae\u09df \u0986\u0997\u09c7"
+>           assert humanize.precisedelta(one_min_three_seconds) == "1 \u09ae\u09bf\u09a8\u09bf\u099f \u0986\u09b0 7 \u09b8\u09c7\u0995\u09c7\u09a8\u09cd\u09a1"
+E           AssertionError: assert '1 \u09ae\u09bf\u09a8\u09bf\u099f \u0986\u09b0  7 \u09b8\u09c7\u0995\u09c7\u09a8\u09cd\u09a1' == '1 \u09ae\u09bf\u09a8\u09bf\u099f \u0986\u09b0 7 \u09b8\u09c7\u0995\u09c7\u09a8\u09cd\u09a1'
+E             
+E             - 1 \u09ae\u09bf\u09a8\u09bf\u099f \u0986\u09b0 7 \u09b8\u09c7\u0995\u09c7\u09a8\u09cd\u09a1
+E             + 1 \u09ae\u09bf\u09a8\u09bf\u099f \u0986\u09b0  7 \u09b8\u09c7\u0995\u09c7\u09a8\u09cd\u09a1
+E             ?            +
+
+tests\test_i18n.py:97: AssertionError
+__ test_intword_i18n[bn_BD-2000000-2.0 \u09ae\u09bf\u09b2\u09bf\u09df\u09a8] __
+
+locale = 'bn_BD', number = 2000000, expected_result = '2.0 \u09ae\u09bf\u09b2\u09bf\u09df\u09a8'
+
+    @pytest.mark.parametrize(
+        "locale, number, expected_result",
+        [
+            # Italian uses comma as decimal separator
+            ("it_IT", 1_000_000, "1,0 milione"),
+            ("it_IT", 1_200_000, "1,2 milioni"),
+            ("it_IT", 1_000_000_000, "1,0 miliardo"),
+            ("it_IT", 3_500_000_000, "3,5 miliardi"),
+            # Sinhala uses borrowed scale words with a dot decimal separator
+            ("si_LK", 1_000_000, "1.0 \u0db8\u0dd2\u0dbd\u0dd2\u0dba\u0db1"),
+            ("si_LK", 1_200_000, "1.2 \u0db8\u0dd2\u0dbd\u0dd2\u0dba\u0db1"),
+            ("si_LK", 3_500_000_000, "3.5 \u0db6\u0dd2\u0dbd\u0dd2\u0dba\u0db1"),
+            # Spanish uses dot as decimal separator
+            ("es_ES", 1_000_000, "1.0 millón"),
+            ("es_ES", 3_500_000, "3.5 millones"),
+            ("es_ES", 1_000_000_000, "1.0 mil millones"),
+            ("es_ES", 1_200_000_000, "1.2 miles de millones"),
+            ("es_ES", 1_000_000_000_000, "1.0 billón"),
+            ("es_ES", 6_700_000_000_000, "6.7 billones"),
+            # Latvian uses comma as decimal separator
+            ("lv", 1_000, "1,0 t\u016bkstotis"),
+            ("lv", 1_200, "1,2 t\u016bksto\u0161i"),
+            ("lv", 2_000, "2,0 t\u016bksto\u0161i"),
+            ("lv", 11_000, "11,0 t\u016bksto\u0161i"),
+            ("lv", 21_000, "21,0 t\u016bkstotis"),
+            ("lv", 1_000_000, "1,0 miljons"),
+            ("lv", 2_000_000, "2,0 miljoni"),
+            ("lv", 11_000_000, "11,0 miljoni"),
+            ("lv", 21_000_000, "21,0 miljons"),
+            ("bn_BD", 2_000_000, "2.0 \u09ae\u09bf\u09b2\u09bf\u09df\u09a8"),
+            ("bn_BD", 1_000_000_000_000_000_000_000_000_000_000, "1.0 \u09a8\u09a8\u09bf\u09b2\u09bf\u09df\u09a8"),
+            ("bn_BD", 1_000_000_000_000_000_000_000_000_000_000_000, "1.0 \u09a1\u09c7\u09b8\u09bf\u09b2\u09bf\u09df\u09a8"),
+            ("bn_BD", 10**100, "1.0 \u0997\u09c1\u0997\u09b2"),
+            ("fr_FR", "1_000", "1,0 mille"),
+            ("fr_FR", "12_400", "12,4 milles"),
+            ("fr_FR", "12_490", "12,5 milles"),
+            ("fr_FR", "1_000_000", "1,0 million"),
+            ("fr_FR", "-1_000_000", "-1,0 million"),
+            ("fr_FR", "1_200_000", "1,2 millions"),
+            ("fr_FR", "1_290_000", "1,3 millions"),
+            ("fr_FR", "999_999_999", "1,0 milliard"),
+            ("fr_FR", "1_000_000_000", "1,0 milliard"),
+            ("fr_FR", "-1_000_000_000", "-1,0 milliard"),
+            ("fr_FR", "2_000_000_000", "2,0 milliards"),
+            ("fr_FR", "999_999_999_999", "1,0 billion"),
+            ("fr_FR", "1_000_000_000_000", "1,0 billion"),
+            ("fr_FR", "6_000_000_000_000", "6,0 billions"),
+            ("fr_FR", "-6_000_000_000_000", "-6,0 billions"),
+            ("fr_FR", "999_999_999_999_999", "1,0 billiard"),
+            ("fr_FR", "1_000_000_000_000_000", "1,0 billiard"),
+            ("fr_FR", "1_300_000_000_000_000", "1,3 billiards"),
+            ("fr_FR", "-1_300_000_000_000_000", "-1,3 billiards"),
+            ("fr_FR", "3_500_000_000_000_000_000_000", "3,5 trilliards"),
+            ("fr_FR", "8_100_000_000_000_000_000_000_000_000_000_000", "8,1 quintilliards"),
+            (
+                "fr_FR",
+                "-8_100_000_000_000_000_000_000_000_000_000_000",
+                "-8,1 quintilliards",
+            ),
+            (
+                "fr_FR",
+                1_000_000_000_000_000_000_000_000_000_000_000_000,
+                "1000,0 quintilliards",
+            ),
+            (
+                "fr_FR",
+                1_100_000_000_000_000_000_000_000_000_000_000_000,
+                "1100,0 quintilliards",
+            ),
+            (
+                "fr_FR",
+                2_100_000_000_000_000_000_000_000_000_000_000_000,
+                "2100,0 quintilliards",
+            ),
+        ],
+    )
+    def test_intword_i18n(locale: str, number: int, expected_result: str) -> None:
+        try:
+            humanize.i18n.activate(locale)
+        except FileNotFoundError:
+            pytest.skip("Generate .mo with scripts/generate-translation-binaries.sh")
+        else:
+>           assert humanize.intword(number) == expected_result
+E           AssertionError: assert '2.0 million' == '2.0 \u09ae\u09bf\u09b2\u09bf\u09df\u09a8'
+E             
+E             - 2.0 \u09ae\u09bf\u09b2\u09bf\u09df\u09a8
+E             + 2.0 million
+
+tests\test_i18n.py:240: AssertionError
+_ test_intword_i18n[bn_BD-1000000000000000000000000000000-1.0 \u09a8\u09a8\u09bf\u09b2\u09bf\u09df\u09a8] _
+
+locale = 'bn_BD', number = 1000000000000000000000000000000
+expected_result = '1.0 \u09a8\u09a8\u09bf\u09b2\u09bf\u09df\u09a8'
+
+    @pytest.mark.parametrize(
+        "locale, number, expected_result",
+        [
+            # Italian uses comma as decimal separator
+            ("it_IT", 1_000_000, "1,0 milione"),
+            ("it_IT", 1_200_000, "1,2 milioni"),
+            ("it_IT", 1_000_000_000, "1,0 miliardo"),
+            ("it_IT", 3_500_000_000, "3,5 miliardi"),
+            # Sinhala uses borrowed scale words with a dot decimal separator
+            ("si_LK", 1_000_000, "1.0 \u0db8\u0dd2\u0dbd\u0dd2\u0dba\u0db1"),
+            ("si_LK", 1_200_000, "1.2 \u0db8\u0dd2\u0dbd\u0dd2\u0dba\u0db1"),
+            ("si_LK", 3_500_000_000, "3.5 \u0db6\u0dd2\u0dbd\u0dd2\u0dba\u0db1"),
+            # Spanish uses dot as decimal separator
+            ("es_ES", 1_000_000, "1.0 millón"),
+            ("es_ES", 3_500_000, "3.5 millones"),
+            ("es_ES", 1_000_000_000, "1.0 mil millones"),
+            ("es_ES", 1_200_000_000, "1.2 miles de millones"),
+            ("es_ES", 1_000_000_000_000, "1.0 billón"),
+            ("es_ES", 6_700_000_000_000, "6.7 billones"),
+            # Latvian uses comma as decimal separator
+            ("lv", 1_000, "1,0 t\u016bkstotis"),
+            ("lv", 1_200, "1,2 t\u016bksto\u0161i"),
+            ("lv", 2_000, "2,0 t\u016bksto\u0161i"),
+            ("lv", 11_000, "11,0 t\u016bksto\u0161i"),
+            ("lv", 21_000, "21,0 t\u016bkstotis"),
+            ("lv", 1_000_000, "1,0 miljons"),
+            ("lv", 2_000_000, "2,0 miljoni"),
+            ("lv", 11_000_000, "11,0 miljoni"),
+            ("lv", 21_000_000, "21,0 miljons"),
+            ("bn_BD", 2_000_000, "2.0 \u09ae\u09bf\u09b2\u09bf\u09df\u09a8"),
+            ("bn_BD", 1_000_000_000_000_000_000_000_000_000_000, "1.0 \u09a8\u09a8\u09bf\u09b2\u09bf\u09df\u09a8"),
+            ("bn_BD", 1_000_000_000_000_000_000_000_000_000_000_000, "1.0 \u09a1\u09c7\u09b8\u09bf\u09b2\u09bf\u09df\u09a8"),
+            ("bn_BD", 10**100, "1.0 \u0997\u09c1\u0997\u09b2"),
+            ("fr_FR", "1_000", "1,0 mille"),
+            ("fr_FR", "12_400", "12,4 milles"),
+            ("fr_FR", "12_490", "12,5 milles"),
+            ("fr_FR", "1_000_000", "1,0 million"),
+            ("fr_FR", "-1_000_000", "-1,0 million"),
+            ("fr_FR", "1_200_000", "1,2 millions"),
+            ("fr_FR", "1_290_000", "1,3 millions"),
+            ("fr_FR", "999_999_999", "1,0 milliard"),
+            ("fr_FR", "1_000_000_000", "1,0 milliard"),
+            ("fr_FR", "-1_000_000_000", "-1,0 milliard"),
+            ("fr_FR", "2_000_000_000", "2,0 milliards"),
+            ("fr_FR", "999_999_999_999", "1,0 billion"),
+            ("fr_FR", "1_000_000_000_000", "1,0 billion"),
+            ("fr_FR", "6_000_000_000_000", "6,0 billions"),
+            ("fr_FR", "-6_000_000_000_000", "-6,0 billions"),
+            ("fr_FR", "999_999_999_999_999", "1,0 billiard"),
+            ("fr_FR", "1_000_000_000_000_000", "1,0 billiard"),
+            ("fr_FR", "1_300_000_000_000_000", "1,3 billiards"),
+            ("fr_FR", "-1_300_000_000_000_000", "-1,3 billiards"),
+            ("fr_FR", "3_500_000_000_000_000_000_000", "3,5 trilliards"),
+            ("fr_FR", "8_100_000_000_000_000_000_000_000_000_000_000", "8,1 quintilliards"),
+            (
+                "fr_FR",
+                "-8_100_000_000_000_000_000_000_000_000_000_000",
+                "-8,1 quintilliards",
+            ),
+            (
+                "fr_FR",
+                1_000_000_000_000_000_000_000_000_000_000_000_000,
+                "1000,0 quintilliards",
+            ),
+            (
+                "fr_FR",
+                1_100_000_000_000_000_000_000_000_000_000_000_000,
+                "1100,0 quintilliards",
+            ),
+            (
+                "fr_FR",
+                2_100_000_000_000_000_000_000_000_000_000_000_000,
+                "2100,0 quintilliards",
+            ),
+        ],
+    )
+    def test_intword_i18n(locale: str, number: int, expected_result: str) -> None:
+        try:
+            humanize.i18n.activate(locale)
+        except FileNotFoundError:
+            pytest.skip("Generate .mo with scripts/generate-translation-binaries.sh")
+        else:
+>           assert humanize.intword(number) == expected_result
+E           AssertionError: assert '1.0 nonillion' == '1.0 \u09a8\u09a8\u09bf\u09b2\u09bf\u09df\u09a8'
+E             
+E             - 1.0 \u09a8\u09a8\u09bf\u09b2\u09bf\u09df\u09a8
+E             + 1.0 nonillion
+
+tests\test_i18n.py:240: AssertionError
+_ test_intword_i18n[bn_BD-1000000000000000000000000000000000-1.0 \u09a1\u09c7\u09b8\u09bf\u09b2\u09bf\u09df\u09a8] _
+
+locale = 'bn_BD', number = 1000000000000000000000000000000000
+expected_result = '1.0 \u09a1\u09c7\u09b8\u09bf\u09b2\u09bf\u09df\u09a8'
+
+    @pytest.mark.parametrize(
+        "locale, number, expected_result",
+        [
+            # Italian uses comma as decimal separator
+            ("it_IT", 1_000_000, "1,0 milione"),
+            ("it_IT", 1_200_000, "1,2 milioni"),
+            ("it_IT", 1_000_000_000, "1,0 miliardo"),
+            ("it_IT", 3_500_000_000, "3,5 miliardi"),
+            # Sinhala uses borrowed scale words with a dot decimal separator
+            ("si_LK", 1_000_000, "1.0 \u0db8\u0dd2\u0dbd\u0dd2\u0dba\u0db1"),
+            ("si_LK", 1_200_000, "1.2 \u0db8\u0dd2\u0dbd\u0dd2\u0dba\u0db1"),
+            ("si_LK", 3_500_000_000, "3.5 \u0db6\u0dd2\u0dbd\u0dd2\u0dba\u0db1"),
+            # Spanish uses dot as decimal separator
+            ("es_ES", 1_000_000, "1.0 millón"),
+            ("es_ES", 3_500_000, "3.5 millones"),
+            ("es_ES", 1_000_000_000, "1.0 mil millones"),
+            ("es_ES", 1_200_000_000, "1.2 miles de millones"),
+            ("es_ES", 1_000_000_000_000, "1.0 billón"),
+            ("es_ES", 6_700_000_000_000, "6.7 billones"),
+            # Latvian uses comma as decimal separator
+            ("lv", 1_000, "1,0 t\u016bkstotis"),
+            ("lv", 1_200, "1,2 t\u016bksto\u0161i"),
+            ("lv", 2_000, "2,0 t\u016bksto\u0161i"),
+            ("lv", 11_000, "11,0 t\u016bksto\u0161i"),
+            ("lv", 21_000, "21,0 t\u016bkstotis"),
+            ("lv", 1_000_000, "1,0 miljons"),
+            ("lv", 2_000_000, "2,0 miljoni"),
+            ("lv", 11_000_000, "11,0 miljoni"),
+            ("lv", 21_000_000, "21,0 miljons"),
+            ("bn_BD", 2_000_000, "2.0 \u09ae\u09bf\u09b2\u09bf\u09df\u09a8"),
+            ("bn_BD", 1_000_000_000_000_000_000_000_000_000_000, "1.0 \u09a8\u09a8\u09bf\u09b2\u09bf\u09df\u09a8"),
+            ("bn_BD", 1_000_000_000_000_000_000_000_000_000_000_000, "1.0 \u09a1\u09c7\u09b8\u09bf\u09b2\u09bf\u09df\u09a8"),
+            ("bn_BD", 10**100, "1.0 \u0997\u09c1\u0997\u09b2"),
+            ("fr_FR", "1_000", "1,0 mille"),
+            ("fr_FR", "12_400", "12,4 milles"),
+            ("fr_FR", "12_490", "12,5 milles"),
+            ("fr_FR", "1_000_000", "1,0 million"),
+            ("fr_FR", "-1_000_000", "-1,0 million"),
+            ("fr_FR", "1_200_000", "1,2 millions"),
+            ("fr_FR", "1_290_000", "1,3 millions"),
+            ("fr_FR", "999_999_999", "1,0 milliard"),
+            ("fr_FR", "1_000_000_000", "1,0 milliard"),
+            ("fr_FR", "-1_000_000_000", "-1,0 milliard"),
+            ("fr_FR", "2_000_000_000", "2,0 milliards"),
+            ("fr_FR", "999_999_999_999", "1,0 billion"),
+            ("fr_FR", "1_000_000_000_000", "1,0 billion"),
+            ("fr_FR", "6_000_000_000_000", "6,0 billions"),
+            ("fr_FR", "-6_000_000_000_000", "-6,0 billions"),
+            ("fr_FR", "999_999_999_999_999", "1,0 billiard"),
+            ("fr_FR", "1_000_000_000_000_000", "1,0 billiard"),
+            ("fr_FR", "1_300_000_000_000_000", "1,3 billiards"),
+            ("fr_FR", "-1_300_000_000_000_000", "-1,3 billiards"),
+            ("fr_FR", "3_500_000_000_000_000_000_000", "3,5 trilliards"),
+            ("fr_FR", "8_100_000_000_000_000_000_000_000_000_000_000", "8,1 quintilliards"),
+            (
+                "fr_FR",
+                "-8_100_000_000_000_000_000_000_000_000_000_000",
+                "-8,1 quintilliards",
+            ),
+            (
+                "fr_FR",
+                1_000_000_000_000_000_000_000_000_000_000_000_000,
+                "1000,0 quintilliards",
+            ),
+            (
+                "fr_FR",
+                1_100_000_000_000_000_000_000_000_000_000_000_000,
+                "1100,0 quintilliards",
+            ),
+            (
+                "fr_FR",
+                2_100_000_000_000_000_000_000_000_000_000_000_000,
+                "2100,0 quintilliards",
+            ),
+        ],
+    )
+    def test_intword_i18n(locale: str, number: int, expected_result: str) -> None:
+        try:
+            humanize.i18n.activate(locale)
+        except FileNotFoundError:
+            pytest.skip("Generate .mo with scripts/generate-translation-binaries.sh")
+        else:
+>           assert humanize.intword(number) == expected_result
+E           AssertionError: assert '1.0 decillion' == '1.0 \u09a1\u09c7\u09b8\u09bf\u09b2\u09bf\u09df\u09a8'
+E             
+E             - 1.0 \u09a1\u09c7\u09b8\u09bf\u09b2\u09bf\u09df\u09a8
+E             + 1.0 decillion
+
+tests\test_i18n.py:240: AssertionError
+_ test_intword_i18n[bn_BD-10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000-1.0 \u0997\u09c1\u0997\u09b2] _
+
+locale = 'bn_BD', number = 100000000000000000...0000000000000000000
+expected_result = '1.0 \u0997\u09c1\u0997\u09b2'
+
+    @pytest.mark.parametrize(
+        "locale, number, expected_result",
+        [
+            # Italian uses comma as decimal separator
+            ("it_IT", 1_000_000, "1,0 milione"),
+            ("it_IT", 1_200_000, "1,2 milioni"),
+            ("it_IT", 1_000_000_000, "1,0 miliardo"),
+            ("it_IT", 3_500_000_000, "3,5 miliardi"),
+            # Sinhala uses borrowed scale words with a dot decimal separator
+            ("si_LK", 1_000_000, "1.0 \u0db8\u0dd2\u0dbd\u0dd2\u0dba\u0db1"),
+            ("si_LK", 1_200_000, "1.2 \u0db8\u0dd2\u0dbd\u0dd2\u0dba\u0db1"),
+            ("si_LK", 3_500_000_000, "3.5 \u0db6\u0dd2\u0dbd\u0dd2\u0dba\u0db1"),
+            # Spanish uses dot as decimal separator
+            ("es_ES", 1_000_000, "1.0 millón"),
+            ("es_ES", 3_500_000, "3.5 millones"),
+            ("es_ES", 1_000_000_000, "1.0 mil millones"),
+            ("es_ES", 1_200_000_000, "1.2 miles de millones"),
+            ("es_ES", 1_000_000_000_000, "1.0 billón"),
+            ("es_ES", 6_700_000_000_000, "6.7 billones"),
+            # Latvian uses comma as decimal separator
+            ("lv", 1_000, "1,0 t\u016bkstotis"),
+            ("lv", 1_200, "1,2 t\u016bksto\u0161i"),
+            ("lv", 2_000, "2,0 t\u016bksto\u0161i"),
+            ("lv", 11_000, "11,0 t\u016bksto\u0161i"),
+            ("lv", 21_000, "21,0 t\u016bkstotis"),
+            ("lv", 1_000_000, "1,0 miljons"),
+            ("lv", 2_000_000, "2,0 miljoni"),
+            ("lv", 11_000_000, "11,0 miljoni"),
+            ("lv", 21_000_000, "21,0 miljons"),
+            ("bn_BD", 2_000_000, "2.0 \u09ae\u09bf\u09b2\u09bf\u09df\u09a8"),
+            ("bn_BD", 1_000_000_000_000_000_000_000_000_000_000, "1.0 \u09a8\u09a8\u09bf\u09b2\u09bf\u09df\u09a8"),
+            ("bn_BD", 1_000_000_000_000_000_000_000_000_000_000_000, "1.0 \u09a1\u09c7\u09b8\u09bf\u09b2\u09bf\u09df\u09a8"),
+            ("bn_BD", 10**100, "1.0 \u0997\u09c1\u0997\u09b2"),
+            ("fr_FR", "1_000", "1,0 mille"),
+            ("fr_FR", "12_400", "12,4 milles"),
+            ("fr_FR", "12_490", "12,5 milles"),
+            ("fr_FR", "1_000_000", "1,0 million"),
+            ("fr_FR", "-1_000_000", "-1,0 million"),
+            ("fr_FR", "1_200_000", "1,2 millions"),
+            ("fr_FR", "1_290_000", "1,3 millions"),
+            ("fr_FR", "999_999_999", "1,0 milliard"),
+            ("fr_FR", "1_000_000_000", "1,0 milliard"),
+            ("fr_FR", "-1_000_000_000", "-1,0 milliard"),
+            ("fr_FR", "2_000_000_000", "2,0 milliards"),
+            ("fr_FR", "999_999_999_999", "1,0 billion"),
+            ("fr_FR", "1_000_000_000_000", "1,0 billion"),
+            ("fr_FR", "6_000_000_000_000", "6,0 billions"),
+            ("fr_FR", "-6_000_000_000_000", "-6,0 billions"),
+            ("fr_FR", "999_999_999_999_999", "1,0 billiard"),
+            ("fr_FR", "1_000_000_000_000_000", "1,0 billiard"),
+            ("fr_FR", "1_300_000_000_000_000", "1,3 billiards"),
+            ("fr_FR", "-1_300_000_000_000_000", "-1,3 billiards"),
+            ("fr_FR", "3_500_000_000_000_000_000_000", "3,5 trilliards"),
+            ("fr_FR", "8_100_000_000_000_000_000_000_000_000_000_000", "8,1 quintilliards"),
+            (
+                "fr_FR",
+                "-8_100_000_000_000_000_000_000_000_000_000_000",
+                "-8,1 quintilliards",
+            ),
+            (
+                "fr_FR",
+                1_000_000_000_000_000_000_000_000_000_000_000_000,
+                "1000,0 quintilliards",
+            ),
+            (
+                "fr_FR",
+                1_100_000_000_000_000_000_000_000_000_000_000_000,
+                "1100,0 quintilliards",
+            ),
+            (
+                "fr_FR",
+                2_100_000_000_000_000_000_000_000_000_000_000_000,
+                "2100,0 quintilliards",
+            ),
+        ],
+    )
+    def test_intword_i18n(locale: str, number: int, expected_result: str) -> None:
+        try:
+            humanize.i18n.activate(locale)
+        except FileNotFoundError:
+            pytest.skip("Generate .mo with scripts/generate-translation-binaries.sh")
+        else:
+>           assert humanize.intword(number) == expected_result
+E           AssertionError: assert '1.0 googol' == '1.0 \u0997\u09c1\u0997\u09b2'
+E             
+E             - 1.0 \u0997\u09c1\u0997\u09b2
+E             + 1.0 googol
+
+tests\test_i18n.py:240: AssertionError
+__________ test_naturalsize_i18n[bn_BD-1-1 \u09ac\u09be\u0987\u099f] __________
+
+locale = 'bn_BD', value = 1, expected_result = '1 \u09ac\u09be\u0987\u099f'
+
+    @pytest.mark.parametrize(
+        "locale, value, expected_result",
+        [
+            ("fr_FR", 1, "1 octet"),
+            ("fr_FR", 42, "42 octets"),
+            ("si_LK", 1, "\u0db6\u0dba\u0dd2\u0da7\u0dca 1"),
+            ("si_LK", 42, "\u0db6\u0dba\u0dd2\u0da7\u0dca 42"),
+            ("bn_BD", 1, "1 \u09ac\u09be\u0987\u099f"),
+            ("bn_BD", 42, "42 \u09ac\u09be\u0987\u099f"),
+            ("fr_FR", 42_000, "42.0 Ko"),
+            ("fr_FR", 42_000_000, "42.0 Mo"),
+            ("fr_FR", 42_000_000_000, "42.0 Go"),
+            ("fr_FR", -42_000, "-42.0 Ko"),
+        ],
+    )
+    def test_naturalsize_i18n(locale: str, value: float, expected_result: str) -> None:
+        try:
+            humanize.i18n.activate(locale)
+        except FileNotFoundError:
+            pytest.skip("Generate .mo with scripts/generate-translation-binaries.sh")
+        else:
+>           assert humanize.naturalsize(value) == expected_result
+E           AssertionError: assert '1 Byte' == '1 \u09ac\u09be\u0987\u099f'
+E             
+E             - 1 \u09ac\u09be\u0987\u099f
+E             + 1 Byte
+
+tests\test_i18n.py:266: AssertionError
+_________ test_naturalsize_i18n[bn_BD-42-42 \u09ac\u09be\u0987\u099f] _________
+
+locale = 'bn_BD', value = 42, expected_result = '42 \u09ac\u09be\u0987\u099f'
+
+    @pytest.mark.parametrize(
+        "locale, value, expected_result",
+        [
+            ("fr_FR", 1, "1 octet"),
+            ("fr_FR", 42, "42 octets"),
+            ("si_LK", 1, "\u0db6\u0dba\u0dd2\u0da7\u0dca 1"),
+            ("si_LK", 42, "\u0db6\u0dba\u0dd2\u0da7\u0dca 42"),
+            ("bn_BD", 1, "1 \u09ac\u09be\u0987\u099f"),
+            ("bn_BD", 42, "42 \u09ac\u09be\u0987\u099f"),
+            ("fr_FR", 42_000, "42.0 Ko"),
+            ("fr_FR", 42_000_000, "42.0 Mo"),
+            ("fr_FR", 42_000_000_000, "42.0 Go"),
+            ("fr_FR", -42_000, "-42.0 Ko"),
+        ],
+    )
+    def test_naturalsize_i18n(locale: str, value: float, expected_result: str) -> None:
+        try:
+            humanize.i18n.activate(locale)
+        except FileNotFoundError:
+            pytest.skip("Generate .mo with scripts/generate-translation-binaries.sh")
+        else:
+>           assert humanize.naturalsize(value) == expected_result
+E           AssertionError: assert '42 Bytes' == '42 \u09ac\u09be\u0987\u099f'
+E             
+E             - 42 \u09ac\u09be\u0987\u099f
+E             + 42 Bytes
+
+tests\test_i18n.py:266: AssertionError
+_ test_naturaldelta_one_year_i18n[bn_BD-370-1 \u09ac\u099b\u09b0, 5 \u09a6\u09bf\u09a8] _
+
+locale = 'bn_BD', days = 370, expected_result = '1 \u09ac\u099b\u09b0, 5 \u09a6\u09bf\u09a8'
+
+    @pytest.mark.parametrize(
+        "locale, days, expected_result",
+        [
+            ("bn_BD", 365, "\u098f\u0995 \u09ac\u099b\u09b0"),
+            ("bn_BD", 370, "1 \u09ac\u099b\u09b0, 5 \u09a6\u09bf\u09a8"),
+            ("bn_BD", 396, "1 \u09ac\u099b\u09b0, 1 \u09ae\u09be\u09b8"),
+            ("bn_BD", 425, "1 \u09ac\u099b\u09b0, 2 \u09ae\u09be\u09b8"),
+        ],
+    )
+    def test_naturaldelta_one_year_i18n(
+        locale: str, days: int, expected_result: str
+    ) -> None:
+        try:
+            humanize.i18n.activate(locale)
+        except FileNotFoundError:
+            pytest.skip("Generate .mo with scripts/generate-translation-binaries.sh")
+        else:
+>           assert humanize.naturaldelta(dt.timedelta(days=days)) == expected_result
+E           AssertionError: assert '5 \u09ac\u099b\u09b0' == '1 \u09ac\u099b\u09b0, 5 \u09a6\u09bf\u09a8'
+E             
+E             - 1 \u09ac\u099b\u09b0, 5 \u09a6\u09bf\u09a8
+E             + 5 \u09ac\u099b\u09b0
+
+tests\test_i18n.py:299: AssertionError
+_ test_naturaldelta_one_year_i18n[bn_BD-396-1 \u09ac\u099b\u09b0, 1 \u09ae\u09be\u09b8] _
+
+locale = 'bn_BD', days = 396, expected_result = '1 \u09ac\u099b\u09b0, 1 \u09ae\u09be\u09b8'
+
+    @pytest.mark.parametrize(
+        "locale, days, expected_result",
+        [
+            ("bn_BD", 365, "\u098f\u0995 \u09ac\u099b\u09b0"),
+            ("bn_BD", 370, "1 \u09ac\u099b\u09b0, 5 \u09a6\u09bf\u09a8"),
+            ("bn_BD", 396, "1 \u09ac\u099b\u09b0, 1 \u09ae\u09be\u09b8"),
+            ("bn_BD", 425, "1 \u09ac\u099b\u09b0, 2 \u09ae\u09be\u09b8"),
+        ],
+    )
+    def test_naturaldelta_one_year_i18n(
+        locale: str, days: int, expected_result: str
+    ) -> None:
+        try:
+            humanize.i18n.activate(locale)
+        except FileNotFoundError:
+            pytest.skip("Generate .mo with scripts/generate-translation-binaries.sh")
+        else:
+>           assert humanize.naturaldelta(dt.timedelta(days=days)) == expected_result
+E           AssertionError: assert '\u09e7 \u09ac\u099b\u09b0, \u09e7 \u09ae\u09be\u09b8' == '1 \u09ac\u099b\u09b0, 1 \u09ae\u09be\u09b8'
+E             
+E             - 1 \u09ac\u099b\u09b0, 1 \u09ae\u09be\u09b8
+E             ? ^      ^
+E             + \u09e7 \u09ac\u099b\u09b0, \u09e7 \u09ae\u09be\u09b8
+E             ? ^      ^
+
+tests\test_i18n.py:299: AssertionError
+_ test_naturaldelta_one_year_i18n[bn_BD-425-1 \u09ac\u099b\u09b0, 2 \u09ae\u09be\u09b8] _
+
+locale = 'bn_BD', days = 425, expected_result = '1 \u09ac\u099b\u09b0, 2 \u09ae\u09be\u09b8'
+
+    @pytest.mark.parametrize(
+        "locale, days, expected_result",
+        [
+            ("bn_BD", 365, "\u098f\u0995 \u09ac\u099b\u09b0"),
+            ("bn_BD", 370, "1 \u09ac\u099b\u09b0, 5 \u09a6\u09bf\u09a8"),
+            ("bn_BD", 396, "1 \u09ac\u099b\u09b0, 1 \u09ae\u09be\u09b8"),
+            ("bn_BD", 425, "1 \u09ac\u099b\u09b0, 2 \u09ae\u09be\u09b8"),
+        ],
+    )
+    def test_naturaldelta_one_year_i18n(
+        locale: str, days: int, expected_result: str
+    ) -> None:
+        try:
+            humanize.i18n.activate(locale)
+        except FileNotFoundError:
+            pytest.skip("Generate .mo with scripts/generate-translation-binaries.sh")
+        else:
+>           assert humanize.naturaldelta(dt.timedelta(days=days)) == expected_result
+E           AssertionError: assert '\u09e7 \u09ac\u099b\u09b0, 2 \u09ae\u09be\u09b8' == '1 \u09ac\u099b\u09b0, 2 \u09ae\u09be\u09b8'
+E             
+E             - 1 \u09ac\u099b\u09b0, 2 \u09ae\u09be\u09b8
+E             ? ^
+E             + \u09e7 \u09ac\u099b\u09b0, 2 \u09ae\u09be\u09b8
+E             ? ^
+
+tests\test_i18n.py:299: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_i18n.py::test_i18n - AssertionError: assert '1 \u09ae\u09bf\u09a8\u09bf\u099f \u0986\u09b0  7 ...
+FAILED tests/test_i18n.py::test_intword_i18n[bn_BD-2000000-2.0 \u09ae\u09bf\u09b2\u09bf\u09df\u09a8]
+FAILED tests/test_i18n.py::test_intword_i18n[bn_BD-1000000000000000000000000000000-1.0 \u09a8\u09a8\u09bf\u09b2\u09bf\u09df\u09a8]
+FAILED tests/test_i18n.py::test_intword_i18n[bn_BD-1000000000000000000000000000000000-1.0 \u09a1\u09c7\u09b8\u09bf\u09b2\u09bf\u09df\u09a8]
+FAILED tests/test_i18n.py::test_intword_i18n[bn_BD-10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000-1.0 \u0997\u09c1\u0997\u09b2]
+FAILED tests/test_i18n.py::test_naturalsize_i18n[bn_BD-1-1 \u09ac\u09be\u0987\u099f]
+FAILED tests/test_i18n.py::test_naturalsize_i18n[bn_BD-42-42 \u09ac\u09be\u0987\u099f]
+FAILED tests/test_i18n.py::test_naturaldelta_one_year_i18n[bn_BD-370-1 \u09ac\u099b\u09b0, 5 \u09a6\u09bf\u09a8]
+FAILED tests/test_i18n.py::test_naturaldelta_one_year_i18n[bn_BD-396-1 \u09ac\u099b\u09b0, 1 \u09ae\u09be\u09b8]
+FAILED tests/test_i18n.py::test_naturaldelta_one_year_i18n[bn_BD-425-1 \u09ac\u099b\u09b0, 2 \u09ae\u09be\u09b8]
+10 failed, 869 passed, 2 skipped in 7.61s

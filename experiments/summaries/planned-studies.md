@@ -5,38 +5,6 @@
 Generated from [registry.csv](../registry.csv); original reports and frozen
 contracts remain authoritative. Summaries describe the dated study scope.
 
-## navigation-mcp-smoke
-
-**One authored required-use native MCP repair smoke** — 2026-11-08 · prepared
-
-One authored identity is frozen with 2209 bindings and current validation. Automatic approval review rejected the launch before process creation for repository-code egress; exact payload approval is pending. Zero model admissions.
-
-**Limits:** Required use and an authored fixture; no voluntary-adoption, reader/native comparison, isolated quality-term effect or practical-gain estimate. The 300-second native subscription run awaits explicit egress approval. Provider revision, seed and subscription debit remain unknown.
-
-Read first: [experiments/dependency_memory/navigation_mcp_smoke/README.md](../dependency_memory/navigation_mcp_smoke/README.md); [experiments/dependency_memory/results/navigation_mcp_smoke_2026-11-08/README.md](../dependency_memory/results/navigation_mcp_smoke_2026-11-08/README.md).
-
-Implementation: [experiments/dependency_memory/navigation_mcp_smoke](../dependency_memory/navigation_mcp_smoke).
-
-Protocol: [experiments/dependency_memory/navigation_mcp_smoke/PROTOCOL.md](../dependency_memory/navigation_mcp_smoke/PROTOCOL.md).
-
-Saved results: [experiments/dependency_memory/results/navigation_mcp_smoke_2026-11-08](../dependency_memory/results/navigation_mcp_smoke_2026-11-08).
-
-## mcp-policy-transfer
-
-**Fresh optional source policies through native MCP** — 2026-11-08 · prepared
-
-Ordered intake selects eight unused public repairs from 13 qualified candidates across four repositories, two novel to prior cohorts and five dependency-bearing. All selected original suites pass and target regressions fail base/pass reference. Sixty local controls and every failed attempt are retained; no model or selector screening calls. The 64 proposed identities remain unadmitted.
-
-**Limits:** Public historical tasks and overlapping repair families; declared optional test coverage and Windows compatibility setup. Separate smoke approval, real-project actor/runtime qualification and final prompts/access/analysis freeze remain gates. No efficacy, adoption or quality-term benefit measured.
-
-Read first: [experiments/dependency_memory/mcp_policy_transfer/README.md](../dependency_memory/mcp_policy_transfer/README.md); [experiments/dependency_memory/results/mcp_policy_transfer_2026-11-08/README.md](../dependency_memory/results/mcp_policy_transfer_2026-11-08/README.md).
-
-Implementation: [experiments/dependency_memory/mcp_policy_transfer](../dependency_memory/mcp_policy_transfer).
-
-Protocol: [experiments/dependency_memory/mcp_policy_transfer/PROTOCOL.md](../dependency_memory/mcp_policy_transfer/PROTOCOL.md); [experiments/dependency_memory/mcp_policy_transfer/INTAKE.md](../dependency_memory/mcp_policy_transfer/INTAKE.md); [experiments/dependency_memory/mcp_policy_transfer/PROMPT_TEMPLATE.md](../dependency_memory/mcp_policy_transfer/PROMPT_TEMPLATE.md).
-
-Saved results: [experiments/dependency_memory/results/mcp_policy_transfer_2026-11-08](../dependency_memory/results/mcp_policy_transfer_2026-11-08).
-
 ## rollback-pilot
 
 **Luna rollback experiment design and review** — 2026-10-08 · prepared

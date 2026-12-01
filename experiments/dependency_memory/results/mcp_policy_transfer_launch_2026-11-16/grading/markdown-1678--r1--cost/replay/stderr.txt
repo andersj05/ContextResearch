@@ -1,0 +1,116 @@
+................................................................................................................................s................................................................................ssssssssssssssssssssssssssssssssssssssssssssss.............................................................................ss......................................................................................................................................................................................................................................ss.................................................................sssssssssssssssssssssssssssssssssssssssss............................sssssssssssssssssss...FFFF.............................................................................................................................................................................................................................................................................................................................................................................................................................................................................
+======================================================================
+FAIL: test_consecutive_footnotes_before_setext_underline (test_syntax.extensions.test_footnotes.TestFootnotes.test_consecutive_footnotes_before_setext_underline)
+A setext underline after consecutive footnotes is a lazily indented line
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\jense\AppData\Local\ContextResearch\pilot-20261116\grading\markdown-1678--r1--cost\replay\tests\test_syntax\extensions\test_footnotes.py", line 372, in test_consecutive_footnotes_before_setext_underline
+    self.assertMarkdownRenders(
+  File "C:\Users\jense\AppData\Local\ContextResearch\pilot-20261116\grading\markdown-1678--r1--cost\replay\markdown\test_tools.py", line 77, in assertMarkdownRenders
+    self.assertMultiLineEqual(output, expected)
+AssertionError: '<div[193 chars]">\n<p>Footnote 2</p>\n<p>===&#160;<a class="f[110 chars]div>' != '<div[193 chars]">\n<h1>Footnote 2</h1>\n<p><a class="footnote[103 chars]div>'
+  <div class="footnote">
+  <hr />
+  <ol>
+  <li id="fn:1">
+  <p>Footnote 1&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+  </li>
+  <li id="fn:2">
+- <p>Footnote 2</p>
+?  ^             ^
++ <h1>Footnote 2</h1>
+?  ^^             ^^
+- <p>===&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+?    ---------
++ <p><a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+  </li>
+  </ol>
+  </div>
+
+
+======================================================================
+FAIL: test_consecutive_footnotes_last_multi_line (test_syntax.extensions.test_footnotes.TestFootnotes.test_consecutive_footnotes_last_multi_line)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\jense\AppData\Local\ContextResearch\pilot-20261116\grading\markdown-1678--r1--cost\replay\tests\test_syntax\extensions\test_footnotes.py", line 269, in test_consecutive_footnotes_last_multi_line
+    self.assertMarkdownRenders(
+  File "C:\Users\jense\AppData\Local\ContextResearch\pilot-20261116\grading\markdown-1678--r1--cost\replay\markdown\test_tools.py", line 77, in assertMarkdownRenders
+    self.assertMultiLineEqual(output, expected)
+AssertionError: '<div[205 chars]ote 2</p>\n<p>line 2&#160;<a class="footnote-b[101 chars]div>' != '<div[205 chars]ote 2\nline 2&#160;<a class="footnote-backref"[94 chars]div>'
+  <div class="footnote">
+  <hr />
+  <ol>
+  <li id="fn:1">
+  <p>Footnote 1&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+  </li>
+  <li id="fn:2">
+- <p>Footnote 2</p>
+?              ----
++ <p>Footnote 2
+- <p>line 2&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+? ---
++ line 2&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+  </li>
+  </ol>
+  </div>
+
+
+======================================================================
+FAIL: test_consecutive_footnotes_last_multi_line_lazy_indent (test_syntax.extensions.test_footnotes.TestFootnotes.test_consecutive_footnotes_last_multi_line_lazy_indent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\jense\AppData\Local\ContextResearch\pilot-20261116\grading\markdown-1678--r1--cost\replay\tests\test_syntax\extensions\test_footnotes.py", line 293, in test_consecutive_footnotes_last_multi_line_lazy_indent
+    self.assertMarkdownRenders(
+  File "C:\Users\jense\AppData\Local\ContextResearch\pilot-20261116\grading\markdown-1678--r1--cost\replay\markdown\test_tools.py", line 77, in assertMarkdownRenders
+    self.assertMultiLineEqual(output, expected)
+AssertionError: '<div[205 chars]ote 2</p>\n<p>line 2&#160;<a class="footnote-b[101 chars]div>' != '<div[205 chars]ote 2\nline 2&#160;<a class="footnote-backref"[94 chars]div>'
+  <div class="footnote">
+  <hr />
+  <ol>
+  <li id="fn:1">
+  <p>Footnote 1&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+  </li>
+  <li id="fn:2">
+- <p>Footnote 2</p>
+?              ----
++ <p>Footnote 2
+- <p>line 2&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+? ---
++ line 2&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+  </li>
+  </ol>
+  </div>
+
+
+======================================================================
+FAIL: test_consecutive_footnotes_last_multi_paragraph (test_syntax.extensions.test_footnotes.TestFootnotes.test_consecutive_footnotes_last_multi_paragraph)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\jense\AppData\Local\ContextResearch\pilot-20261116\grading\markdown-1678--r1--cost\replay\tests\test_syntax\extensions\test_footnotes.py", line 317, in test_consecutive_footnotes_last_multi_paragraph
+    self.assertMarkdownRenders(
+  File "C:\Users\jense\AppData\Local\ContextResearch\pilot-20261116\grading\markdown-1678--r1--cost\replay\markdown\test_tools.py", line 77, in assertMarkdownRenders
+    self.assertMultiLineEqual(output, expected)
+AssertionError: '<pre><code>paragraph 2\n</code></pre>\n<di[338 chars]div>' != '<div class="footnote">\n<hr />\n<ol>\n<li [319 chars]div>'
+- <pre><code>paragraph 2
+- </code></pre>
+  <div class="footnote">
+  <hr />
+  <ol>
+  <li id="fn:1">
+  <p>Footnote 1&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+  </li>
+  <li id="fn:2">
++ <p>Footnote 2</p>
+- <p>Footnote 2&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+?    ^^^^^^^^
++ <p>paragraph 2&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+?    ^^^^^^^^^
+  </li>
+  </ol>
+  </div>
+
+
+----------------------------------------------------------------------
+Ran 1187 tests in 5.320s
+
+FAILED (failures=4, skipped=111)

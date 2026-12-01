@@ -188,6 +188,38 @@ Protocol: [experiments/dependency_memory/handoff_reuse/ONLINE_PROTOCOL.md](../de
 
 Saved results: [experiments/dependency_memory/results/handoff_model_2026-11-18](../dependency_memory/results/handoff_model_2026-11-18).
 
+## navigation-mcp-smoke
+
+**One authored required-use native MCP repair smoke** — 2026-11-16 · checkpoint
+
+Original smoke admitted once and failed in CLI configuration before a model turn; unknown usage and failed unchanged patch retained. User separately authorizes authored-required-mcp-02: it completes in 72.750 seconds with 134368 total reported tokens, exact native MCP/journal packet matching, literal source checks, and two passing 19-case trusted grades.
+
+**Limits:** One authored prescribed-use repair, not voluntary adoption or a comparative practical-gain estimate. First failed launch remains unknown-cost. No smoke identity is retried; additional identity explicitly increases maximum combined native process allowance to 650 minutes. Provider revision, sampling seed and debit remain unknown.
+
+Read first: [experiments/dependency_memory/navigation_mcp_smoke/README.md](../dependency_memory/navigation_mcp_smoke/README.md); [experiments/dependency_memory/results/navigation_mcp_smoke_2026-11-08/README.md](../dependency_memory/results/navigation_mcp_smoke_2026-11-08/README.md); [experiments/dependency_memory/results/mcp_policy_transfer_launch_2026-11-16/README.md](../dependency_memory/results/mcp_policy_transfer_launch_2026-11-16/README.md).
+
+Implementation: [experiments/dependency_memory/navigation_mcp_smoke](../dependency_memory/navigation_mcp_smoke).
+
+Protocol: [experiments/dependency_memory/navigation_mcp_smoke/PROTOCOL.md](../dependency_memory/navigation_mcp_smoke/PROTOCOL.md); [experiments/dependency_memory/mcp_policy_transfer/launch_2026_11_16/AMENDMENT.md](../dependency_memory/mcp_policy_transfer/launch_2026_11_16/AMENDMENT.md); [experiments/dependency_memory/mcp_policy_transfer/compatibility_2026_11_16/PROPOSAL.md](../dependency_memory/mcp_policy_transfer/compatibility_2026_11_16/PROPOSAL.md); [experiments/dependency_memory/mcp_policy_transfer/execution_2026_11_16/ADOPTION.md](../dependency_memory/mcp_policy_transfer/execution_2026_11_16/ADOPTION.md).
+
+Saved results: [experiments/dependency_memory/results/navigation_mcp_smoke_2026-11-08](../dependency_memory/results/navigation_mcp_smoke_2026-11-08); [experiments/dependency_memory/results/mcp_policy_transfer_launch_2026-11-16/smoke-rebuild-02](../dependency_memory/results/mcp_policy_transfer_launch_2026-11-16/smoke-rebuild-02); [experiments/dependency_memory/results/mcp_policy_transfer_launch_2026-11-16/compatibility-smoke-02](../dependency_memory/results/mcp_policy_transfer_launch_2026-11-16/compatibility-smoke-02).
+
+## mcp-policy-transfer
+
+**Fresh optional source policies through native MCP** — 2026-11-16 · completed
+
+All 64 native identities complete with known usage and matching independent replays of 49200 named case outcomes. Native and reader pass 12/16, cost 13/16, bundle 14/16. Bundle uses 6.508% more tokens and 6.774% more time than native; all gains over native are on one task in one repository. Joint primary and selector-use gates fail. Only one of 48 helper-enabled identities calls the helper; bundle adoption is 0/16.
+
+**Limits:** Selected eight-task development pilot; no significance, equivalence, size-scaling or draft-0.4 theorem validation. Bundle passes the reader-only quality contrast and the cost-only efficiency contrast, neither rescuing the joint gate; no bundle/cost packets expose the evidence penalty. Approved public-only Boltons exclusions retain full trusted grading. Failed first smoke remains unknown-cost; successful second smoke is separate. Provider revision, sampling seed, debit and complete preparation wall time remain unavailable.
+
+Read first: [research/MCP_POLICY_TRANSFER_FINDINGS_2026-11-16.md](../../research/MCP_POLICY_TRANSFER_FINDINGS_2026-11-16.md); [experiments/dependency_memory/results/mcp_policy_transfer_launch_2026-11-16/REPORT.md](../dependency_memory/results/mcp_policy_transfer_launch_2026-11-16/REPORT.md); [experiments/dependency_memory/mcp_policy_transfer/design_2026-11-16/PROTOCOL.md](../dependency_memory/mcp_policy_transfer/design_2026-11-16/PROTOCOL.md); [experiments/dependency_memory/mcp_policy_transfer/design_2026-11-16/LAUNCH_READINESS.md](../dependency_memory/mcp_policy_transfer/design_2026-11-16/LAUNCH_READINESS.md); [experiments/dependency_memory/results/mcp_policy_transfer_2026-11-08/README.md](../dependency_memory/results/mcp_policy_transfer_2026-11-08/README.md); [experiments/dependency_memory/results/mcp_policy_transfer_launch_2026-11-16/README.md](../dependency_memory/results/mcp_policy_transfer_launch_2026-11-16/README.md); [experiments/dependency_memory/results/mcp_policy_transfer_launch_2026-11-16/LIVE_RUN.md](../dependency_memory/results/mcp_policy_transfer_launch_2026-11-16/LIVE_RUN.md).
+
+Implementation: [experiments/dependency_memory/mcp_policy_transfer](../dependency_memory/mcp_policy_transfer); [scripts/audit_mcp_policy_transfer.py](../../scripts/audit_mcp_policy_transfer.py).
+
+Protocol: [experiments/dependency_memory/mcp_policy_transfer/PROTOCOL.md](../dependency_memory/mcp_policy_transfer/PROTOCOL.md); [experiments/dependency_memory/mcp_policy_transfer/INTAKE.md](../dependency_memory/mcp_policy_transfer/INTAKE.md); [experiments/dependency_memory/mcp_policy_transfer/PROMPT_TEMPLATE.md](../dependency_memory/mcp_policy_transfer/PROMPT_TEMPLATE.md); [experiments/dependency_memory/mcp_policy_transfer/design_2026-11-16/PROTOCOL.md](../dependency_memory/mcp_policy_transfer/design_2026-11-16/PROTOCOL.md); [experiments/dependency_memory/mcp_policy_transfer/design_2026-11-16/SUCCESS_CRITERIA.json](../dependency_memory/mcp_policy_transfer/design_2026-11-16/SUCCESS_CRITERIA.json); [experiments/dependency_memory/mcp_policy_transfer/design_2026-11-16/SCHEDULE.json](../dependency_memory/mcp_policy_transfer/design_2026-11-16/SCHEDULE.json); [experiments/dependency_memory/mcp_policy_transfer/launch_2026_11_16/AMENDMENT.md](../dependency_memory/mcp_policy_transfer/launch_2026_11_16/AMENDMENT.md); [experiments/dependency_memory/mcp_policy_transfer/compatibility_2026_11_16/PROPOSAL.md](../dependency_memory/mcp_policy_transfer/compatibility_2026_11_16/PROPOSAL.md); [experiments/dependency_memory/mcp_policy_transfer/execution_2026_11_16/ADOPTION.md](../dependency_memory/mcp_policy_transfer/execution_2026_11_16/ADOPTION.md); [experiments/dependency_memory/mcp_policy_transfer/execution_2026_11_16/EXECUTION_NOTES.md](../dependency_memory/mcp_policy_transfer/execution_2026_11_16/EXECUTION_NOTES.md).
+
+Saved results: [experiments/dependency_memory/results/mcp_policy_transfer_2026-11-08](../dependency_memory/results/mcp_policy_transfer_2026-11-08); [experiments/dependency_memory/results/mcp_policy_transfer_design_2026-11-16](../dependency_memory/results/mcp_policy_transfer_design_2026-11-16); [experiments/dependency_memory/results/mcp_policy_transfer_launch_2026-11-16](../dependency_memory/results/mcp_policy_transfer_launch_2026-11-16).
+
 ## native-tool-transfer
 
 **Optional source tools against an ordinary native tool baseline** — 2026-11-08 · closed-with-gaps

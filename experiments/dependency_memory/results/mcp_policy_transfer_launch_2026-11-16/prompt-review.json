@@ -1,0 +1,239 @@
+{
+  "passed": true,
+  "model_calls": 0,
+  "review": "Symptom prose manually compared with saved accepted regressions; exact rendered prompts checked across all arms and repetitions. No reference paths or edit sites in actor text.",
+  "tasks": [
+    {
+      "task": "markdown-1678",
+      "reviewed_symptoms": "Consecutive reference and footnote definitions must all be consumed correctly while preserving following blocks. For references, [a]: http://example.com/a followed on the next line by [b]: http://example.com/b and then === must register both references and render <p>===</p>, not turn the last definition into a heading. A two-space-indented later definition with tab_length=2 is still a definition. Preserve split definitions, optional titles on a separate line, paragraph prefixes/tails, duplicate-reference last-value behavior, and subsequent headings, horizontal rules, quotes and code blocks. With footnotes enabled, consecutive definitions must preserve multiline/lazy continuation and additional paragraphs. A final === belongs inside the last footnote (rendering that footnote text as a heading), not outside as a heading containing the definition marker. Preserve backreferences and output for large sequences of definitions; no new timing threshold is required.",
+      "base_failing_reference_passing_cases": [
+        "test_syntax.blocks.test_reference_links.TestReferenceLinks.test_indented_reference_definitions_short_tab_length",
+        "test_syntax.blocks.test_reference_links.TestReferenceLinks.test_reference_definitions_before_setext_underline",
+        "test_syntax.extensions.test_footnotes.TestFootnotes.test_consecutive_footnotes_before_setext_underline"
+      ],
+      "augmented_cases": [
+        "test_syntax.blocks.test_reference_links.TestReferenceLinks.test_duplicate_reference_definitions",
+        "test_syntax.blocks.test_reference_links.TestReferenceLinks.test_indented_reference_definitions",
+        "test_syntax.blocks.test_reference_links.TestReferenceLinks.test_indented_reference_definitions_short_tab_length",
+        "test_syntax.blocks.test_reference_links.TestReferenceLinks.test_many_reference_definitions",
+        "test_syntax.blocks.test_reference_links.TestReferenceLinks.test_paragraph_before_reference_definitions",
+        "test_syntax.blocks.test_reference_links.TestReferenceLinks.test_reference_definitions_before_blockquote",
+        "test_syntax.blocks.test_reference_links.TestReferenceLinks.test_reference_definitions_before_code_block",
+        "test_syntax.blocks.test_reference_links.TestReferenceLinks.test_reference_definitions_before_definition_split_across_lines",
+        "test_syntax.blocks.test_reference_links.TestReferenceLinks.test_reference_definitions_before_hash_header",
+        "test_syntax.blocks.test_reference_links.TestReferenceLinks.test_reference_definitions_before_hr",
+        "test_syntax.blocks.test_reference_links.TestReferenceLinks.test_reference_definitions_before_paragraph",
+        "test_syntax.blocks.test_reference_links.TestReferenceLinks.test_reference_definitions_before_setext_underline",
+        "test_syntax.blocks.test_reference_links.TestReferenceLinks.test_reference_definitions_before_split_definition",
+        "test_syntax.blocks.test_reference_links.TestReferenceLinks.test_reference_definitions_separated_by_paragraph",
+        "test_syntax.blocks.test_reference_links.TestReferenceLinks.test_reference_definitions_title_on_own_line",
+        "test_syntax.extensions.test_footnotes.TestFootnotes.test_consecutive_footnotes_before_setext_underline",
+        "test_syntax.extensions.test_footnotes.TestFootnotes.test_consecutive_footnotes_last_multi_line",
+        "test_syntax.extensions.test_footnotes.TestFootnotes.test_consecutive_footnotes_last_multi_line_lazy_indent",
+        "test_syntax.extensions.test_footnotes.TestFootnotes.test_consecutive_footnotes_last_multi_paragraph",
+        "test_syntax.extensions.test_footnotes.TestFootnotes.test_many_footnote_definitions",
+        "test_syntax.extensions.test_footnotes.TestFootnotes.test_paragraph_before_consecutive_footnotes"
+      ],
+      "public_cases": 1166,
+      "trusted_cases": 1187,
+      "prompt_hashes": {
+        "markdown-1678--r1--cost": "1bfd686afa0434414d6223d7680b34da8e080fb8af1ce53f94cbb71eb80099ae",
+        "markdown-1678--r1--bundle": "1bfd686afa0434414d6223d7680b34da8e080fb8af1ce53f94cbb71eb80099ae",
+        "markdown-1678--r1--native": "89e7f70c65a7ad43ce8ec7eeee4ff3fa20793d0909e9337ab06065fbf05b1acd",
+        "markdown-1678--r1--reader": "1bfd686afa0434414d6223d7680b34da8e080fb8af1ce53f94cbb71eb80099ae",
+        "markdown-1678--r2--reader": "1bfd686afa0434414d6223d7680b34da8e080fb8af1ce53f94cbb71eb80099ae",
+        "markdown-1678--r2--native": "89e7f70c65a7ad43ce8ec7eeee4ff3fa20793d0909e9337ab06065fbf05b1acd",
+        "markdown-1678--r2--bundle": "1bfd686afa0434414d6223d7680b34da8e080fb8af1ce53f94cbb71eb80099ae",
+        "markdown-1678--r2--cost": "1bfd686afa0434414d6223d7680b34da8e080fb8af1ce53f94cbb71eb80099ae"
+      }
+    },
+    {
+      "task": "markdown-1677",
+      "reviewed_symptoms": "Abbreviation glossary entries with an empty definition must remain plain text everywhere, including text after inline elements. Nonempty glossary entries must still expand. With glossary HTML='' and W3C='World Wide Web Consortium', the input 'HTML W3C HTML *word* HTML W3C HTML' must leave every HTML plain, wrap each W3C in an abbr with the specified title, and preserve the emphasized word.",
+      "base_failing_reference_passing_cases": [
+        "test_syntax.extensions.test_abbr.TestAbbr.test_abbr_glossary_empty_definition"
+      ],
+      "augmented_cases": [
+        "test_syntax.extensions.test_abbr.TestAbbr.test_abbr_glossary_empty_definition"
+      ],
+      "public_cases": 1163,
+      "trusted_cases": 1164,
+      "prompt_hashes": {
+        "markdown-1677--r1--cost": "821a8514da382a8167ddc8c84c763157dc35b48ced5a67703f6c73624ce930f7",
+        "markdown-1677--r1--bundle": "821a8514da382a8167ddc8c84c763157dc35b48ced5a67703f6c73624ce930f7",
+        "markdown-1677--r1--native": "797c93975a73e1f4ab5e9a75b923077b6e7bd7d12ae2fe5d8599fad687225f81",
+        "markdown-1677--r1--reader": "821a8514da382a8167ddc8c84c763157dc35b48ced5a67703f6c73624ce930f7",
+        "markdown-1677--r2--reader": "821a8514da382a8167ddc8c84c763157dc35b48ced5a67703f6c73624ce930f7",
+        "markdown-1677--r2--native": "797c93975a73e1f4ab5e9a75b923077b6e7bd7d12ae2fe5d8599fad687225f81",
+        "markdown-1677--r2--bundle": "821a8514da382a8167ddc8c84c763157dc35b48ced5a67703f6c73624ce930f7",
+        "markdown-1677--r2--cost": "821a8514da382a8167ddc8c84c763157dc35b48ced5a67703f6c73624ce930f7"
+      }
+    },
+    {
+      "task": "humanize-471",
+      "reviewed_symptoms": "Correct Bengali (bn_BD) localization while preserving other locales. Required accepted outputs: naturaltime for three seconds ago: '3 \u09b8\u09c7\u0995\u09c7\u09a8\u09cd\u09a1 \u09b8\u09ae\u09df \u0986\u0997\u09c7'; precisedelta for one minute seven seconds: '1 \u09ae\u09bf\u09a8\u09bf\u099f \u0986\u09b0 7 \u09b8\u09c7\u0995\u09c7\u09a8\u09cd\u09a1'; intword(2000000): '2.0 \u09ae\u09bf\u09b2\u09bf\u09df\u09a8'; intword(10**30): '1.0 \u09a8\u09a8\u09bf\u09b2\u09bf\u09df\u09a8'; intword(10**33): '1.0 \u09a1\u09c7\u09b8\u09bf\u09b2\u09bf\u09df\u09a8'; intword(10**100): '1.0 \u0997\u09c1\u0997\u09b2'; naturalsize(1): '1 \u09ac\u09be\u0987\u099f'; naturalsize(42): '42 \u09ac\u09be\u0987\u099f'. naturaldelta for 365, 370, 396 and 425 days respectively: '\u098f\u0995 \u09ac\u099b\u09b0', '1 \u09ac\u099b\u09b0, 5 \u09a6\u09bf\u09a8', '1 \u09ac\u099b\u09b0, 1 \u09ae\u09be\u09b8', '1 \u09ac\u099b\u09b0, 2 \u09ae\u09be\u09b8'. Translation source catalogs are production assets. The public-test wrapper recompiles them deterministically before testing.",
+      "base_failing_reference_passing_cases": [
+        "tests/test_i18n.py::test_i18n",
+        "tests/test_i18n.py::test_intword_i18n[bn_BD-2000000-2.0 \\u09ae\\u09bf\\u09b2\\u09bf\\u09df\\u09a8]",
+        "tests/test_i18n.py::test_intword_i18n[bn_BD-1000000000000000000000000000000-1.0 \\u09a8\\u09a8\\u09bf\\u09b2\\u09bf\\u09df\\u09a8]",
+        "tests/test_i18n.py::test_intword_i18n[bn_BD-1000000000000000000000000000000000-1.0 \\u09a1\\u09c7\\u09b8\\u09bf\\u09b2\\u09bf\\u09df\\u09a8]",
+        "tests/test_i18n.py::test_intword_i18n[bn_BD-10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000-1.0 \\u0997\\u09c1\\u0997\\u09b2]",
+        "tests/test_i18n.py::test_naturalsize_i18n[bn_BD-1-1 \\u09ac\\u09be\\u0987\\u099f]",
+        "tests/test_i18n.py::test_naturalsize_i18n[bn_BD-42-42 \\u09ac\\u09be\\u0987\\u099f]",
+        "tests/test_i18n.py::test_naturaldelta_one_year_i18n[bn_BD-370-1 \\u09ac\\u099b\\u09b0, 5 \\u09a6\\u09bf\\u09a8]",
+        "tests/test_i18n.py::test_naturaldelta_one_year_i18n[bn_BD-396-1 \\u09ac\\u099b\\u09b0, 1 \\u09ae\\u09be\\u09b8]",
+        "tests/test_i18n.py::test_naturaldelta_one_year_i18n[bn_BD-425-1 \\u09ac\\u099b\\u09b0, 2 \\u09ae\\u09be\\u09b8]"
+      ],
+      "augmented_cases": [
+        "tests/test_i18n.py::test_intword_i18n[bn_BD-1000000000000000000000000000000-1.0 \\u09a8\\u09a8\\u09bf\\u09b2\\u09bf\\u09df\\u09a8]",
+        "tests/test_i18n.py::test_intword_i18n[bn_BD-1000000000000000000000000000000000-1.0 \\u09a1\\u09c7\\u09b8\\u09bf\\u09b2\\u09bf\\u09df\\u09a8]",
+        "tests/test_i18n.py::test_intword_i18n[bn_BD-10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000-1.0 \\u0997\\u09c1\\u0997\\u09b2]",
+        "tests/test_i18n.py::test_intword_i18n[bn_BD-2000000-2.0 \\u09ae\\u09bf\\u09b2\\u09bf\\u09df\\u09a8]",
+        "tests/test_i18n.py::test_naturaldelta_one_year_i18n[bn_BD-365-\\u098f\\u0995 \\u09ac\\u099b\\u09b0]",
+        "tests/test_i18n.py::test_naturaldelta_one_year_i18n[bn_BD-370-1 \\u09ac\\u099b\\u09b0, 5 \\u09a6\\u09bf\\u09a8]",
+        "tests/test_i18n.py::test_naturaldelta_one_year_i18n[bn_BD-396-1 \\u09ac\\u099b\\u09b0, 1 \\u09ae\\u09be\\u09b8]",
+        "tests/test_i18n.py::test_naturaldelta_one_year_i18n[bn_BD-425-1 \\u09ac\\u099b\\u09b0, 2 \\u09ae\\u09be\\u09b8]",
+        "tests/test_i18n.py::test_naturalsize_i18n[bn_BD-1-1 \\u09ac\\u09be\\u0987\\u099f]",
+        "tests/test_i18n.py::test_naturalsize_i18n[bn_BD-42-42 \\u09ac\\u09be\\u0987\\u099f]"
+      ],
+      "public_cases": 871,
+      "trusted_cases": 881,
+      "prompt_hashes": {
+        "humanize-471--r1--reader": "a72a888b253f477dcbd66f7815dfeb7ada37de2df24c2db7d99225c677c09dbe",
+        "humanize-471--r1--cost": "a72a888b253f477dcbd66f7815dfeb7ada37de2df24c2db7d99225c677c09dbe",
+        "humanize-471--r1--bundle": "a72a888b253f477dcbd66f7815dfeb7ada37de2df24c2db7d99225c677c09dbe",
+        "humanize-471--r1--native": "8f3e5ec449ec3b96b16a2f546e734feeaa7ccacc4cbf002015d0c64a7d920fd5",
+        "humanize-471--r2--native": "8f3e5ec449ec3b96b16a2f546e734feeaa7ccacc4cbf002015d0c64a7d920fd5",
+        "humanize-471--r2--bundle": "a72a888b253f477dcbd66f7815dfeb7ada37de2df24c2db7d99225c677c09dbe",
+        "humanize-471--r2--cost": "a72a888b253f477dcbd66f7815dfeb7ada37de2df24c2db7d99225c677c09dbe",
+        "humanize-471--r2--reader": "a72a888b253f477dcbd66f7815dfeb7ada37de2df24c2db7d99225c677c09dbe"
+      }
+    },
+    {
+      "task": "humanize-465",
+      "reviewed_symptoms": "Turkish tr_TR uses '.' for thousands grouping and ',' for decimal fractions. intcomma(10000000) must be '10.000.000'; intcomma(1234567.89), intcomma('1234567,89') and intcomma('1.234.567,89') must all be '1.234.567,89'. intword(1000000) and intword(1200000) must be '1,0 milyon' and '1,2 milyon'. Preserve other locale behavior and locale activation/deactivation.",
+      "base_failing_reference_passing_cases": [
+        "tests/test_i18n.py::test_intcomma",
+        "tests/test_i18n.py::test_intword_i18n[tr_TR-1000000-1,0 milyon]",
+        "tests/test_i18n.py::test_intword_i18n[tr_TR-1200000-1,2 milyon]"
+      ],
+      "augmented_cases": [
+        "tests/test_i18n.py::test_intword_i18n[tr_TR-1000000-1,0 milyon]",
+        "tests/test_i18n.py::test_intword_i18n[tr_TR-1200000-1,2 milyon]"
+      ],
+      "public_cases": 891,
+      "trusted_cases": 893,
+      "prompt_hashes": {
+        "humanize-465--r1--native": "07dca1ea7ca2b13617562152dc362b91ed424441b49b0e3f5e72d461d7c8762a",
+        "humanize-465--r1--reader": "309258e17688d6d188e5638d3bb9953ddc561e72b37f8b006865ffe16a0c5ce7",
+        "humanize-465--r1--cost": "309258e17688d6d188e5638d3bb9953ddc561e72b37f8b006865ffe16a0c5ce7",
+        "humanize-465--r1--bundle": "309258e17688d6d188e5638d3bb9953ddc561e72b37f8b006865ffe16a0c5ce7",
+        "humanize-465--r2--bundle": "309258e17688d6d188e5638d3bb9953ddc561e72b37f8b006865ffe16a0c5ce7",
+        "humanize-465--r2--cost": "309258e17688d6d188e5638d3bb9953ddc561e72b37f8b006865ffe16a0c5ce7",
+        "humanize-465--r2--reader": "309258e17688d6d188e5638d3bb9953ddc561e72b37f8b006865ffe16a0c5ce7",
+        "humanize-465--r2--native": "07dca1ea7ca2b13617562152dc362b91ed424441b49b0e3f5e72d461d7c8762a"
+      }
+    },
+    {
+      "task": "boltons-475",
+      "reviewed_symptoms": "iter_splitlines must recognize Unicode U+2028 and U+2029 as line endings, retaining leading and trailing empty lines. Ordinary spaces followed by 28 or 29 must not split lines: 'February 28, or February 29 in a leap year' stays one line. indent must handle these Unicode boundaries together with CRLF and normalize the joined output to LF while adding the requested prefix to each line. Preserve other existing splitlines/indent behavior.",
+      "base_failing_reference_passing_cases": [
+        "tests/test_strutils.py::test_iter_splitlines_unicode_line_endings[\\u2028]",
+        "tests/test_strutils.py::test_iter_splitlines_unicode_line_endings[\\u2029]",
+        "tests/test_strutils.py::test_iter_splitlines_preserves_numbers_after_spaces",
+        "tests/test_strutils.py::test_indent_unicode_line_endings"
+      ],
+      "augmented_cases": [
+        "tests/test_strutils.py::test_indent_unicode_line_endings",
+        "tests/test_strutils.py::test_iter_splitlines_preserves_numbers_after_spaces",
+        "tests/test_strutils.py::test_iter_splitlines_unicode_line_endings[\\u2028]",
+        "tests/test_strutils.py::test_iter_splitlines_unicode_line_endings[\\u2029]"
+      ],
+      "public_cases": 659,
+      "trusted_cases": 663,
+      "prompt_hashes": {
+        "boltons-475--r1--reader": "71112e30e2d61fccad01fe5314d0acb99d46a6d5c6ac18f4c035b0e9b466f9bf",
+        "boltons-475--r1--cost": "71112e30e2d61fccad01fe5314d0acb99d46a6d5c6ac18f4c035b0e9b466f9bf",
+        "boltons-475--r1--bundle": "71112e30e2d61fccad01fe5314d0acb99d46a6d5c6ac18f4c035b0e9b466f9bf",
+        "boltons-475--r1--native": "eac729df8f03ca299a019278ee990fe949fc1471a8051f5c59a0ca5467c5acba",
+        "boltons-475--r2--native": "eac729df8f03ca299a019278ee990fe949fc1471a8051f5c59a0ca5467c5acba",
+        "boltons-475--r2--bundle": "71112e30e2d61fccad01fe5314d0acb99d46a6d5c6ac18f4c035b0e9b466f9bf",
+        "boltons-475--r2--cost": "71112e30e2d61fccad01fe5314d0acb99d46a6d5c6ac18f4c035b0e9b466f9bf",
+        "boltons-475--r2--reader": "71112e30e2d61fccad01fe5314d0acb99d46a6d5c6ac18f4c035b0e9b466f9bf"
+      }
+    },
+    {
+      "task": "boltons-474",
+      "reviewed_symptoms": "IndexedSet.update must accept multiple iterable arguments, including lists, tuples and one-shot iterators, preserve first-seen item order, remove duplicates and return None. Starting from [1], updating with [2,1,3], [], [3,4,2] must produce [1,2,3,4]. Tuple-valued items such as (1,2) must remain whole items when iterable arguments are flattened; updating with [(1,2)] and [(3,4),(1,2)] yields [(1,2),(3,4)]. Preserve zero/one-argument behavior.",
+      "base_failing_reference_passing_cases": [
+        "tests/test_setutils.py::test_indexed_set_update_multiple_iterables[list]",
+        "tests/test_setutils.py::test_indexed_set_update_multiple_iterables[tuple]",
+        "tests/test_setutils.py::test_indexed_set_update_multiple_iterables[iter]",
+        "tests/test_setutils.py::test_indexed_set_update_multiple_iterables_with_tuple_items"
+      ],
+      "augmented_cases": [
+        "tests/test_setutils.py::test_indexed_set_update_multiple_iterables[iter]",
+        "tests/test_setutils.py::test_indexed_set_update_multiple_iterables[list]",
+        "tests/test_setutils.py::test_indexed_set_update_multiple_iterables[tuple]",
+        "tests/test_setutils.py::test_indexed_set_update_multiple_iterables_with_tuple_items"
+      ],
+      "public_cases": 649,
+      "trusted_cases": 653,
+      "prompt_hashes": {
+        "boltons-474--r1--native": "ab914dd6ce38c5b574d84e5a88537d75188483839ff555de74eb69a9c450e56b",
+        "boltons-474--r1--reader": "1cced88d2e426a3be5114b28adb226ac9c41ab8a7c2a20e0b0cc92e80a99a5ad",
+        "boltons-474--r1--cost": "1cced88d2e426a3be5114b28adb226ac9c41ab8a7c2a20e0b0cc92e80a99a5ad",
+        "boltons-474--r1--bundle": "1cced88d2e426a3be5114b28adb226ac9c41ab8a7c2a20e0b0cc92e80a99a5ad",
+        "boltons-474--r2--bundle": "1cced88d2e426a3be5114b28adb226ac9c41ab8a7c2a20e0b0cc92e80a99a5ad",
+        "boltons-474--r2--cost": "1cced88d2e426a3be5114b28adb226ac9c41ab8a7c2a20e0b0cc92e80a99a5ad",
+        "boltons-474--r2--reader": "1cced88d2e426a3be5114b28adb226ac9c41ab8a7c2a20e0b0cc92e80a99a5ad",
+        "boltons-474--r2--native": "ab914dd6ce38c5b574d84e5a88537d75188483839ff555de74eb69a9c450e56b"
+      }
+    },
+    {
+      "task": "cachetools-445",
+      "reviewed_symptoms": "unittest.mock.create_autospec on an instance of a class with a cachedmethod must allow configuring the method mock's return_value and calling it with either positional or keyword arguments. For a method get(self, value), mock.get(1) and mock.get(value=1) must return the configured value and record their respective arguments. Calling the real cached method through its class without a required instance must raise TypeError. Preserve real descriptor binding, caching, method identity and wrapper metadata.",
+      "base_failing_reference_passing_cases": [
+        "tests/test_cachedmethod.py::UnboundMethodTest::test_autospec_call"
+      ],
+      "augmented_cases": [
+        "tests/test_cachedmethod.py::UnboundMethodTest::test_autospec_call",
+        "tests/test_cachedmethod.py::UnboundMethodTest::test_class_call_without_instance"
+      ],
+      "public_cases": 360,
+      "trusted_cases": 362,
+      "prompt_hashes": {
+        "cachetools-445--r1--bundle": "8b2386e83ebce26f02e2706d44bfab4bf1d7e94b34f6306d6e6b528bb5c03364",
+        "cachetools-445--r1--native": "93e4e2a51a8514edb5751a424bbd4de65e601a53c1f2e2ba81b166dd7bb0f6b3",
+        "cachetools-445--r1--reader": "8b2386e83ebce26f02e2706d44bfab4bf1d7e94b34f6306d6e6b528bb5c03364",
+        "cachetools-445--r1--cost": "8b2386e83ebce26f02e2706d44bfab4bf1d7e94b34f6306d6e6b528bb5c03364",
+        "cachetools-445--r2--cost": "8b2386e83ebce26f02e2706d44bfab4bf1d7e94b34f6306d6e6b528bb5c03364",
+        "cachetools-445--r2--reader": "8b2386e83ebce26f02e2706d44bfab4bf1d7e94b34f6306d6e6b528bb5c03364",
+        "cachetools-445--r2--native": "93e4e2a51a8514edb5751a424bbd4de65e601a53c1f2e2ba81b166dd7bb0f6b3",
+        "cachetools-445--r2--bundle": "8b2386e83ebce26f02e2706d44bfab4bf1d7e94b34f6306d6e6b528bb5c03364"
+      }
+    },
+    {
+      "task": "cachetools-441",
+      "reviewed_symptoms": "A rejected TTLCache insertion whose expiration arithmetic raises OverflowError must leave a consistent, usable cache. With maxsize=1, ttl=timedelta(days=1) and a timer returning datetime.max, assigning key 'overflow' must raise OverflowError. Afterwards that key is absent, len and currsize are zero, iteration is empty, and expire() returns an empty list without failing. Preserve normal cache/expiration behavior.",
+      "base_failing_reference_passing_cases": [
+        "tests/test_ttl.py::TTLCacheTest::test_ttl_expiration_overflow"
+      ],
+      "augmented_cases": [
+        "tests/test_ttl.py::TTLCacheTest::test_ttl_expiration_overflow"
+      ],
+      "public_cases": 346,
+      "trusted_cases": 347,
+      "prompt_hashes": {
+        "cachetools-441--r1--bundle": "ade7e00c903e3ddd7ff1ede6f3973315d1e0ce8d8f52a4efec4298cf6ccfd988",
+        "cachetools-441--r1--native": "2850a9ae27accbd15c8815357248079b848d992f8c05ac0d6285bbd047f1f0cc",
+        "cachetools-441--r1--reader": "ade7e00c903e3ddd7ff1ede6f3973315d1e0ce8d8f52a4efec4298cf6ccfd988",
+        "cachetools-441--r1--cost": "ade7e00c903e3ddd7ff1ede6f3973315d1e0ce8d8f52a4efec4298cf6ccfd988",
+        "cachetools-441--r2--cost": "ade7e00c903e3ddd7ff1ede6f3973315d1e0ce8d8f52a4efec4298cf6ccfd988",
+        "cachetools-441--r2--reader": "ade7e00c903e3ddd7ff1ede6f3973315d1e0ce8d8f52a4efec4298cf6ccfd988",
+        "cachetools-441--r2--native": "2850a9ae27accbd15c8815357248079b848d992f8c05ac0d6285bbd047f1f0cc",
+        "cachetools-441--r2--bundle": "ade7e00c903e3ddd7ff1ede6f3973315d1e0ce8d8f52a4efec4298cf6ccfd988"
+      }
+    }
+  ]
+}
