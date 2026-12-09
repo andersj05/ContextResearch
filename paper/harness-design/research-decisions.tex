@@ -1,34 +1,40 @@
-\subsection{What can the researcher change?}\label{sec:research-decisions}
+\subsection{What could a reply change?}\label{sec:research-decisions}
 
-On the symmetry brief, the researcher can redirect the investigator's
-remaining hour. A reply after dispatch might still help the lead
-interpret what the investigator finds.
+On the symmetry brief, one question could change how the lead assigns
+the investigator. \emph{Would a proof under symmetry settle your decision, or
+should I use the hour to look for a counterexample without that
+assumption?} If the researcher needs the restricted lemma, the
+investigator can start its proof. If the researcher is deciding
+whether to pursue the general conjecture, a counterexample would
+settle that decision. Once the investigator has spent the hour, the
+same reply can help the writer explain the result, but there is no
+time to carry out the other investigation.
 
 Fix a model release \(k\), a workload and the goal on each brief. Let
-\(X\) be the evidence the lead can use at dispatch. Write \(L_{C,k}\)
-for the delivered loss if it continues now and \(L_{Q,k}\) if it
-asks now. Both include subsequent work and any later opportunities
-to ask. Charge the researcher's time and the consequences of delay
-or silence. The saving available at dispatch is
+\(X\) be the evidence available when the lead must decide, including
+any assessment it can make of the draft. Let \(L_{C,k}\) be the loss
+of continuing now and \(L_{Q,k}\) the loss of asking now. Each branch
+runs through the deadline. The first can include a later request. The
+second includes the researcher's time and the work delivered after a
+prompt answer, a late answer or silence. The saving from asking on
+briefs with evidence \(x\) is
 \begin{equation}
  g_k(x)=\E[L_{C,k}-L_{Q,k}\mid X=x]. \label{eq:ask-gain}
 \end{equation}
-Ask where this quantity is positive. At equality either choice
-has the same expected cost. The best rule using \(X\) therefore saves
-\(\E[\max(0,g_k(X))]\) over always continuing. Each time a rule
-using only \(X\) and independent randomization chooses the more
-expensive branch, its conditional excess loss is \(|g_k(X)|\).
-This extends the familiar comparison between a classifier's
-prediction and deferring a label to an expert
-\cite[Prop.~2]{mozannar2020} to the work that follows the reply.
+Asking pays where \(g_k(x)>0\). Continuing pays where \(g_k(x)<0\),
+and either action gives the same expected loss at equality.
+This is the conditional comparison familiar from deferring a label
+to an expert \cite[Prop.~2]{mozannar2020}. Here the researcher may
+supply a goal, while the agent still has to do the work.
 
 \begin{table}[htbp]
 \centering
-\caption{Illustrative briefs. An error costs one unit and a request
-costs \(0.05\).}\label{tab:help-value}
+\caption{Two illustrative briefs with the same unaided error rate.
+An incorrect deliverable costs one unit and asking costs \(0.05\).}
+\label{tab:help-value}
 \begin{tabular}{@{}lrrr@{}}
 \toprule
-Brief & Unaided error & Error after asking & Net saving\\
+Brief & Unaided error & Error after asking & Net saving from asking\\
 \midrule
 Ambiguous goal & 30\% & 10\% & \(+0.15\)\\
 Calculation    & 30\% & 30\% & \(-0.05\)\\
@@ -36,7 +42,64 @@ Calculation    & 30\% & 30\% & \(-0.05\)\\
 \end{tabular}
 \end{table}
 
-In Table~\ref{tab:help-value}, the researcher can clarify a goal but
-cannot check the calculation. In an equal mix, asking only about
-ambiguous goals saves \(0.075\) per brief over always continuing.
-The same number of requests allocated at random saves \(0.025\).
+Table~\ref{tab:help-value} shows why uncertainty alone can be a poor
+reason to interrupt. Suppose the researcher can resolve an ambiguous
+goal but has no way to check a calculation before the deadline. On
+the first brief a question reduces expected error loss by \(0.20\),
+leaving \(0.15\) after the fee. On the second it buys no reduction
+and still costs \(0.05\). The two briefs have the same probability of
+unaided error, but that probability measures only one of the two
+branches in \eqref{eq:ask-gain}.
+
+A lead that asks on a fraction \(\pi_k(x)\) of briefs with evidence
+\(x\), using independent randomization, saves \(\pi_k(x)g_k(x)\)
+relative to always continuing at that decision. The best attainable
+saving with this evidence and these fixed continuations is therefore
+\(\E[\max(0,g_k(X))]\) per brief. Each time the lead chooses the more
+expensive action at \(x\), its conditional excess loss is \(|g_k(x)|\).
+Missing the ambiguous goal in the table costs three times as much as
+asking an unnecessary question about the calculation. A new release
+might recognize the ambiguity more reliably, finish the proof on its
+own, or put the same reply to better use. Only the first change concerns
+the lead's choice with the two continuations held fixed.
+
+\paragraph{Hearing the same answer before or after dispatch.}
+To isolate timing, suppose the writer always receives the researcher's
+reply before submission, at the same price. Only the lead's access to
+it changes. Let \(q(a,e)\) be the expected cost of commissioning
+investigation \(a\) and then drawing the best conclusion the collected
+evidence and reply \(e\) permit. Committing before the reply requires
+one investigation to do well across possible replies. Hearing it first
+lets the lead choose an investigation for each reply. The saving is
+\[
+ \min_a \E[q(a,E)]-\E[\min_a q(a,E)].
+\]
+For finite choices and replies, this quantity is zero exactly when
+some assignment is best for every supported reply. Otherwise a lead
+committing in advance must sometimes commission a more expensive
+investigation than the one it would choose with the reply in hand.
+
+For example, suppose two sources each hold the answer to a different
+yes-or-no question. Their answers are independent, with yes and no
+equally likely. An investigator can read one source. The researcher
+knows which question the report must answer. Each target has probability
+one half, independently of the source contents. If the lead hears
+the target before dispatch, it sends the investigator to the right
+source and the writer answers correctly. With a late reply, half the
+investigations visit the other source. The writer must guess in those
+cases, giving an overall error of \(1/2\times1/2=1/4\). Both writers
+know exactly what question to answer at submission.
+
+\paragraph{Sharing the researcher's time.}
+Suppose early advice is available for just one of two independent
+briefs and both will receive scheduled late review. Asking early today
+saves \(0.01\) loss units after its price. Tomorrow's staffing level
+will be visible before dispatch. Asking early then saves \(0.03\)
+with two investigators and loses \(0.02\) with one, with the staffing
+levels equally likely. The lead can decline the early meeting in the
+second case. Keeping the slot is therefore worth
+\((0.03+0)/2=0.015\) today. Even though the researcher could improve
+today's work, the two briefs together are better served by waiting.
+The companion works out how much of the evidence one or two
+investigators can cover at the stated meeting prices. This calculation
+assumes that today's reply would give no information about tomorrow's goal.

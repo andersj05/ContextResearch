@@ -1,36 +1,86 @@
-\section{What would justify changing the rule?}\label{sec:summary}
+\section{What evidence would justify changing the harness?}\label{sec:summary}
 
-A designer can audit the branch that would change under a new policy.
-Suppose a baseline asks on every brief and a candidate continues on the
-80\% judged routine. Continuing there costs 0.10 loss units. The candidate
-also spends 0.01 per brief to choose. If asking on routine briefs costs
-\(r\), the saving is \(0.8(r-0.10)-0.01\) per brief. If the only evidence
-puts \(r\) between 0 and 0.30, the saving ranges from \(-0.09\) to
-\(0.15\). A lower bound of 0.15 on \(r\) would guarantee a saving of
-0.03, enough to cover a new interface costing 0.02 per brief. More
-grades from the difficult briefs, where both policies ask, leave the
-decision exactly where it was \cite{manski1990bounds}.
+\subsection{Which missing outcome could change the decision?}
+Suppose the incumbent policy asks the researcher about every brief.
+A candidate would continue alone on the 80\% it regards as routine
+and would ask on the rest. Our only graded records come from running
+the candidate. On routine briefs, continuing cost 0.10 loss units on
+average. Choosing what to do costs the candidate a further 0.01 on
+\emph{every} brief. On the difficult briefs both policies ask the
+same question and incur the same downstream loss. Assume the initial
+briefs and the response to a given action stay fixed under the two
+policies.
 
-Reassess the rule when the model changes. In a constructed example in
-the companion, buying a diagnostic breaks even at 30 jobs with an
-85\%-accurate model. At 98\% the optimal policy skips the diagnostic
-on every job. At perfect accuracy it pays to buy it again above 480
-jobs because the diagnostic sometimes avoids a paid model call. At 600 jobs
-the saving is 0.15 loss units at the price of 2.5 expected mistakes.
-The workload and prices determine whether that trade is acceptable.
+Let \(r\) be the mean loss if the researcher were asked on a routine
+brief. This is the branch the candidate's records never show.
+Relative to always asking, its expected saving per brief is
+\[
+           0.8(r-0.10)-0.01.
+\]
+If \(r\) could lie anywhere from 0 to 0.30, the saving could lie
+anywhere from \(-0.09\) to \(+0.15\). Training on more difficult briefs
+would leave both endpoints unchanged. A random audit that sent the
+question on some routine briefs would bear directly on the choice.
+For example, establishing a lower bound of 0.15 on \(r\) would
+guarantee a saving of 0.03 per brief, enough to cover an additional
+installation fee of 0.02 per brief. The companion gives the general
+interval when several branches have missing outcomes
+\cite{manski1990bounds}.
 
-On fresh projects, compare both policies within each release at prices
-fixed in advance. In the Freehand preprint the change in the whole-harness
-pass-rate effect across two Claude models was \(+13.7\) percentage points
-(95\% interval \([4.1,23.5]\)). Both within-model intervals included zero
-\cite[Tables~11--13]{zeng2026freehand}. A change in the effect can leave
-both purchase decisions the same. On the symmetry brief, the quantity to
-forecast is what a timely reply would change in the investigator's
-remaining hour and what it would cost the researcher to give it.
+\subsection{Would the choice transfer to another workload or release?}
+A timing archive illustrates how small the margin for a successful
+choice can be even when all answers agree. A sender could save command
+results for the next worker or have that worker rerun the commands.
+Across three Python packages, the workflows reproduced the results of
+fresh execution on all 648 command answers. Always saving the results
+used 52.934 seconds across 126 blocks. After seeing the archive totals
+we fitted a rule to the first 63 blocks using package and release. On
+the remaining 63 it saved 0.271 seconds against always saving. A
+4.3-millisecond lookup per handoff would use up that entire advantage.
+For an unseen package, package-specific calibration would be unavailable.
+A second rule, trained by release category on the other two packages,
+cost an extra 1.572 seconds across the three held-out packages. Those
+are two distinct fits and test sets. Neither establishes that a model
+upgrade changed the value of saving command output \cite{projectarchive}.
+
+A comparison across releases requires both policies on \emph{each}
+release. Zeng et al.'s Freehand preprint reports such a comparison of
+two complete harnesses on 63 Terminal-Bench~4 tasks. Relative to Claude
+Code, Freehand's estimated pass-rate change was \(-6.7\) percentage
+points on Sonnet~5.5 (95\% interval \([-13.7,+0.3]\)) and \(+7.0\)
+on Opus~5.5 (\([-1.0,+14.9]\)). The estimated difference between
+these changes was \(+13.7\) points (\([+4.1,+23.5]\)). The two
+within-model intervals each include zero. The interaction answers
+whether the harness effects differ. To choose a harness for a given
+release, we also need its effect on that release at the prices and
+deadlines the deployment will face. Attributing the change to one
+particular rule would require varying that rule
+\cite[Tables~11--13]{zeng2026freehand}.
+
+\subsection{What would count as evidence on the research brief?}
+Return to the investigator with one hour left. A trial can record
+the available choices, whether the agent recommended asking, the
+researcher's minutes, and what the investigator delivered by the
+deadline. The question about delegation is whether the recommendation
+directs attention to briefs where those minutes change the work.
+A researcher choosing whether to install the interface also needs
+the average value of those changes after paying for the time to
+formulate and answer the questions. The proposed study has yet to
+collect these outcomes on held-out research briefs.
+
+There is a harder case. On seeing the agent's proposal, the researcher
+might realize that a weaker lemma would settle the larger problem.
+The original goal then misses part of what the interaction accomplished.
+A separate field study could record the revised question and the reason
+for the change before the answer is known, and later assess what decision
+the delivered work informed. The fixed-goal comparison in
+Section~\ref{sec:recognition-study} can already test whether the agent
+knows when it needs help pursuing an agreed goal.
 
 \paragraph{Evidence and proofs.}
 The \editionfile{technical-supplement.pdf}{\underline{technical companion}}
-gives the proofs and study designs. The
+gives the complete proofs, archive methods, and field protocols. The
 \editionfile{harness-design.zip}{\underline{reproduction bundle}} includes
-the data, code and editable manuscripts. OpenAI Codex assisted with
+the editable manuscripts, recorded data, analysis code, and Lean
+formalizations \cite{demoura2021lean}. OpenAI Codex assisted with
 drafting, revision and verification.

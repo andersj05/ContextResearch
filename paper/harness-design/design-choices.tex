@@ -1,0 +1,232 @@
+\section{Choosing a harness for a model release}\label{sec:design-method}
+
+The option to skip a review matters only after the designer has made
+review available. A designer buying access to a reviewer, a database
+or a test must answer an earlier question. Over the jobs this release
+will handle, how often could the new action change the outcome enough
+to repay its cost?
+
+\paragraph{Work backward from delivery.}
+Consider one lead who remembers its actions and observations on a
+finite decision tree. Suppose the designer knows what each action
+costs and the distribution of the observations and outcomes it can
+produce at each history. At the deadline, \(V_T^I(h)\) is the
+expected loss of the work delivered given that history. One step
+earlier, the value of each feasible action \(u\) includes its immediate
+cost and the best loss achievable after learning what happened. Thus
+\begin{equation}
+ V_t^I(h)=\min_{u\in U_I(t,h)}
+ \E\!\left[c_t+V_{t+1}^I(H')\mid h,I,k,\text{take }u\right].
+ \label{eq:design-backup}
+\end{equation}
+Here \(H'\) is the next history. Trying a test leaves a different
+decision after a positive result and after a negative one. An unanswered
+request likewise leads to whatever the agent can still do before the
+deadline. Repeating this calculation back to the start gives the
+minimum in \eqref{eq:objective} and an action attaining it at each
+history \cite{bellman1957}. Only evidence available to the decision
+maker at that point may enter the minimum. Giving the lead access to
+a worker's private observations or to a discarded transcript would
+price a different harness.
+
+For \(N\) independent jobs from the same workload, with resources
+reset between jobs, the best design minimizes
+\begin{equation}
+ f(I)+N v_k(I),
+ \label{eq:design-selection}
+\end{equation}
+where \(f(I)\) is the fee still to be paid to install \(I\).
+Once \(I\) has been chosen, the same optimal one-job policy can be
+used on each job. This separates the fee for making an action
+available from the cost of each use \cite{dolgov2006}. If a researcher
+has one interruption to share across all the jobs, using it today
+changes tomorrow's menu. The shared budget then belongs in the state
+of the whole sequence.
+
+\subsection{When is a test worth buying?}\label{sec:test-price}
+
+Consider a constructed repair problem with two defect types, zero and
+one. Each has one correct repair. A wrong repair costs one unit and
+the correct repair costs zero. The lead observes the risk group, whose
+probability \(p\) of defect one is \(0.05\), \(0.20\) or \(0.50\).
+The groups occur equally often. The lead can prescribe either repair
+for free, delegate for \(0.05\), or stop without a repair and incur
+unit loss. The model uses its own cue when called. Its accuracy is
+\(s\) in each defect type and risk group, so delegation costs
+\(1-s+0.05\) in expectation.
+
+A public diagnostic requires two modules, one to acquire a result and
+one to show it to the lead. Each costs \(0.30\) to install. Each test
+costs a further \(0.02\) and names the true type with probability
+\(0.75\) in each type and group. Conditional on type and group, the
+test and the model's cue are independent. After seeing a result, the
+lead may still delegate. The following calculations use the same
+workload and prices throughout.
+
+At \(85\%\) model accuracy, consider 100 medium-risk jobs. In
+expectation 20 have defect one. The test names defect one on 15 of
+those and on 20 of the 80 jobs with defect zero. If the lead delegates
+on those 35 positive reports, the expected cost is
+\(35(0.15+0.05)=7\). On the 65 negatives it prescribes repair zero
+and makes five mistakes. The tests themselves cost two units. The
+total is \(14\), against \(20\) for either prescribing zero throughout
+or calling the model throughout. Only the middle group benefits from a
+test at this accuracy. Its \(0.06\) saving per job averages to \(0.02\)
+over the workload, enough to cover the \(0.60\) installation fee at
+30 jobs.
+
+At \(98\%\), delegating costs \(0.07\). Prescribing zero remains
+cheaper in the low-risk group, and delegation is best in each of the
+other two. Even on the medium-risk jobs where the test used to pay,
+a negative report leaves a probability \(5/65\) of defect one. A
+delegated repair already costs less than taking that chance. Buying
+the test brings no saving in any group.
+
+At \(100\%\), paying \(0.05\) buys a correct repair. The reason to
+test now comes from the low-risk group. In 200 such jobs the test
+would produce 55 positive reports on average. Calling the model on
+those 55 and prescribing zero on the rest incurs only \(2.5\)
+expected mistakes. Over 600 jobs, including the other 400 where the
+lead delegates immediately, this policy pays for 455 calls, 200 tests
+and the two modules. Its total expected loss is
+\[
+     455(0.05)+200(0.02)+2.5+0.60=29.85.
+\]
+Calling the model on all 600 would cost \(30\) and avoid every mistake.
+At the stated prices, accepting \(2.5\) expected mistakes saves
+\(0.15\) loss units. The operating saving before installation is
+\(0.75/600\) per job, giving a break-even volume of 480 jobs.
+Figure~\ref{fig:design} shows how the purchase changes as accuracy
+varies between these three cases.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.96\linewidth]{design-frontier.pdf}
+\caption{In the constructed workload, the first decision depends on
+both defect risk and model accuracy. Panel A gives the best first
+action at \(85\%\) accuracy as the chance of the less likely defect
+varies. Panel B holds the three risk groups fixed and varies accuracy.
+At 600 jobs the two modules pay for themselves wherever the operating
+saving exceeds the dashed line at \(0.60/600=0.001\) per job.}
+\label{fig:design}
+\end{figure}
+
+The margin at perfect accuracy disappears if the fee per test rises
+from \(0.02000\) to \(0.02075\). The assumption about cue dependence
+also matters. At \(85\%\) accuracy, the companion gives an example
+with the same test and model accuracies in each defect class but with
+more model errors on positive tests. Model accuracy on a positive
+medium-risk test falls to about \(68\%\). Testing and delegating on a
+positive then costs \(0.20\) per medium-risk job, tying the best
+untested policy. Under those joint outcomes, no job volume pays for
+the modules.
+
+\subsection{Why a clearer report can change the choice}\label{sec:information}
+
+Suppose a diagnostic is available \emph{before} the lead decides
+whether to run a test. Is the right change to let the agent skip a
+required test, or to give it access to a test it cannot currently
+run? To isolate the role of evidence, keep the plans open to the
+agent and their mean losses conditional on the state fixed while
+improving the report. If a diagnostic also predicts whether a repair
+will succeed among jobs in the same state, the state needs to capture
+that difference before the comparison applies.
+
+This time a test is perfect and costs \(1/4\). The lead can also
+prescribe either repair for free, at a loss of one for an error.
+If the lead thinks the probability of defect one is \(x\), its
+better direct repair costs \(m(x)=\min(x,1-x)\) on average. An agent
+free to choose can pay the smaller of \(m(x)\) and \(1/4\). Subtracting
+this from the two restricted costs gives
+\[
+ g_{\rm req}(x)=[1/4-m(x)]_+,\qquad
+ g_{\rm forb}(x)=[m(x)-1/4]_+,\qquad [z]_+=\max(z,0).
+\]
+The first expression is the saving from lifting a requirement to test.
+It is largest when the lead is sure which repair is right. The
+second is the saving from lifting a ban on testing. It is largest
+when the lead sees a toss-up (Figure~\ref{fig:choice-geometry}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.96\linewidth]{menu-geometry.pdf}
+\caption{Value of the option to test under two starting rules.
+The horizontal axis gives the lead's probability of defect one after
+its diagnostic. When testing is required (left), permission to skip
+it saves the most near certainty. When testing is forbidden (right),
+access to the test saves the most near \(x=1/2\). The greatest convex curve lying below the saving curve
+is marked \(C_g\). It coincides with the saving curve on the left
+and is zero on the right.}
+\label{fig:choice-geometry}
+\end{figure}
+
+Start with \(x=1/4\), where guessing zero and buying the test tie.
+Now give the lead a report that identifies two thirds of all
+defect-zero jobs with certainty and marks every other job unresolved.
+Half of all jobs are now known to have defect zero. Among the
+unresolved half, either defect is equally likely. The lead skips the
+test on the certain jobs and buys it on the unresolved ones, spending
+\(1/8\) per job in expectation. Both compulsory testing and an
+outright ban on testing cost \(1/4\). Finally give the lead a report
+that always reveals the defect. A compulsory test wastes \(1/4\)
+on every job. Access to a previously forbidden test is worth zero.
+If unlocking the test costs \(1/16\) per job, its net return across
+the three reports is \(-1/16,+1/16,-1/16\).
+
+This is a comparison between two menus, each evaluated with the same
+report. For a menu \(C\), write \(r_C(p)\) for the smallest mean loss
+of any available plan at belief \(p\). The value of enlarging \(B\)
+to \(A\) is the gap \(g(p)=r_B(p)-r_A(p)\), averaged over the
+beliefs the report produces. In Blackwell's sense a finer report can
+reproduce the coarser report by one randomized map that works in each
+state \cite{blackwell1951}. A lead with either menu can use that map
+to recover its old decisions. Which menu benefits more depends on the
+gap. Whitmeyer's criterion says that every such refinement weakly
+increases the average gap exactly when \(g\) is convex on the
+supported belief simplex \cite[Cor.~5.7]{whitmeyer2026}. To see
+why convexity suffices, condition on one coarse report. Its belief
+is the mean of the finer beliefs it pooled, and a convex gap at that
+mean is at most the average gap after refinement. The two panels show
+why an improvement in evidence alone leaves the purchase decision open.
+
+\subsection{Moving a rule between releases}
+
+Suppose installation \(B\) requires review and \(A\) lets the agent
+choose with the same evidence and consequences for the shared actions.
+An optimal agent in \(A\) can imitate \(B\). Write
+\(\Delta_k=v_k(B)-v_k(A)\ge0\) for the saving under optimal choices.
+For the policies that actually ship, let \(\kappa_k\) be the required
+workflow's excess overhead per job outside the losses already counted
+in \eqref{eq:objective}. Subtracting the deployed losses gives
+\[
+ \text{saving from lifting the requirement}
+ =\Delta_k+\varepsilon_k(B)-\varepsilon_k(A)+\kappa_k .
+\]
+The requirement can earn its keep if the model makes costly choices
+under the wider menu. If the excess loss \(\varepsilon_k(A)\) tends
+to zero across releases and \(\Delta_k+\kappa_k\) stays bounded away
+from zero on the positive side, eventually the optional policy has
+lower expected loss. This condition concerns the model's choice
+of when to review. Accuracy on an unrelated benchmark does not measure
+that choice.
+
+Changing a shipped harness also consumes engineering time. Suppose
+there are \(m\) periods with known workloads, \(N_j\) jobs on release
+\(k_j\) in period \(j\), and a prospective cost \(M_j(H,I)\) of
+changing the incumbent \(H\) to \(I\). Staying put is free. If the
+incumbent records the resources available to reuse later, the minimum
+remaining cost obeys
+\begin{equation}
+ W_j(H)=\min_I\{M_j(H,I)+N_jv_{k_j}(I)+W_{j+1}(I)\},
+ \qquad W_{m+1}=0.
+ \label{eq:release-switch}
+\end{equation}
+The installed choice matters twice. It determines this period's
+operating cost and the starting point for the next change. With one
+period left and 600 jobs on the perfect model, the operating saving
+is 0.75. Starting without the modules, the 0.60 installation fee
+leaves 0.15 for any further cost of switching. A team that already
+installed the modules can use the test without paying that fee again. For deployed policies
+use their actual per-job losses in this comparison. Applying the
+recursion to an unreleased model also requires a forecast of what
+that model will do.

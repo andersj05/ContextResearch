@@ -1,6 +1,6 @@
 # Reproducing the paper
 
-The [December 9 release](https://github.com/andersj05/ContextResearch/releases/tag/harness-review-2026-12-09) provides all three PDFs, the [editable source and data ZIP](https://github.com/andersj05/ContextResearch/releases/download/harness-review-2026-12-09/harness-design.zip), and SHA-256 digests. Its notes link to the exact Git revision containing the distributed files. The numbered archive citation in the paper identifies the earlier observations at revision `28d8e416`.
+The [expanded December 9 release](https://github.com/andersj05/ContextResearch/releases/tag/harness-expanded-2026-12-09) provides all three PDFs, the [editable source and data ZIP](https://github.com/andersj05/ContextResearch/releases/download/harness-expanded-2026-12-09/harness-design.zip), and SHA-256 digests. Its notes link to the exact Git revision containing the distributed files. The numbered archive citation in the paper identifies the earlier observations at revision `28d8e416`.
 
 Upload the source ZIP to Overleaf and set `main.tex` as the main document, or extract it locally and run `tectonic main.tex`. With pdfLaTeX, run `pdflatex main.tex` until the cross-references settle. The ZIP includes the vector figures and the official `neurips_2026.sty` file, used in preprint mode. The article can be typeset without running Python. [Template distributed by NeurIPS](https://media.neurips.cc/Conferences/NeurIPS2026/Formatting_Instructions_For_NeurIPS_2026.zip)
 
@@ -12,7 +12,7 @@ To rebuild the ZIP from a repository checkout, run `python scripts/package_harne
 
 ## Exact calculations
 
-The article’s sole numbered theorem gives sharp bounds for making review optional. The companion presents the other sixteen numbered results, S1–S16, and collects the proofs on visited histories, fitted models, missing outcomes and paired inference. Its one-block memory example has a separate exhaustive certificate. [Proof table](references.tex) · [Visited histories](dynamics.tex) · [Fitted models](stability.tex) · [Missing outcomes](measurement.tex) · [Paired inference](inference.tex) · [Memory handoff](memory-application.tex)
+The article’s sole numbered theorem gives sharp bounds for making review optional. The companion presents the other sixteen numbered results, S1–S16, and collects the proofs on visited histories, fitted models, missing outcomes and paired inference. The article also derives the research-help comparison, works through the diagnostic purchase and visits the four-verdict memory example, whose two-bit optimum has a separate exhaustive certificate. [Proof table](references.tex) · [Visited histories](dynamics.tex) · [Fitted models](stability.tex) · [Missing outcomes](measurement.tex) · [Paired inference](inference.tex) · [Memory handoff](memory-application.tex)
 
 Fifteen distinct results have Lean formalizations. The workload purchase and missing-outcome propositions have written proofs and exact checks on finite examples. In the `lean` directory, run `python check.py` after fetching the [pinned dependencies](lean/README.md). The December 9 build with Lean 4.24.0 passed. The audit followed the dependencies of 508 theorem declarations across 29 proof modules, including declarations generated during elaboration. It found three axioms, `propext`, `Quot.sound` and `Classical.choice`.
 

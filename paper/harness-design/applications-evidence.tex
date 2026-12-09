@@ -1,28 +1,59 @@
-\subsection{What happened on the cases a check selected?}\label{sec:archives}
+\section{What happened when a check selected extra repairs?}\label{sec:archives}
 
-The value of reviewing a faulty draft depends on what the reviewer
-can fix. In six selected Python reviews, eight editors per review made
-48 first attempts and returned 46 usable patches. A study-selected
-example and a broader test panel were run on each patch. Three fresh
-editors then received the same patch with different reports of the
-visible results. They used \texttt{gpt-5.6-luna} at low reasoning
-effort and had no execution tools. A withheld suite graded each patch.
+The review calculation asks how often a check changes a decision and
+what happens to the cases it selects. A software repair provides a
+setting where we can follow both steps. A patch may fix the example
+in a bug report and still mishandle a related input. Running more tests
+may uncover that error. The user benefits only if the workflow can
+produce a better patch or make some other use of the warning.
 
-We replayed two rules on the recorded replies. One requested a retry
-when the example failed. The other also requested one when the panel
-failed. Both retained the first patch if the replacement failed to
-import. On the four retries both rules requested, the editor received
-the same recorded panel feedback under either rule \cite{projectarchive}.
+\paragraph{What the editors saw.}
+An archived study recruited six public Python reviews concerning
+changes such as table formatting and pluralization. Eight editors per
+review attempted the repair using the supplied source, a description
+of the change, and one study-selected example of faulty behavior.
+Of 48 first submissions, 46 contained a usable patch. The other two
+gave changes in a format the study could not apply. Each usable patch was tested on the example and a
+broader panel of visible inputs. Three fresh editors then received
+the same first patch with different reports of those results. The
+first report gave failure totals. The second added counts of inputs
+newly fixed or newly broken. The third added up to four newly broken
+inputs with expected and actual outputs. Each editor received the
+relevant module or source extract, used the \texttt{gpt-5.6-luna}
+model alias at low reasoning effort, and had no execution tools.
+An independent suite graded each patch on withheld inputs for its
+review. A complete pass means every one of those inputs passed
+\cite{projectarchive}.
 
-The panel selected seven additional first patches. All seven failed the
-withheld suite, exhibiting two distinct patterns of test outcomes on one
-review. Their 21 replacements produced two complete passes and 19 import
-failures (Figure~\ref{fig:retry-outcomes}). The broader rule gained one
-pass with failure totals, one with change counts, and zero with counts
-plus newly broken inputs. Both passes repaired the same first patch.
-In a retrospective check, pooling the other five reviews gave an
-estimated disagreement rate of \(0/38\). The observed rate on the
-remaining review was \(7/8\).
+\paragraph{Replaying two retry rules.}
+The original study requested replacements even for patches that passed
+all visible checks. This lets us ask what two routing rules would have
+delivered from the same recorded replies. The first requests a retry
+if the example fails. The second also requests one if the broader
+panel fails. Whenever a rule requests a retry, we use the recorded reply
+for the specified feedback format and keep the first patch if the
+replacement fails to import. The four retries selected by both rules
+therefore receive identical feedback under both. Testing a workflow
+where the editor never sees the panel results would require new replies.
+
+Keeping every first patch gave 35 complete passes and 25 failed
+input evaluations across the 46 patches. The example flagged four
+patches. The broader rule flagged eleven, all of which failed the
+withheld suite on the first attempt. Its seven additional calls came
+from one review of \texttt{tabulate}. Four of those drafts failed one
+withheld input each. The other three failed three inputs each.
+For instance, a patch could correctly pad a colored integer while
+turning the literal string \texttt{"0"} into \texttt{000}. The visible
+example had passed, and the separate panel exposed a remaining fault.
+
+Figure~\ref{fig:retry-outcomes} follows those seven drafts through
+their three replacement edits. Nineteen of the 21 replacements failed
+to import. Both successful edits repaired the same first draft. Thus,
+with the import safeguard, every additional edit in the named-input
+format fell back to its original patch. If those seven replacements
+had been accepted as written, failed input evaluations across the
+cohort would have risen from 14 under the example rule to 253 under
+the broader rule.
 
 \begin{figure}[htbp]
 \centering
@@ -32,3 +63,63 @@ review 319. Each row shows seven fresh editor turns with one feedback
 format. Times are summed editor-seconds and exclude running the checks.}
 \label{fig:retry-outcomes}
 \end{figure}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Delivered patches and incremental editor time on the 46 usable
+first submissions. Both rules keep the first patch after a failed import.}
+\label{tab:article-repair-routing}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Example (4 retries)}
+ & \multicolumn{2}{c}{Either check (11 retries)} & Extra editor \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Feedback & Passes & Failed inputs & Passes & Failed inputs & seconds \\ \midrule
+Failure totals          & 37 & 19 & 38 & 18 & 186.5 \\
+Change counts           & 39 & 13 & 40 & 12 & 203.5 \\
+Counts and named inputs & 38 & 14 & 38 & 14 & 198.5 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{What the extra test bought.}
+Table~\ref{tab:article-repair-routing} gives the outcome of each rule
+over the whole cohort. The rules disagreed on \(7/46\) of the
+jobs. Within each count-only format, the extra editor recovered
+\(1/7\) of those disagreements, giving one extra complete repair
+across 46 jobs. The named-input format recovered
+\(0/7\) despite having detected the same seven faulty patches. The
+three formats used separate draws from the editor. On 43 of 46 first
+patches, the two more detailed formats even sent identical packets,
+because there were no newly broken inputs to name.
+
+Suppose a team values one additional complete repair at 600 editor-seconds.
+With failure totals it would spend 186.5 of those seconds on the seven
+extra calls, leaving 413.5 seconds across the cohort to cover the panel's
+other costs. With change counts the allowance would be 396.5 seconds.
+With named inputs the additional calls consumed 198.5 seconds and
+earned no extra pass. These are summed editor times. A deployment must
+also charge for creating fixtures, running the tests and checking the
+replacement. An editor with tools to run its own patch could change the
+frequency or consequences of an import failure.
+
+\paragraph{Would the result travel to another review?}
+Holding out \texttt{tabulate}, the two rules selected the same action on
+all 38 usable patches from the other five reviews. An estimate based on
+those five would predict zero extra calls. On \texttt{tabulate} the
+observed rate was \(7/8\). The seven drafts displayed just two patterns
+of failed inputs. A grader correction changed which genuine failure the study's
+selection procedure would have chosen for \texttt{tabulate}. All eight
+original editors saw the same earlier example. With the corrected
+example given to four fresh first editors, the panel selected three
+extra retries and none of the twelve replacement edits across the four
+drafts passed the withheld suite. This sensitivity check concerns the
+same review.
+
+The replay measures the repair step that a designer must price on the
+drafts where two rules choose differently. On this cohort the broader
+panel could identify all eleven faulty drafts, yet extending the
+review to seven of them yielded at most one additional complete repair
+within any feedback format. Estimating the return on a different
+workload requires measurements of both the frequency of those extra
+decisions and what its editor can do with them.

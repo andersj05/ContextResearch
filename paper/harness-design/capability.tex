@@ -1,40 +1,78 @@
 \section{Making a compulsory review optional}\label{sec:capability}
 
-Suppose every draft receives a review that fixes all errors, leaves
-correct drafts intact and costs \(c\) per job. A final error costs one
-unit. The proposed policy sees the same drafts and can skip review at
-no decision cost. Let \(p\) be the probability of an initially wrong
-draft, \(s\) the probability of skipping, and \(q\) the probability
-of both. Skipping saves \(cs\) in fees and leaves \(q\) errors per job
-in expectation. For \(s>0\), optional review therefore pays precisely
-when \(q/s<c\). In selective classification, \(s\) is coverage and
-\(q/s\) is the error risk among accepted drafts
-\cite[Defs.~1--2]{elyaniv2010selective}.
+The researcher in the preceding example could redirect a brief before
+the hour was up. Consider the next decision. Once a draft is ready, the
+current harness sends it to a reviewer. A proposed harness lets the
+agent send the draft for the same review or deliver it immediately.
+The designer knows how often the first draft is correct and how often
+the agent intends to skip review. What else would the designer need to
+know to adopt the proposal?
 
-Knowing \(p\) and \(s\) leaves the overlap \(q\) within the
-Fr\'echet bounds \(\max(0,p+s-1)\le q\le\min(p,s)\). Every value in
-this interval gives a joint table with nonnegative cell masses
-\(q,p-q,s-q,1-p-s+q\). For \(c=0.10\), skipping half the reviews
-saves five units in fees per hundred jobs. At 90\% first-pass accuracy
-the agent may send all ten errors for review or submit all ten unchecked.
-Net saving then ranges from a loss of five units to a gain of five.
-At 95\% accuracy the worst case breaks even. At 96\% it saves one unit and delivers four
-additional errors per hundred jobs (Figure~\ref{fig:retirement}).
-A quality requirement can rule out that trade.
+\subsection{Where would the errors go?}
+
+Begin with a reviewer who corrects every error and preserves every
+correct draft. Review costs 0.10 loss units, leaving an error in the
+delivered work costs one unit, and choosing is free. Imagine a hundred
+drafts, ten initially wrong. Compulsory review costs ten units and
+delivers a hundred correct drafts. An agent that skips fifty reviews
+always saves five units in fees. Its final bill depends on which fifty
+it skips. If all ten errors go to the reviewer, its bill is five
+units. If it sends five errors and skips five, its bill is ten units.
+If it skips all ten errors, its bill is fifteen units. Each agent
+has the same first-pass accuracy and makes precisely fifty requests.
+
+Write \(p\) for the fraction of drafts initially wrong, \(s\) for the
+fraction the agent would skip, and \(q\) for the fraction of all drafts
+that are both wrong and skipped. In a random job these fractions are
+probabilities. The wrong drafts split into a mass \(q\) skipped and
+a mass \(p-q\) sent for review. The remaining skipped drafts, of mass
+\(s-q\), are correct. This leaves \(1-p-s+q\) correct drafts that go
+to review. Requiring these four masses to be nonnegative gives the
+Fr\'echet bounds
+\[
+       \max(0,p+s-1)\leq q\leq\min(p,s).
+\]
+Every value in this interval gives a possible joint table. If review
+costs \(c\), optional review saves \(cs-q\) per job. For \(s>0\) the
+saving is positive exactly when \(q/s<c\). Thus a team can grade a
+sample of the drafts the agent would deliver unchecked and compare
+their error rate with the review price, expressed as a fraction of the
+loss from one error. In selective classification these two quantities,
+the fraction accepted without review and its conditional error rate,
+are called coverage and selective risk \cite[Defs.~1--2]{elyaniv2010selective}.
+
+Figure~\ref{fig:retirement} varies accuracy while holding the price and
+skip rate fixed. At 95\% accuracy even the worst allocation leaves at
+most five errors per hundred, so the five-unit fee saving covers the
+error loss exactly in that case. At 96\% accuracy the worst allocation
+delivers four errors and still saves one unit. A team with a limit of
+two additional errors per hundred would need evidence about where the
+errors fall before it could adopt the policy at those prices.
 
 \input{retirement-figure}
 
-\paragraph{Fallible review.}
-Partition drafts into finitely many strata \(i\) by the agent's
-intended decision and any risk features. Let \(b_i\) be their workload
-shares. Both policies receive the same drafts and use the same
-continuation wherever both review. In a would-skip stratum, let \(w_i\ge0\)
-price a final error and \(c_i\) be the extra mean operating cost of
-review, fixed across initial grades. Review fixes an initially wrong
-draft with probability \(r_i\) and spoils a correct one with probability
-\(d_i\), counting the outcome delivered after any retries or missed
-deadlines. Specify both responses even for grades absent in calibration.
-Let \(h\) be the extra mean cost per job of deciding. Write
+\subsection{What if a reviewer can miss or introduce an error?}
+
+A wrong lemma can invalidate a proof. A wrong citation can be cheaper
+to fix. A check might repair either, overlook the mistake, or introduce
+a new one into a correct draft. To price these outcomes, divide the
+workload into finitely many groups (strata) indexed by \(i\). A group
+records the agent's intended decision and may record risk features
+visible before that decision. Its share of all drafts is \(b_i\), with
+\(\sum_i b_i=1\). Both policies receive identical drafts. Wherever the
+agent would request review, both policies use the same reviewer,
+evidence, fallback, and time budget. Their outcomes on those jobs cancel.
+
+For each group that would skip, let \(w_i\ge0\) be the loss from
+delivering an erroneous draft and \(c_i\) the mean extra cost of review,
+initially assumed the same for correct and wrong drafts. Let \(r_i\)
+be the probability of repairing an initially wrong draft and \(d_i\)
+the probability of spoiling an initially correct one. Grade the work
+actually delivered after any retries, fallback, or missed deadline.
+Both conditional responses must be specified to compare possible
+locations of errors. A response for a grade never seen in calibration
+is an assumption. Finally, let \(h\) be the extra mean cost of deciding
+across all jobs, including those the agent sends for review. Write
 \[
  B=\sum_{i:\,\mathrm{skip}} b_i(c_i+w_i d_i)-h,\qquad
  a_i=\begin{cases}
@@ -42,8 +80,12 @@ Let \(h\) be the extra mean cost per job of deciding. Write
  0,&i\text{ would review}.
  \end{cases}
 \]
-Here \(B\) is the saving when all drafts are correct, and \(a_i\) is
-the amount of that saving lost per unit of error mass in stratum \(i\).
+Here \(B\) is what optional review saves if all first drafts are
+correct. Skipping avoids both the fee and the risk that review spoils
+the draft. Change one such draft from correct to wrong in a would-skip
+group. The agent now passes up a possible repair, of expected value
+\(w_i r_i\), and ceases to avoid damage of expected size \(w_i d_i\).
+These two terms explain why the coefficient \(a_i\) contains their sum.
 
 \begin{theorem}[Retiring a mandatory check]\label{thm:retire-check}
 Fix the workload shares, prices and review responses above. Given
@@ -70,6 +112,25 @@ probability \(e_i/b_i\) and applying its stated conditional review
 responses. Mixtures of the endpoint laws attain every intermediate saving.
 \end{proof}
 
+For example, suppose the agent would skip review on two groups.
+Proof-step drafts account for 20\% of all jobs and citation drafts for
+another 30\%. The agent would send the other half for review. Give proof errors weight two
+and citation errors weight one. On the proof drafts, review repairs
+70\% of wrong drafts and spoils 5\% of correct ones. On the citation
+drafts, it repairs half the errors and preserves every correct draft.
+At a review fee of 0.10 and zero decision cost, skipping saves 0.05
+in fees per job. If all drafts were correct, it would also avoid
+\(0.20\times2\times0.05=0.02\) in expected damage. Thus \(B=0.07\).
+The three coefficients are \(2(0.70+0.05)=1.50\) for skipped proof
+drafts, \(0.50\) for skipped citation drafts, and zero for reviewed
+drafts. With 10\% first-pass error, all the errors could fit in any one
+of the three groups. Putting them all on skipped proofs gives
+\(0.07-1.50(0.10)=-0.08\) per job. Putting them on skipped citations
+gives \(0.02\), and putting them on reviewed drafts gives \(0.07\).
+The first and last allocations are the sharp endpoints. If there are
+too many errors to fit in the highest-value group, the worst allocation
+fills that group and moves on to the next one.
+
 With fixed grade-independent costs the coefficients \(a_i\) are
 nonnegative, so the lower endpoint rises or stays flat as \(p\) falls.
 With a switching fee \(F\) spread over \(N\) reset jobs, optional
@@ -78,19 +139,28 @@ the lower endpoint exceeds \(F/N\). If the review's extra cost depends
 on initial grade, use its conditional costs \(c_i^0,c_i^1\) on correct
 and wrong drafts. Replace \(c_i\) in \(B\) by \(c_i^0\), and add
 \(c_i^0-c_i^1\) to \(a_i\) in each would-skip stratum. The same
-ordering proof applies.
+ordering proof applies even when the adjusted coefficients change sign.
 
-To estimate the inputs, record the intended decision before revealing
-the initial grade, then independently sample would-skip drafts for
-review and grade the delivered result. Retain the grade before review
-so a repair can be distinguished from damage. Sparse grades leave
-uncertainty in the response rates as well as in the location of errors.
-If announcing optional review changes the first draft, randomize the
-complete workflows before drafting.
+\paragraph{What to measure.}
+Have the agent commit to its decision before it sees an audit or the
+initial grade. Independently sample some would-skip drafts for review.
+Grade each first draft and the version that would actually be
+delivered. Among wrong first drafts, the share that end correct
+estimates repair. Among correct first drafts, the share that end wrong
+estimates damage. Record review costs, including failed attempts, so the
+observed differences can be priced. Sparse grades leave uncertainty in
+the response rates as well as in the location of errors. A model upgrade
+may change which drafts it sends to review and what a reviewer can fix.
+If even announcing optional review changes how the first draft is written,
+randomize the two complete workflows before drafting.
 
 The perfect-review case also separates the value of skipping from the
 value of choosing \emph{which} drafts to skip. Skipping independently
 at rate \(s\) saves \(cs-sp\) over compulsory review. The agent saves
 \(cs-q\), so its selection earns an additional \(sp-q\) per job.
-The same comparison can test whether a research agent picks briefs
-on which a reply is especially valuable.
+At the 90\% accuracy and 50\% skip rate above, random skipping leaves
+five errors per hundred and breaks even. Sending one of the five wrong
+drafts for review and skipping one correct draft in its place saves one
+further unit at the same number of reviews.
+This is the review counterpart of comparing agent-selected requests
+with equally frequent random requests on research briefs.

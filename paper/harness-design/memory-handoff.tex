@@ -1,0 +1,80 @@
+\section{What can the next investigator still know?}\label{sec:memory-application}
+
+A diagnostic helps only if its result reaches the person who needs
+it. Suppose today's assistant checks four steps in a proof sketch and
+tomorrow's investigator will need one of the four verdicts. Today the
+assistant has all four and does not know which to preserve. Tomorrow
+the investigator will know exactly which verdict matters. Could a
+better choice of summary make up for a smaller memory at the handoff?
+
+Represent the verdicts \(X_1,\ldots,X_4\) as four independent fair
+bits. The three participants agree on their rules in advance.
+Table~\ref{tab:memory-timing} gives the order in which information
+becomes available. The omitted position \(O\) is uniform and
+independent of the verdicts. After the second handoff, the requested
+position \(J\) is drawn uniformly from the three still possible.
+The first message is the encoder's only route to the updater, and the
+last bit is the updater's only route to the reader. There is no
+archive or shared session history.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Who knows what when a proof check must survive two handoffs.}
+\label{tab:memory-timing}
+\begin{tabular}{@{}p{.15\linewidth}p{.36\linewidth}p{.39\linewidth}@{}}
+\toprule
+Participant & Evidence at the decision & Action\\
+\midrule
+Encoder & All four verdicts & Write a two- or three-bit first message. The raw verdicts disappear.\\[3pt]
+Updater & First message and the omitted position \(O\) & Replace the first message with one bit.\\[3pt]
+Reader & Final bit, \(O\), and requested position \(J\) & Predict the verdict at \(J\).\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+With three first-stage bits, use the eight possible messages as follows.
+Reserve \(000\) for at most one 1 among the four verdicts and \(111\)
+for at least three. On these symbols the updater sends 0 and 1,
+respectively. The six other symbols name the pair
+of positions containing the 1s when there are exactly two. The updater
+sends 0 if \(O\) belongs to that pair and 1 otherwise. In all cases the
+reader reports the majority bit of the remaining triple. For example,
+the verdicts \(1,0,1,0\) produce the symbol \(\{1,3\}\). Ruling out
+position 1 leaves majority 0 and ruling out position 2 leaves majority 1.
+
+This attains the best possible accuracy with one final bit. Fix \(O\).
+Each final message specifies the reader's predictions for the three
+possible queries, so the reader has at most two prediction vectors for
+eight equally likely triples. At least six have Hamming distance one or
+more from whichever vector the updater chooses. Error is therefore at least
+\(6/(8\cdot3)=1/4\). Majority attains it by making one error on each
+nonconstant triple and none on the two constant ones.
+
+With only two bits in the first message the exact error is
+\(54/192=9/32\). This number comes from exhaustive search. Each
+encoder partitions the 16 verdict strings into at most four cells.
+Splitting a cell can preserve its old behavior, so four nonempty cells
+suffice. For each partition and each omission, the search tries every
+binary grouping of the cells, then takes the optimal prediction for
+each queried coordinate within each group. Across all 171,798,901
+unlabeled four-cell partitions the best rule misses 54 of the
+\(16\cdot4\cdot3=192\) equally likely cases. Independent randomization averages the losses
+of deterministic rules under the same hard bit limits.%
+\footnote{\record{research/EXACT_CHAIN_OPTIMUM_2026-09-19.md}{Search reduction and attaining code}.
+\record{experiments/dependency_memory/results/exact_chain_certificate.json}{Complete enumeration record}.
+\record{research/LIVE_DEPENDENCY_RESEARCH_PROPOSAL_2026-09-16.md}{Three-bit construction}.}
+
+The first summary has to support four possible omissions. This is why
+its capacity matters even though the reader gets only one bit under
+either design. If the assistant learned the omission before the first
+handoff, it could simply save the majority of the surviving triple.
+
+The extra first-stage bit saves \(9/32-1/4=1/32\) per job at one unit
+of loss per mistake. For \(N\) independent jobs encoded separately,
+that is the break-even allowance per job for the extra operating cost
+plus the installation fee divided by \(N\). Joint encoding changes the
+comparison. If two blocks share a four-bit first message before the
+block and omission are disclosed, an explicit code attains
+\(283/1024<9/32\) error. For an assistant that can reopen its original
+notes, retrieval likewise changes the available actions and their price.%
+\footnote{\record{research/JOINT_BLOCK_CODING_2026-09-21.md}{Two-block code and information timing}.}

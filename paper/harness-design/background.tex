@@ -1,17 +1,63 @@
-\paragraph{Pricing the decision.}
-Fix the release, workload and deadline. Price the delivered work and
-the resources it took, including researcher time. Report grades and
-minutes separately if the price of an error is disputed.
+\section{What the designer chooses}\label{sec:model}
 
-When the old procedure remains available with the same consequences,
-an optimal agent can always follow it. A deployed agent may choose
-differently using the evidence available to it at the decision.
+Suppose the researcher is in a meeting when the agent discovers the
+symmetry assumption. Can the agent send a question and investigate
+while it waits? Must it wait for an answer before it dispatches a
+worker? Both designs let the agent ask. They give it different ways
+to use the remainder of the hour.
 
-Horvitz studies when uncertainty about a user's goal justifies an
-interruption \cite{horvitz1999mixed}. Wang et al.\ model several agents
-deciding when to search or consult a shared expert
-\cite{wang2026clarification}. Zhang et al.\ compare question budgets
-and the burden of different requests in simulated interactions
-\cite{zhang2026interruption}. Here the design question is what a
-researcher could establish by observing both possible continuations
-on drafts or briefs the agent would otherwise handle alone.
+Call the installed interface \(I\). At time \(t\), an actor with
+history \(h\) can choose from its \emph{menu} \(U_I(t,h)\). The
+history contains what that actor has seen and retained, including its
+own earlier actions. The researcher's downstream aim can guide the
+researcher's reply even when the agent cannot infer the aim from the
+brief. A \emph{policy} specifies which action the actor takes at each
+history it can distinguish. \emph{Always ask} and \emph{ask only after
+discovering an unverified assumption} are two policies that a single
+interface might support. Offering the agent a button to ask tells us
+which action is available. To judge that design we also need to know
+on which briefs it presses the button.
+
+\paragraph{What counts as a good outcome?}
+Fix a workload distribution \(P\), model revision \(k\) and deadline
+\(T\). Let \(\Theta\) denote facts about the task, such as whether the
+unrestricted conjecture has a counterexample. Let \(G\) be the
+researcher's goal and \(Y\) the work delivered by the deadline. A
+grader can value the same correct restricted proof differently
+depending on whether the researcher needs that lemma or a decision
+about the unrestricted conjecture. Specify that grading rule
+\(\ell(\Theta,G,Y)\) and the operating cost \(c_t\) of each step.
+Pricing them in common units gives the expected loss
+\begin{equation}
+ J_k(I,\pi;P)=\E_{P,k,I,\pi}\!
+   \left[\ell(\Theta,G,Y)+\sum_{t<T}c_t\right],
+ \qquad v_k(I)=\min_{\pi}J_k(I,\pi;P).
+ \label{eq:objective}
+\end{equation}
+The first quantity scores the policy \(\pi\) that handles the jobs.
+The second gives the lowest achievable loss through the interface
+under the specified task and response laws. Record errors, time and
+fees separately so that a reader who values an hour of research time
+differently can recalculate the trade. A hard deadline also restricts
+which actions remain feasible.
+
+\paragraph{Which decisions can the agent improve?}
+Suppose both workflows offer the same review with the same effects,
+and one also permits submitting immediately. An agent using the wider
+menu could still review every draft. Its best achievable loss
+\(v_k(I)\) can therefore only fall or stay put. The deployed agent
+might confidently skip the drafts where review matters most. The
+quantity \(\varepsilon_k(I)=J_k(I,\pi;P)-v_k(I)\) measures the loss
+due to the choices it actually makes. An interface that adds an
+action and changes how the model drafts in the first place requires a
+comparison on the new distribution of work as well.
+
+Horvitz studies how uncertainty about a user's aim and the cost of an
+interruption govern a decision to ask \cite{horvitz1999mixed}. Wang
+et al.\ consider several agents deciding when to search or consult a
+shared expert \cite{wang2026clarification}. Zhang et al.\ vary question
+budgets and the burden of different requests in simulated interactions
+\cite{zhang2026interruption}. For the symmetry brief, pricing the
+agent's choice requires specifying what the researcher can contribute,
+how long the agent can use the reply, and what it could accomplish
+in the time with its present evidence.

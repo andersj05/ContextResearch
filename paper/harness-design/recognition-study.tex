@@ -1,35 +1,94 @@
-\subsection{Do the agent's requests reach the right briefs?}\label{sec:recognition-study}
+\subsection{Does the agent ask on the briefs where help pays?}\label{sec:recognition-study}
 
-In a proposed trial, each researcher supplies a fresh mathematics
-brief and records its goal before the agent starts. Before committing
-its investigator, the agent records a question and whether it would
-send it, \(R=1\) for yes. Within each recommendation group, randomly
-assign half the briefs to send the question now and half to continue,
-up to rounding. Keep the same later opportunities to ask. Grade the
-work at the deadline and charge for the request even when no reply
-arrives. These four groups reveal how much asking buys on the briefs
-the agent selects and on those it would handle alone.
+Suppose agents that asked for help submitted better reports than agents
+that worked alone. Perhaps the questions directed useful advice to
+ambiguous briefs. Perhaps the agents asked on straightforward briefs
+that would have turned out well either way. The missing comparison is
+what would have happened on the \emph{same kind of brief} had the team
+taken the other action.
 
-Let \(p=\Pr(R=1)\) and \(\Delta=L_C-L_Q\) on this release. For
-\(0<p<1\), the gain over random requests at the same rate is the
-population average prescriptive effect \cite[eq.~(2)]{imai2023prescriptive}.
-In units of loss saved it equals
+\paragraph{A proposed trial.}
+Recruit fresh mathematics briefs, one per independent researcher or
+team. Before the agent sees a brief, its author records the decision
+it serves, the deadline, and what would count as a useful deliverable.
+For the symmetry brief the rubric might distinguish a correct
+restricted proof, a verified counterexample and a search that rules
+out specified cases. The agent sees the ordinary brief. The author
+keeps the grading key private. Use separate calibration briefs to fix
+the model release, tools, response window and price of researcher time.
+
+At the same dispatch point on every brief, record the question the
+agent would send and its recommendation \(R\), with \(R=1\) for ask
+and \(R=0\) for continue. Recording a question in both groups gives
+the experiment something to send even when the agent would prefer to
+work alone. Within each recommendation group, randomly assign half to
+send the recorded question and half to continue, up to rounding. This
+produces four groups. Among the briefs where the agent wanted help,
+compare the two assignments to estimate what asking bought there.
+Repeat the comparison among the briefs where it would have worked
+alone to estimate what it would have passed up.
+
+Both assignments allow the same later opportunities to ask. Specify
+what work may proceed while waiting and when the lead must move on.
+Reviewers who do not know the assignment grade the delivered work at
+the deadline. Record the grade, researcher minutes, delay and model
+spend separately, then apply the agreed prices, charging each cost
+once. Analyze briefs under the action assigned, including requests
+that receive no reply. A missed deadline has its prespecified grade.
+A genuinely unobserved grade is missing and contributes a range of
+possible losses. No briefs have been run under this protocol.
+
+\paragraph{The value of choosing which briefs receive help.}
+Write \(\Delta=L_C-L_Q\) for the difference in delivered loss between
+the two potential continuations on this release and \(p=\Pr(R=1)\) for
+the fraction of briefs the agent would select. Consider two policies
+with the same request rate. Following the agent saves \(\E[R\Delta]\)
+per brief relative to always continuing. Sending questions independently
+of the recommendation at rate \(p\) saves \(p\E[\Delta]\) against that
+same baseline. Their difference is the population average prescriptive
+effect of Imai and Li \cite[eq.~(2)]{imai2023prescriptive}. In loss
+units saved, for \(0<p<1\), it is
 \begin{equation}
- \E[R\Delta]-p\E[\Delta]
- =p(1-p)\{\E[\Delta\mid R=1]-\E[\Delta\mid R=0]\}.
+ G_{\rm sel}=\E[R\Delta]-p\E[\Delta]
+   =p(1-p)\{\E[\Delta\mid R=1]-\E[\Delta\mid R=0]\}.
  \label{eq:recognition}
 \end{equation}
-Estimate each conditional saving by subtracting the mean loss of
-briefs assigned to ask from that of briefs assigned to continue.
-Even if asking harms both groups, the contrast is positive when
-it harms the selected group less. Report the saving over always
-continuing, over always asking and over a cheap topic-based rule,
-including each policy's cost of choosing.
+Estimate each conditional saving on the right by subtracting the mean
+loss in its ask arm from the mean loss in its continue arm. Randomizing
+within recommendation groups permits that comparison even if the
+lead noticed a cue the experimenter did not record.
 
-A change in this contrast across releases can come from better use
-of replies or stronger unaided work. To isolate the choice of briefs,
-score both recommenders against the same questions and downstream
-continuations. The technical supplement gives the allocation, grading
-and precision plan for fixed goals. It also describes separate trials
-for shared researcher time and for conversations that change the goal.
-The research-brief trials remain unperformed.
+Take 100 illustrative briefs, 50 of each kind in
+Table~\ref{tab:help-value}. A lead that recognizes the difference
+asks on the 50 ambiguous goals, saving \(50(0.15)=7.5\) units of loss
+in expectation over always continuing. Spreading 50 questions at
+random reaches 25 ambiguous goals and 25 calculations on average,
+saving \(25(0.15)-25(0.05)=2.5\) units. The choice of recipients
+therefore earns \(5\) units per hundred briefs, or \(G_{\rm sel}=0.05\) per
+brief, before any extra cost of making that choice. These are
+consequences of the assumed error rates. The four randomized groups
+would supply estimates for actual briefs.
+
+A positive \(G_{\rm sel}\) answers a specific question about allocating a given
+number of requests. It can also arise when asking is costly on both
+groups and less costly on the selected briefs. Report the loss of
+following the recommendation alongside those of always continuing,
+always asking and a cheap topic-based rule, with each rule's selection
+cost. Prespecify the smallest gain worth acting on. Report the four
+cell sizes and an interval for the enrolled briefs, which can be wide
+when the agent seldom asks. If it makes the same recommendation on
+every brief, the two equal-rate policies coincide.
+
+\paragraph{What changes with a new release?}
+A newer agent may select better questions, answer more briefs on its
+own, or use replies more effectively. Repeating the trial prices the
+combined change for each release. To isolate which briefs the agent
+selects, give the two recommenders the same checkpoints and candidate
+questions, with a common team executing both continuations. Eliciting
+a recommendation can itself change how a team works, so adoption calls
+for a comparison of the intact workflows. When briefs compete for the
+same researcher's time, randomize whole schedules and grade all work
+delivered under the same attention budget. When a conversation changes
+the researcher's goal, record the decision the eventual evidence
+informed alongside the original-goal grade. The companion gives the
+precision calculation and the designs for those separate questions.

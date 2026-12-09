@@ -15,10 +15,10 @@
 \newcommand{\Prob}{\mathbb P}
 \newcommand{\record}[2]{\href{https://github.com/andersj05/ContextResearch/blob/28d8e416a67804fd2148307b1b40a5b00fcc7c9e/#1}{#2}}
 \newcommand{\tablenote}[1]{\par\smallskip\begin{minipage}{\linewidth}\small #1\end{minipage}}
-\hypersetup{pdftitle={Who Should Decide? Pricing Help and Review in Agent Workflows},
-  pdfauthor={Anders Jensen},pdfsubject={Optional review, expert help and agent harness design}}
+\hypersetup{pdftitle={Who Should Decide? A Model for Designing Agent Harnesses},
+  pdfauthor={Anders Jensen},pdfsubject={Expert attention, optional review, memory and the design of agent harnesses}}
 
-\title{Who Should Decide?\\Pricing Help and Review in Agent Workflows}
+\title{Who Should Decide?\\A Model for Designing Agent Harnesses}
 \author{Anders Jensen\\ \normalfont December 9, 2026}
 
 \linespread{1.19}
@@ -26,49 +26,87 @@
 \raggedbottom
 \maketitle
 \begin{abstract}
-When can a designer let an agent decide which drafts need review?
-For a fixed workload, skip rate, costs and reviewer responses, we bound
-the saving from optional review when only the overall draft error rate
-is known. Suppose half the reviews are skipped, choosing is free, and
-a perfect review costs one tenth of an error. At 90\% first-pass accuracy,
-optional review can save five loss units per hundred jobs or cost five
-more, depending on which drafts the agent skips. In a software-repair
-archive, a broader test panel flagged seven additional faulty patches,
-all from one review. Of 21 replacement edits, 19 failed to import.
-The two passing edits repaired the same first patch. We propose a
-randomized study on research briefs to measure whether asking the
-researcher pays more on the briefs an agent selects than on an equal
-share chosen at random.
+A research agent finds a gap in a proof. Should it spend the next hour
+on a weaker lemma, look for a counterexample, or ask which result the
+researcher needs? We model the agent's harness by the choices it
+permits and the evidence available when each choice is made. This
+gives two ways to evaluate delegation. For an agent deciding when to
+ask, we compare what it can deliver if it continues now with what a
+timely reply would change, including the cost of the researcher's attention.
+A proposed randomized study tests whether the agent recognizes the
+briefs on which help pays. For a designer deciding whether to make
+review optional, we derive sharp bounds on the saving when overall
+draft accuracy is known. At the same accuracy and skip rate, different
+concentrations of errors among skipped drafts can warrant opposite
+decisions. In six archived software reviews, a broader test selected
+seven additional faulty patches, all from one review. Of 21 replacement
+edits, 19 failed to import and the two successes repaired the same
+first patch. Worked examples show how the timing of a handoff, the
+price of a tool, and a change of model alter which choices a designer
+should delegate.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
 
-A research agent has an hour to assess a proof sketch. One step
-assumes symmetry. The agent could prove the restricted lemma or search
-for an asymmetric counterexample. The researcher knows which finding
-would change next week's work. A short question could redirect the
-hour, if the answer arrives in time. A harness determines whether the
-agent can ask, whether it must ask, and what it can do while it waits.
+A research agent has an hour to assess a proof sketch. One step assumes
+symmetry. With the remaining time it can try to prove the lemma under
+that assumption, or look for an asymmetric counterexample. A researcher
+who needs the lemma for another proof would prefer the first
+investigation. Someone deciding whether to spend a week on the
+unrestricted conjecture might prefer the second. The mathematics in
+the sketch is the same in both cases. What differs is the decision the
+researcher hopes to make with the result.
 
-For a designer considering compulsory review, the consequential drafts
-are the ones the agent would submit unchecked. Review could repair an
-error or spoil a correct answer. An overall benchmark score tells the
-designer little about either outcome on the drafts the agent would skip.
+When the agent discovers the symmetry assumption, it can ask which
+result would be useful. Selecting one of two clearly described
+investigations might take the researcher a minute. Supplying the
+missing argument might take all afternoon. And the very same reply
+can be worth less if it arrives after the agent has committed its only
+investigator. The decision to ask turns on what can still change in
+the hour that remains.
 
-On a 44-ticket support benchmark, Anthropic reported that instructing a
-model to repeat an order lookup raised mean cost from 1.59 to 1.95 cents
-per ticket with no reported performance gain \cite[Fig.~2]{martin2026unhobbling}.
-Sutton describes how cheaper computation changed the relative merits
-of hand-built procedures, search and learning \cite{sutton2019}. Here
-the analogous question is whether a review still earns its cost after
-an upgrade. The ticket study evaluates one release.
+A designer faces a related decision one step earlier. Should the
+software require the agent to ask, allow it to choose, or give it no
+way to reach the researcher? The software that determines the agent's
+observations and actions is its \emph{harness}. Giving the agent a
+choice preserves a route through the workflow that a competent agent
+can still take. Whether the deployed agent will recognize when to
+take it is an empirical question. This distinction matters when
+removing a rule also changes how the agent prepares its first answer.
+
+Consider an ordinary harness instruction. On Anthropic's 44-ticket
+support benchmark, telling Claude Opus~5.5 to look up an order again
+after a refund or escalation raised mean cost from 1.59 to 1.95 cents
+per ticket, with no reported performance gain
+\cite[Fig.~2]{martin2026unhobbling}. A designer could remove that
+instruction, make a compulsory lookup optional, or withdraw access to
+the database. In the last case even an agent that discovers it needs
+the order cannot retrieve it. Sutton described how search and learning
+benefited from cheaper computation in domains once dominated by
+hand-built procedures \cite{sutton2019}. For a harness rule, the
+corresponding claim is testable. Run both workflows on both releases
+and ask whether the change in cost and quality justifies a different
+choice. The ticket study measured one release.
+
+We begin with the proof sketch because it separates two abilities that
+a single benchmark score can hide. An agent may become better at doing
+the work and still direct its questions to the wrong briefs.
+Sections~\ref{sec:results} and~\ref{sec:capability} examine which briefs
+deserve an interruption and when the agent may submit a draft unchecked. We then
+follow actual replacement edits, price a diagnostic across three
+levels of model accuracy, and ask what happens if a later decision
+depends on evidence that has already been discarded.
 
 \input{background}
-\input{capability}
-\input{applications-evidence}
-\section{Asking the researcher}\label{sec:results}
+\section{When should the agent ask the researcher?}\label{sec:results}
 \input{research-decisions}
 \input{recognition-study}
+\input{capability}
+\input{applications-evidence}
+\input{design-choices}
+\input{memory-handoff}
 \input{conclusion}
+\appendix
+\input{policy-audit}
 \input{brief-bibliography}
 \end{document}
