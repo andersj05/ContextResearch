@@ -1,0 +1,71 @@
+% !TeX program = pdflatex
+\documentclass{article}
+\PassOptionsToPackage{numbers,sort&compress}{natbib}
+\usepackage[preprint]{neurips_2026}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,graphicx,microtype}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\renewcommand{\thetheorem}{S\arabic{theorem}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\DeclareMathOperator*{\argmin}{arg\,min}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\record}[2]{\href{https://github.com/andersj05/ContextResearch/blob/28d8e416a67804fd2148307b1b40a5b00fcc7c9e/#1}{#2}}
+\newcommand{\tablenote}[1]{\par\smallskip\begin{minipage}{\linewidth}\small #1\end{minipage}}
+\hypersetup{pdftitle={Who Should Decide? Technical Companion},pdfauthor={Anders Jensen}}
+\title{Who Should Decide?\\Technical Companion}
+\author{Anders Jensen\\ \normalfont December 9, 2026}
+
+\begin{document}
+\maketitle
+
+A harness determines who can act on which evidence before a deadline.
+The \href{harness-design.pdf}{article} asks when an agent should seek
+help and when a designer can afford to make review optional. Its
+Appendix A prices restrictions along the histories a policy visits.
+Its Appendix B gives conditions for trusting a decision based on
+fitted, incomplete or sampled outcomes. This companion develops the
+control and information proofs and gives the experimental protocols
+and archive calculations. Table~\ref{tab:lean-proofs} matches the
+six numbered results in the article to their proofs.
+
+For the cost of a rule that restricts the agent's choices, start with
+Appendices~\ref{sec:control}--\ref{sec:extensions}. For the repair
+and command studies, see Appendices~\ref{sec:repair-derivations}--\ref{sec:handoff-policy}.
+Appendix~\ref{sec:expert} gives the price of asking a researcher before
+committing an investigator. Appendix~\ref{sec:memory-application}
+computes the price of a bit lost at a handoff under the article's
+one-block access contract.
+
+\appendix
+\input{optimal}
+\input{architecture}
+\input{stability}
+\input{information}
+\input{robustness}
+\section{Delegating a sequence of decisions}\label{sec:extensions}
+\input{dynamics}
+\input{verification}
+\input{workload}
+\input{measurement}
+\input{inference}
+\subsection{An external model-by-harness comparison}\label{sec:external-harness}
+\input{experiments}
+\input{repair-evidence}
+\input{evaluation}
+\input{log-outcomes}
+\input{discussion}
+\input{handoff}
+\input{handoff-detail}
+\input{expert}
+\input{field-evaluation}
+\input{memory-application}
+\input{references}
+\input{bibliography}
+\end{document}

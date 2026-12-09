@@ -1,0 +1,99 @@
+% !TeX program = pdflatex
+\documentclass{article}
+\PassOptionsToPackage{numbers,sort&compress}{natbib}
+\usepackage[preprint]{neurips_2026}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,graphicx,microtype}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator*{\argmin}{arg\,min}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\record}[2]{\href{https://github.com/andersj05/ContextResearch/blob/28d8e416a67804fd2148307b1b40a5b00fcc7c9e/#1}{#2}}
+\newcommand{\tablenote}[1]{\par\smallskip\begin{minipage}{\linewidth}\small #1\end{minipage}}
+\hypersetup{pdftitle={Who Should Decide? A Model for Designing Agent Harnesses},
+  pdfauthor={Anders Jensen},pdfsubject={Delegation, expert judgment, memory and the design of agent interfaces}}
+
+\title{Who Should Decide?\\A Model for Designing Agent Harnesses}
+\author{Anders Jensen\\ \normalfont December 9, 2026}
+
+\linespread{1.19}
+\begin{document}
+\raggedbottom
+\maketitle
+\begin{abstract}
+When should a research agent keep working, and when should it ask the
+researcher? Given what it knows when it must decide, the agent can
+weigh the expected loss from continuing against the expected loss
+from asking, including the researcher's time and any delay. A proposed
+experiment tests whether help is worth more on the briefs the agent
+selects than on an equal share of briefs chosen at random. The same
+problem arises when a designer considers making a compulsory review
+optional. I derive sharp bounds on the saving when overall draft
+accuracy is known but the location of the errors is not. Two models
+with the same accuracy and skip rate can warrant opposite policies.
+An archive of software repairs illustrates the difficulty of forecasting
+that saving. An extra test found seven faulty patches, all from one
+review. Under one feedback condition the seven retries produced no
+additional passing patch.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+A research agent has an hour to assess a proof sketch. One step assumes
+symmetry. The agent could try to prove the lemma under that assumption
+or look for an asymmetric counterexample. Which use of the hour is
+better? A researcher who needs the lemma for another proof may prefer
+the first. A researcher deciding whether to spend a week on the
+unrestricted conjecture may prefer the second. The sketch alone gives
+the agent no way to tell which result the researcher needs.
+
+Once the agent finds the symmetry assumption, it can bring that choice
+back to the researcher while there is still time to redirect the work.
+Choosing between the two investigations may take the researcher a
+moment. Supplying a missing estimate could take an afternoon. Horvitz
+studied how uncertainty about a user's goal and the cost of interrupting
+affect when a system should take the initiative \cite{horvitz1999mixed}.
+In the symmetry example, asking pays if the expected gain from
+redirecting the work exceeds the cost of the interruption and delay.
+A faster agent might have time for both investigations even if the
+researcher's preference remains unknown.
+
+A \emph{harness} determines what an agent can observe and do. On
+Anthropic's 44-ticket support benchmark, an instruction to look up the
+order again after a refund or escalation raised Claude Opus~5.5's mean
+cost from 1.59 to 1.95 cents per ticket, with no reported performance
+gain \cite[Fig.~2]{martin2026unhobbling}. A designer could remove the
+instruction, make a compulsory lookup optional, or remove database
+access. Each changes a different part of the decision.
+
+Sutton's \emph{Bitter Lesson} describes how search and learning
+benefited from cheaper computation in domains once dominated by
+hand-built procedures \cite{sutton2019}. Martin suggests that an
+improving model may similarly outgrow a harness rule
+\cite[Fig.~1]{martin2026unhobbling}. The ticket experiment measures
+one instruction on one release. To learn whether an upgrade changed
+its value, we would need both workflows on both releases. A stronger
+agent might learn which checks to skip. It might also become the first
+agent for which a tool is worth its price.
+
+\input{background}
+\input{design-method}
+\section{Asking the researcher}\label{sec:results}
+\input{research-decisions}
+\input{recognition-study}
+\input{memory-handoff}
+\section{Giving the model a choice of checks}\label{sec:review-tools}
+\input{capability}
+\input{test-price}
+\input{information-and-choice}
+\input{applications-evidence}
+\input{conclusion}
+\appendix
+\input{policy-certificate}
+\input{decision-certificates}
+\input{brief-bibliography}
+\end{document}

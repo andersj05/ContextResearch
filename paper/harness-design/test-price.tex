@@ -1,0 +1,52 @@
+\subsection{An optional tool across model upgrades}\label{sec:test-price}
+
+Making a review optional keeps the tool available. Whether to buy the
+tool at all can have a different answer at each model release.
+Consider two defects with one correct repair each. The controller sees
+whether the job is low, medium or high risk. The corresponding
+probabilities of defect one are \(1/20,1/5,1/2\), in equal shares of
+the workload. Prescribing either repair is free. Delegating costs
+\(0.05\). A mistake costs one unit. A test requires two modules at
+\(0.30\) each, plus \(0.02\) per use. Conditional on the defect and
+risk group, the model chooses correctly with probability \(s\), the
+test is 75\% accurate, and their signals are independent.
+
+At 85\% model accuracy the medium-risk controller tests first, calls
+the model after a positive result and prescribes repair zero after a
+negative. This lowers its expected loss from \(0.20\) to \(0.14\),
+covering installation at 30 jobs across the three groups.
+At 98\% every group skips the test. At perfect accuracy the low-risk
+group tests again. A negative result makes it cheap enough to risk
+prescribing repair zero and save the model call. Installation breaks
+even at 480 jobs. At a fixed volume of 600 jobs the best design thus
+buys the test, drops it, then buys it again at the same prices
+(Figure~\ref{fig:design}).
+
+\begin{figure}[htb]
+\centering
+\includegraphics[width=\linewidth]{design-frontier.pdf}
+\caption{Panel A varies defect probability at 85\% model accuracy.
+Panel B varies accuracy on the fixed mix of 600 jobs. Installation
+pays where the operating saving exceeds its per-job price (dashed).}
+\label{fig:design}
+\end{figure}
+
+At perfect accuracy the tested design's total expected loss is \(29.85\),
+including \(2.5\) expected mistakes. Calling the model throughout
+costs \(30\) and gives 600 correct repairs. Raising the test price to
+\(0.02075\) uses up the saving. If fitted losses for every feasible
+policy on every installation are within \(e_0\) per job of their true
+values, with common installation fees, the apparent advantage of one
+installation over another can shrink by at most \(2Ne_0\)
+(Proposition~\ref{prop:design-stability}). The nearest competitor
+trails by \(0.15\) over 600 jobs, so \(e_0<0.15/(2\cdot600)=1/8000\)
+suffices to preserve the optimal installation.
+
+The assumption about the two signals matters even with exact marginal
+accuracies. At \(s=85\%\), keep those accuracies and all prices, but
+place three quarters of each defect class's model errors on positive
+test results in the medium-risk group. Model accuracy after a positive
+result falls to about 68\%. The best tested and untested policies now
+both cost \(0.20\) on that group and the other groups already skip the
+test. No job volume repays installation. The technical supplement
+derives both examples by enumerating the feasible policies.

@@ -1,0 +1,119 @@
+\subsection{How to test a research interface}\label{sec:field-evaluation}
+
+On the symmetry brief the agent might ask, \emph{Would a proof under
+symmetry be useful, or should I spend the hour looking for a
+counterexample?} The questions that reach the researcher tell us little
+about the briefs on which the agent chose to carry on alone.
+
+\paragraph{Does the agent recognize where help pays?}
+At a common decision point on a fresh brief, record the agent's
+recommendation \(R\), with \(R=1\) for asking now. Then randomly assign
+asking or continuing within \emph{each} recommendation group, with a
+positive chance of either action. Specify in advance what the researcher
+sees, how long the team waits, and what it can do after a missed reply.
+Grade the delivered work in both arms. Use the same policy about later
+questions as in the deployment being evaluated. Asking only on cases
+the agent recommends would leave the value of a reply on the others
+unobserved.
+
+For a fixed release let \(\Delta=L_C-L_Q\) be the potential saving from
+asking at this point, including interruption and delay. Write
+\(p=\Pr(R=1)\), with \(0<p<1\). A rule that follows the recommendation
+gains \(\E[R\Delta]\) over always continuing. An independent random
+request at the same rate gains \(p\E[\Delta]\). Subtracting gives
+\begin{equation}
+ p(1-p)\bigl\{\E[\Delta\mid R=1]-\E[\Delta\mid R=0]\bigr\}.
+ \label{eq:recognition}
+\end{equation}
+The two conditional means can be estimated as differences between
+randomized arms. A positive contrast means that, at its chosen request
+rate, the agent directed help to briefs where it had greater expected
+value. The advantage is zero for the two constant recommendations.
+If an inexpensive rule already asks more often on visibly difficult
+briefs, match the request rate within each public difficulty group and
+average the within-group contrasts using the target workload weights.
+
+Equation~\eqref{eq:recognition} prices the allocation of replies before
+any difference in the cost of selecting briefs. Charge that cost in a
+deployment comparison, and compare the selective rule with always
+asking and always continuing as well. Repeat under each pinned model
+release. Eliciting a recommendation can itself change the work. A
+randomized comparison of intact workflows measures the effect of
+deploying such an interface. If teams share one researcher's limited
+time, randomize whole schedules and count displaced replies.
+
+\paragraph{Would an earlier reply change the assignment?}
+A separate comparison isolates the timing of a fixed piece of advice.
+
+Let the researcher inspect the proposed alternatives and record a comment
+before either team starts. Give two isolated teams the same sources,
+proposal, models, staff time and deadline. Randomize which lead gets the
+comment before dispatch. Release it to the other lead immediately after
+the assignment is irreversible. Both writers get the comment before
+submission. Record the assignments, evidence delivered and missed
+deadlines. Reviewers blind to timing check a submitted derivation under
+its stated assumptions or verify that a proposed counterexample satisfies
+the hypotheses and violates the conclusion. If the search found nothing,
+record which cases it covered. Grade the work against the researcher's
+stated objective. Recording the comment in advance makes the two release
+times comparable. A live interruption would also take effort to answer
+and could disrupt other work.
+
+Can the lead predict \emph{when} the reply will pay? On calibration
+briefs, estimate the early and late workflows' delivered losses from
+features available at dispatch. Freeze the prices and a selective rule.
+On untouched briefs, compare its choices with always asking early and
+always waiting. Record each choice before releasing the comment.
+
+On brief type \(x\), let \(p_j(x)\) be the chance that rule \(j\) asks
+early. Let \(L_L(x)\) and \(L_E(x)\) be the mean losses under late and
+early release, including the cost of carrying out that choice. Account
+separately for the cost each rule incurs in choosing a time. Suppose both
+rules face the same briefs and the same conditional outcome law for each
+timing. If their choices are independent of potential losses given \(x\),
+the expected saving per brief of candidate
+\(a\) over baseline \(b\) is
+\[
+ \E\big[(p_a(X)-p_b(X))(L_L(X)-L_E(X))\big]
+ \;-\;\text{extra mean cost of choosing the timing}.
+\]
+This follows by subtracting the two weighted mean losses
+(Proposition~\ref{prop:measurement}). Where the rules always agree,
+the unobserved alternative contributes nothing to this comparison.
+Where they disagree, measuring only the branch the old lead chose may
+leave even the sign unknown. A pair of isolated runs can supply both
+branches if each reproduces the evidence and execution law of the
+workflow that would have taken it. Otherwise run the complete policies.
+Charge for preparing a proposal on each brief that needs one and for
+building the interface once in the purchase comparison.
+
+Report held-out net saving against each baseline, alongside grades
+and minutes. Use simultaneous confidence intervals for the two
+prespecified differences in operating loss, treating the researcher
+or team as the independent unit when briefs share people. If the lower
+bound on lifetime saving exceeds the incremental fee, the investment
+pays against that comparator. An upper bound below the fee favors the
+incumbent. If the interval contains the price, either choice is still
+consistent with the evidence. If selective timing costs more than a
+fixed schedule at the same grade, it has failed the practical test.
+For a team with a shared interruption limit, lock the arrival horizon
+and slot budget as well. Compare whole schedules under that same limit,
+including a simple rule that spends its slots on the first eligible
+briefs. Otherwise a policy could win by using more of the researcher's
+day.
+
+That comparison deliberately holds the comment fixed. The larger design
+question concerns what happens when an agent initiates a live exchange.
+As a second comparison, run a proposal-and-reply interface and the
+ordinary user-initiated workflow on new briefs, with equal access to
+existing notes and sources. Before allocation, ask the researcher which
+decision the brief is meant to inform and agree how to judge a change
+of direction. If a proposal leads them to revise the question, record
+their reason before the team knows the outcome. At handoff, grade the
+evidence delivered and ask what, if anything, it changed about the
+researcher's next step. Keep that answer alongside the grade against
+the original brief. Randomize at the team or analyst level if briefs
+draw on the same person's time. Count unanswered proposals and minutes
+spent reconstructing context. A grading key written only for the
+original question would miss the value of a productive redirection.
+Both comparisons await field evidence.

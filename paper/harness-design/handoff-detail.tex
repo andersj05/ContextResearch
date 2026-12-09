@@ -1,0 +1,37 @@
+\subsection{Command timings and overhead}\label{sec:handoff-details}
+All policies in Section~\ref{sec:handoff-policy} share the sender's initial
+execution. The fitted rule reruns at a tie. Allowing the two-millisecond
+rule as a third candidate changes no selection. In the chronological split
+only the older \texttt{toolz} release favored rerunning in calibration
+(6.999 versus 9.505 seconds over 14 blocks). Rerunning won seven of its
+ten later blocks, with savings from \(-268\) to \(204\) milliseconds.
+Always rerunning took 27.760 seconds on the full 63-block holdout, and the
+two-millisecond rule took 27.648. Means by execution order ranged from
+\(-18.5\) to \(28.2\) milliseconds saved per block. Deploying one policy
+alone could change the cache conditions.
+
+Each package holdout trained on 84 blocks and tested on 42. All folds chose
+logging for newer releases. On the older release the rule chose rerunning
+for more-itertools and sortedcontainers and logging for \texttt{toolz}.
+Each older-release choice lost to its alternative on that package.
+
+For package and release \(x\), let \(T_x(a)\) sum the measured seconds for
+action \(a\) over its evaluation blocks, \(m_x=\min_{a\in\{\mathrm{direct},\mathrm{log}\}}T_x(a)\),
+and \(\widehat a(x)\) be the fitted action. Relative to always logging,
+the fitted rule saves
+\[
+ \underbrace{\sum_x[T_x(\mathrm{log})-m_x]}_{\text{available in hindsight}}
+ -\underbrace{\sum_x[T_x(\widehat a(x))-m_x]}_{\text{loss from action selection}} .
+\]
+The rule captured all 0.271 seconds available on familiar packages. On
+held-out packages 2.777 seconds were available and selection cost 4.349.
+The best package-by-release table took 50.157 seconds in hindsight.
+Conditioning on the future workload would give 48.076 seconds, but the
+sender had yet to observe it. Give each recorded block probability
+\(1/126\) and draw 126 handoffs from that distribution. The best
+package-by-release table identified in hindsight has lower expected
+total time than always logging exactly when its build time \(F\) and
+per-handoff lookup time \(h\) satisfy \(F+126h<2.7771032\) seconds
+(Corollary~\ref{cor:core}). At equality the expected times tie.
+Both overheads are unmeasured. The bundled \texttt{handoff\_analysis.py}
+checks the journal hashes and reproduces the timings.

@@ -1,0 +1,84 @@
+\subsection{The cost of continuing}\label{sec:research-decisions}
+
+The lead facing the symmetry argument can ask which claim the
+researcher needs before committing its investigator-hour. Let \(X\)
+be the evidence the lead can use at that moment, including its own
+assessment of the draft. Fix the release \(k\), workload and goal on
+each job. Compare two deployed continuations. \(L_{C,k}\) is the loss
+if the lead continues now. It may ask later, with less time to act, or
+work alone through submission. \(L_{Q,k}\) is the loss if it asks now,
+including the researcher's time, delay and what the lead delivers after
+a reply or silence. The expected saving from asking is
+\begin{equation}
+ g_k(x)=\E[L_{C,k}-L_{Q,k}\mid X=x].
+ \label{eq:ask-gain}
+\end{equation}
+For these fixed continuations, ask if \(g_k(x)>0\), continue if it is
+negative, and take either action at equality. The best policy using
+\(X\) saves \(\E[(g_k(X))_+]\) over always continuing, where
+\(z_+=\max(z,0)\). For a Bayes classifier with unit error loss and
+free deferral of the final label, the same comparison sends a case to
+the expert when their conditional accuracy is at least the largest
+class posterior \cite[Prop.~2]{mozannar2020}.
+
+A lead that asks with probability \(\pi_k(x)\) using only \(X\) and
+independent randomization saves \(\pi_k(x)g_k(x)\) at \(x\). Put
+\(\pi_k^*(x)=1\) if \(g_k(x)>0\) and zero otherwise. Subtracting the
+deployed saving from the optimal one gives the excess loss
+\begin{equation}
+ \E\!\left[|g_k(X)|\,|\pi_k(X)-\pi_k^*(X)|\right].
+ \label{eq:ask-regret}
+\end{equation}
+If the lead asks when its estimate \(\widehat g_k(x)>0\), a wrong
+choice requires \(|\widehat g_k(x)-g_k(x)|\ge |g_k(x)|\). Its excess
+loss is at most \(\E|\widehat g_k(X)-g_k(X)|\). A log that omits cues
+the lead used can give a biased comparison of the two continuations.
+
+\begin{table}[htb]
+\centering
+\caption{Two briefs with the same unaided error rate. An error costs one
+unit and asking costs \(0.05\). The researcher can clarify which claim
+matters but cannot check the calculation.}
+\label{tab:help-value}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Brief & Unaided error & Error after asking & Net saving from asking\\
+\midrule
+Ambiguous goal & 30\% & 10\% & \(+0.15\)\\
+Calculation    & 30\% & 30\% & \(-0.05\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In an equal mix of the briefs in Table~\ref{tab:help-value}, asking
+on every brief saves \(0.05\) per brief. Asking only about ambiguous
+goals saves \(0.075\). A new model may recognize the difference more
+often. It may also do better alone or make better use of a reply,
+changing \(g_k\) itself.
+
+\paragraph{Asking before the assignment.}
+Suppose the writer receives the same reply \(E\) at the same price in
+either workflow. Only its timing for the lead changes. Let \(q(a,e)\)
+be the expected cost of commissioning assignment \(a\) and then using
+the collected reports and reply \(e\) to reach the best conclusion.
+Moving the reply ahead of assignment saves
+\[
+ G_{\rm time}=\min_a \E q(a,E)-\E\min_a q(a,E).
+\]
+For a best advance choice \(a_*\), this is the mean of the
+nonnegative gap \(q(a_*,E)-\min_a q(a,E)\). It vanishes exactly when
+one assignment is optimal for every supported reply. Consider two
+sources holding independent fair bits. The investigator can inspect
+one. The researcher knows which bit the report requires, with either
+target equally likely and independent of the bits. Knowing the target
+at dispatch gives zero error. Learning it only after inspection leaves
+the investigator guessing half the time, for error \(1/4\).
+
+With one early interruption available across two independent briefs,
+even useful advice can wait. Suppose asking early today saves \(0.01\)
+after its price. Tomorrow the type of brief will be visible before
+dispatch and is equally likely to give a net saving of \(0.03\) or
+\(-0.02\). Since the lead can decline tomorrow, keeping the slot
+is worth \((0.03+0)/2=0.015\). It pays to wait today. This keeps
+scheduled late review available on both days and assumes today's
+reply leaves tomorrow's work unchanged.

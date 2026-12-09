@@ -1,0 +1,173 @@
+\section{When should a research assistant ask the researcher?}\label{sec:expert}
+
+Consider two teams with the same proof sketch and one investigator-hour
+each. Both writers receive the same clarification from the researcher
+before they submit. The first lead also hears it before assigning the
+hour. It might commission a different investigation and deliver different
+evidence to its writer. That change in the assignment is the possible
+benefit of hearing the reply early.
+
+Let \(\Theta,G,d\) denote the state, the expert's privately known goal,
+and the conclusion, with loss \(\ell(\Theta,G,d)\). A lead pays \(c_a\)
+for assignment \(a\in\mathcal T\), which determines who inspects which
+sources and what reports \(Y_a\) reach the writer \cite[Ch.~8]{intro2026}.
+All sets are finite and nonempty, all losses finite. Fix the joint law
+of state, goal, answer \(E\) and potential reports. The writer observes
+\(a,Y_a,E\) in both timings. The two leads have different information at dispatch.
+Conditional on a supported answer \(e\), the cost of \(a\) is
+\begin{equation}
+ q(a,e)=c_a+\E\!\left[\min_d\E[\ell(\Theta,G,d)\mid E=e,Y_a]
+                  \,\middle|\, E=e\right]. \label{eq:test}
+\end{equation}
+This is the expected cost of commissioning \(a\) and then writing the
+best conclusion the reports and the reply permit. It is a classical
+value-of-information calculation for a fixed objective
+\cite[\S2.4.4]{shapiro2009}. If the conversation changes what the
+researcher wants to learn, the outcome needs the grading rule discussed
+in Appendix~\ref{sec:field-evaluation}.
+\begin{proposition}[The price of asking after commitment]\label{prop:early}
+With the same meeting price, the excess cost of later advice is
+\begin{equation}
+ G_{\rm time}=\min_{a\in\mathcal T}\E q(a,E)
+                -\E\min_{a\in\mathcal T}q(a,E)\ge0. \label{eq:early}
+\end{equation}
+Equality holds exactly when one assignment minimizes \(q(a,e)\) for
+every supported answer.
+\end{proposition}
+\begin{proof}
+A lead committing before the answer chooses a minimizer \(a_*\) of
+\(\E q(a,E)\). Hearing \(e\) first permits a conditional minimizer.
+The difference is the mean of \(q(a_*,E)-\min_a q(a,E)\), nonnegative
+at every \(e\) and zero in expectation exactly under the stated condition.
+\end{proof}
+The equality condition allows ties. Two replies may suggest different
+investigations and still have one equally good assignment in common.
+Then a lead that knows the response law can pick that assignment before
+asking. An archive already containing the current answer, accessible
+before assignment in both arms, likewise removes the timing advantage
+of repeating it. Asking someone at all is a separate decision. If the
+writer and lead would otherwise receive no answer, with optimal cost
+\(R_{\rm silent}\), the early meeting earns a fee below
+\(R_{\rm silent}-\E\min_a q(a,E)\).
+
+\subsection{Assigning two investigators before the deadline}
+In a constructed case, \(n\) sources each settle one yes-or-no question.
+Their answers are independent fair bits. Each investigator can
+inspect one source and report its index and bit. At submission the writer
+learns which source \(J\) matters, independently of the bits, and must
+give its bit. If the lead selects the inspected set \(D\) using only
+advice about \(J\), the minimum error is
+\(\Pr(J\notin D)/2\). With one investigator and uniform \(J\), revealing
+\(J\) before assignment reduces error from \((1-1/n)/2\) to zero
+(from \(1/4\) for two sources).
+
+For four sources with target probabilities \((.4,.3,.2,.1)\), the
+researcher can identify the relevant pair, either sources 1 and 2 or
+sources 3 and 4. Without that answer, send two investigators to 1 and 2.
+They cover \(.7\) of targets, leaving error \(.3/2=.15\).
+With an early answer, send one investigator to each source in the
+indicated pair. They always cover the eventual target. With one
+investigator, send them to 1 in the first pair or 3 in the second.
+The writer learns the pair upon learning \(J\) in both designs.
+Table~\ref{tab:dispatch} shows why the staffing budget changes how much
+the lead should pay to hear the same advice earlier. If all four sources
+repeat one bit, a single inspection suffices under either timing.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Should the lead pay 0.12 units to hear the expert before
+dispatch? An incorrect answer costs one unit and all reports arrive.}
+\label{tab:dispatch}
+\begin{tabular}{@{}lrrrl@{}}
+\toprule
+Investigators & Error, late & Error, early & Net saving & Decision\\
+\midrule
+One & 0.30 & 0.20 & $-0.02$ & Wait\\
+Two & 0.15 & 0.00 & $+0.03$ & Ask early\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Suppose delivery succeeds with probability \(u\), independently of state,
+goal, assignment, answer and potential reports. The writer observes
+delivery. If full failure cost, including sunk costs, is \(b(e)\) for
+every assignment, then \(q_u(a,e)=u q(a,e)+(1-u)b(e)\). Substitution
+in \eqref{eq:early} gives \(G_{\rm time}(u)=u G_{\rm time}(1)\).
+The two-investigator meeting pays if \(u>.12/.15=.8\), with a tie at
+equality. Assignment-specific failure costs must enter \(q_u\).
+If all the briefs are already on the desk, have additive gains, and
+compete for a fixed number of equal-length early meetings, take the
+largest positive net gains the schedule allows.
+
+\paragraph{From one assignment to an interface.}
+Let \(x\) be a feature visible \emph{before} deciding to ask, such as
+the number of investigators available. Assume both workflows face the
+same distribution of \(X\). Apply Proposition~\ref{prop:early}
+conditional on \(x\), and call the resulting early-over-late gain
+\(G_{\rm time}(x)\). Let \(c(x)\) be the additional cost of asking early,
+in the same units as the loss. Suppose the designer can enable early advice
+for a fixed fee \(F\), with the original late-review workflow still
+available at its original cost. After installation, ask early when
+\(G_{\rm time}(x)>c(x)\), wait when it is smaller, and take either action
+at equality. Over \(N\) independent reset jobs from the same population,
+with no shared attention budget, the installation strictly pays when
+\begin{equation}
+ N\,\E_X\!\left[\bigl(G_{\rm time}(X)-c(X)\bigr)_+\right]>F,
+ \qquad (z)_+=\max\{z,0\}.
+ \label{eq:optional-advice}
+\end{equation}
+To see this, write \(R_L(x)\) for the best late-review loss. With the
+interface, the cheaper choice costs
+\(\min\{R_L(x),R_L(x)-G_{\rm time}(x)+c(x)\}\). Subtract this from
+\(R_L(x)\), average over briefs and charge the installation once, as in
+Theorem~\ref{thm:architecture}. Any overhead paid even when waiting
+must also be charged across those jobs.
+
+For an equal mix of the one- and two-investigator briefs in
+Table~\ref{tab:dispatch}, selective early advice saves
+\((0+.03)/2=.015\) loss units per brief before installation. Always
+asking early saves \((-.02+.03)/2=.005\). A lead that dispatches the
+wrong investigator, or a writer that overlooks a report, can spend the
+same meeting time and deliver a different result. A forecast for those
+workflows needs their actual conditional losses.
+Appendix~\ref{sec:field-evaluation} describes how to test it on new briefs.
+
+\paragraph{What if several agents need the same researcher?}
+Suppose briefs arrive one at a time and only \(B\) early interruptions
+fit in the researcher's schedule. Every brief can still receive its
+scheduled late review. An early interruption uses one slot. All other
+costs and losses add across briefs. Apart from the remaining slots, each
+brief, including its potential replies and reports, is independent of
+earlier briefs and decisions. Its type is visible before assignment.
+The known laws may vary by time. Write
+\(\delta_t(x)=G_{{\rm time},t}(x)-c_t(x)\) for the net gain of moving
+advice forward on brief \(t\) of type \(x\). This already charges the
+immediate cost of interrupting.
+
+Let \(W_t(b)\) be the greatest expected saving over always waiting,
+before seeing brief \(t\), with \(b\) slots left. For \(m\) briefs,
+\(W_{m+1}(b)=W_t(0)=0\). For \(b\ge1\), backward induction gives
+\begin{equation}
+ W_t(b)=\E_{X_t}\max\!\left\{ W_{t+1}(b),\
+              \delta_t(X_t)+W_{t+1}(b-1)\right\}.
+ \label{eq:attention-budget}
+\end{equation}
+Waiting preserves all \(b\) slots. Asking earns the current gain and
+leaves \(b-1\). The two continuations have the same distribution of
+future briefs, which proves the recursion by induction. So ask early
+when \(\delta_t(x)>W_{t+1}(b)-W_{t+1}(b-1)\). Either action attains
+the same value at equality. The right side is what the team expects to
+lose by giving up a future interruption. The installation earns its fee
+when \(W_1(B)>F\). With a slot for every brief, each positive gain can
+be taken, recovering \eqref{eq:optional-advice} for identically
+distributed briefs.
+
+Imagine one slot and two briefs. Tomorrow is equally likely to bring
+either staffing level in Table~\ref{tab:dispatch}, so the last slot
+tomorrow is worth \((0+.03)/2=.015\). Today two investigators are ready,
+but calling the researcher early costs .14 rather than .12. Today's
+net gain is \(.15-.14=.01\). The researcher would help today, yet the
+best decision is to wait. If today's reply also teaches the lead about
+tomorrow's goal, carry that information into the continuation in
+\eqref{eq:optimal-controller}. The slot count alone then omits something
+the lead can use.

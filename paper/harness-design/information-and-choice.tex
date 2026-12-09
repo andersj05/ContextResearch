@@ -1,0 +1,114 @@
+\subsection{When does better evidence make a choice worth more?}\label{sec:information}
+
+Suppose a research agent receives a diagnostic before it decides
+whether to investigate a possible error. A clearer report can tell the
+agent when a test is worth its price. An even clearer report might
+settle the issue before the agent needs the test. Hold the agent's
+available plans and their consequences fixed and vary only the report.
+
+Let the hidden state \(\theta\) have a prior \(\mu\) on a finite set.
+Both the restricted menu \(B\) and the open menu \(A\supseteq B\)
+are finite and nonempty. A plan specifies what to do now and how to
+use any subsequent results. Write \(\ell_a(\theta)\) for the mean loss
+of plan \(a\) in state \(\theta\). For each diagnostic \(S\) under
+comparison assume \(\E[L_a\mid\theta,S]=\ell_a(\theta)\) on supported
+pairs. If the report predicts repair success even within a state,
+the comparison requires a richer state that accounts for the dependence.
+
+At belief \(p\), the best expected loss on menu \(C\) is \(r_C(p)\).
+Writing \(\Pi_S\) for the posterior after the report, define
+\begin{equation}
+ r_C(p)=\min_{a\in C}\sum_\theta p(\theta)\ell_a(\theta),
+ \qquad g(p)=r_B(p)-r_A(p),\qquad G(S)=\E g(\Pi_S).
+ \label{eq:menu-opportunity}
+\end{equation}
+Here \(G(S)\) is the per-job price the larger menu can earn under
+optimal use. Each \(r_C\) is concave as the minimum of affine
+functions. The difference \(g\) has no prescribed curvature.
+
+Say \(S'\) refines \(S\) if the same randomized map of \(S'\)
+reproduces the law of \(S\) in each supported state. This is a
+Blackwell comparison of experiments \cite{blackwell1951}. A controller
+with the finer report can reproduce any decision it made with the
+coarser one. The comparison \emph{between menus} asks which controller
+benefits more from the improvement.
+
+\begin{samepage}
+\begin{theorem}[Comparative value of information]\label{thm:information-menu}
+At fixed \(\mu\), \(G(S')\ge G(S)\) for every pair of finite signals
+with \(S'\) refining \(S\) if and only if \(g\) is convex on the
+simplex of distributions on the support of \(\mu\). This is Whitmeyer's
+criterion for the incremental value of information applied to the two
+menus \cite[Cor.~5.7]{whitmeyer2026}.
+\end{theorem}
+\end{samepage}
+\begin{proof}
+Generate the coarse report from the fine one using the given map.
+Then \(\Pi_S=\E[\Pi_{S'}\mid S]\). Jensen's inequality and
+averaging give \(G(S')\ge G(S)\) when \(g\) is convex.
+
+Conversely, if convexity fails, there are \(p_1,p_2\) and
+\(0<\lambda<1\) such that their mean \(p=\lambda p_1+(1-\lambda)p_2\)
+satisfies \(g(p)>\lambda g(p_1)+(1-\lambda)g(p_2)\). Since \(\mu\)
+is positive on its support, choose \(0<\alpha<1\) small enough that
+\(p_0=(\mu-\alpha p)/(1-\alpha)\) is a distribution. Give
+\(p_0,p_1,p_2\) weights \(1-\alpha,\alpha\lambda,\alpha(1-\lambda)\).
+Their mean is \(\mu\). A signal realizes these posteriors by sending
+label \(i\) in each supported state \(\theta\) with probability
+\(w_i p_i(\theta)/\mu(\theta)\), where \(w_i\) is the weight of
+label \(i\). Merging labels 1 and 2 produces the coarse posterior
+\(p\) on that event and leaves \(p_0\) alone. The merged signal has
+strictly larger \(G\).
+\end{proof}
+
+For the research lead, take \(B\) to contain a single plan for
+continuing and let \(A\) also permit asking the researcher. Then \(r_B\)
+is affine and \(r_A\) is concave, so \(g\) is convex. Under the fixed
+plan losses, a finer report can only increase the expected saving from
+being allowed to ask, or leave it unchanged. If the original workflow
+already offers several ways to continue, \(r_B\) itself can bend where
+the best plan changes.
+
+\paragraph{A test the agent must run, or one it cannot run.}
+Suppose there are two defects. A wrong repair costs one unit and a
+perfect test costs \(1/4\). If the posterior probability of defect
+one is \(x\), the better direct repair costs \(m(x)=\min(x,1-x)\)
+in expectation. With testing optional, the cost is \(\min(m(x),1/4)\).
+The two curves in Figure~\ref{fig:choice-geometry} come from subtracting
+this cost from that of the corresponding restriction,
+\[
+ g_{\rm req}(x)=(1/4-m(x))_+,\qquad
+ g_{\rm forb}(x)=(m(x)-1/4)_+ .
+\]
+Lifting the requirement earns its price near certainty, where checking
+would waste time. Lifting the prohibition pays when the state remains
+ambiguous. The first curve is convex. The second peaks at \(x=1/2\).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.97\linewidth]{menu-geometry.pdf}
+\caption{Expected loss saved by making a required or forbidden test
+optional. Each panel marks the same prior \(x=1/4\). The lower
+convex envelope \(C_g\) coincides with the curve on the left. On the
+right, revealing the state puts all probability on the endpoints,
+where access to the test saves nothing.}
+\label{fig:choice-geometry}
+\end{figure}
+
+Take the prior \(x=1/4\). With no report the cost of a direct repair
+ties the test price, so neither restriction costs anything. Now suppose
+a diagnostic names defect zero on two thirds of the jobs with that
+defect, and otherwise reports uncertainty. The posteriors are 0 and
+\(1/2\), equally likely. An agent with the open menu skips the test on
+the first report and buys it on the second. Either restriction now
+costs \(1/8\) per job relative to the open menu. If the diagnostic
+also reveals the true defect, the required test wastes \(1/4\) on every
+job. Prohibiting the test costs nothing because the agent already
+knows the repair. If making the tool available costs another \(1/16\)
+per job, lifting the prohibition loses \(1/16\), earns \(1/16\), then
+loses \(1/16\) as the reports improve.
+
+Applying this comparison to a model upgrade would require evidence
+that one release's report can reproduce the other's by the same
+randomization across states, and that the plans still have the stated
+losses. Benchmark accuracy alone establishes neither condition.

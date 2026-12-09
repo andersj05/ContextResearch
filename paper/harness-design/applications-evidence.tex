@@ -1,0 +1,55 @@
+\subsection{What happened on the cases a check selected?}\label{sec:archives}
+
+In six Python code reviews, a check found seven errors the usual issue
+example had missed. Was it worth giving an editor another turn on those
+patches? Eight first editors per review produced 46 usable patches in
+48 attempts. For each usable patch, three fresh editors received the same
+code with different reports of the visible test results. Each used
+\texttt{gpt-5.6-luna} at low reasoning effort. We replayed two rules on
+the recorded edits. One requests a retry if the issue example fails. The
+other also requests one if a broader test panel fails. Both keep the
+first patch when its replacement fails to import \cite{projectarchive}.
+
+The issue example flagged four patches. All seven extra patches flagged
+by the panel failed the withheld grade, yet 19 of their 21 replacement
+edits failed to import (Figure~\ref{fig:retry-outcomes}). In each
+count-only feedback format one extra patch passed, both times from the
+same first proposal. With newly broken inputs named when available,
+all seven replacements failed to import. The broader rule then spent
+198.5 extra editor-seconds and finished with the same 38 complete
+patches and 14 failed input evaluations as the example-only rule.
+Fixture preparation and test execution would add to the bill. The
+formats received separate editor draws, and the two more detailed
+reports carried identical information on 43 of 46 first patches.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{retry-outcomes.pdf}
+\caption{Each column follows one first patch through three fresh editor
+turns. All seven patches came from review 319 of \texttt{tabulate}. Time
+is summed across a row. Editors could see the reported test results
+and had no access to the withheld grade.}
+\label{fig:retry-outcomes}
+\end{figure}
+
+Could the other five reviews predict how often the extra panel would
+change the decision on \texttt{tabulate}? In a retrospective holdout,
+pooling the other first patches gave a disagreement rate of \(0/38\).
+On the held-out review it was \(7/8\). A decision rule can fail to
+transfer even when the answers stay the same and only time matters.
+Choosing whether to save a command's result or rerun it saved
+0.271 seconds against always logging on 63 later handoffs from familiar
+packages. Fitting the rule on other packages cost 1.572 seconds more
+than always logging over 126 held-out blocks on the same installation
+\cite{projectarchive}.
+
+A published comparison shows what crossing the harness with the model
+can reveal. On the same 63 Terminal-Bench~4 tasks, Zeng et al.\ estimated
+the pass-rate gain of Freehand over Claude Code at \(-6.7\) points for
+Sonnet~5.5 and \(+7.0\) for Opus~5.5. Their paired 95\% interval for
+the 13.7-point interaction was \([4.1,23.5]\). The Sonnet interval
+included zero \cite[Tables~12--13]{zeng2026freehand}. The study varied a
+whole harness. To learn whether an
+agent recognizes when \emph{its own request} would help, we need to
+observe what happens both with and without help on the briefs it selects
+and on those it would handle alone.

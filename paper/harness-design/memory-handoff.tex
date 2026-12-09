@@ -1,0 +1,59 @@
+\subsection{What can the next investigator still know?}\label{sec:memory-application}
+
+A researcher asks an assistant to save the results of four checks on a
+proof sketch. Tomorrow an investigator will ask for one of them. Today
+the assistant knows all four verdicts but has yet to learn which one
+will matter. Even a perfect investigator can inherit a question it can
+no longer answer.
+
+Model the verdicts \(X_1,\ldots,X_4\) as independent fair bits. An
+\emph{encoder} sees them all and writes a first message in a fixed
+two- or three-bit field. The raw verdicts then disappear. A uniform independent
+index \(O\) rules out one check. An \emph{updater} sees \(O\) and the
+first message and replaces that message with a single bit. Only then is
+the requested index \(J\) drawn uniformly from the other three.
+A \emph{reader} sees the final bit and both indices and must report
+\(X_J\). The three rules are agreed in advance. There is no archive or
+session history, and the reader cannot see the first message.
+
+With three first-stage bits, use the eight possible messages as follows.
+Reserve \(000\) for at most one 1 among the four verdicts and \(111\)
+for at least three. On these symbols the updater sends 0 and 1,
+respectively. The six other symbols name the pair
+of positions containing the 1s when there are exactly two. The updater
+sends 0 if \(O\) belongs to that pair and 1 otherwise. In all cases the
+reader reports the majority bit of the remaining triple. For example,
+the verdicts \(1,0,1,0\) produce the symbol \(\{1,3\}\). Ruling out
+position 1 leaves majority 0 and ruling out position 2 leaves majority 1.
+
+This attains the best possible accuracy with one final bit. Fix \(O\).
+Each final message specifies the reader's predictions for the three
+possible queries, so the reader has at most two prediction vectors for
+eight equally likely triples. At least six have Hamming distance one or
+more from whichever vector the updater chooses. Error is therefore at least
+\(6/(8\cdot3)=1/4\). Majority attains it by making one error on each
+nonconstant triple and none on the two constant ones.
+
+With only two bits in the first message the exact error is
+\(54/192=9/32\). This number comes from exhaustive search. Each
+encoder partitions the 16 verdict strings into at most four cells.
+Splitting a cell can preserve its old behavior, so four nonempty cells
+suffice. For each partition and each omission, the search tries every
+binary grouping of the cells, then takes the optimal prediction for
+each queried coordinate within each group. Across all 171,798,901
+unlabeled four-cell partitions the best rule misses 54 of the
+\(16\cdot4\cdot3=192\) equally likely cases. Independent randomization averages the losses
+of deterministic rules under the same hard bit limits.%
+\footnote{\record{research/EXACT_CHAIN_OPTIMUM_2026-09-19.md}{Search reduction and attaining code}.
+\record{experiments/dependency_memory/results/exact_chain_certificate.json}{Complete enumeration record}.
+\record{research/LIVE_DEPENDENCY_RESEARCH_PROPOSAL_2026-09-16.md}{Three-bit construction}.}
+
+The extra first-stage bit saves \(9/32-1/4=1/32\) per job at one unit
+of loss per mistake. For \(N\) independent jobs encoded separately,
+that is the break-even allowance per job for the extra operating cost
+plus the installation fee divided by \(N\). Joint encoding changes the
+comparison. If two blocks share a four-bit first message before the
+block and omission are disclosed, an explicit code attains
+\(283/1024<9/32\) error. For an assistant that can reopen its original
+notes, retrieval likewise changes the available actions and their price.%
+\footnote{\record{research/JOINT_BLOCK_CODING_2026-09-21.md}{Two-block code and information timing}.}

@@ -1,0 +1,56 @@
+\section{Solving and comparing designs}\label{sec:design-method}
+
+Suppose a single lead remembers its observations and actions on a finite
+tree. Given the installation, history and next action, take the cost and
+observation laws as known and common to all policies taking that action.
+At the deadline \(V_T^I(h)=\E[\ell(\Theta,G,Y)\mid h,I,k]\). Working
+backwards gives
+\begin{equation}
+ V_t^I(h)=\min_{u\in U_I(t,h)}
+   \E[c_t+V_{t+1}^I(H')\mid h,I,k,\text{take }u].
+ \label{eq:design-backup}
+\end{equation}
+After each action the lead can use the best continuation at its next
+history \(H'\), including after a failed call. Induction gives both
+the minimum loss and an action that attains it \cite{bellman1957}.
+If the evaluator remembers evidence the lead has forgotten, running
+this calculation on the evaluator's transcript gives the lead too much
+information. A finite team with private records can instead be scored
+by enumerating tuples of local policies, each using only its actor's record.
+
+For \(N\) independent jobs with the same law and fresh operating budgets,
+a prospective installation fee \(f(I)\) gives
+\begin{equation}
+ I^*\in\argmin_I\{f(I)+N v_k(I)\},\qquad v_k(I)=\E V_0^I(H_0).
+ \label{eq:design-selection}
+\end{equation}
+Past construction costs are sunk. If release \(k_j\) will handle \(N_j\)
+jobs in period \(j\), let \(M_j(H,I)\) be the cost of switching from the
+current installation \(H\) to \(I\), with staying free. For known release
+laws, additive costs and one installation choice per period,
+\begin{equation}
+ W_j(H)=\min_I\{M_j(H,I)+N_j v_{k_j}(I)+W_{j+1}(I)\},\qquad W_{m+1}=0.
+ \label{eq:release-switch}
+\end{equation}
+This recursion assumes \(H\) records all past choices that affect future
+costs, including modules available for reuse. Unknown future releases
+require a forecast. With two installations, let \(d_j\) be the operating
+and continuation cost of \(B\) minus that of \(A\), before migration.
+Either incumbent can optimally stay in place when
+\mbox{\(-M_j(A,B)\le d_j\le M_j(B,A)\)}. Teams with the same forecast
+can therefore keep different installations.
+
+Suppose \(B\) requires review and \(A\) leaves it optional, with the same
+information and identical consequences for every shared action.
+Imitating \(B\) in \(A\) proves \(\Delta_k=v_k(B)-v_k(A)\ge0\). For
+the policies that actually ship, the saving from lifting the mandate is
+\[
+ \Delta_k+\varepsilon_k(B)-\varepsilon_k(A)+\kappa_k,
+\]
+where \(\kappa_k\) is the prescribed workflow's excess overhead outside
+\(J_k\). Thus \(\varepsilon_k(A)\to0\) and
+\(\liminf_k(\Delta_k+\kappa_k)>0\) suffice for an eventual saving.
+The condition concerns how well the model decides when review is
+optional. An accuracy gain on another task gives no bound on that loss.
+Appendix~\ref{sec:policy-certificate} shows how to separate the cost of a
+restriction from the cost of the choices the deployed agent makes under it.

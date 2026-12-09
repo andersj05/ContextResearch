@@ -1,0 +1,167 @@
+\section{What can the evidence certify?}\label{sec:decision-certificates}
+
+Three quantities enter a decision about buying an interface. A fitted
+response law can put the wrong price on a known action. An action never
+taken in the archive can have a whole range of possible prices. Even a
+randomized comparison on a finite set of projects has sampling error.
+The conditions below address each source of uncertainty.
+
+\subsection{When does a fitted choice survive errors in the model?}\label{sec:stability}
+
+Consider a finite decision tree over \(T\) stages. The true and fitted
+models assign the lead the same observations, action menus and initial
+law. It remembers its observations and actions. Fix an installation
+and a policy defined at every feasible history, including those absent
+from calibration. Write \(c_t(h,a)\) for the mean immediate cost and
+\(K_t(\cdot\mid h,a)\) for the law of the next history. Hats denote
+fitted quantities. At all feasible history--action pairs in every
+installation, assume uniform bounds on cost and total variation distance,
+\[
+ |c_t-\widehat c_t|\le b_t,\qquad
+ \tfrac12\sum_{h'}|K_t(h'\mid h,a)-\widehat K_t(h'\mid h,a)|
+ \le\delta_t .
+\]
+The conditional mean terminal losses differ by at most \(b_T\).
+For each fixed continuation policy, the range of its \emph{fitted}
+remaining loss over next histories supported by either law is at most
+\(B_{t+1}\). Set
+\[
+ e_T=b_T,\qquad e_t=b_t+B_{t+1}\delta_t+e_{t+1}.
+\]
+
+\begin{proposition}[Design stability]\label{prop:design-stability}
+For \(N\) independent jobs with a common law and reset budgets, suppose
+the installation fees are known and identical in both models. Executing
+a fitted minimizing installation and controller costs at most \(2Ne_0\)
+more in expectation than executing the true optimum. If the fitted
+winner's total beats every other installation's best fitted total by
+more than \(2Ne_0\), its installation is uniquely optimal. Within a
+fixed installation, a first action whose fitted optimal continuation
+cost, including the action itself, beats every alternative at that
+history by more than \(2e_t\) is the unique true minimizing action.
+\end{proposition}
+\begin{proof}
+For a fixed policy let \(V,\widehat V\) be its two continuation values.
+At the last step their difference is at most \(b_T\). At a history and
+action at time \(t\), the difference in next-step expectations is
+\[
+ K_t(V_{t+1}-\widehat V_{t+1})+
+ (K_t-\widehat K_t)\widehat V_{t+1}.
+\]
+The first term has absolute value at most \(e_{t+1}\) by induction.
+Subtract the minimum fitted continuation value on the union of supports
+in the second term. The positive and negative parts of the signed
+measure have equal mass at most \(\delta_t\), and the centered values
+lie in \([0,B_{t+1}]\). This bounds the absolute value by
+\(B_{t+1}\delta_t\). Add the immediate cost error \(b_t\) and average
+over the policy's actions. Backward induction gives \(e_t\) uniformly
+over policies, including policies with a prescribed first action.
+
+For any design \(d\) its total \(F(d)\), including installation, is
+within \(Ne_0\) of its fitted total. For fitted and true minimizers
+\(\widehat d,d^*\),
+\[
+ F(\widehat d)\le\widehat F(\widehat d)+Ne_0
+ \le\widehat F(d^*)+Ne_0\le F(d^*)+2Ne_0 .
+\]
+Minimizing over controllers for each installation preserves the
+uniform error bound. Two installation minima can therefore move toward
+one another by at most \(2Ne_0\). The same argument with the first
+action fixed gives the margin \(2e_t\).
+\end{proof}
+
+The bound requires information about every branch that either law could
+visit. Excellent prediction on previously answered questions alone
+gives no bound on what the agent would have delivered if it continued.
+
+\subsection{Which missing outcome is worth measuring?}\label{sec:measurement}
+
+Let \(x\) range over a finite set of decision states with known masses
+\(w_x\). Denote the mean losses of continuing and asking by
+\(z_C(x),z_Q(x)\). They include the downstream work, delay and cost of
+any reply. Suppose the baseline \(b\) and candidate \(h\) face the
+same cases and the same potential outcomes. Within \(x\) each policy
+chooses its action independently of those outcomes, with known request
+probabilities \(p_b(x),p_h(x)\). Let \(c\) be the candidate's extra
+mean cost of deciding, charged once. A private cue can invalidate the
+conditional independence. In the recognition study, recording the
+recommendation before random assignment lets the evaluator include it
+in \(x\) and observe both branches.
+
+\begin{proposition}[Missing action outcomes]\label{prop:measurement}
+Suppose \(z_a(x)\in[\ell_{ax},u_{ax}]\). Define
+\(v_x=w_x[p_h(x)-p_b(x)]\), \(d_x^-=\ell_{Cx}-u_{Qx}\) and
+\(d_x^+=u_{Cx}-\ell_{Qx}\). The expected saving \(D=J_b-J_h\) lies in
+\[
+ \left[-c+\sum_x\min\{v_xd_x^-,v_xd_x^+\},\quad
+       -c+\sum_x\max\{v_xd_x^-,v_xd_x^+\}\right].
+\]
+If every combination of the specified branch means is feasible, this
+interval is sharp. At equal cost to learn any one mean exactly, the
+largest decrease in its width comes from a pair \((x,a)\) maximizing
+\(w_x|p_b(x)-p_h(x)|(u_{ax}-\ell_{ax})\).
+\end{proposition}
+\begin{proof}
+At request probability \(p\), mean branch loss in state \(x\) is
+\(z_C(x)+p[z_Q(x)-z_C(x)]\). Subtraction gives
+\(D=-c+\sum_x v_x[z_C(x)-z_Q(x)]\). Optimizing each summand over
+the two branch intervals gives the endpoints. Under joint feasibility
+they can be attained simultaneously and the feasible means form a box.
+Every intermediate value is attained by interpolation. Exactly
+measuring branch \(a\) removes \(|v_x|(u_{ax}-\ell_{ax})\) from the
+width, irrespective of which value is learned.
+\end{proof}
+
+Suppose \(80\%\) of briefs are routine and cost 0.10 units when the
+agent continues. The baseline asks on every brief. The candidate
+continues on routine briefs and incurs an extra 0.01 per brief to choose.
+Both ask on the remaining briefs. If asking on a routine brief has an
+unobserved mean loss \(r\in[0,0.30]\), the candidate saves
+\(0.8(r-0.10)-0.01\in[-0.09,0.15]\). Establishing \(r\ge0.15\)
+would lift the lower endpoint to 0.03, enough to cover an incremental
+installation fee of 0.02 per job. More observations of the nonroutine
+briefs cannot narrow this comparison. With noisy measurements or
+different measurement prices, the ranking must also account for
+precision and cost. For inference with selectively observed outcomes
+see Manski and, for additional restrictions on missing branches,
+Khan et al.\ \cite{manski1990bounds,khan2024overlap}.
+
+\subsection{Would the change pay on both model releases?}\label{sec:inference}
+
+Run the baseline and candidate on the same eligible projects for both
+pinned releases under a common grading contract and price schedule.
+Let grade loss be \(L\in[0,1]\), actual spend \(C\in[0,b]\) under an
+enforced cap and its price \(\lambda\ge0\) loss units per dollar. For
+the interval calculation use \(Z=(L+\lambda C)/(1+\lambda b)\).
+Average the paired baseline-minus-candidate differences in \(Z\)
+within each project \(i\) and release \(k\), using fixed nonnegative
+weights summing to one. The result \(D_{ik}\) lies in \([-1,1]\).
+With \(n\) equally weighted projects, the target is
+\(\delta_k=n^{-1}\sum_i\E D_{ik}\), estimated by \(\bar D_k\).
+
+\begin{proposition}[Simultaneous paired intervals]\label{prop:paired-inference}
+Suppose the \(n\) projects are independent within each of the two
+releases. Repeated runs within a project and results across releases
+on the same project may be dependent. For fixed \(n\ge1\) and
+\(0<\alpha<1\), put \(b_n=\sqrt{2\log(4/\alpha)/n}\). With probability
+at least \(1-\alpha\), both estimates are within \(b_n\) of their
+targets, and their difference estimates \(\delta_2-\delta_1\) within
+\(2b_n\).
+\end{proposition}
+\begin{proof}
+For each release, Hoeffding's inequality on \([-1,1]\) gives a
+two-sided tail probability at most \(2\exp(-nb_n^2/2)=\alpha/2\)
+\cite[Theorem~2]{hoeffding1963}. A union bound covers both releases.
+On this event the triangle inequality bounds the error of their difference.
+\end{proof}
+
+Multiply both endpoints by \(1+\lambda b\) to return to the units of
+the installation fee per job. A positive interaction can coexist with
+both releases benefiting, or both losing. The simultaneous intervals
+certify a reversal in the purchase decision when they fall on opposite
+sides of the common fee. With missing grades or costs,
+retain the planned project weights and minimize or maximize each sample
+contrast over the missing outcomes' feasible ranges before adding the
+sampling radius. Further runs of the same project can improve its mean
+without increasing \(n\). Transfer beyond the study projects requires
+an assumption about how they were sampled.

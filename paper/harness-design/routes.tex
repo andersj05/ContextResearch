@@ -1,0 +1,35 @@
+\subsection{Route accuracy and recovery}\label{sec:routes}
+
+A controller prescribes the more commonly correct of two routes (accuracy
+\(p\ge1/2\)) or delegates to a model with a diagnostic (accuracy
+\(s\in[0,1]\)). A correct choice finishes the job. A miss costs \(d>0\)
+extra and recovers with probability \(0\le r<1\) on either route. Both
+pay the initial cost \(c\), and delegation adds \(\eta\ge0\).
+At accuracy \(x\), success is \(S(x)=x+(1-x)r\) and operating cost
+before the fee is \(C(x)=c+(1-x)d\). Hence
+\begin{align}
+ S(s)-S(p)&=(1-r)(s-p),\label{eq:route-score}\\
+ C(p)-[C(s)+\eta]&=d(s-p)-\eta.\label{eq:route-cost}
+\end{align}
+Thus success improves exactly when \(s>p\), and both measures improve
+exactly when \(s>p+\eta/d\). Pricing a failure at \(w>0\) cost units gives
+the combined threshold \(s>p+\eta/[w(1-r)+d]\). For \(p=.70,r=.50,d=2\)
+and \(\eta=.10\), a model at \(s=.72\) improves success by one percentage
+point and costs \(0.06\) units more. The cost breaks even at \(s=.75\) (Figure~\ref{fig:routing-thresholds}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.96\linewidth]{routing-thresholds.pdf}
+\caption{The model must choose correctly more than 70\% of the time
+to improve success and more than 75\% to save operating cost in this
+example. Circles mark ties with the prescribed route.}
+\label{fig:routing-thresholds}
+\end{figure}
+
+Unequal recovery rates can reverse the success comparison. Let 80\% of
+faults be in the implementation and 20\% in a fixture. Trying the
+implementation first always recovers after a miss, so prescribing it
+always passes. Trying the fixture first never recovers after a miss.
+A model correct on \(7/8\) of implementation faults and \(3/4\) of
+fixture faults routes correctly on \(0.8(7/8)+0.2(3/4)=0.85\) of cases,
+yet passes only \(0.8(7/8)+0.2=0.90\).

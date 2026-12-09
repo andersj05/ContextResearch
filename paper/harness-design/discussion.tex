@@ -1,0 +1,36 @@
+\subsection{A proposed test of an extra repair probe}\label{sec:design}
+
+The \href{harness-design.pdf}{article} considers letting a model decide
+whether to request a review it can already obtain. The proposed repair study
+asks what it would pay to add a new test of a patch's behavior. For
+each of two Qwen2.5-Coder checkpoints (7B and 32B), use eight calibration
+projects to fit a rule that keeps or retries a first patch according to
+the verdict on the original issue example. Compare it with a fixed rule
+that always runs the extra probe, keeps the patch on a pass, and retries
+on a failure or an unavailable verdict. A secondary comparison fits a
+rule that may skip the probe. Every retry receives the original example
+and its verdict. Only the controller sees the extra probe. Each rule
+pays to check whether a replacement imports and keeps the first patch
+if the import fails or gives no verdict.
+
+One forecast carries the average calibration saving forward. A second
+uses the extra probe's verdict on the pre-fix code, available before
+the editor starts. A probe checking behavior to preserve
+may select different mistakes from one checking a behavior to restore.
+Estimate savings separately for these two kinds of probe, then average
+according to the mix on each new project. Freeze both forecasts before
+running held-out editors. Report where the rules disagree, how many
+extra retries load and repair a failing patch, how many damage a working
+one, and what each path costs. Compare both forecasts with the paired
+losses measured on isolated copies of the same first patch.
+
+At a price of 600 worker-seconds per failed repair, an installation
+costing two failure units over 100 jobs requires a saving above 0.02
+units per job, plus any recurring preparation cost. If a forecast
+calls for buying the probe and the entire held-out interval lies below
+that threshold, the purchase prediction has failed. The reverse applies
+to a forecast that calls for skipping it. Two checkpoints can show one
+change in the purchase decision.
+Testing a buy--skip--buy pattern would require at least three ordered
+accuracy levels under comparable workloads and prices. Recruitment,
+calibration and held-out runs remain pending (\texttt{study-design.md}).

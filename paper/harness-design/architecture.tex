@@ -1,0 +1,143 @@
+\subsection{Installation and operating costs}\label{sec:architecture}
+
+From a finite module library \(\mathcal M\), install \(I\subseteq\mathcal M\)
+for a one-time fee \(f(I)=\sum_{j\in I}f_j\), with each \(f_j>0\).
+An otherwise admissible action \(u\) at \(h\) requires the modules
+\(R_t(h,u)\subseteq I\). A core action is always available. Installation
+preserves existing actions, costs and response laws. A tool can remain
+hidden until the controller shows it to the model. Let \(v_k(I)\) be
+the minimum expected one-job loss, averaging Theorem~\ref{thm:optimal-design}
+over initial histories.
+
+\begin{theorem}[Joint optimum over installation and operation]
+\label{thm:architecture}
+Choose the installation before observing any of \(N\ge1\) independent jobs
+with the same known law and model revision \(k\). Operating budgets and
+state reset between jobs. Installation fees, operating costs and terminal
+losses add in common units. The least total expected loss is
+\begin{equation}
+             \min_{I\subseteq\mathcal M}\{f(I)+N v_k(I)\}.
+ \label{eq:joint-design}
+\end{equation}
+A mixed-integer linear program attains the same minimum. Set \(y_j=1\)
+if module \(j\) is installed and \(y_j=0\) otherwise. For one job, let
+\(d_t(h)\) be the probability of reaching \(h\) and \(x_t(h,u)\) the
+joint probability of reaching \(h\) and executing \(u\). Minimize
+\[
+ \sum_j f_j y_j+
+ N\left[\sum_{t<T,h,u}x_t(h,u)c_t^k(h,u)+
+                  \sum_h d_T(h)L_T^k(h)\right]
+\]
+subject to the linear constraints
+\begin{align*}
+ d_0(h)&=\Pr(H_0=h),&
+ \sum_u x_t(h,u)&=d_t(h),\\
+ d_{t+1}(h')&=\sum_{h,u}x_t(h,u)K_t^k(h'\mid h,u),&
+ 0\le x_t(h,u)&\le y_j\quad(j\in R_t(h,u)).
+\end{align*}
+All \(x_t,d_t\) are nonnegative. The sums range over histories and
+physically admissible choices at each history.
+\end{theorem}
+
+\begin{proof}
+Conditional on earlier jobs and fixed \(I\), the next job has its original
+law. Its expected loss is at least \(v_k(I)\), attained by using a
+minimizing controller each time. Add \(f(I)\) and minimize over \(I\).
+Randomizing the installation averages the same totals.
+
+Every admissible controller induces feasible flows \(d,x\). Conversely
+install the modules with \(y_j=1\) and at a reached history choose \(u\)
+with probability \(x_t(h,u)/d_t(h)\). The probabilities sum to one and
+assign zero to unavailable actions. Use a core action at unreachable
+histories. Induction from \(d_0\) reproduces the flows and their objective.
+\end{proof}
+
+The visit probabilities \(x_t(h,u)\) are the occupation measures used to
+select resources that enable actions \cite{dolgov2006}. An equivalent
+algorithm runs backward induction on each of the \(2^{|\mathcal M|}\)
+installations.
+
+\begin{corollary}[When the core is optimal]\label{cor:core}
+Let \(D_k(I)=v_k(\varnothing)-v_k(I)\). The core is optimal exactly when
+\(N D_k(I)\le f(I)\) for every \(I\). It is the unique optimal installation
+exactly when every nonempty comparison is strict. In particular, for a nonempty
+library, if \(N[v_k(\varnothing)-v_k(\mathcal M)]<\min_j f_j\), the core
+alone is uniquely optimal.
+\end{corollary}
+\begin{proof}
+Subtract each installed total in \eqref{eq:joint-design} from the core's
+total. The difference is \(N D_k(I)-f(I)\). Every feasible controller
+for \(I\) is also feasible with the full library, so
+\(D_k(I)\le D_k(\mathcal M)\). Each nonempty \(I\) costs at least
+\(\min_j f_j\), which proves the sufficient condition.
+\end{proof}
+With fixed \(N\), library and fees, the core is eventually uniquely optimal
+whenever \(v_k(\varnothing)-v_k(\mathcal M)\to0\).
+
+\subsubsection{Exact thresholds for 600 repairs}
+In the two-defect problem of Appendix~\ref{sec:optimal}, let risk
+\(p\) be \(1/20,1/5,1/2\) with
+equal probability. Write \(m=1-s+1/20\) for delegation loss at accuracy
+\(s\in[0.85,1]\). Both \(3/10\)-price modules are necessary for the test.
+Either alone leaves the core menu unchanged.
+
+\begin{proposition}[Optimal installation for the repair workload]
+\label{prop:repair-install}
+With both installed, the per-job saving against the core is
+\[
+ D(m)=\frac13\left[
+    \left(\frac{7}{400}-\frac{11m}{40}\right)_+
+    +\left(\frac{13m}{20}-\frac{7}{100}\right)_+\right],
+ \qquad (a)_+=\max(0,a).
+\]
+The optimal design installs both modules when \(N D(m)>3/5\), neither
+when \(N D(m)<3/5\), and either complete design at equality.
+\end{proposition}
+
+\begin{proof}
+Without the public test, the best losses in the three groups are
+\(1/20,m,m\). With a test, a positive report has probability
+\(1/4+p/2\). At \(p=1/20\), the negative-report branch prescribes zero
+and contributes mistake probability \(1/80\). The positive-report branch
+costs the lesser of \(3/80\) and \(11m/40\), already weighted by the
+chance of that report. Adding the \(1/50\) test price and comparing with
+\(1/20\) gives the first positive part. At \(p=1/5\), the positive branch
+delegates and contributes \(7m/20\). The negative branch costs
+\(\min(1/20,13m/20)\). Comparing the tested cost with \(m\) gives the
+second positive part. At \(p=1/2\) either report leaves mistake probability
+\(1/4\) for the better prescribed repair. Delegation costs at most \(1/5\).
+Testing only adds its fee. Averaging proves the formula, and
+Corollary~\ref{cor:core} gives the installation rule.
+\end{proof}
+
+The two terms in \(D(m)\) cannot both be positive. At \(N=600\),
+\(D(m)>1/1000\) reduces to \(m<29/550\) or \(m>73/650\).
+In terms of accuracy, install both modules when \(s<1219/1300\) or
+\(s>1097/1100\). Install neither between the thresholds. The designs
+tie at either threshold. Table~\ref{tab:optimal-fleet} gives an optimal
+policy at each of three accuracies.
+
+At perfect accuracy, testing saves \(3/800\) per low-risk job by avoiding
+some model calls. Over 200 such jobs in expectation, the saving of \(3/4\)
+exceeds the \(3/5\) installation cost.
+
+\begin{table}[htbp]
+\caption{Optimal installations, first actions and total expected loss for 600 jobs.}
+\label{tab:optimal-fleet}
+\centering\small
+\begin{tabular}{@{}llcccr@{}}
+\toprule
+Model & Install & \multicolumn{3}{c}{First intervention at observed \(p\)}
+& Expected loss\\
+\cmidrule(lr){3-5}
+accuracy & & \(1/20\) & \(1/5\) & \(1/2\) & (600 jobs)\\
+\midrule
+85\% & Both modules & Prescribe 0 & Test & Delegate & \(78.60\)\\
+98\% & Core only & Prescribe 0 & Delegate & Delegate & \(38.00\)\\
+100\% & Both modules & Test & Delegate & Delegate & \(29.85\)\\
+\bottomrule
+\end{tabular}
+\tablenote{In both cells marked \emph{Test}, the controller prescribes
+repair zero on a zero report and delegates on a one. Total expected loss
+includes installation fees, calls, tests and mistakes.}
+\end{table}

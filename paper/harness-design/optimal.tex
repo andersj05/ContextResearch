@@ -1,0 +1,105 @@
+\section{Optimal control and tool installation}\label{sec:control}
+\subsection{Finite-horizon control}\label{sec:optimal}
+
+A job under model \(k\) and a fixed installation is a finite tree of
+depth \(T\). At observed history \(h\), the nonempty menu \(U_t(h)\)
+contains the actions permitted by the remaining budget and permissions.
+The controller can prescribe an action, delegate with a specified context
+and menu, buy a diagnostic, or stop with the current answer at no further
+operating cost. Action \(u\) has expected cost \(c_t^k(h,u)\) and next
+history law \(K_t^k(h'\mid h,u)\). For delegation this law includes the
+model's private evidence, its proposal, the harness's permissions and the
+environment's response. The controller randomizes independently of the
+environment given its observed history. Assume known, finite costs and
+terminal losses \(L_T^k(h)\), a known initial law, and common transition
+and cost laws across controllers for each feasible \((h,u)\).
+
+\begin{theorem}[Optimal intervention and certificate]\label{thm:optimal-design}
+Set \(V_T^k=L_T^k\) and recursively compute
+\begin{equation}
+ Q_t^k(h,u)=c_t^k(h,u)+\sum_{h'}K_t^k(h'\mid h,u)V_{t+1}^k(h'),
+ \qquad V_t^k(h)=\min_{u\in U_t(h)}Q_t^k(h,u).
+ \label{eq:optimal-controller}
+\end{equation}
+The least expected episode loss over all admissible controllers is
+\(\E V_0^k(H_0)\). Choosing a minimizing intervention at every history
+attains it. A candidate controller is optimal from the initial law if
+and only if there exist numbers \(z_t(h)\) such that
+\[
+ z_T(h)\le L_T^k(h),\qquad
+ z_t(h)\le c_t^k(h,u)+\sum_{h'}K_t^k(h'\mid h,u)z_{t+1}(h')
+ \quad\text{for every feasible \(h,u\).}
+\]
+The candidate must attain equality in the first inequality at each terminal
+history it reaches with positive probability, and in the second at each
+history-intervention pair it uses with positive probability.
+\end{theorem}
+
+\begin{proof}
+Backward induction gives the minimum from each history. Starting with
+action \(u\) costs at least \(Q_t^k(h,u)\), and a minimizing continuation
+attains it. Randomization averages these costs. Minimizing and averaging
+over \(H_0\) therefore gives Bellman's optimum \cite[Ch.~III, \S3.3]{bellman1957}.
+
+For any policy, add the nonnegative slacks of its visited inequalities,
+including the terminal one. Intermediate \(z_t(H_t)\) terms cancel in
+expectation, leaving \(J(\pi)-\E z_0(H_0)\). Equality on the visited
+branches attains the lower bound. Conversely, take \(z=V^k\). An optimal
+policy has zero expected slack, hence zero slack on every branch of
+positive probability.
+\end{proof}
+
+If the controller can prescribe every delegated action with the same
+conditional costs and outcomes, delegation without additional evidence
+averages prescription costs and adds the model fee. At a nonnegative fee
+some direct prescription does at least as well.
+
+\subsubsection{First action in the repair problem}
+Suppose there are two defect types. Prescribing the repair for the
+wrong type costs one unit, and the correct repair costs zero. The
+controller observes the prior \(p=\Pr(\text{type one})\).
+At each \(p\), the model's private cue
+has accuracy \(17/20\) in either state. Delegation therefore costs \(1/5\)
+including the \(1/20\) fee. The public test costs \(1/50\) and has accuracy
+\(3/4\) independently of the model cue given type and \(p\). Calling
+after testing uses the same cue and rule. Stopping without repair costs one.
+
+\begin{proposition}[Optimal first intervention]\label{prop:three-regions}
+Let \(x=\min(p,1-p)\), the smaller of the two defect probabilities. With
+model accuracy \(17/20\), an optimal first intervention is
+\begin{equation}
+ u^*(x)=
+ \begin{cases}
+  \text{prescribe the majority repair}, & x<7/65,\\
+  \text{buy the test},&7/65<x<13/35,\\
+  \text{delegate the repair},&13/35<x\leq 1/2 .
+ \end{cases}
+ \label{eq:optimal-three-regions}
+\end{equation}
+Neighboring choices tie at the two boundaries.
+\end{proposition}
+\begin{proof}
+At a posterior probability \(z\) of type one after testing, the remaining
+loss is \(\min(z,1-z,1/5)\). Call a type with prior probability \(x\)
+the minority type, choosing either at a tie. By Bayes' rule a report
+pointing to that type has probability \((1+2x)/4\) and updates that
+type's probability to \(3x/(1+2x)\). The opposite report updates it to
+\(x/(3-2x)\). Averaging the two remaining losses and adding \(1/50\) gives
+\[
+ Q_{\rm test}(x)=
+ \begin{cases}
+   1/50+x, & 0\leq x\leq 1/13,\\
+   7/100+7x/20,&1/13\leq x\leq 3/7,\\
+   11/50,&3/7\leq x\leq 1/2 .
+ \end{cases}
+\]
+Comparing this function with \(x\) for direct repair and \(1/5\) for
+delegation yields \eqref{eq:optimal-three-regions}. After an optimal test,
+delegate on a report naming the initially less likely type and prescribe
+the initial majority repair on the opposite report.
+\end{proof}
+
+At \(p=1/5\), testing and acting on the result costs \(7/50\). The
+majority repair and immediate delegation each cost \(1/5\). Now raise
+the model's accuracy to \(19/20\) at the same fee. Delegating immediately
+costs \(1/10\), below the \(21/200\) cost of testing first.

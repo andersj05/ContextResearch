@@ -1,0 +1,87 @@
+\subsection{What overall accuracy tells us about optional review}\label{sec:capability}
+
+The old harness reviews every draft. The proposed harness lets the
+agent request the same review or submit its draft. Suppose a review
+costs \(0.10\), fixes every error and never spoils a correct draft.
+One final error costs one unit and choosing is free. Write \(p\) for
+first-pass error, \(s\) for the probability of skipping and \(q\) for
+the probability of both. The four cells of the joint table have masses
+\(q,p-q,s-q,1-p-s+q\), giving the exact bounds
+\[
+ \max(0,p+s-1)\le q\le\min(p,s).
+\]
+Making review optional saves \(0.10s-q\) per job. For \(s>0\) it pays
+exactly when error among the drafts submitted unchecked, \(q/s\), is
+below 10\%. A benchmark measuring \(p\) and a live log measuring \(s\)
+can leave this decision open even on the same workload.
+
+At 90\% first-pass accuracy and a 50\% skip rate, the team saves five
+units in fees per hundred jobs. If the agent sends all ten erroneous
+drafts for review, it earns the full saving. If it skips all ten, it
+loses five units overall (Figure~\ref{fig:retirement}). At these prices
+and skip rate, accuracy above 95\% guarantees a saving. At 96\% the
+worst case saves one unit per hundred jobs and delivers four additional
+errors. A team with an accuracy requirement may reject that trade.
+
+\input{retirement-figure}
+
+For unequal error costs and imperfect reviews, divide drafts into
+finitely many strata \(i\) by intended check decision and risk features.
+Their frequencies \(b_i\) sum to one. Both policies face the same
+drafts and use the same continuation whenever both check. Where the
+agent would skip, let \(w_i\ge0\) price a final error, \(c_i\) be the
+mean extra operating cost of review, \(r_i\) the chance of fixing a
+wrong draft and \(d_i\) the chance of spoiling a correct one. Grade
+what is delivered, including any retries or missed deadlines. Specify
+the response to either initial grade in each such stratum, including
+grades absent from the calibration data. Let \(h\) be the mean extra
+cost of choosing, across all jobs. Put
+\[
+ B=\sum_{i:\,\mathrm{skip}}b_i(c_i+w_i d_i)-h,\qquad
+ a_i=\begin{cases}
+ w_i(r_i+d_i),&i\text{ would skip},\\
+ 0,&i\text{ would check}.
+ \end{cases}
+\]
+Here \(B\) is the saving if all drafts are correct.
+
+\begin{samepage}
+\begin{theorem}[Retiring a mandatory check]\label{thm:retire-check}
+Fix these frequencies, prices and responses. Suppose only the aggregate
+first-pass error \(p\) is known, and allow every allocation of error mass
+\(0\le e_i\le b_i\) with \(\sum_i e_i=p\). Fill strata to capacity in
+decreasing order of \(a_i\) until mass \(p\) is assigned, giving
+\(e^\downarrow\). Use increasing order for \(e^\uparrow\). The sharp
+range of per-job savings from making review optional is
+\begin{equation}
+ \left[B-\sum_i a_i e_i^\downarrow,\quad B-\sum_i a_i e_i^\uparrow\right].
+ \label{eq:retirement-range}
+\end{equation}
+Removing the mandate strictly pays for every compatible allocation
+exactly when the lower endpoint is positive.
+\end{theorem}
+\end{samepage}
+\begin{proof}
+On a would-skip stratum the error mass is \(e_i\) without review and
+\((1-r_i)e_i+d_i(b_i-e_i)\) with it. Subtract expected losses and
+include fees to get \(B-\sum_i a_i e_i\). In decreasing order of the
+\(a_i\), writing \(E_j=\sum_{i\le j}e_i\), summation by parts gives
+\[
+ \sum_i a_i e_i=a_m p+\sum_{j<m}(a_j-a_{j+1})E_j.
+\]
+Filling from the top attains every prefix bound
+\(E_j\le\min(p,\sum_{i\le j}b_i)\), hence maximizes the sum.
+Reversing the order minimizes it. This is the finite bathtub principle
+\cite[Thm.~1.14]{lieb2001analysis}. Each allocation defines a joint
+law with error probability \(e_i/b_i\) in every occupied stratum and
+the stated review responses. Mixtures attain every intermediate saving.
+\end{proof}
+
+The lower endpoint rises or stays flat as \(p\) falls with all other
+inputs fixed. A one-time switching fee \(F\) over \(N\) reset jobs
+raises the break-even saving to \(F/N\). An upgrade can change which
+drafts the model skips and how well review repairs them. To estimate
+the new responses, record the intended decision and grade the initial
+draft before revealing an independent review of sampled would-skip
+cases. If making review optional changes the first draft, randomize
+the complete workflows on fresh jobs.

@@ -1,0 +1,99 @@
+\section{Repair decisions}\label{sec:repair-derivations}
+\subsection{Test value across risk groups}\label{sec:workload}
+
+Let \(w_g\) be the frequency of observable group \(g\) and \(a_g\) the
+minimum expected loss of prescribing a repair in that group. A public
+test costs \(c_g\ge0\). Report \(y\) has probability \(q_{gy}\) and best
+prescribed loss \(a_{gy}\), obtained by minimizing at the posterior.
+Groups, reports, states and actions are finite. Omit zero-probability
+reports. A model call has the same expected loss \(m\), including its
+fee, in every group before and after every report. For call fee \(d\),
+mistake loss \(b>0\) and symmetric conditional accuracy \(s\), this is
+\(m=d+b(1-s)\). Prices, group frequencies and report laws stay fixed as
+\(s\) varies. The controller can skip an installed test at no penalty
+\cite[\S2.4.4]{shapiro2009}.
+
+\begin{proposition}[Test value and purchase criterion]\label{prop:workload-peaks}
+With \([u]_+=\max(0,u)\), the per-job operating saving in group \(g\) is
+\begin{equation}
+ d_g(m)=\left[\min(a_g,m)-c_g-\sum_y q_{gy}\min(a_{gy},m)\right]_+ .
+ \label{eq:group-saving}
+\end{equation}
+It is nondecreasing up to \(a_g\) and nonincreasing thereafter. Across
+\(N\) independent jobs with common group shares and a fresh start per
+job, installing at price \(F>0\) reduces total loss exactly when
+\(\sum_g w_g d_g(m)>F/N\). On a compact interval of \(m\), finitely
+many comparisons decide whether installation strictly wins, loses and
+wins again, also along \(m=d+b(1-s)\).
+\end{proposition}
+\begin{proof}
+Before testing the cheaper action costs \(\min(a_g,m)\). After testing
+it costs \(\min(a_{gy},m)\) given \(y\). Subtract the test fee and expected
+continuation loss, then take the positive part to allow skipping. Below
+\(a_g\), the expression inside the brackets is
+\(\sum_y q_{gy}[m-a_{gy}]_+-c_g\), which is nondecreasing. Above \(a_g\)
+only the subtracted minima vary, and each is nondecreasing. Clipping at
+zero preserves the two inequalities. Summing savings across jobs gives
+the purchase criterion.
+
+Mark the interval endpoints and all interior \(a_g,a_{gy}\). Between
+marks the expression inside each bracket is affine. Add each interior
+zero of a segment with nonzero slope. The weighted saving is now affine
+on each segment, so its values lie between its endpoint values. Three
+strict excursions above, below and above \(F/N\) occur exactly when
+three ordered marks have those signs. Reversing the order of \(m\)
+preserves the pattern. Equality gives a tie.
+\end{proof}
+
+Groups with the same best unaided loss share a peak, whenever that loss is
+attainable as a call cost. Their aggregate strict purchase region is an
+interval, possibly empty. A strict purchase on both sides of a strict
+rejection therefore needs groups with different unaided losses. Even a
+report hidden from the model can select cases on which its error rate differs.
+
+For the two-defect problem of Appendix~\ref{sec:optimal}, Table~\ref{tab:break-even} gives the
+three savings from \eqref{eq:group-saving}. At \(N=600\),
+\(F/N=(3/5)/600=1/1000\). The respective strict purchase conditions are
+\(w_M>1/60\) at 85\% and \(w_L>4/15\) at 100\%.
+
+\begin{table}[htbp]
+\caption{Break-even volume for the public test in the constructed workload.}
+\label{tab:break-even}
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llcr@{}}
+\toprule
+Model accuracy & Jobs worth testing & Saving per job & Jobs to break even\\
+\midrule
+85\% & Medium risk & \(3w_M/50\) & 30\\
+98\% & None        & \(0\)       & No finite volume\\
+100\% & Low risk   & \(3w_L/800\)& 480\\
+\bottomrule
+\end{tabular*}
+\tablenote{Savings are averaged over the workload. The last column assumes equal low-, medium- and high-risk shares \(w_L,w_M,w_H\).}
+\end{table}
+
+\paragraph{A constructed change in error dependence.}
+On medium-risk jobs let \(E\) denote a wrong model repair and \(Y\) the
+public report. For each defect type set
+\(\Pr(E,Y=1\mid\theta)=9/80\) and \(\Pr(E,Y=0\mid\theta)=3/80\).
+These masses fit within the original report probabilities in both
+types and sum to the original model error \(3/20\). Keep the original
+law in the other groups. In the medium group, positive and negative
+reports have probabilities \(7/20\) and \(13/20\), giving model error
+rates \(9/28\) and \(3/52\), respectively.
+
+Weighting by report probability, the best prescribed losses are
+\(3/20\) on positives and \(1/20\) on negatives. The call losses are
+\(9/80+(7/20)(1/20)=13/100\) and
+\(3/80+(13/20)(1/20)=7/100\). Calling only on positives still
+minimizes tested loss. Its cost including the test is
+\(1/50+13/100+1/20=1/5\), equal to the best untested loss.
+The low- and high-risk groups already skip the test at this accuracy.
+
+\paragraph{Sensitivity to the per-use price.}
+At perfect accuracy only the low-risk group buys the test at the
+original price. The controller tests 200 times in expectation over 600
+jobs. A fee increase of \(0.15/200=0.00075\) consumes the purchase
+margin. At that fee testing still saves \(0.003\) per low-risk job
+before installation, and the other groups still skip. The two
+installations therefore tie at 0.02075 per test.

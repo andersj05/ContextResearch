@@ -1,0 +1,92 @@
+\subsection{The cost of restricting a policy}\label{sec:dynamics}
+
+On the tree of Appendix~\ref{sec:optimal}, restrict menu \(A_t(h)\)
+to a nonempty \(B_t(h)\). Both menus have the same initial law and the
+same costs and response laws for shared actions. Write \(\E_{h,a}\) for
+expectation after action \(a\) at history \(h\) and \(\ell_t\) for its
+random cost, with mean \(c^{\rm op}_t(h,a)\). From terminal loss
+\(V_T^*(h)\), compute
+\[
+ Q_t^*(h,a)=\E_{h,a}[\ell_t+V_{t+1}^*(H_{t+1})],
+ \qquad V_t^*(h)=\min_{a\in A_t(h)}Q_t^*(h,a).
+\]
+The action gap \(g_t(h,a)=Q_t^*(h,a)-V_t^*(h)\) is the cost of taking
+\(a\) now when the best open continuation follows it. It is zero exactly
+for actions that are optimal under the open menu. The minimum expected
+loss at the start is \(J_A^*=\E V_0^*(H_0)\).
+
+\begin{theorem}[Cost along the histories a policy visits]\label{thm:occupancy}
+For a policy \(\pi\) using \(B\), write \(d_t^\pi(h)=\Pr_\pi(H_t=h)\)
+for its probability of reaching \(h\). There the smallest available gap is
+\(b_t(h)=\min_{a\in B_t(h)}g_t(h,a)\). The policy incurs a further gap
+\(e_t^\pi(h)=\sum_a\pi_t(a\mid h)g_t(h,a)-b_t(h)\). Both are nonnegative and
+\begin{equation}
+ J(\pi)-J_A^*=\sum_{t=0}^{T-1}\sum_h d_t^\pi(h)[b_t(h)+e_t^\pi(h)] .
+ \label{eq:pathregret}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Conditional on \(h,a\), the increment
+\(\ell_t+V_{t+1}^*(H_{t+1})-V_t^*(h)\) has mean \(g_t(h,a)\). Summing
+along the path cancels intermediate values and leaves \(J(\pi)-J_A^*\)
+in expectation. Conditioning on the visited histories gives
+\eqref{eq:pathregret}, the finite-horizon performance-difference identity
+\cite[Lemma~5.2.1]{kakade2003}.
+\end{proof}
+
+\begin{theorem}[Preserving an optimal policy]\label{thm:reach}
+Let \(q_t(h)\) be the smallest probability, over policies using \(B\)
+from \(h\), of ever taking a positive-gap action from time \(t\) onward.
+With \(q_T(h)=0\), it satisfies
+\[
+ q_t(h)=\min_{a\in B_t(h)}
+ \begin{cases}
+  1,&g_t(h,a)>0,\\
+  \E_{h,a}[q_{t+1}(H_{t+1})],&g_t(h,a)=0.
+ \end{cases}
+\]
+Set \(q=\E q_0(H_0)\) and \(\Delta=J_B^*-J_A^*\), where \(J_B^*\)
+is the minimum expected loss using \(B\). Then \(\Delta=0\) exactly when
+\(q=0\). If the tree has any positive gaps, their minimum \(\gamma\) and
+maximum \(\Gamma\) satisfy
+\begin{equation}
+                  \gamma q\leq\Delta\leq T\Gamma q .
+ \label{eq:reachbounds}
+\end{equation}
+\end{theorem}
+\begin{proof}
+A positive-gap choice hits the event immediately. After any other
+choice, backward induction gives its minimum remaining probability.
+Choosing minimizers attains \(q\). The sum of gaps is zero off the
+event and lies in \([\gamma,T\Gamma]\) on it. Apply
+\eqref{eq:pathregret} to all policies for the lower bound and to a
+probability-minimizing policy for the upper bound. Finiteness gives
+\(\gamma>0\). If all gaps vanish, both \(q\) and \(\Delta\) vanish.
+\end{proof}
+
+\subsubsection{Operating loss under the deployed policies}
+For a policy on menu \(C\), define its excess loss
+\(\varepsilon_C=J(\pi_C)-J_C^*\). Let \(\kappa\) be the prescribed
+policy's overhead minus the open policy's, including only costs outside
+\(J\). Prescribed minus open total loss equals
+\begin{equation}
+              \Delta+\varepsilon_B-\varepsilon_A+\kappa .
+ \label{eq:sequential-crossover}
+\end{equation}
+With positive gaps, \(\varepsilon_A<\gamma q+\kappa\) suffices for the
+open policy to have lower total loss. Along a sequence of model revisions
+\(k\), if \(\varepsilon_{A,k}\to0\) and \(\liminf_k(\Delta_k+\kappa_k)>0\),
+this advantage eventually holds.
+
+Suppose a test result arrives before the choice. Let \(J_+^*,J_{+,B}^*\)
+be the open and restricted optima with the result. If ignoring it reproduces
+the original action and cost laws, information saves
+\(V=J_A^*-J_+^*\ge0\). The restriction costs \(D=J_{+,B}^*-J_+^*\ge0\).
+Switching from the original open policy to the informed restricted policy
+saves \(V-D+\varepsilon_A-\varepsilon_{+,B}-\kappa_+\), where \(\kappa_+\)
+is the latter policy's extra overhead. This holds even at \(T=1\).
+A hint computable from the original observations at the same cost has
+\(V=0\). In that case, if \(\varepsilon_A<D+\kappa_+\), the switch
+loses even when the restricted controller makes optimal choices. If
+showing a menu reveals a hidden test result, count the menu itself
+among the observations.

@@ -1,0 +1,46 @@
+\subsection{Bounds for missing action outcomes}\label{sec:measurement}
+
+Generalizing Section~\ref{sec:log-outcomes}, let \(w_x\) be the workload
+frequency of decision state \(x\),
+\(p_b(x),p_h(x)\) the retry probabilities, and \(z_K(x),z_R(x)\) the mean
+losses of keeping and retrying, including downstream costs. Let \(c\) be
+the candidate's decision overhead minus the baseline's, which can be
+negative. Both rules face the same pre-action population. Conditional on
+\(x\), their action randomization is independent of potential losses,
+and each action has the same outcome law under both rules. An observational
+branch estimate also requires an independent logging choice given \(x\)
+and positive probability of observing the action. An independent branch
+measurement suffices instead. A private cue used in routing can violate
+these assumptions.
+
+\begin{proposition}[Bounds on the operating saving]\label{prop:measurement}
+Set \(v_x=w_x[p_b(x)-p_h(x)]\). Suppose each branch mean \(z_a(x)\)
+lies in \([\ell_{ax},u_{ax}]\) for \(a=K,R\) and the frequencies,
+retry probabilities and overhead are known. Write
+\(d_x^-=\ell_{Rx}-u_{Kx}\) and \(d_x^+=u_{Rx}-\ell_{Kx}\).
+The saving \(D=J_b-J_h\) lies in
+\[
+\left[-c+\sum_x\min\{v_x d_x^-,v_x d_x^+\},\quad
+      -c+\sum_x\max\{v_x d_x^-,v_x d_x^+\}\right].
+\]
+If all combinations of stratum and action means in the specified
+intervals are feasible, both endpoints are attainable. The width is then
+\[
+ \sum_x |v_x|\big[(u_{Rx}-\ell_{Rx})+(u_{Kx}-\ell_{Kx})\big].
+\]
+\end{proposition}
+\begin{proof}
+The loss of a rule with retry probability \(p\) in stratum \(x\) is
+\(z_K(x)+p[z_R(x)-z_K(x)]\), before overhead. Thus
+\(D=-c+\sum_x v_x[z_R(x)-z_K(x)]\). Each summand takes its extreme
+values at the displayed endpoints. Joint feasibility makes both sums
+attainable, and their difference gives the width.
+\end{proof}
+
+Manski treats selective observation of outcomes \cite{manski1990bounds}.
+Khan et al.\ tighten off-policy bounds under smoothness where overlap
+fails \cite{khan2024overlap}. Here a stratum contributes zero width
+when the retry probabilities agree. If any one branch mean can be
+learned exactly at equal cost, measuring the one with largest
+\(|v_x|(u_{ax}-\ell_{ax})\) removes the most width. For noisy estimates,
+variance and measurement cost also matter.

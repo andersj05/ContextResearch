@@ -1,0 +1,83 @@
+\section{When does a rule restrict what the agent can achieve?}
+\label{sec:policy-certificate}
+
+A rule can forbid a useful action on a history the agent will never
+reach. Conversely, a rule that intervenes only once can determine
+the rest of a job. The relevant weights for pricing the rule are the
+probabilities under the policy that will run with it in force. A trace
+collected before the rule was installed can have different weights.
+
+Fix a release and a finite tree with a lead that remembers its history.
+The open harness offers actions \(A_t(h)\). A prescribed harness offers
+a nonempty subset \(B_t(h)\). The task law, initial observations,
+terminal grading, and costs and transitions of every shared action are
+the same in both. A policy may randomize independently of the
+environment given its observed history. Write \(V_t^A(h)\) for the
+minimum remaining loss with the open menu from \eqref{eq:design-backup}.
+For an action in that menu put
+\[
+ Q_t^A(h,a)=\E[c_t+V_{t+1}^A(H')\mid h,\text{take }a],
+ \qquad d_t(h,a)=Q_t^A(h,a)-V_t^A(h).
+\]
+The gap \(d_t\) prices taking \(a\) now and using the best open policy
+afterward. This definition lets us compare individual decisions even
+when those decisions change where the team goes next.
+
+\begin{samepage}
+\begin{theorem}[Loss on the histories a policy visits]\label{thm:occupancy}
+For a policy \(\pi\) using the prescribed menu, define
+\[
+ b_t(h)=\min_{a\in B_t(h)}d_t(h,a),\qquad
+ e_t^\pi(h)=\sum_{a\in B_t(h)}\pi_t(a\mid h)d_t(h,a)-b_t(h).
+\]
+Both terms are nonnegative. If \(J(\pi)\) denotes operating loss, then
+\[
+ J(\pi)-\E V_0^A(H_0)
+     =\sum_{t=0}^{T-1}\E_{\pi}\!\left[b_t(H_t)+e_t^\pi(H_t)\right].
+\]
+\end{theorem}
+\end{samepage}
+\begin{proof}
+Given \(h,a\), the mean of
+\(c_t+V_{t+1}^A(H_{t+1})-V_t^A(H_t)\) is \(d_t(h,a)\).
+Sum along a trajectory. Intermediate values cancel. At the deadline
+the expected terminal value is the expected loss of the delivered
+answer. Averaging over the prescribed policy gives the left side of
+the identity. Conditioning each increment on its visited history gives
+the right side \cite[Lemma~5.2.1]{kakade2003}.
+\end{proof}
+
+The first term charges for the best open choice the harness ruled out
+at that history. The second charges for the way the deployed lead used
+the choices it still had. Both depend on the histories \(\pi\) visits.
+Consequently the minimum operating loss under the restriction equals
+the open minimum exactly when some permitted policy chooses an
+open-optimal action at every history it reaches with positive
+probability. The identity proves sufficiency. For necessity, take a
+restricted minimizing policy. If it attains the open loss, every
+nonnegative visited gap has zero expectation. Ties matter here. A
+default procedure can rule out one optimal action while preserving another.
+
+\paragraph{Checking a claimed optimum.}
+There is also a certificate for a proposed controller on either
+installation. Give every history a candidate lower bound \(z_t(h)\).
+At a terminal history require \(z_T(h)\le V_T(h)\). Earlier, for
+every available action require
+\[
+ z_t(h)\ \le\ \E[c_t+z_{t+1}(H')\mid h,\text{take }a].
+\]
+The same cancellation gives \(J(\pi)\ge \E z_0(H_0)\) for every
+feasible policy. If a policy attains equality in the inequalities it
+visits, including at termination, it attains that bound and is optimal
+from the initial distribution. Conversely, using the Bellman values for
+\(z\) gives such a certificate for every optimal policy. The
+inequalities apply even to actions the candidate never takes. A log
+that records only its chosen actions need not supply the comparisons
+that certify it.
+
+These statements require common consequences for a shared action.
+Removing a review instruction can change the first draft before the
+model ever reaches the review decision. In that case one cannot
+insert the frequencies from an old review log into this identity to
+estimate the new workflow. The two policies have to be evaluated from
+a point before their work diverges.

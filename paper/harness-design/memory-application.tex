@@ -1,0 +1,46 @@
+\section{How much memory should survive the first handoff?}\label{sec:memory-application}
+
+Suppose the next agent will ask for one test verdict, but no one yet
+knows which one. What should the current agent save? Here is a case
+small enough to answer exactly. Four transient verdicts are independent
+fair bits. At the first handoff the encoder summarizes them and the
+originals disappear. A later instruction rules out one test, uniformly
+and independently of the verdicts. The updater sees the omitted index
+and the summary and must replace that summary with one bit. Only then
+does the reader learn which of the three remaining tests to report,
+each equally likely. It sees the last bit and both indices.
+
+The design consists of three rules chosen before the verdicts are drawn,
+one each for the encoder, updater and reader. Only the encoder sees the
+raw verdicts. Giving a single controller a transcript of all three stages
+would let it recall the very bits whose loss we want to price.
+
+Compare two harnesses that allow two or three bits at the first handoff.
+With two bits, exhaustive enumeration gives a minimum of 54 wrong answers
+among 192 equally likely cases, an error rate of \(9/32\). With three bits,
+the encoder can record the majority verdict for every possible remaining
+triple. These four majorities form only eight distinct patterns. Once the
+omitted test is named, the updater sends the corresponding majority bit.
+This gives 48 wrong answers, attaining the best possible error rate of
+\(1/4\) with one final bit. If the omission arrived before the first
+handoff, the encoder could store that majority immediately.%
+\footnote{\record{research/EXACT_CHAIN_OPTIMUM_2026-09-19.md}{Exact two-bit search and access assumptions}.
+\record{research/LIVE_DEPENDENCY_RESEARCH_PROPOSAL_2026-09-16.md}{Three-bit construction}.}
+
+With one unit of loss per wrong answer and optimal use of either capacity,
+the extra first-stage bit saves \(1/32\) per job. Across \(N\) independent
+jobs encoded separately, it pays when its incremental operating cost per job
+plus \(F/N\) for installation is below \(1/32\). This price applies to the
+specified four-verdict workload. For example, if two such blocks can share
+a four-bit first message before the block and query are revealed, a known
+joint code achieves \(283/1024<9/32\) error. The separate-job saving
+cannot simply be multiplied under that contract.%
+\footnote{\record{research/JOINT_BLOCK_CODING_2026-09-21.md}{Two-block construction and reveal order}.
+\record{research/UNRESTRICTED_RATE_CURVE_2026-10-02.md}{Rate curve for the joint-coding limit}.}
+This gives a precise price for remembering one more bit while the next
+request is still unknown. To use the argument for a working agent,
+identify a distinction the later decision needs and establish what
+happens when it is lost. If the agent can reread a log or recover the
+verdicts from session history, recovery is another action with its own
+cost and error rate. Four verdicts alone tell us little about how much
+research context fits in a token budget.
