@@ -1,0 +1,52 @@
+\subsection{Sensitivity to estimation error}\label{sec:stability}
+The fitted model (denoted by hats) and the true model share the initial
+law, history tree, action menus and installation fees. At every feasible
+\((h,u)\) and time \(t<T\), assume
+\[
+ |c_t^k(h,u)-\widehat c_t^k(h,u)|\le b_t,\qquad
+ \tfrac12\sum_{h'}|K_t^k(h'\mid h,u)-\widehat K_t^k(h'\mid h,u)|
+ \le \delta_t .
+\]
+Here \(\delta_t\) bounds total variation distance and \(b_T\) bounds the
+absolute error in each terminal loss. For every fixed installation,
+continuation policy and feasible \((h,u)\), the fitted continuation values
+over next histories supported by either law span at most \(B_{t+1}\),
+including on branches absent from the log. Put \(e_T=b_T\) and
+\(e_t=b_t+e_{t+1}+B_{t+1}\delta_t\).
+
+\begin{proposition}[Design stability]\label{prop:design-stability}
+Executing a design that minimizes fitted total loss incurs true expected
+loss at most \(2Ne_0\) above the optimum. If its fitted total is more
+than \(2Ne_0\) below the best fitted total for every other installation,
+its installation is uniquely optimal under the true law. On any fixed
+installation, an action whose fitted \(Q\)-value is more than \(2e_t\)
+below every alternative is the unique true optimal choice at that history.
+\end{proposition}
+\begin{proof}
+Fix a policy. Given error \(e_{t+1}\) at the next step, the current cost
+and the next value under the true law contribute at most \(b_t+e_{t+1}\)
+in absolute error. Subtract the minimum fitted value on the joint support.
+The remaining values lie in \([0,B_{t+1}]\). Each signed part of the
+difference of laws has mass at most \(\delta_t\), bounding the transition
+error by \(B_{t+1}\delta_t\). Induction from \(b_T\) gives \(e_t\)
+for every first action and hence for their average.
+
+Write \(F(d)\) for the true expected total loss of design \(d\), including
+its controller and installation. The common fees give
+\(|F(d)-\widehat F(d)|\le Ne_0\). For a fitted minimizer \(\widehat d\)
+and a true minimizer \(d^*\),
+\[
+ F(\widehat d)\le\widehat F(\widehat d)+Ne_0
+ \le\widehat F(d^*)+Ne_0\le F(d^*)+2Ne_0 .
+\]
+Minimizing over continuations preserves the uniform bounds. The gap
+between two optimized installation totals can change by at most \(2Ne_0\),
+and the gap between two action values by at most \(2e_t\). The stated
+strict margins therefore preserve each ordering.
+\end{proof}
+
+At \(s=1\) the fitted installation beats the core, its nearest competitor,
+by \(3/20\) over 600 jobs. Thus \(e_0<1/8000\) suffices since
+\(2\cdot600e_0<3/20\). If only \(s\) is uncertain, Proposition~\ref{prop:repair-install}
+gives the sharper condition \(1-s<3/1100\) near perfect accuracy. Both
+approaches require evidence about alternatives to the logged action.

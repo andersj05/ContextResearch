@@ -1,0 +1,92 @@
+\section{What did the extra retries accomplish?}\label{sec:repair-audit}
+
+Eight editors attempted each of six selected Python repairs. Each received
+the source, a description of the repair, and a study-selected example
+of faulty behavior with its expected output. Of 48 first submissions, 46 contained
+a usable patch. We ran the example and a separate panel of visible tests
+on each patch. Three fresh editors each received the same first patch
+and one of three descriptions of the test results. Even patches that
+passed every visible test went through a second edit.
+The editors used \texttt{gpt-5.6-luna} at low reasoning effort.
+They received a module or source extract and had no execution tools.
+A separate suite graded first patches and replacements on withheld inputs.%
+\footnote{\record{experiments/dependency_memory/guard_feedback/PROTOCOL.md}{Frozen protocol},
+\record{experiments/dependency_memory/results/guard_feedback_2026-11-26/METHOD.md}{case selection} and
+\record{experiments/dependency_memory/results/guard_feedback_2026-11-26/REPORT.md}{grades and import checks}.}
+
+Keeping every first patch gave 35 complete passes and 25 failed input
+evaluations. The original example flagged four patches. A rule that retried
+when either the example or the visible panel failed flagged exactly the
+11 patches that failed the withheld suite. All seven additional retries
+concerned one \texttt{tabulate} review. Four first patches had the
+same pattern of test outcomes and missed one withheld input each. The
+other three shared a second pattern and missed three inputs each. These three
+correctly padded colored integers but formatted the string \texttt{"0"}
+as \texttt{000} when its literal spelling should have been preserved.
+On the other five reviews the two rules chose the same actions.
+
+Before the final editors received feedback, a grader correction changed
+which example the study's selection rule would have chosen for
+\texttt{tabulate}. All eight
+first editors received the original example, a genuine failure of the
+pre-fix code. A separate sensitivity check gave four new first editors
+the corrected example. The panel selected three retries beyond the
+example alone, and none of the twelve recorded replacements passed the
+whole withheld suite. Table~\ref{tab:repair-routing} uses the original
+cohort.%
+\footnote{\record{experiments/dependency_memory/guard_feedback/REPLICATION.md}{Sensitivity protocol} and
+\record{experiments/dependency_memory/results/guard_feedback_2026-11-26/replication-results.json}{four proposals and twelve replacements}.}
+
+With feedback naming newly broken inputs, all seven additional editor replies produced modules
+that failed to import. Three contained a null byte in the submitted Python
+source. Four raised an error while constructing a regular expression.
+Accepting those replies raised failed input
+evaluations from 14 to 253 across the 46 patches. An independent archived
+check attempted to load every replacement module. We replayed both rules
+with the same safeguard, keeping the first patch whenever the replacement
+failed that check. Both then finished with 38 complete patches and 14
+failed inputs. The seven calls still consumed 198.5 editor-seconds and
+39,227 tokens. All three newly complete patches came from \texttt{Inflection}.
+
+\begin{table}[htbp]
+\caption{Outcomes with an import check before accepting a replacement.
+The example triggered four retries. Adding the panel triggered eleven.}
+\label{tab:repair-routing}
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Example} & \multicolumn{2}{c}{Example or panel} & Extra retries\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Retry feedback & Passes & Failed inputs & Passes & Failed inputs & failing import\\ \midrule
+Failure totals              & 37 & 19 & 38 & 18 & 6 of 7\\
+Failure and recovery counts & 39 & 13 & 40 & 12 & 6 of 7\\
+Counts and named inputs     & 38 & 14 & 38 & 14 & 7 of 7\\
+\bottomrule
+\end{tabular*}
+\tablenote{A pass requires every withheld input for that patch to pass.
+Failed inputs count evaluations across patches. Counting the two malformed
+first submissions as failures gives the same pass counts out of 48.}
+\end{table}
+
+In each count-only format, six additional replacements failed to load and
+the seventh passed the whole suite (Table~\ref{tab:repair-routing}). The
+extra calls cost 186.5 editor-seconds for failure totals and 203.5 for
+failure and recovery counts. At 600 seconds per complete repair, the extra
+pass leaves 413.5 or 396.5 seconds, respectively, for additional checking
+and preparation across the cohort. Editor time excludes fixture creation,
+test execution and the import safeguard. A separate timing replay took
+8.32 seconds to run 1,488 visible input checks across 51 distinct
+review/source pairs. Pricing the extra panel in deployment requires
+its incremental execution and fixture costs under each rule.%
+\footnote{\record{experiments/dependency_memory/results/guard_feedback_2026-11-26/check-timing.json}{Standalone check timing and scope}.}
+
+This retrospective comparison selects among the recorded replies. Even the
+four retries selected by the example rule received their original panel
+feedback. Removing that information from the editor would require fresh
+replies. The three feedback formats also used separate editor draws. On
+43 of 46 patches the change-count and named-input packets were identical
+because there was no newly broken input to disclose. The
+46 first patches showed nine distinct behavior patterns, and the choice
+between the two routing rules turned on a single review. An editor able
+to run the module during its turn could discover and correct an import
+failure before submission. Measuring that workflow requires executing it.

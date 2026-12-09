@@ -1,0 +1,63 @@
+\section{How much memory should survive the first handoff?}\label{sec:memory-application}
+
+Suppose the next agent will ask for one test verdict, but no one yet
+knows which one. What should the current agent save? Here is a case
+small enough to answer exactly. Four transient verdicts are independent
+fair bits. At the first handoff the encoder summarizes them and the
+originals disappear. A later instruction rules out one test, uniformly
+and independently of the verdicts. The updater sees the omitted index
+and the summary and must replace that summary with one bit. Only then
+does the reader learn which of the three remaining tests to report,
+each equally likely. It sees the last bit and both indices.
+
+The design consists of three rules chosen before the verdicts are drawn,
+one each for the encoder, updater and reader. Only the encoder sees the
+raw verdicts. Giving a single controller a transcript of all three stages
+would let it recall the very bits whose loss we want to price.
+
+Three first-stage bits suffice to send the majority of the remaining
+triple. Reserve one first message for verdict strings with at most one
+1, and another for strings with at least three. Their majority after any
+omission is 0 and 1, respectively. For a string with two 1s, use one
+of the other six messages to name their two positions. The updater
+sends 0 if the omitted test is one of those positions, and 1 otherwise.
+The reader reports the resulting bit.
+
+For each omitted index the eight equally likely triples have only two
+possible final messages. Each message specifies a vector of predictions
+on the three possible queries. At least six triples differ from both
+vectors on at least one coordinate, giving error at least
+\(6/(8\cdot3)=1/4\). The majority code reaches this bound. An omission
+revealed before the first handoff would let the encoder store that
+majority immediately.
+
+With a two-bit first message the encoder partitions the 16 strings
+into at most four cells. Refining a partition permits its old behavior,
+so four nonempty cells suffice. For each partition and each omission,
+the exhaustive search tries every binary grouping of the cells and
+uses the optimal prediction for each query in each group. Across
+171,798,901 unlabeled four-cell partitions, the minimum is 54 errors in
+\(16\cdot4\cdot3=192\) equally likely cases, or \(9/32\).
+Randomness independent of the verdicts and index draws averages
+deterministic rule losses under the same hard bit limits.%
+\footnote{\record{research/EXACT_CHAIN_OPTIMUM_2026-09-19.md}{Exact two-bit search and access assumptions}.
+\record{experiments/dependency_memory/results/exact_chain_certificate.json}{Enumeration record}.
+\record{research/LIVE_DEPENDENCY_RESEARCH_PROPOSAL_2026-09-16.md}{Three-bit construction}.}
+
+With one unit of loss per wrong answer and optimal use of either capacity,
+the extra first-stage bit saves \(1/32\) per job. Across \(N\) independent
+jobs encoded separately, it pays when its incremental operating cost per job
+plus \(F/N\) for installation is below \(1/32\). This price applies to the
+specified four-verdict workload. For example, if two such blocks can share
+a four-bit first message before the block and query are revealed, a known
+joint code achieves \(283/1024<9/32\) error. The separate-job saving
+cannot simply be multiplied under that contract.%
+\footnote{\record{research/JOINT_BLOCK_CODING_2026-09-21.md}{Two-block construction and reveal order}.
+\record{research/UNRESTRICTED_RATE_CURVE_2026-10-02.md}{Rate curve for the joint-coding limit}.}
+This gives a precise price for remembering one more bit while the next
+request is still unknown. To use the argument for a working agent,
+identify a distinction the later decision needs and establish what
+happens when it is lost. If the agent can reread a log or recover the
+verdicts from session history, recovery is another action with its own
+cost and error rate. Four verdicts alone tell us little about how much
+research context fits in a token budget.

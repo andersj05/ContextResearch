@@ -1,0 +1,23 @@
+\subsection{Comparisons with missing outcomes}\label{sec:log-outcomes}
+
+The repair archive contains a retry for every usable first patch.
+An ordinary log often records only the action taken. Suppose the logging
+policy always kept easy patches. We want to compare a baseline that
+retries every patch with a candidate that retries only hard patches.
+Easy patches make up 80\% of jobs and cost 0.10 on average to keep.
+If their unobserved mean retry
+loss is \(r\), the candidate saves \(0.8(r-0.10)-0.01\) per job, including
+0.01 of extra decision overhead. Hard-patch outcomes cancel. With
+\(r\in[0,0.30]\), the saving lies in \([-0.09,0.15]\). Narrowing \(r\)
+to \([0.15,0.30]\) puts the saving in \([0.03,0.15]\), above a price
+of 0.02 per job. At \(r=0.20\) it saves 0.07.
+
+These bounds require both rules to face the same patches and the same
+consequences of each action. A check run on an isolated copy can recover
+a missing verdict. Charge for it wherever the candidate would run it.
+If testing changes the files, the editor's evidence or the time left,
+measure the new continuation. For example, a keep loss of 0.20 and a
+blind retry loss of 0.30 are consistent with an informed retry costing
+either 0.10 or 0.30. Appendix~\ref{sec:measurement} bounds the saving
+under common action outcomes and identifies which missing mean would
+narrow it most. Sampling error enters separately.

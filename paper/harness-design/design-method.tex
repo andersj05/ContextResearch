@@ -1,0 +1,37 @@
+\subsection{When to switch across releases}\label{sec:design-method}
+
+Suppose release \(k_j\) will handle \(N_j\) independent reset jobs in
+period \(j\). Let \(v_{k_j}(I)\) be the minimum expected operating loss
+per job with installation \(I\), including terminal loss as in
+\eqref{eq:joint-design}. A designer starting with installation \(H\)
+pays \(M_j(H,I)\) to switch to \(I\), with \(M_j(H,H)=0\). Earlier
+construction costs are sunk. With known release laws, additive costs
+and one installation decision per period, the minimum remaining cost is
+\begin{equation}
+ W_j(H)=\min_I\{M_j(H,I)+N_j v_{k_j}(I)+W_{j+1}(I)\},\qquad W_{m+1}=0.
+ \label{eq:release-switch}
+\end{equation}
+Once \(I\) is chosen, the team pays that period's bill and enters the
+next period with \(I\). Backward induction gives the formula whenever
+the incumbent records all resources that can affect future costs,
+including modules available for reuse. A forecast is needed for
+unknown future releases. For two installations, let \(d_j\) be the
+operating and continuation cost of \(B\) minus that of \(A\), before
+migration. The incumbent \(A\) can stay when \(d_j+M_j(A,B)\ge0\).
+The incumbent \(B\) can stay when \(d_j\le M_j(B,A)\). Thus both can
+optimally stay for \(-M_j(A,B)\le d_j\le M_j(B,A)\).
+
+For example, let \(B\) require review and \(A\) make it optional, with
+identical observations and consequences for every shared action. The
+optimal operating saving \(\Delta_k=v_k(B)-v_k(A)\) is nonnegative
+because \(A\) can imitate \(B\). Let \(\varepsilon_k(I)\) denote the
+deployed policy's excess operating loss above \(v_k(I)\), and let
+\(\kappa_k\) be \(B\)'s excess overhead per job outside that loss.
+The actual saving is
+\(\Delta_k+\varepsilon_k(B)-\varepsilon_k(A)+\kappa_k\).
+If \(\varepsilon_k(A)\to0\) and
+\(\liminf_k(\Delta_k+\kappa_k)>0\), the saving is eventually positive
+because it is bounded below by
+\(\Delta_k+\kappa_k-\varepsilon_k(A)\).
+Appendix~\ref{sec:dynamics} prices the restriction along histories
+visited by the deployed policy.

@@ -1,0 +1,71 @@
+\section{Reproducibility}\label{sec:reproduction}
+
+The \editionfile{harness-design.zip}{source and reproduction bundle}
+contains the archived grades, import checks and
+timing records behind the November comparisons \cite{projectarchive},
+the original four-verdict search, and the proposed extra-probe trial
+in \texttt{study-design.md}. The external model-by-harness estimates
+come from Zeng et al.\ \cite{zeng2026freehand}. Commands and tool
+versions appear in \texttt{REPRODUCTION.md}. OpenAI Codex assisted
+with drafting and revision and ran the documented checks. A separate
+\editionfile{routing-supplement.pdf}{routing example} prices recovery after
+an incorrect diagnosis (\path{routing-supplement.tex}).
+
+\subsection{How the proofs fit together}
+Table~\ref{tab:lean-proofs} lists Theorem~1 in the
+\editionfile{harness-design.pdf}{article} and the sixteen results numbered
+S1--S16 here. Fifteen have Lean~4 formalizations \cite{demoura2021lean}.
+The other two propositions, on a workload purchase and missing action
+outcomes, have written proofs with exact checks on finite instances.
+The memory calculation in
+Appendix~\ref{sec:memory-application} has a construction and an
+exhaustive optimality certificate. Running \texttt{python check.py}
+in \texttt{lean/} checks the formalizations and audits their axioms.
+
+The control proof equates backward induction with the forward
+probabilities of visiting histories. Feasible flows give policies with
+a fallback action on unreachable histories. The migration recursion
+in \eqref{eq:release-switch} and the interruption budget in \eqref{eq:attention-budget}
+use written backward induction. The article's review bound optimizes
+over the possible locations of errors. The comparison with random
+requests appears in \eqref{eq:recognition}.
+Proposition~\ref{prop:early}
+concerns a different comparison in which the same reply reaches both
+writers. In \eqref{eq:optional-advice} the positive part is inside
+the expectation because the lead sees the brief type before asking.
+
+In the diagnostic results, the support of the prior sets the domain
+for convexity. The finite test constructs its vertices from plan losses.
+The sampling interval requires independent clusters within each tier.
+
+\begin{table}[htbp]
+\caption{Result numbers in the article and this companion. Monospaced
+names identify Lean declarations.}
+\label{tab:lean-proofs}
+\centering\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Result & Decision or quantity & Proof location\\
+\midrule
+Article 1 & When review may be optional & \texttt{retire\_check\_iff}\\
+\midrule
+\ref{thm:optimal-design} & Best controller & \texttt{optimal\_iff\_certificate}\\
+\ref{prop:three-regions} & First repair decision & \texttt{first\_intervention\_all\_priors}\\
+\ref{thm:architecture} & Best installation & \texttt{joint\_cost\_set\_iff}\\
+\ref{cor:core} & When the core suffices & \texttt{core\_optimal\_iff}\\
+\ref{prop:repair-install} & Installation for 600 jobs & \texttt{installation\_600}\\
+\ref{prop:design-stability} & Error in fitted laws & \texttt{fitted\_joint\_regret}\\
+\ref{thm:information-menu} & Value of a finer diagnostic & \texttt{blackwell\_iff\_convex}\\
+\ref{prop:menu-certificate} & Finite convexity check & \texttt{convex\_iff\_corner\_test}\\
+\ref{thm:worst} & Worst gain under refinement & \texttt{worst\_refinement}\\
+\ref{thm:occupancy} & Loss on visited histories & \texttt{occupation\_identity}\\
+\ref{thm:reach} & Lossless restrictions & \texttt{preserving\_optimal\_iff}\\
+\ref{prop:check-placement} & Where to place checks & \texttt{optimal\_checks}\\
+\ref{prop:workload-peaks} & Purchase across risk groups & Written proof in \S\ref{sec:workload}\\
+\ref{prop:measurement} & Missing action outcomes & Written proof in \S\ref{sec:measurement}\\
+\ref{prop:paired-inference} & Uncertainty across projects & \texttt{simultaneous}\\
+\ref{prop:early} & When to seek advice & \texttt{early\_eq\_late\_iff}\\
+\bottomrule
+\end{tabular}
+\end{table}

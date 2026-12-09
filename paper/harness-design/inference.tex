@@ -1,0 +1,103 @@
+\section{Inference across models and projects}\label{sec:inference}
+
+A team can also vary the executor, delegate the choice of action to
+the model, or train a designer to change the harness itself
+\cite{zhang2026mgh,lee-2026-meta-harness,niklaus2026lab}.
+Table~\ref{tab:research-questions} specifies a comparator for each change.
+
+\begin{table}[htbp]
+\caption{Four comparisons that answer different questions about an agent.}
+\label{tab:research-questions}
+\centering\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.21\linewidth}>{\raggedright\arraybackslash}p{.74\linewidth}@{}}
+\toprule
+Change & Paired comparison\\ \midrule
+Harness & Run both policies with the same executor, tasks, deadline and grader.\\[2pt]
+Model & Run both executors with the same policy, permissions and task weights.\\[2pt]
+Decision maker & Give a fixed rule and a model the same tools and evidence. Log their actions and charge for calls used to choose.\\[2pt]
+Design method & Match development tasks, trace access, search budget and selection opportunities. Repeat each search. Lock the chosen policies, evaluate on untouched projects, and charge for search and installation.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Model and harness effects}\label{sec:observations}
+Crossing two executors with two policies gives four means. Report all
+four, the two operating savings \(D_{k_1},D_{k_2}\) (incumbent loss
+minus candidate loss for each model), and their difference.
+A positive interaction means the change helps the second model more.
+A purchase reversal requires the two savings to fall on opposite sides
+of the incremental fee per job, \(F/N\), measured in the same loss units.
+Keep repeated runs within tasks and tasks within projects when estimating
+uncertainty over projects.
+
+The unit paired also determines the claim. Two controllers given the same
+archived patch face the same decision. Letting each executor produce its
+own patch measures the policy on the cases that executor supplies.
+Table~\ref{tab:research-questions} extends this distinction to the design
+process. Related benchmarks measure tool allocation, the utility of
+individual calls and harness search \cite{wangxu2026allocbench,wu2026toolcalling,ursekar-2026-harnessopt}.
+
+\subsection{Paired inference across projects}
+
+For a timeout comparison, fix revisions, eligible tasks, budgets,
+repetitions, grader, deadlines and failure accounting. Run all four
+model-policy combinations in random order on isolated copies with the
+same evidence and permissions. A killed command has unknown eventual
+output. Restarting from a saved state measures a particular continuation.
+For a routing decision, measure first-choice accuracy and the cost and
+probability of recovery after a miss. The companion note
+\emph{What is a better first choice worth?} uses these quantities to
+predict completion and operating cost on held-out tasks.
+
+For grade loss \(L\in[0,1]\), actual spend \(C\in[0,b]\) under an
+enforced cap, and price \(\lambda\ge0\) loss units per dollar, set
+\(Z=(L+\lambda C)/(1+\lambda b)\). Report quality, time and spend
+separately. The intervals below measure savings in \(Z\). Multiply both
+endpoints by \(1+\lambda b\) to compare them with an installation fee
+per job expressed in the original units of \(L+\lambda C\).
+At \(\lambda=0\) the outcome measures quality alone. Truncating costs
+after observation changes the estimand.
+
+Sample \(n\ge1\) independent clusters (e.g., projects). Average repeated
+runs within task, then take the prescribed-minus-open difference \(D_{ik}\)
+in \(Z\) for cluster \(i\) and tier \(k\in\{L,H\}\), with fixed
+nonnegative task weights summing to one per cluster. The equal-cluster
+gain \(\delta_k=n^{-1}\sum_i\E D_{ik}\) is estimated by
+\(\bar D_k=n^{-1}\sum_i D_{ik}\). The interaction \(I=\delta_H-\delta_L\)
+is estimated by \(\bar D_H-\bar D_L\). A fixed benchmark supports
+inference about repeated runs of its tasks. Transfer to other projects
+requires a sampling assumption.
+
+\begin{proposition}[Simultaneous intervals]\label{prop:paired-inference}
+For each tier \(k\), suppose \(D_{1k},\ldots,D_{nk}\) are independent.
+The two tiers can be paired on the same clusters, and observations within
+a cluster may be dependent. At fixed \(n\ge1\) and \(0<\alpha<1\),
+set \(b_n=\sqrt{2\log(4/\alpha)/n}\), with natural logarithm. With
+probability at least \(1-\alpha\), both tier estimates have error at most
+\(b_n\) and the interaction estimate has error at most \(2b_n\).
+\end{proposition}
+\begin{proof}
+Since \(D_{ik}\in[-1,1]\), Hoeffding's inequality gives
+\(\Pr(|\bar D_k-\delta_k|>b_n)\le2\exp(-nb_n^2/2)=\alpha/2\)
+\cite[Theorem~2]{hoeffding1963}. A union bound gives simultaneous
+coverage. On that event the triangle inequality bounds the interaction
+error by the sum of the two tier errors in absolute value, at most \(2b_n\).
+\end{proof}
+
+At 95\% simultaneous coverage a tier half-width of \(0.10\) requires
+\(\lceil2\log(80)/0.10^2\rceil=877\) independent clusters under this bound.
+Within-project repetitions do not increase \(n\). For missing outcomes,
+keep their planned weights and minimize or maximize the sample contrast
+over their possible values in \([0,1]\). Expand the endpoints by \(b_n\)
+per tier or \(2b_n\) for the interaction. Whatever caused the omissions,
+this contains the interval that complete data would give.
+
+Let \([l_k,u_k]\) be the simultaneous intervals. The signs \(u_L<0<l_H\)
+certify opposite effects. If fraction \(w\) of jobs uses the higher tier
+and both tiers face the study workload, using open for \(H\) and prescribed
+for \(L\) saves \(\min\{w\delta_H,(1-w)(-\delta_L)\}\) against the better
+common harness. The two terms compare always prescribing and always
+delegating. The simultaneous lower bound is \(\min\{wl_H,(1-w)(-u_L)\}\)
+before maintenance. The Freehand comparison in Appendix~\ref{sec:external-harness}
+estimates a positive interaction. Both within-model pass-rate intervals
+include zero \cite[Tables~11--13]{zeng2026freehand}.

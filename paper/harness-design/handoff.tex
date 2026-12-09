@@ -1,0 +1,45 @@
+\section{A transfer check on command reuse}\label{sec:handoff-policy}
+
+A separate timing archive lets us examine transfer on an operation where
+the final answers are identical and only the cost differs.
+A sender runs six commands. Before it knows which results the receiver
+will need, it can store them or let the receiver rerun them. A timing
+study ran seven workloads on each of three packages. For each pair it
+timed all six orderings of the three policies, running the resulting
+126 paired blocks in shuffled order.
+All policies matched fresh execution on 648 command answers. Total
+storage and receiver time, including process startup and exit, was
+52.934 seconds for always logging, 54.715 for logging results that took
+at least two milliseconds when warm, and 55.811 for always rerunning.%
+\footnote{\record{experiments/dependency_memory/handoff_reuse/PROTOCOL.md}{Protocol},
+\record{experiments/dependency_memory/results/handoff_reuse_2026-11-18/freeze.json}{schedule},
+\record{experiments/dependency_memory/results/handoff_reuse_2026-11-18/sessions/toolz.partial.1.jsonl}{paired journal} and
+\record{experiments/dependency_memory/results/handoff_reuse_2026-11-18/REPORT.md}{registered results}.}
+
+After seeing those totals we fitted a rule that chooses whichever action
+was faster in calibration for the sender's group. Training on the first
+63 blocks by package and release saved 0.271 seconds on the final 63
+(1.07\%) against always logging. A lookup costing 4.3 milliseconds per
+handoff would exhaust the saving. To predict for an unseen package we
+trained by release category on the other two packages. Across the three
+holdouts the rule cost an extra 1.572 seconds (2.97\%).
+Table~\ref{tab:handoff-replay} gives the paired times. The older and newer
+releases faced different workloads on one Windows installation. Appendix~\ref{sec:handoff-details}
+gives the timing breakdown and the largest affordable lookup cost.
+
+\begin{table}[htbp]
+\caption{Total seconds for always logging and for the rule fitted in calibration.}
+\label{tab:handoff-replay}
+\centering\small
+\begin{tabular}{@{}lrrr@{\hspace{14pt}}rrr@{}}
+\toprule
+ & \multicolumn{3}{c}{Same package, later runs} & \multicolumn{3}{c}{Package held out}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Package & Blocks & Log & Fitted & Blocks & Log & Fitted\\ \midrule
+more-itertools & 24 & 9.005 & 9.005 & 42 & 15.359 & 16.308\\
+sortedcontainers & 21 & 7.631 & 7.631 & 42 & 15.275 & 15.899\\
+toolz & 18 & 8.616 & 8.346 & 42 & 22.299 & 22.299\\ \midrule
+Total & 63 & 25.253 & 24.983 & 126 & 52.934 & 54.506\\
+\bottomrule
+\end{tabular}
+\end{table}

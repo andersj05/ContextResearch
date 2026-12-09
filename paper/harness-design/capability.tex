@@ -1,0 +1,96 @@
+\section{Making a compulsory review optional}\label{sec:capability}
+
+Suppose every draft receives a review that fixes all errors, leaves
+correct drafts intact and costs \(c\) per job. A final error costs one
+unit. The proposed policy sees the same drafts and can skip review at
+no decision cost. Let \(p\) be the probability of an initially wrong
+draft, \(s\) the probability of skipping, and \(q\) the probability
+of both. Skipping saves \(cs\) in fees and leaves \(q\) errors per job
+in expectation. For \(s>0\), optional review therefore pays precisely
+when \(q/s<c\). In selective classification, \(s\) is coverage and
+\(q/s\) is the error risk among accepted drafts
+\cite[Defs.~1--2]{elyaniv2010selective}.
+
+Knowing \(p\) and \(s\) leaves the overlap \(q\) within the
+Fr\'echet bounds \(\max(0,p+s-1)\le q\le\min(p,s)\). Every value in
+this interval gives a joint table with nonnegative cell masses
+\(q,p-q,s-q,1-p-s+q\). For \(c=0.10\), skipping half the reviews
+saves five units in fees per hundred jobs. At 90\% first-pass accuracy
+the agent may send all ten errors for review or submit all ten unchecked.
+Net saving then ranges from a loss of five units to a gain of five.
+At 95\% accuracy the worst case breaks even. At 96\% it saves one unit and delivers four
+additional errors per hundred jobs (Figure~\ref{fig:retirement}).
+A quality requirement can rule out that trade.
+
+\input{retirement-figure}
+
+\paragraph{Fallible review.}
+Partition drafts into finitely many strata \(i\) by the agent's
+intended decision and any risk features. Let \(b_i\) be their workload
+shares. Both policies receive the same drafts and use the same
+continuation wherever both review. In a would-skip stratum, let \(w_i\ge0\)
+price a final error and \(c_i\) be the extra mean operating cost of
+review, fixed across initial grades. Review fixes an initially wrong
+draft with probability \(r_i\) and spoils a correct one with probability
+\(d_i\), counting the outcome delivered after any retries or missed
+deadlines. Specify both responses even for grades absent in calibration.
+Let \(h\) be the extra mean cost per job of deciding. Write
+\[
+ B=\sum_{i:\,\mathrm{skip}} b_i(c_i+w_i d_i)-h,\qquad
+ a_i=\begin{cases}
+ w_i(r_i+d_i),&i\text{ would skip},\\
+ 0,&i\text{ would review}.
+ \end{cases}
+\]
+Here \(B\) is the saving when all drafts are correct, and \(a_i\) is
+the amount of that saving lost per unit of error mass in stratum \(i\).
+
+\begin{theorem}[Retiring a mandatory check]\label{thm:retire-check}
+Fix the workload shares, prices and review responses above. Given
+aggregate first-pass error \(p\), allow every allocation of error mass
+\(0\le e_i\le b_i\) with \(\sum_i e_i=p\). Fill strata to capacity
+in decreasing order of \(a_i\) until mass \(p\) has been assigned,
+giving \(e^\downarrow\). Fill in increasing order to obtain
+\(e^\uparrow\). The sharp range of per-job savings from optional review is
+\begin{equation}
+ \left[B-\sum_i a_i e_i^\downarrow,\quad B-\sum_i a_i e_i^\uparrow\right].
+ \label{eq:retirement-range}
+\end{equation}
+\end{theorem}
+\begin{proof}
+In a would-skip stratum the error mass is \(e_i\) under optional
+review and \((1-r_i)e_i+d_i(b_i-e_i)\) under compulsory review.
+Subtracting losses and counting fees gives \(B-\sum_i a_i e_i\).
+Moving error mass from a lower to a higher \(a_i\) increases the sum
+until the destination fills or the source empties. Thus decreasing
+order maximizes the sum and increasing order minimizes it, the finite
+bathtub principle \cite[Thm.~1.14]{lieb2001analysis}. Each feasible
+allocation defines a joint law by giving an occupied stratum error
+probability \(e_i/b_i\) and applying its stated conditional review
+responses. Mixtures of the endpoint laws attain every intermediate saving.
+\end{proof}
+
+With fixed grade-independent costs the coefficients \(a_i\) are
+nonnegative, so the lower endpoint rises or stays flat as \(p\) falls.
+With a switching fee \(F\) spread over \(N\) reset jobs, optional
+review strictly pays for every compatible allocation precisely when
+the lower endpoint exceeds \(F/N\). If the review's extra cost depends
+on initial grade, use its conditional costs \(c_i^0,c_i^1\) on correct
+and wrong drafts. Replace \(c_i\) in \(B\) by \(c_i^0\), and add
+\(c_i^0-c_i^1\) to \(a_i\) in each would-skip stratum. The same
+ordering proof applies.
+
+To estimate the inputs, record the intended decision before revealing
+the initial grade, then independently sample would-skip drafts for
+review and grade the delivered result. Retain the grade before review
+so a repair can be distinguished from damage. Sparse grades leave
+uncertainty in the response rates as well as in the location of errors.
+If announcing optional review changes the first draft, randomize the
+complete workflows before drafting.
+
+The perfect-review case also separates the value of skipping from the
+value of choosing \emph{which} drafts to skip. Skipping independently
+at rate \(s\) saves \(cs-sp\) over compulsory review. The agent saves
+\(cs-q\), so its selection earns an additional \(sp-q\) per job.
+The same comparison can test whether a research agent picks briefs
+on which a reply is especially valuable.

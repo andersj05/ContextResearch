@@ -1,0 +1,34 @@
+\subsection{What happened on the cases a check selected?}\label{sec:archives}
+
+The value of reviewing a faulty draft depends on what the reviewer
+can fix. In six selected Python reviews, eight editors per review made
+48 first attempts and returned 46 usable patches. A study-selected
+example and a broader test panel were run on each patch. Three fresh
+editors then received the same patch with different reports of the
+visible results. They used \texttt{gpt-5.6-luna} at low reasoning
+effort and had no execution tools. A withheld suite graded each patch.
+
+We replayed two rules on the recorded replies. One requested a retry
+when the example failed. The other also requested one when the panel
+failed. Both retained the first patch if the replacement failed to
+import. On the four retries both rules requested, the editor received
+the same recorded panel feedback under either rule \cite{projectarchive}.
+
+The panel selected seven additional first patches. All seven failed the
+withheld suite, exhibiting two distinct patterns of test outcomes on one
+review. Their 21 replacements produced two complete passes and 19 import
+failures (Figure~\ref{fig:retry-outcomes}). The broader rule gained one
+pass with failure totals, one with change counts, and zero with counts
+plus newly broken inputs. Both passes repaired the same first patch.
+In a retrospective check, pooling the other five reviews gave an
+estimated disagreement rate of \(0/38\). The observed rate on the
+remaining review was \(7/8\).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{retry-outcomes.pdf}
+\caption{Each column follows one first patch from \texttt{tabulate}
+review 319. Each row shows seven fresh editor turns with one feedback
+format. Times are summed editor-seconds and exclude running the checks.}
+\label{fig:retry-outcomes}
+\end{figure}

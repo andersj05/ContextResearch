@@ -1,0 +1,126 @@
+\section{Information and the value of delegation}\label{sec:information}
+\subsection{Comparison of diagnostics}
+
+Both controllers receive the same diagnostic \(S\) before choosing a
+plan. For a finite hidden state \(\theta\) with prior \(\mu\), write
+\(\Pi_S=\Pr(\theta=\cdot\mid S)\). Let \(F\) be the simplex on the
+support of \(\mu\). The finite, nonempty plan menus \(B\subseteq A\)
+specify actions and their continuations. A test result can inform the
+repair after purchase. Only an earlier report can inform the purchase
+itself.
+
+Fix statewise plan losses \(\ell_a(\theta)\). Every diagnostic must
+satisfy \(\E[L_a\mid\theta,S=s]=\ell_a(\theta)\) on supported pairs.
+If \(S\) predicts test noise within a state, include the noise in the
+state or change the loss table. At belief \(p\), define the Bayes risk
+\(r_C\), the saving \(g\) from expanding the menu, and its mean \(G\) by
+\begin{equation}
+ r_C(p)=\min_{a\in C}\sum_{\theta}p(\theta)\ell_a(\theta),\qquad
+ g(p)=r_B(p)-r_A(p),\qquad G(S)=\E g(\Pi_S).
+ \label{eq:menu-opportunity}
+\end{equation}
+A deterministic plan attains each minimum because randomized plans average
+losses. Thus \(g\ge0\). With all admissible continuations in each menu,
+\(G(S)\) is the excess optimal episode loss under restriction. Each
+\(r_C\) is piecewise affine and concave as a finite minimum of linear
+losses \cite{smallwood1973}. Their difference need not be convex.
+
+\begin{theorem}[Comparative value of information]\label{thm:information-menu}
+Say \(S'\) \emph{refines} \(S\), written \(S'\succeq S\), if a randomized
+map of \(S'\) alone reproduces the conditional law of \(S\) in every
+supported state \cite{blackwell1951}. At fixed \(\mu\), \(G(S')\ge G(S)\)
+for every pair of finite signals \(S'\succeq S\) if and only if \(g\)
+is convex on \(F\). This is Whitmeyer's criterion for the incremental
+value of information, applied to the two menus \cite[Corollary~5.7]{whitmeyer2026}.
+\end{theorem}
+\begin{proof}
+Generate \(S\) from \(S'\) by the given map. Then
+\(\Pi_S=\E[\Pi_{S'}\mid S]\), and convexity gives
+\(g(\Pi_S)\le\E[g(\Pi_{S'})\mid S]\). Average over \(S\).
+
+If convexity fails, some \(p=\lambda p_1+(1-\lambda)p_2\), \(0<\lambda<1\),
+satisfies \(g(p)>\lambda g(p_1)+(1-\lambda)g(p_2)\). Give \(p\)
+small mass \(0<\alpha<1\) so \(p_0=(\mu-\alpha p)/(1-\alpha)\in F\),
+possible since \(\mu\) is positive on its support. Fine posteriors
+\(p_0,p_1,p_2\) with masses \(1-\alpha,\alpha\lambda,\alpha(1-\lambda)\)
+average to \(\mu\). They are realized by sending label \(i\) with
+probability \(w_i p_i(\theta)/\mu(\theta)\) in each supported state
+\(\theta\), where \(w_i\) is its mass. Merging the last two labels yields
+posterior \(p\) there and strictly increases the mean gap.
+\end{proof}
+
+\begin{proposition}[Finite convexity check]\label{prop:menu-certificate}
+For each pair \((b,a)\in B\times A\), take the cell where both plans
+minimize loss in their respective menus. Ties place a belief in more
+than one cell. Let \(\mathcal V\) be the set of all cell vertices. For every
+cell \(D\) with nonempty interior relative to \(F\), its minimizing pair
+defines the affine extension
+\(f_D(p)=\sum_\theta p(\theta)(\ell_{b_D}(\theta)-\ell_{a_D}(\theta))\).
+Convexity holds exactly when
+\begin{equation}
+ f_D(v)\le g(v)\qquad\text{for every such \(D\) and every \(v\in\mathcal V\).}
+ \label{eq:menu-cell-check}
+\end{equation}
+With two states, write \(x=p(1)\) and let \(k_C(x)\) be the left slope of
+\(r_C\) minus its right slope. Test \(k_A(x)\ge k_B(x)\) at every interior
+threshold where either menu changes slope.
+\end{proposition}
+\begin{proof}
+Each cell is a compact polytope. Its binding equalities determine every
+vertex uniquely, since a nonzero feasible direction along all the equalities
+would express the vertex as a midpoint. Finitely many sets of equalities
+give finitely many vertices, whose convex hull is the cell \cite{krein1940}.
+If \(g\) is convex, its affine piece on a full-dimensional cell supports
+it everywhere, giving \eqref{eq:menu-cell-check}. Conversely interpolate
+each vertex inequality on every cell. The full-dimensional cells cover
+\(F\) because their union is closed and the remaining finitely many cells
+have empty relative interior. At each belief at least one affine lower bound
+therefore attains \(g\), making \(g=\max_D f_D\) convex. In two states
+the slope must be nondecreasing, and its jump is \(k_A-k_B\).
+\end{proof}
+
+\subsubsection{Required and forbidden tests}
+Let \(\Pr(\theta=1)=1/4\). A perfect test costs \(1/4\), and a wrong repair
+costs one unit. Across the open menu the three plans have loss vectors
+\((0,1),(1,0),(1/4,1/4)\) across states \(0,1\).
+Writing \(m(x)=\min(x,1-x)\) and \([z]_+=\max(z,0)\), the gaps from
+requiring or forbidding the test are
+\[
+ g_{\rm req}(x)=[1/4-m(x)]_+,\qquad g_{\rm forb}(x)=[m(x)-1/4]_+ .
+\]
+The first is convex as the maximum of \(0,1/4-x,x-3/4\). The second's
+slope falls from \(1\) to \(-1\) at \(x=1/2\).
+
+With no report (\(S_0\)), choose from the prior. The partial report \(S_1\)
+is ambiguous in state one and with probability \(1/3\) in state zero.
+Otherwise it names state zero. Its posteriors \(0,1/2\) are equally
+likely. Skipping the test at zero and buying it at \(1/2\) gives open-menu
+loss \(1/8\). The full report \(S_2=(S_1,\theta)\) resolves the state
+(Table~\ref{tab:menu-reversals}).
+
+\begin{table}[htbp]
+\caption{Optimal repair losses with no report, a partial report and full knowledge of the state.}
+\label{tab:menu-reversals}
+\centering\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+& No report \(S_0\) & Partial \(S_1\) & State known \(S_2\)\\
+\midrule
+Loss, open menu & \(1/4\) & \(1/8\) & \(0\)\\
+Loss, test required & \(1/4\) & \(1/4\) & \(1/4\)\\
+Loss, test forbidden & \(1/4\) & \(1/4\) & \(0\)\\
+\midrule
+Net gain, lift requirement & \(-1/16\) & \(+1/16\) & \(+3/16\)\\
+Net gain, lift prohibition & \(-1/16\) & \(+1/16\) & \(-1/16\)\\
+\bottomrule
+\end{tabular}
+\tablenote{Each net gain is the prescribed loss minus the open loss
+and the \(1/16\) delegation fee.}
+\end{table}
+
+For a continuous threshold, suppose the diagnostic reveals the state with
+probability \(t\), independently of its value, and otherwise reports
+nothing. Lifting mandatory verification saves \(t/4\) before the fee,
+so delegation pays exactly for \(t>1/4\). Applying the same comparison
+to two model releases requires a single randomization of the finer report
+that reproduces the coarser report in each supported state.

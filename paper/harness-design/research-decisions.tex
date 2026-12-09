@@ -1,0 +1,42 @@
+\subsection{What can the researcher change?}\label{sec:research-decisions}
+
+On the symmetry brief, the researcher can redirect the investigator's
+remaining hour. A reply after dispatch might still help the lead
+interpret what the investigator finds.
+
+Fix a model release \(k\), a workload and the goal on each brief. Let
+\(X\) be the evidence the lead can use at dispatch. Write \(L_{C,k}\)
+for the delivered loss if it continues now and \(L_{Q,k}\) if it
+asks now. Both include subsequent work and any later opportunities
+to ask. Charge the researcher's time and the consequences of delay
+or silence. The saving available at dispatch is
+\begin{equation}
+ g_k(x)=\E[L_{C,k}-L_{Q,k}\mid X=x]. \label{eq:ask-gain}
+\end{equation}
+Ask where this quantity is positive. At equality either choice
+has the same expected cost. The best rule using \(X\) therefore saves
+\(\E[\max(0,g_k(X))]\) over always continuing. Each time a rule
+using only \(X\) and independent randomization chooses the more
+expensive branch, its conditional excess loss is \(|g_k(X)|\).
+This extends the familiar comparison between a classifier's
+prediction and deferring a label to an expert
+\cite[Prop.~2]{mozannar2020} to the work that follows the reply.
+
+\begin{table}[htbp]
+\centering
+\caption{Illustrative briefs. An error costs one unit and a request
+costs \(0.05\).}\label{tab:help-value}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Brief & Unaided error & Error after asking & Net saving\\
+\midrule
+Ambiguous goal & 30\% & 10\% & \(+0.15\)\\
+Calculation    & 30\% & 30\% & \(-0.05\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In Table~\ref{tab:help-value}, the researcher can clarify a goal but
+cannot check the calculation. In an equal mix, asking only about
+ambiguous goals saves \(0.075\) per brief over always continuing.
+The same number of requests allocated at random saves \(0.025\).

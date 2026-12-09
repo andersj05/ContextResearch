@@ -1,0 +1,84 @@
+\subsection{Worst-case gain under refinement}\label{sec:robust}
+For a fixed prior, menus and coarse diagnostic \(S\), let \(C_g\) be the
+lower convex envelope, the largest convex function on \(F\) bounded above
+by \(g\) \cite[Appendix~A]{whitmeyer2026}. It gives the least attainable
+saving under a finer diagnostic.
+
+\begin{theorem}[Worst-case gain at a given diagnostic]\label{thm:worst}
+Over all finite refinements,
+\begin{equation}
+ \min_{S'\succeq S}G(S')=\E C_g(\Pi_S),\qquad
+ \max_{S'\succeq S}\{G(S)-G(S')\}=\E[g(\Pi_S)-C_g(\Pi_S)] .
+ \label{eq:worst}
+\end{equation}
+Let \(v_1,\ldots,v_N\) be the corners of the cells in
+Proposition~\ref{prop:menu-certificate}. At each observed posterior \(p\),
+\(C_g(p)\) equals
+\begin{equation}
+ \min_{w\ge0}\sum_j w_jg(v_j)
+ \quad\text{subject to}\quad \sum_jw_jv_j=p,\qquad \sum_jw_j=1 .
+ \label{eq:certificate}
+\end{equation}
+Some optimum has at most as many positive weights as supported states.
+\end{theorem}
+\begin{proof}
+Fine posteriors average to the coarse posterior \(p\), so Jensen's
+inequality bounds the conditional gain below by \(C_g(p)\). The program
+in \eqref{eq:certificate} is feasible on a compact set. Mixing vertices
+of \(p\)'s cell achieves \(g(p)\) by affinity. Its minimum is convex
+(mix solutions), lies below \(g\), and dominates every convex \(f\le g\)
+because \(\sum_j w_j g(v_j)\ge\sum_j w_j f(v_j)\ge f(p)\). It equals \(C_g(p)\).
+
+Given coarse report \(s\), use minimizing weights to send label \(j\)
+with probability \(w_jv_j(\theta)/p(\theta)\) wherever \(p(\theta)>0\).
+These probabilities sum to one. Bayes' rule gives posterior \(v_j\)
+for each supported label, and dropping \(j\) recovers \(S\)
+\cite[Prop.~1]{kamenica2011}. Averaging yields \eqref{eq:worst}. At a
+minimizing vertex of the feasible polytope the positive-weight columns
+must be independent. A dependence permits opposite perturbations preserving
+the mean and, since each column sums to one, total weight. The number of
+positive weights therefore cannot exceed the number of supported states.
+\end{proof}
+
+A vector \(z\) with \(z^\top v_j\le g(v_j)\) at each vertex certifies a
+lower bound \(z^\top p\). Matching feasible weights certify equality.
+If available instruments realize only some refinements, the bound still
+holds and may be strict. Figure~\ref{fig:geometry} gives both menu examples.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.97\linewidth]{menu-geometry.pdf}
+\caption{Saving from lifting a test requirement (left) or a prohibition
+(right), before the delegation fee. On the left, the curve is convex, so
+it equals its lower envelope. On the right, the saving is nonnegative
+and vanishes at both endpoints. Its lower convex envelope is zero.}
+\label{fig:geometry}
+\end{figure}
+
+\subsubsection{Overhead and execution error}
+A deployed controller can choose a more expensive plan than the best
+one in its menu. Write \(\varepsilon_C\ge0\) for its excess loss on menu
+\(C\) under the same diagnostic. Let \(\eta\) be the open policy's
+overhead minus the prescribed policy's, counting only expenses outside
+the plan losses. On a refinement \(S'\) the open policy saves
+\(G(S')-\eta-\varepsilon_A+\varepsilon_B\).
+If each fitted statewise plan loss has error at most \(\tau\), each menu
+minimum moves by at most \(\tau\) and the fitted gap \(\widehat g\)
+by at most \(2\tau\) everywhere. Taking a lower envelope preserves
+inequalities and constant shifts, giving the same \(2\tau\) error bound
+for \(C_{\widehat g}\). Thus if \(\eta\le\eta_{\max}\) and
+\(\varepsilon_A\le e_A\) on every candidate refinement, a sufficient
+condition for a strict saving throughout is
+\begin{equation}
+              \E C_{\widehat g}(\Pi_S)>\eta_{\max}+e_A+2\tau .
+ \label{eq:deploy}
+\end{equation}
+This assumes the coarse posterior law is known. With exact losses, optimal
+execution and fixed overhead \(\eta\), strict saving on every finite
+refinement also requires \(\E C_g(\Pi_S)>\eta\), since the minimum is attained.
+
+For a single prescribed plan, \(r_B\) is affine and \(g=r_B-r_A\) is
+convex. The same holds for its fitted table. If the fitted intermediate
+gain for mandatory verification is \(1/8\), taking \(\eta_{\max}=1/16\),
+\(e_A=1/32\), and \(\tau=1/128\) certifies a saving of at least
+\(1/8-1/16-1/32-2/128=1/64\) on every refinement.

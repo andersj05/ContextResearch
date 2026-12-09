@@ -1,0 +1,74 @@
+% !TeX program = pdflatex
+\documentclass{article}
+\PassOptionsToPackage{numbers,sort&compress}{natbib}
+\usepackage[preprint]{neurips_2026}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,graphicx,microtype}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\input{edition-links}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator*{\argmin}{arg\,min}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\record}[2]{\href{https://github.com/andersj05/ContextResearch/blob/28d8e416a67804fd2148307b1b40a5b00fcc7c9e/#1}{#2}}
+\newcommand{\tablenote}[1]{\par\smallskip\begin{minipage}{\linewidth}\small #1\end{minipage}}
+\hypersetup{pdftitle={Who Should Decide? Pricing Help and Review in Agent Workflows},
+  pdfauthor={Anders Jensen},pdfsubject={Optional review, expert help and agent harness design}}
+
+\title{Who Should Decide?\\Pricing Help and Review in Agent Workflows}
+\author{Anders Jensen\\ \normalfont December 9, 2026}
+
+\linespread{1.19}
+\begin{document}
+\raggedbottom
+\maketitle
+\begin{abstract}
+When can a designer let an agent decide which drafts need review?
+For a fixed workload, skip rate, costs and reviewer responses, we bound
+the saving from optional review when only the overall draft error rate
+is known. Suppose half the reviews are skipped, choosing is free, and
+a perfect review costs one tenth of an error. At 90\% first-pass accuracy,
+optional review can save five loss units per hundred jobs or cost five
+more, depending on which drafts the agent skips. In a software-repair
+archive, a broader test panel flagged seven additional faulty patches,
+all from one review. Of 21 replacement edits, 19 failed to import.
+The two passing edits repaired the same first patch. We propose a
+randomized study on research briefs to measure whether asking the
+researcher pays more on the briefs an agent selects than on an equal
+share chosen at random.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+A research agent has an hour to assess a proof sketch. One step
+assumes symmetry. The agent could prove the restricted lemma or search
+for an asymmetric counterexample. The researcher knows which finding
+would change next week's work. A short question could redirect the
+hour, if the answer arrives in time. A harness determines whether the
+agent can ask, whether it must ask, and what it can do while it waits.
+
+For a designer considering compulsory review, the consequential drafts
+are the ones the agent would submit unchecked. Review could repair an
+error or spoil a correct answer. An overall benchmark score tells the
+designer little about either outcome on the drafts the agent would skip.
+
+On a 44-ticket support benchmark, Anthropic reported that instructing a
+model to repeat an order lookup raised mean cost from 1.59 to 1.95 cents
+per ticket with no reported performance gain \cite[Fig.~2]{martin2026unhobbling}.
+Sutton describes how cheaper computation changed the relative merits
+of hand-built procedures, search and learning \cite{sutton2019}. Here
+the analogous question is whether a review still earns its cost after
+an upgrade. The ticket study evaluates one release.
+
+\input{background}
+\input{capability}
+\input{applications-evidence}
+\section{Asking the researcher}\label{sec:results}
+\input{research-decisions}
+\input{recognition-study}
+\input{conclusion}
+\input{brief-bibliography}
+\end{document}

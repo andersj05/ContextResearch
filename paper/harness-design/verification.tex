@@ -1,0 +1,38 @@
+\subsection{Where to place checks}\label{sec:horizon}
+
+Suppose any unrepaired error among \(T\) stages spoils a task
+\cite[Ch.~1 and \S7.2]{intro2026}. At stage \(t\) the error probability
+is \(0\le p_t<1\). A check detects an error with conditional probability
+\(d_t\in[0,1]\), repairs every detected error, and accepts all correct
+results. Error and potential detection indicators are jointly independent
+across stages. A check at one stage leaves the others' risks unchanged.
+
+\begin{proposition}[Optimal placement of checks]
+\label{prop:check-placement}
+For a set \(K\) of stages chosen in advance, success has probability
+\[
+ P_{\rm finish}(K)=\prod_{t=1}^T(1-p_t)
+       \prod_{t\in K}\left(1+\frac{p_td_t}{1-p_t}\right).
+\]
+To maximize completion with a budget of \(m\in\{0,\ldots,T\}\) equally
+priced checks, select the \(m\) largest
+\(\log(1+p_td_t/(1-p_t))\), breaking ties arbitrarily.
+\end{proposition}
+\begin{proof}
+A checked stage succeeds with probability \(1-p_t+p_td_t\). Independence
+gives the product. Its logarithm is a constant plus the sum of the selected
+log gains, maximized by choosing the largest \(m\).
+\end{proof}
+
+Let \(p_t=\lambda/T\), \(0<\lambda<T\), and \(d_t=d\). If \(m/T\to\alpha\)
+with fixed \(\lambda\), completion tends to
+\[
+ (1-\lambda/T)^{T-m}[1-\lambda(1-d)/T]^m
+ \longrightarrow e^{-\lambda(1-\alpha d)},
+\]
+since \(T\log(1-z/T)\to-z\). Fixed \(m\) gives the unchecked limit
+\(e^{-\lambda}\), while checking every stage gives \(e^{-\lambda(1-d)}\)
+and costs \(T\) checks. The formula assumes a correct result always
+passes its check. In one of our repair studies, a verifier expected
+one literal output and sent two valid patches back for another edit.
+\record{experiments/dependency_memory/results/repair_feasibility_2026-11-26/REPORT.md}{Verifier outcomes.}

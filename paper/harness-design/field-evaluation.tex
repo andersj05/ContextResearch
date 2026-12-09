@@ -1,0 +1,124 @@
+\subsection{How to test a research interface}\label{sec:field-evaluation}
+
+\paragraph{Briefs and decision point.}
+The proposed primary trial concerns mathematics briefs with a fixed goal
+and a choice of investigation that must be made before a deadline. Recruit
+one fresh brief per independent researcher or team. Before the agent sees
+the brief, its author records the decision it serves, the deadline, and a
+rubric with partial credit for specified cases covered in an unsuccessful
+search. Keep the goal and grading key from the agent except for what the
+original brief discloses. Use separate calibration briefs to settle
+eligibility, prices, the model revision, its tools, and a single dispatch
+checkpoint. Record exclusions and reasons before reading treatment outcomes.
+
+\paragraph{Assignment and loss.}
+At that checkpoint, elicit a send-or-continue recommendation \(R\) and
+a one-sentence question on every brief. A blank recommendation defaults
+to continue. A blank question uses the same prewritten request to clarify
+the desired investigation. Count both defaults. Within \(R=1\) and \(R=0\)
+independently, assign a random half to send now and the rest to continue.
+Flip a fair coin for the extra assignment in each odd-sized group.
+Every brief then has marginal probability \(1/2\) of either action. Researchers
+receive only the question and the agreed context. Fix the response window,
+later access to the researcher, work permitted while waiting, and the
+procedure after silence. Each researcher handles only their own brief.
+
+Reviewers blinded to assignment grade the submitted artifact against the
+registered rubric. Resolve disagreements by a prespecified adjudicator.
+A missed submission earns the registered failure grade. Record researcher
+minutes, delay and model spend in their own units. Price resources once,
+with deadline effects already captured by the grade excluded from any
+additional delay charge. Enforce caps on time and spend so that the
+range of total loss is known. Analyze the action \emph{assigned},
+including undelivered questions, unanswered requests and later questions
+in the continue arm. Report grades and costs for all four cells.
+
+\paragraph{Primary contrast and precision.}
+For a release with stable asking and continuing branches, let
+\(\Delta=L_C-L_Q\), \(p=\Pr(R=1)\) and
+\(\delta_r=\E[\Delta\mid R=r]\). Following \(R\) saves
+\(\E[R\Delta]\) over always continuing. Independent requests at rate
+\(p\) save \(p\E[\Delta]\). Their difference is the population average
+prescriptive effect \cite[eq.~(2)]{imai2023prescriptive},
+\begin{equation}
+ G=p(1-p)(\delta_1-\delta_0).
+ \label{eq:recognition}
+\end{equation}
+The primary analysis applies this identity to a uniform draw from the
+enrolled briefs, holding their recommendations and potential outcomes
+fixed. Use the observed request fraction for \(p\). With all four cells
+observed, estimate each \(\delta_r\) by the continue-minus-ask difference
+in its two cell means. Report the counts, means, differences and gain.
+If every recommendation is the same, the cohort gain is exactly zero.
+Generalizing to another workload requires a sampling or transport assumption.
+
+Before recruitment, set the smallest worthwhile gross targeting gain
+\(m>0\) per brief, including the extra cost of selecting requests and
+the minimum return required. For total loss in \([0,B]\), construct a
+95\% interval by bounding the four means simultaneously. For each cell
+of size \(n>0\), take its mean plus or minus
+\(B\sqrt{\log(8/0.05)/(2n)}\), clipped to \([0,B]\). Conditional on
+the arm sizes, each arm samples its recommendation group uniformly
+without replacement \cite[Thms.~2, 4]{hoeffding1963}. The four two-sided
+error probabilities sum to at most \(0.05\). Give an empty cell the
+whole range. For missing grades or costs, retain all assigned briefs
+and use the smallest and largest feasible sample means before adding
+the sampling allowance. Insert the adverse and favorable endpoints
+into \eqref{eq:recognition}.
+
+Plan enrollment for half-width \(m/2\) over request rates supported by
+calibration, using the sum of the four sampling allowances times
+\(p(1-p)\). With 400 independent briefs split equally across the four
+cells, this gives a half-width of about \(0.159B\) before clipping. Report the
+attained precision. A lower endpoint above \(m\) supports the priced
+gain on these briefs. If the feasible enrollment is too small, describe
+the study as a feasibility trial.
+
+For comparison, with complete outcomes and large cells, report the
+approximate normal interval \(\widehat G\pm1.96\sqrt{\widehat V}\) when
+the finite-population normal approximation is appropriate. Conditional
+on arm sizes, the conservative variance estimate is
+\[
+ \widehat V=\{p(1-p)\}^2
+ \sum_{r=0}^1\left(\frac{s^2_{Cr}}{n_{Cr}}+
+                    \frac{s^2_{Qr}}{n_{Qr}}\right).
+\]
+Here \(n_{ar}\) and \(s^2_{ar}\) are the size and sample variance of
+arm \(a\) in group \(r\). Within each group the estimator drops the
+unobserved, nonpositive term for variation in individual effects. Use
+the bounded interval above for the primary decision even when this
+approximation is narrower.
+
+\paragraph{Baselines and releases.}
+Also estimate saving against always asking, always continuing and a
+topic-based rule fixed during calibration. Record that rule's choice
+before allocation and use the known assignment probabilities to estimate
+the mean loss of its selected actions. A random baseline matched within
+public topic \(x\) gives the weighted sum of within-topic gains
+\(p_x(1-p_x)(\delta_{1x}-\delta_{0x})\), with target workload weights.
+Charge each rule's actual selection costs. Question elicitation can affect
+subsequent work, so adoption requires a comparison of intact interfaces.
+Repeating the primary trial measures targeting value for each release's
+own continuations. To compare selection alone, have both recommenders
+score the same checkpoints with the same candidate question and evaluate
+those choices against a common continuing agent and reply procedure.
+
+\paragraph{Timing, shared attention and changed goals.}
+A timing trial can give two isolated teams the same recorded clarification
+and randomize which lead receives it before an irreversible assignment.
+Both writers receive it before submission. Record the assignments and
+grade both artifacts against the original goal. If several briefs share
+one researcher's time, randomize whole schedules to policies under the
+same horizon and attention budget. Analyze total loss per schedule,
+including displaced work and unused time. A simple comparator spends
+available slots on the first eligible briefs. Experiments on coordinated
+requests and on the burden of individual questions give precedents for
+these comparisons \cite{wang2026clarification,zhang2026interruption}.
+
+A separate field trial would randomize independent teams to live,
+agent-initiated proposals or ordinary researcher-initiated work. Before
+allocation agree on how to value a productive change in direction. Record
+the original goal and any reason for changing it before results are known.
+At a fixed follow-up record the decision actually taken and the evidence
+used, alongside the blinded original-goal grade, unanswered proposals and
+researcher minutes. These trials remain prospective.

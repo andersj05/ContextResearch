@@ -1,0 +1,41 @@
+\subsection{Estimating what a check buys}\label{sec:evaluation}
+
+Consider a rule that keeps the first patch when the issue example
+passes. A broader rule also retries when that example passes and an
+additional test fails. Let \(p_\Delta\) be the fraction of jobs on which
+the rules disagree. Among those jobs, let \(u\) be the fraction that go
+from a failing patch to a complete pass after retry, and \(v\) the
+fraction that go from a complete pass to a failure. Both fractions use
+all disagreements as their denominator. In the
+\editionfile{harness-design.pdf}{article's optional-review bound}, repair
+rates are conditional on a wrong first draft and damage rates
+on a correct one. Within a group of disagreements, the share recovered
+equals the share initially wrong times the repair rate on those drafts.
+
+Grade the patch actually delivered, including the fallback after a
+failed import. Suppose a given action has the same outcome law under
+both rules, with the same first patches, editor evidence, environment
+and remaining time. The expected gain in complete passes per job is
+\(p_\Delta(u-v)\) when the rules sometimes disagree, and zero when
+they always agree. The extra panel still costs time wherever it runs.
+
+In the archive \(p_\Delta=7/46\). All seven first patches failed the
+withheld grade, so \(v=0\). With named-input feedback \(u=0/7\). With
+each count-only format \(u=1/7\), giving one extra pass across 46
+proposals.
+
+How well would the observed disagreement rate travel? In a retrospective
+check we set aside each review and estimated \(p_\Delta\) by pooling the first
+patches from the other five. Holding out \texttt{tabulate} gave an
+estimate of \(0/38\). The rules actually disagreed on 7 of its 8 patches.
+In the other five folds, the estimates were \(7/38\) or \(7/40\), and
+the observed disagreement rate was zero each time. Even the frequency
+of a changed decision was difficult to predict in these six selected
+reviews. The recovery and damage rates require further evidence from
+the editor on those changed decisions.
+
+For an implementation of these two rules, charge issue-specific fixture
+preparation on each issue, repository setup on each new repository and
+reusable integration once. The archive records editor usage. Measuring
+the incremental labor and compute needed to obtain the extra tests is
+still necessary to price a deployment.

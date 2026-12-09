@@ -1,0 +1,104 @@
+{
+  "scope": "Exact finite mathematical illustration with equal frequencies of the three observed priors",
+  "plan_registry": {
+    "immediate_decisions": [
+      "repair-0",
+      "repair-1",
+      "delegate",
+      "stop"
+    ],
+    "immediate_plans": 4,
+    "test_contingent_plans": 16,
+    "outcomes_per_plan": 8,
+    "priors": [
+      "1/20",
+      "1/5",
+      "1/2"
+    ],
+    "jobs": 600,
+    "public_test_accuracy": "3/4",
+    "public_test_fee": "1/50",
+    "delegation_fee": "1/20",
+    "installation_cost_per_module": "3/10",
+    "required_for_test": [
+      "acquisition",
+      "disclosure"
+    ]
+  },
+  "affine_checks": {
+    "prior_knots_including_ties": 34,
+    "model_risk_knots_including_ties": 14,
+    "method": "Compare all knots and one midpoint of every interval of constant line ordering"
+  },
+  "examples": [
+    {
+      "accuracy": "17/20",
+      "gross_package_gain_per_job": "1/50",
+      "fleet_total_by_portfolio": {
+        "none": "90",
+        "acquisition": "903/10",
+        "disclosure": "903/10",
+        "acquisition+disclosure": "393/5"
+      },
+      "optimizer": {
+        "portfolio": "acquisition+disclosure",
+        "plan_by_prior": {
+          "1/20": "repair-0",
+          "1/5": "test: 0 -> repair-0, 1 -> delegate",
+          "1/2": "delegate"
+        },
+        "mean_terminal_loss": "121/1200",
+        "mean_operating_fees": "7/240",
+        "mean_loss_including_fees": "13/100",
+        "installation_cost": "3/5",
+        "fleet_total_loss": "393/5"
+      }
+    },
+    {
+      "accuracy": "49/50",
+      "gross_package_gain_per_job": "0",
+      "fleet_total_by_portfolio": {
+        "none": "38",
+        "acquisition": "383/10",
+        "disclosure": "383/10",
+        "acquisition+disclosure": "193/5"
+      },
+      "optimizer": {
+        "portfolio": "none",
+        "plan_by_prior": {
+          "1/20": "repair-0",
+          "1/5": "delegate",
+          "1/2": "delegate"
+        },
+        "mean_terminal_loss": "3/100",
+        "mean_operating_fees": "1/30",
+        "mean_loss_including_fees": "19/300",
+        "installation_cost": "0",
+        "fleet_total_loss": "38"
+      }
+    },
+    {
+      "accuracy": "1",
+      "gross_package_gain_per_job": "1/800",
+      "fleet_total_by_portfolio": {
+        "none": "30",
+        "acquisition": "303/10",
+        "disclosure": "303/10",
+        "acquisition+disclosure": "597/20"
+      },
+      "optimizer": {
+        "portfolio": "acquisition+disclosure",
+        "plan_by_prior": {
+          "1/20": "test: 0 -> repair-0, 1 -> delegate",
+          "1/5": "delegate",
+          "1/2": "delegate"
+        },
+        "mean_terminal_loss": "1/240",
+        "mean_operating_fees": "107/2400",
+        "mean_loss_including_fees": "39/800",
+        "installation_cost": "3/5",
+        "fleet_total_loss": "597/20"
+      }
+    }
+  ]
+}
